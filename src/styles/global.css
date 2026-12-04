@@ -449,3 +449,96 @@ dl.readouts dd {
   align-self: end;
   justify-self: start;
 }
+
+/* Revision page */
+.reglages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+}
+
+section.carte,
+section.vide {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 0.5rem 1.25rem 1.25rem;
+  margin: 1rem 0;
+  max-width: var(--measure);
+}
+
+section.carte .bloc-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin: 0.6rem 0 0.4rem;
+}
+
+section.carte .recto {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin: 0.5rem 0 1.25rem;
+}
+
+section.carte .verso {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.notes button {
+  display: grid;
+  justify-items: start;
+  gap: 0.1rem;
+  min-width: 7.5rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.notes .delai {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.notes .touche {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notes .touche {
+    display: inline-block;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0 0.3rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+}
+
+ul.sources {
+  padding-left: 1.1rem;
+  margin: 0.25rem 0 0;
+}
+
+label.fichier {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+}
+
+section.donnees {
+  margin-top: 3rem;
+  max-width: var(--measure);
+}
+
+section.carte button,
+section.donnees button {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+}

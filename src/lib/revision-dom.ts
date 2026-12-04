@@ -1,0 +1,224 @@
+// Runs the revision page in the browser: shows one card at a time, records the
+// answer, saves progress on the device.
+import { formatDelay } from './format';
+import {
+  clearProgress,
+  exportProgress,
+  importProgress,
+  loadProgress,
+  saveProgress,
+} from './progress-store';
+import { buildQueue, type DeckCard, type Mode, type Queue } from './queue';
+import { newProgress, previewDueDates, RATINGS, review, type Progress, type Rating } from './srs';
+
+const MODE_KEY = 'mode-revision';
+const TRACK_KEY = 'filiere';
+const TIER_LABELS: Record<number, string> = {
+  1: 'Fondamentaux',
+  2: 'Classes et prototypes',
+  3: 'Pièges cliniques et populations',
+};
+const dateTime = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'full', timeStyle: 'short' });
+
+function readSetting(key: string): string {
+  try {
+    return localStorage.getItem(key) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+function writeSetting(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Storage is blocked: the choice holds for this page view only.
+  }
+}
+
+function readDeck(root: ParentNode): DeckCard[] {
+  const text = root.querySelector('#deck')?.textContent ?? '[]';
+  const data: unknown = JSON.parse(text);
+  return Array.isArray(data) ? (data as DeckCard[]) : [];
+}
+
+export function mountRevision(root: HTMLElement): void {
+  const find = <T extends HTMLElement>(selector: string): T | null => root.querySelector<T>(selector);
+  const deck = readDeck(root);
+  const base = root.dataset.base ?? '/';
+  const trackSelect = document.querySelector<HTMLSelectElement>('#filiere');
+  const modeSelect = find<HTMLSelectElement>('[name="mode"]');
+  const cardBox = find('.carte');
+  const emptyBox = find('.vide');
+  const status = find('.etat');
+
+  let progress: Progress = loadProgress(localStorage);
+  let current: DeckCard | null = null;
+  let revealed = false;
+
+  const mode = (): Mode => (modeSelect?.value === 'free' ? 'free' : 'guided');
+  const queue = (): Queue =>
+    buildQueue(deck, progress, { track: trackSelect?.value ?? '', mode: mode(), now: new Date() });
+
+  function say(message: string): void {
+    if (status) status.textContent = message;
+  }
+
+  function showCounts(q: Queue): void {
+    const set = (name: string, value: number): void => {
+      const target = find(`[data-count="${name}"]`);
+      if (target) target.textContent = String(value);
+    };
+    set('due', q.due.length);
+    set('fresh', q.fresh.length);
+    set('locked', q.locked);
+    set('waiting', q.waiting);
+  }
+
+  function showEmpty(q: Queue): void {
+    if (cardBox) cardBox.hidden = true;
+    if (!emptyBox) return;
+    emptyBox.hidden = false;
+    const text = emptyBox.querySelector('p');
+    if (!text) return;
+    if (deck.length === 0) {
+      text.textContent = "Aucune carte n'est encore publiée.";
+    } else if (q.nextDue) {
+      text.textContent = `Rien à réviser pour l'instant. Prochaine carte : ${dateTime.format(new Date(q.nextDue))}.`;
+    } else if (q.locked > 0 || q.waiting > 0) {
+      text.textContent =
+        "Rien à réviser pour l'instant. De nouvelles cartes arriveront demain ou quand le niveau précédent sera maîtrisé.";
+    } else {
+      text.textContent = "Rien à réviser pour l'instant.";
+    }
+  }
+
+  function showCard(card: DeckCard): void {
+    if (emptyBox) emptyBox.hidden = true;
+    if (!cardBox) return;
+    cardBox.hidden = false;
+    const write = (selector: string, text: string): void => {
+      const target = cardBox.querySelector(selector);
+      if (target) target.textContent = text;
+    };
+    write('.niveau', `${TIER_LABELS[card.tier] ?? ''} · ${progress[card.id] ? 'révision' : 'nouvelle carte'}`);
+    write('.recto', card.front);
+    write('.verso', card.back);
+
+    const lesson = cardBox.querySelector<HTMLAnchorElement>('.lecon');
+    if (lesson) {
+      lesson.textContent = card.lessonTitle;
+      lesson.href = `${base}lecons/${card.lesson}/`;
+    }
+    const sources = cardBox.querySelector('.sources');
+    sources?.replaceChildren(
+      ...card.sources.map((source) => {
+        const item = document.createElement('li');
+        if (source.url) {
+          const link = document.createElement('a');
+          link.href = source.url;
+          link.textContent = source.title;
+          item.append(link);
+        } else {
+          item.textContent = source.title;
+        }
+        return item;
+      }),
+    );
+
+    const now = new Date();
+    const preview = previewDueDates(progress[card.id] ?? newProgress(now), now);
+    for (const rating of RATINGS) {
+      const delay = cardBox.querySelector(`[data-rating="${rating}"] .delai`);
+      if (delay) delay.textContent = formatDelay(new Date(preview[rating]).getTime() - now.getTime());
+    }
+    setRevealed(false);
+  }
+
+  function setRevealed(value: boolean): void {
+    revealed = value;
+    const answer = cardBox?.querySelector<HTMLElement>('.reponse');
+    const reveal = cardBox?.querySelector<HTMLElement>('.voir');
+    if (answer) answer.hidden = !value;
+    if (reveal) reveal.hidden = value;
+    (value ? answer?.querySelector<HTMLElement>('button') : reveal)?.focus();
+  }
+
+  function next(): void {
+    const q = queue();
+    showCounts(q);
+    current = q.session[0] ?? null;
+    if (current) showCard(current);
+    else showEmpty(q);
+  }
+
+  function answer(rating: Rating): void {
+    if (!current || !revealed) return;
+    const now = new Date();
+    const before = progress[current.id] ?? newProgress(now);
+    progress = { ...progress, [current.id]: review(before, rating, now) };
+    say(
+      saveProgress(localStorage, progress)
+        ? ''
+        : "La progression n'a pas pu être enregistrée sur cet appareil.",
+    );
+    next();
+  }
+
+  cardBox?.querySelector('.voir')?.addEventListener('click', () => setRevealed(true));
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-rating]')) {
+    button.addEventListener('click', () => answer(button.dataset.rating as Rating));
+  }
+  document.addEventListener('keydown', (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!current || (target && ['SELECT', 'INPUT', 'TEXTAREA'].includes(target.tagName))) return;
+    const index = ['1', '2', '3', '4'].indexOf(event.key);
+    if (revealed && index >= 0) answer(RATINGS[index]!);
+  });
+
+  if (modeSelect) {
+    modeSelect.value = readSetting(MODE_KEY) === 'free' ? 'free' : 'guided';
+    modeSelect.addEventListener('change', () => {
+      writeSetting(MODE_KEY, modeSelect.value);
+      next();
+    });
+  }
+  if (trackSelect) {
+    trackSelect.value = readSetting(TRACK_KEY);
+    trackSelect.addEventListener('change', next);
+  }
+
+  find('.exporter')?.addEventListener('click', () => {
+    const blob = new Blob([exportProgress(progress, new Date())], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'progression-pharmacologie.json';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+
+  find<HTMLInputElement>('.importer')?.addEventListener('change', async (event) => {
+    const input = event.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      progress = importProgress(await file.text());
+      saveProgress(localStorage, progress);
+      say(`Progression importée : ${Object.keys(progress).length} cartes.`);
+      next();
+    } catch {
+      say("Ce fichier n'est pas un export de progression de ce site.");
+    }
+    input.value = '';
+  });
+
+  find('.effacer')?.addEventListener('click', () => {
+    if (!window.confirm('Effacer toute la progression enregistrée sur cet appareil ?')) return;
+    clearProgress(localStorage);
+    progress = {};
+    say('Progression effacée.');
+    next();
+  });
+
+  next();
+}

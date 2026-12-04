@@ -119,6 +119,12 @@ Two modes with equal standing: guided path (prerequisites, daily queue) and free
 revision (everything open, misses still feed the queue). Scheduling uses FSRS
 (ts-fsrs, MIT licence), not a fixed "four correct answers" rule.
 
+As built: ts-fsrs 6 with its default FSRS-7 settings (90 % target retention).
+A card is "mastered" once its interval reaches 7 days; a tier opens when 80 %
+of each lower tier of the same lesson is mastered; the guided path introduces
+10 new cards a day. These three numbers are constants in `src/lib/srs.ts` and
+`src/lib/queue.ts`, to be tuned with real students.
+
 **Stage 3, exam simulators,** in order of authoring cost:
 
 | Order | Simulator | Track | Official format |

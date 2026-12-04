@@ -57,9 +57,21 @@ features:
     limits: "Single-choice questions only; the prescription trap and the dose-calculation check are not built. No automated test."
 
   - id: spaced-repetition
-    says: "Review cards come back at growing intervals, in a guided path or in free revision."
+    says: "Review cards come back at growing intervals, in a guided path that opens levels as they are mastered or in free revision."
     stage: Réviser
-    status: planned
+    status: works
+    routes: ["/revision/"]
+    files: [src/lib/srs.ts, src/lib/queue.ts, src/lib/deck.ts, src/lib/revision-dom.ts]
+    tests: [tests/srs.test.ts, tests/queue.test.ts]
+    limits: "Uses the FSRS-7 default settings. Card text is plain (no formulas). The page wiring has no automated test."
+
+  - id: local-progress
+    says: "Progress is kept in the reader's browser, and can be exported to a file, imported back or erased."
+    stage: Réviser
+    status: works
+    files: [src/lib/progress-store.ts]
+    tests: [tests/progress-store.test.ts]
+    limits: "One device at a time until the optional account exists; moving between devices is by export and import."
 
   - id: exam-date-mode
     says: "A student ticks the topics of their own exam and its date, and gets a revision schedule that peaks on that day."

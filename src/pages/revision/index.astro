@@ -1,0 +1,98 @@
+---
+import TrackPicker from '../../components/TrackPicker.astro';
+import Base from '../../layouts/Base.astro';
+import { buildDeck } from '../../lib/deck';
+import { toInlineJson } from '../../lib/deck-json';
+import { NEW_PER_DAY } from '../../lib/queue';
+
+const deck = await buildDeck();
+const base = import.meta.env.BASE_URL;
+const answers = [
+  { rating: 'again', label: 'À revoir', key: '1' },
+  { rating: 'hard', label: 'Difficile', key: '2' },
+  { rating: 'good', label: 'Correct', key: '3' },
+  { rating: 'easy', label: 'Facile', key: '4' },
+];
+---
+
+<Base title="Révision" description="Réviser les cartes des leçons par répétition espacée.">
+  <h1>Révision</h1>
+  <p class="lede">
+    Les cartes reviennent à intervalles croissants, au moment où vous risquez de les oublier.
+    Votre progression reste sur cet appareil.
+  </p>
+
+  <div id="revision" data-base={base}>
+    <script type="application/json" id="deck" set:html={toInlineJson(deck)} />
+
+    <div class="reglages">
+      <TrackPicker />
+      <div class="picker">
+        <label for="mode">Mode</label>
+        <select id="mode" name="mode">
+          <option value="guided">Parcours guidé ({NEW_PER_DAY} nouvelles cartes par jour)</option>
+          <option value="free">Révision libre (tout est ouvert)</option>
+        </select>
+      </div>
+    </div>
+
+    <dl class="readouts compteurs" aria-live="polite">
+      <div><dt>À revoir</dt><dd data-count="due">0</dd></div>
+      <div><dt>Nouvelles</dt><dd data-count="fresh">0</dd></div>
+      <div><dt>Verrouillées</dt><dd data-count="locked">0</dd></div>
+      <div><dt>En attente (limite du jour)</dt><dd data-count="waiting">0</dd></div>
+    </dl>
+
+    <section class="carte" hidden>
+      <p class="bloc-label niveau"></p>
+      <p class="recto"></p>
+      <button type="button" class="voir">Voir la réponse</button>
+      <div class="reponse" hidden>
+        <p class="verso"></p>
+        <div class="choices notes">
+          {
+            answers.map((a) => (
+              <button type="button" data-rating={a.rating}>
+                <span class="touche" aria-hidden="true">{a.key}</span> {a.label}
+                <span class="delai"></span>
+              </button>
+            ))
+          }
+        </div>
+        <p class="meta">
+          Leçon : <a class="lecon" href={base}></a>
+        </p>
+        <ul class="meta sources"></ul>
+      </div>
+    </section>
+
+    <section class="vide" hidden>
+      <p></p>
+    </section>
+
+    <p class="etat meta" role="status"></p>
+
+    <section class="donnees">
+      <h2>Mes données</h2>
+      <p class="meta">
+        La progression est enregistrée dans ce navigateur uniquement. Exportez-la pour la
+        conserver ou la reprendre sur un autre appareil.
+      </p>
+      <div class="choices">
+        <button type="button" class="exporter">Exporter ma progression</button>
+        <label class="fichier">
+          Importer une progression
+          <input type="file" class="importer" accept="application/json,.json" />
+        </label>
+        <button type="button" class="effacer">Tout effacer</button>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { mountRevision } from '../../lib/revision-dom';
+
+  const root = document.querySelector<HTMLElement>('#revision');
+  if (root) mountRevision(root);
+</script>

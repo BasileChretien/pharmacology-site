@@ -18,7 +18,9 @@ Static site built with Astro 7. Site text is in French; code, comments and docs 
   (P primary, S secondary, U unverified). Lessons reference its ids.
 - `content/lessons/<slug>/`: `index.mdx` (frontmatter and text), `cards.yaml`, `questions.yaml`.
 - `src/lib/`: `schemas.ts` (file shapes), `curriculum.ts` (ids), `review.ts` (publish gate),
-  `lessons.ts` (what pages see).
+  `lessons.ts` (what pages see), `pk.ts` (curve model), `srs.ts` and `queue.ts` (review
+  scheduling and queue rules), `progress-store.ts` (progress in the browser). Files named
+  `*-dom.ts` wire a page and run in the browser only.
 - `sources/`: official texts as PDF, with text extracts in `sources/text/`.
 - `docs/PLAN.md`: goals, build order, open points. Read it before planning new work.
 - `docs/features.yaml`: the feature map; `npm run features` draws its picture.
@@ -37,4 +39,8 @@ Static site built with Astro 7. Site text is in French; code, comments and docs 
   `framework:sdd-n` for situations de départ.
 - Astro 7 defaults to the Sätteri Markdown processor, which does not render KaTeX. Keep the
   `unified` processor in `astro.config.mjs`.
+- ts-fsrs 6: use `DefaultScheduler()` (async, FSRS-7), not the deprecated `fsrs()` API. Saved
+  progress stores the scheduler's card as is; changing its shape needs a new storage version.
+- Never write a JSON escape such as backslash-u003c through a heredoc or a tool parameter: it
+  is decoded on the way. Build it from parts, as in `src/lib/deck-json.ts`.
 - Long Legifrance file names break tools on Windows: give files in `sources/` short names.
