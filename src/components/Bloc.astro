@@ -1,0 +1,19 @@
+---
+// A part of a lesson meant for some tracks only.
+// In MDX: <Bloc filieres="medecine, pharmacie" titre="Adaptation posologique"> ... </Bloc>
+interface Props {
+  filieres: string;
+  titre?: string;
+}
+
+const { filieres, titre } = Astro.props;
+const list = filieres
+  .split(',')
+  .map((f) => f.trim())
+  .filter(Boolean);
+---
+
+<section class="bloc" data-filieres={list.join(' ')}>
+  <p class="bloc-label">{titre ?? list.join(' · ')}</p>
+  <slot />
+</section>

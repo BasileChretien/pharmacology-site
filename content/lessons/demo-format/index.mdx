@@ -1,0 +1,69 @@
+---
+title: "Leçon de démonstration : le format"
+summary: "Une leçon factice qui montre le format d'écriture : tronc commun, blocs par filière, formules, cartes et questions. Elle n'est pas faite pour réviser."
+level: cycle-1
+tracks: [all]
+curriculum:
+  - core-pk
+  - med-g-bases
+  - pha-g-scpharma
+  - pha-internat:4
+  - ide-b1
+  - mai-socle-pharmaco
+review:
+  status: drafted
+sources:
+  - id: bo-2011
+    title: "Arrêté du 22 mars 2011 relatif au régime des études en vue du diplôme de formation générale en sciences médicales, annexe"
+    publisher: "Bulletin officiel de l'enseignement supérieur et de la recherche n° 17 du 28 avril 2011"
+    url: "https://enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/bulletin_officiel_esr_17_28-04-11_174754.pdf"
+    accessed: 2026-12-04
+updated: 2026-12-04
+---
+
+Cette page sert à vérifier que le format fonctionne. Son contenu n'a pas été relu : elle
+reste en brouillon et n'apparaît donc pas dans le site publié.
+
+## Tronc commun
+
+Le texte hors bloc est lu par toutes les filières. Les formules s'écrivent en LaTeX, en ligne
+comme $Cl$ et $V_d$, ou sur leur propre ligne :
+
+$$
+t_{1/2} = \frac{\ln 2 \times V_d}{Cl}
+$$
+
+## Blocs par filière
+
+Un bloc n'est affiché que pour les filières qu'il nomme. Le sélecteur « Ma filière », en haut
+de la page, masque les autres.
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
+
+Ici viendrait l'adaptation de la posologie à la fonction rénale.
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Sciences infirmières">
+
+Ici viendraient les débits de perfusion et les horaires de prélèvement.
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique">
+
+Ici viendraient les particularités de la grossesse.
+
+</Bloc>
+
+<Bloc filieres="odontologie, reeducation" titre="Odontologie et rééducation">
+
+Ici viendrait ce qui concerne ces filières.
+
+</Bloc>
+
+## Fichiers d'une leçon
+
+- `index.mdx` : l'en-tête (programme, relecture, sources) et le texte ;
+- `cards.yaml` : les cartes de révision, classées en trois niveaux ;
+- `questions.yaml` : les questions d'entraînement.

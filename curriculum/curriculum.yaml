@@ -1,0 +1,603 @@
+# Curriculum map: official frameworks, codes and themes per track.
+# This file drives the site's track / cycle / code filters. Lessons, blocks and
+# cards reference the `id` values below.
+#
+# Checked on 2026-12-04 by web research (not yet re-read by a human).
+# status: P = read in the primary text (Journal officiel, Legifrance, official body)
+#         S = secondary source only (university copy, professional body, press)
+#         U = unverified, from memory or not readable; do not publish as a filter
+# Titles are kept in the official French wording. Re-read every P entry on
+# Legifrance before publication: some were read through a summarising tool.
+
+meta:
+  checked: 2026-12-04
+  review_status: drafted   # drafted | author-checked | peer-checked
+  shared_core:
+    # Editorial themes common to every track's first cycle; not official codes.
+    - {id: core-pk, title: "Pharmacocinétique (ADME, clairance, volume de distribution, demi-vie, état d'équilibre)"}
+    - {id: core-pd, title: "Pharmacodynamie (cibles, agonistes, antagonistes, relation dose-effet)"}
+    - {id: core-sna, title: "Système nerveux autonome"}
+    - {id: core-variabilite, title: "Variabilité de la réponse (âge, rein, foie, grossesse, génétique, interactions)"}
+    - {id: core-iatrogenie, title: "Effets indésirables, iatrogénie, pharmacovigilance"}
+    - {id: core-prescription, title: "Règles de prescription, de dispensation et d'administration"}
+
+tracks:
+
+  # ------------------------------------------------------------------ MEDECINE
+  - id: medecine
+    label: Médecine
+    frameworks:
+      - id: med-dfgsm
+        label: "DFGSM2-3 (1er cycle)"
+        text: "Arrêté du 22 mars 2011, NOR ESRS1106857A"
+        source: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000023850797
+        status: P   # annex read in BO ESR n° 17 du 28 avril 2011, p. 24-25
+        annex_source: https://enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/bulletin_officiel_esr_17_28-04-11_174754.pdf
+        codes: none   # objectives and items, no UE codes; art. 5: "Il ne s'agit pas de la définition stricte d'un programme"
+        note: "Tronc commun 90 %. Filter by shared_core themes, not by code."
+        units:
+          - id: med-g-bases
+            title: "Bases moléculaires, cellulaires et tissulaires des traitements médicamenteux"
+            items:
+              - "Pharmacodynamie : récepteurs et leur régulation, interactions médicaments-récepteurs, relations effets-doses et effets-concentrations, tolérance et tachyphylaxie, pharmacogénétique des récepteurs"
+              - "Pharmacocinétique : voies d'administration et devenir du médicament, biodisponibilité, clairance et voies d'élimination, passage des barrières tissulaires, pharmacogénétique des enzymes et transporteurs, durée d'action, suivi thérapeutique pharmacologique"
+              - "Facteurs de variabilité de la réponse : génétiques, physiologiques (âge, sexe, grossesse), pathologiques (insuffisance rénale, hépatique, cardiaque), environnementaux"
+              - "Risques d'effets indésirables (reconnaissance, imputabilité, notification, conduite à tenir) et d'interactions médicamenteuses; rapport bénéfice/risque"
+              - "Méthodes d'étude des effets des médicaments chez l'homme : développement, essais cliniques, évaluation avant et après mise sur le marché, pharmaco-épidémiologie"
+          - id: med-g-systemes
+            title: "Enseignements par appareil : 'aspects physiopathologiques et bases pharmacologiques des traitements' (digestif, locomoteur, respiratoire, endocrinien, cardiovasculaire, rein et voies urinaires, peau, etc.)"
+        themes: [core-pk, core-pd, core-sna, core-variabilite, core-iatrogenie]
+
+      - id: med-r2c
+        label: "DFASM / EDN / ECOS (2e cycle, R2C)"
+        text: "Arrêté du 8 avril 2013 modifié; annexe 1 remplacée par l'arrêté du 24 juillet 2023, NOR ESRS2321414A (367 items, rangs A et B)"
+        source: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000027343762
+        status: P
+        ue: "UE X - Le bon usage du médicament et des thérapeutiques non médicamenteuses (items 321 à 330)"
+        items_core:
+          - {n: 321, title: "Principe du bon usage du médicament et des thérapeutiques non médicamenteuses"}
+          - {n: 322, title: "La décision thérapeutique personnalisée : bon usage dans des situations à risque"}
+          - {n: 323, title: "Analyser et utiliser les résultats des études cliniques dans la perspective du bon usage - analyse critique, recherche clinique et niveaux de preuve"}
+          - {n: 324, title: "Éducation thérapeutique, observance et automédication"}
+          - {n: 325, title: "Identification et gestion des risques liés aux médicaments et aux biomatériaux, risque iatrogène, erreur médicamenteuse"}
+          - {n: 326, title: "Cadre réglementaire de la prescription thérapeutique et recommandations pour le bon usage"}
+          - {n: 327, title: "Principes de la médecine intégrative, utilité et risques des interventions non médicamenteuses et des thérapies complémentaires"}
+          - {n: 328, title: "Thérapeutiques non médicamenteuses et dispositifs médicaux"}
+          - {n: 329, title: "Connaître les caractéristiques des produits sanguins labiles (PSL) et leur spécificité"}
+          - {n: 330, title: "Prescription et surveillance des classes de médicaments les plus courantes chez l'adulte et chez l'enfant, hors anti-infectieux"}
+          - {n: 177, title: "Prescription et surveillance des anti-infectieux chez l'adulte et l'enfant"}
+          - {n: 146, title: "Vaccinations"}
+          - {n: 337, title: "Principales intoxications aiguës"}
+        item_330_classes:   # all rang A
+          - AINS et corticoïdes
+          - diurétiques
+          - bêta-bloquants
+          - médicaments du système rénine-angiotensine
+          - antagonistes calciques
+          - anti-agrégants
+          - héparines
+          - anticoagulants oraux (AVK et AOD)
+          - benzodiazépines
+          - ISRS
+          - antipsychotiques
+          - antiépileptiques
+          - hypolipémiants
+          - insulines
+          - antidiabétiques (metformine, sulfonylurées, iDPP4, aGLP1, iSGLT2)
+          - antalgiques non opioïdes
+          - antalgiques opioïdes
+        items_related:
+          - {n: 4, title: "Événements indésirables associés aux soins (EIAS)"}
+          - {n: 5, title: "Aléa thérapeutique"}
+          - {n: 27, title: "Prévention des risques foetaux : infection, médicaments, toxiques, irradiation"}
+          - {n: 36, title: "Contraception"}
+          - {n: 74, title: "Prescription et surveillance des psychotropes"}
+          - {n: 76, title: "Addiction à l'alcool"}
+          - {n: 77, title: "Addiction aux médicaments psychotropes (benzodiazépines et apparentés)"}
+          - {n: 78, title: "Addiction au cannabis, à la cocaïne, aux amphétamines, aux opiacés, aux drogues de synthèse"}
+          - {n: 80, title: "Dopage et conduites dopantes"}
+          - {n: 115, title: "Toxidermies"}
+          - {n: 124, title: "Ménopause, insuffisance ovarienne prématurée, andropause, déficit androgénique lié à l'âge"}
+          - {n: 130, title: "La personne âgée malade : particularités sémiologiques, psychologiques et thérapeutiques"}
+          - {n: 134, title: "Bases neurophysiologiques, mécanismes physiopathologiques d'une douleur aiguë et d'une douleur chronique"}
+          - {n: 135, title: "Thérapeutiques antalgiques, médicamenteuses et non médicamenteuses"}
+          - {n: 136, title: "Anesthésie locale, locorégionale et générale"}
+          - {n: 137, title: "Douleur chez l'enfant : évaluation et traitements antalgiques"}
+          - {n: 181, title: "La sécurité sanitaire des produits destinés à l'homme. La veille sanitaire"}
+          - {n: 201, title: "Transplantation d'organes"}   # title not read; number only
+          - {n: 202, title: "Biothérapies et thérapies ciblées"}
+          - {n: 226, title: "Thrombose veineuse profonde et embolie pulmonaire"}
+          - {n: 338, title: "Oedème de Quincke et anaphylaxie"}
+        sdd:
+          status: P   # annexe 2 read in sources/ (Legifrance PDF, version en vigueur depuis le 31 décembre 2021); 356 situations
+          source: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000027343762
+          list:
+            - {n: 248, title: "Prescription et suivi d'un traitement par anticoagulant et/ou anti-agrégant"}
+            - {n: 249, title: "Prescrire des anti-inflammatoires non-stéroïdiens (AINS)"}
+            - {n: 250, title: "Prescrire des antalgiques"}
+            - {n: 251, title: "Prescrire des corticoïdes par voie générale ou locale"}
+            - {n: 252, title: "Prescription d'un hypolipémiant"}
+            - {n: 253, title: "Prescrire des diurétiques"}
+            - {n: 254, title: "Prescrire des soins associés à l'initiation d'une chimiothérapie"}
+            - {n: 255, title: "Prescrire un anti-infectieux"}
+            - {n: 256, title: "Prescrire un hypnotique / anxiolytique"}
+            - {n: 257, title: "Prescrire une contraception et contraception d'urgence"}
+            - {n: 264, title: "Adaptation des traitements sur un terrain particulier (insuffisant rénal, insuffisant hépatique, grossesse, personne âgée, etc.)"}
+            - {n: 266, title: "Consultation de suivi d'un patient polymédiqué"}
+            - {n: 272, title: "Prescrire et réaliser une transfusion sanguine"}
+            - {n: 280, title: "Prescription d'une insulinothérapie, consultation de suivi, éducation d'un patient diabétique de type 1"}
+            - {n: 281, title: "Prescription médicamenteuse, consultation de suivi et éducation d'un patient diabétique de type 2 ou ayant un diabète secondaire"}
+            - {n: 282, title: "Prescription médicamenteuse, consultation de suivi et éducation d'un patient hypertendu"}
+            - {n: 322, title: "Vaccinations de l'adulte et de l'enfant"}
+            - {n: 338, title: "Prescription médicale chez un patient en situation de précarité"}
+            - {n: 340, title: "Prise volontaire ou involontaire d'un toxique ou d'un médicament potentiellement toxique"}
+            - {n: 342, title: "Rédaction d'une ordonnance / d'un courrier médical"}
+            - {n: 343, title: "Refus de traitement et de prise en charge recommandés"}
+            - {n: 348, title: "Suspicion d'un effet indésirable des médicaments ou d'un soin"}
+            - {n: 352, title: "Expliquer un traitement au patient (adulte / enfant / adolescent)"}
+            - {n: 354, title: "Évaluation de l'observance thérapeutique"}
+          related:
+            - {n: 241, title: "Gestion du sevrage alcoolique contraint"}
+            - {n: 242, title: "Gestion du sevrage tabagique contraint"}
+            - {n: 258, title: "Prévention de la douleur liée aux soins"}
+            - {n: 259, title: "Évaluation et prise en charge de la douleur aiguë"}
+            - {n: 260, title: "Évaluation et prise en charge de la douleur chronique"}
+            - {n: 261, title: "Évaluation et prise en charge de la douleur de l'enfant et du nourrisson"}
+            - {n: 269, title: "Consultation de suivi et traitement de fond d'un patient souffrant d'un trouble psychiatrique"}
+            - {n: 271, title: "Prescription et surveillance d'une voie d'abord vasculaire"}
+            - {n: 288, title: "Consultation de suivi et traitement de fond d'un patient dépressif"}
+            - {n: 334, title: "Demande de traitement et investigation inappropriés"}
+        exams:
+          status: P
+          sources:
+            - https://www.cng.sante.fr/documents/memento-candidat-edn-octobre-2025
+            - https://www.cng.sante.fr/documents/guide-candidat-ecos-2025
+          edn:
+            question_types: [QRM, QRU, QRP, QRP longue, zone à pointer, QROC, TCS]
+            structure: "3 épreuves de 3 h, 90 à 110 questions chacune : questions isolées et dossiers progressifs de 3 à 8 questions (KFP possibles)"
+            lca: "2 articles, 1 h 30 chacun, 13 à 17 questions"
+            rang_a_minimum: "14/20"
+          ecos:
+            structure: "10 stations sur 2 jours; 8 minutes par station, lecture de la vignette comprise"
+            domains:
+              - annonce
+              - communication interprofessionnelle
+              - éducation/prévention
+              - entretien/interrogatoire
+              - examen clinique
+              - iconographie
+              - procédure
+              - stratégie diagnostique
+              - stratégie pertinente de prise en charge
+              - synthèse des résultats d'examens paracliniques
+              - urgence
+        unverified:
+          - "LiSA (livret.uness.fr) reuse terms: behind UNESS login"
+          - "ECOS scoring grid and weighting"
+
+  # ----------------------------------------------------------------- PHARMACIE
+  - id: pharmacie
+    label: Pharmacie
+    frameworks:
+      - id: pha-dfgsp
+        label: "DFGSP2-3 (1er cycle)"
+        text: "Arrêté du 22 mars 2011, NOR ESRS1106853A (modifié 2018, 2019, 2022, 2025, 2026)"
+        source: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000023850773/
+        status: P   # 2011 annex wording; wording after the 2022 amendment not seen
+        codes: none   # the annex lists themes only; UE names are local
+        themes:
+          - {id: pha-g-scpharma, title: "Sciences pharmacologiques : pharmacologie moléculaire et générale, pharmacocinétique", semesters: "S3-S4"}
+          - {id: pha-g-cycle, title: "Cycle de vie du médicament et circuit pharmaceutique", semesters: "S3-S4"}
+          - {id: pha-g-biopharma, title: "Formulation, fabrication et aspects biopharmaceutiques des médicaments; Biopharmacie"}
+          - {id: pha-g-patho, title: "Pathologies, sciences biologiques et thérapeutique (pharmacologie des substances actives, stratégies thérapeutiques, pharmacie clinique, iatrogenèse et toxicité)", semesters: "S5-S6"}
+
+      - id: pha-dfasp
+        label: "DFASP1-2 (2e cycle)"
+        text: "Arrêté du 8 avril 2013, NOR ESRS1308349A, version consolidée du 12 janvier 2026; annexe I remplacée par l'arrêté du 31 décembre 2025, NOR ESRS2535073A"
+        source: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053341204
+        status: P   # full text in sources/; Titres II and III and Annexe II skimmed for pharmacology, not transcribed
+        orientations: [Officine, "Pharmacie hospitalière - biologie médicale - recherche", "Industrie - recherche"]
+        units:
+          - {id: pha-a-patho, title: "Pathologies, sciences biologiques et thérapeutique", ects: 20, where: "DFASP1 S1"}
+          - {id: pha-a-etp, title: "Éducation thérapeutique et conduite d'un entretien pharmaceutique", ects: 2, where: "DFASP1 S2"}
+          - {id: pha-a-disp1, title: "Dispensation I", where: "DFASP1 S2"}
+          - {id: pha-a-disp2, title: "Dispensation II (iatrogénie, vigilances, addictologie)", where: "Officine S3"}
+          - {id: pha-a-suivi, title: "Suivi pharmaceutique et biologique des patients", ects: 4, where: "Officine S3"}
+          - {id: pha-a-compl, title: "Enseignements complémentaires : toxicologie clinique, pharmaco-génomique"}
+          - {id: pha-a-dossiers, title: "Dossiers cliniques, biologiques et thérapeutiques", ects: 4, where: "Pharmacie hospitalière - biologie médicale - recherche, S2"}
+          - {id: pha-a-exos1, title: "Exercices d'application en sciences pharmaceutiques I", ects: 4, where: "Pharmacie hospitalière - biologie médicale - recherche, S2"}
+          - {id: pha-a-exos2, title: "Exercices d'application en sciences pharmaceutiques II", ects: 6, where: "Pharmacie hospitalière - biologie médicale - recherche, S3"}
+          - {id: pha-a-connaissances, title: "Connaissances pharmaceutiques générales", ects: 6, where: "Pharmacie hospitalière - biologie médicale - recherche, S3"}
+        exams:
+          - "Certificat de synthèse pharmaceutique (art. 17) : jury pluridisciplinaire, en partie oral, mises en situation ou études de cas"
+          - "EPOS (examens pharmaceutiques objectifs et structurés), simulations, jeux de rôle, études de cas : orientation officine"
+        vocabulary_note: "Use 'dispensation', 'suivi pharmaceutique et biologique', 'pharmaco-génomique'. 'Analyse d'ordonnance' and 'ECOS' do not appear in the part of the annex read."
+
+      - id: pha-3c
+        label: "3e cycle court (réforme du 3e cycle)"
+        text: "Décret n° 2025-1399 du 29 décembre 2025 et arrêté du 31 décembre 2025"
+        source: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053341204
+        status: P   # décret number from the Ordre (S)
+        applies_from: "rentrée 2026"
+        diplomas: ["DES de pharmacie officinale", "DES de pharmacie industrielle et recherche"]
+        note: "Annexe II A (officine) et B (industrie et recherche) read in sources/. Officine : domaines de compétence, dont 'Domaine 1 : Dispenser des médicaments et autres produits de santé'; évaluation par EPOS, simulations et portfolio."
+
+      - id: pha-internat
+        label: "Concours de l'internat en pharmacie"
+        text: "Arrêté du 12 avril 2012, NOR ETSH1220318A (modifié 2015, 2019)"
+        source: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000025753008
+        status: P
+        section: "Section V - Sciences du médicament (questions 1 à 59)"
+        note: "The only stable national pharmacy programme with numbered items. Official wording read in sources/ (Legifrance PDF)."
+        items:
+          # Devenir du médicament dans l'organisme
+          - {n: 1, title: "Principales étapes : résorption, distribution, biotransformation, excrétion"}
+          - {n: 2, title: "Facteurs influençant le sort des principes actifs : facteurs physiologiques, états pathologiques, xénobiotiques associés"}
+          - {n: 3, title: "Biodisponibilité : définition, principe des méthodes d'étude et facteurs de variation"}
+          - {n: 4, title: "Principaux paramètres pharmacocinétiques : mécanismes et modalités d'action des médicaments"}
+          - {n: 5, title: "Cibles des médicaments, caractéristiques des liaisons aux récepteurs, méthodes d'études"}
+          - {n: 6, title: "Courbe effet-dose, dose efficace 50, notion de marge thérapeutique; plan d'étude des classes suivantes"}
+          - {n: 7, title: "Médicaments des affections neurologiques et neurodégénératives : épilepsie, migraines, algies faciales, maladie d'Alzheimer, maladie de Parkinson, sclérose en plaques"}
+          - {n: 8, title: "Antalgiques"}
+          - {n: 9, title: "Antipsychotiques"}
+          - {n: 10, title: "Anxiolytiques et médicaments des troubles du sommeil"}
+          - {n: 11, title: "Antidépresseurs. Normothymiques"}
+          - {n: 12, title: "Médicaments de l'insuffisance cardiaque"}
+          - {n: 13, title: "Anti-angoreux"}
+          - {n: 14, title: "Antihypertenseurs"}
+          - {n: 15, title: "Diurétiques"}
+          - {n: 16, title: "Médicaments des troubles de l'hémostase : anticoagulants, anti-agrégants plaquettaires, thrombolytiques"}
+          - {n: 17, title: "Solutés de remplissage vasculaire"}
+          - {n: 18, title: "Médicaments des troubles du rythme cardiaque"}
+          - {n: 19, title: "Antiasthmatiques et antiallergiques"}
+          - {n: 20, title: "Anti-inflammatoires"}
+          - {n: 21, title: "Médicaments de la goutte"}
+          - {n: 22, title: "Antidiabétiques : antidiabétiques oraux et insulines"}
+          - {n: 23, title: "Sulfamides antibactériens et associations"}
+          - {n: 24, title: "Lactames"}
+          - {n: 25, title: "Macrolides et apparentés"}
+          - {n: 26, title: "Cyclines"}
+          - {n: 27, title: "Aminosides"}
+          - {n: 28, title: "Glycopeptides"}
+          - {n: 29, title: "Quinolones"}
+          - {n: 30, title: "Antituberculeux"}
+          - {n: 31, title: "Antirétroviraux"}
+          - {n: 32, title: "Antiviraux actifs contre les virus des hépatites, les virus grippaux et les virus du groupe herpès"}
+          - {n: 33, title: "Antifongiques par voie générale"}
+          - {n: 34, title: "Antiprotozoaires intestinaux et anthelminthiques intestinaux"}
+          - {n: 35, title: "Antimalariques"}
+          - {n: 36, title: "Médicaments de l'ulcère gastro-duodénal"}
+          - {n: 37, title: "Antiémétiques"}
+          - {n: 38, title: "Immunosuppresseurs"}
+          - {n: 39, title: "Facteurs de croissance hématopoïétiques. Cytokines et antagonistes"}
+          - {n: 40, title: "Médicaments des dysfonctionnements thyroïdiens"}
+          - {n: 41, title: "Normolipémiants"}
+          - {n: 42, title: "Anticancéreux : classification et mécanismes d'action, principes de leur utilisation thérapeutique et traitements associés"}
+          - {n: 43, title: "Médicaments de l'ostéoporose"}
+          # Effets toxiques des médicaments
+          - {n: 44, title: "Méthodes d'évaluation de la toxicité d'un médicament"}
+          - {n: 45, title: "Toxicologie systémique : mécanismes et manifestations d'une action toxique hématologique, hépatique, rénale, cardio-vasculaire ou pulmonaire"}
+          - {n: 46, title: "Toxicologie des psychotropes : lithium, benzodiazépines, carbamates, neuroleptiques, antidépresseurs"}
+          - {n: 47, title: "Toxicologie des antalgiques : salicylés, paracétamol et morphinomimétiques"}
+          - {n: 48, title: "Médicaments cardiotoxiques : digoxine, chloroquine"}
+          - {n: 49, title: "Principes généraux des méthodes de traitement des intoxications. Antidotes"}
+          # Mise en forme et valorisation du médicament
+          - {n: 50, title: "Stérilisation et conditionnement aseptique des médicaments"}
+          - {n: 51, title: "Formes à libération conventionnelle destinées aux voies orale et parentérale"}
+          - {n: 52, title: "Formes à libération et/ou distribution modifiées destinées aux voies orale et parentérale"}
+          - {n: 53, title: "Préparations de nutrition parentérale"}
+          - {n: 54, title: "Formes destinées aux voies nasale et pulmonaire"}
+          - {n: 55, title: "Formes destinées aux voies cutanée (y compris transdermique) et oculaire"}
+          # Principes de production et d'utilisation
+          - {n: 56, title: "Médicaments dérivés du plasma : albumine, facteurs de l'hémostase et immunoglobulines"}
+          - {n: 57, title: "Vaccins : hépatite B, ROR (rubéole-oreillons-rougeole), tétanos, grippe"}
+          - {n: 58, title: "Anticorps monoclonaux"}
+          - {n: 59, title: "Cellules souches hématopoïétiques"}
+        exams:
+          - {type: QCM, n: 60, duration: "1 h 30", points: 120}
+          - {type: "Exercices d'application", n: 5, duration: "2 h", points: 200}
+          - {type: "Dossiers thérapeutiques et biologiques", n: 5, duration: "3 h", points: 300}
+
+  # ------------------------------------------------------- SCIENCES INFIRMIERES
+  - id: infirmier
+    label: "Sciences infirmières"
+    frameworks:
+      - id: ide-2026
+        label: "Diplôme d'État d'infirmier, référentiel 2026"
+        text: "Arrêté du 20 février 2026, NOR ESRS2601184A; décret n° 2026-130"
+        source: https://www.fhf.fr/sites/default/files/2026-02/Arr%C3%AAt%C3%A9%20r%C3%A9ing%C3%A9nierie%20formation%20IDE.pdf
+        status: P
+        cohorts: "Entrants à partir de septembre 2026 (art. 60)"
+        note: "No standalone pharmacology UE. No national hours or semester placement for pharmacology."
+        units:
+          - id: ide-b1
+            code: "UE B.1"
+            title: "Sciences biomédicales"
+            ects: 18
+            content: "Classes médicamenteuses par système (anticoagulants, antiagrégants, statines, diurétiques, antihypertenseurs, antiarythmiques, bronchodilatateurs, antiépileptiques, psychotropes, antalgiques, adaptation rénale, laxatifs, antiulcéreux, insulines, antidiabétiques oraux, thyroxine, antibiotiques, antiviraux, corticoïdes, immunosuppresseurs, antidépresseurs)"
+          - id: ide-b3
+            code: "UE B.3"
+            title: "Pratiques et interventions infirmières"
+            ects: 18
+            content: "Produits de santé : circuit du médicament, réglementation, pharmacovigilance, prescription médicale et infirmière, bilan et conciliation médicamenteuse, préparation et administration avec calculs de doses, transfusion, cathéters; vaccins; substituts nicotiniques et opioïdes"
+            mandatory_assessments:
+              - "Mise en oeuvre d'une prescription avec calculs de doses"
+              - "Consultation infirmière avec prescription infirmière"
+              - "Injection dans un dispositif d'accès veineux central"
+              - "Pose d'une transfusion sanguine"
+        competencies:
+          - {n: 4, title: "Prescrire des produits de santé (médicaments, dispositifs médicaux) et des examens complémentaires"}
+
+      - id: ide-2009
+        label: "Diplôme d'État d'infirmier, référentiel 2009"
+        text: "Arrêté du 31 juillet 2009, NOR SASH0918262A (abrogé au 30 juin 2030)"
+        source: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000020961044
+        cohorts: "Entrants jusqu'en 2025; en 2e et 3e année en 2026-2027"
+        units:
+          - {id: ide-211-s1, code: "UE 2.11.S1", title: "Pharmacologie et thérapeutiques", status: P, note: "Title confirmed; ECTS, hours and content not read (annex behind captcha)"}
+          - {id: ide-211-s3, code: "UE 2.11.S3", title: "Pharmacologie et thérapeutiques", status: U}
+          - {id: ide-211-s5, code: "UE 2.11.S5", title: "Pharmacologie et thérapeutiques", status: S, ects: 2, note: "30 h CM + 10 h TD; one IFSI sheet (Montpellier, 2024)"}
+
+      - id: ide-prescription
+        label: "Prescription infirmière"
+        text: "Loi n° 2025-581 du 27 juin 2025; décret n° 2025-1306 du 24 décembre 2025; arrêté du 26 juin 2026, NOR SFHH2617311A"
+        source: https://www.fhf.fr/sites/default/files/2026-06/Arr%C3%AAt%C3%A9%20du%2026%20juin%202026%20-%20liste%20des%20produits%20de%20sant%C3%A9%20et%20examens%20compl%C3%A9mentaires.pdf
+        status: P   # full text with annexes I (vaccins : déclaration à l'ordre, formation) and II (renouvellement des contraceptifs oraux, 6 mois maximum) in sources/
+        categories:
+          - "Vaccins du calendrier à partir de 11 ans, grippe, covid"
+          - "Plaies : pansements, anesthésiques locaux non injectables, antiseptiques"
+          - "Renouvellement de contraceptifs oraux, contraception d'urgence, préservatifs"
+          - "Substituts nicotiniques"
+          - "Antalgiques de palier I; adaptation posologique des antalgiques selon la prescription initiale"
+          - "Examens : INR, NFS, plaquettes, ionogramme, ECBU, glycémie; créatinine et HbA1c chez le diabétique connu"
+
+      - id: ipa
+        label: "Infirmier en pratique avancée (IPA) - formation"
+        text: "Arrêté du 18 juillet 2018 (régime des études), annexes remplacées par l'arrêté du 22 octobre 2021"
+        source: https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000044293344
+        status: P
+        codes: none   # no UE named pharmacology
+        themes:
+          - "S1 UE Clinique : bon usage du médicament, variabilité de la réponse"
+          - "S3 UE par mention : classes médicamenteuses, indications, pertinence du renouvellement"
+
+      - id: ipa-prescription
+        label: "Primo-prescription des IPA"
+        text: "Arrêté du 25 avril 2025, NOR TSSH2512327A (JO 30 avril 2025), ajoutant les annexes VI et VII à l'arrêté du 18 juillet 2018 fixant les listes; décret n° 2025-55 du 20 janvier 2025 (non lu)"
+        source: "sources/ipa-listes-arrete-2025-04-25.pdf (version initiale; check for later amendments and the outcome of the Conseil d'État challenge)"
+        status: P
+        rule: "Prescriptions non renouvelables sans concertation médicale"
+        lists:
+          - id: ipa-rx-tous
+            title: "Annexe VI - Tous les IPA"
+            medicines:
+              - "Antalgiques de palier 1"
+              - "Solutés intraveineux : NaCl 0,9 %, G5 %, G30 %"
+              - "Antidiarrhéiques (lopéramide, racécadotril); antihistaminiques H1 peu sédatifs par voie orale"
+              - "Antispasmodiques à visée digestive et pansements digestifs"
+              - "Anesthésiques locaux en gel ou crème; antiseptiques locaux; pansements médicamenteux"
+              - "Antiacides gastriques d'action locale; inhibiteurs de la pompe à protons"
+              - "Laxatifs de lest, osmotiques et lubrifiants"
+              - "Compléments nutritionnels oraux"
+              - "Antibiotiques après test rapide, sous condition de formation : fosfomycine-trométamol (cystite, femme de 16 à 65 ans sans facteur de risque), amoxicilline (angine à strepto-test positif, 10 ans ou plus)"
+              - "Kit de naloxone en urgence"
+          - id: ipa-rx-pcs
+            title: "Annexe VII, I - Pathologies chroniques stabilisées, prévention et polypathologies courantes en soins primaires"
+            sans_diagnostic_prealable:
+              - "Antihypertenseurs de première ligne (HTA de grade 1, hors bêtabloquants) : IEC, ARA2, inhibiteur calcique, diurétique thiazidique, en monothérapie"
+              - "Hypoglycémiants de première ligne dans le diabète de type 2"
+            avec_diagnostic_prealable:
+              - "Hypolipémiants de première ligne : statines, ézétimibe"
+              - "Antihypertenseurs jusqu'à trois classes associées"
+              - "Tous les antidiabétiques oraux et injectables, y compris insulines d'action intermédiaire et lente"
+              - "Bronchodilatateurs inhalés de courte et longue durée d'action, associations avec corticoïdes inhalés (hors nébulisation)"
+              - "Insuffisance cardiaque : IEC, ARA2, diurétiques épargneurs de potassium, diurétiques de l'anse, inhibiteurs de SGLT-2, antagonistes des récepteurs de l'aldostérone"
+              - "Maladie de Parkinson : agoniste dopaminergique, L-DOPA, IMAO-B en cas de suspicion de déséquilibre"
+              - "Potassium si hypokaliémie"
+          - id: ipa-rx-onco
+            title: "Annexe VII, II - Oncologie et hémato-oncologie"
+            medicines:
+              - "Antiémétiques : antagonistes D2, sétrons, anti-NK1"
+              - "Laxatifs"
+              - "Topiques émollients et hydratants"
+              - "Antalgiques de palier 2 : codéine, dihydrocodéine, tramadol"
+              - "Carboxymaltose ferrique"
+              - "Toxicités endobuccales : bétaméthasone, amphotéricine B, miconazole, morphine à 2 % ou lidocaïne en application buccale"
+              - "Antihistaminiques H1 peu sédatifs"
+          - id: ipa-rx-rein
+            title: "Annexe VII, III - Maladie rénale chronique, dialyse, transplantation rénale"
+            medicines:
+              - "Inhibiteurs calciques (HTA)"
+              - "Calcium, vitamine D, chélateur du phosphore"
+              - "Bicarbonate de sodium per os"
+              - "Chélateur du potassium, potassium per os"
+              - "Acides aminés per os"
+          - id: ipa-rx-psy
+            title: "Annexe VII, IV - Psychiatrie et santé mentale"
+            sans_diagnostic_prealable:
+              - "Correcteurs du syndrome extrapyramidal : tropatépine, bipéridène, trihexyphénidyle"
+              - "Hydroxyzine"
+            avec_diagnostic_prealable:
+              - "Syndrome anxio-dépressif peu sévère à modéré : ISRS, anxiolytique"
+              - "Mélatonine"
+              - "Baclofène, nalméfène; acamprosate, disulfirame"
+              - "Benzodiazépine : sevrage alcoolique; manifestations anxieuses sévères et invalidantes"
+              - "Anticholinergiques; thiamine"
+          - id: ipa-rx-urgences
+            title: "Annexe VII, V - Urgences"
+            medicines:
+              - "Antalgiques de palier 2 à 3"
+              - "Bromure d'ipratropium; salbutamol, terbutaline"
+              - "Corticoïdes per os ou injectables; antihistaminiques injectables"
+              - "MEOPA; méthoxyflurane"
+              - "Immunoglobulines antitétaniques"
+              - "Traitement post-exposition au VIH"
+              - "Anticoagulant à dose préventive (immobilisation)"
+              - "Oxybuprocaïne en collyre; gouttes auriculaires; éconazole; ivermectine; acétylleucine; N-acétylcystéine"
+
+  # ---------------------------------------------------------------- MAIEUTIQUE
+  - id: maieutique
+    label: "Maïeutique"
+    frameworks:
+      - id: mai-2024
+        label: "Diplôme d'État de docteur en maïeutique"
+        text: "Arrêté du 3 juillet 2024, NOR ESRS2409766A, complété par l'arrêté du 11 février 2026, NOR ESRS2535907A (2e cycle, applicable à la rentrée 2026-2027)"
+        source: https://www.fhf.fr/sites/default/files/2026-02/Arr%C3%AAt%C3%A9%20du%2011%20f%C3%A9vrier%202026%20-%202e%20cycle%20formation%20SF%20joe_20260220_0043_0041.pdf
+        status: P
+        cohorts: "Étudiants entrés en 2e année du 1er cycle après le 1er septembre 2024; cohortes antérieures : textes de 2011 et 2013 (non vérifié)"
+        units:
+          - id: mai-socle-pharmaco
+            title: "Socle fondamental (1er cycle) - Pharmacologie générale"
+            objectives:
+              - "Bases de la pharmacocinétique"
+              - "Bases de la pharmacodynamie"
+              - "Reconnaître les effets indésirables"
+              - "Reconnaître l'abus et la dépendance"
+              - "Règles de prescription et de dispensation"
+          - id: mai-socle-infectieux
+            title: "Socle fondamental (1er cycle) - Processus infectieux"
+            objectives: ["Usage des antiseptiques", "Classification et mode d'action des antibiotiques, antiviraux, antiparasitaires"]
+        competencies:
+          - {code: C11, title: "Contraception : effets indésirables et contre-indications; prescrire et renouveler (2e cycle); IVG médicamenteuse et instrumentale"}
+          - {code: C17, title: "Pharmacovigilance"}
+          - {code: "C1, C7, C10", title: "Prescrire les thérapeutiques nécessaires (2e cycle)"}
+        editorial_themes:   # NOT in the official text; our choice
+          - "Médicaments et grossesse, passage transplacentaire, tératogénicité et foetotoxicité"
+          - "Médicaments et allaitement"
+        unverified: ["Référentiel du 3e cycle (non publié en annexe)"]
+
+      - id: mai-prescription
+        label: "Droit de prescription des sages-femmes"
+        text: "Code de la santé publique, annexe 41-4 (art. D. 4151-31 à D. 4151-34), en vigueur depuis le 30 octobre 2026, modifiée par le décret n° 2026-1006 du 28 octobre 2026; vaccins : arrêté du 8 août 2023 (non lu)"
+        source: "sources/maieutique-annexe-41-4-csp.pdf (Legifrance, version en vigueur au 4 décembre 2026)"
+        status: P
+        tables:
+          - id: mai-rx-femmes
+            title: "Tableau I - Femmes"
+            primo_prescription:
+              - "Antiacides gastriques d'action locale et pansements gastro-intestinaux"
+              - "Antisécrétoires gastriques : antihistaminiques H2, inhibiteurs de la pompe à protons"
+              - "Antiseptiques locaux"
+              - "Anesthésiques locaux : lidocaïne; lidocaïne + prilocaïne (crèmes, patches)"
+              - "Anti-infectieux : bactériurie asymptomatique de la femme enceinte, cystite simple, vaginoses et vaginites, prévention des infections materno-foetales, herpès génital, vulvo-vaginites fongiques, IST à Chlamydiae trachomatis et Neisseria gonorrhoeae, Trichomonas vaginalis"
+              - "Antispasmodiques"
+              - "Antiémétiques"
+              - "Antalgiques : paracétamol, tramadol, néfopam, paracétamol + codéine, paracétamol + tramadol, nalbuphine (hospitalier, seconde intention), paracétamol + poudre d'opium (IVG médicamenteuse uniquement)"
+              - "AINS : post-partum, IVG, dysménorrhées primaires uniquement"
+              - "Contraceptifs sous toutes leurs formes et voies d'administration"
+              - "Médicaments homéopathiques"
+              - "Laxatifs"
+              - "Vitamines et sels minéraux par voie orale"
+              - "Acide folique (prévention des anomalies de fermeture du tube neural)"
+              - "Médicaments à activité trophique et protectrice par voie locale"
+              - "Médicaments de proctologie"
+              - "Solutions de perfusion : glucose, chlorure de sodium 0,9 %, gluconate de calcium 10 %, Ringer"
+              - "Ocytociques et analogues"
+              - "Oxygène"
+              - "Médicaments assurant le blocage de la lactation"
+              - "MEOPA (milieu hospitalier, formation adaptée)"
+              - "Immunoglobulines anti-D"
+              - "Produits de substitution nicotinique"
+              - "Anti-progestatifs et prostaglandines pour l'IVG médicamenteuse"
+            renouvellement: ["Nifédipine selon les protocoles en vigueur"]
+            urgence: ["Éphédrine injectable (une ampoule de 30 mg)", "Adrénaline sous-cutanée (anaphylaxie)", "Dérivés nitrés selon protocole"]
+          - id: mai-rx-nouveau-nes
+            title: "Tableau II - Nouveau-nés"
+            primo_prescription:
+              - "Antiseptiques locaux"
+              - "Lidocaïne + prilocaïne (crèmes, patches)"
+              - "Paracétamol par voie orale ou rectale"
+              - "Antifongiques locaux"
+              - "Collyres antiseptiques, antibactériens et antiviraux sans anesthésiques, corticoïdes ni vasoconstricteurs"
+              - "Oxygène"
+              - "Vitamines et sels minéraux par voie orale; vitamine K1 injectable"
+              - "Topiques à activité trophique et protectrice"
+              - "Solutions pour perfusion : glucose, chlorure de sodium 0,9 %, gluconate de calcium 10 %"
+              - "Pansements gastro-intestinaux"
+              - "Anticorps monoclonaux antiviraux : nirsevimab, clesrovimab"
+              - "Immunoglobulines anti-HBs avec le vaccin contre l'hépatite B (mère porteuse de l'antigène HBs)"
+            urgence: ["Adrénaline injectable ou intratrachéale (réanimation)", "Naloxone"]
+          - {id: mai-rx-partenaires, title: "Tableau III - Hommes partenaires", content: "Antibiotiques des IST asymptomatiques à Chlamydiae trachomatis et Neisseria gonorrhoeae; anti-infectieux oraux de Trichomonas vaginalis"}
+          - {id: mai-rx-stupefiants, title: "Tableau IV - Stupéfiants", content: "Chlorhydrate de morphine, ampoules de 10 mg, deux ampoules au plus par patiente"}
+          - {id: mai-rx-entourage, title: "Tableau V - Entourage", content: "Produits de substitution nicotinique"}
+          - {id: mai-rx-dm, title: "Tableau VI - Dispositifs médicaux", content: "Contraception (dispositifs intra-utérins, diaphragme, cape cervicale, préservatifs), tire-lait, rééducation périnéale, autosurveillance de la glycémie, pessaires, contention, pansements"}
+
+  # --------------------------------------------------------------- ODONTOLOGIE
+  - id: odontologie
+    label: "Odontologie"
+    frameworks:
+      - id: odo-dfgso
+        label: "DFGSO2-3 (1er cycle)"
+        text: "Arrêté du 22 mars 2011, NOR ESRS1106847A"
+        source: https://enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/bulletin_officiel_esr_17_28-04-11_174754.pdf
+        status: P
+        themes:
+          - {id: odo-g-douleur, title: "Douleur : physiologie, pharmacologie, séméiologie"}
+          - {id: odo-g-pharmaco, title: "Pharmacologie clinique et thérapeutique (systèmes nerveux, inflammation, endocrinien et métabolique, antimicrobiens, cardiovasculaire; iatrogénie et interactions en odontologie; bénéfice/risque; pharmacovigilance; bon usage)"}
+          - {id: odo-g-anesth, title: "Anesthésiologie (pharmacologie des anesthésiques locaux, indications, contre-indications, interactions, accidents)"}
+        skills: ["Maîtriser les prescriptions antalgiques", "Rédiger une ordonnance adaptée à partir de cas cliniques"]
+
+      - id: odo-dfaso
+        label: "DFASO1-2 (2e cycle)"
+        text: "Arrêté du 8 avril 2013, NOR ESRS1308351A"
+        source: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000027343802/
+        status: P
+        codes: none   # no standalone pharmacology UE in the second cycle
+        themes:
+          - {id: odo-a-douleur, title: "Douleur (prise en charge pharmacologique et non pharmacologique)"}
+          - {id: odo-a-sedation, title: "Sédation; anesthésie locale et locorégionale; accidents toxiques des anesthésiques locaux"}
+          - {id: odo-a-risque, title: "Risque iatrogène, déclaration de pharmacovigilance"}
+        exams: ["CSCT (art. 12) : cas cliniques, décision thérapeutique, rédaction d'une prescription; ECOS selon les facultés"]
+
+      - id: odo-references
+        label: "Recommandations de référence"
+        items:
+          - {title: "Prescription des antibiotiques en pratique bucco-dentaire", body: HAS, year: 2026, status: P, source: "https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire"}
+          - {title: "Prise en charge bucco-dentaire des patients à risque d'endocardite infectieuse", body: HAS, year: 2024, status: P}
+          - {title: "Gestion péri-opératoire des patients traités par antithrombotiques en chirurgie orale", body: SFCO, year: 2015, status: S}
+          - {title: "Ostéonécrose des mâchoires en chirurgie oromaxillofaciale et traitements médicamenteux à risque", body: SFSCMFCO, year: 2013, status: S}
+        editorial_themes:   # not named in the official annexes
+          - "Vasoconstricteurs"
+          - "Effets indésirables buccaux des médicaments (xérostomie, hypertrophie gingivale)"
+
+  # --------------------------------------------------------------- REEDUCATION
+  - id: reeducation
+    label: "Kinésithérapie et pédicurie-podologie"
+    frameworks:
+      - id: kine-2015
+        label: "Masso-kinésithérapie"
+        text: "Arrêté du 2 septembre 2015 (annexe IV)"
+        source: https://formation.chru-strasbourg.fr/wp-content/uploads/sites/2/2023/07/arrete_du_2_septembre_2015_relatif_au_diplome_detat_de_masseur-kinesitherapeute.pdf
+        status: P
+        codes: none   # no UE named pharmacology
+        units:
+          - {id: kine-ue3, code: "UE 3", title: "Sciences biomédicales (pharmacologie : introduction aux médicaments, grandes classes, voies d'administration, produits utilisés en kinésithérapie, thérapeutiques de la douleur)", ects: 12}
+          - {id: kine-ue18, code: "UE 18", title: "Approche médicale (2e cycle), items de pharmacologie", ects: 6}
+        editorial_themes:
+          - "Effets indésirables impactant la mobilité et la rééducation (hypotension orthostatique, chutes, tendinopathies, myalgies)"
+
+      - id: podo-2012
+        label: "Pédicurie-podologie"
+        text: "Arrêté du 5 juillet 2012"
+        source: https://smpm.univ-amu.fr/sites/default/files/ressources_docs/unites-enseignement-pedicure-podologie-semestre-2.pdf
+        status: S   # university course tables only
+        units:
+          - {id: podo-115, code: "UE 1.15", title: "Pharmacologie et thérapeutiques 1", ects: 1}
+          - {id: podo-116, code: "UE 1.16", title: "Pharmacologie et thérapeutiques 2", ects: 1}
+        note: "Annexes (units) published separately in the Bulletin officiel Santé 2012/06: not read."
+
+      - id: podo-prescription
+        label: "Prescription des pédicures-podologues"
+        text: "Arrêté du 30 juillet 2008, NOR SJSH0815179A (en vigueur, inchangé depuis le 3 août 2008); CSP art. R. 4322-1"
+        source: "sources/podo-prescription-arrete-2008-07-30.pdf"
+        status: P
+        topiques:
+          - antiseptiques
+          - antifongiques
+          - hémostatiques
+          - anesthésiques
+          - kératolytiques et verrucides
+          - "produits à visée adoucissante, asséchante, calmante, cicatrisante ou révulsive"
+          - "anti-inflammatoires locaux pour l'hallux valgus et les ongles incarnés"
+        exclusion: "Spécialités renfermant des substances vénéneuses, sauf celles de l'article R. 5132-66"
+        pansements: "Compresses, sparadrap, systèmes de maintien; renouvellement chez le patient diabétique : hydrocolloïdes, charbon actif, vaselinés, hydrofibre, hydrogel, alginate de calcium"

@@ -1,0 +1,30 @@
+---
+import { LEVEL_LABELS, REVIEW_LABELS } from '../../config';
+import Base from '../../layouts/Base.astro';
+import { visibleLessons } from '../../lib/lessons';
+
+const lessons = await visibleLessons();
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Leçons">
+  <h1>Leçons</h1>
+  {
+    lessons.length === 0 ? (
+      <p class="lede">Aucune leçon n'est encore publiée. Les premières sont en cours de relecture.</p>
+    ) : (
+      <ul class="cards">
+        {lessons.map(({ slug, entry }) => (
+          <li>
+            <a href={`${base}lecons/${slug}/`}>{entry.data.title}</a>
+            <div class="meta">{LEVEL_LABELS[entry.data.level]}</div>
+            <p>{entry.data.summary}</p>
+            <span class={`badge ${entry.data.review.status === 'drafted' ? 'warn' : ''}`}>
+              {REVIEW_LABELS[entry.data.review.status]}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Base>

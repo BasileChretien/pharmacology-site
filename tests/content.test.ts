@@ -1,0 +1,60 @@
+// Integrity of the lesson files on disk: schema, curriculum references, sources.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { collectIds, loadCurriculum, unknownRefs } from '../src/lib/curriculum';
+import { publishProblems } from '../src/lib/review';
+import { cardsFileSchema, lessonSchema, questionsFileSchema } from '../src/lib/schemas';
+
+const LESSONS_DIR = join(process.cwd(), 'content', 'lessons');
+const ids = collectIds(loadCurriculum());
+const trackIds = new Set(loadCurriculum().tracks.map((t) => t.id));
+
+function frontmatter(file: string): unknown {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(file, 'utf8'));
+  if (!match) throw new Error(`No frontmatter in ${file}`);
+  return parse(match[1]);
+}
+
+function readYaml(file: string): unknown {
+  return existsSync(file) ? parse(readFileSync(file, 'utf8')) : undefined;
+}
+
+const slugs = readdirSync(LESSONS_DIR, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name);
+
+describe('lesson files', () => {
+  it('finds at least one lesson', () => {
+    expect(slugs.length).toBeGreaterThan(0);
+  });
+
+  describe.each(slugs)('%s', (slug) => {
+    const dir = join(LESSONS_DIR, slug);
+    const lesson = lessonSchema.parse(frontmatter(join(dir, 'index.mdx')));
+    const cards = cardsFileSchema.parse(readYaml(join(dir, 'cards.yaml')) ?? { cards: [] }).cards;
+    const questions = questionsFileSchema.parse(
+      readYaml(join(dir, 'questions.yaml')) ?? { questions: [] },
+    ).questions;
+
+    it('references only ids that exist in the curriculum map', () => {
+      expect(unknownRefs(lesson.curriculum, ids)).toEqual([]);
+    });
+
+    it('uses only known tracks', () => {
+      const used = [lesson, ...cards, ...questions].flatMap((x) => x.tracks);
+      expect(used.filter((t) => t !== 'all' && !trackIds.has(t))).toEqual([]);
+    });
+
+    it('has unique card and question ids', () => {
+      const all = [...cards, ...questions].map((x) => x.id);
+      expect(new Set(all).size).toBe(all.length);
+    });
+
+    it('is fully sourced once it is marked as checked', () => {
+      if (lesson.review.status === 'drafted') return;
+      expect(publishProblems(lesson, [...cards, ...questions])).toEqual([]);
+    });
+  });
+});

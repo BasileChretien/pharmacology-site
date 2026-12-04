@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadCurriculum } from '../../lib/curriculum';
+import { lessonsFor, visibleLessons } from '../../lib/lessons';
+
+const tracks = loadCurriculum().tracks;
+const lessons = await visibleLessons();
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Par filière">
+  <h1>Par filière</h1>
+  <p class="lede">
+    Chaque filière est présentée selon ses textes officiels : items, unités d'enseignement ou
+    thèmes, avec les leçons disponibles.
+  </p>
+  <ul class="cards">
+    {
+      tracks.map((t) => (
+        <li>
+          <a href={`${base}etudiants/${t.id}/`}>{t.label}</a>
+          <div class="meta">
+            {t.frameworks.length} référentiels · {lessonsFor(lessons, t.id).length} leçons
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

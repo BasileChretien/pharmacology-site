@@ -1,0 +1,47 @@
+---
+// Lets the reader choose a track; blocks written for other tracks are hidden.
+// The choice is kept in the browser only.
+import { TRACK_STORAGE_KEY } from '../config';
+import { loadCurriculum } from '../lib/curriculum';
+
+const tracks = loadCurriculum().tracks;
+---
+
+<div class="picker">
+  <label for="filiere">Ma filière</label>
+  <select id="filiere" data-storage-key={TRACK_STORAGE_KEY}>
+    <option value="">Toutes les filières</option>
+    {tracks.map((t) => <option value={t.id}>{t.label}</option>)}
+  </select>
+</div>
+
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#filiere');
+
+  function apply(track: string): void {
+    for (const bloc of document.querySelectorAll<HTMLElement>('section.bloc')) {
+      const tracks = (bloc.dataset.filieres ?? '').split(' ');
+      bloc.hidden = track !== '' && !tracks.includes('all') && !tracks.includes(track);
+    }
+  }
+
+  if (select) {
+    const key = select.dataset.storageKey ?? 'filiere';
+    let saved = '';
+    try {
+      saved = localStorage.getItem(key) ?? '';
+    } catch {
+      // Storage can be blocked; the picker then works for this page only.
+    }
+    select.value = saved;
+    apply(select.value);
+    select.addEventListener('change', () => {
+      apply(select.value);
+      try {
+        localStorage.setItem(key, select.value);
+      } catch {
+        // Same as above: nothing to save to.
+      }
+    });
+  }
+</script>

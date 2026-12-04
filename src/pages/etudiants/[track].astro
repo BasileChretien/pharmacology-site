@@ -1,0 +1,78 @@
+---
+import { STATUS_LABELS } from '../../config';
+import Base from '../../layouts/Base.astro';
+import { frameworkEntries, loadCurriculum, type Track } from '../../lib/curriculum';
+import { lessonsFor, visibleLessons } from '../../lib/lessons';
+
+export function getStaticPaths() {
+  return loadCurriculum().tracks.map((track) => ({ params: { track: track.id }, props: { track } }));
+}
+
+interface Props {
+  track: Track;
+}
+
+const { track } = Astro.props;
+const lessons = lessonsFor(await visibleLessons(), track.id);
+const base = import.meta.env.BASE_URL;
+const covering = (id: string) => lessons.filter((l) => l.entry.data.curriculum.includes(id));
+---
+
+<Base title={track.label}>
+  <p class="meta"><a href={`${base}etudiants/`}>Par filière</a></p>
+  <h1>{track.label}</h1>
+  <p class="lede">Programme officiel et leçons disponibles.</p>
+
+  {
+    track.frameworks.map((fw) => {
+      const entries = frameworkEntries(fw);
+      return (
+        <section>
+          <h2>{fw.label}</h2>
+          <p class="meta">
+            {fw.text}
+            {fw.status && (
+              <>
+                {' '}
+                <span class={`badge ${fw.status === 'P' ? '' : 'warn'}`}>{STATUS_LABELS[fw.status]}</span>
+              </>
+            )}
+          </p>
+          {fw.cohorts && <p class="meta">Promotions concernées : {fw.cohorts}</p>}
+          {entries.length > 0 && (
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Code</th>
+                  <th scope="col">Intitulé</th>
+                  <th scope="col">Leçons</th>
+                </tr>
+              </thead>
+              <tbody>
+                {entries.map((e) => (
+                  <tr>
+                    <td class="code">{e.code ?? ''}</td>
+                    <td>{e.title}</td>
+                    <td>
+                      {covering(e.id).length === 0 ? (
+                        <span class="meta">À venir</span>
+                      ) : (
+                        <ul class="plain">
+                          {covering(e.id).map((l) => (
+                            <li>
+                              <a href={`${base}lecons/${l.slug}/`}>{l.entry.data.title}</a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
+      );
+    })
+  }
+</Base>

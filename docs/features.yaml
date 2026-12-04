@@ -1,0 +1,82 @@
+# Everything the site is meant to do, one entry per promise to the user.
+# The picture docs/features.svg is drawn from this file: npm run features
+# status: works | partial | planned. A "works" entry names at least one test.
+features:
+  - id: curriculum-map
+    says: "Each health track is shown with its official programme: items, units or themes, with the legal text and how well it was verified."
+    stage: Trouver
+    status: works
+    routes: ["/etudiants/", "/etudiants/[track]/"]
+    files: [curriculum/curriculum.yaml, src/lib/curriculum.ts]
+    tests: [tests/curriculum.test.ts]
+    limits: "Entries with status S or U are shown with a warning badge, not hidden."
+
+  - id: home
+    says: "The home page lets a student pick their track."
+    stage: Trouver
+    status: partial
+    routes: ["/"]
+    limits: "No search and no topic index yet."
+
+  - id: lesson-format
+    says: "A lesson is written once, with a shared core and parts for specific tracks, formulas, review cards and practice questions."
+    stage: Apprendre
+    status: works
+    routes: ["/lecons/", "/lecons/[slug]/"]
+    files: [src/lib/schemas.ts, src/content.config.ts, src/components/Bloc.astro]
+    tests: [tests/content.test.ts]
+    limits: "Cards and questions are stored and counted but not yet playable."
+
+  - id: track-view
+    says: "A reader chooses their track once and each lesson hides the parts written for other tracks."
+    stage: Apprendre
+    status: partial
+    files: [src/components/TrackPicker.astro]
+    limits: "Works in the browser only; no automated test yet."
+
+  - id: publish-gate
+    says: "A lesson is published only after a named person has checked it and every card and question cites a source."
+    stage: Publier
+    status: works
+    files: [src/lib/review.ts, src/lib/lessons.ts]
+    tests: [tests/review.test.ts, tests/content.test.ts]
+
+  - id: pk-sandbox
+    says: "A student predicts, then moves sliders for clearance, volume and dose, and sees the concentration curve change."
+    stage: Apprendre
+    status: planned
+
+  - id: micro-checks
+    says: "Short checks inside a lesson: find the one dangerous pair on a prescription, or do one dose calculation."
+    stage: Apprendre
+    status: planned
+
+  - id: spaced-repetition
+    says: "Review cards come back at growing intervals, in a guided path or in free revision."
+    stage: Réviser
+    status: planned
+
+  - id: exam-date-mode
+    says: "A student ticks the topics of their own exam and its date, and gets a revision schedule that peaks on that day."
+    stage: Réviser
+    status: planned
+
+  - id: shared-parcours
+    says: "A class representative or a teacher saves a selection of lessons as a link for a whole year group."
+    stage: Réviser
+    status: planned
+
+  - id: exam-simulators
+    says: "Practice in each track's exam format: dose calculations, progressive cases, dispensing cases, timed stations."
+    stage: S'évaluer
+    status: planned
+
+  - id: moodle-export
+    says: "A teacher downloads a lesson as a Moodle question bank or a SCORM 1.2 package that reports scores."
+    stage: Enseigner
+    status: planned
+
+  - id: account-sync
+    says: "An optional account keeps progress in step between phone and laptop, with export and deletion."
+    stage: Réviser
+    status: planned

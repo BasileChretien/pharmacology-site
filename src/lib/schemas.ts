@@ -1,0 +1,82 @@
+// Shapes of the authored files. Used by Astro's content collections and by the tests.
+import { z } from 'astro/zod';
+
+const tracks = z.array(z.string().min(1)).min(1).default(['all']);
+
+const reviewCheck = z.object({
+  name: z.string().min(1),
+  date: z.coerce.date(),
+});
+
+const source = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  publisher: z.string().optional(),
+  url: z.url().optional(),
+  accessed: z.coerce.date().optional(),
+});
+
+export const lessonSchema = z.object({
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  level: z.enum(['cycle-1', 'cycle-2']),
+  tracks,
+  /** Ids from curriculum/curriculum.yaml, e.g. "core-pk" or "med-r2c:330". */
+  curriculum: z.array(z.string().min(1)).min(1),
+  review: z.object({
+    status: z.enum(['drafted', 'author-checked', 'peer-checked']),
+    author_checked: reviewCheck.optional(),
+    peer_checked: reviewCheck.optional(),
+  }),
+  sources: z.array(source).default([]),
+  updated: z.coerce.date(),
+});
+
+export const cardSchema = z.object({
+  id: z.string().min(1),
+  /** 1 fundamentals, 2 classes and prototypes, 3 clinical traps and populations. */
+  tier: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  tracks,
+  front: z.string().min(1),
+  back: z.string().min(1),
+  /** Ids of the lesson's sources. */
+  sources: z.array(z.string().min(1)).default([]),
+});
+
+const option = z.object({ text: z.string().min(1), correct: z.boolean().default(false) });
+
+export const questionSchema = z
+  .object({
+    id: z.string().min(1),
+    type: z.enum(['qru', 'qrm', 'qroc', 'calcul']),
+    tracks,
+    stem: z.string().min(1),
+    options: z.array(option).optional(),
+    /** Expected answer for "qroc" and "calcul". */
+    answer: z.string().optional(),
+    explanation: z.string().min(1),
+    sources: z.array(z.string().min(1)).default([]),
+  })
+  .superRefine((q, ctx) => {
+    const choice = q.type === 'qru' || q.type === 'qrm';
+    const correct = (q.options ?? []).filter((o) => o.correct).length;
+    if (choice && (q.options?.length ?? 0) < 2) {
+      ctx.addIssue({ code: 'custom', message: `${q.id}: a choice question needs options.` });
+    }
+    if (q.type === 'qru' && correct !== 1) {
+      ctx.addIssue({ code: 'custom', message: `${q.id}: a QRU has exactly one correct option.` });
+    }
+    if (q.type === 'qrm' && correct < 1) {
+      ctx.addIssue({ code: 'custom', message: `${q.id}: a QRM has at least one correct option.` });
+    }
+    if (!choice && !q.answer) {
+      ctx.addIssue({ code: 'custom', message: `${q.id}: this question type needs an answer.` });
+    }
+  });
+
+export const cardsFileSchema = z.object({ cards: z.array(cardSchema).default([]) });
+export const questionsFileSchema = z.object({ questions: z.array(questionSchema).default([]) });
+
+export type Lesson = z.infer<typeof lessonSchema>;
+export type Card = z.infer<typeof cardSchema>;
+export type Question = z.infer<typeof questionSchema>;
