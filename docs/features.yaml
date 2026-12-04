@@ -42,14 +42,19 @@ features:
     tests: [tests/review.test.ts, tests/content.test.ts]
 
   - id: pk-sandbox
-    says: "A student predicts, then moves sliders for clearance, volume and dose, and sees the concentration curve change."
+    says: "A student predicts, then moves sliders for clearance, volume and dose, and sees the concentration curve of a fictitious drug change."
     stage: Apprendre
-    status: planned
+    status: works
+    files: [src/lib/pk.ts, src/lib/sandbox.ts, src/lib/sandbox-dom.ts, src/components/BacASable.astro]
+    tests: [tests/pk.test.ts, tests/sandbox.test.ts]
+    limits: "One-compartment model, intravenous route only. The page wiring has no automated test."
 
   - id: micro-checks
-    says: "Short checks inside a lesson: find the one dangerous pair on a prescription, or do one dose calculation."
+    says: "Short checks inside a lesson: one question with immediate feedback."
     stage: Apprendre
-    status: planned
+    status: partial
+    files: [src/components/Verif.astro]
+    limits: "Single-choice questions only; the prescription trap and the dose-calculation check are not built. No automated test."
 
   - id: spaced-repetition
     says: "Review cards come back at growing intervals, in a guided path or in free revision."

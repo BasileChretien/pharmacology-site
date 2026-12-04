@@ -1,0 +1,128 @@
+# All numbers describe a fictitious drug given intravenously.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-cl-definition
+    type: qru
+    tracks: [all]
+    stem: "Quelle proposition définit la clairance d'un médicament ?"
+    options:
+      - { text: "Le volume de plasma totalement épuré du médicament par unité de temps", correct: true }
+      - { text: "Le temps nécessaire pour que la concentration plasmatique diminue de moitié" }
+      - { text: "Le rapport entre la quantité présente dans l'organisme et la concentration plasmatique" }
+      - { text: "La fraction de la dose qui atteint la circulation générale" }
+    explanation: "La clairance est un débit d'épuration. Les autres propositions définissent la demi-vie, le volume de distribution et la biodisponibilité."
+    sources: [cnpm-parametres, sp-clearance]
+
+  - id: q-vd-calcul
+    type: calcul
+    tracks: [all]
+    stem: "On injecte 300 mg par voie intraveineuse. La concentration plasmatique initiale est de 6 mg/L. Quel est le volume de distribution, en litres ?"
+    answer: "50"
+    explanation: "Volume de distribution = quantité / concentration = 300 / 6 = 50 L."
+    sources: [sp-vd]
+
+  - id: q-t12-calcul
+    type: calcul
+    tracks: [all]
+    stem: "Volume de distribution : 40 L. Clairance : 4 L/h. Quelle est la demi-vie, en heures, arrondie à une décimale ?"
+    answer: "6,9"
+    explanation: "Demi-vie = 0,693 × Vd / Cl = 0,693 × 40 / 4 = 6,9 h."
+    sources: [cnpm-parametres, sp-half-life]
+
+  - id: q-t12-fraction
+    type: qru
+    tracks: [all]
+    stem: "Quelle fraction d'une dose est éliminée au bout de trois demi-vies ?"
+    options:
+      - { text: "50 %" }
+      - { text: "75 %" }
+      - { text: "87,5 %", correct: true }
+      - { text: "100 %" }
+    explanation: "À chaque demi-vie, la moitié de ce qui reste est éliminée : 50 %, puis 75 %, puis 87,5 %."
+    sources: [cnpm-parametres]
+
+  - id: q-equilibre-delai
+    type: qru
+    tracks: [all]
+    stem: "Un médicament a une demi-vie de 12 heures. On débute des administrations répétées. Vers quel moment l'état d'équilibre est-il atteint ?"
+    options:
+      - { text: "12 heures" }
+      - { text: "24 heures" }
+      - { text: "60 heures", correct: true }
+      - { text: "Cela dépend de la dose" }
+    explanation: "L'équilibre est atteint au bout d'environ cinq demi-vies, soit 5 × 12 = 60 heures."
+    sources: [cnpm-parametres, cnpm-posologie, sp-steady-state]
+
+  - id: q-perfusion-css
+    type: calcul
+    tracks: [all]
+    stem: "Perfusion continue à 20 mg/h. Clairance : 4 L/h. Quelle est la concentration à l'équilibre, en mg/L ?"
+    answer: "5"
+    explanation: "Concentration à l'équilibre = débit de perfusion / clairance = 20 / 4 = 5 mg/L."
+    sources: [cnpm-posologie]
+
+  - id: q-dose-charge
+    type: calcul
+    tracks: [all]
+    stem: "Volume de distribution : 40 L. Concentration visée : 5 mg/L. Quelle dose de charge intraveineuse, en mg ?"
+    answer: "200"
+    explanation: "Dose de charge = volume de distribution × concentration visée = 40 × 5 = 200 mg."
+    sources: [cnpm-posologie, sp-vd]
+
+  - id: q-cl-divisee
+    type: qrm
+    tracks: [all]
+    stem: "La clairance d'un médicament est divisée par deux. Le volume de distribution et la posologie ne changent pas. Quelles propositions sont exactes ?"
+    options:
+      - { text: "La concentration moyenne à l'équilibre double", correct: true }
+      - { text: "La demi-vie double", correct: true }
+      - { text: "La dose de charge nécessaire pour une même concentration visée double" }
+      - { text: "Le délai pour atteindre l'équilibre ne change pas" }
+    explanation: "La concentration à l'équilibre est inversement liée à la clairance, et la demi-vie lui est inversement proportionnelle : toutes deux doublent, et l'équilibre est atteint plus tard. La dose de charge dépend du volume de distribution, qui n'a pas changé."
+    sources: [cnpm-parametres, cnpm-posologie, sp-clearance]
+
+  - id: q-ir-formule
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Selon la Haute Autorité de santé, sur quelle estimation de la fonction rénale s'appuie l'adaptation des posologies ?"
+    options:
+      - { text: "La créatininémie seule" }
+      - { text: "La formule de Cockcroft-Gault" }
+      - { text: "Le débit de filtration glomérulaire estimé par la formule CKD-EPI", correct: true }
+      - { text: "La diurèse des 24 heures" }
+    explanation: "La HAS demande d'adapter les posologies à partir du débit de filtration glomérulaire estimé par CKD-EPI et de ne plus utiliser la formule de Cockcroft-Gault."
+    sources: [has-mrc-fiche]
+
+  - id: q-residuelle
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "À quel moment réalise-t-on le prélèvement d'une concentration résiduelle ?"
+    options:
+      - { text: "Juste après l'administration" }
+      - { text: "À mi-chemin entre deux administrations" }
+      - { text: "Juste avant une nouvelle administration, à l'état d'équilibre", correct: true }
+      - { text: "À n'importe quel moment de la journée" }
+    explanation: "La concentration résiduelle se mesure juste avant une nouvelle administration, et un dosage s'interprète à l'état d'équilibre."
+    sources: [cnpm-dosage]
+
+  - id: q-grossesse
+    type: qru
+    tracks: [maieutique]
+    stem: "Pendant la grossesse, que devient la demi-vie d'un médicament éliminé par le rein ?"
+    options:
+      - { text: "Elle s'allonge, car le volume sanguin augmente" }
+      - { text: "Elle raccourcit, car le débit de filtration glomérulaire augmente", correct: true }
+      - { text: "Elle ne change pas" }
+    explanation: "Le débit de filtration glomérulaire augmente de 50 % dès 14 semaines : l'élimination rénale augmente et la demi-vie de ces médicaments raccourcit."
+    sources: [costantine-2014]
+
+  - id: q-odonto
+    type: qru
+    tracks: [odontologie]
+    stem: "Un patient insuffisant rénal doit recevoir une antibioprophylaxie pré-opératoire en une prise. Que recommande la HAS ?"
+    options:
+      - { text: "Réduire la dose de moitié" }
+      - { text: "Ne pas adapter la posologie", correct: true }
+      - { text: "Renoncer à l'antibioprophylaxie" }
+    explanation: "Les antibioprophylaxies pré-opératoires en une prise ne nécessitent pas d'adaptation posologique ; les antibioprophylaxies prolongées post-opératoires sont à adapter au débit de filtration glomérulaire."
+    sources: [has-atb-dentaire]

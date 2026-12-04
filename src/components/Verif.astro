@@ -1,0 +1,64 @@
+---
+// A short check inside a lesson: one question, immediate feedback.
+// In MDX: <Verif question="..." options={['a', 'b']} correct={0} explication="..." />
+interface Props {
+  question: string;
+  options: string[];
+  /** Index of the correct option. */
+  correct: number;
+  explication: string;
+}
+
+const { question, options, correct, explication } = Astro.props;
+if (correct < 0 || correct >= options.length) {
+  throw new Error(`Verif "${question}": "correct" must be the index of one of the options.`);
+}
+---
+
+<section class="verif" data-correct={correct}>
+  <p class="bloc-label">Vérification</p>
+  <fieldset>
+    <legend>{question}</legend>
+    <div class="choices">
+      {
+        options.map((option, i) => (
+          <button type="button" data-index={i}>
+            {option}
+          </button>
+        ))
+      }
+    </div>
+  </fieldset>
+  <div class="feedback" aria-live="polite" hidden>
+    <p class="verdict"></p>
+    <p>{explication}</p>
+  </div>
+</section>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('section.verif')) {
+    const correct = Number(box.dataset.correct);
+    const buttons = [...box.querySelectorAll<HTMLButtonElement>('button[data-index]')];
+    const feedback = box.querySelector<HTMLElement>('.feedback');
+    const verdict = box.querySelector<HTMLElement>('.verdict');
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const chosen = Number(button.dataset.index);
+        for (const b of buttons) {
+          const index = Number(b.dataset.index);
+          b.disabled = true;
+          b.classList.toggle('is-correct', index === correct);
+          b.classList.toggle('is-wrong', index === chosen && chosen !== correct);
+        }
+        if (verdict) {
+          verdict.textContent =
+            chosen === correct
+              ? 'Exact.'
+              : `Pas tout à fait. La bonne réponse : ${buttons[correct]?.textContent?.trim() ?? ''}`;
+        }
+        if (feedback) feedback.hidden = false;
+      });
+    }
+  }
+</script>

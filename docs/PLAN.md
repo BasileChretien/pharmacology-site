@@ -209,6 +209,9 @@ Lo 2018 (doi:10.1186/s12909-018-1144-z), Trumble 2024
 
 Source rules:
 
+- Renal dose adjustment is taught from the CKD-EPI estimate: the HAS (2021,
+  updated 2023) says to stop using Cockcroft-Gault for this. A Cockcroft-Gault
+  calculator is therefore not built as a default tool.
 - Interactions cite the product characteristics summaries. The ANSM
   interactions thesaurus stopped at September 2023 and goes offline in June 2027.
 - HAS content and the public medicines database are reusable with attribution.

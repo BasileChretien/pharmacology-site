@@ -235,3 +235,217 @@ select {
   overflow-x: auto;
   padding-block: 0.25rem;
 }
+
+/* In-lesson checks and the sandbox */
+section.verif,
+section.bac {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 0.25rem 1rem 1rem;
+  margin: 1.75rem 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+}
+
+section.bac {
+  max-width: none;
+}
+
+section.verif .bloc-label,
+section.bac .bloc-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin: 0.6rem 0 0.4rem;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 0.6rem;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+button.is-chosen {
+  border-color: var(--ink);
+  border-width: 2px;
+  opacity: 1;
+}
+
+button.is-correct {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  opacity: 1;
+}
+
+button.is-correct::after {
+  content: ' ✓';
+}
+
+button.is-wrong {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+  opacity: 1;
+}
+
+button.is-wrong::after {
+  content: ' ✗';
+}
+
+.feedback {
+  margin-top: 0.8rem;
+  padding: 0.1rem 0.9rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.feedback .verdict {
+  font-weight: 600;
+}
+
+section.bac .body {
+  margin-top: 1rem;
+}
+
+section.bac .body[inert] {
+  opacity: 0.45;
+}
+
+section.bac .consigne {
+  font-weight: 600;
+}
+
+section.bac figure {
+  margin: 0.5rem 0;
+}
+
+section.bac svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+section.bac svg text {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+section.bac .grid line {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+section.bac .zone {
+  fill: var(--accent-soft);
+}
+
+section.bac .curve {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+section.bac .reference {
+  stroke: #9aa3a8;
+  stroke-width: 1.5;
+}
+
+section.bac .average {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+
+section.bac figcaption {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+dl.readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.5rem 1rem;
+  margin: 1rem 0;
+}
+
+dl.readouts dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+dl.readouts dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.8rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.controls label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.controls label.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.controls output {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.controls .reset {
+  align-self: end;
+  justify-self: start;
+}

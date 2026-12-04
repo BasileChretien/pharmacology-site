@@ -1,0 +1,116 @@
+---
+// Concentration-time sandbox for a fictitious drug: predict, then manipulate, then explain.
+// The sliders stay locked until the reader has committed to a prediction.
+// In MDX: <BacASable question="..." options={['a', 'b', 'c']} correct={1} explication="..." />
+import { TARGET_ZONE } from '../lib/sandbox';
+
+interface Props {
+  question: string;
+  options: string[];
+  /** Index of the correct prediction. */
+  correct: number;
+  /** What to try with the sliders once they are unlocked. */
+  consigne: string;
+  explication: string;
+}
+
+const { question, options, correct, consigne, explication } = Astro.props;
+if (correct < 0 || correct >= options.length) {
+  throw new Error(`BacASable "${question}": "correct" must be the index of one of the options.`);
+}
+const uid = `bac-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section class="bac" data-correct={correct}>
+  <p class="bloc-label">Bac à sable · médicament fictif, voie intraveineuse</p>
+
+  <fieldset class="predict">
+    <legend>Avant de toucher aux curseurs : {question}</legend>
+    <div class="choices">
+      {
+        options.map((option, i) => (
+          <button type="button" data-index={i}>
+            {option}
+          </button>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div class="body" inert>
+    <p class="consigne" hidden>{consigne}</p>
+
+    <figure>
+      <svg viewBox="0 0 640 300" role="img" aria-labelledby={`${uid}-title`}>
+        <title id={`${uid}-title`}>Concentration plasmatique en fonction du temps</title>
+        <g class="grid"></g>
+        <rect class="zone"></rect>
+        <path class="reference" fill="none"></path>
+        <path class="curve" fill="none"></path>
+        <line class="average"></line>
+        <g class="axes"></g>
+      </svg>
+      <figcaption>
+        Trait plein : réglages actuels. Trait gris : réglages de départ. Bande : zone cible
+        fictive, de {TARGET_ZONE.min} à {TARGET_ZONE.max} mg/L. Pointillés : concentration moyenne à
+        l'équilibre.
+      </figcaption>
+    </figure>
+
+    <dl class="readouts" aria-live="polite">
+      <div><dt>Demi-vie</dt><dd data-out="halfLife"></dd></div>
+      <div><dt>Concentration moyenne à l'équilibre</dt><dd data-out="average"></dd></div>
+      <div><dt>Pic et résiduelle à l'équilibre</dt><dd data-out="swing"></dd></div>
+      <div><dt>Équilibre atteint vers (5 demi-vies)</dt><dd data-out="plateau"></dd></div>
+    </dl>
+
+    <div class="controls">
+      <label>
+        <span>Clairance <output data-for="cl"></output></span>
+        <input type="range" name="cl" min="0.5" max="10" step="0.5" />
+      </label>
+      <label>
+        <span>Volume de distribution <output data-for="vd"></output></span>
+        <input type="range" name="vd" min="10" max="200" step="5" />
+      </label>
+      <label>
+        <span>Dose <output data-for="dose"></output></span>
+        <input type="range" name="dose" min="25" max="400" step="25" />
+      </label>
+      <label>
+        <span>Intervalle entre deux doses</span>
+        <select name="interval">
+          <option value="4">4 h</option>
+          <option value="6">6 h</option>
+          <option value="8">8 h</option>
+          <option value="12">12 h</option>
+          <option value="24">24 h</option>
+        </select>
+      </label>
+      <label>
+        <span>Mode d'administration</span>
+        <select name="mode">
+          <option value="bolus">Injections répétées</option>
+          <option value="infusion">Perfusion continue (même quantité par heure)</option>
+        </select>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="loading" />
+        <span>Dose de charge (volume de distribution × concentration moyenne visée)</span>
+      </label>
+      <button type="button" class="reset">Revenir aux réglages de départ</button>
+    </div>
+
+    <button type="button" class="reveal">J'ai essayé : voir l'explication</button>
+    <div class="feedback" aria-live="polite" hidden>
+      <p class="verdict"></p>
+      <p>{explication}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountSandboxes } from '../lib/sandbox-dom';
+
+  mountSandboxes(document);
+</script>

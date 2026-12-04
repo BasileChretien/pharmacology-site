@@ -1,0 +1,294 @@
+---
+title: "Clairance, volume de distribution et demi-vie"
+summary: "Trois paramètres suffisent pour prévoir le niveau des concentrations, le temps nécessaire pour l'atteindre et le temps nécessaire pour éliminer un médicament."
+level: cycle-1
+tracks: [all]
+curriculum:
+  - core-pk
+  - core-variabilite
+  - med-g-bases
+  - pha-g-scpharma
+  - pha-internat:2
+  - pha-internat:4
+  - ide-b1
+  - mai-socle-pharmaco
+  - odo-g-pharmaco
+  - kine-ue3
+review:
+  status: drafted
+sources:
+  - id: cnpm-parametres
+    title: "Paramètres pharmacocinétiques"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (mise à jour du 20 mai 2026)"
+    url: "https://pharmacomedicale.org/pharmacologie/pharmacocinetique/38-parametres-pharmacocinetiques"
+    accessed: 2026-12-04
+  - id: cnpm-posologie
+    title: "Choix raisonné d'une posologie (dose de charge, d'entretien)"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (mise à jour du 20 mai 2026)"
+    url: "https://pharmacomedicale.org/pharmacologie/pharmacocinetique/40-choix-raisonne-d-une-posologie-dose-de-charge-d-entretien"
+    accessed: 2026-12-04
+  - id: cnpm-dosage
+    title: "Conditions de l'utilité et de la validité d'un dosage"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (mise à jour du 5 juin 2025)"
+    url: "https://pharmacomedicale.org/pharmacologie/dosage-des-medicaments-suivi-therapeutique-pharmacologique/42-conditions-de-l-utilite-et-de-la-validite-d-un-dosage"
+    accessed: 2026-12-04
+  - id: cnpm-variabilites
+    title: "Variabilités pharmacocinétiques"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (mise à jour du 5 juin 2025)"
+    url: "https://pharmacomedicale.org/pharmacologie/les-sources-de-variabilite-de-la-reponse-au-medicament/45-variabilites-pharmacocinetiques"
+    accessed: 2026-12-04
+  - id: sp-pharmacokinetics
+    title: "Pharmacokinetics"
+    publisher: "Grogan S, Warner D, Preuss CV. StatPearls, NCBI Bookshelf NBK557744 (mise à jour du 10 novembre 2026)"
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK557744/"
+    accessed: 2026-12-04
+  - id: sp-vd
+    title: "Clinical Significance of Volume of Distribution in Pharmacotherapy"
+    publisher: "Bisht S, Chauhan V, Patel P. StatPearls, NCBI Bookshelf NBK545280 (mise à jour du 22 octobre 2026)"
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK545280/"
+    accessed: 2026-12-04
+  - id: sp-clearance
+    title: "Drug Clearance"
+    publisher: "Horde GW, Gupta V. StatPearls, NCBI Bookshelf NBK557758 (mise à jour du 20 juin 2023)"
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK557758/"
+    accessed: 2026-12-04
+  - id: sp-half-life
+    title: "Elimination Half-Life of Drugs"
+    publisher: "Hallare J, Gerriets V. StatPearls, NCBI Bookshelf NBK554498 (mise à jour du 3 mai 2025)"
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK554498/"
+    accessed: 2026-12-04
+  - id: sp-steady-state
+    title: "Steady State Concentration"
+    publisher: "Wadhwa RR, Cascella M. StatPearls, NCBI Bookshelf NBK553132 (mise à jour du 6 mars 2023)"
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK553132/"
+    accessed: 2026-12-04
+  - id: has-mrc-fiche
+    title: "Maladie rénale chronique de l'adulte : 7 messages clés pour améliorer votre pratique"
+    publisher: "Haute Autorité de santé, juillet 2021, mise à jour de septembre 2023"
+    url: "https://has-sante.fr/upload/docs/application/pdf/2021-09/fiche__mrc.pdf"
+    accessed: 2026-12-04
+  - id: has-mrc-guide
+    title: "Guide du parcours de soins : maladie rénale chronique de l'adulte"
+    publisher: "Haute Autorité de santé, juillet 2021, mise à jour de septembre 2023"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2021-09/guide__mrc.pdf"
+    accessed: 2026-12-04
+  - id: costantine-2014
+    title: "Physiologic and pharmacokinetic changes in pregnancy"
+    publisher: "Costantine MM. Frontiers in Pharmacology 2014;5:65"
+    url: "https://doi.org/10.3389/fphar.2014.00065"
+    accessed: 2026-12-04
+  - id: has-atb-dentaire
+    title: "Prescription des antibiotiques en pratique bucco-dentaire, recommandation de bonne pratique"
+    publisher: "Haute Autorité de santé, adoptée le 16 juillet 2026"
+    url: "https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire"
+    accessed: 2026-12-04
+updated: 2026-12-04
+---
+
+Après une prise, un médicament se répartit dans l'organisme puis en est éliminé. Trois
+paramètres décrivent ce devenir et permettent de répondre à trois questions pratiques : à quel
+niveau les concentrations vont-elles se stabiliser, au bout de combien de temps, et combien de
+temps faut-il pour éliminer le médicament après l'arrêt ?
+
+Les exemples chiffrés de cette leçon portent sur un médicament fictif.
+
+## La clairance : la capacité d'élimination
+
+La clairance est le volume de plasma totalement épuré du médicament par unité de temps. Elle
+s'exprime donc comme un débit, par exemple en litres par heure [[1]](#source-cnpm-parametres)
+[[7]](#source-sp-clearance).
+
+Elle relie la quantité éliminée par unité de temps à la concentration plasmatique
+[[7]](#source-sp-clearance) :
+
+$$
+\text{vitesse d'élimination} = Cl \times C
+$$
+
+La clairance totale est la somme des clairances de chaque organe : rénale, hépatique et autres
+[[1]](#source-cnpm-parametres).
+
+<Verif
+  question="La clairance totale d'un médicament fictif est de 6 L/h et sa clairance rénale de 2 L/h. Quelle est la somme de ses autres clairances ?"
+  options={['2 L/h', '4 L/h', '8 L/h']}
+  correct={1}
+  explication="La clairance totale est la somme des clairances de chaque organe : 6 − 2 = 4 L/h."
+/>
+
+## Le volume de distribution : un volume apparent
+
+Le volume de distribution est le rapport entre la quantité de médicament présente dans
+l'organisme et sa concentration plasmatique [[6]](#source-sp-vd) :
+
+$$
+V_d = \frac{\text{quantité dans l'organisme}}{C}
+$$
+
+Ce volume est dit apparent : il ne correspond à aucun volume réel de l'organisme
+[[1]](#source-cnpm-parametres) [[6]](#source-sp-vd). Une valeur élevée traduit une
+distribution étendue en dehors du secteur vasculaire [[6]](#source-sp-vd).
+
+<Verif
+  question="On injecte 100 mg d'un médicament fictif par voie intraveineuse. La concentration plasmatique initiale est de 2 mg/L. Quel est son volume de distribution ?"
+  options={['20 L', '50 L', '200 L']}
+  correct={1}
+  explication="Volume de distribution = quantité / concentration = 100 mg / 2 mg/L = 50 L."
+/>
+
+## La demi-vie : le résultat des deux
+
+La demi-vie d'élimination est le temps nécessaire pour que la concentration plasmatique
+diminue de moitié. Dans un modèle à un compartiment, elle dépend à la fois du volume de
+distribution et de la clairance [[1]](#source-cnpm-parametres) [[8]](#source-sp-half-life) :
+
+$$
+t_{1/2} = \frac{\ln 2 \times V_d}{Cl} \approx \frac{0{,}693 \times V_d}{Cl}
+$$
+
+La demi-vie n'est donc pas une mesure directe de la capacité d'élimination : elle s'allonge
+quand la clairance diminue, mais aussi quand le volume de distribution augmente.
+
+À chaque demi-vie, la moitié de ce qui reste est éliminée [[1]](#source-cnpm-parametres) :
+
+| Demi-vies écoulées | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Fraction éliminée | 50 % | 75 % | 87,5 % | environ 94 % | environ 97 % |
+
+On retient que la quasi-totalité du médicament est éliminée au bout de cinq demi-vies
+[[1]](#source-cnpm-parametres), certaines sources disant quatre à cinq
+[[5]](#source-sp-pharmacokinetics) [[8]](#source-sp-half-life).
+
+<Verif
+  question="Le volume de distribution d'un médicament double et sa clairance ne change pas. Que devient sa demi-vie ?"
+  options={['Elle est divisée par deux', 'Elle ne change pas', 'Elle double']}
+  correct={2}
+  explication="La demi-vie est proportionnelle au volume de distribution et inversement proportionnelle à la clairance."
+/>
+
+## Administrations répétées : l'état d'équilibre
+
+Quand les administrations se répètent, ou sous perfusion continue, les concentrations montent
+puis se stabilisent : c'est l'état d'équilibre. Deux règles le décrivent.
+
+**Le délai dépend de la demi-vie.** L'équilibre est atteint au bout d'environ cinq demi-vies
+[[1]](#source-cnpm-parametres) [[2]](#source-cnpm-posologie) [[9]](#source-sp-steady-state).
+
+**Le niveau dépend de la clairance.** Sous perfusion continue à un débit $R_0$, la
+concentration à l'équilibre vaut [[2]](#source-cnpm-posologie) :
+
+$$
+C_{ss} = \frac{R_0}{Cl}
+$$
+
+De même, la dose d'entretien se calcule en multipliant la clairance par la concentration
+visée à l'équilibre, puis par l'intervalle entre deux doses, et en divisant par la
+biodisponibilité si la voie n'est pas intraveineuse [[7]](#source-sp-clearance)
+[[9]](#source-sp-steady-state).
+
+<BacASable
+  question="la clairance est divisée par deux et la dose ne change pas. Que devient la concentration moyenne à l'équilibre ?"
+  options={['Elle ne change pas', 'Elle double', 'Elle est divisée par deux']}
+  correct={1}
+  consigne="À vous : descendez la clairance de 5 à 2,5 L/h. Regardez le niveau atteint, puis le temps nécessaire pour l'atteindre."
+  explication="À dose inchangée, la concentration à l'équilibre est inversement proportionnelle à la clairance : elle double. La demi-vie double aussi, si bien que l'équilibre est atteint deux fois plus tard."
+/>
+
+À essayer ensuite dans le bac à sable :
+
+- cocher la dose de charge, puis comparer le début de la courbe et le niveau final ;
+- passer de 100 mg toutes les 8 heures à 50 mg toutes les 4 heures : la quantité par heure est
+  la même, comparer le pic, la résiduelle et la moyenne ;
+- choisir la perfusion continue ;
+- doubler le volume de distribution et repérer ce qui change et ce qui ne change pas.
+
+## La dose de charge : atteindre la cible d'emblée
+
+Quand cinq demi-vies représentent un délai trop long, une dose de charge permet d'obtenir
+d'emblée la concentration visée [[2]](#source-cnpm-posologie)
+[[9]](#source-sp-steady-state). Elle se calcule avec le volume de distribution
+[[2]](#source-cnpm-posologie) [[6]](#source-sp-vd) :
+
+$$
+\text{dose de charge} = V_d \times C_{\text{visée}}
+$$
+
+Si la voie n'est pas intraveineuse, on divise par la biodisponibilité [[6]](#source-sp-vd).
+La dose d'entretien, elle, reste fixée par la clairance.
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · insuffisance rénale">
+
+Pour un médicament éliminé par le rein, la clairance totale diminue parallèlement à la baisse
+de la fonction rénale [[1]](#source-cnpm-parametres) et la demi-vie s'allonge
+[[4]](#source-cnpm-variabilites). À dose inchangée, les concentrations à l'équilibre sont plus
+élevées, puisqu'elles sont inversement liées à la clairance [[7]](#source-sp-clearance).
+
+Pour adapter une posologie, la Haute Autorité de santé demande de partir du débit de filtration
+glomérulaire estimé par la formule CKD-EPI, et de ne plus utiliser la formule de
+Cockcroft-Gault [[10]](#source-has-mrc-fiche). Lorsque la surface corporelle du patient est
+éloignée de 1,73 m², le débit estimé est désindexé, c'est-à-dire multiplié par la surface
+corporelle puis divisé par 1,73 [[11]](#source-has-mrc-guide).
+
+</Bloc>
+
+<Bloc filieres="pharmacie, medecine, infirmier" titre="Dosage plasmatique · quand prélever">
+
+Un dosage s'interprète à l'état d'équilibre. Le prélèvement habituel est celui de la
+concentration résiduelle, réalisé juste avant une nouvelle administration
+[[3]](#source-cnpm-dosage). Il existe des exceptions, par exemple un prélèvement au pic pour
+les aminosides [[3]](#source-cnpm-dosage).
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Sciences infirmières · perfusion continue">
+
+Sous perfusion continue, la concentration à l'équilibre est égale au débit de perfusion divisé
+par la clairance, et il faut cinq demi-vies de perfusion pour atteindre environ 97 % de ce
+plateau [[2]](#source-cnpm-posologie). Le délai dépendant de la demi-vie, l'effet complet d'un
+débit de perfusion ne se juge pas dans les minutes qui suivent sa mise en route.
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · grossesse">
+
+La grossesse modifie les trois paramètres [[12]](#source-costantine-2014) :
+
+- le volume sanguin maternel augmente de 40 à 50 %, et le volume de distribution des
+  médicaments hydrophiles augmente ;
+- le débit de filtration glomérulaire augmente de 50 % dès 14 semaines ;
+- l'élimination des médicaments à élimination rénale augmente de 20 à 65 %, et leur demi-vie
+  raccourcit.
+
+Exemple cité par la même revue : la clairance du lithium double au troisième trimestre, avec
+un risque de concentrations insuffisantes.
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · antibiotiques et insuffisance rénale">
+
+Chez le patient insuffisant rénal, la posologie des antibiotiques doit généralement être
+adaptée au débit de filtration glomérulaire. Les antibioprophylaxies pré-opératoires en une
+prise ne nécessitent pas d'adaptation, alors que les antibioprophylaxies prolongées
+post-opératoires sont à adapter [[13]](#source-has-atb-dentaire).
+
+Le raisonnement est celui de cette leçon : une prise unique ne conduit pas à un état
+d'équilibre, alors que des prises répétées s'accumulent quand la clairance est diminuée.
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie et pédicurie-podologie · délais">
+
+Après un changement de dose, les concentrations ne se stabilisent qu'au bout d'environ cinq
+demi-vies [[1]](#source-cnpm-parametres) [[2]](#source-cnpm-posologie). Un effet lié à
+l'accumulation d'un médicament peut donc apparaître plusieurs jours après la modification du
+traitement, et il mérite d'être signalé au prescripteur.
+
+</Bloc>
+
+## À retenir
+
+- La clairance fixe le niveau des concentrations à l'équilibre et la dose d'entretien.
+- Le volume de distribution fixe la dose de charge.
+- La demi-vie dépend des deux ; elle fixe les délais : environ cinq demi-vies pour atteindre
+  l'équilibre, et autant pour éliminer le médicament.
