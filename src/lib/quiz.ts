@@ -8,20 +8,20 @@ export interface Response {
 }
 
 const TYPOGRAPHIC_MINUS = String.fromCharCode(0x2212);
-// A number, then at most a unit: letters, "%", "°", "/" and "." only, no further digit.
-const NUMBER_WITH_UNIT = /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))([\p{L}%°/.]*)$/u;
+const PLAIN_NUMBER = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
 
 function tidyNumber(text: string): string {
   return text.replace(/\s/g, '').replace(TYPOGRAPHIC_MINUS, '-').replace(',', '.');
 }
 
 /**
- * Reads "6,9", "6.9", "1 250", and the same followed by a unit ("50 L", "5 mg/L").
- * The unit is not checked. Returns null when the text is not a single number.
+ * Reads "6,9", "6.9", "1 250", "+5" or "-5". Returns null for anything else, including a
+ * number followed by a unit: a unit cannot be checked, so it is never taken as part of
+ * a right answer. The page asks the reader to type the number alone instead.
  */
 export function parseNumber(text: string): number | null {
-  const match = NUMBER_WITH_UNIT.exec(tidyNumber(text));
-  return match?.[1] === undefined ? null : Number(match[1]);
+  const cleaned = tidyNumber(text);
+  return PLAIN_NUMBER.test(cleaned) ? Number(cleaned) : null;
 }
 
 /** Letters that have no accent to remove and would otherwise be compared as they are. */
@@ -86,6 +86,15 @@ export function grade(question: Question, response: Response): boolean {
         normaliseText(response.text ?? '') === normaliseText(question.answer ?? '')
       );
   }
+}
+
+/**
+ * True when a calculation was answered with something that is not a plain number, such as
+ * "50 L" or "sept". The page then asks again instead of grading.
+ */
+export function isUnreadableNumber(question: Question, response: Response): boolean {
+  const text = (response.text ?? '').trim();
+  return question.type === 'calcul' && text !== '' && parseNumber(text) === null;
 }
 
 /** True when the reader has not answered yet: nothing ticked, nothing typed. */

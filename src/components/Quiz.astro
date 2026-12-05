@@ -13,7 +13,7 @@ const { questions, sources } = Astro.props;
 const TYPE_HINT: Record<Question['type'], string> = {
   qru: 'Une seule réponse',
   qrm: 'Une ou plusieurs réponses',
-  calcul: 'Réponse numérique : le nombre suffit, avec ou sans unité',
+  calcul: 'Réponse numérique : le nombre seul, sans unité',
   qroc: 'Réponse courte',
 };
 const cited = (question: Question) => sources.filter((s) => question.sources.includes(s.id));

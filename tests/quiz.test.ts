@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { grade, isEmpty, normaliseText, parseNumber, score } from '../src/lib/quiz';
+import { grade, isEmpty, isUnreadableNumber, normaliseText, parseNumber, score } from '../src/lib/quiz';
 import { questionSchema, type Question } from '../src/lib/schemas';
 
 const q = (input: object): Question => questionSchema.parse(input);
@@ -23,12 +23,12 @@ describe('parseNumber', () => {
     expect(parseNumber('1 250')).toBe(1250);
   });
 
-  it('accepts a unit after the number', () => {
-    expect(parseNumber('6,9 h')).toBe(6.9);
-    expect(parseNumber('50 L')).toBe(50);
-    expect(parseNumber('200mg')).toBe(200);
-    expect(parseNumber('5 mg/L')).toBe(5);
-    expect(parseNumber('87,5 %')).toBe(87.5);
+  it('refuses a number followed by a unit or by words, whatever the unit', () => {
+    expect(parseNumber('50 L')).toBeNull();
+    expect(parseNumber('50 mL')).toBeNull();
+    expect(parseNumber('6,9 h')).toBeNull();
+    expect(parseNumber('0,17 h-1')).toBeNull();
+    expect(parseNumber('50 ou plus')).toBeNull();
   });
 
   it('accepts a sign, including the typographic minus, and a bare decimal mark', () => {
@@ -96,9 +96,10 @@ describe('grade: calculations', () => {
     expect(grade(entier, { text: '50,4' })).toBe(false);
   });
 
-  it('accepts the expected value followed by a unit', () => {
-    expect(grade(entier, { text: '50 L' })).toBe(true);
-    expect(grade(calcul, { text: '6,9 h' })).toBe(true);
+  it('never grades a number with a unit or words as right', () => {
+    expect(grade(entier, { text: '50 mL' })).toBe(false);
+    expect(grade(entier, { text: '50 L' })).toBe(false);
+    expect(grade(entier, { text: '50 ou plus' })).toBe(false);
   });
 
   it('rejects an empty or non-numeric answer', () => {
@@ -125,6 +126,25 @@ describe('isEmpty', () => {
   it('is false once there is an answer, right or wrong', () => {
     expect(isEmpty({ selected: [1] })).toBe(false);
     expect(isEmpty({ text: '0' })).toBe(false);
+  });
+});
+
+describe('isUnreadableNumber', () => {
+  it('is true for a calculation answered with a unit or with words', () => {
+    for (const text of ['50 L', '50 mL', '50 ou plus', 'sept', '0,17 h-1']) {
+      expect(isUnreadableNumber(entier, { text })).toBe(true);
+    }
+  });
+
+  it('is false for a plain number, right or wrong, and for an empty answer', () => {
+    expect(isUnreadableNumber(entier, { text: '50' })).toBe(false);
+    expect(isUnreadableNumber(entier, { text: '12,5' })).toBe(false);
+    expect(isUnreadableNumber(entier, { text: '  ' })).toBe(false);
+  });
+
+  it('only concerns calculations', () => {
+    expect(isUnreadableNumber(qroc, { text: 'volume de distribution' })).toBe(false);
+    expect(isUnreadableNumber(qru, { selected: [0] })).toBe(false);
   });
 });
 
