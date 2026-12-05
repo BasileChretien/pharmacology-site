@@ -1,6 +1,9 @@
 // Wires the practice questions (Quiz.astro) to the grading rules. Browser only.
-import { grade, isEmpty, score, type Response } from './quiz';
+import { grade, isEmpty, isUnreadableNumber, score, type Response } from './quiz';
 import type { Question } from './schemas';
+
+const ANSWER_FIRST = 'Choisissez ou saisissez une réponse avant de valider.';
+const ONLY_A_NUMBER = 'Saisissez seulement le nombre, sans unité ni texte.';
 
 function readQuestions(box: HTMLElement): Question[] {
   const data: unknown = JSON.parse(box.querySelector('.quiz-data')?.textContent ?? '[]');
@@ -57,9 +60,15 @@ function mount(box: HTMLElement): void {
       if (results.has(index)) return;
       const response = readResponse(form);
       const reminder = form.querySelector<HTMLElement>('.rappel');
-      if (reminder) reminder.hidden = !isEmpty(response);
-      // A stray click on "Valider" must not cost the question.
-      if (isEmpty(response)) return;
+      // Neither a stray click on "Valider" nor a number typed with its unit costs the question:
+      // the reader is asked again.
+      const unreadable = isUnreadableNumber(question, response);
+      const askAgain = isEmpty(response) || unreadable;
+      if (reminder) {
+        reminder.hidden = !askAgain;
+        reminder.textContent = unreadable ? ONLY_A_NUMBER : ANSWER_FIRST;
+      }
+      if (askAgain) return;
       const correct = grade(question, response);
       results.set(index, correct);
       for (const input of form.querySelectorAll<HTMLInputElement | HTMLButtonElement>('input, button')) {
