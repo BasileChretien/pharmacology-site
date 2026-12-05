@@ -6,8 +6,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { strToU8, zipSync } from 'fflate';
 
-const ASSET_URL = '/_astro/';
 const ASSET_DIR = '_astro';
+// Same rule as astro.config.mjs: the site may live under /<repository>/.
+const SITE_BASE = process.env.SITE_BASE ? `${process.env.SITE_BASE.replace(/\/+$/, '')}/` : '/';
+const ASSET_URL = `${SITE_BASE}${ASSET_DIR}/`;
 const TEXT_ASSET = /\.(css|js|mjs|html|svg)$/;
 
 /** @param {string} text */
@@ -18,11 +20,12 @@ function escapeXml(text) {
 /**
  * A package is opened from wherever the platform unpacks it, so nothing may start at "/".
  * @param {string} text file content
- * @param {string} prefix what replaces "/_astro/": "_astro/" from the page, "./" between assets
+ * @param {string} prefix what replaces the asset address: "_astro/" from the page, "./" between assets
+ * @param {string} [assetUrl] the absolute asset address used by the build
  * @returns {string}
  */
-export function relativeAssetPaths(text, prefix) {
-  return text.split(ASSET_URL).join(prefix);
+export function relativeAssetPaths(text, prefix, assetUrl = ASSET_URL) {
+  return text.split(assetUrl).join(prefix);
 }
 
 /**

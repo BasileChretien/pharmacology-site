@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE_NAME, SITE_TAGLINE } from '../config';
+import { draftsVisible } from '../lib/lessons';
 
 interface Props {
   title?: string;
@@ -10,6 +11,8 @@ interface Props {
 const { title, description = SITE_TAGLINE } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
 const base = import.meta.env.BASE_URL;
+// A build that shows drafts is for reviewers: it must not be indexed.
+const preview = draftsVisible() && !import.meta.env.DEV;
 ---
 
 <!doctype html>
@@ -18,9 +21,18 @@ const base = import.meta.env.BASE_URL;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {preview && <meta name="robots" content="noindex, nofollow" />}
     <title>{fullTitle}</title>
   </head>
   <body>
+    {
+      preview && (
+        <p class="apercu" role="note">
+          Version de relecture : ce site contient des brouillons non relus. Ne pas utiliser pour
+          réviser ni pour le soin.
+        </p>
+      )
+    }
     <header class="site">
       <div class="wrap">
         <a class="name" href={base}>{SITE_NAME}</a>

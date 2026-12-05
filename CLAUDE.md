@@ -10,7 +10,10 @@ Static site built with Astro 7. Site text is in French; code, comments and docs 
 - `npm test`: unit and content-integrity tests (vitest)
 - `npm run check`: type check (`astro check`)
 - `npm run build`: static build into `dist/` (drafts are excluded), then SCORM packaging
-- `npm run build:review`: same, with drafts included and marked. Never deploy this build.
+- `npm run build:review`: same, with drafts included and marked.
+- Deployment: `.github/workflows/deploy.yml` publishes the review build to GitHub Pages on
+  every push to `main`, as a preview (Basile's decision, 2026-12-05). The public launch must
+  switch that workflow to `npm run build`.
 - `npm run features`: redraw `docs/features.svg` from `docs/features.yaml`
 
 ## Layout

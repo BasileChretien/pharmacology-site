@@ -137,6 +137,11 @@ describe('relativeAssetPaths', () => {
     );
   });
 
+  it('handles a site served under a sub-path', () => {
+    const html = '<link href="/depot/_astro/a.css">';
+    expect(relativeAssetPaths(html, '_astro/', '/depot/_astro/')).toBe('<link href="_astro/a.css">');
+  });
+
   it('makes links between assets relative to the asset folder', () => {
     expect(relativeAssetPaths('url(/_astro/font.woff2)', './')).toBe('url(./font.woff2)');
   });
