@@ -60,8 +60,8 @@ const SPELLED_OUT: Record<string, string> = {
   ω: 'omega',
 };
 
-/** Lower case, no accents, no punctuation, single spaces; ligatures and Greek spelled out. */
-export function normaliseText(text: string): string {
+/** Lower case and no accents, with ligatures and Greek letters spelled out. */
+function fold(text: string): string {
   return (
     text
       .toLowerCase()
@@ -69,19 +69,38 @@ export function normaliseText(text: string): string {
       .normalize('NFD')
       .replace(/\p{Diacritic}/gu, '')
       .replace(/./gu, (letter) => SPELLED_OUT[letter] ?? letter)
-      .replace(/[^\p{L}\p{N}]+/gu, ' ')
-      .trim()
   );
 }
 
+/** Lower case, no accents, no punctuation, single spaces; ligatures and Greek spelled out. */
+export function normaliseText(text: string): string {
+  return fold(text)
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+const SEPARATORS = /[^\p{L}\p{N}]+/gu;
+const DIGIT = /\d/;
+
+/** What stands between two digits: a decimal mark, a range dash, or anything else. */
+function betweenDigits(separator: string): string {
+  const mark = separator.trim();
+  if (mark === ',' || mark === '.') return ',';
+  if (mark === TYPOGRAPHIC_MINUS || /^\p{Pd}$/u.test(mark)) return '-';
+  return ' ';
+}
+
 /**
- * What two short answers are compared on: the normalised text without its spaces, so that
- * "α1-bloquant", "alpha1 bloquant" and "alpha-1 bloquant" are one answer. A space between
- * two digits stays: it stands for the comma of "1,5" or the dash of "2-3", and removing it
- * would make "15" or "23" a right answer.
+ * What two short answers are compared on: letters and digits only, so that "α1-bloquant",
+ * "alpha1 bloquant" and "alpha-1 bloquant" are one answer. Between two digits the separator
+ * is kept, by kind: "1,5", "1-5", "1 5" and "15" are four different answers.
  */
 function comparable(text: string): string {
-  return normaliseText(text).replace(/(?<!\d) | (?!\d)/g, '');
+  return fold(text).replace(SEPARATORS, (separator: string, offset: number, whole: string) => {
+    const before = whole[offset - 1] ?? '';
+    const after = whole[offset + separator.length] ?? '';
+    return DIGIT.test(before) && DIGIT.test(after) ? betweenDigits(separator) : '';
+  });
 }
 
 function decimalsOf(text: string): number {

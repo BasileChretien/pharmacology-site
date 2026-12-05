@@ -143,6 +143,24 @@ describe('grade: short text', () => {
     expect(grade(dose, { text: '05 mg/kg' })).toBe(false);
     expect(grade(dose, { text: '0.5mg/kg' })).toBe(true);
   });
+
+  it('tells a decimal from a range', () => {
+    const range = q({ ...base, id: 'j', type: 'qroc', answer: 'INR 2-3' });
+    expect(grade(range, { text: 'INR 2,3' })).toBe(false);
+    expect(grade(range, { text: 'INR 2.3' })).toBe(false);
+    expect(grade(range, { text: 'INR 2 3' })).toBe(false);
+    expect(grade(range, { text: 'INR 2–3' })).toBe(true);
+    const decimal = q({ ...base, id: 'k', type: 'qroc', answer: '1,5' });
+    expect(grade(decimal, { text: '1-5' })).toBe(false);
+    expect(grade(decimal, { text: '1/5' })).toBe(false);
+    expect(grade(decimal, { text: '1 , 5' })).toBe(true);
+  });
+
+  it('still ignores a dash or a space that does not sit between two digits', () => {
+    const receptor = q({ ...base, id: 'l', type: 'qroc', answer: '5-HT3' });
+    expect(grade(receptor, { text: '5 HT3' })).toBe(true);
+    expect(grade(receptor, { text: '5ht-3' })).toBe(true);
+  });
 });
 
 describe('isEmpty', () => {
