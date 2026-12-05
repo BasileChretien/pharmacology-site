@@ -553,3 +553,85 @@ p.apercu {
   font-size: 0.9rem;
   text-align: center;
 }
+
+/* Practice questions */
+section.quiz {
+  max-width: var(--measure);
+  margin-top: 3rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.97rem;
+}
+
+ol.questions {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: question;
+}
+
+li.question {
+  counter-increment: question;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: #fff;
+  padding: 0.9rem 1rem 1rem;
+  margin: 1rem 0;
+}
+
+li.question[hidden] {
+  display: none;
+}
+
+li.question legend::before {
+  content: counter(question) '. ';
+  color: var(--muted);
+}
+
+li.question.is-correct {
+  border-left-color: var(--accent);
+}
+
+li.question.is-wrong {
+  border-left-color: var(--warn);
+}
+
+li.question .options {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0.9rem;
+}
+
+li.question .options label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius);
+}
+
+li.question .options label:hover {
+  background: var(--paper);
+}
+
+li.question .options input {
+  margin-top: 0.3rem;
+  accent-color: var(--accent);
+}
+
+li.question .saisie {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 14rem;
+  margin: 0.5rem 0 0.9rem;
+}
+
+li.question input[type='text'] {
+  font: inherit;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+section.quiz .bilan {
+  font-weight: 600;
+}

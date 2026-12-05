@@ -19,7 +19,7 @@ const tracks = loadCurriculum().tracks;
   const select = document.querySelector<HTMLSelectElement>('#filiere');
 
   function apply(track: string): void {
-    for (const bloc of document.querySelectorAll<HTMLElement>('section.bloc')) {
+    for (const bloc of document.querySelectorAll<HTMLElement>('[data-filieres]')) {
       const tracks = (bloc.dataset.filieres ?? '').split(' ');
       bloc.hidden = track !== '' && !tracks.includes('all') && !tracks.includes(track);
     }
