@@ -131,6 +131,18 @@ describe('grade: short text', () => {
     expect(grade(alpha, { text: 'alpha-2 bloquant' })).toBe(false);
     expect(grade(alpha, { text: 'β1-bloquant' })).toBe(false);
   });
+
+  it('never joins two numbers that a comma, a point or a dash kept apart', () => {
+    const decimal = q({ ...base, id: 'g', type: 'qroc', answer: '1,5' });
+    expect(grade(decimal, { text: '15' })).toBe(false);
+    expect(grade(decimal, { text: '1.5' })).toBe(true);
+    const range = q({ ...base, id: 'h', type: 'qroc', answer: 'INR 2-3' });
+    expect(grade(range, { text: 'INR 23' })).toBe(false);
+    expect(grade(range, { text: 'inr 2 - 3' })).toBe(true);
+    const dose = q({ ...base, id: 'i', type: 'qroc', answer: '0,5 mg/kg' });
+    expect(grade(dose, { text: '05 mg/kg' })).toBe(false);
+    expect(grade(dose, { text: '0.5mg/kg' })).toBe(true);
+  });
 });
 
 describe('isEmpty', () => {
