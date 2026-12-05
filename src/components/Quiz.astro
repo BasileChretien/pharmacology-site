@@ -1,0 +1,93 @@
+---
+// The practice questions of a lesson: answer, check, read the explanation.
+// Nothing is saved; a question for another track is hidden by the track selector.
+import { toInlineJson } from '../lib/deck-json';
+import type { Lesson, Question } from '../lib/schemas';
+
+interface Props {
+  questions: Question[];
+  sources: Lesson['sources'];
+}
+
+const { questions, sources } = Astro.props;
+const TYPE_HINT: Record<Question['type'], string> = {
+  qru: 'Une seule réponse',
+  qrm: 'Une ou plusieurs réponses',
+  calcul: 'Réponse numérique',
+  qroc: 'Réponse courte',
+};
+const cited = (question: Question) => sources.filter((s) => question.sources.includes(s.id));
+---
+
+<section class="quiz">
+  <h2>S'entraîner</h2>
+  <p class="meta">
+    {questions.length} questions. Rien n'est enregistré : vous pouvez recommencer autant de fois
+    que vous voulez.
+  </p>
+  <script type="application/json" class="quiz-data" set:html={toInlineJson(questions)} />
+
+  <ol class="questions">
+    {
+      questions.map((question, index) => (
+        <li class="question" data-index={index} data-filieres={question.tracks.join(' ')}>
+          <form>
+            <fieldset>
+              <legend>{question.stem}</legend>
+              <p class="meta">{TYPE_HINT[question.type]}</p>
+              {question.options ? (
+                <div class="options">
+                  {question.options.map((option, i) => (
+                    <label>
+                      <input
+                        type={question.type === 'qru' ? 'radio' : 'checkbox'}
+                        name={`q-${question.id}`}
+                        value={i}
+                      />
+                      <span>{option.text}</span>
+                    </label>
+                  ))}
+                </div>
+              ) : (
+                <label class="saisie">
+                  <span>Votre réponse</span>
+                  <input
+                    type="text"
+                    name={`q-${question.id}`}
+                    inputmode={question.type === 'calcul' ? 'decimal' : 'text'}
+                    autocomplete="off"
+                  />
+                </label>
+              )}
+            </fieldset>
+            <button type="submit">Valider</button>
+          </form>
+          <div class="feedback" aria-live="polite" hidden>
+            <p class="verdict" />
+            <p>{question.explanation}</p>
+            {cited(question).length > 0 && (
+              <p class="meta">
+                Sources :{' '}
+                {cited(question).map((s, i) => (
+                  <>
+                    {i > 0 && ' ; '}
+                    {s.url ? <a href={s.url}>{s.title}</a> : s.title}
+                  </>
+                ))}
+              </p>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <p class="bilan" role="status"></p>
+  <button type="button" class="recommencer" hidden>Recommencer</button>
+</section>
+
+<script>
+  import { mountQuizzes } from '../lib/quiz-dom';
+
+  mountQuizzes(document);
+</script>

@@ -6,6 +6,7 @@ import { render } from 'astro:content';
 import { LEVEL_LABELS, REVIEW_LABELS } from '../config';
 import type { LessonBundle } from '../lib/lessons';
 import BacASable from './BacASable.astro';
+import Quiz from './Quiz.astro';
 import Bloc from './Bloc.astro';
 import TrackPicker from './TrackPicker.astro';
 import Verif from './Verif.astro';
@@ -54,6 +55,8 @@ const checks = [
   <div class="prose">
     <Content components={{ BacASable, Bloc, Verif }} />
   </div>
+
+  {lesson.questions.length > 0 && <Quiz questions={lesson.questions} sources={data.sources} />}
 
   <section class="prose">
     <h2>Relecture et sources</h2>
