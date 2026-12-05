@@ -24,7 +24,10 @@ export function parseNumber(text: string): number | null {
   return PLAIN_NUMBER.test(cleaned) ? Number(cleaned) : null;
 }
 
-/** Letters that have no accent to remove and would otherwise be compared as they are. */
+/**
+ * Letters that would otherwise be compared as they are: ligatures, and the Greek alphabet,
+ * which a reader may type as a letter or as its name.
+ */
 const SPELLED_OUT: Record<string, string> = {
   œ: 'oe',
   æ: 'ae',
@@ -33,22 +36,71 @@ const SPELLED_OUT: Record<string, string> = {
   β: 'beta',
   γ: 'gamma',
   δ: 'delta',
+  ε: 'epsilon',
+  ζ: 'zeta',
+  η: 'eta',
+  θ: 'theta',
+  ι: 'iota',
   κ: 'kappa',
   λ: 'lambda',
   μ: 'mu',
   µ: 'mu',
+  ν: 'nu',
+  ξ: 'xi',
+  ο: 'omicron',
+  π: 'pi',
+  ρ: 'rho',
+  σ: 'sigma',
+  ς: 'sigma',
+  τ: 'tau',
+  υ: 'upsilon',
+  φ: 'phi',
+  χ: 'chi',
+  ψ: 'psi',
   ω: 'omega',
 };
 
+/** Lower case and no accents, with ligatures and Greek letters spelled out. */
+function fold(text: string): string {
+  return (
+    text
+      .toLowerCase()
+      // Accents go first, so that an accented Greek letter is spelled out like a plain one.
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .replace(/./gu, (letter) => SPELLED_OUT[letter] ?? letter)
+  );
+}
+
 /** Lower case, no accents, no punctuation, single spaces; ligatures and Greek spelled out. */
 export function normaliseText(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/./gu, (letter) => SPELLED_OUT[letter] ?? letter)
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
+  return fold(text)
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
+}
+
+const SEPARATORS = /[^\p{L}\p{N}]+/gu;
+const DIGIT = /\d/;
+
+/** What stands between two digits: a decimal mark, a range dash, or anything else. */
+function betweenDigits(separator: string): string {
+  const mark = separator.trim();
+  if (mark === ',' || mark === '.') return ',';
+  if (mark === TYPOGRAPHIC_MINUS || /^\p{Pd}$/u.test(mark)) return '-';
+  return ' ';
+}
+
+/**
+ * What two short answers are compared on: letters and digits only, so that "α1-bloquant",
+ * "alpha1 bloquant" and "alpha-1 bloquant" are one answer. Between two digits the separator
+ * is kept, by kind: "1,5", "1-5", "1 5" and "15" are four different answers.
+ */
+function comparable(text: string): string {
+  return fold(text).replace(SEPARATORS, (separator: string, offset: number, whole: string) => {
+    const before = whole[offset - 1] ?? '';
+    const after = whole[offset + separator.length] ?? '';
+    return DIGIT.test(before) && DIGIT.test(after) ? betweenDigits(separator) : '';
+  });
 }
 
 function decimalsOf(text: string): number {
@@ -82,8 +134,8 @@ export function grade(question: Question, response: Response): boolean {
       return numberMatches(question.answer ?? '', response.text ?? '');
     case 'qroc':
       return (
-        normaliseText(response.text ?? '') !== '' &&
-        normaliseText(response.text ?? '') === normaliseText(question.answer ?? '')
+        comparable(response.text ?? '') !== '' &&
+        comparable(response.text ?? '') === comparable(question.answer ?? '')
       );
   }
 }
@@ -104,4 +156,10 @@ export function isEmpty(response: Response): boolean {
 
 export function score(results: readonly boolean[]): { correct: number; answered: number } {
   return { correct: results.filter(Boolean).length, answered: results.length };
+}
+
+/** The line above the questions: how many there are, and for whom when a track is chosen. */
+export function countLabel(count: number, forTrack: boolean): string {
+  const questions = count === 0 ? 'Aucune question' : `${count} question${count > 1 ? 's' : ''}`;
+  return forTrack ? `${questions} pour votre filière` : questions;
 }

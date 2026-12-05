@@ -2,6 +2,7 @@
 // The practice questions of a lesson: answer, check, read the explanation.
 // Nothing is saved; a question for another track is hidden by the track selector.
 import { toInlineJson } from '../lib/deck-json';
+import { countLabel } from '../lib/quiz';
 import type { Lesson, Question } from '../lib/schemas';
 
 interface Props {
@@ -22,8 +23,8 @@ const cited = (question: Question) => sources.filter((s) => question.sources.inc
 <section class="quiz">
   <h2>S'entraîner</h2>
   <p class="meta">
-    <span class="nombre">{questions.length}</span> questions pour votre filière. Rien n'est
-    enregistré : vous pouvez recommencer autant de fois que vous voulez.
+    <span class="nombre">{countLabel(questions.length, false)}</span>. Rien n'est enregistré :
+    vous pouvez recommencer autant de fois que vous voulez.
   </p>
   <script type="application/json" class="quiz-data" set:html={toInlineJson(questions)} />
 
