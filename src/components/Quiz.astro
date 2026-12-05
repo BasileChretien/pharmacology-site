@@ -13,7 +13,7 @@ const { questions, sources } = Astro.props;
 const TYPE_HINT: Record<Question['type'], string> = {
   qru: 'Une seule réponse',
   qrm: 'Une ou plusieurs réponses',
-  calcul: 'Réponse numérique',
+  calcul: 'Réponse numérique : le nombre suffit, avec ou sans unité',
   qroc: 'Réponse courte',
 };
 const cited = (question: Question) => sources.filter((s) => question.sources.includes(s.id));
@@ -22,8 +22,8 @@ const cited = (question: Question) => sources.filter((s) => question.sources.inc
 <section class="quiz">
   <h2>S'entraîner</h2>
   <p class="meta">
-    {questions.length} questions. Rien n'est enregistré : vous pouvez recommencer autant de fois
-    que vous voulez.
+    <span class="nombre">{questions.length}</span> questions pour votre filière. Rien n'est
+    enregistré : vous pouvez recommencer autant de fois que vous voulez.
   </p>
   <script type="application/json" class="quiz-data" set:html={toInlineJson(questions)} />
 
@@ -61,6 +61,9 @@ const cited = (question: Question) => sources.filter((s) => question.sources.inc
               )}
             </fieldset>
             <button type="submit">Valider</button>
+            <p class="rappel meta" role="status" hidden>
+              Choisissez ou saisissez une réponse avant de valider.
+            </p>
           </form>
           <div class="feedback" aria-live="polite" hidden>
             <p class="verdict" />
