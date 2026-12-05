@@ -1,5 +1,5 @@
 // Wires the practice questions (Quiz.astro) to the grading rules. Browser only.
-import { grade, isEmpty, isUnreadableNumber, score, type Response } from './quiz';
+import { countLabel, grade, isEmpty, isUnreadableNumber, score, type Response } from './quiz';
 import type { Question } from './schemas';
 
 const ANSWER_FIRST = 'Choisissez ou saisissez une réponse avant de valider.';
@@ -34,9 +34,12 @@ function mount(box: HTMLElement): void {
   /** Questions written for another track are hidden by the track selector. */
   const visible = (): HTMLElement[] => items.filter((item) => !item.hidden);
 
+  const trackChosen = (): boolean =>
+    (document.querySelector<HTMLSelectElement>('#filiere')?.value ?? '') !== '';
+
   function showSummary(): void {
     const shown = new Set(visible().map((item) => Number(item.dataset.index)));
-    if (count) count.textContent = String(shown.size);
+    if (count) count.textContent = countLabel(shown.size, trackChosen());
     const { correct, answered } = score(
       [...results].filter(([index]) => shown.has(index)).map(([, correct]) => correct),
     );
