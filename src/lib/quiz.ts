@@ -7,25 +7,52 @@ export interface Response {
   text?: string;
 }
 
-/** Reads "6,9", "6.9" or "1 250". Returns null for anything that is not just a number. */
-export function parseNumber(text: string): number | null {
-  const cleaned = text.replace(/\s/g, '').replace(',', '.');
-  if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return null;
-  return Number(cleaned);
+const TYPOGRAPHIC_MINUS = String.fromCharCode(0x2212);
+// A number, then at most a unit: letters, "%", "°", "/" and "." only, no further digit.
+const NUMBER_WITH_UNIT = /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))([\p{L}%°/.]*)$/u;
+
+function tidyNumber(text: string): string {
+  return text.replace(/\s/g, '').replace(TYPOGRAPHIC_MINUS, '-').replace(',', '.');
 }
 
-/** Lower case, no accents, no punctuation, single spaces. */
+/**
+ * Reads "6,9", "6.9", "1 250", and the same followed by a unit ("50 L", "5 mg/L").
+ * The unit is not checked. Returns null when the text is not a single number.
+ */
+export function parseNumber(text: string): number | null {
+  const match = NUMBER_WITH_UNIT.exec(tidyNumber(text));
+  return match?.[1] === undefined ? null : Number(match[1]);
+}
+
+/** Letters that have no accent to remove and would otherwise be compared as they are. */
+const SPELLED_OUT: Record<string, string> = {
+  œ: 'oe',
+  æ: 'ae',
+  ß: 'ss',
+  α: 'alpha',
+  β: 'beta',
+  γ: 'gamma',
+  δ: 'delta',
+  κ: 'kappa',
+  λ: 'lambda',
+  μ: 'mu',
+  µ: 'mu',
+  ω: 'omega',
+};
+
+/** Lower case, no accents, no punctuation, single spaces; ligatures and Greek spelled out. */
 export function normaliseText(text: string): string {
   return text
+    .toLowerCase()
+    .replace(/./gu, (letter) => SPELLED_OUT[letter] ?? letter)
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 }
 
 function decimalsOf(text: string): number {
-  const cleaned = text.replace(/\s/g, '').replace(',', '.');
+  const cleaned = tidyNumber(text);
   return cleaned.includes('.') ? cleaned.length - cleaned.indexOf('.') - 1 : 0;
 }
 
@@ -59,6 +86,11 @@ export function grade(question: Question, response: Response): boolean {
         normaliseText(response.text ?? '') === normaliseText(question.answer ?? '')
       );
   }
+}
+
+/** True when the reader has not answered yet: nothing ticked, nothing typed. */
+export function isEmpty(response: Response): boolean {
+  return (response.selected ?? []).length === 0 && (response.text ?? '').trim() === '';
 }
 
 export function score(results: readonly boolean[]): { correct: number; answered: number } {
