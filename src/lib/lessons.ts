@@ -31,10 +31,15 @@ export async function allLessons(): Promise<LessonBundle[]> {
   });
 }
 
-/** Everything in development; only checked and fully sourced lessons in a build. */
+/** True in development, and in a review build made with SHOW_DRAFTS=1. */
+export function draftsVisible(): boolean {
+  return import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
+}
+
+/** Only checked and fully sourced lessons, unless drafts are visible. */
 export async function visibleLessons(): Promise<LessonBundle[]> {
   const lessons = await allLessons();
-  return import.meta.env.DEV ? lessons : lessons.filter((l) => l.problems.length === 0);
+  return draftsVisible() ? lessons : lessons.filter((l) => l.problems.length === 0);
 }
 
 export function lessonsFor(lessons: readonly LessonBundle[], trackId: string): LessonBundle[] {

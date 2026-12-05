@@ -1,11 +1,5 @@
 ---
-import 'katex/dist/katex.min.css';
-import { render } from 'astro:content';
-import BacASable from '../../components/BacASable.astro';
-import Bloc from '../../components/Bloc.astro';
-import TrackPicker from '../../components/TrackPicker.astro';
-import Verif from '../../components/Verif.astro';
-import { LEVEL_LABELS, REVIEW_LABELS } from '../../config';
+import LessonArticle from '../../components/LessonArticle.astro';
 import Base from '../../layouts/Base.astro';
 import { visibleLessons, type LessonBundle } from '../../lib/lessons';
 
@@ -20,76 +14,12 @@ interface Props {
 
 const { lesson } = Astro.props;
 const { data } = lesson.entry;
-const { Content } = await render(lesson.entry);
-const day = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
-const checks = [
-  { label: "Relecture de l'auteur", check: data.review.author_checked },
-  { label: 'Relecture par un pair', check: data.review.peer_checked },
-].flatMap(({ label, check }) => (check ? [{ label, check }] : []));
 ---
 
 <Base title={data.title} description={data.summary}>
-  <article>
-    <p class="meta">{LEVEL_LABELS[data.level]}</p>
-    <h1>{data.title}</h1>
-    <p class="lede">{data.summary}</p>
+  <LessonArticle lesson={lesson}>
     <p class="meta">
-      <span class={`badge ${data.review.status === 'drafted' ? 'warn' : ''}`}>
-        {REVIEW_LABELS[data.review.status]}
-      </span>
-      {' '}Mise à jour le {day.format(data.updated)}
+      {lesson.cards.length} cartes de révision · {lesson.questions.length} questions
     </p>
-
-    {
-      lesson.problems.length > 0 && (
-        <div class="notice" role="note">
-          Cette leçon n'est visible qu'en développement. Elle ne sera pas publiée tant que :
-          <ul>
-            {lesson.problems.map((p) => (
-              <li>{p}</li>
-            ))}
-          </ul>
-        </div>
-      )
-    }
-
-    <TrackPicker />
-
-    <div class="prose">
-      <Content components={{ BacASable, Bloc, Verif }} />
-    </div>
-
-    <section class="prose">
-      <h2>Relecture et sources</h2>
-      {
-        checks.length === 0 ? (
-          <p>Cette leçon n'a pas encore été relue.</p>
-        ) : (
-          <ul>
-            {checks.map(({ label, check }) => (
-              <li>
-                {label} : {check.name}, le {day.format(check.date)}
-              </li>
-            ))}
-          </ul>
-        )
-      }
-      {
-        data.sources.length > 0 && (
-          <ol>
-            {data.sources.map((s) => (
-              <li id={`source-${s.id}`}>
-                {s.url ? <a href={s.url}>{s.title}</a> : s.title}
-                {s.publisher && `, ${s.publisher}`}
-                {s.accessed && ` (consulté le ${day.format(s.accessed)})`}
-              </li>
-            ))}
-          </ol>
-        )
-      }
-      <p class="meta">
-        {lesson.cards.length} cartes de révision · {lesson.questions.length} questions
-      </p>
-    </section>
-  </article>
+  </LessonArticle>
 </Base>

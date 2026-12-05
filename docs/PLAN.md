@@ -194,6 +194,10 @@ One lesson source, three outputs:
 
 A plain link or iframe always works, without grades.
 
+As built: outputs 1 and 2 exist. The SCORM score is the share of in-lesson
+checks answered correctly; the graded quiz is the question bank. Both still
+need a first import into a real Moodle (a teacher's sandbox course is enough).
+
 To ask directly: whether UNESS (the medicine platform, Moodle-based) accepts
 SCORM packages, and how a public course gets validated by a deans' conference.
 Nursing institutes mostly use their partner university's Moodle (to confirm).

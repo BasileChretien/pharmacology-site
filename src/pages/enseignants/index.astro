@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import { visibleLessons } from '../../lib/lessons';
+
+const lessons = await visibleLessons();
+const base = import.meta.env.BASE_URL;
+const evidence = [
+  {
+    text: "Freeman S et al. Active learning increases student performance in science, engineering, and mathematics. PNAS 2014.",
+    url: 'https://doi.org/10.1073/pnas.1319030111',
+  },
+  {
+    text: 'Hew KF, Lo CK. Flipped classroom improves student learning in health professions education: a meta-analysis. BMC Medical Education 2018.',
+    url: 'https://doi.org/10.1186/s12909-018-1144-z',
+  },
+];
+---
+
+<Base title="Enseignants" description="Utiliser les leçons dans un cours Moodle.">
+  <h1>Enseignants</h1>
+  <p class="lede">
+    Chaque leçon peut être intégrée à un cours Moodle, en complément d'un enseignement en
+    présentiel : la leçon avant la séance, le temps de cours pour les cas et les questions.
+  </p>
+
+  <h2>Deux fichiers par leçon</h2>
+  <div class="prose">
+    <ul>
+      <li>
+        <strong>Paquet SCORM 1.2</strong> : la leçon interactive. Dans Moodle, ajoutez une
+        activité « Paquetage SCORM » et déposez le fichier. Moodle reçoit l'achèvement et une
+        note sur 100, égale à la part de vérifications réussies dans la leçon.
+      </li>
+      <li>
+        <strong>Banque de questions (Moodle XML)</strong> : les questions d'entraînement. Dans
+        la banque de questions, choisissez « Importer », format « Moodle XML », en laissant
+        cochée l'option qui lit la catégorie dans le fichier.
+      </li>
+    </ul>
+    <p>
+      Ces exports n'ont pas encore été essayés dans tous les Moodle : signalez tout problème
+      d'import.
+    </p>
+  </div>
+
+  <h2>Leçons disponibles</h2>
+  {
+    lessons.length === 0 ? (
+      <p>Aucune leçon n'est encore publiée. Les premières sont en cours de relecture.</p>
+    ) : (
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Leçon</th>
+            <th scope="col">Leçon interactive</th>
+            <th scope="col">Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lessons.map((lesson) => (
+            <tr>
+              <td>
+                <a href={`${base}lecons/${lesson.slug}/`}>{lesson.entry.data.title}</a>
+                {lesson.problems.length > 0 && (
+                  <>
+                    {' '}
+                    <span class="badge warn">Brouillon</span>
+                  </>
+                )}
+              </td>
+              <td>
+                <a href={`${base}telechargements/${lesson.slug}-scorm.zip`} download>
+                  Paquet SCORM 1.2
+                </a>
+              </td>
+              <td>
+                {lesson.questions.length === 0 ? (
+                  <span class="meta">Aucune</span>
+                ) : (
+                  <a href={`${base}telechargements/${lesson.slug}.xml`} download>
+                    Moodle XML ({lesson.questions.length})
+                  </a>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )
+  }
+
+  <h2>Pourquoi l'apprentissage actif</h2>
+  <ul class="prose">
+    {
+      evidence.map((e) => (
+        <li>
+          <a href={e.url}>{e.text}</a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

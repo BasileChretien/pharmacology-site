@@ -1,0 +1,30 @@
+---
+// The lesson as it appears inside a SCORM package. After the build,
+// scripts/package-scorm.mjs zips this page with its assets and removes it from the site.
+import LessonArticle from '../../components/LessonArticle.astro';
+import Bare from '../../layouts/Bare.astro';
+import { visibleLessons, type LessonBundle } from '../../lib/lessons';
+
+export async function getStaticPaths() {
+  const lessons = await visibleLessons();
+  return lessons.map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
+}
+
+interface Props {
+  lesson: LessonBundle;
+}
+
+const { lesson } = Astro.props;
+const draft = lesson.problems.length > 0;
+const title = `${draft ? 'BROUILLON - ' : ''}${lesson.entry.data.title}`;
+---
+
+<Bare title={title}>
+  <LessonArticle lesson={lesson} />
+</Bare>
+
+<script>
+  import { mountScorm } from '../../lib/scorm-dom';
+
+  mountScorm();
+</script>

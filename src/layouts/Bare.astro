@@ -1,0 +1,31 @@
+---
+// Page without site navigation, for content that runs inside a learning platform.
+import '../styles/global.css';
+import { SITE_NAME } from '../config';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        {SITE_NAME}. Contenu pédagogique, sans valeur de recommandation pour le soin.
+      </div>
+    </footer>
+  </body>
+</html>

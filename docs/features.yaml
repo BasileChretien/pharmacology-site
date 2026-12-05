@@ -88,10 +88,30 @@ features:
     stage: S'évaluer
     status: planned
 
-  - id: moodle-export
-    says: "A teacher downloads a lesson as a Moodle question bank or a SCORM 1.2 package that reports scores."
+  - id: moodle-question-bank
+    says: "A teacher downloads a lesson's practice questions as a Moodle XML question bank."
     stage: Enseigner
-    status: planned
+    status: partial
+    routes: ["/telechargements/[slug].xml/", "/enseignants/"]
+    files: [src/lib/moodle-xml.ts]
+    tests: [tests/moodle-xml.test.ts]
+    limits: "The file is well formed and follows Moodle's documentation, but it has not been imported into a real Moodle yet."
+
+  - id: scorm-package
+    says: "A teacher downloads a lesson as a SCORM 1.2 package that reports completion and a score to Moodle."
+    stage: Enseigner
+    status: partial
+    routes: ["/scorm/[slug]/"]
+    files: [scripts/package-scorm.mjs, src/lib/scorm.ts, src/lib/scorm-dom.ts, src/layouts/Bare.astro]
+    tests: [tests/scorm.test.ts]
+    limits: "Checked against a stand-in for the platform's interface, not in a real Moodle. The score counts the in-lesson checks only. Each package carries every site asset (about 0.9 MB)."
+
+  - id: review-build
+    says: "A build made with npm run build:review includes draft lessons, marked as drafts, so that reviewers and test teachers can see them."
+    stage: Publier
+    status: partial
+    files: [src/lib/lessons.ts]
+    limits: "No automated test. Must never be the build that is deployed publicly."
 
   - id: account-sync
     says: "An optional account keeps progress in step between phone and laptop, with export and deletion."

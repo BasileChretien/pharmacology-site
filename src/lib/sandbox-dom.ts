@@ -142,6 +142,7 @@ function mount(box: HTMLElement): void {
   const feedback = box.querySelector<HTMLElement>('.feedback');
   const verdict = box.querySelector<HTMLElement>('.verdict');
   let predicted: number | null = null;
+  let reported = false;
 
   writeControls(box, DEFAULT_REGIMEN);
   render(box);
@@ -178,6 +179,12 @@ function mount(box: HTMLElement): void {
           : `Votre prédiction n'était pas la bonne. Réponse : ${answer}`;
     }
     if (feedback) feedback.hidden = false;
+    if (!reported) {
+      reported = true;
+      box.dispatchEvent(
+        new CustomEvent('verification', { bubbles: true, detail: { correct: predicted === correct } }),
+      );
+    }
   });
 }
 
