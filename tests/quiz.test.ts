@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { grade, isEmpty, isUnreadableNumber, normaliseText, parseNumber, score } from '../src/lib/quiz';
+import { countLabel, grade, isEmpty, isUnreadableNumber, normaliseText, parseNumber, score } from '../src/lib/quiz';
 import { questionSchema, type Question } from '../src/lib/schemas';
 
 const q = (input: object): Question => questionSchema.parse(input);
@@ -60,6 +60,14 @@ describe('normaliseText', () => {
     expect(normaliseText('α1')).toBe('alpha1');
     expect(normaliseText('µg')).toBe(normaliseText('μg'));
   });
+
+  it('spells out every Greek letter, with or without an accent', () => {
+    expect(normaliseText('récepteur σ')).toBe('recepteur sigma');
+    expect(normaliseText('θ')).toBe('theta');
+    expect(normaliseText('φ ψ χ')).toBe('phi psi chi');
+    expect(normaliseText('ά')).toBe('alpha');
+    expect(normaliseText('ς')).toBe('sigma');
+  });
 });
 
 describe('grade: choices', () => {
@@ -114,6 +122,15 @@ describe('grade: short text', () => {
     expect(grade(qroc, { text: ' VOLUME  de distribution. ' })).toBe(true);
     expect(grade(qroc, { text: 'clairance' })).toBe(false);
   });
+
+  it('takes a Greek letter and its name, joined or not, as the same answer', () => {
+    const alpha = q({ ...base, id: 'f', type: 'qroc', answer: 'α1-bloquant' });
+    expect(grade(alpha, { text: 'alpha-1 bloquant' })).toBe(true);
+    expect(grade(alpha, { text: 'Alpha1-bloquant' })).toBe(true);
+    expect(grade(alpha, { text: 'α 1 bloquant' })).toBe(true);
+    expect(grade(alpha, { text: 'alpha-2 bloquant' })).toBe(false);
+    expect(grade(alpha, { text: 'β1-bloquant' })).toBe(false);
+  });
 });
 
 describe('isEmpty', () => {
@@ -152,5 +169,19 @@ describe('score', () => {
   it('counts correct answers out of the questions answered', () => {
     expect(score([true, false, true])).toEqual({ correct: 2, answered: 3 });
     expect(score([])).toEqual({ correct: 0, answered: 0 });
+  });
+});
+
+describe('countLabel', () => {
+  it('agrees with the number', () => {
+    expect(countLabel(12, false)).toBe('12 questions');
+    expect(countLabel(1, false)).toBe('1 question');
+  });
+
+  it('mentions the track only when one is chosen', () => {
+    expect(countLabel(3, true)).toBe('3 questions pour votre filière');
+    expect(countLabel(1, true)).toBe('1 question pour votre filière');
+    expect(countLabel(0, true)).toBe('Aucune question pour votre filière');
+    expect(countLabel(0, false)).toBe('Aucune question');
   });
 });
