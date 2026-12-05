@@ -76,10 +76,12 @@ export function normaliseText(text: string): string {
 
 /**
  * What two short answers are compared on: the normalised text without its spaces, so that
- * "α1-bloquant", "alpha1 bloquant" and "alpha-1 bloquant" are one answer.
+ * "α1-bloquant", "alpha1 bloquant" and "alpha-1 bloquant" are one answer. A space between
+ * two digits stays: it stands for the comma of "1,5" or the dash of "2-3", and removing it
+ * would make "15" or "23" a right answer.
  */
 function comparable(text: string): string {
-  return normaliseText(text).replace(/ /g, '');
+  return normaliseText(text).replace(/(?<!\d) | (?!\d)/g, '');
 }
 
 function decimalsOf(text: string): number {
