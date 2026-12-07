@@ -46,12 +46,27 @@ export const cardSchema = z.object({
 
 const option = z.object({ text: z.string().min(1), correct: z.boolean().default(false) });
 
+/** What makes a number more than a whole number, and so unsafe to compare as text. */
+const FORMATTED_NUMBER: readonly RegExp[] = [
+  // A sign: "−70 mV", "+5". A dash after a letter or a digit is not one ("COX-2", "5-HT3").
+  /(?:^|[\s(])[+\p{Pd}−]\s?\d/u,
+  // A decimal mark: "1,5", "0.5". A list ("2, 7 et 9") has a space after its comma.
+  /\d[.,]\d/,
+  // A range: "2-3", "2 – 3".
+  /\d\s*[\p{Pd}−]\s*\d/u,
+  // A fraction or a ratio: "1/2", "1:10". A name that ends in a digit is not one ("CYP3A4/5").
+  /(?<![\p{L}\d])\d+\s*[/:+×]\s*\d/u,
+  // A thousands space: "10 000".
+  /\d\s\d{3}(?!\d)/,
+];
+
 /**
- * True when a word of the answer is a number on its own, as in "1,5", "INR 2-3" or "−70 mV".
- * A digit inside a name ("α1-bloquant", "5-HT3", "COX-2") does not count.
+ * True when the answer holds a number that is more than a whole number: signed, decimal,
+ * a range, a fraction or written with a thousands space, with or without a letter touching
+ * it ("−70mV"). A whole number passes, alone or in a name: "diabète de type 2", "COX-2".
  */
-export function hasBareNumber(answer: string): boolean {
-  return answer.split(/\s+/).some((word) => /\p{N}/u.test(word) && !/\p{L}/u.test(word));
+export function hasFormattedNumber(answer: string): boolean {
+  return FORMATTED_NUMBER.some((pattern) => pattern.test(answer));
 }
 
 export const questionSchema = z
@@ -81,12 +96,12 @@ export const questionSchema = z
     if (!choice && !q.answer) {
       ctx.addIssue({ code: 'custom', message: `${q.id}: this question type needs an answer.` });
     }
-    // Short text is compared as words: a sign, a fraction or a large number is not graded
-    // reliably there. A numeric answer belongs in a "calcul" question.
-    if (q.type === 'qroc' && q.answer && hasBareNumber(q.answer)) {
+    // Short text is compared as words and whole numbers: a sign, a decimal, a range, a
+    // fraction or a thousands space is not graded reliably there.
+    if (q.type === 'qroc' && q.answer && hasFormattedNumber(q.answer)) {
       ctx.addIssue({
         code: 'custom',
-        message: `${q.id}: a short-answer (qroc) answer cannot hold a number on its own; use type "calcul", with the number alone as the answer and its unit in the stem.`,
+        message: `${q.id}: a short-answer (qroc) answer cannot hold a signed or decimal number, a range, a fraction or a thousands space; use type "calcul", with the number alone as the answer and its unit in the stem.`,
       });
     }
     // A reply to a calculation is read as a plain number, so the answer must be one too:
