@@ -58,12 +58,14 @@ const FORMATTED_NUMBER: readonly RegExp[] = [
   /(?<![\p{L}\d])\d+\s*[/:+×]\s*\d/u,
   // A thousands space: "10 000".
   /\d\s\d{3}(?!\d)/,
+  // Four digits or more: a reader may type "10000" with its thousands space.
+  /\d{4}/,
 ];
 
 /**
  * True when the answer holds a number that is more than a whole number: signed, decimal,
- * a range, a fraction or written with a thousands space, with or without a letter touching
- * it ("−70mV"). A whole number passes, alone or in a name: "diabète de type 2", "COX-2".
+ * a range, a fraction or of four digits or more, with or without a letter touching it
+ * ("−70mV"). A short whole number passes, alone or in a name: "diabète de type 2", "COX-2".
  */
 export function hasFormattedNumber(answer: string): boolean {
   return FORMATTED_NUMBER.some((pattern) => pattern.test(answer));
@@ -97,11 +99,11 @@ export const questionSchema = z
       ctx.addIssue({ code: 'custom', message: `${q.id}: this question type needs an answer.` });
     }
     // Short text is compared as words and whole numbers: a sign, a decimal, a range, a
-    // fraction or a thousands space is not graded reliably there.
+    // fraction or a number of four digits or more is not graded reliably there.
     if (q.type === 'qroc' && q.answer && hasFormattedNumber(q.answer)) {
       ctx.addIssue({
         code: 'custom',
-        message: `${q.id}: a short-answer (qroc) answer cannot hold a signed or decimal number, a range, a fraction or a thousands space; use type "calcul", with the number alone as the answer and its unit in the stem.`,
+        message: `${q.id}: a short-answer (qroc) answer cannot hold a signed or decimal number, a range, a fraction or a number of four digits or more; use type "calcul", with the number alone as the answer and its unit in the stem.`,
       });
     }
     // A reply to a calculation is read as a plain number, so the answer must be one too:
