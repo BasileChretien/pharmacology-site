@@ -45,6 +45,14 @@ export const cardSchema = z.object({
 
 const option = z.object({ text: z.string().min(1), correct: z.boolean().default(false) });
 
+/**
+ * True when a word of the answer is a number on its own, as in "1,5", "INR 2-3" or "−70 mV".
+ * A digit inside a name ("α1-bloquant", "5-HT3", "COX-2") does not count.
+ */
+export function hasBareNumber(answer: string): boolean {
+  return answer.split(/\s+/).some((word) => /\p{N}/u.test(word) && !/\p{L}/u.test(word));
+}
+
 export const questionSchema = z
   .object({
     id: z.string().min(1),
@@ -71,6 +79,14 @@ export const questionSchema = z
     }
     if (!choice && !q.answer) {
       ctx.addIssue({ code: 'custom', message: `${q.id}: this question type needs an answer.` });
+    }
+    // Short text is compared as words: a sign, a fraction or a large number is not graded
+    // reliably there. A numeric answer belongs in a "calcul" question.
+    if (q.type === 'qroc' && q.answer && hasBareNumber(q.answer)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `${q.id}: a short-answer (qroc) answer cannot hold a number on its own; use type "calcul" for a numeric answer.`,
+      });
     }
   });
 

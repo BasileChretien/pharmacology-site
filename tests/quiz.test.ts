@@ -3,6 +3,8 @@ import { countLabel, grade, isEmpty, isUnreadableNumber, normaliseText, parseNum
 import { questionSchema, type Question } from '../src/lib/schemas';
 
 const q = (input: object): Question => questionSchema.parse(input);
+/** A short-answer question the schema refuses (a bare number), to pin how grading treats it anyway. */
+const unchecked = (input: object): Question => input as Question;
 const base = { tracks: ['all'], stem: 'Question ?', explanation: 'Parce que.', sources: [] };
 
 const qru = q({ ...base, id: 'a', type: 'qru', options: [{ text: 'A', correct: true }, { text: 'B' }] });
@@ -133,24 +135,24 @@ describe('grade: short text', () => {
   });
 
   it('never joins two numbers that a comma, a point or a dash kept apart', () => {
-    const decimal = q({ ...base, id: 'g', type: 'qroc', answer: '1,5' });
+    const decimal = unchecked({ ...base, id: 'g', type: 'qroc', answer: '1,5' });
     expect(grade(decimal, { text: '15' })).toBe(false);
     expect(grade(decimal, { text: '1.5' })).toBe(true);
-    const range = q({ ...base, id: 'h', type: 'qroc', answer: 'INR 2-3' });
+    const range = unchecked({ ...base, id: 'h', type: 'qroc', answer: 'INR 2-3' });
     expect(grade(range, { text: 'INR 23' })).toBe(false);
     expect(grade(range, { text: 'inr 2 - 3' })).toBe(true);
-    const dose = q({ ...base, id: 'i', type: 'qroc', answer: '0,5 mg/kg' });
+    const dose = unchecked({ ...base, id: 'i', type: 'qroc', answer: '0,5 mg/kg' });
     expect(grade(dose, { text: '05 mg/kg' })).toBe(false);
     expect(grade(dose, { text: '0.5mg/kg' })).toBe(true);
   });
 
   it('tells a decimal from a range', () => {
-    const range = q({ ...base, id: 'j', type: 'qroc', answer: 'INR 2-3' });
+    const range = unchecked({ ...base, id: 'j', type: 'qroc', answer: 'INR 2-3' });
     expect(grade(range, { text: 'INR 2,3' })).toBe(false);
     expect(grade(range, { text: 'INR 2.3' })).toBe(false);
     expect(grade(range, { text: 'INR 2 3' })).toBe(false);
     expect(grade(range, { text: 'INR 2–3' })).toBe(true);
-    const decimal = q({ ...base, id: 'k', type: 'qroc', answer: '1,5' });
+    const decimal = unchecked({ ...base, id: 'k', type: 'qroc', answer: '1,5' });
     expect(grade(decimal, { text: '1-5' })).toBe(false);
     expect(grade(decimal, { text: '1/5' })).toBe(false);
     expect(grade(decimal, { text: '1 , 5' })).toBe(true);
