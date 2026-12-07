@@ -3,7 +3,7 @@ import { countLabel, grade, isEmpty, isUnreadableNumber, normaliseText, parseNum
 import { questionSchema, type Question } from '../src/lib/schemas';
 
 const q = (input: object): Question => questionSchema.parse(input);
-/** A short-answer question the schema refuses (a bare number), to pin how grading treats it anyway. */
+/** A short-answer question the schema refuses (a decimal, a range), to pin how grading treats it anyway. */
 const unchecked = (input: object): Question => input as Question;
 const base = { tracks: ['all'], stem: 'Question ?', explanation: 'Parce que.', sources: [] };
 
@@ -156,6 +156,12 @@ describe('grade: short text', () => {
     expect(grade(decimal, { text: '1-5' })).toBe(false);
     expect(grade(decimal, { text: '1/5' })).toBe(false);
     expect(grade(decimal, { text: '1 , 5' })).toBe(true);
+  });
+
+  it('grades a whole number in a name whether it is spaced or not', () => {
+    const type2 = q({ ...base, id: 'm', type: 'qroc', answer: 'diabète de type 2' });
+    expect(grade(type2, { text: 'Diabete de type2' })).toBe(true);
+    expect(grade(type2, { text: 'diabète de type 1' })).toBe(false);
   });
 
   it('still ignores a dash or a space that does not sit between two digits', () => {
