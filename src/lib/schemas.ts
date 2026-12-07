@@ -1,5 +1,6 @@
 // Shapes of the authored files. Used by Astro's content collections and by the tests.
 import { z } from 'astro/zod';
+import { parseNumber } from './quiz';
 
 const tracks = z.array(z.string().min(1)).min(1).default(['all']);
 
@@ -85,7 +86,15 @@ export const questionSchema = z
     if (q.type === 'qroc' && q.answer && hasBareNumber(q.answer)) {
       ctx.addIssue({
         code: 'custom',
-        message: `${q.id}: a short-answer (qroc) answer cannot hold a number on its own; use type "calcul" for a numeric answer.`,
+        message: `${q.id}: a short-answer (qroc) answer cannot hold a number on its own; use type "calcul", with the number alone as the answer and its unit in the stem.`,
+      });
+    }
+    // A reply to a calculation is read as a plain number, so the answer must be one too:
+    // with "-70 mV" or "1/2" no reply would ever be marked right.
+    if (q.type === 'calcul' && q.answer && parseNumber(q.answer) === null) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `${q.id}: a calculation (calcul) answer must be a number alone, such as "6,9" or "-70"; put the unit in the stem.`,
       });
     }
   });

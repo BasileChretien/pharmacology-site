@@ -34,3 +34,19 @@ describe('questionSchema: short answers', () => {
     expect(questionSchema.safeParse({ ...base, id: 'b', type: 'calcul', answer: '1,5' }).success).toBe(true);
   });
 });
+
+describe('questionSchema: calculations', () => {
+  const calcul = (answer: string) => questionSchema.safeParse({ ...base, id: 'c', type: 'calcul', answer });
+
+  it('refuses an answer that cannot be read as a number, since no reply would ever match it', () => {
+    for (const answer of ['-70 mV', 'INR 2-3', '1/2', '0,5 mg/kg', '50 %', 'sept']) {
+      expect(calcul(answer).success, answer).toBe(false);
+    }
+  });
+
+  it('accepts a plain number, signed or with a decimal comma', () => {
+    for (const answer of ['50', '6,9', '-70', '1 250', '0.5']) {
+      expect(calcul(answer).success, answer).toBe(true);
+    }
+  });
+});
