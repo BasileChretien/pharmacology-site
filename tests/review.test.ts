@@ -49,4 +49,20 @@ describe('publish gate', () => {
     expect(problems[0]).toContain('q7');
     expect(problems[0]).toContain('ghost');
   });
+
+  it('words every reason in French, as the lesson page shows them to readers', () => {
+    const drafted = publishProblems(lesson({ review: { status: 'drafted' } }), []);
+    expect(drafted).toEqual(['La leçon est encore un brouillon.']);
+
+    const all = [
+      ...publishProblems(lesson({ review: { status: 'author-checked' } }), []),
+      ...publishProblems(lesson({ review: { status: 'peer-checked', author_checked: check } }), []),
+      ...publishProblems(lesson({ sources: [] }), []),
+      ...publishProblems(lesson(), [item({ sources: [] }), item({ id: 'q7', sources: ['ghost'] })]),
+    ];
+    expect(all).toHaveLength(5);
+    for (const reason of all) {
+      expect(reason).not.toMatch(/(the|needs|has|cites|which|lesson)/i);
+    }
+  });
 });
