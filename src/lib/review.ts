@@ -22,24 +22,25 @@ export interface SourcedItem {
   sources: readonly string[];
 }
 
+// The reasons are in French: the lesson page shows them to readers of a review build.
 export function publishProblems(lesson: Reviewable, items: readonly SourcedItem[]): string[] {
   const { status, author_checked, peer_checked } = lesson.review;
   const problems: string[] = [];
 
-  if (status === 'drafted') problems.push('The lesson is still a draft.');
+  if (status === 'drafted') problems.push('La leçon est encore un brouillon.');
   if (status !== 'drafted' && !author_checked) {
-    problems.push(`Status "${status}" needs a named author check.`);
+    problems.push(`Le statut « ${status} » exige une relecture de l'auteur, avec son nom.`);
   }
   if (status === 'peer-checked' && !peer_checked) {
-    problems.push('Status "peer-checked" needs a named peer check.');
+    problems.push('Le statut « peer-checked » exige une relecture par un pair, avec son nom.');
   }
-  if (lesson.sources.length === 0) problems.push('The lesson lists no source.');
+  if (lesson.sources.length === 0) problems.push('La leçon ne liste aucune source.');
 
   const known = new Set(lesson.sources.map((s) => s.id));
   for (const item of items) {
-    if (item.sources.length === 0) problems.push(`${item.id} has no source.`);
+    if (item.sources.length === 0) problems.push(`${item.id} : aucune source.`);
     for (const ref of item.sources.filter((s) => !known.has(s))) {
-      problems.push(`${item.id} cites "${ref}", which is not in the lesson's sources.`);
+      problems.push(`${item.id} : la source « ${ref} » est absente des sources de la leçon.`);
     }
   }
   return problems;

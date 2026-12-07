@@ -1,6 +1,6 @@
 // Runs the revision page in the browser: shows one card at a time, records the
 // answer, saves progress on the device.
-import { formatDelay } from './format';
+import { cardCountLabel, formatDelay } from './format';
 import {
   clearProgress,
   exportProgress,
@@ -204,7 +204,7 @@ export function mountRevision(root: HTMLElement): void {
     try {
       progress = importProgress(await file.text());
       saveProgress(localStorage, progress);
-      say(`Progression importée : ${Object.keys(progress).length} cartes.`);
+      say(`Progression importée : ${cardCountLabel(Object.keys(progress).length)}.`);
       next();
     } catch {
       say("Ce fichier n'est pas un export de progression de ce site.");
