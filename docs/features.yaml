@@ -61,8 +61,8 @@ features:
     stage: S'évaluer
     status: works
     files: [src/lib/quiz.ts, src/lib/quiz-dom.ts, src/components/Quiz.astro]
-    tests: [tests/quiz.test.ts]
-    limits: "Nothing is saved between visits. The page wiring has no automated test. Inside a SCORM package these answers do not count in the reported score."
+    tests: [tests/quiz.test.ts, tests/schemas.test.ts]
+    limits: "Nothing is saved between visits. The page wiring has no automated test. Inside a SCORM package these answers do not count in the reported score. A short-answer question takes words only: an answer holding a number on its own is refused when the lesson is read."
 
   - id: spaced-repetition
     says: "Review cards come back at growing intervals, in a guided path that opens levels as they are mastered or in free revision."
