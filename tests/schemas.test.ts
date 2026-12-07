@@ -8,6 +8,8 @@ describe('hasFormattedNumber', () => {
   it('finds a sign, a decimal, a range, a fraction or a thousands space', () => {
     const refused = [
       '1,5', '0.5', 'INR 2-3', 'INR 2 – 3', '−70 mV', '-70 mV', '+5', '10 000 UI', '1/2', '1:10', '0,5 mg/kg',
+      // A large number is typed with or without its thousands space: neither form is safe.
+      '10000 UI', '4000 mg',
       // A letter touching the number does not hide it.
       '−70mV', 'INR:2-3', 'x1,5', '0,5mg/kg',
     ];
@@ -17,7 +19,7 @@ describe('hasFormattedNumber', () => {
   it('accepts a whole number, alone or in a name', () => {
     const accepted = [
       'diabète de type 2', 'phase 2', 'HTA de grade 3', 'facteurs 2, 7, 9 et 10', '50 %', '70 mV', '2 à 3',
-      'α1-bloquant', '5-HT3', 'COX-2', 'CYP3A4', 'CYP3A4/5', 'vitamine B12', 'Volume de distribution',
+      'α1-bloquant', '5-HT3', 'COX-2', 'CYP3A4', 'CYP3A4/5', 'vitamine B12', 'Volume de distribution', '500 mg', 'CYP450',
     ];
     for (const answer of accepted) expect(hasFormattedNumber(answer), answer).toBe(false);
   });
