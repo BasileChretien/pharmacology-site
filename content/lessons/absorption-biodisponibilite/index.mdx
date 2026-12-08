@@ -45,9 +45,9 @@ sources:
 updated: 2026-12-08
 ---
 
-Un médicament n'agit que s'il atteint sa cible. Sauf par voie intraveineuse, il doit d'abord
-passer de son site d'administration à la circulation générale : c'est l'absorption
-[[1]](#source-cnpm-etapes). Cette étape répond à deux questions pratiques : quelle part de la
+Un médicament n'agit que s'il atteint sa cible. Quand on cherche un effet dans tout
+l'organisme, il doit d'abord gagner le sang depuis l'endroit où il est administré, sauf s'il y
+est injecté directement : c'est l'absorption [[1]](#source-cnpm-etapes). Cette étape répond à deux questions pratiques : quelle part de la
 dose arrive dans le sang, et en combien de temps ?
 
 Les exemples chiffrés du tronc commun portent sur un médicament fictif.
@@ -77,21 +77,25 @@ La forme galénique agit sur la libération [[1]](#source-cnpm-etapes) :
 Deux mécanismes principaux permettent la résorption par voie orale
 [[1]](#source-cnpm-etapes).
 
-**La diffusion passive.** La membrane digestive est de nature lipidique : pour la traverser,
-une molécule doit être liposoluble et non ionisée. La diffusion suit le gradient de
-concentration et ne consomme pas d'énergie. Elle n'est ni spécifique, ni saturable, et ne
-donne pas lieu à une compétition entre médicaments.
+**La diffusion passive.** La paroi digestive se comporte comme une couche de graisse. Une
+molécule la franchit d'autant mieux qu'elle se dissout dans les graisses (liposoluble) et
+qu'elle ne porte pas de charge électrique (non ionisée). Elle va du côté le plus concentré
+vers le moins concentré, sans dépense d'énergie. Toute molécule qui remplit ces conditions
+passe ainsi : ce passage n'a pas de plafond (il n'est pas saturable), et deux médicaments ne
+s'y gênent pas (pas de compétition).
 
-La part non ionisée dépend du pKa du médicament et du pH du milieu. Un acide faible est
-surtout non ionisé en milieu acide : sa résorption est favorisée dans l'estomac. Une base
-faible est très ionisée en milieu acide : elle est résorbée dans l'intestin, où le pH est plus
-élevé.
+Beaucoup de médicaments sont des bases faibles ou des acides faibles : leur charge dépend de
+leur pKa et du pH du milieu. Dans l'estomac, très acide, un acide faible est peu ionisé et
+peut déjà être résorbé. Une base faible y est ionisée : c'est dans l'intestin, moins acide,
+qu'elle est résorbée.
 
-**Le transport actif.** Le médicament se lie à un transporteur membranaire et traverse contre
-le gradient de concentration. Ce mécanisme est spécifique et saturable, il donne lieu à une
-compétition, et d'autres médicaments peuvent l'inhiber ou l'induire. Certains transporteurs
-de la barrière intestinale limitent au contraire l'absorption : la glycoprotéine P (P-gp) est
-au premier plan.
+**Le transport actif.** Une protéine de la membrane, le transporteur, prend en charge le
+médicament et peut le faire passer du côté le moins concentré vers le plus concentré. Un
+transporteur ne reconnaît que certaines molécules (il est spécifique), son débit a un plafond
+(il est saturable), et deux médicaments qui l'empruntent se font concurrence. Un autre
+médicament peut aussi freiner ou stimuler son activité : c'est une source d'interactions.
+Tous les transporteurs ne font pas entrer le médicament : la glycoprotéine P (P-gp) semble
+être celui qui limite le plus l'absorption intestinale.
 
 <Verif
   question="Un médicament est une base faible. Où sa résorption digestive est-elle favorisée ?"
@@ -120,10 +124,11 @@ Deux conséquences pratiques :
 
 ## La biodisponibilité : combien, et à quelle vitesse
 
-La biodisponibilité, notée $F$, est la fraction de la dose administrée qui parvient sous forme
-inchangée dans la circulation générale, et la vitesse à laquelle elle y parvient
-[[1]](#source-cnpm-etapes) [[3]](#source-cnpm-parametres). Elle se définit pour une voie
-d'administration et pour une forme pharmaceutique données [[3]](#source-cnpm-parametres).
+La biodisponibilité, notée $F$, décrit deux choses : la part de la dose qui arrive intacte
+dans la circulation générale, et la vitesse à laquelle elle y arrive
+[[1]](#source-cnpm-etapes) [[3]](#source-cnpm-parametres). Elle ne vaut que pour une voie et
+pour une forme pharmaceutique : le même principe actif peut en avoir plusieurs
+[[3]](#source-cnpm-parametres).
 
 **La quantité.** Par voie intraveineuse, toute la dose atteint la circulation : la
 biodisponibilité est de 100 % par définition [[1]](#source-cnpm-etapes)
@@ -183,9 +188,9 @@ générale [[1]](#source-cnpm-etapes).
 
 | Voie | Passage par le foie avant la circulation générale | À retenir |
 | --- | --- | --- |
-| Intraveineuse | Non | Voie de référence : biodisponibilité de 100 %, délai le plus court |
+| Intraveineuse | Non | Toute la dose est dans le sang, sans délai d'absorption |
 | Sous-cutanée, intramusculaire | Non | Le médicament franchit la paroi des capillaires |
-| Orale | Oui | Voie la plus courante ; biodisponibilité variable, parfois très faible |
+| Orale | Oui | La plus utilisée ; la part qui arrive dans le sang va de presque tout à très peu, selon le médicament |
 | Rectale | En partie | Une partie des veines du rectum ne rejoint pas le système porte |
 | Sublinguale, nasale | Non | Absorption très rapide |
 | Transdermique | Non | Longue durée d'action (patchs) |
@@ -194,8 +199,8 @@ Ce tableau résume deux pages du Collège national de pharmacologie médicale
 [[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies).
 
 Les voies locales (collyre, inhalation, application sur la peau) visent un effet au site
-d'administration. Un passage dans la circulation générale reste toujours possible, avec ses
-effets [[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies).
+d'administration. Une partie du médicament peut malgré tout rejoindre le sang et agir
+ailleurs [[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies).
 
 ## Selon votre filière
 
@@ -217,20 +222,20 @@ surdosage [[1]](#source-cnpm-etapes).
 
 <Bloc filieres="pharmacie" titre="Pharmacie · biodisponibilité relative et bioéquivalence">
 
-La biodisponibilité absolue compare une voie à la voie intraveineuse. La biodisponibilité
-relative compare deux formes d'un même médicament données par la même voie, par exemple un
-comprimé et un sirop. La comparaison porte sur trois paramètres : $F$, $C_{max}$ et $T_{max}$.
-Quand ils sont comparables, les deux formes sont dites bioéquivalentes. La bioéquivalence est
-un critère essentiel pour reconnaître un médicament générique
+Jusqu'ici, la référence était la voie intraveineuse : on parle de biodisponibilité absolue.
+On peut aussi prendre pour référence une autre forme donnée par la même voie, un sirop face à
+un comprimé par exemple : c'est la biodisponibilité relative. On regarde alors si la quantité
+absorbée ($F$) et la vitesse ($C_{max}$, $T_{max}$) sont proches. Si elles le sont, les deux
+formes sont bioéquivalentes. C'est l'une des preuves demandées à un médicament générique
 [[3]](#source-cnpm-parametres).
 
 </Bloc>
 
 <Bloc filieres="infirmier" titre="Sciences infirmières · ne pas modifier une forme sans vérifier">
 
-La forme d'un médicament conditionne sa vitesse de résorption. Modifier sa présentation, par
-exemple ouvrir une gélule, peut changer fortement l'exposition du patient
-[[2]](#source-cnpm-voies).
+La vitesse à laquelle un principe actif est résorbé tient à la façon dont le médicament est
+fabriqué. Une gélule ouverte n'est plus la forme prévue : la quantité de médicament que
+reçoit l'organisme peut s'en trouver très différente [[2]](#source-cnpm-voies).
 
 Le raisonnement est celui de cette leçon : une forme à libération prolongée est conçue pour
 libérer le principe actif progressivement, et une forme gastrorésistante pour le protéger de
@@ -253,7 +258,7 @@ comprimé, il faut donc vérifier que cette forme le permet.
 <Bloc filieres="odontologie, reeducation" titre="Odontologie, kinésithérapie et pédicurie-podologie · voies locales">
 
 Une application locale cherche un effet sur place et limite les effets à distance. Elle ne les
-supprime pas : un passage du médicament dans la circulation générale est toujours possible
+supprime pas : une partie du médicament peut rejoindre le sang et agir ailleurs
 [[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies). Un effet inattendu à distance du site
 d'application mérite donc d'être relié au traitement local.
 
@@ -266,8 +271,8 @@ d'application mérite donc d'être relié au traitement local.
   digestive.
 - Par voie orale, l'effet de premier passage, intestinal puis hépatique, peut réduire la
   quantité qui atteint la circulation générale.
-- La biodisponibilité $F$ est la fraction de la dose qui atteint la circulation générale sous
-  forme inchangée, et la vitesse de ce passage ; elle est de 100 % par voie intraveineuse.
+- La biodisponibilité $F$ est la part de la dose qui arrive intacte dans la circulation
+  générale, avec la vitesse de cette arrivée ; elle est de 100 % par voie intraveineuse.
 - Elle se calcule par un rapport d'aires sous la courbe, et sert à calculer la dose lors d'un
   changement de voie.
 - Une biodisponibilité faible expose aux interactions.
