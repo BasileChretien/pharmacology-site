@@ -1,0 +1,153 @@
+# Numbers in the shared questions describe a fictitious drug.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-forme-active
+    type: qru
+    tracks: [all]
+    stem: "Dans le plasma, quelle forme d'un médicament peut atteindre sa cible ?"
+    options:
+      - { text: "La forme libre", correct: true }
+      - { text: "La forme liée à l'albumine" }
+      - { text: "Les deux formes, de la même façon" }
+    explanation: "Seule la forme libre est active. La forme liée ne traverse pas les membranes : elle constitue une réserve."
+    sources: [cnpm-etapes]
+
+  - id: q-libre-calcul
+    type: calcul
+    tracks: [all]
+    stem: "Concentration plasmatique totale : 20 mg/L. Liaison aux protéines : 95 %. Quelle est la concentration libre, en mg/L ?"
+    answer: "1"
+    explanation: "La forme libre représente 100 − 95 = 5 % du total : 20 × 0,05 = 1 mg/L."
+    sources: [cnpm-etapes]
+
+  - id: q-liaison-forte
+    type: qru
+    tracks: [all]
+    stem: "À partir de quel pourcentage de liaison aux protéines plasmatiques parle-t-on de médicament fortement lié ?"
+    options:
+      - { text: "25 %" }
+      - { text: "50 %" }
+      - { text: "75 %", correct: true }
+      - { text: "99 %" }
+    explanation: "On considère qu'un médicament est fortement lié quand son pourcentage de liaison dépasse 75 %."
+    sources: [cnpm-etapes]
+
+  - id: q-deplacement
+    type: qru
+    tracks: [all]
+    stem: "Un médicament en déplace un autre de sa liaison aux protéines du plasma. Quelle est la conséquence habituelle ?"
+    options:
+      - { text: "Un surdosage durable du médicament déplacé" }
+      - { text: "Une modification transitoire des concentrations, avec peu de conséquences cliniques", correct: true }
+      - { text: "Un arrêt de l'élimination du médicament déplacé" }
+    explanation: "La forme libre est aussi celle qui est éliminée : quand elle augmente, l'élimination augmente, et les concentrations ne sont modifiées que de façon transitoire."
+    sources: [cnpm-etapes]
+
+  - id: q-tissus
+    type: qrm
+    tracks: [all]
+    stem: "Quelles caractéristiques favorisent une large distribution d'un médicament dans les tissus ?"
+    options:
+      - { text: "Une faible liaison aux protéines du plasma", correct: true }
+      - { text: "Une forte affinité pour les protéines des tissus", correct: true }
+      - { text: "Une liposolubilité importante", correct: true }
+      - { text: "Une forte liaison aux protéines du plasma" }
+    explanation: "Un médicament diffuse d'autant plus largement qu'il est peu lié dans le plasma, qu'il a de l'affinité pour les tissus et qu'il est liposoluble. Fortement lié dans le plasma, il y reste davantage."
+    sources: [cnpm-etapes]
+
+  - id: q-irrigation
+    type: qrm
+    tracks: [all]
+    stem: "Parmi ces organes et tissus, lesquels sont bien irrigués et reçoivent donc rapidement un médicament ?"
+    options:
+      - { text: "Le foie", correct: true }
+      - { text: "Le cerveau", correct: true }
+      - { text: "L'os" }
+      - { text: "Les graisses" }
+    explanation: "Le foie, les reins, le cœur, les poumons et le cerveau sont bien irrigués ; l'os, la peau et les graisses le sont peu."
+    sources: [cnpm-etapes]
+
+  - id: q-pgp
+    type: qru
+    tracks: [all]
+    stem: "Quel est l'effet de la glycoprotéine P au niveau de la barrière hémato-encéphalique ?"
+    options:
+      - { text: "Elle fait entrer les médicaments dans le cerveau" }
+      - { text: "Elle limite l'entrée de nombreux médicaments dans le cerveau", correct: true }
+      - { text: "Elle lie les médicaments dans le plasma" }
+    explanation: "La glycoprotéine P est un transporteur d'efflux : elle fait sortir les médicaments des cellules et limite leur pénétration dans le cerveau."
+    sources: [cnpm-etapes]
+
+  - id: q-vd-calcul
+    type: calcul
+    tracks: [all]
+    stem: "On injecte 300 mg par voie intraveineuse. La concentration plasmatique initiale est de 2 mg/L. Quel est le volume de distribution, en litres ?"
+    answer: "150"
+    explanation: "Volume de distribution = dose / concentration initiale = 300 / 2 = 150 L."
+    sources: [cnpm-parametres, sp-vd]
+
+  - id: q-vd-lecture
+    type: qru
+    tracks: [all]
+    stem: "Deux médicaments sont injectés à la même dose. La concentration plasmatique initiale est de 5 mg/L pour le premier et de 1 mg/L pour le second. Lequel diffuse le plus dans les tissus ?"
+    options:
+      - { text: "Le premier" }
+      - { text: "Le second", correct: true }
+      - { text: "On ne peut pas le dire" }
+    explanation: "À dose égale, une concentration plasmatique plus basse correspond à un volume de distribution plus grand, donc à une distribution plus large dans les tissus."
+    sources: [cnpm-etapes]
+
+  - id: q-vd-variation
+    type: qru
+    tracks: [all]
+    stem: "Chez un patient, le volume de distribution d'un médicament est plus grand que d'habitude. À dose égale, que devient sa concentration ?"
+    options:
+      - { text: "Elle augmente" }
+      - { text: "Elle diminue", correct: true }
+      - { text: "Elle ne change pas" }
+    explanation: "Une augmentation du volume de distribution s'accompagne d'une baisse de la concentration ; une diminution, d'une hausse."
+    sources: [cnpm-parametres]
+
+  - id: q-exemples
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Lequel de ces médicaments a le plus petit volume de distribution ?"
+    options:
+      - { text: "La gentamicine", correct: true }
+      - { text: "La digoxine" }
+      - { text: "La chloroquine" }
+    explanation: "Gentamicine 0,25 L/kg, digoxine 7 L/kg, chloroquine 100 L/kg."
+    sources: [cnpm-parametres]
+
+  - id: q-obese
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Chez le sujet obèse, que devient le volume de distribution d'un médicament liposoluble comme le propofol ?"
+    options:
+      - { text: "Il augmente", correct: true }
+      - { text: "Il diminue" }
+      - { text: "Il ne change pas" }
+    explanation: "Le volume de distribution d'un médicament liposoluble augmente chez le sujet obèse. C'est pourquoi la posologie se calcule, selon le médicament, sur le poids total ou sur le poids idéal."
+    sources: [cnpm-parametres]
+
+  - id: q-dosage-total
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Pourquoi la concentration totale d'un médicament suffit-elle le plus souvent pour suivre un traitement ?"
+    options:
+      - { text: "Parce que la forme liée est la forme active" }
+      - { text: "Parce que le rapport entre forme liée et forme libre est souvent constant", correct: true }
+      - { text: "Parce que la forme libre ne peut pas être éliminée" }
+    explanation: "Seule la forme libre diffuse et agit, mais le rapport entre les deux formes est souvent constant : la concentration totale reflète alors la concentration libre."
+    sources: [cnpm-etapes]
+
+  - id: q-grossesse-vd
+    type: qru
+    tracks: [maieutique]
+    stem: "Pendant la grossesse, que devient le volume de distribution des médicaments hydrophiles ?"
+    options:
+      - { text: "Il augmente, avec le volume sanguin maternel", correct: true }
+      - { text: "Il diminue" }
+      - { text: "Il ne change pas" }
+    explanation: "Le volume sanguin maternel augmente de 40 à 50 %, et le volume de distribution des médicaments hydrophiles augmente."
+    sources: [costantine-2014]
