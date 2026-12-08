@@ -50,6 +50,8 @@ describe('publish gate', () => {
     expect(problems[0]).toContain('ghost');
   });
 
+  const ENGLISH = /\b(the|needs|has|cites|which|lesson)\b/i;
+
   it('words every reason in French, as the lesson page shows them to readers', () => {
     const drafted = publishProblems(lesson({ review: { status: 'drafted' } }), []);
     expect(drafted).toEqual(['La leçon est encore un brouillon.']);
@@ -60,9 +62,12 @@ describe('publish gate', () => {
       ...publishProblems(lesson({ sources: [] }), []),
       ...publishProblems(lesson(), [item({ sources: [] }), item({ id: 'q7', sources: ['ghost'] })]),
     ];
+    // Control: the pattern does reject the English wording this replaced.
+    expect('The lesson is still a draft.').toMatch(ENGLISH);
+    expect('c1 has no source.').toMatch(ENGLISH);
     expect(all).toHaveLength(5);
     for (const reason of all) {
-      expect(reason).not.toMatch(/(the|needs|has|cites|which|lesson)/i);
+      expect(reason).not.toMatch(ENGLISH);
     }
   });
 });
