@@ -1,0 +1,141 @@
+# Numbers in the shared questions describe a fictitious drug.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-f-definition
+    type: qru
+    tracks: [all]
+    stem: "Quelle proposition définit la biodisponibilité d'un médicament ?"
+    options:
+      - { text: "La fraction de la dose qui parvient sous forme inchangée dans la circulation générale, et la vitesse de ce passage", correct: true }
+      - { text: "Le volume de plasma totalement épuré du médicament par unité de temps" }
+      - { text: "La fraction du médicament liée aux protéines plasmatiques" }
+      - { text: "Le temps nécessaire pour que la concentration plasmatique diminue de moitié" }
+    explanation: "La biodisponibilité associe une quantité (la fraction F) et une vitesse. Les autres propositions définissent la clairance, la fixation protéique et la demi-vie."
+    sources: [cnpm-etapes, cnpm-parametres]
+
+  - id: q-etapes
+    type: qru
+    tracks: [all]
+    stem: "Un comprimé gastrorésistant est avalé. Que modifie cette forme ?"
+    options:
+      - { text: "Elle prolonge la libération pendant plusieurs heures" }
+      - { text: "Elle déplace la libération vers l'intestin, sans la prolonger", correct: true }
+      - { text: "Elle supprime l'effet de premier passage hépatique" }
+      - { text: "Elle porte la biodisponibilité à 100 %" }
+    explanation: "La forme gastrorésistante protège le principe actif de l'acidité de l'estomac : la libération est déplacée vers l'intestin, elle n'est pas prolongée."
+    sources: [cnpm-etapes]
+
+  - id: q-diffusion
+    type: qrm
+    tracks: [all]
+    stem: "Quelles propositions décrivent la diffusion passive à travers la membrane digestive ?"
+    options:
+      - { text: "Elle concerne la forme non ionisée et liposoluble", correct: true }
+      - { text: "Elle suit le gradient de concentration et ne consomme pas d'énergie", correct: true }
+      - { text: "Elle est saturable" }
+      - { text: "Elle donne lieu à une compétition entre médicaments" }
+    explanation: "La diffusion passive n'est ni spécifique ni saturable, et il n'y a pas de compétition. Ces trois caractères sont ceux du transport actif."
+    sources: [cnpm-etapes]
+
+  - id: q-acide-faible
+    type: qru
+    tracks: [all]
+    stem: "Où la résorption d'un acide faible est-elle favorisée ?"
+    options:
+      - { text: "Dans l'estomac, où il est surtout sous forme non ionisée", correct: true }
+      - { text: "Dans l'intestin, où il est surtout sous forme non ionisée" }
+      - { text: "Dans l'estomac, où il est surtout sous forme ionisée" }
+    explanation: "Un acide faible est essentiellement non ionisé en milieu acide, et seule la forme non ionisée traverse la membrane."
+    sources: [cnpm-etapes]
+
+  - id: q-epp
+    type: qrm
+    tracks: [all]
+    stem: "Quelles voies d'administration évitent complètement l'effet de premier passage hépatique ?"
+    options:
+      - { text: "Intraveineuse", correct: true }
+      - { text: "Sublinguale", correct: true }
+      - { text: "Orale" }
+      - { text: "Transdermique", correct: true }
+    explanation: "Par voie orale, le médicament gagne le foie par le système porte avant la circulation générale. Les voies intraveineuse, sublinguale et transdermique évitent ce passage. La voie rectale ne l'évite qu'en partie."
+    sources: [cnpm-etapes, cnpm-voies]
+
+  - id: q-f-calcul
+    type: calcul
+    tracks: [all]
+    stem: "Voie intraveineuse : dose de 100 mg, aire sous la courbe de 50 mg·h/L. Voie orale : dose de 200 mg, aire sous la courbe de 60 mg·h/L. Quelle est la biodisponibilité orale, en pourcentage ?"
+    answer: "60"
+    explanation: "F = (ASC orale × dose intraveineuse) / (ASC intraveineuse × dose orale) = (60 × 100) / (50 × 200) = 0,6, soit 60 %."
+    sources: [cnpm-etapes, cnpm-parametres]
+
+  - id: q-relais
+    type: calcul
+    tracks: [all]
+    stem: "La biodisponibilité orale d'un médicament est de 40 %. Sa dose intraveineuse est de 20 mg. Quelle dose orale, en mg, donne la même exposition ?"
+    answer: "50"
+    explanation: "Dose orale = dose intraveineuse / F = 20 / 0,4 = 50 mg."
+    sources: [cnpm-parametres]
+
+  - id: q-tmax
+    type: qru
+    tracks: [all]
+    stem: "Après une prise orale unique, que se passe-t-il au moment du pic de concentration (Cmax) ?"
+    options:
+      - { text: "L'absorption est terminée" }
+      - { text: "La vitesse d'absorption est égale à la vitesse d'élimination", correct: true }
+      - { text: "L'élimination n'a pas encore commencé" }
+    explanation: "Les concentrations montent tant que l'absorption l'emporte sur l'élimination. Au pic, les deux vitesses sont égales ; ensuite l'élimination l'emporte."
+    sources: [cnpm-parametres]
+
+  - id: q-pamplemousse
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Avec le jus de pamplemousse, la biodisponibilité de la félodipine passe de 15 à 45 %. Par combien l'exposition est-elle multipliée ?"
+    answer: "3"
+    explanation: "45 / 15 = 3. Le jus de pamplemousse inhibe le cytochrome P450 3A4 de l'intestin, donc l'effet de premier passage intestinal."
+    sources: [cnpm-etapes]
+
+  - id: q-interactions
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un inhibiteur enzymatique est associé à deux médicaments. Pour lequel le risque de surdosage par augmentation de la biodisponibilité est-il le plus grand ?"
+    options:
+      - { text: "Celui dont la biodisponibilité orale est de 15 %", correct: true }
+      - { text: "Celui dont la biodisponibilité orale est de 90 %" }
+      - { text: "Le risque est le même pour les deux" }
+    explanation: "Une biodisponibilité de 15 % peut être multipliée par trois, comme celle de la félodipine avec le jus de pamplemousse ; une biodisponibilité de 90 % ne peut guère augmenter."
+    sources: [cnpm-etapes]
+
+  - id: q-bioequivalence
+    type: qrm
+    tracks: [pharmacie]
+    stem: "Sur quels paramètres porte la comparaison de deux formes pour établir leur bioéquivalence ?"
+    options:
+      - { text: "La fraction F", correct: true }
+      - { text: "La concentration maximale (Cmax)", correct: true }
+      - { text: "Le délai du pic (Tmax)", correct: true }
+      - { text: "Le volume de distribution" }
+    explanation: "La biodisponibilité relative compare F, Cmax et Tmax de deux formes données par la même voie. Des paramètres comparables définissent la bioéquivalence."
+    sources: [cnpm-parametres]
+
+  - id: q-forme
+    type: qru
+    tracks: [infirmier]
+    stem: "Un patient n'arrive pas à avaler une gélule à libération prolongée. Que faire en premier ?"
+    options:
+      - { text: "Ouvrir la gélule et mélanger son contenu à l'alimentation" }
+      - { text: "Vérifier si cette forme peut être ouverte, car cela peut changer fortement l'exposition", correct: true }
+      - { text: "Doubler l'intervalle entre deux prises" }
+    explanation: "La forme conditionne la vitesse de résorption : modifier la présentation, par exemple ouvrir une gélule, peut avoir des conséquences importantes sur l'exposition."
+    sources: [cnpm-voies]
+
+  - id: q-voie-locale
+    type: qru
+    tracks: [odontologie, reeducation]
+    stem: "Un médicament est appliqué localement. Quelle proposition est exacte ?"
+    options:
+      - { text: "Il ne peut pas avoir d'effet à distance" }
+      - { text: "Un passage dans la circulation générale reste possible", correct: true }
+      - { text: "Sa biodisponibilité est de 100 %" }
+    explanation: "La voie locale concentre le médicament au site visé, mais un passage systémique est toujours possible."
+    sources: [cnpm-etapes, cnpm-voies]
