@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   ADJECTIVES,
   NOUNS,
@@ -9,6 +9,7 @@ import {
   randomPseudonym,
   readDuel,
   readProfile,
+  sendThen,
   sortDuels,
   type Duel,
 } from '../src/lib/social';
@@ -149,5 +150,32 @@ describe('sortDuels', () => {
   it('shows the newest first', () => {
     const older = duel('older', { createdAt: '2026-12-01T10:00:00+00:00' });
     expect(sortDuels([older, sent], ME).waiting.map((d) => d.id)).toEqual(['sent', 'older']);
+  });
+});
+
+describe('sendThen', () => {
+  it('answers that the send went through, and runs what follows', async () => {
+    const after = vi.fn(async () => undefined);
+    expect(await sendThen(async () => undefined, after, vi.fn(), vi.fn())).toBe(true);
+    expect(after).toHaveBeenCalledTimes(1);
+  });
+
+  it('answers that the send failed, and skips what follows', async () => {
+    const failure = new Error('offline');
+    const [after, sendFailed, afterFailed] = [vi.fn(async () => undefined), vi.fn(), vi.fn()];
+    const sent = await sendThen(() => Promise.reject(failure), after, sendFailed, afterFailed);
+    expect(sent).toBe(false);
+    expect(after).not.toHaveBeenCalled();
+    expect(sendFailed).toHaveBeenCalledWith(failure);
+    expect(afterFailed).not.toHaveBeenCalled();
+  });
+
+  it('still answers that the send went through when what follows fails: nothing must be sent again', async () => {
+    const failure = new Error('offline');
+    const [sendFailed, afterFailed] = [vi.fn(), vi.fn()];
+    const sent = await sendThen(async () => undefined, () => Promise.reject(failure), sendFailed, afterFailed);
+    expect(sent).toBe(true);
+    expect(sendFailed).not.toHaveBeenCalled();
+    expect(afterFailed).toHaveBeenCalledWith(failure);
   });
 });

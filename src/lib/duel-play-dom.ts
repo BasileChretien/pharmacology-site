@@ -5,6 +5,7 @@ import { grade, isEmpty, isUnreadableNumber, type Response } from './quiz';
 import type { Question } from './schemas';
 
 const ANSWER_FIRST = 'Choisissez ou saisissez une réponse avant de valider.';
+const RETRY = "Réessayer l'envoi";
 const ONLY_A_NUMBER = 'Saisissez seulement le nombre, sans unité ni texte.';
 const TYPE_HINT: Record<Question['type'], string> = {
   qru: 'Une seule réponse',
@@ -134,24 +135,23 @@ export function scoreboard(
 
 /**
  * Asks the questions in order, with the explanation after each answer. There is no timer:
- * every student takes the time they need. Calls `onDone` with one mark per question.
+ * every student takes the time they need. Calls `onDone` with one mark per question;
+ * `onDone` answers whether the duel was sent. If it was not, the last button comes back
+ * as "send again": the answers are kept, the student does not replay.
  */
 export function playDuel(
   box: HTMLElement,
   questions: readonly Question[],
   lesson: DuelLesson,
   players: Players,
-  onDone: (results: boolean[]) => void,
+  onDone: (results: boolean[]) => Promise<boolean>,
 ): void {
   const results: boolean[] = [];
   const board = (): HTMLElement => scoreboard(results, players, questions.length, results.length);
 
   function ask(index: number): void {
     const question = questions[index];
-    if (!question) {
-      onDone(results);
-      return;
-    }
+    if (!question) return;
     const last = index === questions.length - 1;
     const progress = el('p', {
       class: 'bloc-label',
@@ -216,10 +216,17 @@ export function playDuel(
       next.focus();
     });
     // One click only: a second one on the last question would send the duel twice.
+    // One click at a time: a second one while the duel is being sent would send it twice.
     next.addEventListener('click', () => {
       if (next.disabled) return;
       next.disabled = true;
-      ask(index + 1);
+      if (!last) return ask(index + 1);
+      const offerAgain = (): void => {
+        next.disabled = false;
+        next.textContent = RETRY;
+        next.focus();
+      };
+      onDone(results).then((sent) => (sent ? undefined : offerAgain()), offerAgain);
     });
 
     box.replaceChildren(board(), progress, list);
