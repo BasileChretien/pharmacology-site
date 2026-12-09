@@ -29,6 +29,10 @@ interface Setup {
   reload: ReturnType<typeof vi.fn>;
   button: (name: string) => HTMLButtonElement;
   status: () => string;
+  /** Runs what the notice asked to run later, once the clock has reached it. */
+  runTimers: () => void;
+  /** Tells the notice that its size changed, as the browser would. */
+  resize: () => void;
 }
 
 let clock = 0;
@@ -39,6 +43,8 @@ function setup(options: { standalone?: boolean; onInstallPage?: boolean } = {}):
   const update = vi.fn(async () => {});
   const reload = vi.fn();
   let worker: WorkerCallbacks | undefined;
+  let timers: { run: () => void; at: number }[] = [];
+  let sizeChanged = (): void => {};
   wireNotice(notice, {
     register: (callbacks) => {
       worker = callbacks;
@@ -49,6 +55,10 @@ function setup(options: { standalone?: boolean; onInstallPage?: boolean } = {}):
     reload,
     storage: sessionStorage,
     now: () => clock,
+    later: (run, delayMs) => timers.push({ run, at: clock + delayMs }),
+    watchSize: (_element, onChange) => {
+      sizeChanged = onChange;
+    },
     focusTarget: document.querySelector<HTMLElement>('#contenu'),
     root: document.documentElement,
   });
@@ -59,6 +69,12 @@ function setup(options: { standalone?: boolean; onInstallPage?: boolean } = {}):
     reload,
     button: (name) => notice.querySelector<HTMLButtonElement>(`button.${name}`)!,
     status: () => notice.querySelector('[role="status"]')!.textContent ?? '',
+    runTimers: () => {
+      const due = timers.filter((timer) => timer.at <= clock);
+      timers = timers.filter((timer) => timer.at > clock);
+      for (const timer of due) timer.run();
+    },
+    resize: () => sizeChanged(),
   };
 }
 
@@ -235,5 +251,116 @@ describe('notice in the page layout', () => {
 
   it('keeps focused controls clear of it', () => {
     expect(css).toMatch(/\.avis-visible\s*\{[^}]*scroll-padding-bottom/);
+  });
+});
+
+describe('a closed offer on a page left open', () => {
+  it('comes back on the same page once the quiet hour is over', () => {
+    const { worker, button, status, runTimers } = setup();
+    worker.onNeedRefresh();
+    button('fermer').click();
+
+    clock += QUIET_MS - 1;
+    runTimers();
+    expect(status()).toBe('');
+
+    clock += 1;
+    runTimers();
+    expect(status()).toContain('nouvelle version');
+    expect(button('maj').hidden).toBe(false);
+  });
+
+  it('announces, after the quiet hour, a version that arrived during it', () => {
+    sessionStorage.setItem(DISMISSED_KEY, String(clock));
+    const { worker, status, runTimers } = setup();
+    clock += 1000;
+    worker.onNeedRefresh();
+    expect(status()).toBe('');
+
+    clock += QUIET_MS - 1000;
+    runTimers();
+    expect(status()).toContain('nouvelle version');
+  });
+
+  it('does not offer an update that another tab has already let in', () => {
+    const { worker, button, status, runTimers } = setup();
+    worker.onNeedRefresh();
+    button('fermer').click();
+    worker.onNeedReload();
+    button('fermer').click();
+
+    clock += QUIET_MS;
+    runTimers();
+    expect(status()).toBe('');
+  });
+
+  it('does not write over another message when the hour ends', () => {
+    const { worker, button, status, runTimers } = setup();
+    worker.onNeedRefresh();
+    button('fermer').click();
+    worker.onNeedReload();
+
+    clock += QUIET_MS;
+    runTimers();
+    expect(status()).toContain('autre onglet');
+  });
+
+  it('stays quiet when the reader closed the offer again in the meantime', () => {
+    const { worker, button, status, runTimers } = setup();
+    worker.onNeedRefresh();
+    button('fermer').click();
+    clock += QUIET_MS / 2;
+    sessionStorage.setItem(DISMISSED_KEY, String(clock)); // closed on another page of the tab
+
+    clock += QUIET_MS / 2;
+    runTimers();
+    expect(status()).toBe('');
+  });
+});
+
+describe('a clock that moved back', () => {
+  it('does not keep the offer quiet for longer than the hour', () => {
+    // The offer was closed while the device clock was a day ahead.
+    sessionStorage.setItem(DISMISSED_KEY, String(clock + 24 * QUIET_MS));
+    const { worker, status } = setup();
+    worker.onNeedRefresh();
+    expect(status()).toContain('nouvelle version');
+  });
+});
+
+describe('room for a notice that changes size', () => {
+  const height = (value: number, notice: HTMLElement): void => {
+    Object.defineProperty(notice, 'offsetHeight', { configurable: true, value });
+  };
+  const reserved = (): string => document.documentElement.style.getPropertyValue('--avis-hauteur');
+
+  it('measures again when the notice wraps onto more lines', () => {
+    const { notice, worker, resize } = setup();
+    height(80, notice);
+    worker.onNeedRefresh();
+    expect(reserved()).toBe('80px');
+
+    height(172, notice); // the phone was turned: the buttons moved under the text
+    resize();
+    expect(reserved()).toBe('172px');
+  });
+
+  it('reserves nothing for a notice that is closed', () => {
+    const { notice, worker, button, resize } = setup();
+    height(80, notice);
+    worker.onNeedRefresh();
+    button('fermer').click();
+    height(1, notice);
+    resize();
+    expect(reserved()).toBe('80px');
+    expect(document.documentElement.classList.contains('avis-visible')).toBe(false);
+  });
+});
+
+describe('what the build needs', () => {
+  it('names the Node version that can run the offline check', () => {
+    // scripts/check-offline.mjs and astro.config.mjs load TypeScript files with plain Node.
+    const manifest = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8'));
+    expect(manifest.engines?.node).toBe('>=22.18.0');
   });
 });
