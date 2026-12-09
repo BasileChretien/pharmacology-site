@@ -1,6 +1,6 @@
 ---
 title: "Clairance, volume de distribution et demi-vie"
-summary: "Trois paramètres suffisent pour prévoir le niveau des concentrations, le temps nécessaire pour l'atteindre et le temps nécessaire pour éliminer un médicament."
+summary: "Trois paramètres permettent de prévoir le niveau des concentrations, le temps nécessaire pour l'atteindre et le temps nécessaire pour éliminer un médicament."
 level: cycle-1
 tracks: [all]
 curriculum:
@@ -82,7 +82,7 @@ sources:
     publisher: "Haute Autorité de santé, adoptée le 16 juillet 2026"
     url: "https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire"
     accessed: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 Après une prise, un médicament se répartit dans l'organisme puis en est éliminé. Trois
@@ -90,73 +90,102 @@ paramètres décrivent ce devenir et permettent de répondre à trois questions 
 niveau les concentrations vont-elles se stabiliser, au bout de combien de temps, et combien de
 temps faut-il pour éliminer le médicament après l'arrêt ?
 
-Les exemples chiffrés de cette leçon portent sur un médicament fictif.
+Cette leçon suppose une pharmacocinétique linéaire : les paramètres ne varient pas avec la
+dose, ce qui est le cas de la majorité des médicaments. Quand un processus sature (exemple : le
+métabolisme de la phénytoïne), un changement de dose entraîne des variations imprévisibles des
+concentrations, et les relations qui suivent ne s'appliquent plus
+[[1]](#source-cnpm-parametres).
+
+Les exemples chiffrés portent sur un médicament fictif donné par voie intraveineuse :
+clairance de 5 L/h, volume de distribution de 50 L.
 
 ## La clairance : la capacité d'élimination
 
-La clairance est le volume de plasma totalement épuré du médicament par unité de temps. Elle
-s'exprime donc comme un débit, par exemple en litres par heure [[1]](#source-cnpm-parametres)
-[[7]](#source-sp-clearance).
+La clairance, notée $Cl$, est le volume de plasma totalement épuré du médicament,
+c'est-à-dire entièrement débarrassé de lui, par unité de temps. Un volume par unité de temps
+est un débit : elle s'exprime par exemple en litres par heure
+[[1]](#source-cnpm-parametres) [[7]](#source-sp-clearance).
 
-Elle relie la quantité éliminée par unité de temps à la concentration plasmatique
+Elle relie la quantité éliminée par unité de temps à la concentration plasmatique $C$
 [[7]](#source-sp-clearance) :
 
 $$
 \text{vitesse d'élimination} = Cl \times C
 $$
 
-La clairance totale est la somme des clairances de chaque organe : rénale, hépatique et autres
-[[1]](#source-cnpm-parametres).
+Exemple : avec une clairance de 5 L/h et une concentration de 2 mg/L, 5 × 2 = 10 mg sont
+éliminés par heure.
+
+La clairance totale est la somme des clairances de chaque organe : rénale, hépatique et
+autres. Pour un médicament éliminé principalement par le rein, elle diminue donc parallèlement
+à la baisse de la fonction rénale, mais elle n'est modifiée ni par une insuffisance hépatique
+ni par les interactions qui touchent le métabolisme [[1]](#source-cnpm-parametres).
 
 <Verif
-  question="La clairance totale d'un médicament fictif est de 6 L/h et sa clairance rénale de 2 L/h. Quelle est la somme de ses autres clairances ?"
-  options={['2 L/h', '4 L/h', '8 L/h']}
-  correct={1}
-  explication="La clairance totale est la somme des clairances de chaque organe : 6 − 2 = 4 L/h."
+  question="La clairance totale d'un médicament fictif est de 6 L/h, dont 5 L/h de clairance rénale. Quelle situation fera le plus baisser sa clairance totale ?"
+  options={['Une insuffisance rénale', 'Une insuffisance hépatique', 'Une interaction qui ralentit le métabolisme']}
+  correct={0}
+  explication="La clairance totale est la somme des clairances de chaque organe : 6 = 5 + 1 L/h. Ce médicament est éliminé principalement par le rein : sa clairance totale suit la fonction rénale."
 />
 
 ## Le volume de distribution : un volume apparent
 
-Le volume de distribution est le rapport entre la quantité de médicament présente dans
-l'organisme et sa concentration plasmatique [[6]](#source-sp-vd) :
+Le volume de distribution, noté $V_d$, est le rapport entre la quantité de médicament présente
+dans l'organisme et sa concentration plasmatique [[6]](#source-sp-vd) :
 
 $$
 V_d = \frac{\text{quantité dans l'organisme}}{C}
 $$
 
-Ce volume est dit apparent : il ne correspond à aucun volume réel de l'organisme
-[[1]](#source-cnpm-parametres) [[6]](#source-sp-vd). Une valeur élevée traduit une
-distribution étendue en dehors du secteur vasculaire [[6]](#source-sp-vd).
+Ce volume est dit apparent : c'est un volume fictif, sans réalité physiologique, celui dans
+lequel le médicament devrait être réparti pour se trouver partout à la même concentration que
+dans le plasma [[1]](#source-cnpm-parametres) [[6]](#source-sp-vd). Plus le médicament quitte
+le plasma pour les tissus, plus sa concentration plasmatique est basse pour une même quantité,
+et plus ce volume est grand : une valeur élevée traduit une distribution étendue en dehors des
+vaisseaux (le secteur vasculaire) [[6]](#source-sp-vd). Deux exemples chez un sujet de 70 kg :
+environ 17 L pour la gentamicine, 500 L pour la digoxine [[1]](#source-cnpm-parametres).
 
 <Verif
-  question="On injecte 100 mg d'un médicament fictif par voie intraveineuse. La concentration plasmatique initiale est de 2 mg/L. Quel est son volume de distribution ?"
-  options={['20 L', '50 L', '200 L']}
+  question="Deux médicaments fictifs sont injectés à la même dose de 100 mg par voie intraveineuse. La concentration plasmatique extrapolée au temps zéro est de 10 mg/L pour A et de 0,5 mg/L pour B. Lequel a le plus grand volume de distribution ?"
+  options={['A', 'B', 'Aucun : la dose est la même']}
   correct={1}
-  explication="Volume de distribution = quantité / concentration = 100 mg / 2 mg/L = 50 L."
+  explication="Volume de distribution = quantité / concentration : 100 / 10 = 10 L pour A, 100 / 0,5 = 200 L pour B. Une concentration plasmatique basse pour une même dose signifie que le médicament s'est largement réparti hors du plasma."
 />
 
 ## La demi-vie : le résultat des deux
 
-La demi-vie d'élimination est le temps nécessaire pour que la concentration plasmatique
-diminue de moitié. Dans un modèle à un compartiment, elle dépend à la fois du volume de
+La demi-vie d'élimination, notée $t_{1/2}$, est le temps nécessaire pour que la concentration
+plasmatique diminue de moitié. Dans le modèle le plus simple, dit à un compartiment
+(l'organisme est traité comme un seul ensemble homogène), elle dépend à la fois du volume de
 distribution et de la clairance [[1]](#source-cnpm-parametres) [[8]](#source-sp-half-life) :
 
 $$
 t_{1/2} = \frac{\ln 2 \times V_d}{Cl} \approx \frac{0{,}693 \times V_d}{Cl}
 $$
 
+Pour le médicament fictif, elle vaut 0,693 × 50 / 5 = 6,9 heures.
+
 La demi-vie n'est donc pas une mesure directe de la capacité d'élimination : elle s'allonge
-quand la clairance diminue, mais aussi quand le volume de distribution augmente.
+quand la clairance diminue, mais aussi quand le volume de distribution augmente
+[[1]](#source-cnpm-parametres). Chaque heure, la clairance épure en effet $Cl$ litres sur les
+$V_d$ litres du volume apparent : plus ce volume est grand, plus la fraction épurée est
+petite.
 
-À chaque demi-vie, la moitié de ce qui reste est éliminée [[1]](#source-cnpm-parametres) :
+Dans ce modèle, à chaque demi-vie, la moitié de ce qui reste est éliminée
+[[1]](#source-cnpm-parametres) :
 
-| Demi-vies écoulées | 1 | 2 | 3 | 4 | 5 |
-| --- | --- | --- | --- | --- | --- |
-| Fraction éliminée | 50 % | 75 % | 87,5 % | environ 94 % | environ 97 % |
+| Demi-vies écoulées | Fraction éliminée |
+| --- | --- |
+| 1 | 50 % |
+| 2 | 75 % |
+| 3 | 87,5 % |
+| 4 | environ 94 % |
+| 5 | environ 97 % |
 
-On retient que la quasi-totalité du médicament est éliminée au bout de cinq demi-vies
-[[1]](#source-cnpm-parametres), certaines sources disant quatre à cinq
-[[5]](#source-sp-pharmacokinetics) [[8]](#source-sp-half-life).
+Le repère à mémoriser est cinq demi-vies : la quasi-totalité du médicament est alors éliminée
+[[1]](#source-cnpm-parametres). Certaines sources disent quatre à cinq
+[[5]](#source-sp-pharmacokinetics) [[8]](#source-sp-half-life) : à quatre demi-vies, environ
+94 % sont déjà éliminés.
 
 <Verif
   question="Le volume de distribution d'un médicament double et sa clairance ne change pas. Que devient sa demi-vie ?"
@@ -167,11 +196,16 @@ On retient que la quasi-totalité du médicament est éliminée au bout de cinq 
 
 ## Administrations répétées : l'état d'équilibre
 
-Quand les administrations se répètent, ou sous perfusion continue, les concentrations montent
-puis se stabilisent : c'est l'état d'équilibre. Deux règles le décrivent.
+Quand les administrations se répètent, ou sous perfusion continue, les concentrations montent.
+La quantité éliminée par heure ($Cl \times C$) monte avec elles, jusqu'à compenser la quantité
+apportée. C'est l'état d'équilibre, aussi appelé plateau : ce qui entre pendant un intervalle
+est égal à ce qui est éliminé pendant le même intervalle, et les concentrations restent à peu
+près constantes [[2]](#source-cnpm-posologie).
 
-**Le délai dépend de la demi-vie.** L'équilibre est atteint au bout d'environ cinq demi-vies
-[[1]](#source-cnpm-parametres) [[2]](#source-cnpm-posologie) [[9]](#source-sp-steady-state).
+Avec des prises répétées, la concentration oscille à chaque intervalle entre le pic, ou
+concentration maximale, après la prise [[1]](#source-cnpm-parametres), et la concentration
+résiduelle (la « résiduelle »), juste avant la prise suivante [[3]](#source-cnpm-dosage). Entre
+les deux se situe la concentration moyenne à l'équilibre, notée $C_{ss}$.
 
 **Le niveau dépend de la clairance.** Sous perfusion continue à un débit $R_0$, la
 concentration à l'équilibre vaut [[2]](#source-cnpm-posologie) :
@@ -180,10 +214,24 @@ $$
 C_{ss} = \frac{R_0}{Cl}
 $$
 
-De même, la dose d'entretien se calcule en multipliant la clairance par la concentration
-visée à l'équilibre, puis par l'intervalle entre deux doses, et en divisant par la
-biodisponibilité si la voie n'est pas intraveineuse [[7]](#source-sp-clearance)
-[[9]](#source-sp-steady-state).
+Pour des prises répétées à un intervalle $\tau$, la même égalité donne la dose d'entretien,
+celle qui maintient la concentration moyenne visée [[7]](#source-sp-clearance)
+[[9]](#source-sp-steady-state) :
+
+$$
+\text{dose d'entretien} = \frac{Cl \times C_{ss} \times \tau}{F}
+$$
+
+$F$ est la biodisponibilité, fraction de la dose qui parvient sous forme inchangée dans la
+circulation générale : 1 par voie intraveineuse [[1]](#source-cnpm-parametres). Exemple : pour
+une moyenne de 2,5 mg/L avec une injection toutes les 8 heures, il faut 5 × 2,5 × 8 = 100 mg.
+
+**Le délai dépend de la demi-vie.** La montée vers le plateau est le miroir de la décroissance
+après une dose : la moitié du niveau final est atteinte en une demi-vie, environ 97 % en cinq
+[[2]](#source-cnpm-posologie). On retient que l'équilibre est atteint au bout d'environ cinq
+demi-vies [[1]](#source-cnpm-parametres) [[2]](#source-cnpm-posologie)
+[[9]](#source-sp-steady-state). Augmenter la dose ou rapprocher les prises élève le plateau,
+sans le faire atteindre plus vite.
 
 <BacASable
   question="la clairance est divisée par deux et la dose ne change pas. Que devient la concentration moyenne à l'équilibre ?"
@@ -193,51 +241,66 @@ biodisponibilité si la voie n'est pas intraveineuse [[7]](#source-sp-clearance)
   explication="À dose inchangée, la concentration à l'équilibre est inversement proportionnelle à la clairance : elle double. La demi-vie double aussi, si bien que l'équilibre est atteint deux fois plus tard."
 />
 
-À essayer ensuite dans le bac à sable :
+À essayer ensuite dans le bac à sable, avec ce que chaque essai montre :
 
-- cocher la dose de charge, puis comparer le début de la courbe et le niveau final ;
-- passer de 100 mg toutes les 8 heures à 50 mg toutes les 4 heures : la quantité par heure est
-  la même, comparer le pic, la résiduelle et la moyenne ;
-- choisir la perfusion continue ;
-- doubler le volume de distribution et repérer ce qui change et ce qui ne change pas.
+- cocher la dose de charge, une première dose plus forte (section suivante) : la courbe
+  démarre d'emblée au niveau moyen visé, le niveau final ne change pas ;
+- passer de 100 mg toutes les 8 heures à 50 mg toutes les 4 heures : la quantité par heure
+  est la même, la moyenne aussi. Chaque injection ajoute dose / $V_d$, soit 1 mg/L au lieu de
+  2 mg/L : l'écart entre le pic et la résiduelle diminue ;
+- choisir la perfusion continue : même plateau, sans fluctuation, atteint dans le même
+  délai ;
+- doubler le volume de distribution : la demi-vie double, l'équilibre est atteint deux fois
+  plus tard, la moyenne ne change pas.
 
-## La dose de charge : atteindre la cible d'emblée
+## La dose de charge : atteindre d'emblée la concentration visée
 
-Quand cinq demi-vies représentent un délai trop long, une dose de charge permet d'obtenir
-d'emblée la concentration visée [[2]](#source-cnpm-posologie)
-[[9]](#source-sp-steady-state). Elle se calcule avec le volume de distribution
-[[2]](#source-cnpm-posologie) [[6]](#source-sp-vd) :
+Quand cinq demi-vies représentent un délai trop long (dix jours pour une demi-vie de deux
+jours), une dose de charge, donnée en début de traitement, permet d'obtenir d'emblée la
+concentration visée [[2]](#source-cnpm-posologie) [[9]](#source-sp-steady-state). Elle se
+calcule avec le volume de distribution [[2]](#source-cnpm-posologie) [[6]](#source-sp-vd) :
 
 $$
 \text{dose de charge} = V_d \times C_{\text{visée}}
 $$
 
-Si la voie n'est pas intraveineuse, on divise par la biodisponibilité [[6]](#source-sp-vd).
-La dose d'entretien, elle, reste fixée par la clairance.
+Exemple : 50 × 2,5 = 125 mg pour atteindre d'emblée 2,5 mg/L. Si la voie n'est pas
+intraveineuse, on divise par la biodisponibilité [[6]](#source-sp-vd). La clairance n'entre
+pas dans ce calcul : si elle seule est divisée par deux, la dose de charge reste la même,
+alors que la dose d'entretien doit être divisée par deux.
 
 ## Selon votre filière
 
 <Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · insuffisance rénale">
 
-Pour un médicament éliminé par le rein, la clairance totale diminue parallèlement à la baisse
-de la fonction rénale [[1]](#source-cnpm-parametres) et la demi-vie s'allonge
-[[4]](#source-cnpm-variabilites). À dose inchangée, les concentrations à l'équilibre sont plus
+Chez l'insuffisant rénal, la demi-vie d'un médicament éliminé par le rein s'allonge
+[[4]](#source-cnpm-variabilites). À dose inchangée, ses concentrations à l'équilibre sont plus
 élevées, puisqu'elles sont inversement liées à la clairance [[7]](#source-sp-clearance).
 
-Pour adapter une posologie, la Haute Autorité de santé demande de partir du débit de filtration
-glomérulaire estimé par la formule CKD-EPI, et de ne plus utiliser la formule de
-Cockcroft-Gault [[10]](#source-has-mrc-fiche). Lorsque la surface corporelle du patient est
-éloignée de 1,73 m², le débit estimé est désindexé, c'est-à-dire multiplié par la surface
-corporelle puis divisé par 1,73 [[11]](#source-has-mrc-guide).
+Pour adapter la posologie ou l'intervalle entre les doses, la Haute Autorité de santé (HAS)
+demande de partir du débit de filtration glomérulaire (DFG) estimé par la formule CKD-EPI à
+partir de la créatininémie [[10]](#source-has-mrc-fiche) [[11]](#source-has-mrc-guide). Selon
+elle, la formule de Cockcroft-Gault ne devrait plus être utilisée pour adapter les posologies
+des médicaments à élimination urinaire, parce qu'elle sous-estime le DFG quand la créatinine
+est dosée par une méthode standardisée [[11]](#source-has-mrc-guide).
+
+Lorsque la surface corporelle du patient est éloignée de 1,73 m², la HAS recommande de
+désindexer le débit estimé, c'est-à-dire de le multiplier par la surface corporelle puis de le
+diviser par 1,73. Pour un
+médicament à index thérapeutique étroit, l'adaptation devrait se faire en milieu spécialisé, à
+partir du dosage du médicament ou d'une mesure du DFG [[11]](#source-has-mrc-guide).
 
 </Bloc>
 
 <Bloc filieres="pharmacie, medecine, infirmier" titre="Dosage plasmatique · quand prélever">
 
-Un dosage s'interprète à l'état d'équilibre. Le prélèvement habituel est celui de la
-concentration résiduelle, réalisé juste avant une nouvelle administration
-[[3]](#source-cnpm-dosage). Il existe des exceptions, par exemple un prélèvement au pic pour
-les aminosides [[3]](#source-cnpm-dosage).
+Mesurer la concentration sanguine d'un médicament sert à adapter la posologie. Le résultat
+n'est valable pour cela que si le prélèvement est fait, entre autres conditions, à l'état
+d'équilibre et au temps requis par rapport à la dernière administration. Pour la plupart des
+médicaments, c'est la concentration résiduelle, juste avant une nouvelle administration ;
+parfois un autre temps, par exemple le pic pour les aminosides, des antibiotiques. Un
+prélèvement fait à un autre moment, ou avant l'équilibre, risque d'être mal interprété et de
+faire modifier la posologie à tort [[3]](#source-cnpm-dosage).
 
 </Bloc>
 
@@ -245,23 +308,27 @@ les aminosides [[3]](#source-cnpm-dosage).
 
 Sous perfusion continue, la concentration à l'équilibre est égale au débit de perfusion divisé
 par la clairance, et il faut cinq demi-vies de perfusion pour atteindre environ 97 % de ce
-plateau [[2]](#source-cnpm-posologie). Le délai dépendant de la demi-vie, l'effet complet d'un
-débit de perfusion ne se juge pas dans les minutes qui suivent sa mise en route.
+plateau [[2]](#source-cnpm-posologie). Tout dépend donc de la demi-vie, qui va de quelques
+minutes à plusieurs semaines selon les médicaments [[1]](#source-cnpm-parametres) : un quart
+d'heure suffit pour une demi-vie de 3 minutes, il faut 40 heures pour une demi-vie de
+8 heures. Le même délai s'applique après un changement de débit.
 
 </Bloc>
 
 <Bloc filieres="maieutique" titre="Maïeutique · grossesse">
 
-La grossesse modifie les trois paramètres [[12]](#source-costantine-2014) :
+La grossesse modifie le volume de distribution, la clairance et la demi-vie
+[[4]](#source-cnpm-variabilites) [[12]](#source-costantine-2014) :
 
 - le volume sanguin maternel augmente de 40 à 50 %, et le volume de distribution des
   médicaments hydrophiles augmente ;
 - le débit de filtration glomérulaire augmente de 50 % dès 14 semaines ;
 - l'élimination des médicaments à élimination rénale augmente de 20 à 65 %, et leur demi-vie
-  raccourcit.
+  raccourcit [[12]](#source-costantine-2014).
 
-Exemple cité par la même revue : la clairance du lithium double au troisième trimestre, avec
-un risque de concentrations insuffisantes.
+À dose inchangée, la concentration à l'équilibre d'un tel médicament tend donc à baisser.
+Exemple : la clairance du lithium double au troisième trimestre, avec un risque de
+concentrations insuffisantes [[12]](#source-costantine-2014).
 
 </Bloc>
 
@@ -270,10 +337,12 @@ un risque de concentrations insuffisantes.
 Chez le patient insuffisant rénal, la posologie des antibiotiques doit généralement être
 adaptée au débit de filtration glomérulaire. Les antibioprophylaxies pré-opératoires en une
 prise ne nécessitent pas d'adaptation, alors que les antibioprophylaxies prolongées
-post-opératoires sont à adapter [[13]](#source-has-atb-dentaire).
+post-opératoires sont à adapter [[13]](#source-has-atb-dentaire). L'ajustement porte sur la
+dose ou sur l'intervalle entre les prises [[10]](#source-has-mrc-fiche).
 
-Le raisonnement est celui de cette leçon : une prise unique ne conduit pas à un état
-d'équilibre, alors que des prises répétées s'accumulent quand la clairance est diminuée.
+La recommandation ne détaille pas le raisonnement, mais cette leçon l'éclaire : une prise
+unique ne conduit pas à un état d'équilibre, alors que des prises répétées s'accumulent quand
+la clairance est diminuée.
 
 </Bloc>
 
@@ -282,7 +351,9 @@ d'équilibre, alors que des prises répétées s'accumulent quand la clairance e
 Après un changement de dose, les concentrations ne se stabilisent qu'au bout d'environ cinq
 demi-vies [[1]](#source-cnpm-parametres) [[2]](#source-cnpm-posologie). Un effet lié à
 l'accumulation d'un médicament peut donc apparaître plusieurs jours après la modification du
-traitement, et il mérite d'être signalé au prescripteur.
+traitement, et il mérite d'être signalé au prescripteur. Le patient âgé y est plus exposé :
+son élimination rénale diminue, et une déshydratation peut suffire à le conduire au surdosage
+[[4]](#source-cnpm-variabilites).
 
 </Bloc>
 
@@ -290,5 +361,7 @@ traitement, et il mérite d'être signalé au prescripteur.
 
 - La clairance fixe le niveau des concentrations à l'équilibre et la dose d'entretien.
 - Le volume de distribution fixe la dose de charge.
-- La demi-vie dépend des deux ; elle fixe les délais : environ cinq demi-vies pour atteindre
-  l'équilibre, et autant pour éliminer le médicament.
+- La demi-vie dépend des deux et fixe les délais, quelle que soit la dose : environ cinq
+  demi-vies pour atteindre l'équilibre, et cinq aussi pour éliminer la quasi-totalité du
+  médicament après l'arrêt.
+- Ces règles valent pour une cinétique linéaire.
