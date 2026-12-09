@@ -215,7 +215,6 @@ export function playDuel(
       feedback.hidden = false;
       next.focus();
     });
-    // One click only: a second one on the last question would send the duel twice.
     // One click at a time: a second one while the duel is being sent would send it twice.
     next.addEventListener('click', () => {
       if (next.disabled) return;

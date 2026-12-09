@@ -166,6 +166,11 @@ export function readDuel(row: unknown): Duel | null {
   };
 }
 
+/** The list with one duel marked as answered, for when the server could not be read again after the answer. */
+export function markAnswered(duels: readonly Duel[], id: string, results: readonly boolean[], now: string): Duel[] {
+  return duels.map((duel) => (duel.id === id ? { ...duel, opponentResults: [...results], answeredAt: now } : duel));
+}
+
 /** The duels of one player, newest first: to play, sent and not yet answered, finished. */
 export function sortDuels(duels: readonly Duel[], me: string): SortedDuels {
   const newestFirst = [...duels].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
@@ -184,6 +189,7 @@ export type SocialErrorKind =
   | 'duel_not_open'
   | 'bad_login_code'
   | 'too_many_requests'
+  | 'too_many_attempts'
   | 'network';
 
 export class SocialError extends Error {
@@ -252,7 +258,11 @@ export async function sendThen(
   try {
     await after();
   } catch (error: unknown) {
-    onAfterFailed(error);
+    try {
+      onAfterFailed(error);
+    } catch {
+      // The send went through: no later failure may make the page offer to send again.
+    }
   }
   return true;
 }
