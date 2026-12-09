@@ -83,4 +83,16 @@ describe('rehypeTableScroll', () => {
     rehypeTableScroll()(tree);
     expect(formula.properties).toMatchObject({ role: 'group', tabIndex: 0, ariaLabel: 'Formule 1' });
   });
+
+  it('still takes a header cell holding only a comment as empty', () => {
+    const tree: Node = {
+      type: 'root',
+      children: [
+        el('table', [el('thead', [el('tr', [el('th', [{ type: 'comment', value: 'coin' }])])])]),
+      ],
+    };
+    rehypeTableScroll()(tree);
+    const cell = tree.children![0]!.children![0]!.children![0]!.children![0]!.children![0]!;
+    expect(cell.tagName).toBe('td');
+  });
 });

@@ -112,7 +112,9 @@ describe('motion', () => {
   it('runs no animation or transition outside the reduced-motion guard', () => {
     const outside = withoutBlock(GUARD);
     expect(outside.length).toBeLessThan(css.length);
-    expect(outside).not.toMatch(/^\s*(animation|transition)[\w-]*\s*:/m);
+    // Anywhere a declaration can start: a new line, after a brace or a semicolon, with or
+    // without a vendor prefix.
+    expect(outside).not.toMatch(/(^|[;{\s])(-\w+-)?(animation|transition)[\w-]*\s*:/m);
   });
 
   it('has a single guard and no endless animation', () => {
@@ -121,9 +123,26 @@ describe('motion', () => {
   });
 });
 
+/** Every rule of the stylesheet whose selector names a mascot, as [selector, declarations]. */
+function mascotRules(): [string, string][] {
+  return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .map((m): [string, string] => [m[1]!.trim(), m[2]!])
+    .filter(([selector]) => selector.includes('.mascotte'));
+}
+
 describe('mascots', () => {
   it('can be pointed at wherever they appear, so that each one hops', () => {
-    expect(css).not.toMatch(/pointer-events:\s*none/);
+    expect(mascotRules().length).toBeGreaterThan(5);
+    for (const [selector, body] of mascotRules()) {
+      expect(body, selector).not.toMatch(/pointer-events:\s*none/);
+    }
+  });
+
+  it('never sit on top of what surrounds them', () => {
+    // A mascot placed out of the flow could cover a button and take its clicks.
+    for (const [selector, body] of mascotRules()) {
+      expect(body, selector).not.toMatch(/position:\s*(absolute|fixed)/);
+    }
   });
 });
 

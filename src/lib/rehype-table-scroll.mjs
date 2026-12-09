@@ -17,7 +17,7 @@ function textOf(node) {
 
 /** A cell with no text and no element in it, such as an image, heads nothing. @param {Node} cell */
 function isEmpty(cell) {
-  return textOf(cell).trim() === '' && !(cell.children ?? []).some((c) => c.type !== 'text');
+  return textOf(cell).trim() === '' && !(cell.children ?? []).some((c) => c.type === 'element');
 }
 
 /** @param {Node} node @param {(cell: Node) => void} visit */

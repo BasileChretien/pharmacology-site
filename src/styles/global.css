@@ -843,6 +843,13 @@ button.is-wrong::after {
   margin-bottom: 0;
 }
 
+/* Holds the floated mascot inside the box. */
+.feedback::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
 .feedback .verdict {
   font-weight: 700;
   font-size: 1.05rem;
@@ -1590,13 +1597,12 @@ ol.etapes p {
 }
 
 /* A mascot that only shows after a right answer. */
+/* It stays inside the feedback box, beside the verdict, so that it covers no control. */
 .mascotte.bravo {
   display: none;
-  position: absolute;
-  right: 0.75rem;
-  bottom: 100%;
-  width: 3.5rem;
-  margin-bottom: -0.6rem;
+  float: right;
+  width: 3.25rem;
+  margin: -0.25rem 0 0.25rem 0.75rem;
 }
 
 section.verif:has(button.is-correct):not(:has(button.is-wrong)) .mascotte.bravo,
