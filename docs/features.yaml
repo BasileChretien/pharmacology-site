@@ -157,6 +157,6 @@ features:
     stage: Trouver
     status: partial
     routes: ["/installer/"]
-    files: [src/lib/pwa.ts, src/lib/pwa-dom.ts, astro.config.mjs, scripts/make-icons.mjs]
-    tests: [tests/pwa.test.ts]
-    limits: "The tests cover the manifest, the list of files kept offline and the install advice; the service worker itself was checked by hand in a production preview, not on a real iPhone or Android phone. Teacher downloads and SCORM pages need a connection. No notifications. A review build installs under a name marked as a preview. An installed app is tied to the site's address: changing the domain leaves installed copies and their progress behind."
+    files: [src/lib/pwa.ts, src/lib/offline-pages.ts, src/lib/pwa-dom.ts, src/lib/pwa-notice-dom.ts, astro.config.mjs, scripts/make-icons.mjs, scripts/check-offline.mjs]
+    tests: [tests/pwa.test.ts, tests/pwa-notice-dom.test.ts]
+    limits: "The tests cover the manifest, the list of files kept offline, the install advice and the update notice, and every build checks that each page is stored under the address its links use; the service worker itself was checked by hand in a production preview, not on a real iPhone or Android phone. An update accepted in one tab is offered, not forced, in the others; a tab that stays on the old version may fail to load a script it had not loaded yet. Teacher downloads and SCORM pages need a connection. No notifications. A review build installs under a name marked as a preview. An installed app is tied to the site's address: changing the domain leaves installed copies and their progress behind."

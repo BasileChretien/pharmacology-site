@@ -2,6 +2,7 @@
 // a new version is ready, and drives the install page. Runs in the browser only.
 import { registerSW } from 'virtual:pwa-register';
 import { installAdvice, type InstallAdvice } from './pwa';
+import { wireNotice } from './pwa-notice-dom';
 
 /** Chrome's install event; not in the standard DOM types. */
 interface BeforeInstallPromptEvent extends Event {
@@ -22,39 +23,21 @@ const standalone = (): boolean =>
 
 const installPage = document.querySelector<HTMLElement>('#installation');
 
-function wireNotice(): void {
+function wireAppNotice(): void {
   const notice = document.querySelector<HTMLElement>('.avis-app');
-  const text = notice?.querySelector<HTMLElement>('[role="status"]');
-  const actions = notice?.querySelector<HTMLElement>('.actions');
-  const updateButton = notice?.querySelector<HTMLButtonElement>('button.maj');
-  const closeButton = notice?.querySelector<HTMLButtonElement>('button.fermer');
-  if (!text || !actions || !updateButton || !closeButton) return;
-
-  const say = (message: string, offerUpdate: boolean): void => {
-    text.textContent = message;
-    updateButton.hidden = !offerUpdate;
-    actions.hidden = false;
-  };
-  closeButton.addEventListener('click', () => {
-    text.textContent = '';
-    actions.hidden = true;
-  });
-
-  const update = registerSW({
-    onNeedRefresh: () => say('Une nouvelle version du site est prête.', true),
-    onOfflineReady: () => {
-      // Said only where it was asked for: in the installed app and on the install page.
-      if (standalone() || installPage) {
-        say('Le site est enregistré sur cet appareil : il fonctionne sans connexion.', false);
-      }
+  if (!notice) return;
+  wireNotice(notice, {
+    register: (callbacks) => registerSW(callbacks),
+    standalone: standalone(),
+    onInstallPage: installPage !== null,
+    reload: () => window.location.reload(),
+    // Read on use, inside the notice's own guards: some privacy settings refuse the access.
+    storage: {
+      getItem: (key) => window.sessionStorage.getItem(key),
+      setItem: (key, value) => window.sessionStorage.setItem(key, value),
     },
-  });
-  updateButton.addEventListener('click', () => {
-    updateButton.disabled = true;
-    update().catch(() => {
-      updateButton.disabled = false;
-      say('La mise à jour a échoué. Rechargez la page pour réessayer.', false);
-    });
+    focusTarget: document.querySelector<HTMLElement>('#contenu'),
+    root: document.documentElement,
   });
 }
 
@@ -100,6 +83,6 @@ function wireInstallPage(page: HTMLElement): void {
   show();
 }
 
-wireNotice();
+wireAppNotice();
 protectStorage();
 if (installPage) wireInstallPage(installPage);

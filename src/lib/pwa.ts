@@ -69,14 +69,7 @@ export function appManifest({ base, preview }: ManifestInput): AppManifest {
   };
 }
 
-/**
- * Files of the build kept on the device: every page, with its styles, scripts and fonts.
- * The plugin adds the manifest and its icons itself.
- */
-export const OFFLINE_GLOBS: readonly string[] = ['**/*.{html,css,js,woff2,svg}'];
-
-/** Teacher downloads and SCORM pages are fetched when asked for, never stored ahead. */
-export const OFFLINE_IGNORES: readonly string[] = ['scorm/**', 'telechargements/**'];
+export { OFFLINE_GLOBS, OFFLINE_IGNORES } from './offline-pages';
 
 export type InstallAdvice = 'installed' | 'prompt' | 'ios' | 'android' | 'other';
 
