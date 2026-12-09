@@ -1,0 +1,15 @@
+---
+// Pictograms for the lessons on administration and dose calculation, drawn inside the <svg> of Scene.astro.
+// They hold no text.
+export const ADMINISTRATION_SCENES = [] as const;
+export type AdministrationSceneName = (typeof ADMINISTRATION_SCENES)[number];
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const shown: readonly string[] = ADMINISTRATION_SCENES;
+---
+
+{shown.includes(name) && <g />}

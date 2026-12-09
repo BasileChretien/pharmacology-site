@@ -1,0 +1,15 @@
+---
+// Pictograms for the lessons on adverse effects, pharmacovigilance and medication errors, drawn inside the <svg> of Scene.astro.
+// They hold no text.
+export const VIGILANCE_SCENES = [] as const;
+export type VigilanceSceneName = (typeof VIGILANCE_SCENES)[number];
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const shown: readonly string[] = VIGILANCE_SCENES;
+---
+
+{shown.includes(name) && <g />}

@@ -1,0 +1,15 @@
+---
+// Pictograms for the lessons on prescribing, drawn inside the <svg> of Scene.astro.
+// They hold no text.
+export const PRESCRIBING_SCENES = [] as const;
+export type PrescribingSceneName = (typeof PRESCRIBING_SCENES)[number];
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const shown: readonly string[] = PRESCRIBING_SCENES;
+---
+
+{shown.includes(name) && <g />}

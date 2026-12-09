@@ -45,7 +45,7 @@ browser, at each change. Without JavaScript the reader keeps the picture and its
 - `<CreatinineClearance title="…" task="…" />`: the Cockcroft and Gault estimate against age,
   for a fictitious patient.
 - `<Explorer title="…" task="…" items={[…]} />`: things to look at one by one. An item with a
-  `scene` (the names are listed in `Scene.astro`, `SceneAutonomic.astro`, `SceneAbsorption.astro`, `SceneVariability.astro` and `SceneCourse.astro`) shows a pictogram with a switch between its
+  `scene` (the names are listed in `Scene.astro`, `SceneAutonomic.astro`, `SceneAbsorption.astro`, `SceneVariability.astro`, `SceneCourse.astro`, `SceneVigilance.astro`, `ScenePrescribing.astro`, `SceneDispensing.astro` and `SceneAdministration.astro`) shows a pictogram with a switch between its
   two states, and needs `off` and `on` sentences; `states` names the two states when they are
   not "without the drug" and "with the drug". `variant="scale"` lays the items along
   a scale, each with a `tick`. It works with CSS alone, up to eight items. With a single item
