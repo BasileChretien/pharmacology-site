@@ -10,6 +10,7 @@ import {
   normaliseCode,
   pseudonym,
   randomPseudonym,
+  sendThen,
   sortDuels,
   type Duel,
   type Profile,
@@ -30,6 +31,7 @@ const ERRORS: Record<SocialErrorKind, string> = {
 };
 /** How often the list of duels is read again while the student looks at it. */
 const RELOAD_EVERY_MS = 60_000;
+const SENT_NOT_SHOWN = "Duel bien envoyé, mais la liste n'a pas pu être relue. Rechargez la page pour la voir à jour.";
 const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
 
 function readLessons(root: ParentNode): DuelLesson[] {
@@ -95,6 +97,24 @@ class DefisPage {
       this.say(ERRORS[error instanceof SocialError ? error.kind : 'network']);
       return false;
     }
+  }
+
+  /**
+   * Sends a finished duel, then shows its result. Answers whether the send went through:
+   * only then may the student be offered to send again. If the duel was sent and the
+   * result cannot be shown, the student goes back to the list with a sentence saying so.
+   */
+  private sendDuelThen(send: () => Promise<void>, after: () => Promise<void>): Promise<boolean> {
+    this.say('');
+    return sendThen(
+      send,
+      after,
+      (error) => this.say(ERRORS[error instanceof SocialError ? error.kind : 'network']),
+      () => {
+        this.show('accueil');
+        this.say(SENT_NOT_SHOWN);
+      },
+    );
   }
 
   private nameOf(id: string): string {
@@ -272,13 +292,15 @@ class DefisPage {
     const me = this.me.id;
     const players = { friend: this.nameOf(opponent), theirs: null };
     this.showGame(`Duel contre ${players.friend} : ${lesson.title}`, lesson, questions, players, (results) =>
-      this.attempt(async () => {
-        await this.client.sendDuel(me, { opponent, lesson: lesson.slug, track, questionIds, results });
-        this.duels = await this.client.duels();
-        this.renderDuels();
-        const sent = this.duels.find((duel) => duel.challenger === me && duel.opponent === opponent);
-        if (sent) this.showResult(sent);
-      }),
+      this.sendDuelThen(
+        () => this.client.sendDuel(me, { opponent, lesson: lesson.slug, track, questionIds, results }),
+        async () => {
+          this.duels = await this.client.duels();
+          this.renderDuels();
+          const sent = this.duels.find((duel) => duel.challenger === me && duel.opponent === opponent);
+          if (sent) this.showResult(sent);
+        },
+      ),
     );
   }
 
@@ -292,12 +314,14 @@ class DefisPage {
     const players = { friend: this.nameOf(duel.challenger), theirs: duel.challengerResults };
     const title = `Défi de ${players.friend} : ${lesson.title}`;
     this.showGame(title, lesson, questions as Question[], players, (results) =>
-      this.attempt(async () => {
-        await this.client.answerDuel(duel.id, results);
-        this.duels = await this.client.duels();
-        this.renderDuels();
-        this.showResult(this.duels.find((other) => other.id === duel.id) ?? duel);
-      }),
+      this.sendDuelThen(
+        () => this.client.answerDuel(duel.id, results),
+        async () => {
+          this.duels = await this.client.duels();
+          this.renderDuels();
+          this.showResult(this.duels.find((other) => other.id === duel.id) ?? duel);
+        },
+      ),
     );
   }
 

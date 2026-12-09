@@ -230,3 +230,29 @@ export interface SocialApi {
   exportData(): Promise<AccountData | null>;
   deleteAccount(): Promise<void>;
 }
+
+/**
+ * Sends something to the server, then does what follows (reading the list again, showing
+ * the result). Answers whether the SEND went through, whatever happens afterwards: a page
+ * that offered to send again because the list could not be read would write the same
+ * duel twice.
+ */
+export async function sendThen(
+  send: () => Promise<void>,
+  after: () => Promise<void>,
+  onSendFailed: (error: unknown) => void,
+  onAfterFailed: (error: unknown) => void,
+): Promise<boolean> {
+  try {
+    await send();
+  } catch (error: unknown) {
+    onSendFailed(error);
+    return false;
+  }
+  try {
+    await after();
+  } catch (error: unknown) {
+    onAfterFailed(error);
+  }
+  return true;
+}
