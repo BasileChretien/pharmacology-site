@@ -1,0 +1,202 @@
+---
+// Duels between friends: sign in by e-mail, add a friend by code, play the same ten
+// questions, compare. The questions are embedded here; accounts, friends and marks live
+// in the database (see supabase/ and src/lib/social-supabase.ts).
+import Mascotte from '../../components/Mascotte.astro';
+import TrackPicker from '../../components/TrackPicker.astro';
+import Base from '../../layouts/Base.astro';
+import { toInlineJson } from '../../lib/deck-json';
+import { DUEL_SIZE, type DuelLesson } from '../../lib/duel';
+import { visibleLessons } from '../../lib/lessons';
+
+const lessons: DuelLesson[] = (await visibleLessons())
+  .filter(({ questions }) => questions.length > 0)
+  .map(({ slug, entry, questions }) => ({
+    slug,
+    title: entry.data.title,
+    drafted: entry.data.review.status === 'drafted',
+    questions,
+    sources: entry.data.sources.map(({ id, title, url }) => ({ id, title, url })),
+  }));
+const base = import.meta.env.BASE_URL;
+const url = import.meta.env.PUBLIC_SUPABASE_URL ?? '';
+const key = import.meta.env.PUBLIC_SUPABASE_KEY ?? '';
+---
+
+<Base title="Défis" description="Défier un ami sur les questions d'une leçon de pharmacologie.">
+  <h1>Défis entre amis</h1>
+  <p class="lede">
+    Jouez les {DUEL_SIZE} mêmes questions qu'un ami, chacun à son rythme, puis comparez. Pas de chronomètre,
+    pas de classement public : seulement vous deux et les explications.
+  </p>
+
+  <div id="defis" data-base={base} data-url={url} data-key={key}>
+    <script type="application/json" id="defis-lecons" set:html={toInlineJson(lessons)} />
+    <p class="etat meta" role="status"></p>
+
+    <section data-vue="chargement">
+      <p>Chargement…</p>
+    </section>
+
+    <section class="vide" data-vue="ferme" hidden>
+      <Mascotte nom="fiole" />
+      <p>Les défis ne sont pas encore ouverts. Les questions d'entraînement de chaque leçon restent disponibles.</p>
+    </section>
+
+    <section class="panneau" data-vue="connexion" hidden>
+      <h2 tabindex="-1">Se connecter</h2>
+      <p>
+        Pour avoir des amis, il faut un compte. Il ne demande qu'une adresse e-mail, sans mot de passe : vous
+        recevez un lien et un code de connexion.
+      </p>
+      <form class="envoi" novalidate>
+        <label class="champ">
+          <span>Adresse e-mail</span>
+          <input type="email" name="email" autocomplete="email" inputmode="email" required />
+        </label>
+        <button type="submit">Recevoir le code</button>
+      </form>
+      <form class="code" novalidate hidden>
+        <p class="envoye"></p>
+        <label class="champ">
+          <span>Code reçu par e-mail</span>
+          <input type="text" name="code" autocomplete="one-time-code" inputmode="numeric" />
+        </label>
+        <div class="choices">
+          <button type="submit">Se connecter</button>
+          <button type="button" class="autre-adresse">Changer d'adresse</button>
+        </div>
+      </form>
+      <p class="meta">
+        Votre adresse sert uniquement à vous connecter. Vos amis ne la voient jamais : ils voient votre pseudonyme.
+        Le détail est sous « Mes données », une fois connecté.
+      </p>
+    </section>
+
+    <section class="panneau" data-vue="pseudonyme" hidden>
+      <h2 tabindex="-1">Votre pseudonyme</h2>
+      <p>C'est le nom que verront vos amis. Il est tiré au sort : relancez jusqu'à ce qu'il vous plaise.</p>
+      <p class="pseudo" aria-live="polite"></p>
+      <div class="choices">
+        <button type="button" class="relancer">Un autre</button>
+        <button type="button" class="voir garder">Garder celui-ci</button>
+      </div>
+    </section>
+
+    <div data-vue="accueil" hidden>
+      <section class="panneau">
+        <h2 tabindex="-1">Bonjour, <span class="moi"></span></h2>
+        <p>
+          Votre code ami : <strong class="mon-code"></strong>
+        </p>
+        <div class="choices">
+          <button type="button" class="copier">Copier mon code</button>
+          <button type="button" class="changer-pseudo">Changer de pseudonyme</button>
+        </div>
+        <p class="meta">Donnez ce code à un ami : dès qu'il le saisit, vous êtes amis tous les deux.</p>
+      </section>
+
+      <section>
+        <h2>Mes amis</h2>
+        <form class="ajout" novalidate>
+          <label class="champ">
+            <span>Code d'un ami</span>
+            <input type="text" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+          </label>
+          <button type="submit">Ajouter cet ami</button>
+        </form>
+        <ul class="amis"></ul>
+        <p class="meta aucun-ami" hidden>Pas encore d'ami. Échangez vos codes pour lancer le premier duel.</p>
+      </section>
+
+      <section>
+        <h2>Mes duels</h2>
+        <h3>À jouer</h3>
+        <ul class="duels" data-liste="toPlay"></ul>
+        <h3>En attente de réponse</h3>
+        <ul class="duels" data-liste="waiting"></ul>
+        <h3>Terminés</h3>
+        <ul class="duels" data-liste="finished"></ul>
+      </section>
+
+      <section class="donnees">
+        <h2>Mes données</h2>
+        <p class="meta">
+          Le serveur (Supabase, hébergé à Paris) conserve : votre adresse e-mail, votre pseudonyme, votre code
+          ami, la liste de vos amis, et pour chaque duel la leçon, les questions tirées et vos réponses justes ou
+          fausses. Rien d'autre, et aucun texte libre. Vos amis voient votre pseudonyme et les duels que vous
+          partagez. La suppression du compte efface tout cela immédiatement.
+        </p>
+        <div class="choices">
+          <button type="button" class="exporter">Exporter mes données</button>
+          <button type="button" class="deconnexion">Se déconnecter</button>
+          <button type="button" class="effacer supprimer">Supprimer mon compte</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panneau" data-vue="nouveau" hidden>
+      <h2 tabindex="-1">Défier <span class="adversaire"></span></h2>
+      <form class="lancer" novalidate>
+        <div class="reglages">
+          <div class="picker">
+            <label for="lecon">Leçon</label>
+            <select id="lecon" name="lecon">
+              {lessons.map((lesson) => <option value={lesson.slug}>{lesson.title}</option>)}
+            </select>
+          </div>
+          <TrackPicker />
+        </div>
+        <p class="meta taille" aria-live="polite"></p>
+        <div class="choices">
+          <button type="submit">Commencer</button>
+          <button type="button" class="retour">Annuler</button>
+        </div>
+      </form>
+    </section>
+
+    <section data-vue="jeu" hidden>
+      <h2 tabindex="-1" class="titre-jeu"></h2>
+      <p class="brouillon" hidden>
+        <span class="badge warn">Brouillon, non relu</span>
+        Ces questions n'ont pas encore été relues par un enseignant.
+      </p>
+      <div class="questions-du-duel"></div>
+      <p><button type="button" class="retour abandon">Quitter sans envoyer</button></p>
+    </section>
+
+    <section data-vue="resultat" hidden>
+      <h2 tabindex="-1" class="titre-resultat"></h2>
+      <div class="issue">
+        <span data-issue="won" hidden><Mascotte nom="gelule" /></span>
+        <span data-issue="tied" hidden><Mascotte nom="comprime" /></span>
+        <span data-issue="lost" hidden><Mascotte nom="goutte" /></span>
+        <span data-issue="waiting" hidden><Mascotte nom="fiole" /></span>
+        <div>
+          <p class="message"></p>
+          <p class="scores"></p>
+        </div>
+      </div>
+      <p class="brouillon" hidden>
+        <span class="badge warn">Brouillon, non relu</span>
+        Ces questions n'ont pas encore été relues par un enseignant.
+      </p>
+      <div class="face-a-face"></div>
+      <h3>Question par question</h3>
+      <div class="detail"></div>
+      <div class="actions">
+        <button type="button" class="voir revanche">Revanche</button>
+        <a class="btn lien-lecon" href={base}>Revoir la leçon</a>
+        <a class="btn" href={`${base}revision/`}>Réviser les cartes</a>
+        <button type="button" class="retour">Retour à mes duels</button>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { mountDefis } from '../../lib/defis-dom';
+
+  const root = document.querySelector<HTMLElement>('#defis');
+  if (root) void mountDefis(root);
+</script>

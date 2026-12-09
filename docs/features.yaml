@@ -130,6 +130,15 @@ features:
     files: [src/lib/lessons.ts]
     limits: "No automated test. It is what the GitHub Pages preview deploys, with a banner and a no-index tag; the public launch must deploy the normal build."
 
+  - id: friend-duels
+    says: "A student signs in with an e-mail address, adds a friend with a code, and plays the same ten questions of a lesson as that friend, each in their own time; both then see the two scores and the explanation of what they missed."
+    stage: S'évaluer
+    status: partial
+    routes: ["/defis/"]
+    files: [src/lib/duel.ts, src/lib/social.ts, src/lib/social-supabase.ts, src/lib/social-demo.ts, src/lib/defis-dom.ts, src/lib/duel-play-dom.ts, supabase/migrations/20261209000000_friends_and_duels.sql, docs/supabase-setup.md]
+    tests: [tests/duel.test.ts, tests/social.test.ts, tests/social-sql.test.ts]
+    limits: "Needs a Supabase project (docs/supabase-setup.md); without one the page says duels are not open. The access rules are tested in an embedded Postgres, not yet against the real service, and the page wiring has no automated test. Marks are computed in the browser, so a player can cheat. The opponent's device receives the challenger's marks before playing. A duel whose questions were later removed from the lesson cannot be played. A missed question does not feed the review queue: questions are not linked to cards. No timer, no leaderboard, no notification."
+
   - id: account-sync
     says: "An optional account keeps progress in step between phone and laptop, with export and deletion."
     stage: Réviser
