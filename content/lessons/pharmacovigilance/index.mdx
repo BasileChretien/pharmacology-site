@@ -416,7 +416,7 @@ devez ».
   task="Choisissez une personne."
   items={[
     { tick: "Obligation", label: "Médecin, chirurgien-dentiste, pharmacien, sage-femme", text: "Selon toutes les sources lues. Les bonnes pratiques précisent : immédiatement, tout effet indésirable dont ils ont connaissance, quel que soit leur mode d'exercice." },
-    { tick: "« Vous devez »", label: "Infirmier", text: "La page de l'ANSM destinée aux professionnels, mise à jour le 23 juin 2026, le place dans la même liste que ces quatre professions. Les bonnes pratiques de 2022 ne citent que les quatre premières." },
+    { tick: "« Vous devez »", label: "Infirmier", text: "La page de l'ANSM destinée aux professionnels, mise à jour le 23 juin 2026, le place dans la même liste que ces quatre professions. Les bonnes pratiques de 2022 et la page de l'ANSM sur les vigilances ne citent que les quatre premières professions. La page du Collège cite ces quatre professions, puis écrit ailleurs que tout professionnel de santé est tenu de notifier." },
     { tick: "Peut", label: "Autre professionnel de santé", text: "Il peut signaler un effet indésirable dont il a connaissance, et il y est encouragé." },
     { tick: "Peut", label: "Patient", text: "Il peut déclarer lui-même, ou par un représentant qu'il mandate : le parent d'un enfant, ou une association agréée qu'il sollicite." },
   ]}
@@ -872,14 +872,13 @@ déclarations [[3]](#source-ansm-bppv).
   l'allaitement [[3]](#source-ansm-bppv).
 
 <Explorer
-  variant="scale"
   title="Comment l'enfant a-t-il été exposé ?"
-  task="La déclaration précise le mode et la période d'exposition."
+  task="Choisissez un mode d'exposition. La déclaration précise le mode et la période."
   items={[
-    { tick: "Avant la conception", label: "Par l'intermédiaire de son père ou de sa mère", text: "Si l'effet touche un enfant, la déclaration précise s'il a été exposé par l'intermédiaire de son père ou de sa mère, et à quelle période." },
-    { tick: "Grossesse", label: "Avant la naissance", text: "Les effets indésirables liés à une exposition pendant la grossesse se déclarent. Les CRPV suivent les déclarations de prise de médicament pendant la grossesse pour en connaître l'issue." },
-    { tick: "Allaitement", label: "Après la naissance", text: "Les effets indésirables liés à une exposition pendant l'allaitement se déclarent. Les CRPV suivent, dans la mesure du possible, les enfants exposés." },
-    { tick: "Lui-même", label: "Exposition directe", text: "L'enfant a reçu lui-même le médicament : la déclaration le précise aussi." },
+    { label: "Par son père ou sa mère : avant la conception", text: "L'enfant a été exposé par l'intermédiaire de son père ou de sa mère, avant la conception : la déclaration le précise." },
+    { label: "Par son père ou sa mère : pendant la grossesse", text: "L'enfant a été exposé par l'intermédiaire de son père ou de sa mère, pendant la grossesse. Les CRPV suivent les déclarations de prise de médicament pendant la grossesse pour en connaître l'issue." },
+    { label: "Par son père ou sa mère : pendant l'allaitement", text: "L'enfant a été exposé par l'intermédiaire de son père ou de sa mère, pendant l'allaitement. Les CRPV suivent, dans la mesure du possible, les enfants exposés." },
+    { label: "L'enfant lui-même", text: "L'enfant a été exposé lui-même au médicament : la déclaration le précise aussi." },
   ]}
 />
 
