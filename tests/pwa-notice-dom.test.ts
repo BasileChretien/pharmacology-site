@@ -3,7 +3,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { DISMISSED_KEY, wireNotice, type WorkerCallbacks } from '../src/lib/pwa-notice-dom';
+import {
+  DISMISSED_KEY,
+  QUIET_MS,
+  wireNotice,
+  type WorkerCallbacks,
+} from '../src/lib/pwa-notice-dom';
 
 const MARKUP = `
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -26,6 +31,8 @@ interface Setup {
   status: () => string;
 }
 
+let clock = 0;
+
 function setup(options: { standalone?: boolean; onInstallPage?: boolean } = {}): Setup {
   document.body.innerHTML = MARKUP;
   const notice = document.querySelector<HTMLElement>('.avis-app')!;
@@ -41,6 +48,7 @@ function setup(options: { standalone?: boolean; onInstallPage?: boolean } = {}):
     onInstallPage: options.onInstallPage ?? false,
     reload,
     storage: sessionStorage,
+    now: () => clock,
     focusTarget: document.querySelector<HTMLElement>('#contenu'),
     root: document.documentElement,
   });
@@ -56,6 +64,7 @@ function setup(options: { standalone?: boolean; onInstallPage?: boolean } = {}):
 
 beforeEach(() => {
   sessionStorage.clear();
+  clock = 1_000_000;
   document.documentElement.className = '';
 });
 
@@ -141,15 +150,38 @@ describe('closing the notice', () => {
     expect(next.status()).toBe('');
   });
 
+  it('offers again after a while, so a window left open still hears of later versions', () => {
+    const first = setup();
+    first.worker.onNeedRefresh();
+    first.button('fermer').click();
+
+    clock += QUIET_MS - 1;
+    const soon = setup();
+    soon.worker.onNeedRefresh();
+    expect(soon.status()).toBe('');
+
+    clock += 1;
+    const later = setup();
+    later.worker.onNeedRefresh();
+    expect(later.status()).toContain('nouvelle version');
+  });
+
+  it('offers again when the saved mark cannot be read as a time', () => {
+    sessionStorage.setItem(DISMISSED_KEY, 'oui');
+    const { worker, status } = setup();
+    worker.onNeedRefresh();
+    expect(status()).toContain('nouvelle version');
+  });
+
   it('still offers a declined update on the install page', () => {
-    sessionStorage.setItem(DISMISSED_KEY, '1');
+    sessionStorage.setItem(DISMISSED_KEY, String(clock));
     const { worker, status } = setup({ onInstallPage: true });
     worker.onNeedRefresh();
     expect(status()).toContain('nouvelle version');
   });
 
   it('still tells a tab that declined when the site changed under it', () => {
-    sessionStorage.setItem(DISMISSED_KEY, '1');
+    sessionStorage.setItem(DISMISSED_KEY, String(clock));
     const { worker, status } = setup();
     worker.onNeedRefresh();
     worker.onNeedReload();

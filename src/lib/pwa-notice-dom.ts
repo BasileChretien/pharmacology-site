@@ -23,12 +23,19 @@ export interface NoticeOptions {
   storage: Pick<Storage, 'getItem' | 'setItem'>;
   /** Where keyboard focus goes when the notice closes under it. */
   focusTarget: HTMLElement | null;
+  /** The time in milliseconds; passed in so the quiet period is tested without waiting. */
+  now: () => number;
   /** The element that makes room for the notice: the page's root. */
   root: HTMLElement;
 }
 
 /** Session mark: the reader closed the update offer, so later pages do not repeat it. */
 export const DISMISSED_KEY = 'pharmaco:maj-plus-tard';
+/**
+ * How long a closed offer stays quiet. The mark holds a time, not a version: past this
+ * delay the offer returns, so a window left open still hears of later versions.
+ */
+export const QUIET_MS = 60 * 60 * 1000;
 const VISIBLE_CLASS = 'avis-visible';
 const EMPTY_CLASS = 'vide';
 
@@ -42,17 +49,18 @@ const MESSAGES = {
 
 type Offer = 'update' | 'reload' | 'none';
 
-function declined(storage: NoticeOptions['storage']): boolean {
+function declined(storage: NoticeOptions['storage'], now: number): boolean {
   try {
-    return storage.getItem(DISMISSED_KEY) !== null;
+    const closedAt = Number(storage.getItem(DISMISSED_KEY) ?? Number.NaN);
+    return Number.isFinite(closedAt) && now - closedAt < QUIET_MS;
   } catch {
     return false; // storage refused: the offer is simply shown again
   }
 }
 
-function rememberDeclined(storage: NoticeOptions['storage']): void {
+function rememberDeclined(storage: NoticeOptions['storage'], now: number): void {
   try {
-    storage.setItem(DISMISSED_KEY, '1');
+    storage.setItem(DISMISSED_KEY, String(now));
   } catch {
     // Storage refused: the offer comes back on the next page, which is harmless.
   }
@@ -82,7 +90,7 @@ export function wireNotice(notice: HTMLElement, options: NoticeOptions): void {
 
   const close = (): void => {
     const hadFocus = notice.contains(document.activeElement);
-    if (offer === 'update') rememberDeclined(storage);
+    if (offer === 'update') rememberDeclined(storage, options.now());
     offer = 'none';
     text.textContent = '';
     actions.hidden = true;
@@ -93,7 +101,7 @@ export function wireNotice(notice: HTMLElement, options: NoticeOptions): void {
 
   const update = options.register({
     onNeedRefresh: () => {
-      if (declined(storage) && !options.onInstallPage) return;
+      if (declined(storage, options.now()) && !options.onInstallPage) return;
       say(MESSAGES.update, 'update');
     },
     onOfflineReady: () => {

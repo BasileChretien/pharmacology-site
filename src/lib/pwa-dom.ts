@@ -37,6 +37,7 @@ function wireAppNotice(): void {
       setItem: (key, value) => window.sessionStorage.setItem(key, value),
     },
     focusTarget: document.querySelector<HTMLElement>('#contenu'),
+    now: () => Date.now(),
     root: document.documentElement,
   });
 }
