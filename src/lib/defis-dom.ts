@@ -82,13 +82,18 @@ class DefisPage {
     this.root.querySelector<HTMLElement>(`[data-vue="${view}"] h2`)?.focus();
   }
 
-  /** Runs a call to the server; a failure becomes a sentence instead of a broken page. */
-  private async attempt(work: () => Promise<void>): Promise<void> {
+  /**
+   * Runs a call to the server; a failure becomes a sentence instead of a broken page.
+   * Answers whether the call went through.
+   */
+  private async attempt(work: () => Promise<void>): Promise<boolean> {
     try {
       this.say('');
       await work();
+      return true;
     } catch (error: unknown) {
       this.say(ERRORS[error instanceof SocialError ? error.kind : 'network']);
+      return false;
     }
   }
 
@@ -249,7 +254,7 @@ class DefisPage {
     lesson: DuelLesson,
     questions: Question[],
     players: Players,
-    done: (results: boolean[]) => void,
+    done: (results: boolean[]) => Promise<boolean>,
   ): void {
     this.find('.titre-jeu').textContent = title;
     this.find('[data-vue="jeu"] .brouillon').hidden = !lesson.drafted;
@@ -266,15 +271,15 @@ class DefisPage {
     if (!this.me || !opponent || questions.length === 0) return;
     const me = this.me.id;
     const players = { friend: this.nameOf(opponent), theirs: null };
-    this.showGame(`Duel contre ${players.friend} : ${lesson.title}`, lesson, questions, players, (results) => {
-      void this.attempt(async () => {
+    this.showGame(`Duel contre ${players.friend} : ${lesson.title}`, lesson, questions, players, (results) =>
+      this.attempt(async () => {
         await this.client.sendDuel(me, { opponent, lesson: lesson.slug, track, questionIds, results });
         this.duels = await this.client.duels();
         this.renderDuels();
         const sent = this.duels.find((duel) => duel.challenger === me && duel.opponent === opponent);
         if (sent) this.showResult(sent);
-      });
-    });
+      }),
+    );
   }
 
   private playReceived(duel: Duel): void {
@@ -286,14 +291,14 @@ class DefisPage {
     }
     const players = { friend: this.nameOf(duel.challenger), theirs: duel.challengerResults };
     const title = `Défi de ${players.friend} : ${lesson.title}`;
-    this.showGame(title, lesson, questions as Question[], players, (results) => {
-      void this.attempt(async () => {
+    this.showGame(title, lesson, questions as Question[], players, (results) =>
+      this.attempt(async () => {
         await this.client.answerDuel(duel.id, results);
         this.duels = await this.client.duels();
         this.renderDuels();
         this.showResult(this.duels.find((other) => other.id === duel.id) ?? duel);
-      });
-    });
+      }),
+    );
   }
 
   private showResult(duel: Duel): void {
