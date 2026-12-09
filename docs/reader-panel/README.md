@@ -16,7 +16,8 @@ opened. Run it again on a lesson only when its text changes substantially.
    lesson folder (`content/lessons/<slug>/`):
    - `brief-student.md`: a smaller model is enough (`sonnet`, effort `medium`).
    - `brief-professor.md`: the session's model, effort `medium`.
-   The agents read the three lesson files and nothing else, and change nothing.
+   The agents read the three lesson files and change nothing; the professor may also read
+   the curriculum entries of the lesson's ids.
 2. Sort every point they raise into one of three groups:
    - **Wording and order** (an undefined term, a dense sentence, a missing step, a section in
      the wrong place, an ambiguous card or question): fix it, using only what the lesson's
