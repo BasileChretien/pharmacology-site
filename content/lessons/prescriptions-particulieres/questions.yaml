@@ -1,0 +1,171 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-restreinte-categories
+    type: qrm
+    tracks: [all]
+    stem: "Parmi ces catégories, lesquelles sont des catégories de prescription restreinte ?"
+    options:
+      - { text: "Médicament réservé à l'usage hospitalier", correct: true }
+      - { text: "Médicament à prescription initiale hospitalière", correct: true }
+      - { text: "Médicament de la liste II" }
+      - { text: "Médicament nécessitant une surveillance particulière pendant le traitement", correct: true }
+      - { text: "Médicament d'exception" }
+    explanation: "Les cinq catégories sont : réservé à l'usage hospitalier, prescription hospitalière, prescription initiale hospitalière, prescription réservée à certains médecins spécialistes, surveillance particulière pendant le traitement. Les listes I et II relèvent du classement des substances vénéneuses ; le médicament d'exception est une règle de remboursement."
+    sources: [md-restreinte, md-exception]
+
+  - id: q-usage-hospitalier
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif se présente dans une pharmacie de ville avec une ordonnance pour un médicament réservé à l'usage hospitalier. Que se passe-t-il ?"
+    options:
+      - { text: "L'officine le délivre, à condition que l'ordonnance vienne d'un médecin hospitalier" }
+      - { text: "L'officine le délivre, à condition que l'ordonnance initiale soit présentée en même temps" }
+      - { text: "L'officine ne peut pas le délivrer : ces médicaments ne sont délivrés que par les pharmacies à usage intérieur", correct: true }
+      - { text: "L'officine le délivre pour 28 jours au plus" }
+    explanation: "La délivrance des médicaments réservés à l'usage hospitalier est réservée aux pharmacies à usage intérieur des établissements."
+    sources: [md-restreinte-delivrance]
+
+  - id: q-retrocession
+    type: qru
+    tracks: [pharmacie, medecine]
+    stem: "Une patiente fictive, qui n'est pas hospitalisée, va chercher son traitement à la pharmacie de l'hôpital. Comment s'appelle cette activité de la pharmacie à usage intérieur ?"
+    options:
+      - { text: "La rétrocession", correct: true }
+      - { text: "Le fractionnement" }
+      - { text: "La prescription initiale hospitalière" }
+      - { text: "L'accès compassionnel" }
+    explanation: "La rétrocession est l'activité par laquelle une pharmacie à usage intérieur, avec une autorisation, délivre des médicaments à des patients non hospitalisés. Les médicaments concernés figurent sur une liste."
+    sources: [omedit-retrocession, md-restreinte-delivrance]
+
+  - id: q-pih
+    type: qru
+    tracks: [all]
+    stem: "Un médicament fictif est à prescription initiale hospitalière, et son AMM prévoit que l'ordonnance initiale n'est plus valable au bout d'un an. Quatorze mois après la première ordonnance, le patient demande un renouvellement à son médecin généraliste. Que faut-il ?"
+    options:
+      - { text: "Le généraliste renouvelle, en reprenant les mentions de l'ordonnance initiale" }
+      - { text: "Le généraliste renouvelle, en écrivant que les examens ont été faits" }
+      - { text: "Le généraliste renouvelle sur une ordonnance sécurisée" }
+      - { text: "Une nouvelle ordonnance hospitalière", correct: true }
+    explanation: "Après une première prescription hospitalière, le traitement peut en général être renouvelé par tout prescripteur. Mais l'AMM peut fixer un délai au terme duquel l'ordonnance initiale n'est plus valable : il faut alors repasser par l'établissement."
+    sources: [md-pih-prescription]
+
+  - id: q-pih-pourquoi
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi certains médicaments sont-ils à prescription initiale hospitalière ?"
+    options:
+      - { text: "Parce que le diagnostic de la maladie traitée doit se faire dans un établissement qui en a les moyens", correct: true }
+      - { text: "Parce que leurs effets indésirables graves imposent des examens périodiques" }
+      - { text: "Parce que l'assurance maladie ne les rembourse qu'à certaines conditions" }
+      - { text: "Parce qu'ils exposent à un risque d'abus ou de pharmacodépendance" }
+    explanation: "Ce classement se justifie par la nécessité d'effectuer, dans les établissements disposant de moyens adaptés, le diagnostic des maladies pour lesquelles le médicament est habituellement utilisé. Les examens périodiques relèvent de la surveillance particulière, le remboursement sous conditions du médicament d'exception, le risque d'abus des assimilés stupéfiants."
+    sources: [md-pih-criteres, md-surv-criteres, md-exception, md-stup-criteres]
+
+  - id: q-surveillance
+    type: qru
+    tracks: [all]
+    stem: "Un médicament fictif peut provoquer des effets indésirables graves, que des prises de sang régulières permettent de repérer. Dans quelle catégorie de prescription restreinte son AMM peut-elle le classer pour imposer ces examens ?"
+    options:
+      - { text: "Médicament d'exception" }
+      - { text: "Médicament nécessitant une surveillance particulière pendant le traitement", correct: true }
+      - { text: "Médicament à prescription initiale hospitalière" }
+      - { text: "Médicament assimilé stupéfiant" }
+    explanation: "La catégorie « surveillance particulière pendant le traitement » se justifie par la gravité des effets indésirables possibles. La prescription est subordonnée à des examens périodiques, dont l'AMM indique la nature et le rythme."
+    sources: [md-surv-criteres, md-surv-prescription]
+
+  - id: q-exception
+    type: qru
+    tracks: [all]
+    stem: "Qu'est-ce qui caractérise un médicament d'exception ?"
+    options:
+      - { text: "Sa prescription est réservée aux médecins hospitaliers" }
+      - { text: "Il est prescrit hors de son AMM, dans un cadre fixé par l'ANSM" }
+      - { text: "Il n'est remboursé que s'il est prescrit sur une ordonnance particulière, à quatre volets", correct: true }
+      - { text: "Il est prescrit en toutes lettres, pour 28 jours au plus" }
+    explanation: "Le médicament d'exception est un médicament particulièrement coûteux et d'indications précises. Il n'est remboursé que s'il est prescrit sur une « ordonnance de médicaments ou de produits et prestations d'exception », à quatre volets. C'est une règle de remboursement, qui peut s'ajouter à une prescription restreinte."
+    sources: [md-exception, md-exception-delivrance, md-restreinte-delivrance]
+
+  - id: q-exception-et-pih
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Un médicament fictif est à la fois un médicament d'exception et un médicament à prescription initiale hospitalière. La présentation de l'ordonnance initiale est exigée pour ce médicament. Un médecin généraliste le renouvelle, dans le délai de validité de l'ordonnance initiale. Que faut-il pour que le pharmacien le délivre et que le patient soit remboursé ?"
+    options:
+      - { text: "Une ordonnance de médicaments d'exception, à quatre volets", correct: true }
+      - { text: "L'ordonnance initiale hospitalière, présentée en même temps", correct: true }
+      - { text: "Une ordonnance sécurisée, avec la posologie en toutes lettres" }
+      - { text: "La mention « Prescription hors autorisation de mise sur le marché »" }
+    explanation: "Les deux régimes s'ajoutent. La prescription restreinte règle qui prescrit : après la première ordonnance hospitalière, le renouvellement est en général ouvert à tout prescripteur, et le pharmacien vérifie que l'ordonnance initiale est présentée en même temps. Le médicament d'exception règle le remboursement : il faut l'ordonnance à quatre volets."
+    sources: [md-restreinte-delivrance, md-pih-prescription, md-exception-delivrance]
+
+  - id: q-classer-regime
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive porte, écrit par le prescripteur : « Prescription hors autorisation de mise sur le marché ». De quelle situation s'agit-il ?"
+    options:
+      - { text: "Un médicament d'exception" }
+      - { text: "Une prescription dans un cadre de prescription compassionnelle" }
+      - { text: "Un médicament qui n'a pas encore d'AMM, sous autorisation d'accès précoce" }
+      - { text: "Une prescription non conforme à l'AMM, en dehors d'un cadre de prescription compassionnelle", correct: true }
+    explanation: "Le prescripteur qui prescrit hors AMM, hors CPC, porte cette mention sur l'ordonnance. Dans un cadre de prescription compassionnelle, la mention est « Prescription au titre d'un accès compassionnel en dehors du cadre d'une autorisation de mise sur le marché »."
+    sources: [onp-horsamm]
+
+  - id: q-hors-amm-conditions
+    type: qru
+    tracks: [all]
+    stem: "Il existe un médicament autorisé et approprié pour traiter la maladie d'un patient fictif. Son médecin peut-il lui prescrire à la place un autre médicament hors AMM, en dehors de tout cadre de prescription compassionnelle ?"
+    options:
+      - { text: "Non : la prescription hors AMM suppose l'absence d'alternative médicamenteuse appropriée disposant d'une AMM", correct: true }
+      - { text: "Oui, s'il informe le patient et l'écrit sur l'ordonnance" }
+      - { text: "Oui, s'il motive sa prescription dans le dossier médical" }
+      - { text: "Oui, pour 28 jours au plus" }
+    explanation: "Hors cadre de prescription compassionnelle, un médicament ne peut être prescrit hors AMM qu'en l'absence d'alternative médicamenteuse appropriée disposant d'une AMM, et si le prescripteur le juge indispensable pour améliorer ou stabiliser l'état du patient. L'information du patient, la mention et la motivation sont des obligations qui s'ajoutent : elles ne remplacent pas ces conditions."
+    sources: [onp-horsamm]
+
+  - id: q-hors-amm-mesusage
+    type: qru
+    tracks: [all]
+    stem: "Selon les définitions de l'ANSM, qu'est-ce qui distingue un usage hors AMM d'un mésusage ?"
+    options:
+      - { text: "L'usage hors AMM est involontaire, le mésusage est voulu" }
+      - { text: "L'usage hors AMM est approprié au regard des données acquises de la science, le mésusage est inapproprié", correct: true }
+      - { text: "L'usage hors AMM est le fait du médecin, le mésusage celui du patient" }
+      - { text: "L'usage hors AMM est remboursé, le mésusage ne l'est pas" }
+    explanation: "Les deux sont des usages voulus et non conformes à l'autorisation. L'usage hors AMM est approprié au regard des données acquises de la science ; le mésusage, fait dans un but médical, est inapproprié."
+    sources: [ansm-bppv]
+
+  - id: q-hors-amm-dossier
+    type: qru
+    tracks: [medecine]
+    stem: "Où le prescripteur doit-il motiver une prescription hors AMM ?"
+    options:
+      - { text: "Dans un courrier à l'ANSM" }
+      - { text: "Dans le dossier médical du patient", correct: true }
+      - { text: "Sur le quatrième volet de l'ordonnance" }
+      - { text: "Nulle part : la mention sur l'ordonnance suffit" }
+    explanation: "Le prescripteur informe le patient, porte la mention sur l'ordonnance et motive sa prescription dans le dossier médical du patient."
+    sources: [onp-horsamm]
+
+  - id: q-cpc
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive porte la mention « Prescription au titre d'un accès compassionnel en dehors du cadre d'une autorisation de mise sur le marché ». Que signale cette mention ?"
+    options:
+      - { text: "Une prescription hors AMM faite dans un cadre de prescription compassionnelle, dont le protocole est établi par l'ANSM", correct: true }
+      - { text: "Une prescription hors AMM faite en dehors de tout cadre, et donc non remboursable" }
+      - { text: "Un médicament d'exception, remboursé sur une ordonnance à quatre volets" }
+      - { text: "Un médicament à prescription initiale hospitalière en cours de renouvellement" }
+    explanation: "C'est la mention d'une prescription dans un cadre de prescription compassionnelle (CPC). L'ANSM établit ce cadre, pour trois ans renouvelables, avec un protocole. Le médicament est alors pris en charge selon les mêmes critères de prix et de taux qu'une prescription conforme à l'AMM. Le CPC a remplacé la recommandation temporaire d'utilisation (RTU) le 1er juillet 2021."
+    sources: [onp-horsamm, md-cpc-contexte, md-cpc-prescription]
+
+  - id: q-hors-amm-pharmacien
+    type: qru
+    tracks: [pharmacie]
+    stem: "Une pharmacienne fictive reçoit une ordonnance portant la mention « Prescription hors autorisation de mise sur le marché ». Quelle conduite la fiche de l'Ordre des pharmaciens décrit-elle ?"
+    options:
+      - { text: "Refuser dans tous les cas, puisque le médicament n'est pas remboursable" }
+      - { text: "Délivrer sans analyse particulière, la responsabilité étant celle du prescripteur" }
+      - { text: "Analyser la demande au cas par cas, avec une vigilance renforcée ; un contact avec le prescripteur est fortement conseillé", correct: true }
+      - { text: "Remplacer le médicament par un autre, autorisé dans l'indication" }
+    explanation: "Une prescription hors AMM présente un risque accru, qui demande au pharmacien une vigilance renforcée lors de son analyse. Ces demandes s'analysent au cas par cas, et un contact avec le prescripteur est fortement conseillé. Si l'intérêt de la santé du patient lui paraît l'exiger, le pharmacien refuse de délivrer et en informe aussitôt le prescripteur."
+    sources: [onp-horsamm]

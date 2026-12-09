@@ -1,0 +1,111 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-liberte
+    type: qru
+    tracks: [all]
+    stem: "Selon le code de déontologie médicale, dans quel cadre le médecin est-il libre de ses prescriptions ?"
+    options:
+      - { text: "Sans limite : la liberté de prescription du médecin est un principe absolu" }
+      - { text: "Dans les limites du remboursement : il ne prescrit que ce qui est pris en charge" }
+      - { text: "Dans les limites que fixe le pharmacien, qui valide chaque ligne de l'ordonnance" }
+      - { text: "Dans les limites fixées par la loi et compte tenu des données acquises de la science", correct: true }
+    explanation: "Dans les limites fixées par la loi, et compte tenu des données acquises de la science, le médecin est libre de ses prescriptions. Il les limite à ce qui est nécessaire à la qualité, à la sécurité et à l'efficacité des soins."
+    sources: [cnom-art8]
+
+  - id: q-complaisance
+    type: qru
+    tracks: [medecine]
+    stem: "Un patient fictif réclame à sa médecin un traitement dont il a lu les mérites sur Internet, et qui ne correspond pas à son cas. Quelle attitude l'Ordre des médecins décrit-il ?"
+    options:
+      - { text: "Expliquer pourquoi l'information lue s'applique ou non à lui", correct: true }
+      - { text: "Prescrire, puisque le patient est libre de ses choix et les assume" }
+      - { text: "Refuser de poursuivre la consultation" }
+      - { text: "Prescrire une demi-dose pour le satisfaire" }
+    explanation: "Il revient au médecin d'expliquer pourquoi l'information perçue s'applique ou non au patient. La liberté de prescription s'exerce dans la limite de ce qui est nécessaire à la qualité, à la sécurité et à l'efficacité des soins."
+    sources: [cnom-art8]
+
+  - id: q-qui-prescrit-dentiste
+    type: qru
+    tracks: [all]
+    stem: "Un chirurgien-dentiste fictif souhaite prescrire un traitement contre l'hypertension à un patient qu'il soigne pour une carie. Que dit la règle ?"
+    options:
+      - { text: "Il le peut : le titre de docteur donne le droit de prescrire tout médicament" }
+      - { text: "Il ne le peut pas : ce traitement n'est pas nécessaire à l'exercice de l'art dentaire", correct: true }
+      - { text: "Il le peut si le médicament est sur la liste II, mais pas s'il est sur la liste I" }
+      - { text: "Il le peut pour un mois, le temps que le patient consulte son médecin traitant" }
+    explanation: "Le chirurgien-dentiste prescrit les médicaments nécessaires à l'exercice de l'art dentaire : prévention, diagnostic et traitement des maladies de la bouche, des dents, des maxillaires et des tissus attenants. Un traitement de l'hypertension n'en fait pas partie."
+    sources: [onp-dentiste]
+
+  - id: q-sage-femme-tableaux
+    type: qru
+    tracks: [all]
+    stem: "Comment est organisée la liste des médicaments que les sages-femmes peuvent prescrire ?"
+    options:
+      - { text: "En deux parties : les médicaments de la liste I, puis ceux de la liste II" }
+      - { text: "Par trimestre de grossesse, puis par période après l'accouchement" }
+      - { text: "En tableaux, d'abord selon la personne à qui le médicament est destiné", correct: true }
+      - { text: "Il n'y a pas de liste : la sage-femme prescrit comme un médecin généraliste" }
+    explanation: "La liste annexée au code de la santé publique range les médicaments selon la personne à qui ils sont destinés : les femmes, les nouveau-nés, les partenaires, l'entourage. Le droit de prescription de la sage-femme est donc défini par une liste, et d'abord par le destinataire."
+    sources: [csp-annexe-41-4]
+
+  - id: q-infirmier-vignette
+    type: qru
+    tracks: [infirmier]
+    stem: "Une infirmière fictive reçoit une patiente dont la prescription de pilule contraceptive date de huit mois. D'après l'arrêté du 26 juin 2026, que peut-elle faire ?"
+    options:
+      - { text: "Rien : seul un médecin ou une sage-femme renouvelle un contraceptif" }
+      - { text: "Prescrire un autre contraceptif oral, pour trois mois, non renouvelable" }
+      - { text: "Renouveler la prescription pour un an, ce renouvellement étant renouvelable" }
+      - { text: "Renouveler la prescription pour six mois au plus, non renouvelable", correct: true }
+    explanation: "L'infirmier peut renouveler une prescription de contraceptifs oraux datant de moins d'un an, pour une durée maximale de six mois, non renouvelable. Ici la prescription a huit mois : la condition est remplie. Il s'agit d'un renouvellement, non d'une première prescription : l'infirmière ne change pas de contraceptif."
+    sources: [ide-arrete-2026]
+
+  - id: q-infirmier-liste
+    type: qrm
+    tracks: [infirmier]
+    stem: "Parmi ces produits, lesquels l'infirmier peut-il prescrire selon l'arrêté du 26 juin 2026 ?"
+    options:
+      - { text: "Des substituts nicotiniques", correct: true }
+      - { text: "Des antalgiques de palier 1", correct: true }
+      - { text: "Des anesthésiques locaux injectables" }
+      - { text: "Des contraceptifs d'urgence", correct: true }
+      - { text: "Des antiseptiques contenant un antibiotique" }
+    explanation: "L'arrêté cite les substituts nicotiniques, les antalgiques de palier 1 et les contraceptifs d'urgence. Pour les plaies, il autorise les anesthésiques locaux en dehors de la forme injectable, et des antiseptiques à large spectre à l'exclusion de tout produit contenant un antibiotique."
+    sources: [ide-arrete-2026]
+
+  - id: q-infirmier-vaccins
+    type: qru
+    tracks: [infirmier]
+    stem: "Un infirmier fictif veut commencer à prescrire les vaccins du calendrier vaccinal. Quelle démarche l'arrêté du 26 juin 2026 lui demande-t-il ?"
+    options:
+      - { text: "Obtenir pour chaque patient l'accord écrit du médecin traitant" }
+      - { text: "Déclarer cette activité à l'Ordre des infirmiers", correct: true }
+      - { text: "Demander une autorisation au directeur général de l'ANSM" }
+      - { text: "Aucune : ce droit est acquis avec le diplôme d'État" }
+    explanation: "L'infirmier déclare l'activité de prescription de vaccins à l'Ordre des infirmiers. S'il n'a pas reçu cet enseignement pendant sa formation initiale, il joint une attestation de formation, sauf s'il ne prescrit que les vaccins contre la grippe saisonnière ou la covid-19."
+    sources: [ide-arrete-2026]
+
+  - id: q-podologue
+    type: qru
+    tracks: [reeducation]
+    stem: "Un pédicure-podologue fictif soigne un ongle incarné. Quel type de médicament sa liste lui permet-elle de prescrire ?"
+    options:
+      - { text: "Un antiseptique, topique à usage externe", correct: true }
+      - { text: "Un antibiotique à prendre par voie orale" }
+      - { text: "Un antalgique à injecter près de l'ongle" }
+      - { text: "Un anti-inflammatoire par voie orale" }
+    explanation: "Le pédicure-podologue peut prescrire et appliquer des topiques à usage externe : antiseptiques, antifongiques, hémostatiques, anesthésiques, kératolytiques et verrucides, entre autres, ainsi que des anti-inflammatoires locaux pour l'hallux valgus et les ongles incarnés. Sa liste ne comporte pas de médicament par voie orale ou injectable."
+    sources: [podo-arrete-2008]
+
+  - id: q-kine
+    type: qru
+    tracks: [reeducation]
+    stem: "Dans quelle condition le masseur-kinésithérapeute peut-il prescrire les produits de sa liste ?"
+    options:
+      - { text: "Seulement sur demande écrite du pharmacien" }
+      - { text: "Sauf indication contraire du médecin", correct: true }
+      - { text: "Seulement pendant la séance, pour les produits qu'il utilise" }
+      - { text: "Seulement à l'hôpital" }
+    explanation: "Les masseurs-kinésithérapeutes peuvent prescrire les dispositifs médicaux et médicaments de leur liste sauf indication contraire du médecin. Les produits et matériels utilisés pendant la séance n'en font pas partie."
+    sources: [onp-kine]
