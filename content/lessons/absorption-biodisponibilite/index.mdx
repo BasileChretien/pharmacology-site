@@ -42,7 +42,22 @@ sources:
     publisher: "Herman TF, Santos C. StatPearls, NCBI Bookshelf NBK551679 (mise à jour du 3 novembre 2023)"
     url: "https://www.ncbi.nlm.nih.gov/books/NBK551679/"
     accessed: 2026-12-08
-updated: 2026-12-08
+  - id: openstax-tampons
+    title: "Chemistry 2e, section 14.6 Buffers (équation de Henderson-Hasselbalch)"
+    publisher: "Flowers P, Theopold K, Langley R, Robinson WR. OpenStax, licence CC BY-NC-SA"
+    url: "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+    accessed: 2026-12-09
+  - id: manallack-pka
+    title: "The pKa Distribution of Drugs: Application to Drug Discovery"
+    publisher: "Manallack DT. Perspectives in Medicinal Chemistry 2007;1:25-38 (PubMed Central PMC2754920)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2754920/"
+    accessed: 2026-12-09
+  - id: cnpm-variabilite-pk
+    title: "Variabilités pharmacocinétiques"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (parties mises à jour entre le 2 mai 2017 et le 5 juin 2025)"
+    url: "https://pharmacomedicale.org/pharmacologie/les-sources-de-variabilite-de-la-reponse-au-medicament/45-variabilites-pharmacocinetiques"
+    accessed: 2026-12-09
+updated: 2026-12-09
 ---
 
 Un médicament n'agit que s'il atteint sa cible. Quand on cherche un effet dans tout
@@ -54,18 +69,19 @@ Les exemples chiffrés du tronc commun portent sur un médicament fictif.
 
 ## Deux étapes : la libération, puis la résorption
 
-Pour franchir une membrane, le médicament doit d'abord être en solution. On distingue donc
-deux étapes [[1]](#source-cnpm-etapes) :
+Pour franchir une membrane, le médicament doit d'abord être en solution. L'absorption d'un
+médicament avalé réunit donc deux étapes successives [[1]](#source-cnpm-etapes) :
 
 - **la libération** : la forme solide (comprimé, gélule) se désagrège et le principe actif se
   dissout ;
-- **la résorption** : le principe actif dissous traverse la barrière digestive, puis la paroi
-  des capillaires.
+- **la résorption** : le principe actif dissous traverse la barrière digestive, c'est-à-dire
+  la paroi du tube digestif, puis la paroi des capillaires.
 
 Chacune des deux peut limiter la quantité de médicament qui arrive dans le sang, et la vitesse
 à laquelle il y arrive [[1]](#source-cnpm-etapes).
 
-La forme galénique agit sur la libération [[1]](#source-cnpm-etapes) :
+La forme galénique, c'est-à-dire la façon dont le médicament est fabriqué et présenté, agit
+sur la libération [[1]](#source-cnpm-etapes) :
 
 - une forme **à libération prolongée** libère le principe actif progressivement, ce qui
   prolonge l'effet, réduit le nombre de prises ou évite un pic de concentration ;
@@ -74,32 +90,44 @@ La forme galénique agit sur la libération [[1]](#source-cnpm-etapes) :
 
 ## Traverser la barrière digestive
 
-Deux mécanismes principaux permettent la résorption par voie orale
+Une fois dissous, le médicament franchit la barrière digestive principalement de deux façons
 [[1]](#source-cnpm-etapes).
 
-**La diffusion passive.** La paroi digestive se comporte comme une couche de graisse. Pour la
-traverser ainsi, une molécule doit être liposoluble et ne pas porter de charge électrique
-(être non ionisée). Or les médicaments sont pour la plupart des bases faibles, et plus
-rarement des acides faibles : ils existent en même temps sous deux formes, l'une ionisée,
-l'autre non. Seule la forme non ionisée traverse la paroi. Le passage est d'autant plus
-rapide que la molécule est plus liposoluble et que sa forme non ionisée est plus abondante.
-Il va du côté le plus concentré vers le moins concentré, sans dépense d'énergie. Il n'est pas
-réservé à certains médicaments (il n'est pas spécifique), il n'a pas de plafond (il n'est pas
-saturable) et deux médicaments ne s'y gênent pas (pas de compétition).
+**La diffusion passive.** Les membranes de la barrière digestive sont faites de lipides (de
+graisses). Pour les traverser ainsi, une molécule doit être liposoluble (soluble dans les
+graisses) et non ionisée (ne pas porter de charge électrique). Or les médicaments sont pour
+la plupart des bases faibles, et plus rarement des acides faibles : ils existent en même
+temps sous deux formes, l'une ionisée, l'autre non. Seule la forme non ionisée traverse. Le
+passage est d'autant plus rapide que la molécule est plus liposoluble et que sa forme non
+ionisée est plus abondante. Il va du côté le plus concentré vers le moins concentré (il suit
+le gradient de concentration), sans dépense d'énergie. Il n'est pas réservé à certains
+médicaments (il n'est pas spécifique), il n'a pas de plafond (il n'est pas saturable) et deux
+médicaments ne s'y gênent pas (pas de compétition) [[1]](#source-cnpm-etapes).
 
-Deux grandeurs fixent la part de la forme non ionisée : le pKa, propre au médicament, et le
-pH du milieu où il se trouve. Dans
-l'estomac, très acide, un acide faible est surtout sous forme non ionisée : sa résorption y
-est favorisée. Une base faible y est surtout sous forme ionisée : c'est dans l'intestin,
-moins acide, qu'elle est résorbée.
+Pourquoi le milieu compte-t-il ? Un acide faible s'ionise en cédant un proton (H⁺), une base
+faible en captant un. Dans un milieu acide, riche en protons, l'acide garde le sien et reste
+non ionisé, alors que la base en capte un et s'ionise [[6]](#source-openstax-tampons)
+[[1]](#source-cnpm-etapes).
+
+Deux grandeurs fixent donc la part de la forme non ionisée : le pKa, propre au médicament, et
+le pH du milieu où il se trouve [[1]](#source-cnpm-etapes). Le pKa est le pH auquel la moitié
+des molécules du médicament est ionisée, et l'autre moitié non
+[[6]](#source-openstax-tampons). Dans l'estomac, très acide, un acide faible est surtout sous
+forme non ionisée : sa résorption y est favorisée. Une base faible y est très ionisée : elle
+n'est pas résorbée dans l'estomac, mais dans l'intestin, où le pH est plus élevé
+[[1]](#source-cnpm-etapes).
 
 **Le transport actif.** Une protéine de la membrane, le transporteur, prend en charge le
-médicament et peut le faire passer du côté le moins concentré vers le plus concentré. Un
-transporteur ne reconnaît que certaines molécules (il est spécifique), son débit a un plafond
-(il est saturable), et deux médicaments qui l'empruntent se font concurrence. Un autre
-médicament peut aussi freiner ou stimuler son activité : c'est une source d'interactions.
-Tous les transporteurs ne font pas entrer le médicament : la glycoprotéine P (P-gp) semble
-être celui qui limite le plus l'absorption intestinale.
+médicament et le fait passer contre le gradient de concentration, du côté le moins concentré
+vers le plus concentré. Un transporteur ne reconnaît que certaines molécules (il est
+spécifique), son débit a un plafond (il est saturable), et deux médicaments qui l'empruntent
+se font concurrence (compétition). Un autre médicament peut aussi freiner ou stimuler son
+activité : c'est une source d'interactions [[1]](#source-cnpm-etapes).
+
+Tous les transporteurs ne font pas entrer le médicament. La glycoprotéine P (P-gp) est un
+transporteur d'efflux : elle fait sortir des médicaments des cellules. Elle semble être au
+premier rang des transporteurs qui limitent l'absorption intestinale
+[[1]](#source-cnpm-etapes).
 
 <Verif
   question="Un médicament est une base faible. Où sa résorption digestive est-elle favorisée ?"
@@ -111,14 +139,17 @@ Tous les transporteurs ne font pas entrer le médicament : la glycoprotéine P (
 ## L'effet de premier passage
 
 Après une prise orale, le médicament résorbé ne rejoint pas directement la circulation
-générale : il traverse les cellules de l'intestin, puis gagne le foie par le système porte.
-Or les cellules intestinales et les cellules du foie contiennent des enzymes qui transforment
-les médicaments. Une partie de la dose peut donc être transformée avant d'avoir atteint la
-circulation générale : c'est l'effet de premier passage, intestinal puis hépatique
+générale : il traverse les cellules de l'intestin (les entérocytes), puis gagne le foie par le
+système porte, les veines qui conduisent le sang du tube digestif au foie. Or les cellules de
+l'intestin et celles du foie contiennent des enzymes qui transforment les médicaments. Une
+partie de la dose peut donc être transformée avant d'avoir atteint la circulation générale :
+c'est l'effet de premier passage, intestinal puis hépatique (exemple : le propranolol)
 [[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies).
 
-Cet effet n'est pas toujours une perte. Une prodrogue est un médicament inactif, qui devient
-actif grâce aux transformations subies lors du premier passage [[1]](#source-cnpm-etapes).
+Cet effet n'est pas toujours une perte. Une prodrogue est un médicament inactif dont le
+métabolite (le produit de sa transformation) est actif : le valganciclovir est ainsi une
+prodrogue du ganciclovir. Quand la transformation a lieu lors du premier passage, celui-ci
+fait apparaître la forme active [[1]](#source-cnpm-etapes).
 
 Deux conséquences pratiques :
 
@@ -128,23 +159,24 @@ Deux conséquences pratiques :
 
 ## La biodisponibilité : combien, et à quelle vitesse
 
-La biodisponibilité, notée $F$, décrit deux choses : la part de la dose qui arrive intacte
-dans la circulation générale, et la vitesse à laquelle elle y arrive
-[[1]](#source-cnpm-etapes) [[3]](#source-cnpm-parametres). Elle ne vaut que pour une voie et
-pour une forme pharmaceutique : le même principe actif peut en avoir plusieurs
-[[3]](#source-cnpm-parametres).
+La biodisponibilité décrit deux choses : la part de la dose qui arrive dans la circulation
+générale sous forme inchangée, c'est-à-dire sans avoir été transformée, et la vitesse à
+laquelle elle y arrive [[1]](#source-cnpm-etapes) [[3]](#source-cnpm-parametres). La part est
+notée $F$ ; la vitesse se lit sur deux autres paramètres, $C_{max}$ et $T_{max}$. La
+biodisponibilité ne vaut que pour une voie et pour une forme pharmaceutique : le même
+principe actif peut en avoir plusieurs [[3]](#source-cnpm-parametres).
 
-**La quantité.** Par voie intraveineuse, toute la dose atteint la circulation : la
-biodisponibilité est de 100 % par définition [[1]](#source-cnpm-etapes)
-[[4]](#source-sp-bioavailability). Par les autres voies, elle varie de 0 à 100 %
-[[3]](#source-cnpm-parametres). Deux phénomènes peuvent la réduire : une résorption incomplète
-et l'effet de premier passage [[1]](#source-cnpm-etapes).
+**La quantité.** Par voie intraveineuse, toute la dose atteint la circulation : $F$ est de
+100 % par définition [[1]](#source-cnpm-etapes) [[4]](#source-sp-bioavailability). Par les
+autres voies, $F$ varie de 0 à 100 % [[3]](#source-cnpm-parametres). Deux phénomènes peuvent
+la réduire : une résorption incomplète et l'effet de premier passage
+[[1]](#source-cnpm-etapes).
 
 On la mesure en comparant les aires sous la courbe des concentrations plasmatiques en fonction
-du temps (ASC), obtenues par la voie étudiée et par voie intraveineuse. L'aire sous la courbe
-représente l'exposition de l'organisme au médicament [[3]](#source-cnpm-parametres). Pour la
-voie orale, en tenant compte des doses administrées [[1]](#source-cnpm-etapes)
-[[3]](#source-cnpm-parametres) :
+du temps (ASC, ou SSC pour « surface sous la courbe »), obtenues par la voie étudiée et par
+voie intraveineuse. L'aire sous la courbe représente l'exposition de l'organisme au médicament
+[[3]](#source-cnpm-parametres). Pour la voie orale, en tenant compte des doses administrées
+[[1]](#source-cnpm-etapes) [[3]](#source-cnpm-parametres) :
 
 $$
 F = \frac{ASC_{\text{orale}} \times \text{dose}_{\text{IV}}}{ASC_{\text{IV}} \times \text{dose}_{\text{orale}}}
@@ -157,24 +189,27 @@ $$
   explication="À doses égales, F = ASC orale / ASC intraveineuse = 20 / 80 = 0,25, soit 25 %."
 />
 
-**La vitesse.** Elle s'apprécie par la concentration maximale atteinte ($C_{max}$) et par le
-délai nécessaire pour l'atteindre ($T_{max}$) [[3]](#source-cnpm-parametres). De cette vitesse
-dépend le délai d'apparition des effets, recherchés ou indésirables
-[[1]](#source-cnpm-etapes).
-
-Après une prise orale, les concentrations montent tant que l'absorption l'emporte sur
-l'élimination. Au pic, les deux vitesses sont égales. Ensuite l'élimination l'emporte et les
-concentrations décroissent [[3]](#source-cnpm-parametres).
+**La vitesse.** Après une prise orale, les concentrations montent tant que l'absorption
+l'emporte sur l'élimination. Elles atteignent un maximum, le pic, au moment où les deux
+vitesses sont égales. Ensuite l'élimination l'emporte et les concentrations décroissent
+[[3]](#source-cnpm-parametres). La vitesse s'apprécie par la hauteur du pic, la concentration
+maximale ($C_{max}$), et par le délai nécessaire pour l'atteindre ($T_{max}$)
+[[3]](#source-cnpm-parametres). De cette vitesse dépend le délai d'apparition des effets,
+recherchés ou indésirables [[1]](#source-cnpm-etapes).
 
 ## Passer de la voie intraveineuse à une autre voie
 
 La biodisponibilité sert à calculer la dose lors d'un relais de la voie intraveineuse par une
 autre voie. Si la biodisponibilité orale est de 50 %, la dose orale est le double de la dose
-intraveineuse [[3]](#source-cnpm-parametres). Plus généralement, pour une même exposition :
+intraveineuse [[3]](#source-cnpm-parametres). Plus généralement, pour une même exposition,
+donc une même aire sous la courbe :
 
 $$
 \text{dose}_{\text{orale}} = \frac{\text{dose}_{\text{IV}}}{F}
 $$
+
+À l'inverse, quand $F$ est proche de 100 %, cette formule donne une dose orale proche de la
+dose intraveineuse.
 
 <Verif
   question="La biodisponibilité orale d'un médicament fictif est de 25 %. Sa dose intraveineuse est de 10 mg. Quelle dose orale donne la même exposition ?"
@@ -183,41 +218,116 @@ $$
   explication="Dose orale = dose intraveineuse / F = 10 / 0,25 = 40 mg."
 />
 
+## Ce qui fait varier l'absorption orale
+
+Une même dose avalée ne donne pas la même quantité dans le sang chez tous les patients, ni
+toujours chez le même patient. Plusieurs facteurs s'ajoutent à ceux du médicament et de sa
+forme [[1]](#source-cnpm-etapes) [[8]](#source-cnpm-variabilite-pk) :
+
+- **le patient** : le pH de l'estomac, la vitesse à laquelle il se vide (la vidange
+  gastrique) et les mouvements de l'intestin changent avec l'âge, les maladies et les
+  traitements. Les vomissements limitent aussi l'absorption ;
+- **l'alimentation** : un repas riche en graisses augmente ou diminue l'absorption selon le
+  médicament, d'où des prises à distance ou au milieu des repas. Le calcium du lait peut
+  fixer certains médicaments (chélation), comme les tétracyclines ;
+- **les traitements associés** : inhiber les enzymes de l'intestin ou les transporteurs
+  d'efflux augmente l'absorption ; les induire, c'est-à-dire augmenter leur activité, la
+  diminue ;
+- **le foie** : dans l'insuffisance hépatique, surtout en cas de cirrhose, une partie du sang
+  venu de l'intestin contourne le foie (anastomoses porto-caves). L'effet de premier passage
+  diminue et la biodisponibilité de certains médicaments augmente.
+
 ## Les voies d'administration
 
 La voie se choisit selon la rapidité et la durée d'effet recherchées, et selon le patient
 [[2]](#source-cnpm-voies). Du point de vue de l'absorption, la question principale est de
-savoir si le médicament passe par le système porte et le foie avant d'atteindre la circulation
-générale [[1]](#source-cnpm-etapes).
-
-| Voie | Passage par le foie avant la circulation générale | À retenir |
-| --- | --- | --- |
-| Intraveineuse | Non | Toute la dose est dans le sang, sans délai d'absorption |
-| Sous-cutanée, intramusculaire | Non | Le médicament franchit la paroi des capillaires |
-| Orale | Oui | La plus utilisée ; la part qui arrive dans le sang va de presque tout à très peu, selon le médicament |
-| Rectale | En partie | Une partie des veines du rectum ne rejoint pas le système porte |
-| Sublinguale, nasale | Non | Absorption très rapide |
-| Transdermique | Non | Longue durée d'action (patchs) |
-
-Ce tableau résume deux pages du Collège national de pharmacologie médicale
+savoir si le médicament passe par le foie avant d'atteindre la circulation générale : c'est
+le cas quand il traverse la barrière digestive, qui l'envoie dans le système porte
 [[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies).
 
+| Voie | Foie d'abord ? | Pourquoi, et à retenir |
+| --- | --- | --- |
+| Intraveineuse | Non | Directement dans le sang : absorption complète, effet le plus rapide |
+| Sous-cutanée, intramusculaire | Non | Passage par la paroi des capillaires, plus ou moins complet et rapide selon le médicament |
+| Orale | Oui | Barrière digestive, puis système porte et foie ; la plus courante, $F$ parfois très faible |
+| Rectale | En partie | Une partie des veines du rectum ne rejoint pas le système porte ; voie de l'urgence chez l'enfant |
+| Sublinguale, nasale | Non | Des capillaires de la muqueuse à la circulation générale, directement ; absorption très rapide |
+| Transdermique (patch) | Non | Absorption prolongée à travers la peau : longue durée d'action |
+
 Les voies locales (collyre, inhalation, application sur la peau) visent un effet au site
-d'administration. Une partie du médicament peut malgré tout rejoindre le sang et agir
-ailleurs [[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies).
+d'administration, en limitant les effets dans le reste de l'organisme. Un passage du
+médicament dans le sang reste toujours possible, et avec lui un effet à distance
+[[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies).
 
 ## Selon votre filière
 
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · le pKa et l'équation de Henderson-Hasselbalch">
+
+La majorité des médicaments sont des acides faibles, des bases faibles, ou les deux à la fois
+[[7]](#source-manallack-pka) ; les bases faibles sont les plus fréquentes
+[[1]](#source-cnpm-etapes). Connaître leur pKa permet de prévoir la forme, ionisée ou non,
+qu'ils prennent à un pH donné [[7]](#source-manallack-pka).
+
+**La définition.** Un acide faible, noté HA, cède un proton et devient A⁻, sa forme ionisée.
+Cet équilibre a une constante, Ka, et le pKa en est une autre écriture :
+$\mathrm{p}K_a = -\log K_a$ [[6]](#source-openstax-tampons).
+
+**L'équation de Henderson-Hasselbalch** relie le pH du milieu, le pKa et les deux formes
+[[6]](#source-openstax-tampons) :
+
+$$
+\mathrm{pH} = \mathrm{p}K_a + \log \frac{[\text{base}]}{[\text{acide}]}
+$$
+
+Dans ce rapport, « base » et « acide » désignent les deux formes d'un même médicament : la
+forme acide porte le proton, la forme base l'a perdu.
+
+- Pour un acide faible, la forme acide est HA (non ionisée) et la forme base A⁻ (ionisée).
+  Le rapport est [A⁻] / [HA].
+- Pour une base faible, notée B, la forme acide est BH⁺ (ionisée) et la forme base B (non
+  ionisée). Le rapport est [B] / [BH⁺].
+
+**Ce que l'équation dit.**
+
+- Quand le pH est égal au pKa, le logarithme vaut 0 et le rapport vaut 1 : les deux formes
+  sont à parts égales.
+- Chaque unité de pH d'écart change le rapport d'un facteur 10 : il est multiplié ou divisé
+  par 10 selon le sens de l'écart.
+- Un acide faible est donc surtout non ionisé quand le pH est plus bas que son pKa. Une base
+  faible est surtout non ionisée quand le pH est plus haut que son pKa.
+
+**Exemple avec deux médicaments fictifs** : un acide faible de pKa 4 et une base faible de
+pKa 8. Les trois lignes du tableau correspondent aux pH 2, 4 et 6 pour l'acide, et aux pH 6,
+8 et 10 pour la base.
+
+| pH − pKa | [base] / [acide] | Acide non ionisé | Base non ionisée |
+| --- | --- | --- | --- |
+| −2 | 1 / 100 | environ 99 % | environ 1 % |
+| 0 | 1 | 50 % | 50 % |
+| +2 | 100 | environ 1 % | environ 99 % |
+
+Un rapport de 1 / 100 signifie une molécule sous forme base pour 100 sous forme acide, soit
+environ 99 % de forme acide.
+
+Les valeurs extrêmes de pKa comptent : un acide de pKa inférieur à 4, comme une base de pKa
+supérieur à 10, est sous forme chargée, donc ionisée, plus de 99 % du temps au pH
+physiologique [[7]](#source-manallack-pka). Or seule la forme non ionisée diffuse passivement
+[[1]](#source-cnpm-etapes) : pour ces médicaments, elle est très minoritaire.
+
+</Bloc>
+
 <Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · faible biodisponibilité et interactions">
 
-Les médicaments dont la biodisponibilité orale est faible, le plus souvent à cause d'un effet
-de premier passage, sont les plus exposés aux interactions. Exemples donnés par le Collège
-national de pharmacologie médicale : tacrolimus (20 à 25 %), vérapamil (20 à 30 %),
-félodipine (15 %) [[1]](#source-cnpm-etapes).
+Certains médicaments ont une biodisponibilité orale faible, essentiellement à cause d'un effet
+de premier passage intestinal ou hépatique : tacrolimus (20 à 25 %), vérapamil (20 à 30 %),
+félodipine (15 %). Lors d'une interaction, l'exposition à ces médicaments peut varier très
+fortement [[1]](#source-cnpm-etapes).
 
-Le jus de pamplemousse inhibe le cytochrome P450 3A4 de l'intestin : la biodisponibilité de la
-félodipine passe de 15 à 45 %. L'exposition est multipliée par trois, avec un risque de
-surdosage [[1]](#source-cnpm-etapes).
+Le jus de pamplemousse inhibe le cytochrome P450 3A4 (CYP3A4) de l'intestin, l'enzyme qui
+intervient dans la transformation de plus de la moitié des médicaments. La biodisponibilité
+de la félodipine passe alors de 15 à 45 % : la quantité qui atteint le sang, donc
+l'exposition, est multipliée par trois (45 / 15), avec un risque de surdosage
+[[1]](#source-cnpm-etapes).
 
 À l'inverse, le risque est bien plus faible quand la biodisponibilité est élevée : passer de
 90 à 95 % change peu l'exposition [[1]](#source-cnpm-etapes).
@@ -227,11 +337,19 @@ surdosage [[1]](#source-cnpm-etapes).
 <Bloc filieres="pharmacie" titre="Pharmacie · biodisponibilité relative et bioéquivalence">
 
 Jusqu'ici, la référence était la voie intraveineuse : on parle de biodisponibilité absolue.
-On peut aussi prendre pour référence une autre forme donnée par la même voie, un sirop face à
-un comprimé par exemple : c'est la biodisponibilité relative. On regarde alors si la quantité
-absorbée ($F$) et la vitesse ($C_{max}$, $T_{max}$) sont proches. Si elles le sont, les deux
-formes sont bioéquivalentes. C'est l'une des preuves demandées à un médicament générique
-[[3]](#source-cnpm-parametres).
+On peut aussi comparer deux formes données par la même voie, un comprimé et un sirop par
+exemple : c'est la biodisponibilité relative [[3]](#source-cnpm-parametres). On calcule alors
+la fraction absorbée relative, $F_R$, avec la même formule que pour $F$ : la forme de
+référence y prend la place de la voie intraveineuse.
+
+$$
+F_R = \frac{ASC_{\text{étudiée}} \times \text{dose}_{\text{référence}}}{ASC_{\text{référence}} \times \text{dose}_{\text{étudiée}}}
+$$
+
+On compare aussi les $C_{max}$ et les $T_{max}$ des deux formes. Si ces paramètres sont
+comparables, les deux formes sont bioéquivalentes ; l'écart maximal admis sur chaque
+paramètre est de 20 %. Ces critères doivent obligatoirement être remplis pour qu'un
+médicament soit reconnu et enregistré comme générique [[3]](#source-cnpm-parametres).
 
 </Bloc>
 
@@ -247,8 +365,12 @@ gastrorésistante pour le protéger de l'acidité de l'estomac [[1]](#source-cnp
 Ouverte ou écrasée, une forme à libération prolongée peut perdre cette propriété : une
 résorption plus rapide donne un pic de concentration plus précoce et plus élevé
 [[2]](#source-cnpm-voies). Une forme gastrorésistante, elle, ne protège plus le principe
-actif, que l'acidité de l'estomac peut détruire [[1]](#source-cnpm-etapes). Avant d'ouvrir
-une gélule ou d'écraser un comprimé, il faut donc vérifier que cette forme le permet.
+actif, que l'acidité de l'estomac peut détruire [[1]](#source-cnpm-etapes).
+
+L'effet ne se devine pas : pour deux gélules de morphine à libération prolongée de marques
+différentes, l'ouverture diminue la biodisponibilité de l'une et ne change pas celle de
+l'autre. Avant d'ouvrir une gélule ou d'écraser un comprimé, il faut donc vérifier que cette
+forme le permet ; c'est au prescripteur de s'en assurer [[8]](#source-cnpm-variabilite-pk).
 
 </Bloc>
 
@@ -263,24 +385,46 @@ une gélule ou d'écraser un comprimé, il faut donc vérifier que cette forme l
 
 </Bloc>
 
+<Bloc filieres="maieutique" titre="Maïeutique · le nouveau-né et la voie orale">
+
+Chez le nouveau-né (de 0 à 30 jours), trois conditions de l'absorption orale sont
+particulières : l'estomac est moins acide (hypochlorhydrie), il se vide plus lentement, et la
+résorption par l'intestin est plus lente. Ce sont des facteurs dont dépend l'absorption d'un
+médicament avalé. L'âge influence peu, en revanche, l'absorption par voie rectale
+[[8]](#source-cnpm-variabilite-pk).
+
+</Bloc>
+
 <Bloc filieres="odontologie, reeducation" titre="Odontologie, kinésithérapie et pédicurie-podologie · voies locales">
 
 Une application locale cherche un effet sur place et limite les effets à distance. Elle ne les
-supprime pas : une partie du médicament peut rejoindre le sang et agir ailleurs
-[[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies). Un effet inattendu à distance du site
-d'application mérite donc d'être relié au traitement local.
+supprime pas : un passage du médicament dans le sang est toujours possible
+[[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies). Deux situations à connaître :
+
+- **dans la bouche** : à travers une muqueuse (la gencive, le dessous de la langue),
+  l'absorption peut être rapide et intense, sans effet de premier passage
+  [[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies) ;
+- **sur la peau** : un médicament appliqué sur la peau peut la traverser. Les patchs
+  transdermiques s'en servent pour prolonger la durée d'absorption
+  [[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies).
+
+La vascularisation du tissu où le médicament est déposé influence son devenir
+[[2]](#source-cnpm-voies). Un effet inattendu à distance du site d'application mérite donc
+d'être relié au traitement local.
 
 </Bloc>
 
 ## À retenir
 
 - L'absorption comprend la libération, puis la résorption.
-- Seule la forme non ionisée et liposoluble diffuse passivement à travers la membrane
+- Seule la forme non ionisée et liposoluble diffuse passivement à travers la barrière
   digestive.
 - Par voie orale, l'effet de premier passage, intestinal puis hépatique, peut réduire la
   quantité qui atteint la circulation générale.
-- La biodisponibilité $F$ est la part de la dose qui arrive intacte dans la circulation
-  générale, avec la vitesse de cette arrivée ; elle est de 100 % par voie intraveineuse.
-- Elle se calcule par un rapport d'aires sous la courbe, et sert à calculer la dose lors d'un
+- La biodisponibilité décrit la part de la dose qui arrive sous forme inchangée dans la
+  circulation générale ($F$, 100 % par voie intraveineuse) et la vitesse de cette arrivée
+  ($C_{max}$, $T_{max}$).
+- $F$ se calcule par un rapport d'aires sous la courbe, et sert à calculer la dose lors d'un
   changement de voie.
-- Une biodisponibilité faible expose aux interactions.
+- L'absorption orale varie selon le médicament, le patient, l'alimentation et les traitements
+  associés (interactions).
