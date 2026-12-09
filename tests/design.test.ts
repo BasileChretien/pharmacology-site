@@ -11,11 +11,24 @@ function tokens(selector: string): Record<string, string> {
   if (start < 0) throw new Error(`No block for ${selector}`);
   const body = css.slice(css.indexOf('{', start) + 1, css.indexOf('}', start));
   return Object.fromEntries(
-    [...body.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6})\s*;/g)].map((m) => [m[1]!, m[2]!]),
+    [...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1]!, m[2]!.trim().toLowerCase()]),
   );
 }
 
+/** The stylesheet without the block that opens at `opening`: what must hold no motion. */
+function withoutBlock(opening: string): string {
+  const start = css.indexOf(opening);
+  if (start < 0) throw new Error(`No block for ${opening}`);
+  let depth = 0;
+  for (let i = css.indexOf('{', start); i < css.length; i++) {
+    if (css[i] === '{') depth += 1;
+    else if (css[i] === '}' && --depth === 0) return css.slice(0, start) + css.slice(i + 1);
+  }
+  throw new Error(`Block for ${opening} never closes`);
+}
+
 function luminance(hex: string): number {
+  if (!/^#[0-9a-f]{6}$/.test(hex)) throw new Error(`Not a six-digit colour: ${hex}`);
   const channel = (i: number): number => {
     const v = parseInt(hex.slice(i, i + 2), 16) / 255;
     return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
@@ -88,16 +101,48 @@ describe('dark theme', () => {
   it('is the same whether the system or the reader asks for it', () => {
     expect(darkSystem).toEqual(darkChosen);
     expect(Object.keys(darkChosen).length).toBeGreaterThan(15);
+    // The values that are not plain colours are compared too.
+    for (const name of ['--shadow', '--m-verre', '--m-ombre']) expect(darkChosen[name]).toBeDefined();
   });
 });
 
 describe('motion', () => {
-  it('runs no animation outside the reduced-motion guard', () => {
-    const guard = css.indexOf('@media (prefers-reduced-motion: no-preference)');
-    const before = css.slice(0, guard);
-    expect(guard).toBeGreaterThan(0);
-    expect(before).not.toMatch(/^\s*(animation|transition)[\w-]*:/m);
+  const GUARD = '@media (prefers-reduced-motion: no-preference)';
+
+  it('runs no animation or transition outside the reduced-motion guard', () => {
+    const outside = withoutBlock(GUARD);
+    expect(outside.length).toBeLessThan(css.length);
+    // Anywhere a declaration can start: a new line, after a brace or a semicolon, with or
+    // without a vendor prefix.
+    expect(outside).not.toMatch(/(^|[;{\s])(-\w+-)?(animation|transition)[\w-]*\s*:/m);
+  });
+
+  it('has a single guard and no endless animation', () => {
+    expect(css.split(GUARD).length).toBe(2);
     expect(css).not.toMatch(/infinite/);
+  });
+});
+
+/** Every rule of the stylesheet whose selector names a mascot, as [selector, declarations]. */
+function mascotRules(): [string, string][] {
+  return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .map((m): [string, string] => [m[1]!.trim(), m[2]!])
+    .filter(([selector]) => selector.includes('.mascotte'));
+}
+
+describe('mascots', () => {
+  it('can be pointed at wherever they appear, so that each one hops', () => {
+    expect(mascotRules().length).toBeGreaterThan(5);
+    for (const [selector, body] of mascotRules()) {
+      expect(body, selector).not.toMatch(/pointer-events:\s*none/);
+    }
+  });
+
+  it('never sit on top of what surrounds them', () => {
+    // A mascot placed out of the flow could cover a button and take its clicks.
+    for (const [selector, body] of mascotRules()) {
+      expect(body, selector).not.toMatch(/position:\s*(absolute|fixed)/);
+    }
   });
 });
 
