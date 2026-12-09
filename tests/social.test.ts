@@ -118,6 +118,12 @@ describe('rows from the server are not trusted', () => {
     });
   });
 
+  it('drops a duel whose date cannot be read, so that no page has to format it', () => {
+    expect(readDuel({ ...row, created_at: 'infinity' })).toBeNull();
+    expect(readDuel({ ...row, created_at: '' })).toBeNull();
+    expect(readDuel({ ...row, answered_at: 'infinity', opponent_results: [true, true] })).toBeNull();
+  });
+
   it('drops a duel whose results do not match its questions', () => {
     expect(readDuel({ ...row, challenger_results: [true] })).toBeNull();
     expect(readDuel({ ...row, opponent_results: [true, false, true] })).toBeNull();

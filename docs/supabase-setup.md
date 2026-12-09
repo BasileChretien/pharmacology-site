@@ -14,7 +14,8 @@ that duels are not open yet. Everything below is done once, by the owner of the 
 ## 2. Create the tables
 
 Run the files of `supabase/migrations/` in order, in the SQL editor of the project (or with
-`npx supabase db push` once the CLI is linked to the project). They create four tables
+`npx supabase db push` once the CLI is linked to the project). When a later change adds a
+file there, run the new file the same way: the site does not do it. They create four tables
 (`profiles`, `friend_codes`, `friendships`, `duels`), their row-level security, and four
 functions (`add_friend`, `answer_duel`, `delete_account`, `are_friends`).
 

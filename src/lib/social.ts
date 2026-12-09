@@ -129,6 +129,8 @@ function isListOf<T>(value: unknown, check: (item: unknown) => item is T): value
 }
 
 const isString = (value: unknown): value is string => typeof value === 'string';
+/** A date the page can format: Postgres can also send "infinity", which JavaScript cannot read. */
+const isDate = (value: unknown): value is string => isString(value) && !Number.isNaN(Date.parse(value));
 const isBoolean = (value: unknown): value is boolean => typeof value === 'boolean';
 
 export function readProfile(row: unknown): Profile | null {
@@ -142,8 +144,8 @@ export function readDuel(row: unknown): Duel | null {
   if (!isRecord(row)) return null;
   const { id, challenger, opponent, lesson, track, created_at, answered_at } = row;
   const { question_ids, challenger_results, opponent_results } = row;
-  if (![id, challenger, opponent, lesson, track, created_at].every(isString)) return null;
-  if (answered_at !== null && !isString(answered_at)) return null;
+  if (![id, challenger, opponent, lesson, track].every(isString) || !isDate(created_at)) return null;
+  if (answered_at !== null && !isDate(answered_at)) return null;
   if (!isListOf(question_ids, isString) || !isListOf(challenger_results, isBoolean)) return null;
   if (challenger_results.length !== question_ids.length) return null;
   if (opponent_results !== null) {
@@ -159,7 +161,7 @@ export function readDuel(row: unknown): Duel | null {
     questionIds: question_ids,
     challengerResults: challenger_results,
     opponentResults: opponent_results,
-    createdAt: created_at as string,
+    createdAt: created_at,
     answeredAt: answered_at,
   };
 }

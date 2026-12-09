@@ -156,7 +156,7 @@ describe('duels', () => {
           [ALICE, BOB],
         ),
       ),
-    ).rejects.toThrow(/row-level security/);
+    ).rejects.toThrow(/permission denied/);
   });
 
   it('is seen by its two players only', async () => {
@@ -190,6 +190,24 @@ describe('duels', () => {
       /permission denied/,
     );
     await expect(as(BOB, () => rows('delete from duels'))).rejects.toThrow(/permission denied/);
+  });
+
+  it('gets its date and its id from the server, never from the player', async () => {
+    await befriend(ALICE, BOB);
+    const withExtra = (column: string, value: string): Promise<unknown[]> =>
+      as(ALICE, () =>
+        rows(
+          `insert into duels (challenger, opponent, lesson, track, question_ids, challenger_results, ${column})
+           values ($1, $2, 'pharmacodynamie', '', '{q-a}', '{true}', ${value})`,
+          [ALICE, BOB],
+        ),
+      );
+    await expect(withExtra('created_at', `'infinity'`)).rejects.toThrow(/permission denied/);
+    await expect(withExtra('created_at', `'2999-01-01'`)).rejects.toThrow(/permission denied/);
+    await expect(withExtra('id', `'55555555-5555-4555-8555-555555555555'`)).rejects.toThrow(/permission denied/);
+    await expect(
+      as(ALICE, () => rows(`insert into profiles (id, noun, adjective, created_at) values ($1, 1, 1, 'infinity')`, [ALICE])),
+    ).rejects.toThrow(/permission denied/);
   });
 
   it('holds ids and marks only: free text is refused', async () => {
