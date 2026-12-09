@@ -91,7 +91,7 @@ questions:
       - { text: "Son sexe" }
       - { text: "Sa taille et son poids", correct: true }
       - { text: "Sa date de naissance" }
-    explanation: "L'ordonnance mentionne les nom et prénoms, le sexe et la date de naissance du patient et, si nécessaire, sa taille et son poids."
+    explanation: "Trois mentions sur le patient figurent toujours : ses nom et prénoms, son sexe, sa date de naissance. La taille et le poids ne sont notés que si nécessaire."
     sources: [cnom-art34]
 
   - id: q-ordonnance-erreurs
@@ -177,7 +177,7 @@ questions:
       - { text: "CIF" }
       - { text: "EFG", correct: true }
       - { text: "Aucun : cette situation ne permet pas la mention" }
-    explanation: "EFG correspond à la prescription chez l'enfant de moins de 6 ans, quand aucun générique n'a une forme adaptée et que le médicament de référence permet l'administration. MTE vise les médicaments à marge thérapeutique étroite chez un patient stabilisé ; CIF, la contre-indication formelle et démontrée à un excipient à effet notoire."
+    explanation: "EFG correspond à la prescription chez l'enfant de moins de 6 ans, quand aucun générique n'a une forme adaptée et que le médicament de référence permet l'administration. MTE vise les médicaments à marge thérapeutique étroite chez un patient stabilisé ; CIF, une contre-indication formelle, et démontrée, à un excipient à effet notoire que contiennent tous les génériques mais pas le médicament de référence."
     sources: [ansm-generiques, onp-generique]
 
   - id: q-non-substituable-ecrire
@@ -201,7 +201,7 @@ questions:
       - { text: "Ne rien délivrer : l'ordonnance a plus de 3 mois", correct: true }
       - { text: "Délivrer ce qui reste à courir, soit la moitié du traitement" }
       - { text: "Délivrer, puis prévenir le médecin dans les trois jours" }
-    explanation: "Une première délivrance de médicaments des listes I et II n'est autorisée que sur présentation d'une ordonnance datant de moins de 3 mois. Du 10 janvier au 20 juin, il s'est écoulé plus de cinq mois. Les 12 mois sont la durée maximale du traitement prescrit, non le délai pour se présenter."
+    explanation: "Pour une première délivrance d'un médicament des listes I et II, l'ordonnance doit avoir moins de 3 mois. Du 10 janvier au 20 juin, il s'est écoulé plus de cinq mois. Les 12 mois sont la durée maximale du traitement prescrit, non le délai pour se présenter."
     sources: [onp-listes, sp-ordonnance]
 
   - id: q-renouvellement-liste-1
@@ -213,7 +213,7 @@ questions:
       - { text: "Le renouvellement est possible chaque mois, dans la limite de 12 mois" }
       - { text: "Le renouvellement n'est pas possible : le prescripteur ne l'a pas écrit", correct: true }
       - { text: "Le renouvellement est possible une fois, puis il faut une ordonnance" }
-    explanation: "La délivrance d'un médicament de la liste I ne peut être renouvelée que si le prescripteur le mentionne sur l'ordonnance, en précisant le nombre de renouvellements ou la durée de traitement. C'est l'inverse pour la liste II, renouvelable sauf interdiction expresse."
+    explanation: "Pour la liste I, le renouvellement doit avoir été écrit par le prescripteur, avec le nombre de renouvellements ou la durée de traitement. Ici l'ordonnance ne dit rien : la boîte n'est pas renouvelée. C'est l'inverse pour la liste II, renouvelable sauf interdiction expresse."
     sources: [onp-listes]
 
   - id: q-renouvellement-compte
@@ -249,7 +249,7 @@ questions:
       - { text: "Quatre semaines au plus, comme tout médicament" }
       - { text: "Douze semaines", correct: true }
       - { text: "Douze mois" }
-    explanation: "Le pharmacien ne délivre pas en une fois plus de quatre semaines ou un mois de 30 jours de traitement. Deux exceptions : les conditionnements trimestriels, délivrés pour trois mois, et les contraceptifs, délivrés en une fois pour douze semaines quel que soit leur conditionnement."
+    explanation: "En règle générale, une délivrance couvre au plus quatre semaines, ou un mois de 30 jours selon la boîte. Deux exceptions : les conditionnements trimestriels, délivrés pour trois mois, et les contraceptifs, délivrés en une fois pour douze semaines quel que soit leur conditionnement."
     sources: [onp-listes]
 
   - id: q-durees
@@ -267,7 +267,7 @@ questions:
   - id: q-calcul-passages
     type: calcul
     tracks: [all]
-    stem: "Une ordonnance fictive du 2 février porte un médicament de la liste I : « 1 comprimé par jour pendant 6 mois ». Le médicament existe seulement en boîtes de 30 comprimés. Combien de passages à la pharmacie faudra-t-il au patient pour recevoir tout son traitement ?"
+    stem: "Une ordonnance fictive du 2 février porte un médicament de la liste I : « 1 comprimé par jour pendant 6 mois ». Le médicament existe seulement en boîtes de 30 comprimés, et chaque boîte compte pour un mois de traitement. Combien de passages à la pharmacie faudra-t-il au patient pour recevoir tout son traitement ?"
     answer: "6"
     explanation: "Le pharmacien ne délivre pas, en une fois, plus d'un mois de traitement : une boîte de 30 comprimés à chaque passage. Six mois de traitement demandent donc six passages : une première délivrance, à faire avant que l'ordonnance ait 3 mois, puis cinq renouvellements, possibles ici parce que la durée du traitement est écrite."
     sources: [onp-listes]

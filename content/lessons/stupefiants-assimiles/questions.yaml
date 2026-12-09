@@ -59,7 +59,7 @@ questions:
       - { text: "La morphine par voie orale, pour 28 jours au plus" }
       - { text: "La méthadone en sirop, pour 14 jours au plus" }
       - { text: "Le chlorhydrate de morphine en ampoules injectables de 10 mg, deux ampoules au plus par patiente", correct: true }
-    explanation: "La liste des sages-femmes comporte un seul stupéfiant : le chlorhydrate de morphine en ampoules injectables dosées à 10 mg, dans la limite de deux ampoules par patiente."
+    explanation: "La liste des sages-femmes comporte un seul stupéfiant : le chlorhydrate de morphine en ampoules injectables de 10 mg, avec un maximum de deux ampoules par patiente."
     sources: [csp-annexe-41-4, md-stup-prescription]
 
   - id: q-stup-ipa
@@ -157,7 +157,7 @@ questions:
   - id: q-delai-presentation
     type: qru
     tracks: [all]
-    stem: "M. D., patient fictif, reçoit le même jour deux ordonnances : l'une pour un stupéfiant, l'autre pour du tramadol par voie orale, assimilé stupéfiant. Il se présente à la pharmacie dix jours plus tard. Que se passe-t-il ?"
+    stem: "M. D., patient fictif, reçoit le même jour deux ordonnances : l'une pour un stupéfiant, prescrit pour 28 jours, l'autre pour du tramadol par voie orale, assimilé stupéfiant. Il se présente à la pharmacie dix jours plus tard. Que se passe-t-il ?"
     options:
       - { text: "Les deux ordonnances sont exécutées en totalité" }
       - { text: "Le stupéfiant n'est délivré que pour la durée qui reste à courir ; le tramadol est délivré normalement", correct: true }
@@ -205,14 +205,14 @@ questions:
   - id: q-sage-femme-tramadol
     type: qru
     tracks: [maieutique]
-    stem: "Une sage-femme fictive prescrit à une patiente une association de paracétamol et de tramadol par voie orale, qui figure sur sa liste. Quelles règles d'ordonnance s'appliquent ?"
+    stem: "Une sage-femme fictive prescrit à une patiente une association de paracétamol et de tramadol par voie orale, qui figure dans l'annexe 41-4 du code de la santé publique (version en vigueur depuis le 30 octobre 2026). D'après le tableau de Meddispar du 14 novembre 2025, quelles règles d'ordonnance s'appliquent à ce médicament ?"
     options:
       - { text: "Celles d'un médicament ordinaire : aucune règle particulière" }
       - { text: "Celles d'un assimilé stupéfiant : ordonnance numérique ou sécurisée, toutes lettres, 12 semaines au plus", correct: true }
       - { text: "Celles d'un stupéfiant : 28 jours au plus et délivrance fractionnée" }
       - { text: "Aucune : la sage-femme ne peut prescrire que le chlorhydrate de morphine injectable" }
-    explanation: "La liste d'antalgiques des sages-femmes comprend le tramadol et son association au paracétamol. Meddispar classe le tramadol oral, seul ou en association, parmi les assimilés stupéfiants : ordonnance numérique ou sécurisée, posologie et dosage en toutes lettres, 12 semaines au plus, sans fractionnement."
-    sources: [csp-annexe-41-4, md-tableau-assimiles]
+    explanation: "La liste d'antalgiques des sages-femmes comprend le tramadol et son association au paracétamol. Meddispar classe le tramadol oral, seul ou en association, parmi les assimilés stupéfiants : ordonnance numérique ou sécurisée, posologie et dosage en toutes lettres, 12 semaines au plus, sans fractionnement. La page de Meddispar du 1er décembre 2025 ne cite, pour la sage-femme, que la morphine injectable : les deux sources ne s'accordent pas, et la leçon suit l'annexe, plus récente."
+    sources: [csp-annexe-41-4, md-tableau-assimiles, md-stup-prescription]
 
   - id: q-dentiste-stup
     type: qru
@@ -235,5 +235,5 @@ questions:
       - { text: "Que l'ordonnance est celle d'un médicament d'exception" }
       - { text: "Qu'il peut lui-même renouveler ce traitement s'il suit le patient" }
       - { text: "Que le médicament est réservé à l'usage hospitalier" }
-    explanation: "L'ordonnance sécurisée et la posologie en toutes lettres signalent un stupéfiant ou un assimilé. Le masseur-kinésithérapeute ne fait pas partie de leurs prescripteurs, qui sont le médecin, le chirurgien-dentiste et la sage-femme : sa liste comprend, pour la douleur, les antalgiques de palier 1 hors formes injectables."
-    sources: [md-stup-prescription, onp-kine]
+    explanation: "L'ordonnance sécurisée et la posologie en toutes lettres signalent un stupéfiant ou un assimilé. Le masseur-kinésithérapeute ne fait pas partie de leurs prescripteurs, qui sont le médecin, le chirurgien-dentiste, la sage-femme et, dans certaines limites, l'infirmier en pratique avancée : sa liste comprend, pour la douleur, les antalgiques de palier 1 hors formes injectables."
+    sources: [md-stup-prescription, ipa-arrete-2025, onp-kine]
