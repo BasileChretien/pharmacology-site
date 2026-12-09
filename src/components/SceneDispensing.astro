@@ -1,7 +1,7 @@
 ---
 // Pictograms for the lessons on dispensing, delivery rules and substitution, drawn inside the <svg> of Scene.astro.
 // They hold no text. A person with a cross is the pharmacist, with a diamond the prescriber,
-// plain the patient. A sheet with lines is the prescription, a small case with a capsule a
+// with a dot another health professional, plain the patient. A sheet with lines is the prescription, a small case with a capsule a
 // box of medicine. Along a time bar, filled cells are what is delivered and a ringed dot is
 // the day the prescription is presented. A tick is "yes", a saltire is "no".
 export const DISPENSING_SCENES = [
@@ -63,10 +63,11 @@ const p = (c: string, d: string): Shape => ({ k: 'p', c, d });
 const rect = (c: string, x: number, y: number, w: number, h: number, rx = 0): Shape => ({ k: 'r', c, x, y, w, h, rx });
 const dot = (c: string, x: number, y: number, r: number): Shape => ({ k: 'c', c, x, y, r });
 
-type Badge = 'cross' | 'diamond' | 'none';
+type Badge = 'cross' | 'diamond' | 'dot' | 'none';
 function person(x: number, y: number, c: string, badge: Badge = 'none'): Shape[] {
   const shapes = [dot(c, x, y, 9), p(c, `M${x - 15} ${y + 38}v-10a15 15 0 0 1 30 0v10z`)];
   if (badge === 'cross') shapes.push(p('arrow', `M${x} ${y + 20}v12M${x - 6} ${y + 26}h12`));
+  if (badge === 'dot') shapes.push(dot('dark', x, y + 26, 5));
   if (badge === 'diamond') shapes.push(p('dark', `M${x} ${y + 19}l6 7l-6 7l-6 -7z`));
   return shapes;
 }
@@ -203,11 +204,11 @@ const PICTURES: Record<DispensingSceneName, () => Picture> = {
   refer: () => ({
     base: [...pharmacist(40, 34), ...patient(124, 34)],
     off: [rect('filter', 64, 92, 36, 26, 3)],
-    on: [speech(62, 40), right(146, 184, 56), ...prescriber(210, 34)],
+    on: [speech(62, 40), right(146, 184, 56), ...person(210, 34, 'substrate', 'dot')],
   }),
   'open-shelf': () => ({
     base: [...pharmacist(36, 30), rect('membrane', 84, 14, 12, 122), ...box(6, 96), ...box(46, 96), ...patient(206, 30)],
-    off: [rect('filter', 106, 84, 88, 44, 4)],
+    off: [],
     on: [rect('filter', 106, 84, 88, 44, 4), ...box(112, 93), ...box(152, 93)],
   }),
   'shared-record': () => ({
@@ -252,14 +253,13 @@ const PICTURES: Record<DispensingSceneName, () => Picture> = {
   monthly: () => cells(6, 30, 35, [1, 6], true),
   span: () => cells(12, 14, 18, [4, 12], false),
   remainder: () => ({
-    base: [rect('membrane', 20, 60, 200, 30), p('filter', `M${day(3)} 48v54`), axis],
+    base: [rect('membrane', 20, 60, 200, 30), axis],
     off: [rect('target', 20, 60, 200, 30), ...marker(day(2), 116)],
     on: [rect('target', day(9), 60, 220 - day(9), 30), ...marker(day(9), 116)],
   }),
   fractions: () => ({
     base: [
       ...FRACTION_X.map((x, i) => rect(i === 0 ? 'target' : 'membrane', x, 60, FRACTION_W, 30)),
-      p('filter', `M${Math.round(SECOND + (3 / 7) * FRACTION_W)} 48v54`),
       axis,
     ],
     off: [rect('target', SECOND, 60, FRACTION_W, 30), ...marker(SECOND + 3, 116)],
