@@ -35,15 +35,17 @@ browser, at each change. Without JavaScript the reader keeps the picture and its
   activity and the concentration of the associated drug over fourteen days.
 - `<FirstPass title="…" task="…" />`: what is left of an oral dose after absorption, the gut
   wall and the liver, as four bars.
-- `<Bioavailability mode="measure|relay" title="…" task="…" />`: the oral curve against the
-  intravenous one; `measure` gives F from the areas, `relay` the oral dose of equal exposure.
+- `<Bioavailability mode="measure|relay|relative|release" title="…" task="…" />`: the oral curve
+  against a reference. `measure` gives F from the areas and `relay` the oral dose of equal
+  exposure, both against the intravenous curve; `relative` compares with another oral form;
+  `release` compares a slow form with the same form absorbed faster.
 - `<Variability mode="cause|metaboliser" title="…" task="…" />`: the same dose in two patients,
   concentration above and effect below; the second patient differs by clearance, by
   sensitivity, or by genetic profile of metabolism.
 - `<CreatinineClearance title="…" task="…" />`: the Cockcroft and Gault estimate against age,
   for a fictitious patient.
 - `<Explorer title="…" task="…" items={[…]} />`: things to look at one by one. An item with a
-  `scene` (the names are listed in `Scene.astro`, `SceneAutonomic.astro`, `SceneAbsorption.astro` and `SceneVariability.astro`) shows a pictogram with a switch between its
+  `scene` (the names are listed in `Scene.astro`, `SceneAutonomic.astro`, `SceneAbsorption.astro`, `SceneVariability.astro` and `SceneCourse.astro`) shows a pictogram with a switch between its
   two states, and needs `off` and `on` sentences; `states` names the two states when they are
   not "without the drug" and "with the drug". `variant="scale"` lays the items along
   a scale, each with a `tick`. It works with CSS alone, up to eight items. With a single item
@@ -92,3 +94,10 @@ Collège textbook, Vidal or the CRAT. Its drug is fictitious, its formula is sho
 4. Write the component: markup drawn from the view, `data-path`, `data-text`, `data-attrs` and
    `data-show` names on what changes, `<DiagramControls>`, and a script that calls `mountDiagram`.
 5. Register it in `src/components/LessonArticle.astro`, and add it to `tests/i18n.test.ts`.
+
+## Track blocks
+
+Each block under "Selon votre filière" ends with one diagram, placed inside the `<Bloc>` so it
+shows and hides with its track. A block reuses a chart or a pictogram of the lesson when its
+text supports it, with a title and a task of its own; `SceneCourse.astro` holds the pictograms
+drawn for the blocks. A block is narrower than the page: check its diagram at 320 px.

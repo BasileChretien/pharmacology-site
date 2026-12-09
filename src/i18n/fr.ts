@@ -342,15 +342,29 @@ export const fr = {
       outAucOral: 'ASC par voie orale',
       outCmax: 'Concentration maximale (Cmax)',
       outTmax: 'Délai du pic (Tmax)',
+      outCmaxRef: 'Concentration maximale, référence',
+      outTmaxRef: 'Délai du pic, référence',
     },
     legend: {
-      oral: 'Trait plein et surface colorée : voie orale, avec son aire sous la courbe',
-      iv: 'Tirets : voie intraveineuse',
-      peak: 'Point : pic de concentration par voie orale',
+      oral: {
+        measure: 'Trait plein et surface colorée : voie orale, avec son aire sous la courbe',
+        relay: 'Trait plein et surface colorée : voie orale, avec son aire sous la courbe',
+        relative: 'Trait plein et surface colorée : forme étudiée, avec son aire sous la courbe',
+        release: 'Trait plein et surface colorée : la forme telle que vous la réglez',
+      },
+      reference: {
+        measure: 'Tirets : voie intraveineuse',
+        relay: 'Tirets : voie intraveineuse',
+        relative: 'Tirets : forme de référence, par la même voie',
+        release: "Tirets : la forme telle qu'elle est conçue, à absorption lente",
+      },
+      peak: 'Point : pic de concentration de la courbe en trait plein',
     },
     formula: {
       measure: ['F = \\frac{ASC_{\\text{orale}} \\times \\text{dose}_{\\text{IV}}}{ASC_{\\text{IV}} \\times \\text{dose}_{\\text{orale}}}'],
       relay: ['\\text{dose}_{\\text{orale}} = \\frac{\\text{dose}_{\\text{IV}}}{F}'],
+      relative: ['C(t) = \\frac{F \\times D \\times k_a}{V_d \\times (k_a - k_e)} \\left(e^{-k_e t} - e^{-k_a t}\\right)'],
+      release: ['C(t) = \\frac{F \\times D \\times k_a}{V_d \\times (k_a - k_e)} \\left(e^{-k_e t} - e^{-k_a t}\\right)'],
     },
     formulaNote:
       "Valeurs fictives : dose intraveineuse 100 mg en injection rapide, volume de distribution 50 L, clairance 5 L/h. Modèle à un compartiment. Les aires sous la courbe sont calculées jusqu'à élimination complète, au-delà des 24 h du graphique.",
@@ -359,6 +373,13 @@ export const fr = {
         "La même dose de {ivDose} mg est donnée par voie intraveineuse et par voie orale. Biodisponibilité orale {f} % : l'aire sous la courbe est de {aucOral} mg·h/L par voie orale, contre {aucIv} mg·h/L par voie intraveineuse. Le rapport des deux aires redonne F.",
       relay:
         "Dose intraveineuse {ivDose} mg, biodisponibilité orale {f} % : la dose orale qui donne la même exposition est de {ivDose} / {fraction} = {oralDose} mg. Les deux aires sous la courbe sont égales, {aucOral} mg·h/L, mais les courbes n'ont pas la même forme.",
+      relative:
+        'Deux formes orales du même médicament fictif, à la même dose de {ivDose} mg. Forme de référence : biodisponibilité {fRef} %, pic de {cmaxRef} mg/L vers {tmaxRef} h. Forme étudiée : biodisponibilité {f} %, absorption {speed}, pic de {cmax} mg/L vers {tmax} h. Son aire sous la courbe vaut {ratio} % de celle de la référence.',
+      same: 'La quantité absorbée et la vitesse sont les mêmes : les deux courbes se superposent.',
+      release:
+        "La même dose de {ivDose} mg du même médicament fictif. En tirets, la forme telle qu'elle est conçue, à absorption lente : pic de {cmaxRef} mg/L vers {tmaxRef} h. En trait plein, absorption {speed} : pic de {cmax} mg/L vers {tmax} h.",
+      faster: 'Une résorption plus rapide donne un pic de concentration plus précoce et plus élevé.',
+      asDesigned: 'Les deux courbes se superposent.',
       speed:
         "Absorption {speed} : le pic par voie orale est de {cmax} mg/L, vers {tmax} h. La vitesse d'absorption change la hauteur et le délai du pic, pas l'aire sous la courbe.",
     },

@@ -248,6 +248,11 @@ Cockcroft-Gault [[10]](#source-has-mrc-fiche). Lorsque la surface corporelle du 
 éloignée de 1,73 m², le débit estimé est désindexé, c'est-à-dire multiplié par la surface
 corporelle puis divisé par 1,73 [[11]](#source-has-mrc-guide).
 
+<Clearance
+  title="Quand la clairance rénale baisse, pour un médicament fictif"
+  task="Diminuez la clairance rénale sans toucher au reste : que devient la clairance totale ?"
+/>
+
 </Bloc>
 
 <Bloc filieres="pharmacie, medecine, infirmier" titre="Dosage plasmatique · quand prélever">
@@ -257,6 +262,21 @@ concentration résiduelle, réalisé juste avant une nouvelle administration
 [[3]](#source-cnpm-dosage). Il existe des exceptions, par exemple un prélèvement au pic pour
 les aminosides [[3]](#source-cnpm-dosage).
 
+<Explorer
+  title="Quand prélever pour un dosage"
+  task="Passez d'un prélèvement à l'autre."
+  items={[
+    {
+      label: "Le moment du prélèvement",
+      scene: "sampling",
+      states: ["Concentration résiduelle", "Au pic"],
+      text: "La courbe montre la concentration à l'état d'équilibre, d'une administration à la suivante. Le point marque le moment du prélèvement.",
+      off: "Prélèvement habituel : la concentration résiduelle, juste avant une nouvelle administration.",
+      on: "Exception : un prélèvement au pic, par exemple pour les aminosides.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="infirmier" titre="Sciences infirmières · perfusion continue">
@@ -265,6 +285,21 @@ Sous perfusion continue, la concentration à l'équilibre est égale au débit d
 par la clairance, et il faut cinq demi-vies de perfusion pour atteindre environ 97 % de ce
 plateau [[2]](#source-cnpm-posologie). Le délai dépendant de la demi-vie, l'effet complet d'un
 débit de perfusion ne se juge pas dans les minutes qui suivent sa mise en route.
+
+<Explorer
+  title="Sous perfusion continue : le temps d'atteindre le plateau"
+  task="Passez d'un moment à l'autre."
+  items={[
+    {
+      label: "La concentration au fil du temps",
+      scene: "plateau",
+      states: ["Peu après la mise en route", "Après cinq demi-vies"],
+      text: "La courbe montre la concentration sous perfusion continue ; les tirets, le plateau ; chaque petit trait sur l'axe, une demi-vie.",
+      off: "Peu après la mise en route : la concentration est encore loin du plateau.",
+      on: "Après cinq demi-vies : environ 97 % du plateau.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -281,6 +316,37 @@ La grossesse modifie les trois paramètres [[12]](#source-costantine-2014) :
 Exemple cité par la même revue : la clairance du lithium double au troisième trimestre, avec
 un risque de concentrations insuffisantes.
 
+<Explorer
+  title="Trois grandeurs pendant la grossesse"
+  task="Choisissez une grandeur, puis comparez avant et pendant la grossesse."
+  items={[
+    {
+      label: "Volume de distribution",
+      scene: "level-higher",
+      states: ["Avant la grossesse", "Pendant la grossesse"],
+      text: "La barre représente le volume de distribution d'un médicament hydrophile ; le cadre en tirets rappelle la référence. Les hauteurs sont arbitraires.",
+      off: "Avant la grossesse : la référence.",
+      on: "Pendant la grossesse : le volume de distribution des médicaments hydrophiles augmente.",
+    },
+    {
+      label: "Filtration glomérulaire",
+      scene: "level-higher",
+      states: ["Avant la grossesse", "Pendant la grossesse"],
+      text: "La barre représente le débit de filtration glomérulaire ; le cadre en tirets rappelle la référence. Les hauteurs sont arbitraires.",
+      off: "Avant la grossesse : la référence.",
+      on: "Pendant la grossesse : le débit de filtration glomérulaire augmente de 50 % dès 14 semaines.",
+    },
+    {
+      label: "Demi-vie",
+      scene: "level-lower",
+      states: ["Avant la grossesse", "Pendant la grossesse"],
+      text: "La barre représente la demi-vie d'un médicament à élimination rénale ; le cadre en tirets rappelle la référence. Les hauteurs sont arbitraires.",
+      off: "Avant la grossesse : la référence.",
+      on: "Pendant la grossesse : l'élimination de ces médicaments augmente, et leur demi-vie raccourcit.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="odontologie" titre="Odontologie · antibiotiques et insuffisance rénale">
@@ -293,6 +359,21 @@ post-opératoires sont à adapter [[13]](#source-has-atb-dentaire).
 Le raisonnement est celui de cette leçon : une prise unique ne conduit pas à un état
 d'équilibre, alors que des prises répétées s'accumulent quand la clairance est diminuée.
 
+<Explorer
+  title="Une prise unique ou des prises répétées, quand la clairance est diminuée"
+  task="Passez d'un cas à l'autre."
+  items={[
+    {
+      label: "La concentration au fil du temps",
+      scene: "accumulation",
+      states: ["Une prise unique", "Des prises répétées"],
+      text: "La courbe montre la concentration au fil du temps. Son allure est arbitraire.",
+      off: "Une prise unique ne conduit pas à un état d'équilibre.",
+      on: "Des prises répétées s'accumulent quand la clairance est diminuée.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="reeducation" titre="Kinésithérapie et pédicurie-podologie · délais">
@@ -301,6 +382,21 @@ Après un changement de dose, les concentrations ne se stabilisent qu'au bout d'
 demi-vies [[1]](#source-cnpm-parametres) [[2]](#source-cnpm-posologie). Un effet lié à
 l'accumulation d'un médicament peut donc apparaître plusieurs jours après la modification du
 traitement, et il mérite d'être signalé au prescripteur.
+
+<Explorer
+  title="Après un changement de dose : le temps de la stabilisation"
+  task="Passez d'un moment à l'autre."
+  items={[
+    {
+      label: "La concentration au fil du temps",
+      scene: "plateau",
+      states: ["Juste après le changement", "Après environ cinq demi-vies"],
+      text: "La courbe montre la concentration après un changement de dose ; les tirets, le nouvel équilibre ; chaque petit trait sur l'axe, une demi-vie.",
+      off: "Juste après le changement : la concentration n'est pas encore stabilisée.",
+      on: "Au bout d'environ cinq demi-vies, la concentration est stabilisée.",
+    },
+  ]}
+/>
 
 </Bloc>
 

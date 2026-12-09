@@ -12,6 +12,7 @@ import {
   CONTROLS,
   DEFAULTS,
   FRAME,
+  MODES,
   T_TICKS,
   xPosition,
   yPosition,
@@ -27,15 +28,19 @@ interface Props {
 }
 
 const { mode, title, task } = Astro.props;
-if (mode !== 'measure' && mode !== 'relay') throw new Error(`Bioavailability: unknown mode "${mode}".`);
+if (!MODES.includes(mode)) throw new Error(`Bioavailability: unknown mode "${mode}".`);
 const t = strings.bioavailability;
-const view = bioavailabilityView(mode, DEFAULTS, strings);
+const view = bioavailabilityView(mode, DEFAULTS[mode], strings);
 const uid = `ba-${Math.random().toString(36).slice(2, 8)}`;
 const n = numberFormatter(strings.locale);
 const bottom = FRAME.height - FRAME.bottom;
-const readouts = mode === 'relay'
-  ? (['outOralDose', 'outAucIv', 'outAucOral'] as const)
-  : (['outAucIv', 'outAucOral', 'outCmax', 'outTmax'] as const);
+const READOUTS = {
+  measure: ['outAucIv', 'outAucOral', 'outCmax', 'outTmax'],
+  relay: ['outOralDose', 'outAucIv', 'outAucOral'],
+  relative: ['outCmaxRef', 'outCmax', 'outTmaxRef', 'outTmax'],
+  release: ['outCmaxRef', 'outCmax', 'outTmaxRef', 'outTmax'],
+} as const;
+const readouts = READOUTS[mode];
 ---
 
 <section class="diagram" data-diagram="bioavailability" data-mode={mode}>
@@ -69,8 +74,8 @@ const readouts = mode === 'relay'
   </figure>
 
   <ul class="legend" aria-label={strings.diagram.legend}>
-    <li><span class="swatch solid" aria-hidden="true"></span>{t.legend.oral}</li>
-    <li><span class="swatch dashed" aria-hidden="true"></span>{t.legend.iv}</li>
+    <li><span class="swatch solid" aria-hidden="true"></span>{t.legend.oral[mode]}</li>
+    <li><span class="swatch dashed" aria-hidden="true"></span>{t.legend.reference[mode]}</li>
     <li><span class="swatch dot" aria-hidden="true"></span>{t.legend.peak}</li>
   </ul>
 
@@ -80,7 +85,7 @@ const readouts = mode === 'relay'
 
   <p class="state" id={`${uid}-state`} data-description aria-live="polite">{view.description}</p>
 
-  <DiagramControls uid={uid} controls={CONTROLS} state={DEFAULTS} view={view} labels={t.controls} />
+  <DiagramControls uid={uid} controls={CONTROLS} state={DEFAULTS[mode]} view={view} labels={t.controls} />
   <DiagramFormula tex={t.formula[mode]} note={t.formulaNote} />
 </section>
 
@@ -91,6 +96,6 @@ const readouts = mode === 'relay'
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-diagram="bioavailability"]')) {
     const mode = root.dataset.mode as BioavailabilityMode;
-    mountDiagram(root, CONTROLS, DEFAULTS, (state) => bioavailabilityView(mode, state, strings));
+    mountDiagram(root, CONTROLS, DEFAULTS[mode], (state) => bioavailabilityView(mode, state, strings));
   }
 </script>

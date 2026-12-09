@@ -405,6 +405,29 @@ Du côté des bêta-bloquants, deux propriétés distinguent les molécules
   récepteurs bêta. Elle ralentit moins le cœur et resserre moins les bronches et les
   vaisseaux.
 
+<Explorer
+  title="Le profil de récepteurs de quatre catécholamines"
+  task="Choisissez une paire, puis passez d'une catécholamine à l'autre."
+  items={[
+    {
+      label: "Avec effet alpha",
+      scene: "profile-alpha",
+      states: ["Adrénaline", "Noradrénaline"],
+      text: "Trois barres, de gauche à droite : récepteurs alpha (un point), bêta-1 (deux points), bêta-2 (trois points). La hauteur dit si l'effet est majeur, modéré ou mineur ; sans barre, aucun effet.",
+      off: "Adrénaline : alpha majeur, bêta-1 majeur, bêta-2 modéré.",
+      on: "Noradrénaline : alpha majeur, bêta-1 mineur, bêta-2 aucun.",
+    },
+    {
+      label: "Sans effet alpha",
+      scene: "profile-beta",
+      states: ["Dobutamine", "Isoprénaline"],
+      text: "Trois barres, de gauche à droite : récepteurs alpha (un point), bêta-1 (deux points), bêta-2 (trois points). La hauteur dit si l'effet est majeur, modéré ou mineur ; sans barre, aucun effet.",
+      off: "Dobutamine : alpha aucun, bêta-1 majeur, bêta-2 mineur.",
+      on: "Isoprénaline : alpha aucun, bêta-1 majeur, bêta-2 majeur.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="medecine, pharmacie, infirmier" titre="Bêta-bloquants · le glucose et l'arrêt du traitement">
@@ -416,6 +439,21 @@ Le risque est moindre avec un bêta-bloquant cardiosélectif
 
 L'effet rebond est le risque de tout arrêt brutal d'un bêta-bloquant : ce traitement ne
 s'interrompt jamais d'un coup [[3]](#source-cnpm-beta-bloquants).
+
+<Explorer
+  title="Arrêter un bêta-bloquant"
+  task="Passez d'un arrêt à l'autre dans le dessin."
+  items={[
+    {
+      label: "La dose au fil du temps",
+      scene: "taper",
+      states: ["Arrêt brutal", "Arrêt progressif"],
+      text: "Chaque barre représente la dose d'une période, de gauche à droite. Les hauteurs sont arbitraires.",
+      off: "Arrêt brutal : il expose à un effet rebond.",
+      on: "Un bêta-bloquant ne s'interrompt jamais d'un coup.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -434,6 +472,20 @@ Sous anticholinergique, un délire ou des hallucinations peuvent survenir, et le
 parle souvent pas : il faut parfois le questionner avec insistance pour les découvrir
 [[5]](#source-cnpm-anticholinergiques).
 
+<Explorer
+  title="Sous bêta-bloquant : ce que montre le pouls"
+  task="Ajoutez le médicament."
+  items={[
+    {
+      label: "Les battements du cœur",
+      scene: "heart-rest-slow",
+      text: "Le tracé représente les battements du cœur.",
+      off: "Sans le médicament.",
+      on: "Sous bêta-bloquant, le cœur bat moins vite : on prend régulièrement le pouls et la pression artérielle du patient.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="maieutique" titre="Maïeutique · les récepteurs bêta-2 de l'utérus">
@@ -442,6 +494,21 @@ Le muscle de l'utérus porte des récepteurs bêta-2 : leur stimulation le relâ
 appelle la tocolyse [[3]](#source-cnpm-beta-bloquants). Les bêta-2 mimétiques agissent sur le
 muscle lisse des bronches, mais aussi sur celui de l'utérus et des vaisseaux
 [[7]](#source-cnpm-beta2).
+
+<Explorer
+  title="Les récepteurs bêta-2 du muscle de l'utérus"
+  task="Stimulez les récepteurs."
+  items={[
+    {
+      label: "Le muscle de l'utérus",
+      scene: "gut-moving-still",
+      states: ["Sans stimulation", "Récepteurs bêta-2 stimulés"],
+      text: "La bande représente un muscle lisse, ici celui de l'utérus ; les ondulations et la flèche, ses contractions.",
+      off: "Sans stimulation des récepteurs bêta-2.",
+      on: "Récepteurs bêta-2 stimulés : le muscle de l'utérus se relâche. C'est la tocolyse.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -454,6 +521,21 @@ anticholinergique [[5]](#source-cnpm-anticholinergiques).
 L'adrénaline resserre les vaisseaux en stimulant les récepteurs alpha. Parmi ses effets
 indésirables figurent les palpitations et la tachycardie [[2]](#source-cnpm-catecholamines).
 
+<Explorer
+  title="L'adrénaline et les vaisseaux"
+  task="Ajoutez l'adrénaline."
+  items={[
+    {
+      label: "Un vaisseau",
+      scene: "vessel-mid-narrow",
+      states: ["Sans adrénaline", "Avec l'adrénaline"],
+      text: "Un vaisseau vu en coupe, dans sa longueur.",
+      off: "Sans adrénaline.",
+      on: "L'adrénaline resserre les vaisseaux en stimulant les récepteurs alpha.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="reeducation" titre="Kinésithérapie et pédicurie-podologie · à l'effort et au lever">
@@ -464,6 +546,27 @@ indésirables figurent les palpitations et la tachycardie [[2]](#source-cnpm-cat
   artérielle chute quand il se lève [[4]](#source-cnpm-alpha-bloquants).
 - Un patient qui vient d'inhaler un bêta-2 mimétique peut avoir des tremblements des
   extrémités, des crampes et des palpitations [[7]](#source-cnpm-beta2).
+
+<Explorer
+  title="Deux traitements, deux effets à connaître"
+  task="Choisissez un traitement, puis ajoutez le médicament."
+  items={[
+    {
+      label: "Sous bêta-bloquant",
+      scene: "heart-rest-slow",
+      text: "Le tracé représente les battements du cœur.",
+      off: "Sans le médicament.",
+      on: "Sous bêta-bloquant : le cœur est ralenti.",
+    },
+    {
+      label: "Sous alpha-bloquant",
+      scene: "vessel-mid-wide",
+      text: "Un vaisseau périphérique vu en coupe, dans sa longueur.",
+      off: "Sans le médicament.",
+      on: "Récepteurs alpha-1 bloqués : les vaisseaux périphériques opposent moins de résistance au sang. La pression artérielle peut chuter quand le patient se lève.",
+    },
+  ]}
+/>
 
 </Bloc>
 

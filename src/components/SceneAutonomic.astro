@@ -9,6 +9,7 @@ export const AUTONOMIC_SCENES = [
   'bronchus-wide-narrow',
   'bronchus-mid-wide',
   'vessel-mid-narrow',
+  'vessel-mid-wide',
   'pupil-large-small',
   'pupil-mid-large',
   'gut-still-moving',
@@ -64,6 +65,7 @@ const TUBES: Record<string, { vessel: boolean; states: [Opening, Opening] }> = {
   'bronchus-wide-narrow': { vessel: false, states: ['wide', 'narrow'] },
   'bronchus-mid-wide': { vessel: false, states: ['mid', 'wide'] },
   'vessel-mid-narrow': { vessel: true, states: ['mid', 'narrow'] },
+  'vessel-mid-wide': { vessel: true, states: ['mid', 'wide'] },
 };
 const tube = TUBES[name];
 const WALL = 10;

@@ -319,6 +319,29 @@ concentration d'antagoniste avec laquelle il faut deux fois plus d'agoniste pour
 même effet ; le $pA_2$ est l'opposé du logarithme de cette concentration. Un antagoniste
 puissant a donc un $pA_2$ élevé [[2]](#source-cnpm-concentration-effet).
 
+<Explorer
+  title="Par rapport à l'activité de base du récepteur"
+  task="Choisissez un ligand, puis ajoutez-le."
+  items={[
+    {
+      label: "Agoniste entier",
+      scene: "level-higher",
+      states: ["Récepteur seul", "Avec le ligand"],
+      text: "La barre représente l'activité du récepteur ; le cadre en tirets, son activité de base. Les hauteurs sont arbitraires.",
+      off: "Récepteur seul : son activité de base.",
+      on: "Avec un agoniste entier : l'activité augmente.",
+    },
+    {
+      label: "Agoniste inverse",
+      scene: "level-lower",
+      states: ["Récepteur seul", "Avec le ligand"],
+      text: "La barre représente l'activité du récepteur ; le cadre en tirets, son activité de base. Les hauteurs sont arbitraires.",
+      off: "Récepteur seul : son activité de base.",
+      on: "Avec un agoniste inverse : si le récepteur a une activité de base, elle est réduite.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · effet mesuré ou effet en tout ou rien">
@@ -331,6 +354,21 @@ non). Dans les deux cas la courbe est une sigmoïde, mais elle ne dit pas la mê
 - pour un effet binaire, elle donne la proportion d'individus chez qui l'effet survient. La
   concentration efficace 50 est alors celle qui produit l'effet chez la moitié des individus.
 
+<Explorer
+  title="Effet en tout ou rien : la courbe compte des individus"
+  task="Passez d'une concentration à l'autre."
+  items={[
+    {
+      label: "Dix individus",
+      scene: "quantal",
+      states: ["Concentration plus faible", "Concentration efficace 50"],
+      text: "Chaque rond est un individu ; un rond coché, un individu chez qui l'effet survient.",
+      off: "À une concentration plus faible, l'effet survient chez moins d'individus. Dans ce dessin, 2 sur 10.",
+      on: "À la concentration efficace 50, l'effet survient chez la moitié des individus : 5 sur 10.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="medecine, pharmacie, infirmier" titre="Exposition prolongée · le nombre de récepteurs change">
@@ -342,6 +380,29 @@ récepteurs ; l'exposition prolongée à un antagoniste le fait en général aug
 traitement prolongé par un opioïde, et passe par plusieurs mécanismes
 [[4]](#source-sp-pharmacodynamics).
 
+<Explorer
+  title="Exposition prolongée : le nombre de récepteurs change"
+  task="Choisissez un cas, puis prolongez l'exposition."
+  items={[
+    {
+      label: "À un agoniste",
+      scene: "receptors-down",
+      states: ["Au début", "Après une exposition prolongée"],
+      text: "La bande est la membrane de la cellule ; chaque forme en U, un récepteur. Les nombres sont arbitraires.",
+      off: "Au début du traitement.",
+      on: "Après une exposition prolongée à un agoniste : le nombre de récepteurs a baissé.",
+    },
+    {
+      label: "À un antagoniste",
+      scene: "receptors-up",
+      states: ["Au début", "Après une exposition prolongée"],
+      text: "La bande est la membrane de la cellule ; chaque forme en U, un récepteur. Les nombres sont arbitraires.",
+      off: "Au début du traitement.",
+      on: "Après une exposition prolongée à un antagoniste : le nombre de récepteurs a en général augmenté.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="infirmier" titre="Sciences infirmières · l'effet peut se faire attendre">
@@ -351,6 +412,16 @@ sont possibles, par exemple : il doit encore gagner le tissu ou la cellule où i
 signal doit se propager dans la cellule [[4]](#source-sp-pharmacodynamics). Le délai dépend aussi de la
 cible : quelques heures quand le médicament agit sur la transcription de l'ADN, comme les
 glucocorticoïdes [[1]](#source-cnpm-cibles).
+
+<Explorer
+  variant="scale"
+  title="Pourquoi l'effet peut se faire attendre : deux raisons possibles"
+  items={[
+    { tick: "Constat", label: "Présent dans le plasma", text: "Le médicament peut être présent dans le plasma avant que son effet n'apparaisse." },
+    { tick: "Raison possible", label: "Gagner le lieu d'action", text: "Il doit encore gagner le tissu ou la cellule où il agit." },
+    { tick: "Raison possible", label: "Propager le signal", text: "Le signal doit se propager dans la cellule. Quand le médicament agit sur la transcription de l'ADN, le délai est de quelques heures." },
+  ]}
+/>
 
 </Bloc>
 
@@ -362,6 +433,21 @@ cellule. Ce récepteur module la transcription de l'ADN, donc la synthèse de pr
 [[1]](#source-cnpm-cibles). Leurs effets par cette voie demandent des heures
 [[1]](#source-cnpm-cibles).
 
+<Explorer
+  title="Une hormone stéroïde et son récepteur, dans la cellule"
+  task="Ajoutez l'hormone."
+  items={[
+    {
+      label: "Dans la cellule",
+      scene: "nuclear",
+      states: ["Sans l'hormone", "Avec l'hormone"],
+      text: "Le dessin montre une cellule et son noyau.",
+      off: "Sans l'hormone : le récepteur, situé dans la cellule, est libre.",
+      on: "L'hormone stéroïde (gélule), hydrophobe, a traversé la membrane et s'est liée à son récepteur. Le récepteur module la transcription de l'ADN, donc la synthèse de protéines (losanges).",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="odontologie" titre="Odontologie · les anesthésiques locaux">
@@ -369,6 +455,21 @@ cellule. Ce récepteur module la transcription de l'ADN, donc la synthèse de pr
 Les anesthésiques locaux ont pour cible les canaux sodiques. Quand ces canaux sont bloqués,
 le sodium n'entre plus et la membrane du neurone ne se dépolarise pas : l'influx nerveux ne
 peut ni naître ni se propager [[1]](#source-cnpm-cibles).
+
+<Explorer
+  title="Un anesthésique local et le canal sodique"
+  task="Ajoutez l'anesthésique local."
+  items={[
+    {
+      label: "Le canal sodique du neurone",
+      scene: "channel",
+      states: ["Sans anesthésique local", "Avec un anesthésique local"],
+      text: "La bande est la membrane du neurone ; au centre, un canal sodique ; les points, le sodium.",
+      off: "Sans anesthésique local : le sodium entre par le canal.",
+      on: "Canal bloqué : le sodium n'entre plus et la membrane ne se dépolarise pas. L'influx nerveux ne peut ni naître ni se propager.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -383,6 +484,34 @@ Quelques médicaments que vos patients peuvent prendre, avec leur cible
   calciques de type L ;
 - les digitaliques inhibent un transporteur, la Na+/K+ ATPase, dans les cellules du muscle
   cardiaque.
+
+<Explorer
+  title="Trois types de cibles derrière des médicaments courants"
+  task="Choisissez une cible, puis ajoutez le médicament."
+  items={[
+    {
+      label: "Une enzyme : aspirine, statines",
+      scene: "enzyme",
+      text: "L'aspirine inhibe la cyclooxygénase ; les statines, la HMG-CoA réductase.",
+      off: "Sans médicament : l'enzyme fait sa réaction. Dans ce dessin, elle transforme une molécule (carré) en produits.",
+      on: "Avec médicament : l'enzyme est inhibée. Dans ce dessin, la réaction ne se fait plus.",
+    },
+    {
+      label: "Un canal : antagonistes calciques",
+      scene: "channel",
+      text: "Les antagonistes calciques bloquent l'entrée du calcium dans la cellule par les canaux calciques de type L.",
+      off: "Sans médicament : le calcium (points) entre par le canal.",
+      on: "Avec médicament : le canal est bloqué. Dans ce dessin, le calcium n'entre plus.",
+    },
+    {
+      label: "Un transporteur : digitaliques",
+      scene: "transporter",
+      text: "Les digitaliques inhibent la Na+/K+ ATPase, dans les cellules du muscle cardiaque.",
+      off: "Sans médicament : le transporteur fait passer une substance (points) à travers la membrane.",
+      on: "Avec médicament : le transporteur est inhibé. Dans ce dessin, la substance ne passe plus.",
+    },
+  ]}
+/>
 
 </Bloc>
 

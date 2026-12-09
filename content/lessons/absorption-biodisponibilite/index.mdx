@@ -300,6 +300,29 @@ surdosage [[1]](#source-cnpm-etapes).
 À l'inverse, le risque est bien plus faible quand la biodisponibilité est élevée : passer de
 90 à 95 % change peu l'exposition [[1]](#source-cnpm-etapes).
 
+<Explorer
+  title="La même interaction, selon que la biodisponibilité est faible ou élevée"
+  task="Choisissez un cas, puis changez de situation dans le dessin."
+  items={[
+    {
+      label: "Biodisponibilité faible : la félodipine",
+      scene: "share-low",
+      states: ["Seule", "Avec du jus de pamplemousse"],
+      text: "Le cadre en tirets représente la dose avalée ; la barre, la part qui atteint la circulation générale.",
+      off: "Seule : 15 % de la dose.",
+      on: "Avec du jus de pamplemousse : 45 % de la dose. L'exposition est multipliée par trois.",
+    },
+    {
+      label: "Biodisponibilité élevée",
+      scene: "share-high",
+      states: ["Avant", "Après"],
+      text: "Le cadre en tirets représente la dose avalée ; la barre, la part qui atteint la circulation générale.",
+      off: "Avant : 90 % de la dose.",
+      on: "Après : 95 % de la dose. L'exposition change peu.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="pharmacie" titre="Pharmacie · biodisponibilité relative et bioéquivalence">
@@ -310,6 +333,12 @@ un comprimé par exemple : c'est la biodisponibilité relative. On regarde alors
 absorbée ($F$) et la vitesse ($C_{max}$, $T_{max}$) sont proches. Si elles le sont, les deux
 formes sont bioéquivalentes. C'est l'une des preuves demandées à un médicament générique
 [[3]](#source-cnpm-parametres).
+
+<Bioavailability
+  mode="relative"
+  title="Deux formes orales d'un même médicament fictif : la quantité absorbée et la vitesse"
+  task="Réglez la forme étudiée jusqu'à ce que sa courbe se superpose à celle de la forme de référence."
+/>
 
 </Bloc>
 
@@ -328,6 +357,12 @@ résorption plus rapide donne un pic de concentration plus précoce et plus éle
 actif, que l'acidité de l'estomac peut détruire [[1]](#source-cnpm-etapes). Avant d'ouvrir
 une gélule ou d'écraser un comprimé, il faut donc vérifier que cette forme le permet.
 
+<Bioavailability
+  mode="release"
+  title="Une forme à absorption lente d'un médicament fictif, puis la même absorbée plus vite"
+  task="Augmentez la vitesse d'absorption, comme cela peut arriver quand une forme à libération prolongée est ouverte ou écrasée : que deviennent la hauteur et le délai du pic ?"
+/>
+
 </Bloc>
 
 <Bloc filieres="medecine, infirmier, maieutique" titre="Voies qui évitent le premier passage · deux exemples">
@@ -339,6 +374,21 @@ une gélule ou d'écraser un comprimé, il faut donc vérifier que cette forme l
   passage et agit rapidement [[5]](#source-sp-first-pass). La voie rectale est une voie de
   l'urgence en pédiatrie [[2]](#source-cnpm-voies).
 
+<Explorer
+  title="Sans premier passage : la voie sublinguale"
+  task="Passez de la voie orale à la voie sublinguale."
+  items={[
+    {
+      label: "Le trajet du médicament",
+      scene: "route-portal",
+      states: ["Voie orale", "Voie sublinguale"],
+      text: "En bas à gauche, l'intestin ; au centre, le foie ; à droite, la circulation générale.",
+      off: "Voie orale : le médicament passe par l'intestin et le foie, où une partie peut être transformée (forme avec un carré).",
+      on: "Voie sublinguale : le médicament rejoint la circulation générale sans premier passage. Exemple : la trinitrine.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="odontologie, reeducation" titre="Odontologie, kinésithérapie et pédicurie-podologie · voies locales">
@@ -347,6 +397,21 @@ Une application locale cherche un effet sur place et limite les effets à distan
 supprime pas : une partie du médicament peut rejoindre le sang et agir ailleurs
 [[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies). Un effet inattendu à distance du site
 d'application mérite donc d'être relié au traitement local.
+
+<Explorer
+  title="Une application locale ne reste pas toujours sur place"
+  task="Passez d'un cas à l'autre dans le dessin."
+  items={[
+    {
+      label: "Le médicament appliqué localement",
+      scene: "local-route",
+      states: ["Effet sur place", "Ce qui peut aussi arriver"],
+      text: "En haut, le site d'application ; la bande représente la peau ou la muqueuse ; en bas, un vaisseau sanguin.",
+      off: "Le médicament agit sur place.",
+      on: "Une partie du médicament peut rejoindre le sang et agir ailleurs.",
+    },
+  ]}
+/>
 
 </Bloc>
 

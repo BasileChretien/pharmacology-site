@@ -272,6 +272,16 @@ volume de distribution du propofol, liposoluble, augmente chez le sujet obèse.
 Parmi les pourcentages de liaison aux protéines : 95 % pour certains anti-inflammatoires, et
 une liaison nulle pour le paracétamol [[1]](#source-cnpm-etapes).
 
+<Explorer
+  variant="scale"
+  title="Trois volumes de distribution pour 70 kg, du plus petit au plus grand"
+  items={[
+    { tick: "17 L", label: "Gentamicine", text: "0,25 L/kg." },
+    { tick: "500 L", label: "Digoxine", text: "7 L/kg." },
+    { tick: "10 000 L", label: "Chloroquine", text: "100 L/kg." },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="medecine, pharmacie, infirmier" titre="Dosage plasmatique · concentration totale ou libre">
@@ -285,6 +295,12 @@ La limite de ce raisonnement est l'albumine très basse : pour un médicament tr
 concentration totale peut être plus faible que chez un sujet sain
 [[1]](#source-cnpm-etapes).
 
+<Partition
+  mode="binding"
+  title="Ce qu'un dosage mesure : la concentration totale d'un médicament fictif, liée et libre"
+  task="Augmentez la liaison aux protéines sans changer la concentration totale : que devient la forme libre ?"
+/>
+
 </Bloc>
 
 <Bloc filieres="infirmier" titre="Sciences infirmières · quel poids pour calculer une dose">
@@ -294,6 +310,21 @@ pourquoi, selon le médicament, la posologie se calcule sur le poids total ou su
 idéal du patient [[2]](#source-cnpm-parametres). Avant un calcul de dose par kilogramme, il faut donc savoir
 quel poids la prescription demande d'utiliser.
 
+<Explorer
+  title="Médicament liposoluble : le volume de distribution chez le sujet obèse"
+  task="Passez d'un patient à l'autre."
+  items={[
+    {
+      label: "Le volume de distribution",
+      scene: "level-higher",
+      states: ["Poids habituel", "Sujet obèse"],
+      text: "La barre représente le volume de distribution d'un médicament liposoluble ; le cadre en tirets rappelle la référence. Les hauteurs sont arbitraires.",
+      off: "Poids habituel : la référence.",
+      on: "Chez le sujet obèse, le volume de distribution d'un médicament liposoluble augmente.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="maieutique" titre="Maïeutique · grossesse">
@@ -301,6 +332,29 @@ quel poids la prescription demande d'utiliser.
 Pendant la grossesse, le volume sanguin maternel augmente de 40 à 50 %, et le volume de
 distribution des médicaments hydrophiles augmente [[4]](#source-costantine-2014). D'après la
 règle de cette leçon, à dose égale, leur concentration baisse.
+
+<Explorer
+  title="Un médicament hydrophile pendant la grossesse"
+  task="Choisissez une grandeur, puis comparez avant et pendant la grossesse."
+  items={[
+    {
+      label: "Volume de distribution",
+      scene: "level-higher",
+      states: ["Avant la grossesse", "Pendant la grossesse"],
+      text: "La barre représente le volume de distribution d'un médicament hydrophile ; le cadre en tirets rappelle la référence. Les hauteurs sont arbitraires.",
+      off: "Avant la grossesse : la référence.",
+      on: "Pendant la grossesse : le volume de distribution des médicaments hydrophiles augmente.",
+    },
+    {
+      label: "Concentration, à dose égale",
+      scene: "level-lower",
+      states: ["Avant la grossesse", "Pendant la grossesse"],
+      text: "La barre représente la concentration d'un médicament hydrophile, à dose égale ; le cadre en tirets rappelle la référence. Les hauteurs sont arbitraires.",
+      off: "Avant la grossesse : la référence.",
+      on: "Pendant la grossesse : à dose égale, la concentration baisse.",
+    },
+  ]}
+/>
 
 </Bloc>
 

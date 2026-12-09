@@ -10,6 +10,8 @@ export const VARIABILITY_SCENES = [
   'tolerance-dose',
   'level-lower',
   'level-higher',
+  'share-low',
+  'share-high',
   'chelation',
   'gut-enzyme',
   'taper',
@@ -38,8 +40,15 @@ const TOLERANCE: Record<string, [[number, number], [number, number]]> = {
 };
 const tolerance = TOLERANCE[name];
 // A level against a reference: height in the first state (also the dashed frame), then in the second.
-const LEVEL: Record<string, [number, number]> = { 'level-lower': [FULL, FADED], 'level-higher': [60, 104] };
+const LEVEL: Record<string, [number, number]> = {
+  'level-lower': [FULL, FADED],
+  'level-higher': [60, 104],
+  // Shares of a dose, the frame being the whole dose: 15 % then 45 %, and 90 % then 95 %.
+  'share-low': [15, 45],
+  'share-high': [90, 95],
+};
 const level = LEVEL[name];
+const frame = name.startsWith('share-') ? 100 : level?.[0];
 // Dose of each period, left to right: stopped at once, then stopped step by step.
 const TAPER = [
   [70, 70, 70, 0, 0, 0],
@@ -85,7 +94,7 @@ const stateClass = (i: number): string => (i === 0 ? 's-off' : 's-on');
     <>
       <path class="arrow" d={`M50 ${BASE}h140`} />
       {states.map((i) => <rect class={`target ${stateClass(i)}`} x="100" y={BASE - level[i]} width="40" height={level[i]} />)}
-      <rect class="filter" x="100" y={BASE - level[0]} width="40" height={level[0]} />
+      <rect class="filter" x="100" y={BASE - (frame ?? 0)} width="40" height={frame} />
     </>
   )
 }

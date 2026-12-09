@@ -395,6 +395,11 @@ Les inducteurs et les inhibiteurs ne sont pas tous des médicaments : le millepe
 le CYP3A4, le jus de pamplemousse l'inhibe, le tabac induit le CYP1A2
 [[1]](#source-cnpm-etapes).
 
+<Interaction
+  title="Un inducteur enzymatique est arrêté : ce que devient le médicament associé"
+  task="Gardez l'inducteur et déplacez le moment observé après son arrêt, au-delà du jour 8 : la concentration du médicament associé remonte. C'est pourquoi une dose augmentée pendant l'induction doit être corrigée à l'arrêt de l'inducteur."
+/>
+
 </Bloc>
 
 <Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · pharmacogénétique">
@@ -405,6 +410,12 @@ importantes. Outre l'isoniazide, le Collège national de pharmacologie médicale
 l'azathioprine : étudier la thiopurine-méthyl-transférase (TPMT), par génotypage et
 phénotypage, devrait permettre d'éviter des leucopénies et des aplasies médullaires, en
 écartant ce traitement ou en réduisant les doses [[1]](#source-cnpm-etapes).
+
+<Variability
+  mode="metaboliser"
+  title="La même dose d'un médicament fictif selon l'activité de l'enzyme qui le métabolise"
+  task="Comparez le métaboliseur lent au métaboliseur rapide, en tirets."
+/>
 
 </Bloc>
 
@@ -419,6 +430,12 @@ Même sans maladie du foie ou du rein, la concentration plasmatique de certains 
 comme la vancomycine ou la phénytoïne, doit être suivie pour rester dans la zone
 thérapeutique [[2]](#source-sp-elimination).
 
+<Variability
+  mode="cause"
+  title="La même dose d'un médicament fictif quand l'élimination est ralentie"
+  task="Gardez la cause pharmacocinétique et un second patient qui élimine deux fois moins vite : comparez les concentrations."
+/>
+
 </Bloc>
 
 <Bloc filieres="maieutique" titre="Maïeutique · le lait maternel">
@@ -426,6 +443,21 @@ thérapeutique [[2]](#source-sp-elimination).
 Le lait maternel fait partie des voies d'excrétion des médicaments
 [[2]](#source-sp-elimination). Cette leçon ne dit pas quels médicaments sont compatibles avec
 l'allaitement.
+
+<Explorer
+  title="Du sang de la mère au lait"
+  task="Passez d'un cas à l'autre dans le dessin."
+  items={[
+    {
+      label: "Une voie d'excrétion",
+      scene: "milk",
+      states: ["Dans le sang", "Ce qui peut arriver"],
+      text: "En haut, le sang de la mère ; la bande, la paroi qui le sépare du lait ; en bas, le lait.",
+      off: "Le médicament est dans le sang de la mère.",
+      on: "Un médicament peut passer dans le lait maternel. Ce dessin ne dit pas quels médicaments sont compatibles avec l'allaitement.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -437,6 +469,21 @@ augmente tellement l'effet des antivitamines K que l'association est formellemen
 contre-indiquée. Connaître les principaux inhibiteurs permet de prévoir ou de
 repérer ces interactions [[1]](#source-cnpm-etapes).
 
+<Explorer
+  title="Un inhibiteur enzymatique et le médicament qu'il empêche d'être métabolisé"
+  task="Ajoutez l'inhibiteur."
+  items={[
+    {
+      label: "L'enzyme et son inhibiteur",
+      scene: "enzyme",
+      states: ["Sans inhibiteur", "Avec un inhibiteur"],
+      text: "La forme en arc est l'enzyme, un cytochrome P450. Le carré est le médicament qu'elle métabolise, par exemple un antivitamine K.",
+      off: "Sans inhibiteur : l'enzyme transforme le médicament.",
+      on: "Avec un inhibiteur (gélule), par exemple un antifongique imidazolé : l'enzyme est bloquée et le médicament n'est plus transformé. Dans ce dessin, le blocage est complet.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="reeducation" titre="Kinésithérapie et pédicurie-podologie · le patient âgé">
@@ -444,6 +491,21 @@ repérer ces interactions [[1]](#source-cnpm-etapes).
 Le métabolisme des médicaments ralentit avec l'âge, ce qui rend les patients âgés plus
 sensibles aux effets indésirables [[3]](#source-sp-metabolism). La fonction du rein décline
 elle aussi, et l'excrétion devient moins efficace [[2]](#source-sp-elimination).
+
+<Explorer
+  title="Éliminer un médicament à un âge avancé"
+  task="Passez d'un patient à l'autre."
+  items={[
+    {
+      label: "La capacité à éliminer",
+      scene: "level-lower",
+      states: ["Adulte jeune", "Patient âgé"],
+      text: "La barre représente la capacité à éliminer un médicament ; le cadre en tirets rappelle la référence. Les hauteurs sont arbitraires.",
+      off: "Adulte jeune : la référence.",
+      on: "Patient âgé : le métabolisme ralentit, et l'excrétion par le rein devient moins efficace.",
+    },
+  ]}
+/>
 
 </Bloc>
 
