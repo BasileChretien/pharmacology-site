@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { pwaInfo } from 'virtual:pwa-info';
 import textFont from '../assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
 import displayFont from '../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2?url';
 import { SITE_NAME, SITE_TAGLINE } from '../config';
@@ -34,6 +35,8 @@ const isCurrent = (path: string) => Astro.url.pathname.startsWith(`${base}${path
     <meta name="color-scheme" content="light dark" />
     {preview && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${base}icons/apple-touch-icon.png`} />
+    {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
     <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
     <title>{fullTitle}</title>
@@ -99,8 +102,20 @@ const isCurrent = (path: string) => Astro.url.pathname.startsWith(`${base}${path
         <p>
           Site en construction. Contenu pédagogique, sans valeur de recommandation pour le soin.
         </p>
+        <p><a href={`${base}installer/`}>Installer l'application</a></p>
       </div>
     </footer>
+    {/* Filled by src/lib/pwa-dom.ts: a new version is ready, or the offline copy is. */}
+    <aside class="avis-app" aria-label="Application">
+      <p role="status"></p>
+      <div class="actions" hidden>
+        <button type="button" class="voir maj" hidden>Mettre à jour</button>
+        <button type="button" class="fermer">Fermer</button>
+      </div>
+    </aside>
+    <script>
+      import '../lib/pwa-dom';
+    </script>
     <script>
       // The theme button: pressed means dark. Without a saved choice the system setting applies.
       const button = document.querySelector<HTMLButtonElement>('button.theme');
