@@ -1,0 +1,305 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-pv-champ
+    type: qru
+    tracks: [all]
+    stem: "M. A. a pris par erreur le double de la dose prescrite et a fait un malaise. Cet effet indésirable intéresse-t-il la pharmacovigilance ?"
+    options:
+      - { text: "Non : elle ne s'intéresse qu'aux médicaments utilisés dans les conditions normales" }
+      - { text: "Oui : elle s'intéresse aussi aux effets survenus lors d'erreurs, d'abus, de mésusages et de surdosages", correct: true }
+      - { text: "Non : une erreur ne concerne que l'établissement ou la pharmacie où elle a eu lieu" }
+      - { text: "Oui, mais seulement si l'effet est grave" }
+    explanation: "La pharmacovigilance porte sur le risque d'effet indésirable des médicaments. Elle s'intéresse aux effets survenus dans les conditions normales d'utilisation, mais aussi lors d'erreurs médicamenteuses, d'abus, de mésusages, de surdosages et d'expositions professionnelles, qu'ils soient graves ou non."
+    sources: [ansm-bppv, ansm-vigilances]
+
+  - id: q-crpv-role
+    type: qru
+    tracks: [all]
+    stem: "Une déclaration d'effet indésirable est faite sur le portail de signalement. Qui l'enregistre dans la base nationale et détermine l'imputabilité du médicament ?"
+    options:
+      - { text: "Le laboratoire qui commercialise le médicament" }
+      - { text: "L'Agence européenne des médicaments" }
+      - { text: "Le centre régional de pharmacovigilance (CRPV)", correct: true }
+      - { text: "Le médecin traitant du patient" }
+    explanation: "La déclaration est enregistrée par un CRPV dans la base nationale de pharmacovigilance (BNPV). Le CRPV l'analyse, échange si besoin avec le déclarant, puis détermine l'imputabilité du médicament."
+    sources: [ansm-vigilances]
+
+  - id: q-prac
+    type: qru
+    tracks: [all]
+    stem: "Quel comité européen évalue les risques des médicaments en matière de pharmacovigilance ?"
+    options:
+      - { text: "Le PRAC", correct: true }
+      - { text: "Le CRPV" }
+      - { text: "L'ANSM" }
+      - { text: "EudraVigilance" }
+    explanation: "Le PRAC (Pharmacovigilance Risk Assessment Committee) existe depuis 2012 auprès de l'Agence européenne des médicaments. Les CRPV sont des centres régionaux français, l'ANSM est l'agence nationale, et EudraVigilance est la base de données européenne."
+    sources: [cnpm-pharmacovigilance, ansm-bppv]
+
+  - id: q-cas-marquant
+    type: qroc
+    tracks: [all]
+    stem: "Comment appelle-t-on une déclaration qui peut constituer un signal, et que le CRPV porte à la connaissance de l'ANSM ? (deux mots)"
+    answer: "cas marquant"
+    explanation: "Les CRPV portent à la connaissance de l'ANSM les déclarations qui constituent des signaux potentiels : ce sont les cas marquants. Un signal est une information sur un risque, nouvelle ou inhabituelle, qui demande une investigation."
+    sources: [ansm-vigilances, ansm-bppv]
+
+  - id: q-signal
+    type: qru
+    tracks: [all]
+    stem: "En six mois, un CRPV reçoit quatre déclarations d'une même atteinte du foie avec un médicament récent. Cette atteinte ne figure pas dans le RCP. Comment qualifier cette information à ce stade ?"
+    options:
+      - { text: "Une preuve que le médicament est toxique pour le foie" }
+      - { text: "Un signal : une information nouvelle sur un risque, qui demande une investigation", correct: true }
+      - { text: "Une coïncidence, puisque les essais cliniques n'avaient rien montré" }
+      - { text: "Une mesure de la fréquence de cet effet" }
+    explanation: "Un signal est une information mentionnant un risque, dont le caractère nouveau ou inhabituel demande une investigation. Ce n'est ni une preuve, ni une mesure de fréquence. Le CRPV porte ces cas à la connaissance de l'ANSM, qui analyse le signal pour le confirmer ou l'écarter."
+    sources: [ansm-bppv, ansm-vigilances]
+
+  - id: q-sous-notification
+    type: qru
+    tracks: [all]
+    stem: "Un étudiant compte 200 déclarations d'un effet indésirable dans la base nationale pour un médicament pris par deux millions de personnes. Il conclut que l'effet touche 1 patient sur 10 000. Quelle est la faille de ce raisonnement ?"
+    options:
+      - { text: "Aucune : la base nationale recense tous les cas" }
+      - { text: "Tous les cas ne sont pas déclarés : on ne peut pas calculer une fréquence à partir de la base", correct: true }
+      - { text: "La base ne contient que les effets graves" }
+      - { text: "La base ne contient que les déclarations des médecins" }
+    explanation: "Les professionnels de santé ne déclarent pas tout : c'est la sous-notification. Une base de pharmacovigilance ne contient que des cas, et elle n'est pas exhaustive ; on ne peut pas y calculer la fréquence d'un effet. Il faut pour cela une étude de pharmaco-épidémiologie."
+    sources: [cnpm-pharmacoepidemiologie]
+
+  - id: q-mesures
+    type: qrm
+    tracks: [all]
+    stem: "Un risque nouveau est confirmé pour un médicament. Parmi ces mesures, lesquelles l'ANSM peut-elle prendre ou demander, d'après les bonnes pratiques de pharmacovigilance ?"
+    options:
+      - { text: "La modification du RCP et de la notice", correct: true }
+      - { text: "La modification des conditions de prescription et de délivrance", correct: true }
+      - { text: "La suspension ou le retrait de l'AMM", correct: true }
+      - { text: "La modification de l'imputabilité des cas déjà déclarés" }
+      - { text: "La mise en place de mesures additionnelles de réduction des risques", correct: true }
+    explanation: "Le directeur général de l'ANSM peut demander la modification de l'AMM, notamment du RCP et de la notice, du conditionnement, de l'étiquetage et des conditions de prescription et de délivrance, ou la mise en place de mesures additionnelles de réduction des risques. Il peut suspendre ou retirer l'AMM. L'imputabilité, elle, est une analyse de chaque cas, faite par le CRPV."
+    sources: [ansm-bppv]
+
+  - id: q-obligation
+    type: qrm
+    tracks: [all]
+    stem: "Quels professionnels toutes les sources de cette leçon citent-elles comme ayant l'obligation de déclarer tout effet indésirable dont ils ont connaissance ?"
+    options:
+      - { text: "Le médecin", correct: true }
+      - { text: "Le kinésithérapeute" }
+      - { text: "Le pharmacien", correct: true }
+      - { text: "La sage-femme", correct: true }
+      - { text: "Le chirurgien-dentiste", correct: true }
+      - { text: "L'orthophoniste" }
+    explanation: "Toutes les sources citent le médecin, le chirurgien-dentiste, le pharmacien et la sage-femme. La page de l'ANSM pour les professionnels, mise à jour le 23 juin 2026, y ajoute les infirmiers. Les autres professionnels de santé, comme le kinésithérapeute ou l'orthophoniste, peuvent déclarer et y sont encouragés."
+    sources: [ansm-bppv, ansm-declarer-pro]
+
+  - id: q-autre-professionnel
+    type: qru
+    tracks: [all]
+    stem: "Un kinésithérapeute suit M. B., qui se plaint de vertiges depuis le début d'un nouveau médicament. Le kinésithérapeute peut-il déclarer cet effet indésirable ?"
+    options:
+      - { text: "Non : seul le médecin qui a prescrit le médicament peut déclarer" }
+      - { text: "Oui : il peut le signaler, sans y être obligé", correct: true }
+      - { text: "Oui, et il risque une amende s'il ne le fait pas" }
+      - { text: "Non : il doit attendre que le lien avec le médicament soit prouvé" }
+    explanation: "Tout professionnel de santé qui a connaissance d'un effet indésirable peut le signaler, et il y est encouragé. L'amende concerne les professions qui ont l'obligation de déclarer. Il n'est pas nécessaire que le lien soit prouvé : la déclaration porte sur un effet suspecté."
+    sources: [ansm-declarer-pro, ansm-bppv]
+
+  - id: q-quoi
+    type: qru
+    tracks: [all]
+    stem: "Un médecin constate chez une patiente un effet indésirable sans gravité, déjà mentionné dans le RCP du médicament. Que prévoient les bonnes pratiques de pharmacovigilance ?"
+    options:
+      - { text: "Rien : seuls les effets graves se déclarent" }
+      - { text: "Rien : un effet mentionné dans le RCP est déjà connu" }
+      - { text: "Une déclaration seulement si la patiente le demande" }
+      - { text: "Une déclaration : elle porte sur tout effet indésirable suspecté, grave ou non, mentionné ou non dans le RCP", correct: true }
+    explanation: "Fait l'objet d'une déclaration tout effet indésirable suspecté d'être lié à un médicament, qu'il soit grave ou non, mentionné ou non dans le RCP et la notice."
+    sources: [ansm-bppv]
+
+  - id: q-doute
+    type: qru
+    tracks: [all]
+    stem: "Une infirmière remarque qu'un patient a des hallucinations depuis deux jours. Il a commencé un nouveau médicament il y a trois jours, mais il a aussi de la fièvre. Elle hésite à déclarer, car elle n'est pas sûre que le médicament soit en cause. Que disent les sources ?"
+    options:
+      - { text: "Elle doit attendre que la fièvre soit expliquée" }
+      - { text: "Elle peut déclarer : un doute suffit, et c'est le CRPV qui évalue l'imputabilité", correct: true }
+      - { text: "Elle ne peut déclarer que si le médecin confirme le lien" }
+      - { text: "Elle ne déclare que si l'effet figure dans le RCP" }
+    explanation: "La déclaration porte sur un effet suspecté : elle peut être faite dès que l'on se pose la question du rôle d'un produit de santé. Le CRPV analyse ensuite le cas et détermine l'imputabilité. Mentionner la fièvre dans la déclaration l'aidera : les autres causes possibles font partie des critères."
+    sources: [ansm-declarer, ansm-vigilances, ansm-bppv, cnpm-imputabilite]
+
+  - id: q-a-qui
+    type: qru
+    tracks: [all]
+    stem: "Une sage-femme déclare un effet indésirable d'un médicament sur le portail signalement.social-sante.gouv.fr. À qui la déclaration est-elle transmise ?"
+    options:
+      - { text: "Au laboratoire qui commercialise le médicament" }
+      - { text: "Directement à l'Organisation mondiale de la santé" }
+      - { text: "Au centre régional de pharmacovigilance dont elle dépend", correct: true }
+      - { text: "À l'Ordre des sages-femmes" }
+    explanation: "Les déclarations faites sur le portail sont transmises automatiquement au CRPV du territoire dont dépend le professionnel de santé."
+    sources: [ansm-bppv]
+
+  - id: q-quatre-elements
+    type: qrm
+    tracks: [all]
+    stem: "Quels éléments une déclaration d'effet indésirable doit-elle comporter au minimum pour être valide ?"
+    options:
+      - { text: "Un déclarant identifiable", correct: true }
+      - { text: "Le numéro de lot du médicament" }
+      - { text: "Un patient identifiable", correct: true }
+      - { text: "Un ou plusieurs médicaments suspectés", correct: true }
+      - { text: "La nature de l'effet indésirable", correct: true }
+      - { text: "Le résultat d'un bilan allergologique" }
+    explanation: "Quatre éléments sont indispensables : un déclarant identifiable, un patient identifiable, un ou plusieurs médicaments suspectés, et la nature de l'effet. Le numéro de lot est utile, surtout pour un médicament biologique, mais il n'est demandé que s'il est disponible."
+    sources: [ansm-bppv]
+
+  - id: q-declaration-utile
+    type: qru
+    tracks: [all]
+    stem: "Une déclaration indique : « Mme C., 62 ans, éruption sous médicament X ». Elle est valide. Quelle information manquante gênera le plus le CRPV pour évaluer la chronologie ?"
+    options:
+      - { text: "Le poids et la taille de la patiente" }
+      - { text: "Les dates de début du médicament et de l'éruption, et ce qui s'est passé à l'arrêt", correct: true }
+      - { text: "Le nom complet de la patiente" }
+      - { text: "Le numéro de lot du médicament" }
+    explanation: "Les critères chronologiques sont le délai d'apparition de l'effet, son évolution, et sa réapparition si le médicament est redonné. Il importe donc d'indiquer la date de survenue de l'effet, son évolution et la chronologie des prises. Le nom complet n'est pas demandé : les trois premières lettres du nom et la première du prénom suffisent. Le poids et la taille importent surtout chez l'enfant, et le numéro de lot surtout pour un médicament biologique."
+    sources: [ansm-bppv, cnpm-imputabilite]
+
+  - id: q-imputabilite-definition
+    type: qru
+    tracks: [all]
+    stem: "Qu'estime l'imputabilité ?"
+    options:
+      - { text: "La fréquence d'un effet indésirable dans la population" }
+      - { text: "La dangerosité d'un médicament dans l'absolu" }
+      - { text: "La probabilité d'un lien entre la prise d'un médicament et un effet indésirable, pour un cas donné", correct: true }
+      - { text: "La gravité d'un effet indésirable" }
+    explanation: "L'imputabilité est l'estimation de la probabilité de relation entre la prise d'un médicament et la survenue d'un effet indésirable. C'est une analyse individuelle : elle ne mesure ni la dangerosité du médicament dans l'absolu, ni l'importance du risque dans une population."
+    sources: [ansm-bppv]
+
+  - id: q-imputabilite-chrono
+    type: qrm
+    tracks: [all]
+    stem: "Dans la méthode française d'imputabilité, quels critères sont chronologiques ?"
+    options:
+      - { text: "Le délai d'apparition de l'effet", correct: true }
+      - { text: "L'existence d'une autre cause, non médicamenteuse" }
+      - { text: "L'évolution de l'effet", correct: true }
+      - { text: "La réapparition de l'effet si le médicament est redonné", correct: true }
+      - { text: "Le fait que l'effet soit déjà décrit dans le RCP" }
+    explanation: "Les critères chronologiques sont le délai d'apparition, l'évolution de l'effet et sa réapparition en cas de réadministration. La recherche d'une autre cause est un critère sémiologique ; ce qui est déjà décrit relève des critères bibliographiques."
+    sources: [cnpm-imputabilite]
+
+  - id: q-imputabilite-cas
+    type: qrm
+    tracks: [all]
+    stem: "M. D. a des tremblements deux jours après le début d'un médicament. Le médicament est arrêté et les tremblements disparaissent en trois jours. Aucune autre cause n'est trouvée, et cet effet est décrit dans le RCP. Quels éléments de ce cas vont dans le sens d'un rôle du médicament ?"
+    options:
+      - { text: "La disparition des tremblements à l'arrêt : critère chronologique", correct: true }
+      - { text: "L'absence d'autre cause : critère sémiologique", correct: true }
+      - { text: "L'effet déjà décrit dans le RCP : critère bibliographique", correct: true }
+      - { text: "Le fait que M. D. n'ait pas repris le médicament" }
+      - { text: "Le fait que l'effet ne soit pas grave" }
+    explanation: "L'évolution à l'arrêt est un critère chronologique, l'absence d'autre cause un critère sémiologique, et la description dans le RCP un critère bibliographique. Ne pas avoir redonné le médicament n'apporte pas d'argument : c'est sa réapparition à la reprise qui en serait un. La gravité ne fait pas partie des critères d'imputabilité."
+    sources: [cnpm-imputabilite]
+
+  - id: q-imputabilite-conclusion
+    type: qru
+    tracks: [all]
+    stem: "Pour un cas, le CRPV conclut à une imputabilité intrinsèque « vraisemblable ». Que peut-on en déduire ?"
+    options:
+      - { text: "Que le médicament doit être retiré du marché" }
+      - { text: "Que cet effet est fréquent chez les patients traités" }
+      - { text: "Que, chez ce patient, le rôle du médicament est vraisemblable ; cela aide à décider d'arrêter ou de poursuivre le traitement", correct: true }
+      - { text: "Que l'effet était déjà connu et publié" }
+    explanation: "L'imputabilité est une analyse individuelle : elle ne mesure pas le risque dans une population et ne dit pas si le médicament est dangereux dans l'absolu. Elle aide à la décision médicale pour le patient. Ce qui est déjà publié relève de l'imputabilité extrinsèque, et non de l'intrinsèque."
+    sources: [ansm-bppv, cnpm-imputabilite]
+
+  - id: q-triangle
+    type: qru
+    tracks: [all]
+    stem: "Mme V. lit sur la notice de son nouveau médicament un triangle noir inversé et la phrase « Ce médicament fait l'objet d'une surveillance supplémentaire. » Elle s'inquiète et veut l'arrêter. Que lui expliquer ?"
+    options:
+      - { text: "Ce médicament est plus dangereux que les autres : mieux vaut l'arrêter" }
+      - { text: "Ce médicament va être retiré du marché" }
+      - { text: "Ce médicament a déjà provoqué des effets graves chez d'autres patients" }
+      - { text: "Ce médicament est surveillé plus étroitement, souvent parce qu'il est nouveau ; ce n'est pas une raison de l'arrêter", correct: true }
+    explanation: "Les médicaments marqués du triangle noir sont surveillés plus étroitement que les autres, en général parce que l'on dispose de moins d'informations à leur sujet, par exemple parce qu'ils sont nouveaux. Cela ne signifie pas que le médicament présente des risques, et il ne faut pas interrompre un traitement pour cette raison."
+    sources: [ansm-surveillance-renforcee, ansm-liste-surveillance]
+
+  - id: q-ide-declarer
+    type: qru
+    tracks: [infirmier]
+    stem: "Dans un service, un infirmier constate une éruption chez un patient une heure après une perfusion d'antibiotique. D'après la page de l'ANSM pour les professionnels, mise à jour en juin 2026, quelle est sa position ?"
+    options:
+      - { text: "Il n'a pas le droit de déclarer : seul un médecin le peut" }
+      - { text: "Il fait partie des professionnels que cette page dit tenus de signaler tout effet indésirable suspecté", correct: true }
+      - { text: "Il ne peut déclarer qu'avec l'accord écrit du cadre de santé" }
+      - { text: "Il ne déclare que si l'effet est grave" }
+    explanation: "La page de l'ANSM pour les professionnels cite les infirmiers, avec les médecins, chirurgiens-dentistes, sages-femmes et pharmaciens, parmi ceux qui doivent signaler tout effet indésirable suspecté d'être dû à un médicament. Les bonnes pratiques de 2022 ne citent que les quatre autres professions, et encouragent tout autre professionnel de santé à déclarer."
+    sources: [ansm-declarer-pro, ansm-bppv]
+
+  - id: q-mai-grossesse
+    type: qru
+    tracks: [maieutique]
+    stem: "Une sage-femme apprend qu'une patiente a pris un médicament pendant sa grossesse. Aucun effet indésirable n'est constaté. Que prévoient les bonnes pratiques de pharmacovigilance ?"
+    options:
+      - { text: "Rien : sans effet indésirable, la pharmacovigilance n'est pas concernée" }
+      - { text: "Les professionnels sont encouragés à déclarer cette exposition au CRPV", correct: true }
+      - { text: "La déclaration n'est possible qu'après la naissance" }
+      - { text: "Seule la patiente peut déclarer cette exposition" }
+    explanation: "Les professionnels de santé sont encouragés à déclarer au CRPV toute exposition à un médicament pendant la grossesse ou l'allaitement, même sans effet indésirable. Les CRPV suivent ces déclarations pour connaître l'issue de la grossesse."
+    sources: [ansm-bppv]
+
+  - id: q-pha-defaut-qualite
+    type: qru
+    tracks: [pharmacie]
+    stem: "Un patient rapporte à son pharmacien une boîte dont les comprimés ont un aspect anormal. Il n'en a pris aucun. Sur le portail de signalement, que fait le pharmacien ?"
+    options:
+      - { text: "Il déclare un effet indésirable grave" }
+      - { text: "Il ne déclare rien, puisque le patient n'a pas pris le médicament" }
+      - { text: "Il déclare une erreur médicamenteuse interceptée" }
+      - { text: "Il coche la case « défaut qualité d'un médicament » ; le signalement est transmis à l'ANSM", correct: true }
+    explanation: "Un défaut de qualité sans effet indésirable se signale sur le portail en cochant la case « défaut qualité d'un médicament » : le signalement est transmis à l'ANSM. Le patient qui constate un tel défaut est invité à se rapprocher d'un professionnel de santé, par exemple son pharmacien."
+    sources: [ansm-declarer-pro, ansm-declarer-patient]
+
+  - id: q-med-intrinseque
+    type: qru
+    tracks: [medecine]
+    stem: "Dans la méthode française d'imputabilité, quels scores se combinent pour donner l'imputabilité intrinsèque ?"
+    options:
+      - { text: "Le score bibliographique et le score de gravité" }
+      - { text: "Le score chronologique et le score bibliographique" }
+      - { text: "Le score chronologique et le score sémiologique", correct: true }
+      - { text: "Le score sémiologique et le score bibliographique" }
+    explanation: "L'imputabilité intrinsèque combine le score chronologique et le score sémiologique, qui portent sur le cas lui-même. Le score bibliographique donne l'imputabilité extrinsèque : ce qui est déjà connu de l'effet."
+    sources: [cnpm-imputabilite]
+
+  - id: q-med-cotation
+    type: qru
+    tracks: [medecine]
+    stem: "Dans l'exemple du Collège (méthode française, version de 1985), la chronologie est cotée 2 (plausible) et la sémiologie 3 (vraisemblable). Quelle imputabilité intrinsèque en résulte ?"
+    options:
+      - { text: "I1, douteuse" }
+      - { text: "I2, plausible" }
+      - { text: "I3, vraisemblable", correct: true }
+      - { text: "I4, très vraisemblable" }
+    explanation: "Dans l'exemple du Collège, un score chronologique de 2 et un score sémiologique de 3 donnent une imputabilité intrinsèque vraisemblable (I3). Les cinq niveaux sont I0 paraissant exclue, I1 douteuse, I2 plausible, I3 vraisemblable, I4 très vraisemblable."
+    sources: [cnpm-imputabilite]
+
+  - id: q-odo-declarer
+    type: qru
+    tracks: [odontologie]
+    stem: "Un chirurgien-dentiste libéral constate, chez un patient qu'il soigne, des ulcérations de la bouche apparues depuis le début d'un médicament prescrit par un autre médecin. Est-il concerné par la déclaration ?"
+    options:
+      - { text: "Non : il n'a pas prescrit ce médicament" }
+      - { text: "Non : l'obligation ne vaut qu'à l'hôpital" }
+      - { text: "Oui : il a l'obligation de déclarer tout effet indésirable dont il a connaissance, quel que soit son mode d'exercice", correct: true }
+      - { text: "Oui, mais seulement si le médecin prescripteur refuse de le faire" }
+    explanation: "Tout chirurgien-dentiste, quel que soit son mode ou son secteur d'exercice, déclare immédiatement au CRPV tout effet indésirable dont il a connaissance. L'obligation ne dépend ni du lieu d'exercice, ni de l'auteur de la prescription."
+    sources: [ansm-bppv]

@@ -1,0 +1,329 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-evenement
+    type: qru
+    tracks: [all]
+    stem: "M. D., 70 ans, fait un malaise une semaine après le début d'un nouveau médicament. Son médecin note « malaise, cause à rechercher ». Quelle phrase ferait passer ce malaise de l'événement indésirable à l'effet indésirable ?"
+    options:
+      - { text: "Le malaise a conduit M. D. à l'hôpital" }
+      - { text: "Le médecin suspecte que le nouveau médicament en est la cause", correct: true }
+      - { text: "Le malaise figure dans la notice d'un autre médicament" }
+      - { text: "M. D. a pris son médicament à la dose prescrite" }
+    explanation: "Un événement indésirable est une manifestation nocive survenue chez une personne traitée, sans préjuger d'un lien avec le médicament. On parle d'effet indésirable dès que l'on suspecte le médicament. L'hospitalisation renseigne sur la gravité, pas sur le lien."
+    sources: [ansm-bppv, cnpm-effets-indesirables]
+
+  - id: q-ei-champ
+    type: qru
+    tracks: [all]
+    stem: "Une réaction nocive survient après un surdosage ou après une erreur médicamenteuse, et l'on suspecte le médicament. Répond-elle à la définition de l'effet indésirable ?"
+    options:
+      - { text: "Non : la définition ne vaut que pour un usage conforme à l'autorisation" }
+      - { text: "Oui pour le surdosage, non pour l'erreur" }
+      - { text: "Non : dans ces deux cas, on parle d'événement indésirable" }
+      - { text: "Oui : la définition couvre l'usage conforme et l'usage non conforme à l'autorisation", correct: true }
+    explanation: "L'effet indésirable est une réaction nocive et non voulue suspectée d'être due à un médicament, que l'usage soit conforme ou non à l'autorisation : surdosage, mésusage, abus, erreur médicamenteuse, interaction, prise pendant la grossesse ou l'allaitement, exposition professionnelle."
+    sources: [ansm-bppv]
+
+  - id: q-grave-hospitalisation
+    type: qru
+    tracks: [all]
+    stem: "Mme R., 58 ans, est hospitalisée deux jours pour un saignement que l'on suspecte d'être dû à son médicament. Elle sort guérie, sans séquelle. Cet effet indésirable est-il grave au sens de la pharmacovigilance ?"
+    options:
+      - { text: "Non : elle a guéri sans séquelle" }
+      - { text: "Non : seul un décès ou une mise en jeu de la vie rend un effet grave" }
+      - { text: "Oui : il a provoqué une hospitalisation", correct: true }
+      - { text: "On ne peut le dire qu'après avoir vérifié s'il figure dans le RCP" }
+    explanation: "Un effet indésirable qui provoque ou prolonge une hospitalisation est grave. Les autres critères sont le décès, la mise en danger de la vie, une invalidité ou une incapacité importante ou durable, et une anomalie ou une malformation congénitale. Figurer ou non dans le RCP définit le caractère attendu, pas la gravité."
+    sources: [ansm-bppv]
+
+  - id: q-grave-criteres
+    type: qrm
+    tracks: [all]
+    stem: "Parmi ces situations, lesquelles sont des critères de gravité d'un effet indésirable ?"
+    options:
+      - { text: "Le décès", correct: true }
+      - { text: "La prolongation d'une hospitalisation", correct: true }
+      - { text: "L'absence de l'effet dans le RCP" }
+      - { text: "Une malformation congénitale", correct: true }
+      - { text: "Une invalidité ou une incapacité importante ou durable", correct: true }
+      - { text: "La survenue chez un enfant" }
+    explanation: "Est grave l'effet qui entraîne le décès, met la vie en danger, entraîne une invalidité ou une incapacité importante ou durable, provoque ou prolonge une hospitalisation, ou se manifeste par une anomalie ou une malformation congénitale. Un professionnel de santé peut aussi juger grave un autre effet. Un effet absent du RCP est inattendu, ce qui est une autre notion."
+    sources: [ansm-bppv]
+
+  - id: q-severite
+    type: qru
+    tracks: [all]
+    stem: "Mme C. a des maux de tête très intenses pendant quatre jours sous un nouveau médicament. Elle ne peut ni travailler ni conduire. Elle reste chez elle et guérit sans séquelle à l'arrêt. Comment qualifier cet effet indésirable ?"
+    options:
+      - { text: "Grave et sévère" }
+      - { text: "Grave, mais peu sévère" }
+      - { text: "Sévère, mais non grave", correct: true }
+      - { text: "Ni grave ni sévère" }
+    explanation: "La sévérité traduit l'intensité de l'effet et son retentissement sur la personne : ils sont ici importants. La gravité se lit sur une liste de critères (décès, vie en danger, invalidité ou incapacité importante ou durable, hospitalisation, malformation congénitale) : aucun n'est rempli."
+    sources: [ansm-bppv]
+
+  - id: q-grave-peu-severe
+    type: qru
+    tracks: [all]
+    stem: "M. E., déjà hospitalisé, a une petite éruption sans gêne sous un antibiotique. Par prudence, sa sortie est repoussée de deux jours pour le surveiller. Comment qualifier cet effet indésirable ?"
+    options:
+      - { text: "Non grave : l'éruption est peu intense" }
+      - { text: "Grave : il a prolongé l'hospitalisation, même s'il est peu sévère", correct: true }
+      - { text: "Non grave : il n'a pas provoqué l'hospitalisation, il l'a seulement prolongée" }
+      - { text: "On ne peut pas le dire sans avoir lu le RCP" }
+    explanation: "Prolonger une hospitalisation est un critère de gravité. La sévérité, elle, décrit l'intensité et le retentissement : ici, ils sont faibles. Un effet peut donc être grave sans être sévère."
+    sources: [ansm-bppv]
+
+  - id: q-attendu-inattendu
+    type: qru
+    tracks: [all]
+    stem: "Le RCP d'un médicament fictif mentionne des éruptions cutanées peu étendues, qui guérissent à l'arrêt. Mme F. fait sous ce médicament une éruption de tout le corps, avec des décollements de la peau, qui la conduit en réanimation. Cet effet est-il attendu ?"
+    options:
+      - { text: "Oui : le mot « éruption » figure dans le RCP" }
+      - { text: "Non : sa sévérité ne correspond pas à ce que décrit le RCP", correct: true }
+      - { text: "Oui : tout effet cutané d'un médicament est attendu" }
+      - { text: "On ne peut pas le dire avant le bilan allergologique" }
+    explanation: "Un effet indésirable inattendu est un effet dont la nature, la sévérité ou l'évolution ne correspondent pas aux informations du RCP. Ici la nature (une éruption) est décrite, mais pas cette sévérité : l'effet est inattendu. Il est aussi grave, ce qui est une autre question."
+    sources: [ansm-bppv]
+
+  - id: q-type-b
+    type: qru
+    tracks: [all]
+    stem: "Un médicament est commercialisé depuis deux ans. On découvre un effet indésirable très rare, sans lien avec ses propriétés pharmacologiques connues, que les essais cliniques n'avaient pas montré. De quel type d'effet s'agit-il ?"
+    options:
+      - { text: "Type B", correct: true }
+      - { text: "Type A" }
+      - { text: "Toxicité cumulative" }
+      - { text: "Effet attendu" }
+    explanation: "Un effet de type B est a priori sans lien avec une propriété pharmacologique connue du médicament. Il est rare, voire exceptionnel, et n'a pratiquement aucune chance de survenir pendant les essais cliniques."
+    sources: [cnpm-effets-indesirables]
+
+  - id: q-type-a
+    type: qrm
+    tracks: [all]
+    stem: "Quelles propositions décrivent un effet indésirable de type A ?"
+    options:
+      - { text: "Il est a priori lié à une propriété pharmacologique connue du médicament", correct: true }
+      - { text: "Il est rare, voire exceptionnel" }
+      - { text: "Il est assez fréquent", correct: true }
+      - { text: "Il est généralement connu dès les essais cliniques", correct: true }
+      - { text: "Il n'est pas pris en compte lors de l'AMM" }
+      - { text: "Il est le plus souvent non grave", correct: true }
+    explanation: "L'effet de type A est lié à une propriété pharmacologique connue, assez fréquent, généralement connu dès les essais cliniques, donc avant l'AMM, et le plus souvent non grave. Être rare et échapper à l'AMM sont des caractères du type B."
+    sources: [cnpm-effets-indesirables]
+
+  - id: q-classer-a-b
+    type: qru
+    tracks: [all]
+    stem: "M. G. prend une benzodiazépine pour dormir. Le lendemain, il ne se souvient plus d'une conversation tenue juste après la prise. Cet effet est connu et assez fréquent avec cette famille. Comment le classer ?"
+    options:
+      - { text: "Type A : il est lié à une propriété pharmacologique connue", correct: true }
+      - { text: "Type B : il touche la mémoire, et non le sommeil" }
+      - { text: "Type B : il pose un problème de santé publique" }
+      - { text: "Ni A ni B : ce classement ne vaut que pour les effets graves" }
+    explanation: "L'amnésie sous benzodiazépines est l'un des exemples de type A donnés par le Collège : un effet lié à une propriété pharmacologique connue, assez fréquent. Le type ne dépend ni de l'organe touché ni de la gravité."
+    sources: [cnpm-effets-indesirables]
+
+  - id: q-accumulation
+    type: qru
+    tracks: [all]
+    stem: "Mme T., 84 ans, a des reins qui fonctionnent mal. Son médicament lui est donné à un rythme trop rapide par rapport à la vitesse à laquelle elle l'élimine, et elle présente un tableau proche d'une intoxication aiguë. Quel est le mécanisme ?"
+    options:
+      - { text: "Une toxicité cumulative" }
+      - { text: "Une thésaurismose" }
+      - { text: "Une toxicité par accumulation", correct: true }
+      - { text: "Une anaphylaxie" }
+    explanation: "La toxicité par accumulation vient d'un rythme d'administration trop rapide par rapport à la vitesse d'élimination, notamment chez l'insuffisant rénal et la personne âgée. La toxicité cumulative dépend, elle, de la dose totale reçue depuis le début."
+    sources: [cnpm-effets-indesirables]
+
+  - id: q-cumulative
+    type: qru
+    tracks: [all]
+    stem: "M. H. a reçu plusieurs cures d'un anticancéreux, espacées comme prévu. L'équipe additionne les doses de toutes les cures et constate que le total approche d'un seuil à ne pas dépasser. Quel mécanisme de toxicité cherche-t-elle à éviter ?"
+    options:
+      - { text: "Une toxicité par accumulation" }
+      - { text: "Une toxicité cumulative", correct: true }
+      - { text: "Une interaction médicamenteuse" }
+      - { text: "Un effet anaphylactoïde" }
+    explanation: "Dans la toxicité cumulative, l'effet apparaît à partir d'une dose seuil qui est la dose totale reçue : c'est le cas de certains anticancéreux. Dans la toxicité par accumulation, c'est le rythme des prises, trop rapide pour l'élimination, qui est en cause."
+    sources: [cnpm-effets-indesirables]
+
+  - id: q-interaction
+    type: qru
+    tracks: [all]
+    stem: "Mme I. prend un anticoagulant oral depuis un an, sans problème. Elle y ajoute un anti-inflammatoire non stéroïdien pour une douleur, et fait un saignement digestif. Quel mécanisme le Collège décrit-il pour cette association ?"
+    options:
+      - { text: "Une thésaurismose" }
+      - { text: "Une toxicité cumulative" }
+      - { text: "Une interaction médicamenteuse", correct: true }
+      - { text: "Une anaphylaxie" }
+    explanation: "Une interaction est la modification de l'action d'un médicament par un autre ; elle peut provoquer ou augmenter des effets indésirables. L'association d'un anticoagulant oral et d'un anti-inflammatoire non stéroïdien expose à un risque accru d'hémorragie digestive."
+    sources: [ansm-bppv, cnpm-interactions]
+
+  - id: q-sensibilisation
+    type: qroc
+    tracks: [all]
+    stem: "Comment appelle-t-on la période, sans accident, pendant laquelle l'organisme fabrique des IgE dirigées contre un médicament ?"
+    answer: "sensibilisation"
+    explanation: "Pendant la période de sensibilisation, l'organisme fabrique des IgE dirigées contre le médicament. L'accident allergique survient ensuite, pendant le même traitement ou à la reprise du médicament."
+    sources: [cnpm-effets-indesirables]
+
+  - id: q-anaphylaxie-delai
+    type: qru
+    tracks: [all]
+    stem: "Un médicament est injecté par voie intraveineuse à un patient déjà sensibilisé. Si un accident anaphylactique survient, dans quel délai après l'injection apparaît-il ?"
+    options:
+      - { text: "Une dizaine de jours après l'injection" }
+      - { text: "Environ six semaines après l'injection" }
+      - { text: "Entre 24 et 48 heures après l'injection" }
+      - { text: "À la fin de l'injection ou dans les minutes qui suivent", correct: true }
+    explanation: "Le délai est très court : à la fin de l'injection ou dans les minutes qui suivent pour la voie intraveineuse. Une dizaine de jours est la durée de traitement après laquelle l'accident survient en général lors d'un premier traitement ; six semaines est le délai du bilan allergologique."
+    sources: [cnpm-effets-indesirables]
+
+  - id: q-deux-delais
+    type: qru
+    tracks: [all]
+    stem: "Mme J. prend un antibiotique pour la première fois de sa vie. Au dixième jour, vingt minutes après son comprimé du matin, elle fait une urticaire généralisée. Que représentent les « dix jours » ?"
+    options:
+      - { text: "Le délai habituel entre une prise et l'accident" }
+      - { text: "La durée de traitement après laquelle l'accident survient en général, le temps de se sensibiliser", correct: true }
+      - { text: "Le délai à respecter avant le bilan allergologique" }
+      - { text: "La preuve que le médicament n'est pas en cause" }
+    explanation: "Lors d'un premier traitement, l'accident allergique survient après une certaine durée, en général une dizaine de jours. Les vingt minutes, elles, sont le délai entre la prise et les signes, qui est très court. Le bilan allergologique se fait environ six semaines après l'accident."
+    sources: [cnpm-effets-indesirables]
+
+  - id: q-anaphylaxie-apres
+    type: qrm
+    tracks: [all]
+    stem: "M. K. a fait un choc anaphylactique après la prise d'un médicament. Quelles propositions sont exactes pour la suite ?"
+    options:
+      - { text: "Un bilan allergologique est fait à distance, environ six semaines après", correct: true }
+      - { text: "Le médicament pourra être repris à dose plus faible" }
+      - { text: "Si l'anaphylaxie est confirmée, le médicament ne doit jamais être represcrit", correct: true }
+      - { text: "Si le médicament est exceptionnellement indispensable, il est réintroduit à l'hôpital sous surveillance", correct: true }
+      - { text: "Le bilan allergologique se fait le jour même de l'accident" }
+    explanation: "Le bilan allergologique se fait à distance de l'accident, environ six semaines après. S'il s'agit d'une anaphylaxie, le médicament ne doit jamais être represcrit, car un nouvel accident peut être mortel. Dans les cas exceptionnels où il est indispensable, la réintroduction se fait à l'hôpital, sous surveillance."
+    sources: [cnpm-effets-indesirables]
+
+  - id: q-anaphylaxie-conduite
+    type: qrm
+    tracks: [all]
+    stem: "Un patient vient de recevoir le traitement d'urgence d'une anaphylaxie, et ses signes ont disparu. D'après la HAS, que faut-il faire ensuite ?"
+    options:
+      - { text: "Le garder sous surveillance médicale au moins six heures", correct: true }
+      - { text: "Le laisser repartir dès la disparition des signes" }
+      - { text: "Noter les symptômes, l'heure de leur début et les circonstances", correct: true }
+      - { text: "Lui prescrire une seringue auto-injectable d'adrénaline et lui apprendre à s'en servir", correct: true }
+      - { text: "L'adresser à une consultation d'allergologie", correct: true }
+    explanation: "La HAS demande une surveillance médicale d'au moins six heures, car la réaction peut reprendre en deux temps. Elle demande aussi de noter les symptômes, leur heure de début et les circonstances, d'adresser tous les patients en allergologie, et de prescrire une seringue auto-injectable d'adrénaline en enseignant son utilisation."
+    sources: [has-anaphylaxie]
+
+  - id: q-allergie-croisee
+    type: qru
+    tracks: [all]
+    stem: "M. L. a fait une réaction allergique à une pénicilline il y a cinq ans. On envisage de lui prescrire une céphalosporine. Que dit le Collège de cette situation ?"
+    options:
+      - { text: "Aucun risque : ce sont deux familles sans rapport" }
+      - { text: "Des réactions allergiques croisées existent entre pénicillines et céphalosporines : cet antécédent est à connaître", correct: true }
+      - { text: "L'allergie a disparu : cinq ans se sont écoulés" }
+      - { text: "Le risque ne concerne que la voie intraveineuse" }
+    explanation: "Les pénicillines et les céphalosporines appartiennent à la même famille, les bêta-lactamines. Les réactions allergiques y sont un effet de classe, et le Collège chiffre à 3 % les réactions croisées entre pénicillines et céphalosporines. Il est donc important de connaître les antécédents d'allergie à une bêta-lactamine."
+    sources: [cnpm-betalactamines]
+
+  - id: q-essais
+    type: qrm
+    tracks: [all]
+    stem: "D'après le Collège de pharmacologie, quelles sont des limites des essais cliniques pour connaître les risques d'un médicament ?"
+    options:
+      - { text: "Ils incluent un nombre limité de personnes", correct: true }
+      - { text: "La sécurité est leur objectif principal, au détriment de l'efficacité" }
+      - { text: "Ils n'incluent généralement pas les enfants ni les femmes enceintes", correct: true }
+      - { text: "Ils retiennent des personnes très différentes les unes des autres" }
+      - { text: "Leurs conditions sont éloignées de la vie réelle", correct: true }
+    explanation: "L'objectif principal des essais est l'efficacité ; la sécurité n'est qu'un objectif secondaire. Ils incluent un nombre limité de personnes, aussi semblables que possible, excluent généralement des populations particulières, ont une durée limitée et se déroulent dans des conditions éloignées de la vie réelle."
+    sources: [cnpm-pharmacovigilance]
+
+  - id: q-essais-rare
+    type: qru
+    tracks: [all]
+    stem: "Un médicament obtient son AMM après des essais qui ont inclus quelques centaines de patients, sans effet indésirable grave. Un an plus tard, un effet grave est décrit chez environ 1 patient sur 10 000. Quelle lecture est juste ?"
+    options:
+      - { text: "Les essais ont été mal conduits : ils auraient dû le voir" }
+      - { text: "Cet effet ne peut pas être dû au médicament, puisque les essais ne l'ont pas montré" }
+      - { text: "La détection des effets rares est limitée dans les essais : c'est l'utilisation large qui les révèle", correct: true }
+      - { text: "Les essais doivent être refaits avant toute poursuite de la commercialisation" }
+    explanation: "Un essai de phase III inclut plusieurs centaines de personnes, et la détection des effets rares, moins de 1 cas sur 1 000 ou sur 10 000, y est limitée. Un effet de type B n'a pratiquement aucune chance de survenir pendant les essais. C'est pourquoi la surveillance continue après la commercialisation."
+    sources: [cnpm-essais, cnpm-effets-indesirables, ansm-vigilances]
+
+  - id: q-med-statine
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "M. M. prend une statine. On lui ajoute un fibrate. Quel effet indésirable cette association rend-elle plus probable, selon le Collège ?"
+    options:
+      - { text: "Une hypotension orthostatique" }
+      - { text: "Une atteinte musculaire", correct: true }
+      - { text: "Une coloration des dents" }
+      - { text: "Une tendinopathie" }
+    explanation: "L'association d'une statine et d'un fibrate augmente le risque de toxicité musculaire. Le Collège recommande de demander aux patients sous statine de signaler toute douleur musculaire inexpliquée, crampe ou faiblesse musculaire."
+    sources: [cnpm-interactions, cnpm-statines]
+
+  - id: q-ide-anaphylaxie
+    type: qru
+    tracks: [infirmier]
+    stem: "Une infirmière termine l'injection intraveineuse d'un antibiotique que le patient a déjà reçu l'an dernier. Sa collègue lui dit qu'un accident anaphylactique, s'il devait arriver, n'apparaîtrait que le lendemain. Que répondre ?"
+    options:
+      - { text: "C'est exact : l'anaphylaxie est toujours retardée de 24 heures" }
+      - { text: "Par voie intraveineuse, l'accident survient à la fin de l'injection ou dans les minutes qui suivent", correct: true }
+      - { text: "Un accident n'est possible qu'après six semaines" }
+      - { text: "L'accident ne survient qu'après une dizaine de jours de traitement" }
+    explanation: "Le délai de l'accident anaphylactique est très court : à la fin de l'injection ou dans les minutes qui suivent pour la voie intraveineuse. Six semaines est le délai du bilan allergologique. Une dizaine de jours est la durée après laquelle l'accident survient en général lors d'un premier traitement ; ce patient a déjà reçu le médicament."
+    sources: [cnpm-effets-indesirables]
+
+  - id: q-mai-periode
+    type: qru
+    tracks: [maieutique]
+    stem: "Une patiente a pris un médicament connu pour provoquer des malformations, entre la 5e et la 7e semaine de grossesse. Pourquoi cette période inquiète-t-elle particulièrement ?"
+    options:
+      - { text: "C'est la période du « tout ou rien »" }
+      - { text: "C'est la période de formation des organes, où le risque de malformation est maximal", correct: true }
+      - { text: "C'est la période où le nouveau-né risque un syndrome de sevrage" }
+      - { text: "Elle n'inquiète pas : le risque ne commence qu'au deuxième trimestre" }
+    explanation: "Du 13e jour à la 10e semaine de grossesse, les organes se forment : le risque tératogène est maximal. La loi du « tout ou rien » concerne les douze premiers jours. Les effets d'imprégnation et de sevrage du nouveau-né concernent la fin de la grossesse."
+    sources: [cnpm-grossesse]
+
+  - id: q-odo-thesaurismose
+    type: qru
+    tracks: [odontologie]
+    stem: "Un enfant présente une coloration jaune des dents après un traitement par une tétracycline. Par quel mécanisme ?"
+    options:
+      - { text: "Une anaphylaxie" }
+      - { text: "Une toxicité cumulative" }
+      - { text: "Une interaction médicamenteuse" }
+      - { text: "Une thésaurismose : le médicament se dépose dans un tissu", correct: true }
+    explanation: "La thésaurismose est le dépôt, plus ou moins réversible, d'un médicament ou de ses métabolites dans un tissu ou un organe. La coloration jaune des dents de l'enfant par les tétracyclines en est l'exemple. Elle est définitive : les cyclines sont contre-indiquées avant huit ans."
+    sources: [cnpm-effets-indesirables, cnpm-cyclines]
+
+  - id: q-odo-bisphosphonates
+    type: qru
+    tracks: [odontologie]
+    stem: "Mme N. va commencer un bisphosphonate pour un cancer. Que recommande le Collège avant le traitement, du côté de la bouche ?"
+    options:
+      - { text: "Rien : l'effet sur la mâchoire ne concerne que l'ostéoporose" }
+      - { text: "Un bilan bucco-dentaire, répété ensuite au moins une fois par an", correct: true }
+      - { text: "L'extraction préventive de toutes les dents" }
+      - { text: "Un bilan allergologique" }
+    explanation: "Les bisphosphonates exposent à une ostéonécrose de la mâchoire, exceptionnelle dans l'ostéoporose et de 1 % à 15 % en cancérologie. Un bilan bucco-dentaire est recommandé avant le traitement, puis au moins une fois par an pendant toute sa durée."
+    sources: [cnpm-bisphosphonates]
+
+  - id: q-reed-tendinopathie
+    type: qru
+    tracks: [reeducation]
+    stem: "M. O., 78 ans, traité au long cours par un corticoïde, a commencé une fluoroquinolone il y a dix jours. En séance, il décrit une douleur nouvelle au tendon d'Achille. Quel élément rend le rôle de l'antibiotique plausible ?"
+    options:
+      - { text: "Aucun : une tendinopathie n'apparaît qu'après plusieurs mois de traitement" }
+      - { text: "Le délai : les symptômes apparaissent de 2 à 42 jours après le début, et son âge et le corticoïde augmentent le risque", correct: true }
+      - { text: "Le fait que la douleur soit apparue pendant une séance" }
+      - { text: "Le fait que tous les antibiotiques donnent des tendinopathies" }
+    explanation: "Sous fluoroquinolone, les symptômes de tendinopathie apparaissent de 2 à 42 jours après le début du traitement. Le risque est augmenté chez la personne âgée, en cas d'insuffisance rénale et en cas d'association à un corticoïde au long cours. Un kinésithérapeute peut signaler cet effet indésirable."
+    sources: [cnpm-quinolones, ansm-declarer-pro]

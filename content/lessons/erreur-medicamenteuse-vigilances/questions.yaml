@@ -1,0 +1,310 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-mesusage
+    type: qru
+    tracks: [all]
+    stem: "Un médicament est utilisé volontairement en dehors de son autorisation, dans un but médical, mais de façon inappropriée au regard des recommandations. Comment appelle-t-on cet usage ?"
+    options:
+      - { text: "Une erreur médicamenteuse" }
+      - { text: "Un mésusage", correct: true }
+      - { text: "Un usage hors AMM" }
+      - { text: "Un abus" }
+    explanation: "Le mésusage est un usage non conforme à l'autorisation ou aux recommandations, intentionnel, dans un but médical, et inapproprié. L'usage hors AMM est lui aussi intentionnel, mais approprié au regard des données acquises de la science. L'erreur médicamenteuse n'est pas intentionnelle."
+    sources: [ansm-bppv]
+
+  - id: q-classer-mesusage
+    type: qru
+    tracks: [all]
+    stem: "Un médecin prescrit un médicament pour soigner un patient, dans une situation que son AMM ne prévoit pas et que les recommandations déconseillent. Il le sait, mais le patient réclame ce traitement. Comment qualifier cet usage ?"
+    options:
+      - { text: "Une erreur médicamenteuse" }
+      - { text: "Un usage hors AMM" }
+      - { text: "Un mésusage", correct: true }
+      - { text: "Un usage détourné" }
+    explanation: "L'usage est voulu : ce n'est pas une erreur. Il a un but médical, mais il n'est conforme ni à l'autorisation ni aux recommandations, et il est inapproprié : c'est un mésusage. Il serait un usage hors AMM s'il était approprié au regard des données acquises de la science. Un usage détourné a un but récréatif, frauduleux ou lucratif."
+    sources: [ansm-bppv]
+
+  - id: q-classer-hors-amm
+    type: qru
+    tracks: [all]
+    stem: "Une pédiatre prescrit à un enfant un médicament dont l'AMM ne mentionne que l'adulte. Elle le fait en connaissance de cause, en suivant les données scientifiques disponibles pour cette situation. Comment qualifier cet usage ?"
+    options:
+      - { text: "Un usage hors AMM", correct: true }
+      - { text: "Un mésusage" }
+      - { text: "Une erreur médicamenteuse avérée" }
+      - { text: "Un usage détourné" }
+    explanation: "L'usage n'est pas conforme à l'autorisation, il est intentionnel, et il est approprié au regard des données acquises de la science : c'est un usage hors AMM. S'il était inapproprié, ce serait un mésusage. Un usage détourné a un but récréatif, frauduleux ou lucratif."
+    sources: [ansm-bppv]
+
+  - id: q-classer-erreur
+    type: qru
+    tracks: [all]
+    stem: "Mme B. reçoit par inadvertance le comprimé destiné à sa voisine de chambre. Elle n'a aucun symptôme. Comment qualifier cette situation ?"
+    options:
+      - { text: "Un mésusage, puisque le médicament n'était pas prescrit pour elle" }
+      - { text: "Une erreur médicamenteuse avérée, sans effet indésirable", correct: true }
+      - { text: "Une erreur médicamenteuse interceptée" }
+      - { text: "Rien : sans symptôme, il n'y a pas d'erreur" }
+    explanation: "L'acte n'était pas intentionnel : c'est une erreur, pas un mésusage. Le médicament a été administré : l'erreur est avérée, et non interceptée. Une erreur avérée peut entraîner un effet indésirable, ou non."
+    sources: [ansm-bppv, ansm-erreurs]
+
+  - id: q-classer-detourne
+    type: qru
+    tracks: [all]
+    stem: "Un homme falsifie des ordonnances pour obtenir un médicament psychoactif qu'il revend. Quel mot des bonnes pratiques de pharmacovigilance décrit cette utilisation ?"
+    options:
+      - { text: "Un mésusage" }
+      - { text: "Un usage hors AMM" }
+      - { text: "Un usage détourné", correct: true }
+      - { text: "Une exposition professionnelle" }
+    explanation: "L'usage détourné est la consommation d'un médicament à des fins récréatives, ou sa prescription, son commerce ou toute autre utilisation à des fins frauduleuses ou lucratives. Le mésusage, lui, a un but médical."
+    sources: [ansm-bppv]
+
+  - id: q-erreur-intention
+    type: qru
+    tracks: [all]
+    stem: "Qu'est-ce qui distingue une erreur médicamenteuse d'un mésusage ?"
+    options:
+      - { text: "L'erreur n'est pas intentionnelle", correct: true }
+      - { text: "L'erreur entraîne un effet indésirable, le mésusage non" }
+      - { text: "L'erreur concerne l'administration, le mésusage la prescription" }
+      - { text: "L'erreur est le fait d'un professionnel, le mésusage celui d'un patient" }
+    explanation: "L'erreur médicamenteuse est l'omission ou la réalisation non intentionnelle d'un acte ; le mésusage est intentionnel. Une erreur peut ne pas entraîner d'effet indésirable, et survenir à toute étape, de la prescription à l'administration."
+    sources: [ansm-bppv, cnpm-surdosage]
+
+  - id: q-erreur-interceptee-declarer
+    type: qru
+    tracks: [all]
+    stem: "Un pharmacien s'aperçoit, avant de remettre la boîte, qu'il allait délivrer un autre médicament au nom presque identique. Le patient n'a rien reçu. Que prévoient les bonnes pratiques de pharmacovigilance pour cette erreur interceptée ?"
+    options:
+      - { text: "Rien : sans effet indésirable, il n'y a rien à déclarer" }
+      - { text: "Une déclaration obligatoire à l'Agence européenne des médicaments" }
+      - { text: "Une déclaration au CEIP-A" }
+      - { text: "Les professionnels sont encouragés à la déclarer au CRPV", correct: true }
+    explanation: "Les professionnels de santé sont encouragés à déclarer au CRPV toute erreur médicamenteuse sans effet indésirable, qu'elle soit avérée ou interceptée. Ils sont aussi encouragés à déclarer un risque d'erreur, comme ici deux noms qui se ressemblent : c'est une cause liée au médicament lui-même, sur laquelle l'ANSM peut agir."
+    sources: [ansm-bppv, ansm-erreurs]
+
+  - id: q-etape
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance indique une dose en milligrammes là où le prescripteur pensait en microgrammes. La pharmacie délivre et l'infirmier administre exactement ce qui est écrit. À quelle étape l'erreur est-elle née ?"
+    options:
+      - { text: "À la prescription", correct: true }
+      - { text: "À la délivrance" }
+      - { text: "À la préparation" }
+      - { text: "À l'administration" }
+    explanation: "Une erreur peut survenir à chaque étape, de la prescription à l'administration. Ici, l'erreur d'unité est née à la prescription ; les étapes suivantes l'ont reproduite sans l'arrêter. L'erreur de décimale ou d'unité, entre microgrammes et milligrammes, est citée par le Collège."
+    sources: [cnpm-surdosage]
+
+  - id: q-calcul-unite
+    type: calcul
+    tracks: [all]
+    stem: "Exercice de conversion, avec un médicament fictif. Une prescription indique 250 microgrammes. Combien cela fait-il, en milligrammes ?"
+    answer: "0,25"
+    explanation: "Un milligramme vaut mille microgrammes : 250 microgrammes = 250 / 1 000 = 0,25 milligramme. Lire « 250 milligrammes » multiplierait la dose par mille. L'erreur d'unité entre microgrammes et milligrammes fait partie des erreurs de calcul de dose citées par le Collège."
+    sources: [cnpm-surdosage]
+
+  - id: q-marge
+    type: qru
+    tracks: [all]
+    stem: "La même erreur, une dose doublée, est commise avec deux médicaments. Pour le premier, l'écart entre la dose efficace et la dose toxique est large ; pour le second, il est minime. Que peut-on prévoir ?"
+    options:
+      - { text: "Les conséquences seront les mêmes : l'erreur est la même" }
+      - { text: "L'erreur risque d'être plus grave avec le second, dont la marge thérapeutique est étroite", correct: true }
+      - { text: "L'erreur risque d'être plus grave avec le premier" }
+      - { text: "Aucune conséquence dans les deux cas, pour une dose seulement doublée" }
+    explanation: "Les erreurs sont d'autant plus graves que la marge thérapeutique du médicament est faible. Une marge étroite signifie que la différence entre la dose efficace et la dose toxique est minime. Les never events concernent souvent ces médicaments."
+    sources: [cnpm-surdosage, ansm-never-events]
+
+  - id: q-cinq-b
+    type: qrm
+    tracks: [all]
+    stem: "Quels éléments font partie de la règle des 5 B ?"
+    options:
+      - { text: "Le bon patient", correct: true }
+      - { text: "Le bon diagnostic" }
+      - { text: "La bonne dose", correct: true }
+      - { text: "La bonne voie", correct: true }
+      - { text: "Le bon moment", correct: true }
+      - { text: "La bonne durée" }
+    explanation: "La règle des 5 B : administrer au bon patient, le bon médicament, à la bonne dose, sur la bonne voie, au bon moment. Le cinquième B, absent des propositions, est le bon médicament. C'est un outil pédagogique de prévention, qui guide chaque geste de l'administration."
+    sources: [has-guide-administration]
+
+  - id: q-interne
+    type: qru
+    tracks: [all]
+    stem: "Dans un service, une erreur de dose est commise, sans conséquence pour le patient. L'équipe se réunit pour l'analyser. Selon la HAS, quel doit être l'esprit de cette analyse ?"
+    options:
+      - { text: "Trouver le responsable pour le sanctionner" }
+      - { text: "Décrire les faits et en comprendre les causes, sans chercher de coupable", correct: true }
+      - { text: "Ne rien écrire, puisque le patient n'a rien eu" }
+      - { text: "Laisser l'analyse au seul professionnel concerné" }
+    explanation: "Pour la HAS, les erreurs médicamenteuses, avérées ou potentielles, font l'objet d'une déclaration interne et d'une analyse à plusieurs, entre professions. La non-culpabilisation est indispensable : il s'agit de décrire les faits pour comprendre et agir, sans rechercher un coupable."
+    sources: [has-guide-administration]
+
+  - id: q-ansm-champ
+    type: qru
+    tracks: [all]
+    stem: "Parmi ces erreurs, laquelle entre dans le champ des erreurs que l'ANSM recueille avec les CRPV pour agir sur le médicament ?"
+    options:
+      - { text: "Une prescription orale mal comprise dans un service surchargé" }
+      - { text: "Deux ampoules de médicaments différents dont les étiquettes se confondent", correct: true }
+      - { text: "Un pilulier préparé à la hâte" }
+      - { text: "Une transmission oubliée entre deux équipes" }
+    explanation: "L'ANSM recueille avec les CRPV les erreurs et les risques d'erreur en lien direct avec le médicament : sa présentation (étiquetage, conditionnement), son nom, l'information qui l'accompagne. Les erreurs liées à son utilisation ou aux pratiques des professionnels n'entrent pas dans ce champ : elles s'analysent dans l'établissement."
+    sources: [ansm-erreurs, has-guide-administration]
+
+  - id: q-never-events
+    type: qrm
+    tracks: [all]
+    stem: "Parmi ces situations, lesquelles figurent sur la liste des « never events » ?"
+    options:
+      - { text: "Une erreur d'administration d'insuline", correct: true }
+      - { text: "Une allergie à un antibiotique chez un patient sans antécédent connu" }
+      - { text: "Une erreur lors de l'administration du chlorure de potassium injectable", correct: true }
+      - { text: "Une erreur de schéma d'administration du méthotrexate par voie orale, hors cancérologie", correct: true }
+      - { text: "Un oubli de prise d'un antihypertenseur par le patient, à domicile" }
+      - { text: "Une erreur de programmation d'une seringue électrique de morphinique", correct: true }
+    explanation: "Les never events sont des incidents graves, le plus souvent évitables, liés à des erreurs. La liste comprend notamment les erreurs d'administration d'insuline et de chlorure de potassium injectable, l'erreur de schéma d'administration du méthotrexate par voie orale ou sous-cutanée hors cancérologie, et l'erreur de programmation des pompes à perfusion et des seringues électriques. Une allergie imprévisible n'est pas une erreur, et l'oubli d'une prise à domicile ne figure pas sur la liste."
+    sources: [ansm-never-events]
+
+  - id: q-surexposition
+    type: qru
+    tracks: [all]
+    stem: "Mme C., 88 ans, prend depuis des années un médicament à la dose prescrite, qui est normale. Elle présente des signes toxiques. Personne ne s'est trompé, mais son organisme élimine moins bien le médicament. Quel mot du Collège décrit cette situation ?"
+    options:
+      - { text: "Une erreur médicamenteuse avérée" }
+      - { text: "Un mésusage" }
+      - { text: "Une surexposition", correct: true }
+      - { text: "Un abus" }
+    explanation: "En dehors des actes volontaires, un surdosage a deux origines : une erreur humaine ou liée au matériel, ou une situation qui fait monter la concentration du médicament alors que la dose est normale. Dans ce second cas, le Collège parle de surexposition. La personne âgée y est exposée, car elle élimine moins bien les médicaments."
+    sources: [cnpm-surdosage]
+
+  - id: q-antidote
+    type: qru
+    tracks: [all]
+    stem: "Devant un surdosage, que dit le Collège de l'emploi d'un antidote ?"
+    options:
+      - { text: "Il est donné dans tous les cas, le plus tôt possible" }
+      - { text: "Il n'est pas systématique : utilisé sans précaution, il peut aggraver l'état du patient", correct: true }
+      - { text: "Il remplace l'arrêt du médicament en cause" }
+      - { text: "Il n'en existe pour aucun médicament courant" }
+    explanation: "La prise en charge repose sur l'arrêt du médicament en cause, avec une surveillance, et sur la lutte contre les effets toxiques. Des antidotes existent, comme la N-acétylcystéine dans le surdosage en paracétamol. Leur emploi n'est pas systématique : sans précaution, un antidote peut aggraver l'état du patient."
+    sources: [cnpm-surdosage]
+
+  - id: q-addictovigilance
+    type: qru
+    tracks: [all]
+    stem: "Un médecin constate chez un patient un abus grave d'un médicament psychoactif. À quel centre ce cas se déclare-t-il ?"
+    options:
+      - { text: "Au correspondant d'hémovigilance" }
+      - { text: "Au centre antipoison" }
+      - { text: "Au centre d'évaluation et d'information sur la pharmacodépendance-addictovigilance (CEIP-A)", correct: true }
+      - { text: "Au correspondant local de matériovigilance" }
+    explanation: "Les cas d'abus grave et de pharmacodépendance grave liés à une substance psychoactive se déclarent au CEIP-A. Les médecins, chirurgiens-dentistes, sages-femmes et pharmaciens en ont l'obligation."
+    sources: [ansm-declarer-pro, ansm-vigilances]
+
+  - id: q-pharmacodependance
+    type: qroc
+    tracks: [all]
+    stem: "Quel mot désigne l'état dans lequel l'usage d'une substance psychoactive devient hautement prioritaire, avec un désir obsessionnel de se la procurer et de la prendre ?"
+    answer: "pharmacodépendance"
+    explanation: "La pharmacodépendance est un ensemble de phénomènes comportementaux, cognitifs et physiologiques dans lesquels l'usage d'une substance psychoactive devient hautement prioritaire. L'addictovigilance surveille le risque d'abus, d'usage détourné et de pharmacodépendance."
+    sources: [ansm-bppv, ansm-vigilances]
+
+  - id: q-vigilance-produit
+    type: qru
+    tracks: [all]
+    stem: "Dans un hôpital, une pompe à perfusion s'arrête sans alarme. Le médicament perfusé n'est pas en cause. De quelle vigilance cet incident relève-t-il ?"
+    options:
+      - { text: "La pharmacovigilance" }
+      - { text: "La matériovigilance", correct: true }
+      - { text: "L'hémovigilance" }
+      - { text: "La réactovigilance" }
+    explanation: "La matériovigilance porte sur les dispositifs médicaux, dont fait partie une pompe à perfusion. Dans un établissement de santé, il est recommandé de s'adresser au correspondant local de matériovigilance. La réactovigilance concerne les dispositifs de diagnostic in vitro, et l'hémovigilance les produits sanguins labiles."
+    sources: [ansm-vigilances, ansm-declarer-pro]
+
+  - id: q-med-colchicine
+    type: qru
+    tracks: [medecine]
+    stem: "Un médecin prescrit de la colchicine à un patient insuffisant rénal, sans tenir compte de cette insuffisance ni des autres médicaments du patient. Pourquoi cette situation est-elle rangée parmi les « never events » ?"
+    options:
+      - { text: "Parce que la colchicine est interdite chez l'adulte" }
+      - { text: "Parce que le non-respect des schémas de dose ou des contre-indications de la colchicine, notamment en cas d'interaction ou d'insuffisance rénale, figure sur la liste", correct: true }
+      - { text: "Parce que toute prescription hors hôpital est un never event" }
+      - { text: "Parce que la colchicine est une substance psychoactive" }
+    explanation: "La liste des never events comprend l'erreur d'utilisation de la colchicine : non-respect des schémas de dose ou des contre-indications, notamment en cas d'interactions médicamenteuses et d'insuffisance rénale ou hépatique. Les never events concernent souvent des médicaments à marge thérapeutique étroite."
+    sources: [ansm-never-events]
+
+  - id: q-pha-noms
+    type: qru
+    tracks: [pharmacie]
+    stem: "Une pharmacienne remarque que deux spécialités rangées côte à côte ont des noms presque identiques, pour des usages sans rapport. Aucune confusion n'a encore eu lieu. Comment qualifier ce constat ?"
+    options:
+      - { text: "Une erreur médicamenteuse interceptée" }
+      - { text: "Un risque d'erreur médicamenteuse", correct: true }
+      - { text: "Un défaut de qualité" }
+      - { text: "Un mésusage" }
+    explanation: "Un risque d'erreur est une observation qui révèle un danger potentiel, par exemple des noms ou des conditionnements qui se ressemblent. Aucune erreur n'a été commise ni arrêtée : ce n'est donc pas une erreur interceptée. Les professionnels sont encouragés à déclarer ce risque au CRPV."
+    sources: [ansm-erreurs, ansm-bppv]
+
+  - id: q-ide-transfusion
+    type: qru
+    tracks: [infirmier]
+    stem: "Pendant une transfusion, un infirmier constate un effet indésirable chez le receveur. À qui le signale-t-il ?"
+    options:
+      - { text: "Au correspondant d'hémovigilance de l'établissement, sans délai", correct: true }
+      - { text: "Au CEIP-A, sans délai" }
+      - { text: "Au correspondant local de matériovigilance, sans délai" }
+      - { text: "Au centre antipoison, sans délai" }
+    explanation: "Tout effet indésirable survenu chez un receveur de produits sanguins labiles se signale sans délai, et au plus tard dans les huit heures, au correspondant d'hémovigilance de l'établissement. Le CEIP-A reçoit les cas d'abus et de pharmacodépendance, et le correspondant de matériovigilance les incidents liés aux dispositifs médicaux."
+    sources: [ansm-vigilances, ansm-declarer-pro]
+
+  - id: q-ide-identite
+    type: qru
+    tracks: [infirmier]
+    stem: "Un infirmier entre dans une chambre à deux lits avec un médicament préparé. Il connaît bien le patient, hospitalisé depuis dix jours. Que demande la HAS pour le « bon patient » ?"
+    options:
+      - { text: "Rien de plus : le patient est connu du service" }
+      - { text: "Vérifier l'identité à chaque administration, avec deux identifiants", correct: true }
+      - { text: "Vérifier l'identité seulement le jour de l'admission" }
+      - { text: "Se fier au numéro du lit" }
+    explanation: "Pour le bon patient, la HAS demande de vérifier l'identité lors de chaque administration, en utilisant deux identifiants. Si l'état du patient le permet, on lui demande de dire son nom, son prénom et sa date de naissance."
+    sources: [has-guide-administration]
+
+  - id: q-mai-unidose
+    type: qru
+    tracks: [maieutique]
+    stem: "En maternité, deux unidoses en plastique de même forme sont posées sur le même plan de travail : l'une de sérum physiologique, l'autre de solution antiseptique. Pourquoi cette situation appelle-t-elle l'attention ?"
+    options:
+      - { text: "Elle n'appelle aucune attention particulière : ce ne sont pas des médicaments à risque" }
+      - { text: "L'erreur d'utilisation de petits conditionnements unidoses figure sur la liste des never events, notamment en maternité et en pédiatrie", correct: true }
+      - { text: "Les unidoses sont interdites en maternité" }
+      - { text: "C'est un défaut de qualité à déclarer à l'ANSM" }
+    explanation: "La liste des never events comprend l'erreur lors de l'administration ou de l'utilisation de petits conditionnements unidoses en matière plastique, comme une unidose de sérum physiologique ou de solution antiseptique, notamment à la maternité ou en pédiatrie. Deux conditionnements qui se ressemblent sont un risque d'erreur."
+    sources: [ansm-never-events, ansm-erreurs]
+
+  - id: q-odo-abus
+    type: qru
+    tracks: [odontologie]
+    stem: "Un chirurgien-dentiste comprend qu'un patient consulte plusieurs cabinets pour obtenir un antalgique psychoactif, qu'il prend en grande quantité, avec un retentissement grave sur sa santé. Quelle est sa position ?"
+    options:
+      - { text: "Cela ne le concerne pas : l'addictovigilance est l'affaire des médecins" }
+      - { text: "Il a l'obligation de signaler ce cas d'abus grave au CEIP-A", correct: true }
+      - { text: "Il peut le signaler, mais seulement avec l'accord du patient" }
+      - { text: "Il le déclare au correspondant de matériovigilance" }
+    explanation: "Les médecins, chirurgiens-dentistes, sages-femmes et pharmaciens ont l'obligation de signaler les cas d'abus grave et de pharmacodépendance grave liés à une substance psychoactive. Le signalement va au CEIP-A."
+    sources: [ansm-declarer-pro]
+
+  - id: q-reed-dispositif
+    type: qru
+    tracks: [reeducation]
+    stem: "Dans un centre de rééducation qui est un établissement de santé, un kinésithérapeute constate qu'un appareil utilisé pour les soins a blessé un patient. Vers qui l'ANSM recommande-t-elle de se tourner ?"
+    options:
+      - { text: "Le CRPV" }
+      - { text: "Le correspondant local de matériovigilance de l'établissement", correct: true }
+      - { text: "Le CEIP-A" }
+      - { text: "Le correspondant d'hémovigilance" }
+    explanation: "Pour un incident ou un risque d'incident lié à un dispositif médical, l'ANSM recommande au personnel d'un établissement de santé de se rapprocher du correspondant local de matériovigilance. Les autres professionnels de santé peuvent utiliser le portail signalement.social-sante.gouv.fr."
+    sources: [ansm-declarer-pro]
