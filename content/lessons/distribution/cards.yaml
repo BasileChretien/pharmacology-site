@@ -32,7 +32,7 @@ cards:
   - id: liaison-forte
     tier: 1
     tracks: [all]
-    front: "À partir de quel pourcentage de liaison aux protéines dit-on qu'un médicament est fortement lié ?"
+    front: "À partir de quel pourcentage de liaison aux protéines considère-t-on qu'un médicament est fortement lié ?"
     back: "Au-delà de 75 %."
     sources: [cnpm-etapes]
 
@@ -40,14 +40,28 @@ cards:
     tier: 1
     tracks: [all]
     front: "De quoi dépend le pourcentage de liaison d'un médicament aux protéines ?"
-    back: "De son affinité pour la protéine, du nombre de sites de liaison disponibles et de sa concentration."
+    back: "De son affinité pour la protéine (sa capacité à s'y fixer), du nombre de sites de liaison disponibles et de sa concentration."
     sources: [cnpm-etapes]
 
   - id: tissus-facteurs
     tier: 1
     tracks: [all]
-    front: "Quels facteurs limitent le passage d'un médicament du sang vers les tissus ?"
-    back: "La liaison aux protéines des tissus, les propriétés de la molécule (masse, liposolubilité, ionisation), le débit sanguin de l'organe et les transporteurs."
+    front: "Quels sont les quatre facteurs qui conditionnent le passage d'un médicament du sang vers les tissus ?"
+    back: "La liaison aux protéines des tissus, les propriétés de la molécule, le débit sanguin de l'organe et les transporteurs."
+    sources: [cnpm-etapes]
+
+  - id: molecule-proprietes
+    tier: 1
+    tracks: [all]
+    front: "Quelles propriétés d'une molécule comptent pour son passage dans les tissus ?"
+    back: "Sa liposolubilité, sa masse et son ionisation."
+    sources: [cnpm-etapes]
+
+  - id: ionisation
+    tier: 1
+    tracks: [all]
+    front: "Forme ionisée ou non ionisée : laquelle franchit les membranes, et de quoi dépend sa part ?"
+    back: "Seule la forme non ionisée franchit les membranes. Sa part dépend du pKa de la molécule et du pH du milieu."
     sources: [cnpm-etapes]
 
   - id: organes-irrigues
@@ -60,7 +74,7 @@ cards:
   - id: cerveau
     tier: 1
     tracks: [all]
-    front: "Quelles molécules pénètrent le mieux dans le cerveau, et sous quelle forme ?"
+    front: "Quelles molécules se distribuent le plus dans le cerveau, et sous quelle forme y pénètrent-elles ?"
     back: "Les molécules liposolubles, et seulement leur fraction non ionisée."
     sources: [cnpm-etapes]
 
@@ -77,6 +91,13 @@ cards:
     front: "Quel transporteur d'efflux limite l'entrée de nombreux médicaments dans le cerveau ?"
     back: "La glycoprotéine P (P-gp), au niveau de la barrière hémato-encéphalique."
     sources: [cnpm-etapes]
+
+  - id: vd-definition
+    tier: 1
+    tracks: [all]
+    front: "Qu'est-ce que le volume de distribution, et pourquoi le dit-on apparent ?"
+    back: "C'est la quantité de médicament dans l'organisme divisée par sa concentration dans le plasma. Il est apparent parce que ce n'est pas un volume réel : c'est le volume qu'il faudrait pour que tout le médicament soit à la concentration du plasma."
+    sources: [cnpm-etapes, cnpm-parametres]
 
   - id: vd-lecture
     tier: 1
@@ -96,8 +117,15 @@ cards:
     tier: 1
     tracks: [all]
     front: "Comment estime-t-on le volume de distribution après une injection intraveineuse, dans un modèle à un compartiment ?"
-    back: "En divisant la dose par la concentration plasmatique initiale."
+    back: "En divisant la dose par la concentration plasmatique initiale (C0)."
     sources: [cnpm-parametres, sp-vd]
+
+  - id: vd-dose
+    tier: 1
+    tracks: [all]
+    front: "À quoi sert le volume de distribution pour le prescripteur ?"
+    back: "À calculer la dose qui donne une concentration voulue juste après une injection intraveineuse directe : dose = concentration voulue × volume de distribution. Le même calcul donne la dose de charge."
+    sources: [cnpm-parametres, cnpm-posologie]
 
   - id: compartiments
     tier: 1
@@ -107,7 +135,7 @@ cards:
     sources: [sp-vd]
 
   - id: vd-variation
-    tier: 3
+    tier: 1
     tracks: [all]
     front: "À dose égale, que devient la concentration d'un médicament quand son volume de distribution augmente ?"
     back: "Elle diminue. Elle augmente quand le volume de distribution diminue."
@@ -117,21 +145,21 @@ cards:
     tier: 3
     tracks: [all]
     front: "Un médicament en déplace un autre de sa liaison aux protéines du plasma. Pourquoi les conséquences cliniques sont-elles faibles ?"
-    back: "Parce que la forme libre est aussi celle qui est éliminée : l'élimination augmente elle aussi et l'écart de concentration ne dure pas. Le médicament détaché se lie aussi à une autre protéine."
+    back: "Parce que la forme libre est aussi celle qui est éliminée : la part éliminée augmente elle aussi et les concentrations ne changent que de façon passagère. Le médicament détaché se fixe aussi sur une autre protéine."
     sources: [cnpm-etapes]
 
   - id: hypoalbuminemie
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
-    front: "Albumine très basse et médicament très lié : que peut-on observer sur sa concentration totale ?"
-    back: "Une concentration totale plus faible que chez un sujet sain."
+    front: "Hypoalbuminémie sévère et médicament très lié : que peut-on observer sur ses concentrations sanguines ?"
+    back: "Des concentrations plus faibles que chez un sujet sain."
     sources: [cnpm-etapes]
 
   - id: vd-exemples
     tier: 3
     tracks: [medecine, pharmacie]
-    front: "Classez la gentamicine, la digoxine et la chloroquine selon leur volume de distribution."
-    back: "Gentamicine 0,25 L/kg, digoxine 7 L/kg, chloroquine 100 L/kg."
+    front: "Donnez l'ordre de grandeur du volume de distribution de la gentamicine, de la digoxine et de la chloroquine."
+    back: "Du plus petit au plus grand : gentamicine 0,25 L/kg, digoxine 7 L/kg, chloroquine 100 L/kg."
     sources: [cnpm-parametres]
 
   - id: obese-liposoluble
@@ -154,3 +182,17 @@ cards:
     front: "Que devient le volume de distribution des médicaments hydrophiles pendant la grossesse ?"
     back: "Il augmente. Le volume sanguin maternel augmente, lui, de 40 à 50 %."
     sources: [costantine-2014]
+
+  - id: grossesse-placenta
+    tier: 3
+    tracks: [maieutique]
+    front: "De quoi dépend le passage d'un médicament vers le placenta et le fœtus ?"
+    back: "De nombreux paramètres, dont la liposolubilité, le pKa et la taille de la molécule."
+    sources: [cnpm-grossesse]
+
+  - id: anesthesique-pka
+    tier: 3
+    tracks: [odontologie]
+    front: "Pourquoi l'effet d'un anesthésique local au pKa élevé, comme la ropivacaïne, s'installe-t-il plus lentement que celui de la lidocaïne ?"
+    back: "Parce qu'il est plus ionisé au pH extracellulaire : moins de molécules sont sous forme neutre, la seule qui traverse les membranes."
+    sources: [cnpm-anesth-locaux]

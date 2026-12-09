@@ -25,6 +25,9 @@ Static site built with Astro 7. Site text is in French; code, comments and docs 
   `lessons.ts` (what pages see), `pk.ts` (curve model), `srs.ts` and `queue.ts` (review
   scheduling and queue rules), `progress-store.ts` (progress in the browser). Files named
   `*-dom.ts` wire a page and run in the browser only.
+- `supabase/migrations/`: the friends and duels database (page `/defis/`); its access rules
+  are tested in `tests/social-sql.test.ts`. Setup: `docs/supabase-setup.md`. In development,
+  `/defis/?demo` runs the page on a pretend server.
 - `sources/`: official texts as PDF, with text extracts in `sources/text/`.
 - `src/i18n/fr.ts`: every word the interactive diagrams show that does not belong to one lesson.
 - `docs/diagrams.md`: how the interactive diagrams are built and how to add one.
@@ -38,6 +41,8 @@ Static site built with Astro 7. Site text is in French; code, comments and docs 
 - A lesson stays `drafted` until Basile sets `author-checked` with his name and date. Never
   set a review status on his behalf.
 - A curriculum entry is written from the official text. Mark what was not read as `U`.
+- Before a lesson's pull request, run the reader panel (students and a professor) and act on
+  it: `docs/reader-panel/README.md`.
 - Do not copy from pharmacomedicale.org, the Collège textbook, Vidal or the CRAT (cite and
   link only). HAS and public medicines database content needs attribution.
 - Calculators are teaching tools: fictitious cases, visible formula, no dose recommendation.
