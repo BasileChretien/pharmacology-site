@@ -7,6 +7,7 @@ import {
   SocialError,
   formatCode,
   isEmail,
+  markAnswered,
   normaliseCode,
   pseudonym,
   randomPseudonym,
@@ -26,12 +27,13 @@ const ERRORS: Record<SocialErrorKind, string> = {
   code_own: "C'est votre propre code : donnez-le à un ami, et saisissez ici le sien.",
   duel_not_open: 'Ce duel a déjà été joué.',
   bad_login_code: 'Ce code de connexion est faux ou a expiré. Demandez-en un nouveau.',
+  too_many_attempts: 'Trop de codes inconnus saisis. Vérifiez le code avec votre ami, puis réessayez dans une heure.',
   too_many_requests: 'Trop de demandes en peu de temps. Réessayez dans quelques minutes.',
   network: "Le serveur n'a pas répondu. Vérifiez votre connexion, puis réessayez.",
 };
 /** How often the list of duels is read again while the student looks at it. */
 const RELOAD_EVERY_MS = 60_000;
-const SENT_NOT_SHOWN = "Duel bien envoyé, mais la liste n'a pas pu être relue. Rechargez la page pour la voir à jour.";
+const SENT_NOT_SHOWN = "Duel bien envoyé, mais son résultat n'a pas pu être affiché. Il apparaîtra dans vos duels.";
 const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
 
 function readLessons(root: ParentNode): DuelLesson[] {
@@ -212,6 +214,8 @@ class DefisPage {
     try {
       this.duels = await this.client.duels();
       this.renderDuels();
+      // The list is up to date again: the sentence saying it was not has had its day.
+      if (this.find('.etat').textContent === SENT_NOT_SHOWN) this.say('');
     } catch {
       // A missed reload is not worth a message: the next one will do.
     }
@@ -317,6 +321,9 @@ class DefisPage {
       this.sendDuelThen(
         () => this.client.answerDuel(duel.id, results),
         async () => {
+          // Recorded here first: if the list cannot be read again, the duel must not be offered a second time.
+          this.duels = markAnswered(this.duels, duel.id, results, new Date().toISOString());
+          this.renderDuels();
           this.duels = await this.client.duels();
           this.renderDuels();
           this.showResult(this.duels.find((other) => other.id === duel.id) ?? duel);

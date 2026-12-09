@@ -23,6 +23,13 @@ const SUPABASE_STAND_IN = `
 `;
 
 const migrations = join(process.cwd(), 'supabase', 'migrations');
+
+/** The statements of a migration between its "clean-up" markers, to run them again on rows a test made. */
+function extractCleanUp(sql: string): string {
+  const [, body] = sql.split('-- clean-up: begin');
+  if (!body) throw new Error('The last migration has no clean-up block.');
+  return body.split('-- clean-up: end')[0]!;
+}
 let db: PGlite;
 
 /** Runs statements as a signed-in student, then goes back to the administrator. */
@@ -118,7 +125,8 @@ describe('friends', () => {
   });
 
   it('refuses an unknown code and one’s own code', async () => {
-    await expect(as(ALICE, () => rows(`select add_friend('0000000000')`))).rejects.toThrow(/code_unknown/);
+    expect(await as(ALICE, () => rows(`select add_friend('0000000000')`))).toEqual([{ add_friend: null }]);
+    expect(await rows('select * from friendships')).toHaveLength(0);
     const own = await codeOf(ALICE);
     await expect(as(ALICE, () => rows('select add_friend($1)', [own]))).rejects.toThrow(/code_own/);
   });
@@ -230,6 +238,76 @@ describe('duels', () => {
         ),
       ),
     ).rejects.toThrow(/check/);
+  });
+});
+
+describe('arrays of a duel', () => {
+  const insert = (ids: string, results: string): Promise<unknown[]> =>
+    as(ALICE, () =>
+      rows(
+        `insert into duels (challenger, opponent, lesson, track, question_ids, challenger_results)
+         values ($1, $2, 'pharmacodynamie', '', ${ids}, ${results})`,
+        [ALICE, BOB],
+      ),
+    );
+
+  it('refuse an empty place and a second dimension, which the page could not read', async () => {
+    await befriend(ALICE, BOB);
+    await expect(insert(`'{q-a,q-b}'`, `'{true,NULL}'`)).rejects.toThrow(/check/);
+    await expect(insert(`'{q-a,NULL}'`, `'{true,false}'`)).rejects.toThrow(/check/);
+    await expect(insert(`'{{q-a,q-b},{q-c,q-d}}'`, `'{true,false,true,false}'`)).rejects.toThrow();
+    await expect(insert(`'{q-a,q-b,q-c,q-d}'`, `'{{true,false},{true,false}}'`)).rejects.toThrow();
+  });
+
+  it('refuse the same in an answer', async () => {
+    await befriend(ALICE, BOB);
+    const [{ id }] = (await as(ALICE, () => rows<{ id: string }>(DUEL, [ALICE, BOB]))) as [{ id: string }];
+    await expect(
+      as(BOB, () => rows('select answer_duel($1, $2::boolean[])', [id, '{true,NULL}'])),
+    ).rejects.toThrow(/check/);
+    expect(await rows('select 1 from duels where opponent_results is not null')).toHaveLength(0);
+  });
+});
+
+describe('guessing friend codes', () => {
+  const UNKNOWN = [{ add_friend: null }];
+  const guess = (user: string, code: string): Promise<{ add_friend: string | null }[]> =>
+    as(user, () => rows<{ add_friend: string | null }>('select add_friend($1)', [code]));
+
+  it('is stopped after twenty wrong codes in an hour, for that student only', async () => {
+    for (let attempt = 0; attempt < 20; attempt++) {
+      expect(await guess(ALICE, '0000000000')).toEqual(UNKNOWN);
+    }
+    await expect(guess(ALICE, '0000000000')).rejects.toThrow(/too_many_attempts/);
+    await expect(guess(ALICE, await codeOf(BOB))).rejects.toThrow(/too_many_attempts/);
+    expect(await guess(CAROL, '0000000000')).toEqual(UNKNOWN);
+  });
+
+  it('does not count a right code, and forgets wrong codes after an hour', async () => {
+    for (let attempt = 0; attempt < 19; attempt++) {
+      expect(await guess(ALICE, '0000000000')).toEqual(UNKNOWN);
+    }
+    await guess(ALICE, await codeOf(BOB));
+    await guess(ALICE, await codeOf(BOB));
+    expect(await guess(ALICE, '0000000000')).toEqual(UNKNOWN);
+    await expect(guess(ALICE, '0000000000')).rejects.toThrow(/too_many_attempts/);
+    await db.exec(`update friend_code_misses set first_at = now() - interval '2 hours'`);
+    expect(await guess(ALICE, '0000000000')).toEqual(UNKNOWN);
+  });
+
+  it('keeps its count out of every student’s reach', async () => {
+    await expect(as(ALICE, () => rows('select * from friend_code_misses'))).rejects.toThrow(/permission denied/);
+  });
+});
+
+describe('dates written before the server set them', () => {
+  it('are brought back to the present by the migration', async () => {
+    await befriend(ALICE, BOB);
+    await as(ALICE, () => rows(DUEL, [ALICE, BOB]));
+    await db.exec(`update duels set created_at = '2999-01-01'`);
+    const files = readdirSync(migrations).sort();
+    await db.exec(extractCleanUp(readFileSync(join(migrations, files[files.length - 1]!), 'utf8')));
+    expect(await rows('select 1 from duels where created_at > now()')).toHaveLength(0);
   });
 });
 

@@ -4,6 +4,7 @@ import {
   NOUNS,
   formatCode,
   isEmail,
+  markAnswered,
   normaliseCode,
   pseudonym,
   randomPseudonym,
@@ -177,5 +178,39 @@ describe('sendThen', () => {
     expect(sent).toBe(true);
     expect(sendFailed).not.toHaveBeenCalled();
     expect(afterFailed).toHaveBeenCalledWith(failure);
+  });
+});
+
+describe('sendThen, when even the fallback fails', () => {
+  it('still answers that the send went through', async () => {
+    const failure = new Error('offline');
+    const sent = await sendThen(
+      async () => undefined,
+      () => Promise.reject(failure),
+      vi.fn(),
+      () => {
+        throw failure;
+      },
+    );
+    expect(sent).toBe(true);
+  });
+});
+
+describe('markAnswered', () => {
+  const open = readDuel(row)!;
+  const other = { ...open, id: 'other' };
+
+  it('records the answer on the duel just played, and leaves the others and its input alone', () => {
+    const marked = markAnswered([open, other], open.id, [true, true], '2026-12-09T12:00:00.000Z');
+    expect(marked[0]).toEqual({ ...open, opponentResults: [true, true], answeredAt: '2026-12-09T12:00:00.000Z' });
+    expect(marked[1]).toBe(other);
+    expect(open.opponentResults).toBeNull();
+  });
+
+  it('takes the duel out of what is left to play', () => {
+    const me = open.opponent;
+    expect(sortDuels([open], me).toPlay).toHaveLength(1);
+    const marked = markAnswered([open], open.id, [true, false], '2026-12-09T12:00:00.000Z');
+    expect(sortDuels(marked, me)).toMatchObject({ toPlay: [], finished: [{ id: open.id }] });
   });
 });

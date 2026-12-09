@@ -15,8 +15,8 @@ that duels are not open yet. Everything below is done once, by the owner of the 
 
 Run the files of `supabase/migrations/` in order, in the SQL editor of the project (or with
 `npx supabase db push` once the CLI is linked to the project). When a later change adds a
-file there, run the new file the same way: the site does not do it. They create four tables
-(`profiles`, `friend_codes`, `friendships`, `duels`), their row-level security, and four
+file there, run the new file the same way: the site does not do it. They create five tables
+(`profiles`, `friend_codes`, `friendships`, `duels`, `friend_code_misses`), their row-level security, and four
 functions (`add_friend`, `answer_duel`, `delete_account`, `are_friends`).
 
 ## 3. Sign-in by e-mail
@@ -44,7 +44,8 @@ The `service_role` (or "secret") key must never be put in the site or in the rep
 
 An e-mail address (for sign-in only), a pseudonym as two numbers, a friend code, the pairs
 of friends, and for each duel: the lesson, the track, the ids of the questions and one
-right-or-wrong mark per question and per player. No free text. `delete_account` removes
+right-or-wrong mark per question and per player, with the dates of creation and of answer,
+and the number of unknown friend codes typed in the current hour. No free text. `delete_account` removes
 all of it for the student who calls it.
 
 ## Still to decide before students use it

@@ -24,6 +24,7 @@ const SERVER_REASONS = ['code_unknown', 'code_own', 'duel_not_open'] as const;
 function toError(failure: Failure): SocialError {
   const reason = SERVER_REASONS.find((kind) => failure.message?.includes(kind));
   if (reason) return new SocialError(reason);
+  if (failure.message?.includes('too_many_attempts')) return new SocialError('too_many_attempts');
   if (failure.status === 429 || failure.code === 'over_email_send_rate_limit') {
     return new SocialError('too_many_requests');
   }
@@ -110,7 +111,9 @@ export class SocialClient implements SocialApi {
   }
 
   async addFriend(code: string): Promise<void> {
-    check(await this.supabase.rpc('add_friend', { friend_code: code }));
+    // The server answers null for a code nobody has (and counts it), and the friend's id otherwise.
+    const friend: unknown = check(await this.supabase.rpc('add_friend', { friend_code: code }));
+    if (friend === null) throw new SocialError('code_unknown');
   }
 
   async removeFriend(me: string, friend: string): Promise<void> {
