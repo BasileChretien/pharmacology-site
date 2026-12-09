@@ -23,7 +23,7 @@ questions:
       - { text: "Non : la substitution n'a lieu qu'à l'intérieur d'un groupe générique du répertoire", correct: true }
       - { text: "Oui, si le prix est inférieur" }
       - { text: "Oui, si le patient est d'accord" }
-    explanation: "La substitution ne peut avoir lieu qu'à l'intérieur d'un même groupe générique figurant au répertoire des médicaments génériques de l'ANSM. Un équivalent non inscrit au répertoire ne peut pas être substitué."
+    explanation: "Avoir la même composition ne suffit pas. Le pharmacien ne substitue qu'entre médicaments d'un même groupe générique, et ces groupes sont ceux du répertoire tenu par l'ANSM : un équivalent qui n'y est pas inscrit ne peut pas être substitué."
     sources: [onp-generique]
 
   - id: q-excipient
@@ -35,7 +35,7 @@ questions:
       - { text: "Les excipients n'ont aucune importance" }
       - { text: "La substitution n'est possible que si, après renseignement, la personne ne risque pas de réagir à cet excipient : ici, ce générique ne convient pas", correct: true }
       - { text: "Le pharmacien doit délivrer le générique dans tous les cas" }
-    explanation: "La substitution par un générique contenant un excipient à effet notoire absent du médicament prescrit est possible s'il apparaît, après renseignement, que l'utilisateur ne présente pas de risque de réaction à cet excipient. Chez une personne allergique, ce n'est pas le cas."
+    explanation: "Quand le générique contient un excipient à effet notoire que le médicament prescrit n'a pas, le pharmacien se renseigne d'abord : la substitution n'est possible que si la personne ne risque pas de réagir à cet excipient. Une allergie connue écarte donc ce générique."
     sources: [ansm-generiques]
 
   - id: q-non-substituable-efg
@@ -59,7 +59,7 @@ questions:
       - { text: "Il refuse de dispenser" }
       - { text: "Il attend l'accord écrit du médecin avant de délivrer le médicament prescrit" }
       - { text: "Il délivre le médicament prescrit, écrit « non substituable (MTE-PH) » sur l'ordonnance et informe le prescripteur", correct: true }
-    explanation: "Pour un médicament à marge thérapeutique étroite, dont la dose efficace est très proche de la dose toxique, le pharmacien peut écarter lui-même la substitution, même si le prescripteur ne l'a pas exclue. Il porte sur l'ordonnance la mention « non substituable (MTE-PH) » et informe le prescripteur."
+    explanation: "Pour un médicament à marge thérapeutique étroite, dont la dose efficace est très proche de la dose toxique, le pharmacien peut écarter lui-même la substitution, même si le prescripteur ne l'a pas exclue. Il l'écrit sur l'ordonnance, par la mention « non substituable (MTE-PH) », et prévient le prescripteur."
     sources: [onp-generique, ansm-never-events]
 
   - id: q-refus-generique
@@ -71,7 +71,7 @@ questions:
       - { text: "Le médicament prescrit est délivré sans aucune conséquence" }
       - { text: "Le pharmacien refuse toute délivrance" }
       - { text: "Le pharmacien respecte sa volonté ; M. B. ne bénéficie pas du tiers payant pour ce médicament", correct: true }
-    explanation: "Le pharmacien doit respecter la volonté du patient. Dans ce cas, le patient ne bénéficie pas du tiers payant : il paie le médicament à la pharmacie, et l'assurance maladie le rembourse ensuite sur la base du prix du générique le plus cher."
+    explanation: "Le refus du patient s'impose au pharmacien. La conséquence est financière : pas de tiers payant pour ce médicament. M. B. le paie à la pharmacie, et l'assurance maladie le rembourse ensuite sur la base du prix du générique le plus cher."
     sources: [onp-generique, ansm-generiques]
 
   - id: q-biosimilaire
@@ -89,13 +89,13 @@ questions:
   - id: q-biosimilaire-substitution
     type: qru
     tracks: [pharmacie, medecine]
-    stem: "Un pharmacien fictif reçoit une ordonnance pour un médicament biologique de référence. Il dispose d'un biosimilaire du même groupe biologique similaire, mais ce groupe ne figure pas sur la liste fixée par arrêté. Peut-il substituer ?"
+    stem: "Un pharmacien fictif reçoit une ordonnance pour un médicament biologique de référence. Il dispose d'un biosimilaire du même groupe biologique similaire, mais ce groupe ne figure pas sur la liste fixée par arrêté, et aucun autre arrêté n'y autorise la substitution. Peut-il substituer ?"
     options:
       - { text: "Oui, si le patient est d'accord" }
-      - { text: "Non : la substitution n'est permise que dans les groupes inscrits sur cette liste", correct: true }
+      - { text: "Non : la substitution n'est permise que dans les groupes où un arrêté l'autorise", correct: true }
       - { text: "Oui : tout biosimilaire se substitue comme un générique" }
       - { text: "Oui, à condition d'enregistrer le numéro de lot" }
-    explanation: "Le pharmacien ne substitue un biosimilaire que si celui-ci appartient au même groupe biologique similaire que le médicament prescrit, si ce groupe figure sur la liste fixée par arrêté, si le prescripteur ne l'a pas exclu et sans dépense supplémentaire. Tous les médicaments biologiques ne sont donc pas substituables."
+    explanation: "Le pharmacien ne substitue un biosimilaire que dans un groupe où un arrêté le permet : un groupe inscrit sur la liste ou, s'il n'y est pas inscrit deux ans après le remboursement de son premier biosimilaire, un groupe pour lequel un autre arrêté autorise la substitution. S'y ajoutent les autres conditions : biosimilaire du même groupe que le médicament prescrit, pas d'exclusion par le prescripteur, pas de dépense supplémentaire. Tous les médicaments biologiques ne sont donc pas substituables."
     sources: [md-bio-delivrance, md-bio-prescription]
 
   - id: q-classer-generique-hybride
@@ -107,7 +107,7 @@ questions:
       - { text: "Hybride", correct: true }
       - { text: "Biosimilaire" }
       - { text: "Médicament de référence" }
-    explanation: "Le générique a la même forme pharmaceutique que le médicament de référence. Un médicament qui en diffère par la forme, le dosage, la voie d'administration ou les indications ne répond pas à la définition du générique : c'est un médicament hybride. Le biosimilaire concerne les médicaments biologiques."
+    explanation: "Le générique a la même forme pharmaceutique que le médicament de référence. L'ANSM définit l'hybride comme le médicament qui ne répond pas à la définition du générique parce qu'il diffère du médicament de référence par la forme, le dosage, la voie d'administration ou les indications : c'est la catégorie dont ce médicament peut relever. Le biosimilaire concerne les médicaments biologiques."
     sources: [ansm-hybrides, ansm-generiques]
 
   - id: q-infirmier-conformite
