@@ -8,6 +8,10 @@ import SceneAbsorption, { ABSORPTION_SCENES, type AbsorptionSceneName } from './
 import SceneVariability, { VARIABILITY_SCENES, type VariabilitySceneName } from './SceneVariability.astro';
 import SceneCourse, { COURSE_SCENES, type CourseSceneName } from './SceneCourse.astro';
 import SceneAutonomic, { AUTONOMIC_SCENES, type AutonomicSceneName } from './SceneAutonomic.astro';
+import SceneVigilance, { VIGILANCE_SCENES, type VigilanceSceneName } from './SceneVigilance.astro';
+import ScenePrescribing, { PRESCRIBING_SCENES, type PrescribingSceneName } from './ScenePrescribing.astro';
+import SceneDispensing, { DISPENSING_SCENES, type DispensingSceneName } from './SceneDispensing.astro';
+import SceneAdministration, { ADMINISTRATION_SCENES, type AdministrationSceneName } from './SceneAdministration.astro';
 
 export const SCENES = [
   'receptor',
@@ -30,14 +34,14 @@ export const SCENES = [
   'secretion',
   'enterohepatic',
 ] as const;
-export type SceneName = (typeof SCENES)[number] | AutonomicSceneName | AbsorptionSceneName | VariabilitySceneName | CourseSceneName;
+export type SceneName = (typeof SCENES)[number] | AutonomicSceneName | AbsorptionSceneName | VariabilitySceneName | CourseSceneName | VigilanceSceneName | PrescribingSceneName | DispensingSceneName | AdministrationSceneName;
 
 interface Props {
   name: SceneName;
 }
 
 const { name } = Astro.props;
-const known: readonly string[] = [...SCENES, ...AUTONOMIC_SCENES, ...ABSORPTION_SCENES, ...VARIABILITY_SCENES, ...COURSE_SCENES];
+const known: readonly string[] = [...SCENES, ...AUTONOMIC_SCENES, ...ABSORPTION_SCENES, ...VARIABILITY_SCENES, ...COURSE_SCENES, ...VIGILANCE_SCENES, ...PRESCRIBING_SCENES, ...DISPENSING_SCENES, ...ADMINISTRATION_SCENES];
 if (!known.includes(name)) throw new Error(`Scene: unknown picture "${name}".`);
 const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
 const at = (x: number, y: number): string => `translate(${x} ${y})`;
@@ -406,4 +410,8 @@ const sites = [
   <SceneAbsorption name={name} />
   <SceneVariability name={name} />
   <SceneCourse name={name} />
+  <SceneVigilance name={name} />
+  <ScenePrescribing name={name} />
+  <SceneDispensing name={name} />
+  <SceneAdministration name={name} />
 </svg>
