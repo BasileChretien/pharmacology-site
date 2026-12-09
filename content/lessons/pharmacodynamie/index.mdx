@@ -71,10 +71,71 @@ On range les cibles en cinq grandes catégories [[1]](#source-cnpm-cibles).
 Ce tableau résume la page du Collège national de pharmacologie médicale
 [[1]](#source-cnpm-cibles).
 
+Le schéma reprend ces cinq catégories, une à la fois [[1]](#source-cnpm-cibles). Les dessins
+sont simplifiés : ils montrent un seul cas par cible.
+
+<Explorer
+  title="Cinq catégories de cibles : que fait le médicament ?"
+  task="Choisissez une cible, puis ajoutez le médicament dans le dessin."
+  items={[
+    {
+      label: "Récepteur",
+      scene: "receptor",
+      text: "Le médicament se lie au récepteur, qui transmet ou non un signal à la cellule.",
+      off: "Sans médicament : le récepteur est libre.",
+      on: "Avec médicament : il est lié au récepteur. Le dessin montre le cas d'un agoniste : le récepteur transmet un signal à la cellule (chevrons).",
+      more: "Exemples cités par la source : récepteurs de l'adrénaline, de la dopamine, de la morphine ; récepteurs muscariniques de l'acétylcholine.",
+    },
+    {
+      label: "Canal ionique",
+      scene: "channel",
+      text: "Le médicament ouvre ou bloque le passage d'un ion.",
+      off: "Sans médicament : dans ce dessin, le canal laisse passer les ions (points).",
+      on: "Avec médicament : le dessin montre le cas d'un canal bloqué. Les ions ne passent plus.",
+      more: "Exemples cités par la source : anesthésiques locaux (canal sodique), antagonistes calciques (canal calcique de type L).",
+    },
+    {
+      label: "Enzyme",
+      scene: "enzyme",
+      text: "Le plus souvent, le médicament inhibe l'enzyme.",
+      off: "Sans médicament : l'enzyme fait sa réaction. Dans ce dessin, elle transforme une molécule (carré) en produits.",
+      on: "Avec médicament : l'enzyme est inhibée. La réaction ne se fait plus.",
+      more: "Exemples cités par la source : aspirine (cyclooxygénase), statines (HMG-CoA réductase), inhibiteurs de l'enzyme de conversion.",
+    },
+    {
+      label: "Transporteur",
+      scene: "transporter",
+      text: "Dans les exemples cités, le médicament bloque le transporteur.",
+      off: "Sans médicament : le transporteur fait passer une substance (points) à travers la membrane.",
+      on: "Avec médicament : le transporteur est bloqué. La substance ne passe plus.",
+      more: "Exemples cités par la source : digitaliques (Na+/K+ ATPase), oméprazole (pompe à protons), furosémide, fluoxétine (recapture de la sérotonine).",
+    },
+    {
+      label: "Récepteur qui règle la transcription",
+      scene: "nuclear",
+      text: "Le médicament modifie la synthèse de protéines.",
+      off: "Sans médicament : le récepteur, situé dans la cellule, est libre.",
+      on: "Avec médicament : il a traversé la membrane et s'est lié à son récepteur dans la cellule. Le récepteur module la transcription de l'ADN. Dans ce dessin, de nouvelles protéines apparaissent (losanges).",
+      more: "Exemples cités par la source : glucocorticoïdes, estradiol, progestérone, testostérone, hormones thyroïdiennes, vitamine D.",
+    },
+  ]}
+/>
+
 La nature de la cible fixe le délai de l'effet à l'échelle de la cellule : de l'ordre de la
 milliseconde pour un canal ionique, quelques secondes pour un récepteur, quelques minutes pour
 un récepteur doté d'une activité enzymatique, quelques heures quand la transcription de l'ADN
 est en jeu [[1]](#source-cnpm-cibles).
+
+<Explorer
+  variant="scale"
+  title="Délai de l'effet à l'échelle de la cellule, du plus court au plus long"
+  items={[
+    { tick: "Millisecondes", label: "Canal ionique", text: "Le délai est de l'ordre de la milliseconde." },
+    { tick: "Secondes", label: "Récepteur", text: "Le délai est de quelques secondes." },
+    { tick: "Minutes", label: "Récepteur doté d'une activité enzymatique", text: "Le délai est de quelques minutes." },
+    { tick: "Heures", label: "Transcription de l'ADN", text: "Le délai est de quelques heures." },
+  ]}
+/>
 
 <Verif
   question="Deux médicaments atteignent leur cible au même moment. L'un bloque un canal ionique, l'autre agit sur la transcription de l'ADN. Lequel a l'effet le plus rapide ?"
@@ -114,6 +175,14 @@ $C$ est la concentration et $\gamma$ le coefficient de Hill, qui traduit la pent
 $\gamma = 1$, la formule se simplifie : $E = E_{max} \times C / (CE_{50} + C)$
 [[3]](#source-cnpm-dose-effet).
 
+Le schéma applique cette formule à un médicament fictif.
+
+<EffectCurve
+  mode="shape"
+  title="Courbe concentration-effet d'un médicament fictif"
+  task="Déplacez un curseur à la fois et regardez ce qui change : le plateau, la position de la courbe ou sa pente."
+/>
+
 Puissance et efficacité sont deux choses différentes : un médicament peut agir à faible
 concentration et avoir pourtant un effet maximal plus bas qu'un autre
 [[2]](#source-cnpm-concentration-effet).
@@ -131,6 +200,11 @@ Après une dose unique, la concentration monte puis redescend, et l'effet fait d
 même dose donne des effets différents selon le moment. On ne peut donc pas parler de
 relation dose-effet, et il vaut mieux raisonner sur la concentration
 [[3]](#source-cnpm-dose-effet).
+
+<TimeCourse
+  title="Après une dose unique d'un médicament fictif : la concentration et l'effet au fil du temps"
+  task="Déplacez le moment observé, puis changez la dose."
+/>
 
 Après des administrations répétées, à l'état d'équilibre, la concentration est directement
 liée à la dose. Parler de relation dose-effet a alors un sens
@@ -167,6 +241,12 @@ L'affinité et l'activité intrinsèque sont indépendantes
 - deux agonistes de même affinité mais d'activité intrinsèque différente ont la même
   $CE_{50}$. Le plateau de l'un est plus bas.
 
+<EffectCurve
+  mode="agonist"
+  title="Un médicament fictif B comparé à un agoniste entier A, sur le même récepteur"
+  task="Baissez l'activité intrinsèque de B jusqu'à 0, puis changez sa CE50."
+/>
+
 Un agoniste entier peut atteindre l'effet maximal sans occuper tous les récepteurs. Ceux dont
 il n'a pas besoin sont appelés **récepteurs de réserve**
 [[2]](#source-cnpm-concentration-effet).
@@ -195,6 +275,14 @@ droite, et le plateau ne baisse que lorsque la réserve est épuisée
 **L'antagoniste physiologique, ou fonctionnel.** Il ne touche pas au récepteur de l'agoniste.
 Il s'oppose à son effet en agissant sur un autre récepteur ou un autre système
 [[2]](#source-cnpm-concentration-effet).
+
+Le schéma montre les deux premiers cas sur un agoniste fictif.
+
+<EffectCurve
+  mode="antagonist"
+  title="Courbe d'un agoniste fictif, seul puis en présence d'un antagoniste"
+  task="Choisissez un type d'antagoniste, puis déplacez le curseur."
+/>
 
 <Verif
   question="En présence d'un antagoniste, la courbe concentration-effet d'un agoniste est décalée vers la droite, et son plateau est inchangé. De quel antagoniste s'agit-il ?"
