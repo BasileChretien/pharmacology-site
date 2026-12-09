@@ -1,0 +1,474 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-inter-intra
+    type: qru
+    tracks: [all]
+    stem: "Deux patients reçoivent la même dose et n'ont pas le même effet. Comment appelle-t-on cette variabilité ?"
+    options:
+      - { text: "Interindividuelle", correct: true }
+      - { text: "Intra-individuelle" }
+      - { text: "Chronopharmacologique" }
+      - { text: "Tolérance" }
+    explanation: "La variabilité interindividuelle oppose deux personnes. La variabilité intra-individuelle concerne une même personne, d'un moment à l'autre. La tolérance est la baisse de l'effet chez une même personne quand les prises se répètent."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-ordres
+    type: qrm
+    tracks: [all]
+    stem: "De quels ordres peuvent être les sources de variabilité de la réponse à un médicament ?"
+    options:
+      - { text: "Pharmacocinétique", correct: true }
+      - { text: "Pharmacodynamique", correct: true }
+      - { text: "Chronopharmacologique", correct: true }
+      - { text: "Interindividuel" }
+    explanation: "Les sources de variabilité tiennent au devenir du médicament, à son mode d'action ou au moment de la prise. « Interindividuelle » dit entre qui la réponse varie, pas pourquoi."
+    sources: [cnpm-variabilite-generalites]
+
+  - id: q-pk-ou-pd
+    type: qru
+    tracks: [all]
+    stem: "Une personne âgée est plus sensible à la warfarine qu'un adulte jeune, alors que la concentration du médicament dans son sang est la même. De quel ordre est cette variabilité ?"
+    options:
+      - { text: "Pharmacodynamique", correct: true }
+      - { text: "Pharmacocinétique, par élimination rénale diminuée" }
+      - { text: "Pharmacocinétique, par métabolisme diminué" }
+      - { text: "Chronopharmacologique" }
+    explanation: "La concentration n'a pas changé : le devenir du médicament n'est donc pas en cause. À concentration égale, c'est l'effet qui change, ce qui définit une variabilité pharmacodynamique."
+    sources: [cnpm-variabilite-generalites, cnpm-variabilite-pd]
+
+  - id: q-age
+    type: qru
+    tracks: [all]
+    stem: "Quelle étape du devenir du médicament s'altère surtout avec l'âge ?"
+    options:
+      - { text: "L'élimination par le rein", correct: true }
+      - { text: "L'absorption digestive" }
+      - { text: "La distribution dans les tissus" }
+      - { text: "Le métabolisme par le foie" }
+    explanation: "Toutes les étapes peuvent changer avec l'âge, mais c'est surtout l'élimination rénale qui s'altère."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-age-vd
+    type: qru
+    tracks: [all]
+    stem: "Chez la personne âgée, que devient en général le volume de distribution d'une molécule lipophile ?"
+    options:
+      - { text: "Il augmente", correct: true }
+      - { text: "Il diminue, comme celui d'une molécule hydrophile" }
+      - { text: "Il ne change pas : seule l'élimination change avec l'âge" }
+      - { text: "Il augmente, comme celui d'une molécule hydrophile" }
+    explanation: "La part de graisse augmente et la part d'eau diminue : le volume de distribution augmente pour les molécules lipophiles, solubles dans les graisses, et diminue pour les hydrophiles."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-nouveau-ne
+    type: qrm
+    tracks: [all]
+    stem: "Quelles propositions sont exactes à propos du nouveau-né ?"
+    options:
+      - { text: "Ses réactions de phase I et de phase II sont immatures", correct: true }
+      - { text: "Sa filtration glomérulaire est fortement réduite", correct: true }
+      - { text: "La demi-vie des médicaments est allongée", correct: true }
+      - { text: "Sa clairance, rapportée au poids, dépasse celle de l'adulte" }
+      - { text: "Sa filtration glomérulaire atteint celle de l'adulte à 30 jours" }
+    explanation: "À la naissance, le métabolisme et la filtration glomérulaire sont immatures : la demi-vie des médicaments est allongée. La clairance élevée est celle du nourrisson, et la filtration glomérulaire n'atteint celle de l'adulte qu'au bout de 6 à 8 mois."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-nourrisson
+    type: qru
+    tracks: [all]
+    stem: "Chez le nourrisson, comment est en général la clairance rapportée au poids, par rapport à celle de l'adulte ?"
+    options:
+      - { text: "Plus élevée", correct: true }
+      - { text: "Plus basse, comme chez le nouveau-né" }
+      - { text: "Identique" }
+      - { text: "Plus basse jusqu'à l'âge de 2 ans" }
+    explanation: "Après la période néonatale, l'activité métabolique devient importante : la clairance rapportée au poids dépasse en général celle de l'adulte, et les prises doivent être plus rapprochées."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-grossesse-periode
+    type: qru
+    tracks: [all]
+    stem: "À quelle période de la grossesse le risque de malformation dû à un médicament est-il maximal ?"
+    options:
+      - { text: "Au début, pendant la formation des organes", correct: true }
+      - { text: "Au deuxième trimestre" }
+      - { text: "En fin de grossesse" }
+      - { text: "Il est le même pendant toute la grossesse" }
+    explanation: "Le risque tératogène est maximal au début, pendant la formation des organes. Un risque persiste ensuite, surtout pour le cerveau, et un médicament pris en fin de grossesse peut provoquer un accident chez le nouveau-né."
+    sources: [cnpm-variabilite-pd]
+
+  - id: q-renale
+    type: qru
+    tracks: [all]
+    stem: "Un médicament est éliminé par le rein. Que devient sa demi-vie quand la clairance de la créatinine baisse ?"
+    options:
+      - { text: "Elle s'allonge", correct: true }
+      - { text: "Elle raccourcit" }
+      - { text: "Elle ne change pas" }
+      - { text: "Elle s'allonge, sauf si l'insuffisance rénale est seulement fonctionnelle" }
+    explanation: "Pour un médicament éliminé par le rein, plus la clairance de la créatinine baisse, plus la demi-vie augmente. Cela vaut pour toute insuffisance rénale, y compris fonctionnelle, comme lors d'une déshydratation."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-cockcroft-calcul
+    type: calcul
+    tracks: [all]
+    stem: "Patient fictif : un homme de 70 ans, 70 kg, créatininémie de 123 µmol/L. Avec la formule de Cockcroft et Gault (K = 1,23 pour l'homme), quelle est sa clairance de la créatinine, en mL/min, arrondie à l'unité ?"
+    answer: "49"
+    explanation: "CLcr = K × (140 − âge) × poids / créatininémie = 1,23 × (140 − 70) × 70 / 123 = 49 mL/min."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-cockcroft-creatininemie
+    type: calcul
+    tracks: [all]
+    stem: "Patient fictif : un homme de 80 ans, 60 kg. Sa créatininémie, qui était de 123 µmol/L, passe à 246 µmol/L. Avec la formule de Cockcroft et Gault (K = 1,23 pour l'homme), quelle est sa nouvelle clairance de la créatinine, en mL/min, arrondie à l'unité ?"
+    answer: "18"
+    explanation: "CLcr = 1,23 × (140 − 80) × 60 / 246 = 18 mL/min. La créatininémie est au dénominateur : quand elle double, la clairance estimée est divisée par deux (elle valait 36 mL/min)."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-cockcroft-donnees
+    type: qrm
+    tracks: [all]
+    stem: "Quelles données entrent dans la formule de Cockcroft et Gault ?"
+    options:
+      - { text: "L'âge", correct: true }
+      - { text: "Le poids", correct: true }
+      - { text: "Le sexe", correct: true }
+      - { text: "La créatininémie", correct: true }
+      - { text: "La taille" }
+      - { text: "La concentration d'albumine dans le sang" }
+    explanation: "La formule utilise l'âge, le poids, le sexe (par le coefficient K) et la créatininémie."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-hepatique
+    type: qrm
+    tracks: [all]
+    stem: "Quelles conséquences l'insuffisance hépatique peut-elle avoir ?"
+    options:
+      - { text: "Une biodisponibilité augmentée pour certains médicaments", correct: true }
+      - { text: "Une fraction libre augmentée", correct: true }
+      - { text: "Une activité des cytochromes P450 diminuée", correct: true }
+      - { text: "Un effet de premier passage augmenté" }
+      - { text: "Une synthèse d'albumine augmentée" }
+    explanation: "Le sang contourne en partie le foie : l'effet de premier passage diminue et la biodisponibilité augmente. Le foie fabrique moins d'albumine, donc la fraction libre augmente, et ses enzymes sont moins actives."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-metaboliseur-lent
+    type: qru
+    tracks: [all]
+    stem: "Un métaboliseur lent et un métaboliseur rapide reçoivent la même dose d'un médicament éliminé par l'enzyme concernée. Que peut-on prévoir ?"
+    options:
+      - { text: "Des concentrations plus élevées chez le métaboliseur lent", correct: true }
+      - { text: "Des concentrations plus élevées chez le métaboliseur rapide" }
+      - { text: "Les mêmes concentrations, mais plus d'effets indésirables chez le métaboliseur lent" }
+      - { text: "Des concentrations plus basses chez le métaboliseur lent, qui a besoin de doses supérieures" }
+    explanation: "Le métaboliseur lent élimine moins vite : à dose égale, ses concentrations sont bien plus élevées et il est plus exposé aux effets indésirables. Le besoin de doses supérieures est celui du métaboliseur ultrarapide."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-omeprazole
+    type: qru
+    tracks: [all]
+    stem: "L'oméprazole, qui diminue l'acidité de l'estomac, est métabolisé par le CYP2C19. Que prévoir chez un métaboliseur lent du CYP2C19, à dose égale ?"
+    options:
+      - { text: "Une concentration plus élevée et une acidité qui baisse davantage", correct: true }
+      - { text: "Une concentration plus élevée et une acidité qui baisse moins" }
+      - { text: "Une concentration plus basse et une acidité qui baisse moins" }
+      - { text: "Aucune différence, car seul le CYP2D6 varie selon les gènes" }
+    explanation: "Le métaboliseur lent élimine lentement l'oméprazole : sa concentration est plus élevée, et l'effet sur l'acidité de l'estomac est plus marqué."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-ultrarapide
+    type: qru
+    tracks: [all]
+    stem: "Qu'est-ce qui caractérise un métaboliseur ultrarapide ?"
+    options:
+      - { text: "Il porte plusieurs copies du gène et a besoin de doses bien supérieures", correct: true }
+      - { text: "Il ne porte pas de variant déficitaire et son enzyme fonctionne normalement" }
+      - { text: "Il prend un inducteur enzymatique" }
+      - { text: "Sa clairance est parfois 10 fois plus basse" }
+    explanation: "Le métaboliseur ultrarapide porte plusieurs copies d'un gène du métabolisme : il élimine beaucoup plus vite. Ce profil est décrit pour le CYP2D6. L'absence de variant déficitaire définit le métaboliseur rapide, et la clairance très basse le métaboliseur lent."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-inhibition
+    type: qru
+    tracks: [all]
+    stem: "Un patient équilibré sous un médicament A commence un inhibiteur de l'enzyme qui métabolise A. Que se passe-t-il ?"
+    options:
+      - { text: "La concentration de A monte, en quelques heures", correct: true }
+      - { text: "La concentration de A baisse, en quelques heures" }
+      - { text: "La concentration de A monte, après plusieurs semaines" }
+      - { text: "La concentration de A ne change pas" }
+    explanation: "L'inhibition ralentit l'élimination de A : sa concentration monte et le risque d'effets indésirables augmente. Les conséquences sont rapides, de l'ordre de quelques heures."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-induction
+    type: qru
+    tracks: [all]
+    stem: "Un patient équilibré sous un médicament A commence un inducteur de l'enzyme qui métabolise A. Que se passe-t-il ?"
+    options:
+      - { text: "La concentration de A baisse, en quelques jours à quelques semaines", correct: true }
+      - { text: "La concentration de A baisse, en quelques heures" }
+      - { text: "La concentration de A monte, en quelques jours à quelques semaines" }
+      - { text: "La concentration de A ne change pas" }
+    explanation: "L'induction accélère l'élimination de A : sa concentration baisse et son efficacité peut disparaître. L'organisme doit fabriquer davantage d'enzyme, ce qui prend du temps."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-arret-inducteur
+    type: qru
+    tracks: [all]
+    stem: "La dose d'un médicament A a été augmentée pour compenser un inducteur enzymatique. On arrête l'inducteur sans changer la dose de A. Quel est le risque ?"
+    options:
+      - { text: "Un surdosage de A quelques jours après l'arrêt", correct: true }
+      - { text: "Une perte d'efficacité de A quelques heures après l'arrêt" }
+      - { text: "Aucun : l'effet de l'inducteur persiste après son arrêt" }
+      - { text: "Une tolérance à A" }
+    explanation: "Sans l'inducteur, l'élimination de A ralentit. La dose, qui avait été augmentée, devient trop forte : il faut penser à la diminuer."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-arret-inhibiteur
+    type: qru
+    tracks: [all]
+    stem: "La dose d'un médicament A a été diminuée parce que le patient prend un inhibiteur de l'enzyme qui métabolise A. On arrête l'inhibiteur sans changer la dose de A. Quel est le risque ?"
+    options:
+      - { text: "Une perte d'efficacité de A quelques heures après l'arrêt", correct: true }
+      - { text: "Un surdosage de A quelques heures après l'arrêt" }
+      - { text: "Un surdosage de A quelques jours après l'arrêt" }
+      - { text: "Aucun : la dose de A avait déjà été adaptée" }
+    explanation: "Sans l'inhibiteur, l'élimination de A reprend sa vitesse habituelle. La dose, qui avait été diminuée, devient trop faible : il faut penser à l'augmenter."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-interaction-pd
+    type: qru
+    tracks: [all]
+    stem: "Un antivitamine K est associé à un antiagrégant plaquettaire, et le risque de saignement augmente. De quel type d'interaction s'agit-il ?"
+    options:
+      - { text: "Pharmacodynamique : les deux médicaments agissent sur une même fonction", correct: true }
+      - { text: "Pharmacocinétique, par induction enzymatique" }
+      - { text: "Pharmacocinétique, par inhibition enzymatique" }
+      - { text: "Pharmacocinétique, par diminution de l'absorption" }
+    explanation: "Les deux médicaments agissent sur une même fonction de l'organisme, sans que leur concentration change : c'est une interaction pharmacodynamique."
+    sources: [cnpm-variabilite-pd]
+
+  - id: q-aliments
+    type: qrm
+    tracks: [all]
+    stem: "Quelles propositions sont exactes à propos de l'alimentation ?"
+    options:
+      - { text: "Le calcium du lait gêne l'absorption des tétracyclines", correct: true }
+      - { text: "Les graisses d'un repas peuvent augmenter ou diminuer l'absorption, selon le médicament", correct: true }
+      - { text: "Le jus de pamplemousse fait baisser la concentration des médicaments que le CYP3A4 dégrade" }
+      - { text: "Tous les médicaments se prennent à distance des repas" }
+    explanation: "Le lait et la teneur en graisses du repas peuvent modifier l'absorption de certains médicaments. Le jus de pamplemousse inhibe le CYP3A4 de l'intestin : la concentration des médicaments concernés monte. Certains médicaments se prennent à distance des repas, d'autres pendant."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-chrono
+    type: qru
+    tracks: [all]
+    stem: "À quel moment de la journée le cortisol du sang est-il au plus haut, chez une personne qui dort la nuit et s'active le jour ?"
+    options:
+      - { text: "Vers 7 heures du matin", correct: true }
+      - { text: "En fin de journée" }
+      - { text: "En milieu de nuit" }
+      - { text: "En début d'après-midi" }
+    explanation: "Le cortisol est au plus haut vers 7 heures et au plus bas en fin de journée. Les corticoïdes sont plus efficaces en une seule prise le matin."
+    sources: [cnpm-variabilite-generalites]
+
+  - id: q-tolerance
+    type: qru
+    tracks: [all]
+    stem: "Après plusieurs semaines de traitement, la même dose d'un médicament fait moins d'effet qu'au début, alors que sa concentration dans le sang n'a pas changé. Comment appelle-t-on ce phénomène ?"
+    options:
+      - { text: "La tolérance", correct: true }
+      - { text: "L'induction enzymatique" }
+      - { text: "La variabilité interindividuelle" }
+      - { text: "L'antagonisme" }
+    explanation: "La tolérance est la diminution de l'effet lors de prises répétées. Ici, la concentration n'a pas changé : le médicament n'a donc pas accéléré son propre métabolisme, ce qui ne serait pas une tolérance à proprement parler."
+    sources: [cnpm-variabilite-pd]
+
+  - id: q-tachyphylaxie
+    type: qroc
+    tracks: [all]
+    stem: "Comment appelle-t-on une tolérance qui apparaît rapidement, dès les premières doses ?"
+    answer: "tachyphylaxie"
+    explanation: "La tachyphylaxie est une tolérance qui apparaît dès les premières doses."
+    sources: [cnpm-variabilite-pd]
+
+  - id: q-tolerance-classes
+    type: qrm
+    tracks: [all]
+    stem: "Parmi ces classes, lesquelles donnent une tolérance ?"
+    options:
+      - { text: "Les analgésiques opioïdes", correct: true }
+      - { text: "Les benzodiazépines", correct: true }
+      - { text: "Les dérivés nitrés", correct: true }
+      - { text: "Les antibiotiques macrolides" }
+      - { text: "Les antivitamines K" }
+    explanation: "Les analgésiques opioïdes, les benzodiazépines, les bêta-2 agonistes et les dérivés nitrés donnent une tolérance. Les macrolides et les antivitamines K apparaissent dans la leçon à propos des interactions."
+    sources: [cnpm-variabilite-pd]
+
+  - id: q-arret-progressif
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi un corticoïde pris longtemps s'arrête-t-il progressivement ?"
+    options:
+      - { text: "Parce que le traitement a modifié des boucles de régulation, qui ont besoin de temps pour se remettre en route", correct: true }
+      - { text: "Parce qu'il est un inducteur enzymatique, dont l'effet met quelques jours à disparaître" }
+      - { text: "Parce qu'une tachyphylaxie apparaît à l'arrêt" }
+      - { text: "Parce que sa demi-vie s'allonge avec la durée du traitement" }
+    explanation: "Un traitement prolongé peut modifier des boucles de régulation de l'organisme, comme l'axe corticotrope. L'arrêt progressif leur laisse le temps de se remettre en route. Cette dépendance ne concerne pas que les psychotropes."
+    sources: [cnpm-variabilite-pd]
+
+  - id: q-statines
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Pourquoi un inhibiteur du CYP3A4 fait-il monter la concentration de simvastatine et pas celle de pravastatine ?"
+    options:
+      - { text: "La simvastatine est métabolisée par le CYP3A4, la pravastatine n'est pas métabolisée", correct: true }
+      - { text: "La pravastatine est un inducteur du CYP3A4" }
+      - { text: "La simvastatine est éliminée par le rein" }
+      - { text: "La pravastatine est métabolisée par une enzyme de phase II, que l'inhibiteur bloque aussi" }
+    explanation: "La simvastatine subit un fort effet de premier passage qui dépend du CYP3A4 : sa concentration monte de près de 20 fois. La pravastatine n'est pas métabolisée et reste inchangée."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-polymorphismes
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Chez un sujet déficitaire en TPMT, quel risque est associé à l'azathioprine ?"
+    options:
+      - { text: "Une aplasie médullaire", correct: true }
+      - { text: "Une toxicité musculaire" }
+      - { text: "Des accidents hémorragiques" }
+      - { text: "Des dyskinésies" }
+    explanation: "Le déficit en TPMT expose à une aplasie médullaire sous azathioprine. La toxicité musculaire est celle de la simvastatine, les accidents hémorragiques ceux des anticoagulants oraux chez le métaboliseur lent du CYP2C9, les dyskinésies celles des neuroleptiques chez le métaboliseur lent du CYP2D6."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-dpd
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient doit commencer une chimiothérapie par 5-fluorouracile. Quel examen est recommandé avant le traitement pour rechercher un déficit en DPD ?"
+    options:
+      - { text: "La mesure de l'uracilémie", correct: true }
+      - { text: "Le calcul de la clairance de la créatinine" }
+      - { text: "La mesure de la créatininémie" }
+      - { text: "Aucun : le déficit se révèle par la surveillance des effets indésirables" }
+    explanation: "L'Institut national du cancer et la Haute Autorité de santé recommandent de mesurer l'uracilémie avant une chimiothérapie par fluoropyrimidine. Selon le résultat, le traitement est contre-indiqué ou sa dose de départ est adaptée."
+    sources: [has-dpd-uracilemie]
+
+  - id: q-gelule
+    type: qru
+    tracks: [pharmacie]
+    stem: "Un patient demande s'il peut ouvrir sa gélule pour l'avaler plus facilement. Que répondre ?"
+    options:
+      - { text: "Il faut d'abord vérifier que cela ne change pas le devenir du médicament pour cette spécialité", correct: true }
+      - { text: "Oui : ouvrir une gélule ne change que la vitesse d'absorption, pas la biodisponibilité" }
+      - { text: "Non : ouvrir une gélule diminue la biodisponibilité, quelle que soit la spécialité" }
+      - { text: "Oui, à condition de prendre le contenu au milieu d'un repas" }
+    explanation: "Selon la spécialité, ouvrir la gélule peut diminuer la biodisponibilité ou ne rien changer : il faut le vérifier avant de l'autoriser."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-pamplemousse-comptoir
+    type: qru
+    tracks: [pharmacie]
+    stem: "Un patient sous simvastatine boit chaque jour du jus de pamplemousse. Quel risque faut-il avoir à l'esprit ?"
+    options:
+      - { text: "Une toxicité musculaire, car la concentration de simvastatine monte", correct: true }
+      - { text: "Une perte d'efficacité, car la concentration de simvastatine baisse" }
+      - { text: "Une moins bonne absorption, car le jus se lie à la simvastatine" }
+      - { text: "Une tolérance à la simvastatine" }
+    explanation: "Le jus de pamplemousse inhibe le CYP3A4 de l'intestin, qui dégrade la simvastatine : sa biodisponibilité augmente, avec un risque de toxicité musculaire."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-deshydratation
+    type: qru
+    tracks: [infirmier]
+    stem: "Une patiente âgée sous diurétique boit très peu depuis plusieurs jours de forte chaleur. Quel risque faut-il avoir à l'esprit pour ses médicaments éliminés par le rein ?"
+    options:
+      - { text: "Un surdosage", correct: true }
+      - { text: "Une perte d'efficacité par induction" }
+      - { text: "Une tolérance" }
+      - { text: "Une moins bonne absorption digestive" }
+    explanation: "La déshydratation entraîne une insuffisance rénale fonctionnelle : les médicaments éliminés par le rein s'accumulent."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-gastroenterite
+    type: qru
+    tracks: [infirmier]
+    stem: "Un nourrisson traité par la bouche a une gastroentérite. Que devient le plus souvent la biodisponibilité de son médicament ?"
+    options:
+      - { text: "Elle baisse, parfois fortement", correct: true }
+      - { text: "Elle augmente, car la paroi de l'intestin est altérée" }
+      - { text: "Elle ne change pas tant qu'il ne vomit pas" }
+      - { text: "Elle ne change pas, mais la demi-vie s'allonge" }
+    explanation: "Une gastroentérite peut faire varier brutalement la biodisponibilité, le plus souvent à la baisse : le médicament reste moins longtemps au contact de la paroi de l'intestin. Ces baisses sont souvent graves chez le nourrisson et la personne âgée."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-allaitement
+    type: qru
+    tracks: [maieutique]
+    stem: "À quel moment une femme qui allaite prend-elle son médicament ?"
+    options:
+      - { text: "Dans les 30 à 60 minutes après la tétée, et 3 à 4 heures avant la suivante", correct: true }
+      - { text: "Dans les 30 à 60 minutes avant la tétée" }
+      - { text: "Pendant la tétée" }
+      - { text: "3 à 4 heures après la tétée, juste avant la suivante" }
+    explanation: "Ainsi, le médicament est au plus bas dans le sang de la mère au moment de la tétée, et sa concentration dans le lait est relativement faible."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-foetus-ains
+    type: qru
+    tracks: [maieutique]
+    stem: "À quel risque un anti-inflammatoire non stéroïdien expose-t-il le fœtus ?"
+    options:
+      - { text: "La fermeture du canal artériel", correct: true }
+      - { text: "Un ictère nucléaire" }
+      - { text: "Une immaturité de la glucuroconjugaison" }
+      - { text: "Une saturation de l'albumine par la bilirubine" }
+    explanation: "Les anti-inflammatoires non stéroïdiens exposent à la fermeture du canal artériel. L'ictère nucléaire est le risque d'un médicament fortement lié à l'albumine chez le nouveau-né, dont il déplace la bilirubine."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-macrolides
+    type: qru
+    tracks: [odontologie]
+    stem: "Parmi ces médicaments, lequel est un inhibiteur puissant du CYP3A4 ?"
+    options:
+      - { text: "La clarithromycine", correct: true }
+      - { text: "La rifampicine" }
+      - { text: "Le millepertuis" }
+      - { text: "La carbamazépine" }
+    explanation: "Les macrolides, comme la clarithromycine, sont des inhibiteurs puissants du CYP3A4. La rifampicine, le millepertuis et la carbamazépine en sont des inducteurs."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-tetracyclines-dents
+    type: qru
+    tracks: [odontologie]
+    stem: "Pourquoi les tétracyclines sont-elles à éviter chez la femme qui allaite ?"
+    options:
+      - { text: "Le bourgeon dentaire de l'enfant peut être atteint, avec un émail définitivement fragile", correct: true }
+      - { text: "Le calcium du lait empêche leur absorption chez la mère" }
+      - { text: "Elles inhibent le CYP3A4 de l'enfant" }
+      - { text: "Elles ne passent pas dans le lait et perdent leur effet" }
+    explanation: "Les tétracyclines exposent l'enfant à une coloration anormale des dents ou à un défaut de leur formation. Chez la femme qui allaite, elles peuvent atteindre le bourgeon dentaire de l'enfant."
+    sources: [cnpm-variabilite-pd]
+
+  - id: q-patient-age
+    type: qru
+    tracks: [reeducation]
+    stem: "Pourquoi l'effet d'un médicament est-il souvent difficile à interpréter chez une personne âgée ?"
+    options:
+      - { text: "Parce que la pharmacodynamie, la pharmacocinétique et les maladies associées s'y mêlent", correct: true }
+      - { text: "Parce que seule l'élimination par le rein change avec l'âge" }
+      - { text: "Parce que la sensibilité aux médicaments diminue toujours avec l'âge" }
+      - { text: "Parce que l'âge ne change que l'absorption" }
+    explanation: "Chez la personne âgée, il est souvent difficile de séparer ce qui tient à la pharmacodynamie, à la pharmacocinétique et aux maladies associées."
+    sources: [cnpm-variabilite-pd]
+
+  - id: q-hypotension-orthostatique
+    type: qru
+    tracks: [reeducation]
+    stem: "Chez une patiente âgée sous antihypertenseur, la pression artérielle chute quand elle passe de la position couchée à la position debout. Comment appelle-t-on cet effet ?"
+    options:
+      - { text: "Une hypotension orthostatique", correct: true }
+      - { text: "Une hypoglycémie" }
+      - { text: "Une tolérance" }
+      - { text: "Une tachyphylaxie" }
+    explanation: "Sous antihypertenseur ou sous neuroleptique, la personne âgée est plus sujette à l'hypotension orthostatique, la chute de la pression artérielle au passage à la position debout. L'hypoglycémie se voit sous insuline ou sous sulfamide hypoglycémiant."
+    sources: [cnpm-variabilite-pd]
