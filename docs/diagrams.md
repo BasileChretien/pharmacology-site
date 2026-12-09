@@ -9,7 +9,7 @@ new one fits the others and so that the site can be translated.
 | --- | --- | --- |
 | Model | `src/lib/pd.ts`, `src/lib/pk-oral.ts`, `src/lib/pk.ts` | The pharmacology: pure functions, unit-tested |
 | Geometry | `src/lib/plot.ts` | Scales and paths of a chart |
-| View | `src/lib/effect-curve.ts`, `time-course.ts`, `partition.ts`, `decline.ts` | From the position of the controls to a `View`: paths, texts, attributes, what is shown, and the description |
+| View | `src/lib/effect-curve.ts`, `time-course.ts`, `partition.ts`, `decline.ts`, `clearance.ts`, `half-life.ts` | From the position of the controls to a `View`: paths, texts, attributes, what is shown, and the description |
 | Wiring | `src/lib/diagram-dom.ts` | Browser only, shared by all diagrams: reads the controls, calls the view, applies it |
 | Markup | `src/components/*.astro` | The SVG and the controls, drawn at build time from the same view |
 | Words | `src/i18n/fr.ts` and the lesson | Everything a reader sees or hears |
@@ -27,6 +27,10 @@ browser, at each change. Without JavaScript the reader keeps the picture and its
   zones (bound and free; plasma and tissues, with the volume of distribution).
 - `<Decline title="…" task="…" />`: concentration falling after an intravenous dose, with one
   or two compartments.
+- `<Clearance title="…" task="…" />`: clearance as an area (width = clearance, height =
+  concentration, area = amount eliminated per hour).
+- `<HalfLife title="…" task="…" />`: what remains over time, from clearance and volume of
+  distribution, with a mark at each half-life.
 - `<Explorer title="…" task="…" items={[…]} />`: things to look at one by one. An item with a
   `scene` (the names are listed in `Scene.astro`) shows a pictogram with a switch between its
   two states, and needs `off` and `on` sentences; `states` names the two states when they are

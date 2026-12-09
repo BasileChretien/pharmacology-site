@@ -19,6 +19,8 @@ export const fr = {
     dose: 'mg',
     hours: 'h',
     litres: 'L',
+    clearance: 'L/h',
+    rate: 'mg/h',
     percent: '%',
     times: '× {value}',
     withUnit: '{value} {unit}',
@@ -196,6 +198,53 @@ export const fr = {
         "C'est la phase de distribution : la concentration baisse surtout parce que le médicament quitte le plasma pour les tissus.",
       elimination:
         "C'est la phase d'élimination : la concentration baisse parce que le médicament quitte l'organisme.",
+    },
+  },
+  clearance: {
+    xAxis: 'Clairance (L/h)',
+    yAxis: 'Concentration plasmatique (mg/L)',
+    controls: {
+      renal: 'Clairance rénale',
+      other: 'Clairance hépatique et autres',
+      c: 'Concentration plasmatique',
+    },
+    readouts: {
+      outTotal: 'Clairance totale',
+      outRate: "Vitesse d'élimination",
+    },
+    legend: {
+      renal: 'Rectangle plein : part du rein',
+      other: 'Rectangle à bord en tirets : part du foie et des autres organes',
+      area: "Surface totale : quantité éliminée par heure",
+    },
+    formula: ["\\text{vitesse d'élimination} = Cl \\times C", 'Cl = Cl_{rénale} + Cl_{hépatique} + Cl_{autres}'],
+    formulaNote: '',
+    describe:
+      "Clairance rénale {renal} L/h, clairance hépatique et autres {other} L/h : la clairance totale est de {total} L/h. À une concentration de {c} mg/L, le médicament est éliminé à la vitesse de {total} × {c} = {rate} mg/h, dont {renalRate} mg/h par le rein.",
+  },
+  halfLife: {
+    xAxis: 'Temps (h)',
+    yAxis: 'Concentration restante, en % de la concentration de départ',
+    controls: {
+      cl: 'Clairance',
+      vd: 'Volume de distribution',
+    },
+    readouts: {
+      outHalfLife: 'Demi-vie',
+      outFive: 'Cinq demi-vies',
+    },
+    legend: {
+      current: 'Trait plein : réglages actuels',
+      start: 'Tirets : réglages de départ',
+      mark: 'Points : une demi-vie de plus à chaque point',
+    },
+    formula: ['t_{1/2} = \\frac{\\ln 2 \\times V_d}{Cl} \\approx \\frac{0{,}693 \\times V_d}{Cl}'],
+    formulaNote: 'Modèle à un compartiment.',
+    describe: {
+      main: "Clairance {cl} L/h et volume de distribution {vd} L : la demi-vie est de {halfLife} h. À chaque demi-vie, la moitié de ce qui reste est éliminée ; au bout de cinq demi-vies, soit {five} h, environ 97 % sont éliminés.",
+      longer: "La demi-vie est plus longue qu'au départ : la courbe descend moins vite.",
+      shorter: "La demi-vie est plus courte qu'au départ : la courbe descend plus vite.",
+      beyond: 'Les cinq demi-vies dépassent les {duration} h du graphique.',
     },
   },
   explorer: {
