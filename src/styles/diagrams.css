@@ -98,6 +98,12 @@ section.diagram .guide {
   stroke-dasharray: 2 3;
 }
 
+section.diagram .guide.strong {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 2 4;
+}
+
 section.diagram .probe {
   stroke: var(--ink);
   stroke-width: 1.5;
@@ -140,6 +146,10 @@ section.diagram .swatch {
 
 section.diagram .swatch.dashed {
   border-top: 2px dashed var(--line-strong);
+}
+
+section.diagram .swatch.dotted {
+  border-top: 2px dotted var(--ink);
 }
 
 section.diagram .swatch.dot,
@@ -409,6 +419,11 @@ section.diagram .swatch.upright {
   grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
 }
 
+.explorer[data-single] .panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+}
+
 .explorer .panel p {
   margin: 0 0 0.6rem;
 }
@@ -527,6 +542,26 @@ svg.scene {
   fill: var(--m-ciel);
   stroke: var(--m-trait);
   stroke-width: 1.5;
+}
+
+.scene .vessel {
+  fill: var(--warn-soft);
+  stroke: var(--warn-line);
+  stroke-width: 1.5;
+}
+
+.scene .filter {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-dasharray: 5 7;
+}
+
+.scene .toxic {
+  fill: var(--warn-soft);
+  stroke: var(--bad);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
 }
 
 .scene .protein {

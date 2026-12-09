@@ -62,6 +62,24 @@ Une molécule hydrophile, à l'inverse, peut être excrétée directement, sans 
 [[2]](#source-sp-elimination). Certains médicaments ne sont pas métabolisés du tout : ils
 quittent l'organisme uniquement sous forme inchangée [[1]](#source-cnpm-etapes).
 
+Le schéma montre ce que change une biotransformation pour une molécule liposoluble
+[[1]](#source-cnpm-etapes) [[3]](#source-sp-metabolism). Le dessin est simplifié.
+
+<Explorer
+  title="Une molécule liposoluble filtrée par le rein, avant et après biotransformation"
+  task="Passez d'un cas à l'autre dans le dessin."
+  items={[
+    {
+      label: "Dans le tubule du rein",
+      scene: "tubule",
+      states: ["Molécule inchangée", "Après biotransformation"],
+      text: "La bande du haut représente le sang ; celle du bas, le tubule du rein, où se forme l'urine. La gélule représente le médicament.",
+      off: "Inchangée : la molécule liposoluble retraverse la paroi du tubule et retourne dans le sang.",
+      on: "Rendue hydrosoluble par une biotransformation (carré ajouté) : elle reste en général dans le tubule et part dans l'urine.",
+    },
+  ]}
+/>
+
 Les biotransformations ont lieu surtout dans le foie et l'intestin. Il en existe aussi dans le
 poumon, le rein et le plasma [[1]](#source-cnpm-etapes).
 
@@ -78,6 +96,48 @@ vient. Ce n'est pas toujours vrai [[1]](#source-cnpm-etapes) :
 - le médicament administré peut être inactif, et son métabolite actif : c'est une
   **prodrogue**. Le valganciclovir est une prodrogue du ganciclovir
   [[1]](#source-cnpm-etapes).
+
+Le schéma reprend ces quatre cas [[1]](#source-cnpm-etapes) [[3]](#source-sp-metabolism).
+Les dessins forcent le trait : une forme y agit sur la cible, ou n'y agit pas du tout.
+
+<Explorer
+  title="Le médicament administré et son métabolite : lequel agit ?"
+  task="Choisissez un cas, puis passez du médicament administré à son métabolite."
+  items={[
+    {
+      label: "Cas général",
+      scene: "fate-usual",
+      states: ["Médicament administré", "Métabolite"],
+      text: "En règle générale, un métabolite est moins actif et moins toxique que le médicament dont il vient.",
+      off: "Le médicament administré (gélule) agit sur sa cible (chevrons).",
+      on: "Dans ce dessin, le métabolite (gélule avec un carré) n'agit plus sur la cible.",
+    },
+    {
+      label: "Métabolite actif",
+      scene: "fate-active",
+      states: ["Médicament administré", "Métabolite"],
+      text: "Un métabolite peut être actif.",
+      off: "Le médicament administré agit sur sa cible.",
+      on: "Le métabolite agit lui aussi. Exemple de la source : le diazépam et ses métabolites, le desméthyldiazépam puis l'oxazépam.",
+    },
+    {
+      label: "Métabolite plus toxique",
+      scene: "fate-toxic",
+      states: ["Médicament administré", "Métabolite"],
+      text: "Un métabolite peut être plus toxique que le médicament administré.",
+      off: "Le médicament administré agit sur sa cible.",
+      on: "Dans ce dessin, le métabolite est toxique (forme en étoile).",
+    },
+    {
+      label: "Prodrogue",
+      scene: "fate-prodrug",
+      states: ["Médicament administré", "Métabolite"],
+      text: "Le médicament administré est inactif, et son métabolite actif.",
+      off: "La prodrogue n'agit pas sur la cible.",
+      on: "Le métabolite agit sur la cible. Exemple de la source : le valganciclovir, prodrogue du ganciclovir.",
+    },
+  ]}
+/>
 
 <Verif
   question="Un médicament est une prodrogue. Que se passe-t-il si l'enzyme qui le transforme est bloquée ?"
@@ -107,6 +167,29 @@ l'oxazépam, issu de la phase I, est ensuite conjugué à l'acide glucuronique, 
 inactif est excrété [[3]](#source-sp-metabolism). Le paracétamol, lui, est métabolisé par
 glucuronoconjugaison. Cette réaction, qui fixe l'acide glucuronique sur la molécule, est
 catalysée par les UDP-glucuronyl-transférases, ou UGT [[1]](#source-cnpm-etapes).
+
+<Explorer
+  title="Ce que chaque phase fait à la molécule"
+  task="Choisissez une phase, puis comparez la molécule avant et après."
+  items={[
+    {
+      label: "Phase I : fonctionnalisation",
+      scene: "phase-one",
+      states: ["Avant", "Après"],
+      text: "Un groupement chimique est modifié ou ajouté. Réactions : oxydation, réduction, hydrolyse.",
+      off: "Avant : la molécule (gélule) près de l'enzyme.",
+      on: "Après : un groupement a été modifié ou ajouté (rond).",
+    },
+    {
+      label: "Phase II : conjugaison",
+      scene: "phase-two",
+      states: ["Avant", "Après"],
+      text: "Un groupement polaire est fixé sur la molécule, avec l'acide glucuronique le plus souvent.",
+      off: "Avant : la molécule, ici déjà passée par la phase I. Ce passage n'est pas obligatoire.",
+      on: "Après : un groupement polaire est fixé (carré). Un métabolite conjugué est le plus souvent moins actif que le médicament.",
+    },
+  ]}
+/>
 
 Un métabolite conjugué est le plus souvent moins actif que le médicament
 [[1]](#source-cnpm-etapes). Il y a des exceptions : la morphine-6-glucuronide, métabolite de
@@ -157,6 +240,15 @@ inhibiteurs les plus connus figurent des antibiotiques (ciprofloxacine, érythro
 antifongiques (kétoconazole, miconazole), un antidépresseur (fluvoxamine) et un
 antirétroviral (ritonavir) [[1]](#source-cnpm-etapes).
 
+Le schéma compare l'allure des deux phénomènes sur un exemple fictif : seules les vitesses,
+lente pour l'induction et rapide pour l'inhibition, viennent de la source
+[[1]](#source-cnpm-etapes).
+
+<Interaction
+  title="Un inducteur ou un inhibiteur enzymatique s'ajoute au traitement : l'enzyme et le médicament associé au fil des jours"
+  task="Choisissez l'inducteur ou l'inhibiteur, puis déplacez le moment observé du jour 0 au jour 14."
+/>
+
 <Verif
   question="Un patient traité depuis longtemps par un inducteur enzymatique arrête ce traitement. Il prend un autre médicament, actif par lui-même et métabolisé par l'enzyme induite, dont la dose avait été augmentée pendant l'induction. Que devient ce médicament si sa dose n'est pas revue ?"
   options={["Ses concentrations baissent en quelques heures", "Ses concentrations montent en quelques jours, avec un risque de surdosage", "Rien ne change, l'induction est définitive"]}
@@ -188,6 +280,29 @@ de l'urine compte, parce qu'il change l'ionisation du médicament : un acide fai
 excrété dans une urine alcaline, une base faible dans une urine acide
 [[2]](#source-sp-elimination).
 
+<Explorer
+  title="Deux mécanismes font passer un médicament du sang vers l'urine"
+  task="Choisissez un mécanisme, puis comparez les deux cas dans le dessin."
+  items={[
+    {
+      label: "Filtration glomérulaire",
+      scene: "filtration",
+      states: ["Forme libre", "Forme liée"],
+      text: "Le glomérule filtre le plasma. Le filtre (tirets) ne laisse pas passer les protéines comme l'albumine. À gauche, le sang ; à droite, l'urine.",
+      off: "La forme libre du médicament (gélule) est filtrée.",
+      on: "Liée à une protéine du plasma, elle ne passe pas le filtre : un médicament très lié est peu filtré.",
+    },
+    {
+      label: "Sécrétion tubulaire",
+      scene: "secretion",
+      states: ["Un médicament", "Deux en compétition"],
+      text: "Dans le tube contourné proximal, des transporteurs font passer certains médicaments dans l'urine. Ce transport est actif et saturable. En haut, le sang ; en bas, l'urine.",
+      off: "Le transporteur (forme ovale) fait passer le médicament dans l'urine.",
+      on: "Une seconde molécule (carré) est en compétition pour le même transporteur : dans ce dessin, moins de médicament passe. Exemple de la source : le probénécide retarde l'élimination de la pénicilline.",
+    },
+  ]}
+/>
+
 ## L'excrétion biliaire et le cycle entéro-hépatique
 
 La bile est la deuxième voie d'excrétion importante. Le foie y sécrète des médicaments,
@@ -198,6 +313,21 @@ L'histoire peut ne pas s'arrêter là. Dans l'intestin, une hydrolyse peut défa
 conjugaison : la molécule qui avait été conjuguée est libérée, traverse la paroi digestive,
 et une partie regagne le sang. C'est le **cycle entéro-hépatique**. Sur la courbe des concentrations
 plasmatiques, il se traduit par un rebond, un second pic [[1]](#source-cnpm-etapes).
+
+<Explorer
+  title="De la bile à l'intestin, avec ou sans cycle entéro-hépatique"
+  task="Passez d'un cas à l'autre dans le dessin."
+  items={[
+    {
+      label: "Le trajet du médicament conjugué",
+      scene: "enterohepatic",
+      states: ["Sans cycle", "Avec cycle"],
+      text: "En haut, le sang ; à gauche, le foie ; en bas, l'intestin. Le foie sécrète dans la bile le médicament conjugué (gélule avec un carré).",
+      off: "Sans cycle : le conjugué poursuit son chemin dans l'intestin.",
+      on: "Avec cycle : une hydrolyse défait la conjugaison. La molécule libérée traverse la paroi digestive, et une partie regagne le sang.",
+    },
+  ]}
+/>
 
 Les autres voies sont accessoires. Le poumon élimine surtout les produits volatils, comme
 certains anesthésiques [[1]](#source-cnpm-etapes). Un médicament peut aussi passer dans le

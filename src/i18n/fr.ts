@@ -247,6 +247,51 @@ export const fr = {
       beyond: 'Les cinq demi-vies dépassent les {duration} h du graphique.',
     },
   },
+  interaction: {
+    xAxis: 'Temps (jours)',
+    activityAxis: "Activité de l'enzyme (% du niveau de base)",
+    concentrationAxis: 'Concentration du médicament associé (% du départ)',
+    dayValue: 'jour {value}',
+    controls: {
+      kind: 'Médicament ajouté au traitement',
+      t: 'Moment observé',
+    },
+    options: {
+      kind: { inducer: 'Un inducteur enzymatique', inhibitor: 'Un inhibiteur enzymatique' },
+    },
+    readouts: {
+      outDay: 'Moment observé',
+      outActivity: "Activité de l'enzyme",
+      outConcentration: 'Concentration du médicament associé',
+    },
+    legend: {
+      start: "Tirets verticaux : début de l'inducteur ou de l'inhibiteur",
+      stop: "Pointillés verticaux : arrêt de l'inducteur",
+      cursor: 'Trait vertical plein : moment observé',
+    },
+    formula: ['C = \\frac{C_{\\text{départ}}}{\\text{activité de l\'enzyme}}'],
+    formulaNote:
+      "Toutes les valeurs sont fictives. Le médicament associé est actif par lui-même, métabolisé par cette seule enzyme, et sa dose ne change pas. Simplification : sa concentration suit l'activité de l'enzyme sans délai. Seule l'allure vient de la leçon : l'induction s'installe et disparaît lentement, l'inhibition agit vite.",
+    describe: {
+      reading:
+        "Au jour {t} : l'activité de l'enzyme est à {a} % de son niveau de base, et la concentration du médicament associé à {c} % de son niveau de départ.",
+      inducer: {
+        intro: 'Un inducteur enzymatique est commencé au jour {start} et arrêté au jour {stop}.',
+        before: "L'inducteur n'est pas encore commencé.",
+        during:
+          "L'induction s'installe lentement, parce qu'il faut fabriquer de nouvelles protéines : le métabolisme du médicament associé s'accélère et sa concentration baisse.",
+        after:
+          "L'inducteur est arrêté, mais l'activité de l'enzyme met encore quelques jours à revenir à son niveau de base : la concentration du médicament associé remonte peu à peu.",
+      },
+      inhibitor: {
+        intro: 'Un inhibiteur enzymatique est commencé au jour {start} et poursuivi.',
+        before: "L'inhibiteur n'est pas encore commencé.",
+        during:
+          "L'inhibition agit vite, parce que l'enzyme est bloquée directement : le métabolisme du médicament associé ralentit et sa concentration monte.",
+        after: '',
+      },
+    },
+  },
   explorer: {
     choose: 'Choisir',
     drugOff: 'Sans médicament',

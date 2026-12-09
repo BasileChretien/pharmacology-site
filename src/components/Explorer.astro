@@ -5,6 +5,7 @@
 // In MDX:
 // <Explorer title="..." items={[{ label: '...', text: '...', scene: 'channel', off: '...', on: '...' }]} />
 // variant="scale": the items are steps along a scale, each with a "tick" (its value).
+// With a single item there is no choice to make: only its picture and its switch show.
 import '../styles/diagrams.css';
 import { strings } from '../i18n';
 import Scene, { type SceneName } from './Scene.astro';
@@ -33,8 +34,8 @@ interface Props {
 
 const MAX_ITEMS = 8; // src/styles/diagrams.css pairs choices and panels up to this count
 const { title, task, items, variant = 'cards' } = Astro.props;
-if (items.length < 2 || items.length > MAX_ITEMS) {
-  throw new Error(`Explorer "${title}": between 2 and ${MAX_ITEMS} items, got ${items.length}.`);
+if (items.length < 1 || items.length > MAX_ITEMS) {
+  throw new Error(`Explorer "${title}": between 1 and ${MAX_ITEMS} items, got ${items.length}.`);
 }
 for (const item of items) {
   if (item.scene && !(item.off && item.on)) {
@@ -43,27 +44,36 @@ for (const item of items) {
 }
 const uid = `ex-${Math.random().toString(36).slice(2, 8)}`;
 const t = strings.explorer;
+// A single item needs no choice: its panel is simply shown.
+const single = items.length === 1;
 ---
 
-<section class="diagram explorer" data-variant={variant}>
+<section class="diagram explorer" data-variant={variant} data-single={single ? '' : undefined}>
   <p class="bloc-label">{strings.diagram.label}</p>
-  <fieldset class="chooser">
-    <legend>{title}</legend>
-    {task && <p class="task">{task}</p>}
-    <div class="chips">
-      {
-        items.map((item, i) => (
-          <label>
-            <input type="radio" name={uid} checked={i === 0} />
-            <span>
-              {item.tick && <strong class="tick">{item.tick}</strong>}
-              {item.label}
-            </span>
-          </label>
-        ))
-      }
-    </div>
-  </fieldset>
+  {
+    single ? (
+      <>
+        <p class="diagram-title">{title}</p>
+        {task && <p class="task">{task}</p>}
+      </>
+    ) : (
+      <fieldset class="chooser">
+        <legend>{title}</legend>
+        {task && <p class="task">{task}</p>}
+        <div class="chips">
+          {items.map((item, i) => (
+            <label>
+              <input type="radio" name={uid} checked={i === 0} />
+              <span>
+                {item.tick && <strong class="tick">{item.tick}</strong>}
+                {item.label}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )
+  }
 
   <div class="panels" aria-live="polite">
     {
