@@ -25,8 +25,15 @@ cards:
     tier: 1
     tracks: [all]
     front: "Pourquoi une molécule liposoluble n'est-elle pas excrétée par le rein sous forme inchangée ?"
-    back: "Parce qu'elle retraverse la paroi du tubule rénal et retourne dans le sang."
+    back: "Parce qu'elle est réabsorbée : elle retraverse la paroi du tubule rénal et retourne dans le sang."
     sources: [cnpm-etapes, sp-metabolism]
+
+  - id: premier-passage
+    tier: 1
+    tracks: [all]
+    front: "Qu'est-ce que l'effet de premier passage ?"
+    back: "Un médicament pris par la bouche traverse la paroi de l'intestin puis le foie avant d'atteindre la circulation générale. S'il y est déjà transformé en quantité importante, il en arrive moins dans le sang."
+    sources: [cnpm-etapes]
 
   - id: metabolite
     tier: 1
@@ -34,6 +41,13 @@ cards:
     front: "Un métabolite est-il toujours inactif ?"
     back: "Non. Il est en général moins actif et moins toxique que le médicament, mais il peut être actif, ou plus toxique."
     sources: [cnpm-etapes]
+
+  - id: diazepam-metabolites
+    tier: 2
+    tracks: [all]
+    front: "Que devient le diazépam dans l'organisme ?"
+    back: "Phase I : il donne le desméthyldiazépam, puis l'oxazépam, deux métabolites actifs. Phase II : l'oxazépam est conjugué à l'acide glucuronique ; ce conjugué inactif est excrété."
+    sources: [sp-metabolism]
 
   - id: prodrogue
     tier: 1
@@ -53,7 +67,7 @@ cards:
     tier: 1
     tracks: [all]
     front: "En quoi consiste la phase II du métabolisme, et quelle en est la réaction principale ?"
-    back: "En une conjugaison : un groupement polaire est fixé sur la molécule. La principale est la glucuronoconjugaison, catalysée par les UDP-glucuronyl-transférases (UGT)."
+    back: "En une conjugaison : un groupement polaire est fixé sur la molécule, ce qui la rend hydrosoluble. La principale est la glucuronoconjugaison, catalysée par les UDP-glucuronyl-transférases (UGT)."
     sources: [cnpm-etapes]
 
   - id: cyp-oxydation
@@ -74,15 +88,15 @@ cards:
     tier: 1
     tracks: [all]
     front: "Que fait un inducteur enzymatique, et en combien de temps ?"
-    back: "Il augmente la quantité d'enzyme, donc accélère le métabolisme. Le phénomène est lent ; à l'arrêt, il faut quelques jours pour revenir à l'activité de base."
-    sources: [cnpm-etapes]
+    back: "Il augmente la quantité d'enzyme, donc accélère le métabolisme. Le phénomène est lent : il faut quelques jours pour atteindre l'effet maximal, même si les effets peuvent commencer à se voir dès les premières 24 heures avec un inducteur puissant. À l'arrêt, il faut encore quelques jours pour revenir à l'activité de base."
+    sources: [cnpm-etapes, cnpm-variabilite-pk]
 
   - id: inhibition
     tier: 1
     tracks: [all]
     front: "Que fait un inhibiteur enzymatique, et en combien de temps ?"
-    back: "Il bloque directement l'enzyme, donc ralentit le métabolisme. Le phénomène est rapide : ses effets s'observent souvent en moins de 24 heures."
-    sources: [cnpm-etapes]
+    back: "Il bloque directement l'enzyme, donc ralentit le métabolisme. Le phénomène est rapide : ses conséquences apparaissent en quelques heures, souvent en moins de 24 heures."
+    sources: [cnpm-etapes, cnpm-variabilite-pk]
 
   - id: induction-effet
     tier: 1
@@ -96,6 +110,13 @@ cards:
     tracks: [all]
     front: "Quelle est la conséquence d'une inhibition enzymatique sur l'effet d'une prodrogue ?"
     back: "L'effet diminue : il se forme moins de métabolite actif."
+    sources: [cnpm-etapes]
+
+  - id: non-medicaments
+    tier: 2
+    tracks: [all]
+    front: "Citez trois substances qui modifient l'activité des cytochromes P450 sans être des médicaments."
+    back: "Le millepertuis (inducteur du CYP3A4), le jus de pamplemousse (inhibiteur du CYP3A4) et le tabac (inducteur du CYP1A2)."
     sources: [cnpm-etapes]
 
   - id: filtration
@@ -119,11 +140,32 @@ cards:
     back: "Un acide faible dans une urine alcaline, une base faible dans une urine acide."
     sources: [sp-elimination]
 
+  - id: ph-mecanisme
+    tier: 2
+    tracks: [all]
+    front: "Pourquoi un acide faible est-il mieux excrété dans une urine alcaline ?"
+    back: "Il y est davantage ionisé. Or seule la forme non ionisée traverse les membranes : la forme ionisée n'est pas réabsorbée et reste dans l'urine."
+    sources: [cnpm-etapes, sp-elimination]
+
   - id: cycle-enterohepatique
     tier: 1
     tracks: [all]
     front: "Qu'est-ce que le cycle entéro-hépatique ?"
     back: "Un médicament excrété dans la bile, souvent sous forme conjuguée, peut être déconjugué dans l'intestin, puis de nouveau résorbé. On observe alors un second pic de concentration plasmatique."
+    sources: [cnpm-etapes]
+
+  - id: clairance-totale
+    tier: 1
+    tracks: [all]
+    front: "Qu'est-ce que la clairance d'un médicament, et de quoi est faite la clairance totale ?"
+    back: "Le volume de plasma épuré du médicament par unité de temps. La clairance totale additionne la clairance rénale, la clairance hépatique et celle des autres organes du métabolisme."
+    sources: [cnpm-etapes]
+
+  - id: demi-vie-definition
+    tier: 1
+    tracks: [all]
+    front: "Qu'est-ce que la demi-vie d'élimination ?"
+    back: "Le temps nécessaire pour que la concentration plasmatique diminue de moitié. Elle dépend de la clairance et du volume de distribution."
     sources: [cnpm-etapes]
 
   - id: organe-atteint
@@ -133,12 +175,26 @@ cards:
     back: "Une élimination réduite, donc une accumulation du médicament ou de ses métabolites."
     sources: [cnpm-etapes, sp-elimination]
 
+  - id: fonction-renale
+    tier: 2
+    tracks: [all]
+    front: "Comment évalue-t-on la fonction du rein pour adapter un traitement ?"
+    back: "Par la clairance de la créatinine, calculée avec la formule de Cockcroft et Gault à partir de la créatininémie, de l'âge, du poids et du sexe. Plus elle baisse, plus la demi-vie des médicaments éliminés par le rein s'allonge."
+    sources: [cnpm-variabilite-pk]
+
+  - id: nouveau-ne
+    tier: 3
+    tracks: [all]
+    front: "Pourquoi la demi-vie des médicaments est-elle allongée chez le nouveau-né ?"
+    back: "Parce que les réactions de phase I et de phase II sont immatures et que la filtration glomérulaire est fortement réduite."
+    sources: [cnpm-variabilite-pk]
+
   - id: inducteurs-connus
     tier: 2
     tracks: [medecine, pharmacie]
     front: "Citez les inducteurs enzymatiques les plus connus."
-    back: "La rifampicine, le phénobarbital, la carbamazépine et l'alcool."
-    sources: [cnpm-etapes]
+    back: "La rifampicine, le phénobarbital, la carbamazépine et l'alcool (en consommation chronique, inducteur faible)."
+    sources: [cnpm-etapes, cnpm-variabilite-pk]
 
   - id: inhibiteurs-connus
     tier: 2
@@ -161,10 +217,17 @@ cards:
     back: "Non, l'association est formellement contre-indiquée : le miconazole inhibe le métabolisme des antivitamines K et augmente beaucoup leur effet anticoagulant."
     sources: [cnpm-etapes]
 
+  - id: simvastatine-inhibiteur
+    tier: 3
+    tracks: [medecine, pharmacie]
+    front: "Pourquoi un inhibiteur du CYP3A4 élève-t-il les concentrations de simvastatine, mais pas celles de pravastatine ?"
+    back: "La simvastatine subit un important effet de premier passage par le CYP3A4 : ses concentrations s'élèvent près de 20 fois, avec une toxicité musculaire plus fréquente. La pravastatine n'est pas métabolisée."
+    sources: [cnpm-variabilite-pk]
+
   - id: ritonavir-booster
     tier: 2
     tracks: [medecine, pharmacie]
-    front: "Pourquoi associe-t-on le ritonavir à d'autres antiprotéases ?"
+    front: "Pourquoi associe-t-on le ritonavir à d'autres antiprotéases dans le traitement de l'infection par le VIH ?"
     back: "Comme inhibiteur du CYP3A4 : on attend de lui qu'il augmente leur biodisponibilité, pas qu'il agisse sur le virus."
     sources: [cnpm-etapes]
 
@@ -186,5 +249,33 @@ cards:
     tier: 3
     tracks: [infirmier, reeducation]
     front: "Comment l'âge modifie-t-il l'élimination des médicaments ?"
-    back: "La fonction du foie et celle du rein déclinent : le métabolisme ralentit et l'excrétion est moins efficace."
-    sources: [sp-elimination, sp-metabolism]
+    back: "La fonction du foie et celle du rein déclinent : le métabolisme ralentit et l'excrétion est moins efficace. C'est surtout l'élimination par le rein qui s'altère."
+    sources: [sp-elimination, sp-metabolism, cnpm-variabilite-pk]
+
+  - id: deshydratation-age
+    tier: 3
+    tracks: [infirmier, reeducation]
+    front: "Pourquoi une personne âgée déshydratée risque-t-elle un surdosage ?"
+    back: "Déshydraté, le rein fonctionne moins bien : les médicaments éliminés surtout par l'urine s'accumulent. La déshydratation est très fréquente chez la personne âgée, qui perd la sensation de soif et reçoit souvent des diurétiques."
+    sources: [cnpm-variabilite-pk]
+
+  - id: contraception-rifampicine
+    tier: 3
+    tracks: [maieutique]
+    front: "Pourquoi la rifampicine expose-t-elle à une grossesse non désirée sous contraception orale ?"
+    back: "C'est un inducteur enzymatique : elle accélère le métabolisme des estrogènes."
+    sources: [cnpm-variabilite-pk]
+
+  - id: grossesse-elimination
+    tier: 3
+    tracks: [maieutique]
+    front: "Comment la grossesse modifie-t-elle l'élimination des médicaments ?"
+    back: "Le métabolisme hépatique est normal ou augmenté, l'excrétion rénale est augmentée ; la demi-vie est normale ou diminuée."
+    sources: [cnpm-variabilite-pk]
+
+  - id: allaitement-lait
+    tier: 3
+    tracks: [maieutique]
+    front: "Que deviennent les médicaments pris par une femme qui allaite ?"
+    back: "La plupart se retrouvent dans le lait, en partie ou concentrés. L'allaitement ne modifie pas la pharmacocinétique chez la mère."
+    sources: [cnpm-variabilite-pk]

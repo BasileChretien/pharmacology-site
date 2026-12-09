@@ -1,4 +1,4 @@
-# All numbers describe a fictitious drug given intravenously.
+# All numbers describe a fictitious drug given intravenously, unless the stem says otherwise.
 # type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
 questions:
   - id: q-cl-definition
@@ -9,17 +9,17 @@ questions:
       - { text: "Le volume de plasma totalement épuré du médicament par unité de temps", correct: true }
       - { text: "Le temps nécessaire pour que la concentration plasmatique diminue de moitié" }
       - { text: "Le rapport entre la quantité présente dans l'organisme et la concentration plasmatique" }
-      - { text: "La fraction de la dose qui atteint la circulation générale" }
+      - { text: "La fraction de la dose qui parvient sous forme inchangée dans la circulation générale" }
     explanation: "La clairance est un débit d'épuration. Les autres propositions définissent la demi-vie, le volume de distribution et la biodisponibilité."
     sources: [cnpm-parametres, sp-clearance]
 
   - id: q-vd-calcul
     type: calcul
     tracks: [all]
-    stem: "On injecte 300 mg par voie intraveineuse. La concentration plasmatique initiale est de 6 mg/L. Quel est le volume de distribution, en litres ?"
+    stem: "On injecte 300 mg par voie intraveineuse. La concentration plasmatique extrapolée au temps zéro est de 6 mg/L. Quel est le volume de distribution, en litres ?"
     answer: "50"
     explanation: "Volume de distribution = quantité / concentration = 300 / 6 = 50 L."
-    sources: [sp-vd]
+    sources: [cnpm-parametres, sp-vd]
 
   - id: q-t12-calcul
     type: calcul
@@ -37,9 +37,29 @@ questions:
       - { text: "50 %" }
       - { text: "75 %" }
       - { text: "87,5 %", correct: true }
-      - { text: "100 %" }
-    explanation: "À chaque demi-vie, la moitié de ce qui reste est éliminée : 50 %, puis 75 %, puis 87,5 %."
+      - { text: "Environ 97 %" }
+    explanation: "À chaque demi-vie, la moitié de ce qui reste est éliminée : 50 %, puis 75 %, puis 87,5 %. Environ 97 % correspond à cinq demi-vies."
     sources: [cnpm-parametres]
+
+  - id: q-arret
+    type: calcul
+    tracks: [all]
+    stem: "Un médicament a une demi-vie de 8 heures. On arrête le traitement. Au bout de combien d'heures retient-on que la quasi-totalité du médicament est éliminée ?"
+    answer: "40"
+    explanation: "On retient cinq demi-vies, soit 5 × 8 = 40 heures : environ 97 % du médicament est alors éliminé."
+    sources: [cnpm-parametres]
+
+  - id: q-vd-demi-vie
+    type: qru
+    tracks: [all]
+    stem: "Deux médicaments fictifs ont la même clairance. Le volume de distribution de B est quatre fois celui de A. Ils sont donnés à la même dose et au même intervalle. Que peut-on prévoir ?"
+    options:
+      - { text: "La même concentration moyenne à l'équilibre, atteinte plus tard pour B", correct: true }
+      - { text: "Une concentration moyenne à l'équilibre quatre fois plus basse pour B" }
+      - { text: "La même concentration moyenne à l'équilibre, atteinte au même moment" }
+      - { text: "Une concentration moyenne à l'équilibre plus haute pour B, car sa demi-vie est plus longue" }
+    explanation: "Le niveau d'équilibre dépend de la clairance, qui est la même. La demi-vie est proportionnelle au volume de distribution : celle de B est quatre fois plus longue, et l'équilibre, atteint en cinq demi-vies environ, arrive plus tard."
+    sources: [cnpm-parametres, cnpm-posologie, sp-clearance]
 
   - id: q-equilibre-delai
     type: qru
@@ -48,9 +68,9 @@ questions:
     options:
       - { text: "12 heures" }
       - { text: "24 heures" }
+      - { text: "36 heures" }
       - { text: "60 heures", correct: true }
-      - { text: "Cela dépend de la dose" }
-    explanation: "L'équilibre est atteint au bout d'environ cinq demi-vies, soit 5 × 12 = 60 heures."
+    explanation: "L'équilibre est atteint au bout d'environ cinq demi-vies, soit 5 × 12 = 60 heures, quelle que soit la dose. À 36 heures (trois demi-vies), 87,5 % du niveau final seulement sont atteints."
     sources: [cnpm-parametres, cnpm-posologie, sp-steady-state]
 
   - id: q-perfusion-css
@@ -61,6 +81,14 @@ questions:
     explanation: "Concentration à l'équilibre = débit de perfusion / clairance = 20 / 4 = 5 mg/L."
     sources: [cnpm-posologie]
 
+  - id: q-dose-entretien
+    type: calcul
+    tracks: [all]
+    stem: "Clairance : 5 L/h. Concentration moyenne visée à l'équilibre : 2 mg/L. Le médicament est donné par voie orale toutes les 12 heures, avec une biodisponibilité de 0,6. Quelle est la dose d'entretien, en mg ?"
+    answer: "200"
+    explanation: "Dose d'entretien = clairance × concentration visée × intervalle / biodisponibilité = 5 × 2 × 12 / 0,6 = 200 mg."
+    sources: [cnpm-parametres, sp-clearance, sp-steady-state]
+
   - id: q-dose-charge
     type: calcul
     tracks: [all]
@@ -68,6 +96,18 @@ questions:
     answer: "200"
     explanation: "Dose de charge = volume de distribution × concentration visée = 40 × 5 = 200 mg."
     sources: [cnpm-posologie, sp-vd]
+
+  - id: q-fractionner
+    type: qru
+    tracks: [all]
+    stem: "On remplace 100 mg toutes les 8 heures par 50 mg toutes les 4 heures, par voie intraveineuse. Que devient la courbe des concentrations à l'équilibre ?"
+    options:
+      - { text: "La moyenne ne change pas, l'écart entre le pic et la résiduelle diminue", correct: true }
+      - { text: "La moyenne est divisée par deux" }
+      - { text: "La moyenne ne change pas, l'écart entre le pic et la résiduelle augmente" }
+      - { text: "La moyenne ne change pas, mais l'équilibre est atteint deux fois plus vite" }
+    explanation: "La quantité apportée par heure est la même, donc la moyenne aussi. Chaque injection ajoute dose / volume de distribution : deux fois moins avec 50 mg, d'où un écart plus faible entre le pic et la résiduelle. Le délai ne dépend que de la demi-vie."
+    sources: [cnpm-posologie, sp-clearance, sp-vd]
 
   - id: q-cl-divisee
     type: qrm
@@ -77,21 +117,40 @@ questions:
       - { text: "La concentration moyenne à l'équilibre double", correct: true }
       - { text: "La demi-vie double", correct: true }
       - { text: "La dose de charge nécessaire pour une même concentration visée double" }
-      - { text: "Le délai pour atteindre l'équilibre ne change pas" }
-    explanation: "La concentration à l'équilibre est inversement liée à la clairance, et la demi-vie lui est inversement proportionnelle : toutes deux doublent, et l'équilibre est atteint plus tard. La dose de charge dépend du volume de distribution, qui n'a pas changé."
+      - { text: "Pour retrouver la concentration moyenne de départ, il faudrait diviser la dose d'entretien par deux", correct: true }
+    explanation: "La concentration à l'équilibre est inversement liée à la clairance, et la demi-vie lui est inversement proportionnelle : toutes deux doublent, et l'équilibre est atteint plus tard. La dose d'entretien est proportionnelle à la clairance. La dose de charge dépend du volume de distribution, qui n'a pas changé."
     sources: [cnpm-parametres, cnpm-posologie, sp-clearance]
+
+  - id: q-lineaire
+    type: qru
+    tracks: [all]
+    stem: "La phénytoïne a une cinétique non linéaire, par saturation de son métabolisme. Que se passe-t-il quand on augmente sa dose ?"
+    options:
+      - { text: "Les concentrations augmentent de façon non proportionnelle, difficile à prévoir", correct: true }
+      - { text: "Les concentrations augmentent proportionnellement à la dose" }
+      - { text: "Le plateau ne change pas, seul le délai pour l'atteindre s'allonge" }
+    explanation: "Une pharmacocinétique est linéaire quand les paramètres ne varient pas avec la dose. Quand un processus sature, les modifications de posologie s'accompagnent de variations imprévisibles des concentrations, et les relations de la leçon ne s'appliquent plus."
+    sources: [cnpm-parametres, cnpm-dosage]
 
   - id: q-ir-formule
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Selon la Haute Autorité de santé, sur quelle estimation de la fonction rénale s'appuie l'adaptation des posologies ?"
+    stem: "Selon la Haute Autorité de santé, sur quelle estimation de la fonction rénale s'appuie l'adaptation des posologies des médicaments à élimination rénale ?"
     options:
       - { text: "La créatininémie seule" }
-      - { text: "La formule de Cockcroft-Gault" }
+      - { text: "La clairance de la créatinine estimée par la formule de Cockcroft-Gault" }
       - { text: "Le débit de filtration glomérulaire estimé par la formule CKD-EPI", correct: true }
-      - { text: "La diurèse des 24 heures" }
-    explanation: "La HAS demande d'adapter les posologies à partir du débit de filtration glomérulaire estimé par CKD-EPI et de ne plus utiliser la formule de Cockcroft-Gault."
-    sources: [has-mrc-fiche]
+      - { text: "La clairance de la créatinine mesurée" }
+    explanation: "La HAS demande d'adapter les posologies à partir du débit de filtration glomérulaire estimé par CKD-EPI. Selon elle, la formule de Cockcroft-Gault ne devrait plus être utilisée pour cela, car elle sous-estime le débit de filtration glomérulaire quand la créatinine est dosée par une méthode standardisée, et la clairance de la créatinine mesurée ne reflète pas fidèlement la filtration glomérulaire."
+    sources: [has-mrc-fiche, has-mrc-guide]
+
+  - id: q-desindexation
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Un patient fictif a un débit de filtration glomérulaire estimé à 40 mL/min/1,73 m² et une surface corporelle de 2,0 m². Quel est son débit désindexé, en mL/min, arrondi à une décimale ?"
+    answer: "46,2"
+    explanation: "Débit désindexé = débit estimé × surface corporelle / 1,73 = 40 × 2,0 / 1,73 = 46,2 mL/min."
+    sources: [has-mrc-guide]
 
   - id: q-residuelle
     type: qru
@@ -101,19 +160,32 @@ questions:
       - { text: "Juste après l'administration" }
       - { text: "À mi-chemin entre deux administrations" }
       - { text: "Juste avant une nouvelle administration, à l'état d'équilibre", correct: true }
-      - { text: "À n'importe quel moment de la journée" }
-    explanation: "La concentration résiduelle se mesure juste avant une nouvelle administration, et un dosage s'interprète à l'état d'équilibre."
-    sources: [cnpm-dosage]
+      - { text: "Juste avant la deuxième administration, quel que soit le médicament" }
+    explanation: "La concentration résiduelle se mesure juste avant une nouvelle administration, et le dosage n'est valable pour adapter la posologie que s'il est fait à l'état d'équilibre, soit après environ cinq demi-vies."
+    sources: [cnpm-dosage, cnpm-parametres]
+
+  - id: q-perfusion-delai
+    type: qru
+    tracks: [infirmier]
+    stem: "Une perfusion continue d'un médicament fictif de demi-vie 4 heures débute à 8 heures du matin, à débit constant. Vers quelle heure la concentration atteint-elle environ 97 % du plateau ?"
+    options:
+      - { text: "Dès les premières minutes, puisque le débit est constant" }
+      - { text: "Vers midi le jour même" }
+      - { text: "Vers 16 heures le jour même" }
+      - { text: "Vers 4 heures le lendemain matin", correct: true }
+    explanation: "Il faut cinq demi-vies de perfusion pour atteindre environ 97 % du plateau : 5 × 4 = 20 heures après le début, soit 4 heures le lendemain. Midi et 16 heures correspondent à une et deux demi-vies (50 % et 75 % du plateau)."
+    sources: [cnpm-posologie]
 
   - id: q-grossesse
     type: qru
     tracks: [maieutique]
-    stem: "Pendant la grossesse, que devient la demi-vie d'un médicament éliminé par le rein ?"
+    stem: "Pendant la grossesse, que devient la demi-vie d'un médicament éliminé par le rein, et que risque-t-on à dose inchangée ?"
     options:
-      - { text: "Elle s'allonge, car le volume sanguin augmente" }
-      - { text: "Elle raccourcit, car le débit de filtration glomérulaire augmente", correct: true }
-      - { text: "Elle ne change pas" }
-    explanation: "Le débit de filtration glomérulaire augmente de 50 % dès 14 semaines : l'élimination rénale augmente et la demi-vie de ces médicaments raccourcit."
+      - { text: "Elle s'allonge ; le médicament risque de s'accumuler" }
+      - { text: "Elle raccourcit ; les concentrations risquent de devenir insuffisantes", correct: true }
+      - { text: "Elle raccourcit ; le médicament risque de s'accumuler" }
+      - { text: "Elle ne change pas ; seul le volume de distribution augmente" }
+    explanation: "Le débit de filtration glomérulaire augmente pendant la grossesse : l'élimination rénale augmente, la demi-vie de ces médicaments raccourcit et, à dose inchangée, la concentration à l'équilibre tend à baisser."
     sources: [costantine-2014]
 
   - id: q-odonto
@@ -123,6 +195,18 @@ questions:
     options:
       - { text: "Réduire la dose de moitié" }
       - { text: "Ne pas adapter la posologie", correct: true }
-      - { text: "Renoncer à l'antibioprophylaxie" }
+      - { text: "Adapter la dose au débit de filtration glomérulaire, comme pour une antibioprophylaxie prolongée" }
     explanation: "Les antibioprophylaxies pré-opératoires en une prise ne nécessitent pas d'adaptation posologique ; les antibioprophylaxies prolongées post-opératoires sont à adapter au débit de filtration glomérulaire."
     sources: [has-atb-dentaire]
+
+  - id: q-reeducation-delai
+    type: qru
+    tracks: [reeducation]
+    stem: "La dose d'un médicament a été augmentée il y a deux jours chez un patient âgé suivi en rééducation. La demi-vie de ce médicament est de 36 heures chez lui. Quelle proposition est exacte ?"
+    options:
+      - { text: "Les concentrations continuent de monter : l'équilibre ne sera atteint qu'après une semaine environ", correct: true }
+      - { text: "L'équilibre est atteint dès la première prise à la nouvelle dose" }
+      - { text: "L'équilibre est atteint depuis 36 heures, soit une demi-vie" }
+      - { text: "L'équilibre est atteint d'autant plus vite que la nouvelle dose est forte" }
+    explanation: "Après un changement de dose, les concentrations ne se stabilisent qu'au bout d'environ cinq demi-vies : 5 × 36 = 180 heures, soit 7,5 jours. Un effet lié à l'accumulation peut donc apparaître plusieurs jours après la modification, et il mérite d'être signalé au prescripteur."
+    sources: [cnpm-parametres, cnpm-posologie]

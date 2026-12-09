@@ -23,12 +23,12 @@ questions:
   - id: q-liaison-forte
     type: qru
     tracks: [all]
-    stem: "À partir de quel pourcentage de liaison aux protéines plasmatiques parle-t-on de médicament fortement lié ?"
+    stem: "À partir de quel pourcentage de liaison aux protéines plasmatiques considère-t-on qu'un médicament est fortement lié ?"
     options:
-      - { text: "25 %" }
       - { text: "50 %" }
       - { text: "75 %", correct: true }
-      - { text: "99 %" }
+      - { text: "90 %" }
+      - { text: "95 %" }
     explanation: "On considère qu'un médicament est fortement lié quand son pourcentage de liaison dépasse 75 %."
     sources: [cnpm-etapes]
 
@@ -37,10 +37,10 @@ questions:
     tracks: [all]
     stem: "Un médicament en déplace un autre de sa liaison aux protéines du plasma. Quelle est la conséquence habituelle ?"
     options:
-      - { text: "Un surdosage durable du médicament déplacé" }
+      - { text: "Une hausse durable de la forme libre du médicament déplacé, donc de son effet" }
       - { text: "Un changement passager des concentrations, sans grande conséquence clinique", correct: true }
-      - { text: "Un arrêt de l'élimination du médicament déplacé" }
-    explanation: "La forme libre est aussi celle qui est éliminée : quand elle augmente, l'élimination augmente elle aussi, et l'écart de concentration ne dure pas."
+      - { text: "Une élimination ralentie du médicament déplacé, car sa forme libre n'est pas éliminée" }
+    explanation: "La forme libre est aussi celle qui est éliminée : quand sa part augmente, la part éliminée augmente elle aussi, et les concentrations ne changent que de façon passagère. La première réponse est l'idée ancienne."
     sources: [cnpm-etapes]
 
   - id: q-tissus
@@ -51,14 +51,26 @@ questions:
       - { text: "Une faible liaison aux protéines du plasma", correct: true }
       - { text: "Une forte affinité pour les protéines des tissus", correct: true }
       - { text: "Une liposolubilité importante", correct: true }
-      - { text: "Une forte liaison aux protéines du plasma" }
-    explanation: "Un médicament diffuse d'autant plus largement qu'il est peu lié dans le plasma, qu'il a de l'affinité pour les tissus et qu'il est liposoluble. Fortement lié dans le plasma, il y reste davantage."
+      - { text: "Une forte ionisation au pH du milieu" }
+      - { text: "Un transporteur d'efflux à l'entrée du tissu" }
+    explanation: "Un médicament se distribue d'autant plus largement qu'il est peu lié dans le plasma, qu'il a de l'affinité pour les protéines des tissus et qu'il est liposoluble. Seule la forme non ionisée franchit les membranes, et un transporteur d'efflux limite la pénétration dans l'organe."
+    sources: [cnpm-etapes]
+
+  - id: q-ionisation
+    type: qru
+    tracks: [all]
+    stem: "Un médicament acide faible se trouve dans un milieu acide. Sous quelle forme est-il surtout, et que peut-on en déduire ?"
+    options:
+      - { text: "Non ionisée : c'est la forme qui franchit les membranes", correct: true }
+      - { text: "Ionisée : c'est la forme qui franchit les membranes" }
+      - { text: "Non ionisée : cette forme ne franchit pas les membranes" }
+    explanation: "Un acide faible est surtout non ionisé en milieu acide, et seule la forme non ionisée franchit les membranes. Une base faible, au contraire, est très fortement ionisée en milieu acide."
     sources: [cnpm-etapes]
 
   - id: q-irrigation
     type: qrm
     tracks: [all]
-    stem: "Parmi ces organes et tissus, lesquels sont bien irrigués et reçoivent donc rapidement un médicament ?"
+    stem: "Parmi ces organes et tissus, lesquels sont bien irrigués (bien perfusés) et reçoivent donc rapidement un médicament ?"
     options:
       - { text: "Le foie", correct: true }
       - { text: "Le cerveau", correct: true }
@@ -86,15 +98,39 @@ questions:
     explanation: "Volume de distribution = dose / concentration initiale = 300 / 2 = 150 L."
     sources: [cnpm-parametres, sp-vd]
 
+  - id: q-vd-conversion
+    type: calcul
+    tracks: [all]
+    stem: "Le volume de distribution d'un médicament fictif est de 0,4 L/kg. Combien vaut-il, en litres, chez un patient de 80 kg ?"
+    answer: "32"
+    explanation: "On multiplie par le poids : 0,4 × 80 = 32 L."
+    sources: [cnpm-parametres]
+
+  - id: q-dose-cible
+    type: calcul
+    tracks: [all]
+    stem: "Le volume de distribution d'un médicament fictif est de 30 L. Quelle dose, en mg, faut-il injecter par voie intraveineuse directe pour obtenir 4 mg/L juste après l'injection ?"
+    answer: "120"
+    explanation: "Dose = concentration voulue × volume de distribution = 4 × 30 = 120 mg."
+    sources: [cnpm-parametres]
+
+  - id: q-dose-charge
+    type: qroc
+    tracks: [all]
+    stem: "Comment appelle-t-on la dose supplémentaire qui permet d'atteindre d'emblée la concentration d'équilibre d'une perfusion ?"
+    answer: "dose de charge"
+    explanation: "La dose de charge se calcule en multipliant le volume de distribution par la concentration voulue à l'équilibre."
+    sources: [cnpm-posologie]
+
   - id: q-vd-lecture
     type: qru
     tracks: [all]
-    stem: "Deux médicaments sont injectés à la même dose. La concentration plasmatique initiale est de 5 mg/L pour le premier et de 1 mg/L pour le second. Lequel diffuse le plus dans les tissus ?"
+    stem: "Deux médicaments sont injectés par voie intraveineuse à la même dose. La concentration plasmatique initiale est de 5 mg/L pour le premier et de 1 mg/L pour le second. Lequel a le plus grand volume de distribution ?"
     options:
       - { text: "Le premier" }
       - { text: "Le second", correct: true }
-      - { text: "On ne peut pas le dire" }
-    explanation: "À dose égale, une concentration plasmatique plus basse correspond à un volume de distribution plus grand, donc à une distribution plus large dans les tissus."
+      - { text: "Les deux ont le même, puisque la dose est la même" }
+    explanation: "Volume de distribution = dose / concentration initiale. À dose égale, la concentration la plus basse correspond au volume de distribution le plus grand : le second médicament s'est davantage distribué dans les tissus."
     sources: [cnpm-etapes]
 
   - id: q-vd-variation
@@ -141,6 +177,25 @@ questions:
     explanation: "Seule la forme libre diffuse et agit, mais les deux formes restent souvent dans la même proportion : la concentration totale reflète alors la concentration libre."
     sources: [cnpm-etapes]
 
+  - id: q-albumine-basse
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient insuffisant hépatique a une albumine basse. On dose la concentration totale d'un médicament fortement lié. Comment lire le résultat ?"
+    options:
+      - { text: "Comme d'habitude : forme liée et forme libre gardent toujours la même proportion" }
+      - { text: "Avec précaution : la liaison aux protéines diminue et la fraction libre augmente", correct: true }
+      - { text: "Avec précaution : la fraction libre diminue quand l'albumine baisse" }
+    explanation: "Dans l'insuffisance hépatique, l'albumine baisse : la liaison aux protéines diminue et la fraction libre augmente. La concentration totale doit alors être interprétée avec précaution, surtout pour un médicament fortement lié."
+    sources: [cnpm-variabilites]
+
+  - id: q-poids-dose
+    type: calcul
+    tracks: [infirmier]
+    stem: "Un médicament fictif est prescrit à 4 mg/kg, à calculer sur le poids idéal. Le patient pèse 120 kg et son poids idéal est de 75 kg. Quelle est la dose, en mg ?"
+    answer: "300"
+    explanation: "La prescription demande le poids idéal : 4 × 75 = 300 mg. Avec le poids total, on aurait trouvé 4 × 120 = 480 mg."
+    sources: [cnpm-parametres]
+
   - id: q-grossesse-vd
     type: qru
     tracks: [maieutique]
@@ -151,3 +206,25 @@ questions:
       - { text: "Il ne change pas" }
     explanation: "Le volume sanguin maternel augmente de 40 à 50 %, et le volume de distribution des médicaments hydrophiles augmente."
     sources: [costantine-2014]
+
+  - id: q-grossesse-fraction-libre
+    type: qru
+    tracks: [maieutique]
+    stem: "En fin de grossesse, le volume plasmatique a augmenté et l'albumine est abaissée par dilution. Que deviennent la concentration plasmatique des médicaments et leur fraction libre ?"
+    options:
+      - { text: "La concentration baisse et la fraction libre augmente", correct: true }
+      - { text: "La concentration baisse et la fraction libre diminue" }
+      - { text: "La concentration augmente et la fraction libre augmente" }
+    explanation: "La concentration plasmatique des médicaments diminue par dilution, et leur fraction libre augmente."
+    sources: [cnpm-grossesse]
+
+  - id: q-anesthesique-pka
+    type: qru
+    tracks: [odontologie]
+    stem: "Au pH extracellulaire, comment se comporte un anesthésique local dont le pKa est plus élevé que celui d'un autre ?"
+    options:
+      - { text: "Il est plus ionisé, et son effet s'installe plus lentement", correct: true }
+      - { text: "Il est moins ionisé, et son effet s'installe plus vite" }
+      - { text: "Il est plus ionisé, et son effet s'installe plus vite" }
+    explanation: "Les anesthésiques locaux sont des bases faibles qui traversent la membrane sous forme neutre. Un pKa plus élevé donne plus de forme ionisée au pH extracellulaire : moins de molécules peuvent traverser, et l'effet tarde. C'est le cas de la ropivacaïne par rapport à la lidocaïne."
+    sources: [cnpm-anesth-locaux]

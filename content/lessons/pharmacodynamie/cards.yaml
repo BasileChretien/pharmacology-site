@@ -11,28 +11,35 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quelles sont les cinq grandes catégories de cibles des médicaments ?"
-    back: "Les récepteurs, les canaux ioniques, les enzymes, les transporteurs et les récepteurs qui règlent la transcription de l'ADN."
+    back: "Les récepteurs, les canaux ioniques, les enzymes, les transporteurs et les récepteurs qui règlent la transcription de l'ADN (récepteurs nucléaires)."
     sources: [cnpm-cibles]
 
   - id: cible-repartition
     tier: 1
     tracks: [all]
     front: "Pourquoi la répartition d'une cible dans les tissus compte-t-elle ?"
-    back: "Parce que le médicament agit là où sa cible est présente : cette répartition explique ses effets recherchés comme ses effets toxiques."
+    back: "Parce que le médicament agit là où sa cible est présente : cette répartition explique ses effets recherchés, ses effets toxiques et la sélectivité de son action d'un organe à l'autre."
     sources: [cnpm-cibles]
+
+  - id: seconds-messagers
+    tier: 1
+    tracks: [all]
+    front: "Que sont les seconds messagers, et que font-ils au signal ?"
+    back: "Des molécules relais libérées ou fabriquées dans la cellule après la liaison du médicament à sa cible, comme l'AMP cyclique. En passant le signal à d'autres éléments de la cellule, ils l'amplifient."
+    sources: [cnpm-cibles, cnpm-signalisation]
 
   - id: cible-delai
     tier: 1
     tracks: [all]
-    front: "Classez ces cibles de l'effet le plus rapide au plus lent : récepteur nucléaire, canal ionique, récepteur-enzyme, récepteur."
-    back: "Canal ionique (millisecondes), récepteur (secondes), récepteur-enzyme (minutes), récepteur nucléaire (heures)."
-    sources: [cnpm-cibles]
+    front: "Une fois la cible atteinte, classez ces cibles de la réponse la plus rapide à la plus lente : récepteur nucléaire, canal ionique, récepteur-enzyme, récepteur."
+    back: "Canal ionique (millisecondes), récepteur (secondes), récepteur-enzyme (minutes), récepteur nucléaire (heures). Ce n'est pas le délai observé chez le patient : le médicament doit d'abord atteindre son site d'action."
+    sources: [cnpm-cibles, cnpm-dose-effet]
 
   - id: affinite
     tier: 1
     tracks: [all]
-    front: "Qu'est-ce que l'affinité d'un médicament pour un récepteur ?"
-    back: "Sa capacité à se fixer sur ce récepteur."
+    front: "L'affinité d'un médicament pour un récepteur dit-elle s'il l'active ?"
+    back: "Non. L'affinité est sa capacité à se fixer sur le récepteur. L'activation se mesure par l'activité intrinsèque, qui en est indépendante."
     sources: [cnpm-concentration-effet]
 
   - id: sigmoide
@@ -60,21 +67,21 @@ cards:
     tier: 1
     tracks: [all]
     front: "Que signifie une pente forte de la relation concentration-effet ?"
-    back: "Que l'effet se rapproche d'un « tout ou rien » : une petite variation de concentration change beaucoup l'effet."
+    back: "Que l'effet se rapproche d'un « tout ou rien » : une petite variation de concentration change beaucoup l'effet. Dans la formule, la pente est traduite par le coefficient de Hill."
     sources: [cnpm-dose-effet, sp-pharmacodynamics]
 
   - id: agoniste
     tier: 1
     tracks: [all]
     front: "Quelle est la différence entre un agoniste et un antagoniste ?"
-    back: "Les deux se lient au récepteur. L'agoniste l'active ; l'antagoniste ne l'active pas."
-    sources: [cnpm-concentration-effet]
+    back: "Les deux se lient au récepteur. L'agoniste l'active et reproduit l'effet du messager naturel. L'antagoniste ne l'active pas : il n'a pas d'effet propre, mais il empêche celui du messager naturel."
+    sources: [cnpm-concentration-effet, cnpm-cibles]
 
   - id: activite-intrinseque
     tier: 1
     tracks: [all]
     front: "Que vaut l'activité intrinsèque d'un agoniste entier, d'un agoniste partiel et d'un antagoniste ?"
-    back: "1 pour l'agoniste entier, entre 0 et 1 pour l'agoniste partiel, 0 pour l'antagoniste."
+    back: "1 pour l'agoniste entier (ou complet), entre 0 et 1 pour l'agoniste partiel, 0 pour l'antagoniste. La référence est l'effet maximal de la molécule la plus active."
     sources: [cnpm-concentration-effet]
 
   - id: agoniste-partiel
@@ -83,6 +90,13 @@ cards:
     front: "Un agoniste partiel peut-il atteindre l'effet d'un agoniste entier en occupant tous les récepteurs ?"
     back: "Non. Même en occupant tous les récepteurs, son effet maximal reste plus bas."
     sources: [cnpm-concentration-effet]
+
+  - id: beta-bloquants-exemple
+    tier: 2
+    tracks: [all]
+    front: "Sur les récepteurs bêta-adrénergiques, que sont les bêta-bloquants ? Que change une activité d'agoniste partiel ?"
+    back: "Des antagonistes compétitifs : le cœur ralentit et se contracte moins fort. Certains sont des agonistes partiels : ils stimulent ces récepteurs, moins que l'adrénaline et la noradrénaline, et réduisent moins la fréquence et le débit cardiaques."
+    sources: [cnpm-beta-bloquants]
 
   - id: affinite-activite
     tier: 1
@@ -94,8 +108,8 @@ cards:
   - id: recepteurs-reserve
     tier: 1
     tracks: [all]
-    front: "Que sont les récepteurs de réserve ?"
-    back: "Les récepteurs dont un agoniste entier n'a pas besoin pour atteindre l'effet maximal."
+    front: "Que sont les récepteurs de réserve, et pourquoi existent-ils ?"
+    back: "Les récepteurs dont un agoniste entier n'a pas besoin pour atteindre l'effet maximal : on pourrait les détruire sans perdre cet effet. Le signal étant amplifié dans la cellule, une partie des récepteurs suffit."
     sources: [cnpm-concentration-effet, sp-pharmacodynamics]
 
   - id: antagoniste-competitif
@@ -108,8 +122,8 @@ cards:
   - id: antagoniste-irreversible
     tier: 1
     tracks: [all]
-    front: "Que fait un antagoniste irréversible à l'effet maximal de l'agoniste ?"
-    back: "Il le fait baisser : l'antagonisme n'est pas surmontable. S'il existe des récepteurs de réserve, le plateau ne baisse qu'une fois la réserve épuisée."
+    front: "Que fait un antagoniste irréversible (insurmontable, dit non compétitif) à l'effet maximal de l'agoniste ?"
+    back: "Il le fait baisser : augmenter la concentration d'agoniste ne surmonte pas l'antagonisme. S'il existe des récepteurs de réserve, la courbe glisse d'abord vers la droite, et le plateau ne baisse qu'une fois la réserve épuisée."
     sources: [cnpm-concentration-effet]
 
   - id: antagoniste-physiologique
@@ -123,22 +137,57 @@ cards:
     tier: 3
     tracks: [all]
     front: "Comment se comporte un agoniste partiel en présence d'un agoniste entier ?"
-    back: "Il agit à la manière d'un antagoniste compétitif : il faut davantage d'agoniste entier pour obtenir le même effet."
+    back: "Comme un antagoniste compétitif : la courbe de l'agoniste entier est décalée vers la droite, il en faut davantage pour obtenir le même effet."
     sources: [cnpm-concentration-effet]
 
   - id: synergie
     tier: 1
     tracks: [all]
-    front: "Quand dit-on qu'une synergie est potentialisatrice ?"
-    back: "Quand l'effet de l'association est supérieur à la somme des effets de chaque médicament pris seul. Égal à la somme : synergie additive."
+    front: "Additive, additive partielle, potentialisatrice : comment qualifie-t-on la synergie de deux médicaments ?"
+    back: "En comparant l'effet de l'association à la somme des effets de chacun pris seul. Égal : additive. Inférieur : additive partielle. Supérieur : potentialisatrice."
     sources: [cnpm-concentration-effet]
+
+  - id: etat-equilibre
+    tier: 1
+    tracks: [all]
+    front: "Qu'appelle-t-on état d'équilibre lors d'administrations répétées ?"
+    back: "La situation où les concentrations varient autour d'une valeur stable. La concentration à l'équilibre est alors directement liée à la dose."
+    sources: [cnpm-dose-effet]
 
   - id: dose-effet
     tier: 3
     tracks: [all]
     front: "Dans quelle situation peut-on parler de relation dose-effet ?"
-    back: "À l'état d'équilibre, après des administrations répétées : la concentration est alors directement liée à la dose. Après une dose unique, on raisonne sur la concentration."
+    back: "À l'état d'équilibre, après des administrations répétées : la concentration est alors directement liée à la dose. Après une dose unique, l'effet change avec le temps pour une même dose : on raisonne sur la concentration."
     sources: [cnpm-dose-effet]
+
+  - id: dose-standard
+    tier: 3
+    tracks: [all]
+    front: "Pourquoi une dose « standard » peut-elle se révéler inefficace ou toxique chez certains patients ?"
+    back: "Parce que l'âge, la grossesse, une insuffisance cardiaque, hépatique ou rénale, ou des différences génétiques peuvent modifier fortement le passage de la dose à la concentration, ou de la concentration à l'effet."
+    sources: [cnpm-dose-effet]
+
+  - id: regulation
+    tier: 3
+    tracks: [all]
+    front: "Que devient le nombre de récepteurs lors d'une exposition prolongée à un agoniste ? À un antagoniste ?"
+    back: "Il baisse avec un agoniste. Il augmente en général avec un antagoniste."
+    sources: [sp-pharmacodynamics]
+
+  - id: tolerance
+    tier: 3
+    tracks: [all]
+    front: "Qu'est-ce que la tolérance à un médicament ?"
+    back: "L'effet semble diminuer alors que le traitement se poursuit. Elle est fréquente lors d'un traitement prolongé par un opioïde ; la baisse du nombre de récepteurs est l'un de ses nombreux mécanismes."
+    sources: [sp-pharmacodynamics]
+
+  - id: effet-rebond
+    tier: 3
+    tracks: [all]
+    front: "Pourquoi un bêta-bloquant ne s'arrête-t-il pas brutalement ?"
+    back: "Sous traitement, le nombre de récepteurs bêta-adrénergiques augmente. À l'arrêt brutal, ces récepteurs plus nombreux sont stimulés sans aucun blocage : c'est l'effet rebond, avec un risque d'aggravation de la maladie traitée. L'arrêt se fait par diminution progressive des doses."
+    sources: [cnpm-beta-bloquants]
 
   - id: agoniste-inverse
     tier: 2
@@ -161,19 +210,12 @@ cards:
     back: "La concentration qui produit l'effet chez la moitié des individus."
     sources: [cnpm-dose-effet]
 
-  - id: regulation
-    tier: 3
-    tracks: [medecine, pharmacie, infirmier]
-    front: "Que devient le nombre de récepteurs lors d'une exposition prolongée à un agoniste ? À un antagoniste ?"
-    back: "Il baisse avec un agoniste. Il augmente en général avec un antagoniste."
-    sources: [sp-pharmacodynamics]
-
-  - id: tolerance
-    tier: 3
-    tracks: [medecine, pharmacie, infirmier]
-    front: "Qu'est-ce que la tolérance à un médicament ?"
-    back: "La baisse de son effet quand le traitement se poursuit. Elle est fréquente lors d'un traitement prolongé par un opioïde."
-    sources: [sp-pharmacodynamics]
+  - id: perfusion-continue
+    tier: 2
+    tracks: [infirmier]
+    front: "À l'état d'équilibre, comment évolue la concentration en perfusion intraveineuse à débit constant ? Et en prises séparées ?"
+    back: "En perfusion à débit constant, elle reste la même pendant toute la perfusion. En prises séparées (voie orale, intramusculaire, bolus), elle oscille entre un minimum et un maximum, autour d'une moyenne."
+    sources: [cnpm-dose-effet]
 
   - id: anesthesiques-locaux
     tier: 2
@@ -184,10 +226,24 @@ cards:
 
   - id: steroides
     tier: 2
-    tracks: [maieutique, medecine, pharmacie]
+    tracks: [maieutique]
     front: "Où se trouvent les récepteurs des hormones stéroïdes, et que modifient-ils ?"
-    back: "Dans la cellule (noyau ou cytoplasme). Ils modulent la transcription de l'ADN, donc la synthèse de protéines."
+    back: "Dans la cellule : dans le noyau ou, dans certains cas, dans le cytoplasme. Ils modulent la transcription de l'ADN, donc la synthèse de protéines."
     sources: [cnpm-cibles]
+
+  - id: beta2-uterus
+    tier: 2
+    tracks: [maieutique]
+    front: "Quel effet un agoniste bêta-adrénergique a-t-il sur un muscle lisse ? Quel muscle lisse, hors des bronches, porte des récepteurs bêta-2 ?"
+    back: "Un relâchement. Le muscle lisse de l'utérus porte aussi des récepteurs bêta-2 adrénergiques, sur lesquels les bêta-2 mimétiques exercent leur effet agoniste."
+    sources: [cnpm-signalisation, cnpm-beta2-mimetiques]
+
+  - id: beta-bloquants-effort
+    tier: 3
+    tracks: [reeducation]
+    front: "Quels effets indésirables d'un bêta-bloquant surveiller chez un patient en rééducation, et comment ?"
+    back: "Les plus courants sont la bradycardie et l'hypotension ; une fatigabilité musculaire à l'effort est possible. La surveillance est surtout clinique : pouls, pression artérielle assis et debout."
+    sources: [cnpm-beta-bloquants]
 
   - id: cibles-exemples
     tier: 2

@@ -4,14 +4,14 @@ questions:
   - id: q-role
     type: qru
     tracks: [all]
-    stem: "Quel est le rôle principal des biotransformations ?"
+    stem: "Pourquoi un médicament liposoluble doit-il le plus souvent être transformé avant d'être excrété par le rein ?"
     options:
-      - { text: "Rendre hydrosoluble une molécule liposoluble, pour permettre son excrétion", correct: true }
-      - { text: "Rendre liposoluble une molécule hydrosoluble, pour qu'elle atteigne les tissus" }
-      - { text: "Augmenter la liaison du médicament aux protéines du plasma" }
-      - { text: "Augmenter la biodisponibilité du médicament" }
-    explanation: "Une molécule liposoluble traverse les membranes, mais n'est pas excrétée par le rein sous forme inchangée. Les biotransformations la rendent hydrosoluble."
-    sources: [cnpm-etapes]
+      - { text: "Parce qu'une fois filtré, il retraverse la paroi du tubule et retourne dans le sang", correct: true }
+      - { text: "Parce qu'une molécule liposoluble ne traverse pas les membranes" }
+      - { text: "Parce que la bile n'excrète que des molécules déjà transformées" }
+      - { text: "Parce que ses métabolites sont toujours plus actifs que lui" }
+    explanation: "Une molécule liposoluble traverse les membranes : dans le tubule rénal, elle est réabsorbée. Les biotransformations la rendent hydrosoluble, ce qui permet son excrétion. La bile, elle, peut excréter directement une molécule liposoluble."
+    sources: [cnpm-etapes, sp-metabolism]
 
   - id: q-phases
     type: qrm
@@ -25,28 +25,48 @@ questions:
     explanation: "La phase I réunit l'oxydation, la réduction et l'hydrolyse. La glucuronoconjugaison est la principale réaction de phase II."
     sources: [cnpm-etapes, sp-elimination]
 
+  - id: q-diazepam
+    type: qru
+    tracks: [all]
+    stem: "L'oxazépam, métabolite actif du diazépam, est conjugué à l'acide glucuronique. Que devient-il ?"
+    options:
+      - { text: "Un conjugué inactif, excrété sans autre transformation", correct: true }
+      - { text: "Un conjugué plus actif que l'oxazépam" }
+      - { text: "Une molécule plus liposoluble, qui est réabsorbée par le tubule rénal" }
+      - { text: "Une prodrogue, qui redevient active dans le foie" }
+    explanation: "La conjugaison à l'acide glucuronique est une réaction de phase II : elle fixe un groupement polaire qui rend le métabolite hydrosoluble. Le conjugué de l'oxazépam est inactif et il est excrété tel quel."
+    sources: [sp-metabolism, cnpm-etapes]
+
   - id: q-metabolite
     type: qrm
     tracks: [all]
     stem: "Quelles propositions sont exactes à propos des métabolites ?"
     options:
-      - { text: "Ils sont en général moins actifs que le médicament administré", correct: true }
+      - { text: "Le plus souvent, ils sont moins actifs que le médicament administré", correct: true }
       - { text: "Ils peuvent être plus toxiques que le médicament administré", correct: true }
       - { text: "Ils sont toujours inactifs" }
       - { text: "Le métabolite d'une prodrogue est actif", correct: true }
     explanation: "Les biotransformations donnent le plus souvent des molécules moins actives et moins toxiques, mais un métabolite peut être actif ou plus toxique. Une prodrogue est inactive et son métabolite actif."
     sources: [cnpm-etapes]
 
+  - id: q-prodrogue-nom
+    type: qroc
+    tracks: [all]
+    stem: "Comment appelle-t-on un médicament inactif tel qu'il est administré, dont le métabolite est actif ? Répondez par un seul mot."
+    answer: "prodrogue"
+    explanation: "Une prodrogue n'agit qu'après sa transformation dans l'organisme. Le valganciclovir, par exemple, est une prodrogue du ganciclovir."
+    sources: [cnpm-etapes]
+
   - id: q-cyp3a4
     type: qru
     tracks: [all]
-    stem: "Quel cytochrome P450 métabolise plus de la moitié des médicaments ?"
+    stem: "Un nouveau médicament est métabolisé par un cytochrome P450, sans que l'on sache encore lequel. Lequel est le plus probable, parce qu'il métabolise à lui seul plus de la moitié des médicaments ?"
     options:
       - { text: "Le CYP3A4", correct: true }
       - { text: "Le CYP2D6" }
       - { text: "Le CYP1A2" }
       - { text: "Le CYP2E1" }
-    explanation: "Le CYP3A4 est le plus impliqué. Viennent ensuite les CYP2D6, 2C9, 1A2 et 2E1."
+    explanation: "Le CYP3A4 est le plus impliqué. Viennent ensuite, par ordre décroissant, les CYP2D6, 2C9, 1A2 et 2E1."
     sources: [cnpm-etapes, sp-elimination]
 
   - id: q-induction-delai
@@ -55,23 +75,35 @@ questions:
     stem: "Pourquoi l'induction enzymatique s'installe-t-elle lentement ?"
     options:
       - { text: "Parce qu'elle passe par l'expression de gènes et la synthèse de nouvelles enzymes", correct: true }
-      - { text: "Parce que l'inducteur doit d'abord saturer les protéines du plasma" }
+      - { text: "Parce que l'inducteur doit d'abord être filtré par le glomérule" }
       - { text: "Parce qu'elle bloque directement l'enzyme" }
-      - { text: "Parce qu'elle dépend de la filtration glomérulaire" }
-    explanation: "L'inducteur augmente l'expression des gènes des cytochromes : il faut le temps de fabriquer les protéines. L'inhibition, elle, bloque directement l'enzyme et agit vite."
-    sources: [cnpm-etapes]
+      - { text: "Parce que l'inducteur doit d'abord subir un cycle entéro-hépatique" }
+    explanation: "L'inducteur augmente l'expression des gènes des cytochromes : il faut le temps de fabriquer les protéines, soit quelques jours pour atteindre l'effet maximal. L'inhibition, elle, bloque directement l'enzyme et agit vite."
+    sources: [cnpm-etapes, cnpm-variabilite-pk]
+
+  - id: q-millepertuis
+    type: qru
+    tracks: [all]
+    stem: "Une patiente prend depuis longtemps un médicament actif par lui-même, que le CYP3A4 transforme en métabolites inactifs. Elle commence à prendre du millepertuis. Que faut-il attendre ?"
+    options:
+      - { text: "Une baisse de l'effet du médicament, qui s'installe en quelques jours à quelques semaines", correct: true }
+      - { text: "Une hausse de l'effet du médicament en quelques heures, comme avec le jus de pamplemousse" }
+      - { text: "Une hausse de sa toxicité, parce que les métabolites se forment plus vite" }
+      - { text: "Aucun changement : seuls des médicaments modifient l'activité des cytochromes" }
+    explanation: "Le millepertuis est un inducteur du CYP3A4 : le métabolisme du médicament s'accélère. Comme ses métabolites sont inactifs, son effet diminue. L'induction est lente : ses conséquences se voient en quelques jours à quelques semaines."
+    sources: [cnpm-etapes, cnpm-variabilite-pk]
 
   - id: q-inhibition-effet
     type: qru
     tracks: [all]
     stem: "Un inhibiteur enzymatique est ajouté au traitement d'un patient. Le médicament déjà pris est actif par lui-même et métabolisé par l'enzyme inhibée. Que faut-il attendre ?"
     options:
-      - { text: "Une augmentation de ses effets, recherchés comme toxiques, souvent en moins de 24 heures", correct: true }
-      - { text: "Une diminution de ses effets en quelques jours" }
-      - { text: "Une augmentation de ses effets, mais seulement après plusieurs semaines" }
-      - { text: "Aucun changement" }
-    explanation: "L'inhibition ralentit le métabolisme : un médicament actif par lui-même voit ses effets augmenter. Elle est rapide, avec des effets souvent observés en moins de 24 heures."
-    sources: [cnpm-etapes]
+      - { text: "Une augmentation de ses effets, bénéfiques comme toxiques", correct: true }
+      - { text: "Une diminution de ses effets, parce qu'il se forme moins de métabolite actif" }
+      - { text: "Une diminution de ses effets, parce que son métabolisme s'accélère" }
+      - { text: "Aucun changement tant que le rein fonctionne normalement" }
+    explanation: "L'inhibition ralentit le métabolisme : un médicament actif par lui-même s'accumule et ses effets augmentent. Elle est rapide, avec des conséquences en quelques heures, souvent en moins de 24 heures. La baisse d'effet par manque de métabolite actif concerne les prodrogues."
+    sources: [cnpm-etapes, cnpm-variabilite-pk]
 
   - id: q-inhibition-prodrogue
     type: qru
@@ -103,22 +135,31 @@ questions:
     stem: "Deux médicaments sont éliminés par sécrétion tubulaire grâce au même transporteur. Que peut-il se passer quand ils sont associés ?"
     options:
       - { text: "Une compétition, qui retarde l'élimination de l'un d'eux", correct: true }
-      - { text: "Une induction enzymatique" }
-      - { text: "Une filtration glomérulaire plus forte" }
-      - { text: "Rien : la sécrétion tubulaire n'est pas saturable" }
+      - { text: "Une induction enzymatique, qui accélère l'élimination des deux" }
+      - { text: "Une filtration glomérulaire plus forte, qui compense" }
+      - { text: "Une réabsorption complète des deux médicaments par le tubule" }
     explanation: "La sécrétion tubulaire est un transport actif, saturable, où une compétition est possible. Le probénécide retarde ainsi l'élimination de la pénicilline."
     sources: [cnpm-etapes]
 
   - id: q-ph
     type: qru
     tracks: [all]
-    stem: "Dans quelle urine l'excrétion d'un médicament acide faible est-elle augmentée ?"
+    stem: "Un médicament est un acide faible. Dans quelle urine est-il le mieux excrété, et pourquoi ?"
     options:
-      - { text: "Dans une urine alcaline", correct: true }
-      - { text: "Dans une urine acide" }
-      - { text: "Le pH de l'urine ne change rien" }
-    explanation: "Le pH de l'urine change l'ionisation du médicament. Un acide faible est mieux excrété dans une urine alcaline, une base faible dans une urine acide."
-    sources: [sp-elimination]
+      - { text: "Dans une urine alcaline, où il est davantage ionisé et n'est pas réabsorbé", correct: true }
+      - { text: "Dans une urine alcaline, où il est surtout non ionisé et traverse mieux la paroi du tubule" }
+      - { text: "Dans une urine acide, où il est davantage ionisé et n'est pas réabsorbé" }
+      - { text: "Dans une urine acide, où il est surtout non ionisé et reste dans le tubule" }
+    explanation: "Seule la forme non ionisée traverse les membranes. Un acide faible est surtout non ionisé en milieu acide : dans une urine alcaline, il est davantage ionisé, reste dans le tubule et est mieux excrété."
+    sources: [cnpm-etapes, sp-elimination]
+
+  - id: q-ph-base
+    type: qroc
+    tracks: [all]
+    stem: "Un médicament est une base faible. Son excrétion est-elle augmentée dans une urine acide ou dans une urine alcaline ? Répondez par un seul mot."
+    answer: "acide"
+    explanation: "Une base faible est très ionisée en milieu acide. Sous cette forme, elle ne retraverse pas la paroi du tubule : elle est mieux excrétée dans une urine acide."
+    sources: [cnpm-etapes, sp-elimination]
 
   - id: q-cycle
     type: qru
@@ -137,8 +178,20 @@ questions:
     tracks: [all]
     stem: "Un médicament fictif a une clairance rénale de 4 L/h et une clairance hépatique de 6 L/h. Aucun autre organe ne l'élimine. Quelle est sa clairance totale, en L/h ?"
     answer: "10"
-    explanation: "La clairance totale est la somme des clairances des organes qui éliminent le médicament : 4 + 6 = 10 L/h."
+    explanation: "La clairance totale additionne les clairances des organes qui éliminent le médicament : 4 + 6 = 10 L/h. Chaque heure, 10 litres de plasma sont épurés de ce médicament."
     sources: [cnpm-etapes]
+
+  - id: q-fonction-renale
+    type: qru
+    tracks: [all]
+    stem: "La clairance de la créatinine d'un patient a nettement baissé. Il reçoit un médicament éliminé surtout par le rein. Que devient la demi-vie de ce médicament, et qu'est-ce que cela implique ?"
+    options:
+      - { text: "Elle s'allonge : la posologie doit être adaptée à la fonction rénale", correct: true }
+      - { text: "Elle raccourcit : les prises doivent être rapprochées" }
+      - { text: "Elle ne change pas : seule la fonction du foie compte" }
+      - { text: "Elle s'allonge, mais sans conséquence, puisque la sécrétion tubulaire compense" }
+    explanation: "La clairance de la créatinine évalue la fonction du rein. Plus elle baisse, plus la demi-vie des médicaments éliminés par le rein s'allonge : sans adaptation de la posologie, le médicament s'accumule."
+    sources: [cnpm-variabilite-pk]
 
   - id: q-isoniazide
     type: calcul
@@ -160,6 +213,18 @@ questions:
     explanation: "La rifampicine induit le CYP2C9, qui métabolise la warfarine. À son arrêt, l'activité de l'enzyme revient à son niveau de base en quelques jours : la dose augmentée devient trop forte."
     sources: [cnpm-etapes]
 
+  - id: q-statines
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "La simvastatine subit un important effet de premier passage par le CYP3A4. La pravastatine n'est pas métabolisée. Un inhibiteur du CYP3A4 est ajouté. Que deviennent les concentrations plasmatiques des deux statines ?"
+    options:
+      - { text: "Celles de simvastatine s'élèvent fortement, celles de pravastatine ne changent pas", correct: true }
+      - { text: "Elles s'élèvent toutes les deux dans la même proportion" }
+      - { text: "Celles de pravastatine s'élèvent fortement, celles de simvastatine ne changent pas" }
+      - { text: "Elles baissent toutes les deux" }
+    explanation: "Un inhibiteur ne change que le devenir des médicaments métabolisés par l'enzyme qu'il bloque. Les concentrations de simvastatine s'élèvent près de 20 fois, avec une toxicité musculaire plus fréquente ; la pravastatine, qui n'est pas métabolisée, n'est pas concernée."
+    sources: [cnpm-variabilite-pk]
+
   - id: q-ritonavir
     type: qru
     tracks: [medecine, pharmacie]
@@ -180,7 +245,7 @@ questions:
       - { text: "L'association est formellement contre-indiquée, à cause du risque d'hémorragie", correct: true }
       - { text: "Il diminue l'effet de l'antivitamine K" }
       - { text: "Il n'interagit pas avec les antivitamines K" }
-      - { text: "Il impose seulement d'espacer les prises de deux heures" }
+      - { text: "Il augmente un peu l'effet de l'antivitamine K, sans que cela interdise l'association" }
     explanation: "Le miconazole inhibe le métabolisme des antivitamines K par les cytochromes P450 et augmente beaucoup leur effet anticoagulant. Le risque d'hémorragie est tel que l'association est formellement contre-indiquée."
     sources: [cnpm-etapes]
 
@@ -199,11 +264,47 @@ questions:
   - id: q-age
     type: qru
     tracks: [infirmier, reeducation]
-    stem: "Pourquoi les patients âgés sont-ils plus sensibles aux effets indésirables des médicaments ?"
+    stem: "Quelle raison pharmacocinétique rend les patients âgés plus sensibles aux effets indésirables des médicaments ?"
     options:
-      - { text: "Parce que le métabolisme et l'excrétion des médicaments ralentissent avec l'âge", correct: true }
-      - { text: "Parce que leurs enzymes sont toujours induites" }
-      - { text: "Parce que la filtration glomérulaire augmente avec l'âge" }
-      - { text: "Parce qu'ils n'ont plus de cycle entéro-hépatique" }
-    explanation: "La fonction du foie et celle du rein déclinent avec l'âge : les médicaments sont éliminés plus lentement."
-    sources: [sp-elimination, sp-metabolism]
+      - { text: "Le métabolisme et l'excrétion des médicaments ralentissent avec l'âge", correct: true }
+      - { text: "Les biotransformations s'accélèrent avec l'âge et forment plus de métabolites" }
+      - { text: "La filtration glomérulaire augmente avec l'âge" }
+      - { text: "La sécrétion tubulaire n'est plus saturable chez le patient âgé" }
+    explanation: "La fonction du foie et celle du rein déclinent avec l'âge : les médicaments sont éliminés plus lentement. C'est surtout l'élimination par le rein qui s'altère."
+    sources: [sp-elimination, sp-metabolism, cnpm-variabilite-pk]
+
+  - id: q-deshydratation
+    type: qru
+    tracks: [infirmier, reeducation]
+    stem: "Un patient de 85 ans, traité par un diurétique, boit très peu depuis plusieurs jours. Pourquoi risque-t-il un surdosage de ses médicaments éliminés surtout par l'urine ?"
+    options:
+      - { text: "Parce que la déshydratation fait moins bien fonctionner le rein", correct: true }
+      - { text: "Parce que la déshydratation induit les cytochromes P450" }
+      - { text: "Parce que le diurétique entre en compétition avec eux dans le cycle entéro-hépatique" }
+      - { text: "Parce que la déshydratation augmente la filtration glomérulaire" }
+    explanation: "La personne âgée perd peu à peu la sensation de soif et reçoit souvent des diurétiques : la déshydratation est très fréquente. Le rein fonctionne alors moins bien et les médicaments éliminés surtout par l'urine s'accumulent."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-contraception
+    type: qru
+    tracks: [maieutique]
+    stem: "Une patiente sous contraception orale commence un traitement antituberculeux qui comprend de la rifampicine. Quel est le risque ?"
+    options:
+      - { text: "Une grossesse non désirée, parce que la rifampicine accélère le métabolisme des estrogènes", correct: true }
+      - { text: "Un surdosage en estrogènes, parce que la rifampicine inhibe leur métabolisme" }
+      - { text: "Une perte d'efficacité de la rifampicine, parce que les estrogènes sont des inducteurs" }
+      - { text: "Aucun, parce que la rifampicine n'induit que le métabolisme de la warfarine" }
+    explanation: "La rifampicine est un inducteur enzymatique puissant. Elle accélère le métabolisme des estrogènes : des grossesses non désirées sont survenues dans cette situation."
+    sources: [cnpm-variabilite-pk]
+
+  - id: q-nouveau-ne
+    type: qrm
+    tracks: [maieutique]
+    stem: "Quelles propositions sont exactes à propos de l'élimination des médicaments chez le nouveau-né ?"
+    options:
+      - { text: "La glucuronoconjugaison est immature, même chez l'enfant né à terme", correct: true }
+      - { text: "La filtration glomérulaire est fortement réduite", correct: true }
+      - { text: "La demi-vie des médicaments est allongée à la naissance", correct: true }
+      - { text: "La filtration glomérulaire rejoint celle de l'adulte dès la première semaine" }
+    explanation: "Chez le nouveau-né, les réactions de phase I et de phase II sont immatures et la filtration glomérulaire, fortement réduite, ne rejoint celle de l'adulte qu'au bout de 6 à 8 mois. La demi-vie des médicaments est donc allongée à la naissance."
+    sources: [cnpm-variabilite-pk]

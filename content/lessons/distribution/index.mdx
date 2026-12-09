@@ -38,7 +38,27 @@ sources:
     publisher: "Costantine MM. Frontiers in Pharmacology 2014;5:65"
     url: "https://doi.org/10.3389/fphar.2014.00065"
     accessed: 2026-12-04
-updated: 2026-12-08
+  - id: cnpm-posologie
+    title: "Choix raisonné d'une posologie (dose de charge d'entretien)"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (mise à jour du 20 mai 2026)"
+    url: "https://pharmacomedicale.org/pharmacologie/pharmacocinetique/40-choix-raisonne-d-une-posologie-dose-de-charge-d-entretien"
+    accessed: 2026-12-09
+  - id: cnpm-grossesse
+    title: "Médicaments et grossesse"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (mise à jour du 20 mai 2026)"
+    url: "https://pharmacomedicale.org/pharmacologie/medicaments-et-grossesse/294-medicaments-et-grossesse"
+    accessed: 2026-12-09
+  - id: cnpm-variabilites
+    title: "Variabilités pharmacocinétiques"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (parties mises à jour le 12 mai 2022 et le 5 juin 2025)"
+    url: "https://pharmacomedicale.org/pharmacologie/les-sources-de-variabilite-de-la-reponse-au-medicament/45-variabilites-pharmacocinetiques"
+    accessed: 2026-12-09
+  - id: cnpm-anesth-locaux
+    title: "Anesthésiques locaux : les points essentiels"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (fiche modifiée le 13 mai 2022)"
+    url: "https://pharmacomedicale.org/medicaments/par-specialites/item/42-2"
+    accessed: 2026-12-09
+updated: 2026-12-09
 ---
 
 Arrivé dans le sang, un médicament n'a fait qu'une partie du chemin : il lui reste à atteindre
@@ -55,16 +75,18 @@ l'alpha-1 glycoprotéine, les lipoprotéines et les globulines [[1]](#source-cnp
 
 Le médicament existe donc sous deux formes [[1]](#source-cnpm-etapes) :
 
-- **la forme libre** est la seule active : elle seule peut gagner sa cible ;
+- **la forme libre** est la seule active : elle seule peut gagner sa cible. Sa part dans le
+  total s'appelle la fraction libre (notée fu) ;
 - **la forme liée** ne traverse pas les membranes : elle constitue une réserve.
 
-On chiffre la liaison par un pourcentage, de 0 à 100 %. Au-delà de 75 %, on parle de
-médicament fortement lié [[1]](#source-cnpm-etapes).
+On chiffre la liaison par un pourcentage, de 0 à 100 %. On considère qu'un médicament est
+fortement lié quand ce pourcentage dépasse 75 % [[1]](#source-cnpm-etapes).
 
-Ce pourcentage ne dépend pas que de l'affinité du médicament pour la protéine. Il dépend
-aussi du nombre de sites de liaison disponibles et de la concentration du médicament. La
-quantité de protéines disponibles varie elle-même avec l'état du patient, par exemple quand
-l'albumine est basse [[1]](#source-cnpm-etapes).
+Ce pourcentage dépend de trois choses : l'affinité du médicament pour la protéine,
+c'est-à-dire sa capacité à s'y fixer, le nombre de sites de liaison disponibles et la
+concentration du médicament. La quantité de protéines disponibles varie elle-même avec l'état
+du patient, par exemple quand l'albumine est basse (hypoalbuminémie)
+[[1]](#source-cnpm-etapes).
 
 <Verif
   question="La concentration plasmatique totale d'un médicament fictif est de 10 mg/L. Il est lié à 90 % aux protéines. Quelle est sa concentration libre ?"
@@ -76,91 +98,131 @@ l'albumine est basse [[1]](#source-cnpm-etapes).
 ## Une idée ancienne : le déplacement d'un médicament par un autre
 
 Deux médicaments peuvent se disputer le même site sur une protéine. On en déduisait autrefois
-que l'un, en chassant l'autre, augmentait sa forme libre et donc son effet. En pratique, ce
-mécanisme a peu de conséquences cliniques [[1]](#source-cnpm-etapes) :
+que l'un, en chassant l'autre, augmentait sa forme libre et donc son effet. Le raisonnement
+est juste en théorie, mais chez le patient ce mécanisme a peu de conséquences
+[[1]](#source-cnpm-etapes) :
 
-- la forme libre est aussi celle qui est éliminée : si elle augmente, l'élimination augmente
-  elle aussi, et l'écart de concentration ne dure pas ;
-- le médicament détaché d'une protéine se lie à une autre.
+- la forme libre est aussi celle que l'organisme élimine : si sa part augmente, la part
+  éliminée augmente elle aussi, et les concentrations ne changent que de façon passagère ;
+- le médicament détaché d'une protéine du plasma se fixe sur une autre.
 
-Quand l'albumine est très basse, on peut même mesurer des concentrations totales plus faibles
-que chez un sujet sain pour un médicament très lié [[1]](#source-cnpm-etapes).
+On l'observe quand la liaison baisse faute d'albumine : dans une hypoalbuminémie sévère, les
+concentrations sanguines d'un médicament très lié peuvent même être plus faibles que chez un
+sujet sain [[1]](#source-cnpm-etapes).
+
+Pour un petit nombre de médicaments, un changement de liaison modifie le volume de
+distribution, défini plus bas, mais les effets cliniques n'en sont changés
+qu'exceptionnellement [[2]](#source-cnpm-parametres).
 
 ## Du sang vers les tissus
 
-Quatre facteurs limitent le passage dans les tissus [[1]](#source-cnpm-etapes).
+Quatre facteurs conditionnent le passage dans les tissus [[1]](#source-cnpm-etapes).
 
-**La liaison aux protéines des tissus.** Comme dans le plasma, elle détermine la part libre. Un
-tissu retient d'autant plus un médicament qu'il a d'affinité pour lui : le cerveau, riche en
-lipides, retient les molécules liposolubles.
+**La liaison aux protéines des tissus.** Comme dans le plasma, elle détermine la part libre.
+Pour un même médicament, la quantité fixée varie d'un tissu à l'autre selon l'affinité : le
+tissu cérébral, riche en lipides, a une grande affinité pour les molécules liposolubles, qui
+s'y distribuent davantage.
 
-**Les propriétés de la molécule** : sa masse, sa liposolubilité et son ionisation. Entre
-le plasma et l'intérieur des cellules se trouvent des membranes cellulaires, faites de lipides.
-Une molécule liposoluble les traverse par diffusion. Une molécule hydrophile ne les traverse
-pas ainsi : il lui faut un transporteur spécifique, et elle ne passe que si son affinité pour
-lui est forte. Les très petites molécules, elles, ne rencontrent pas cet obstacle. La charge
-compte aussi : seule la fraction non
-ionisée d'un médicament pénètre dans le cerveau. Elle dépend du pKa de la molécule et du pH du
-milieu.
+**Les propriétés de la molécule** : sa liposolubilité, sa masse et son ionisation.
 
-**Le débit sanguin de l'organe.** Plus un organe est irrigué, plus le médicament y arrive
-vite. Le foie, les reins, le cœur, les poumons et le cerveau sont bien irrigués ; l'os, la peau
-et les graisses le sont peu.
+- Liposolubilité. Entre le plasma et l'intérieur des cellules se trouvent des membranes
+  cellulaires, faites de lipides. Une molécule liposoluble (ou lipophile) les traverse par
+  diffusion. Une molécule hydrophile (ou hydrosoluble) ne le peut pas : il lui faut un
+  transporteur spécifique, pour lequel son affinité doit être élevée.
+- Masse. Les molécules de faible masse, comme l'éthanol ou les acides gras, ne rencontrent
+  pas cet obstacle.
+- Ionisation. Un médicament est le plus souvent une base faible, plus rarement un acide
+  faible. Il existe alors sous deux formes, ionisée et non ionisée, et seule la forme non
+  ionisée franchit les membranes. Sa part dépend du pKa, la constante d'ionisation
+  propre à chaque molécule, et du pH du milieu : un acide faible est surtout non ionisé en
+  milieu acide, alors qu'une base faible y est très fortement ionisée. Exemple : seule la
+  fraction non ionisée d'un médicament pénètre dans le cerveau.
+
+**Le débit sanguin de l'organe.** Plus un organe est irrigué (on dit aussi perfusé), plus le
+médicament y arrive vite. Le foie, les reins, le cœur, les poumons et le cerveau sont bien
+irrigués ; l'os, la peau et les graisses le sont peu.
 
 **Les transporteurs.** Certains font entrer le médicament dans les cellules (transporteurs
 d'influx) et permettent qu'il se concentre dans un organe, comme le foie ou le rein. D'autres
-le font sortir (transporteurs d'efflux) : la glycoprotéine P, déjà rencontrée dans l'intestin,
-limite l'entrée de nombreux médicaments dans le cerveau, au niveau de la barrière
-hémato-encéphalique.
+le font sortir (transporteurs d'efflux) : la glycoprotéine P (P-gp), qui limite aussi
+l'absorption dans l'intestin, limite l'entrée de nombreux médicaments dans le cerveau, au
+niveau de la barrière hémato-encéphalique (entre le sang et le cerveau).
 
-En résumé, plusieurs caractères, seuls ou ensemble, font qu'un médicament gagne largement les
-tissus : une faible liaison aux protéines du plasma, une affinité pour les protéines des
-tissus, la liposolubilité, l'existence d'un transporteur d'influx. Et il y arrive vite quand
-l'organe est bien irrigué [[1]](#source-cnpm-etapes).
+En résumé, ces caractères jouent seuls ou ensemble [[1]](#source-cnpm-etapes) :
+
+| Facteur | Distribution plus large si |
+| --- | --- |
+| Protéines du plasma | liaison faible |
+| Protéines des tissus | affinité forte |
+| Molécule | liposoluble |
+| Transporteurs | transporteur d'influx |
 
 <Verif
   question="Juste après une injection intraveineuse, dans lequel de ces tissus un médicament arrive-t-il le plus vite ?"
-  options={['Le tissu graisseux', 'Le rein', "L'os"]}
+  options={['Les graisses', 'Le rein', "L'os"]}
   correct={1}
   explication="La vitesse de distribution suit le débit sanguin : le rein est bien irrigué, l'os et les graisses le sont peu."
 />
 
 ## Le volume de distribution : un résumé en un chiffre
 
-Le volume de distribution relie la quantité de médicament présente dans l'organisme à sa
-concentration dans le plasma [[1]](#source-cnpm-etapes) [[3]](#source-sp-vd) :
+Le volume de distribution, ou volume apparent de distribution (noté Vd), relie la quantité de
+médicament présente dans l'organisme à sa concentration dans le plasma, notée C
+[[1]](#source-cnpm-etapes) [[3]](#source-sp-vd) :
 
 $$
 V_d = \frac{\text{quantité dans l'organisme}}{C}
 $$
 
-C'est le volume qu'il faudrait pour contenir tout le médicament si sa concentration était
-partout celle du plasma. Ce n'est donc pas un volume réel, d'où le mot « apparent »
+C'est le volume dans lequel il faudrait diluer tout le médicament pour qu'il soit partout à
+la concentration du plasma. Ce n'est donc pas un volume réel, d'où le mot « apparent »
 [[1]](#source-cnpm-etapes) [[2]](#source-cnpm-parametres).
 
 Il se lit ainsi [[1]](#source-cnpm-etapes) :
 
 - le médicament se fixe beaucoup dans les tissus : il en reste peu dans le plasma, la
-  concentration plasmatique est basse et le volume de distribution est grand ;
+  concentration plasmatique est basse et le volume de distribution est grand, au point de
+  dépasser parfois de loin le volume du corps ;
 - le médicament se fixe peu dans les tissus : la concentration plasmatique est élevée et le
   volume de distribution est petit.
 
 Un adulte contient environ 40 litres d'eau, dont 3 à 4 litres de plasma. Un volume de
 distribution supérieur à ces 3 à 4 litres laisse donc penser que le médicament a gagné un
-autre compartiment que le sang [[1]](#source-cnpm-etapes). Les valeurs observées vont de
-0,06 L/kg, pour un médicament qui reste dans le plasma, à plus de 500 L/kg, pour un médicament
-très concentré dans les tissus [[2]](#source-cnpm-parametres).
+autre compartiment que le sang [[1]](#source-cnpm-etapes).
+
+Le volume de distribution s'exprime en litres (L) ou en litres par kilogramme de poids
+(L/kg). Pour passer du second au premier, on multiplie par le poids du patient : 0,5 L/kg
+chez un patient de 60 kg font 0,5 × 60 = 30 L. Les valeurs observées vont de 0,06 L/kg, pour
+un médicament qui reste dans le plasma, à plus de 500 L/kg, pour un médicament très concentré
+dans les tissus [[2]](#source-cnpm-parametres).
 
 Après une injection intraveineuse, et pour un médicament qui se comporte comme s'il occupait
-un seul compartiment, on l'estime en divisant la dose par la concentration initiale
+un seul compartiment (modèle à un compartiment), on l'estime en divisant la dose par la
+concentration initiale, notée C0. Celle-ci s'obtient en prolongeant la courbe des
+concentrations jusqu'au moment de l'injection
 [[2]](#source-cnpm-parametres) [[3]](#source-sp-vd).
 
 <Verif
   question="On injecte 240 mg d'un médicament fictif par voie intraveineuse. La concentration plasmatique initiale est de 2 mg/L. Que peut-on dire de sa distribution ?"
-  options={['Volume de 120 L : il diffuse largement dans les tissus', 'Volume de 120 L : il reste dans le plasma', 'Volume de 4 L : il reste dans le plasma']}
+  options={['Volume de 120 L : il diffuse largement dans les tissus', 'Volume de 120 L : il reste dans le plasma', 'Volume de 480 L : il diffuse largement dans les tissus']}
   correct={0}
-  explication="Volume de distribution = 240 / 2 = 120 L, bien plus que les 3 à 4 litres de plasma : le médicament s'est très probablement réparti bien au-delà du sang."
+  explication="D'abord le calcul : volume de distribution = dose / concentration initiale = 240 / 2 = 120 L. Puis la lecture : c'est bien plus que les 3 à 4 litres de plasma, le médicament s'est très probablement réparti bien au-delà du sang."
 />
+
+### À quoi il sert : calculer une dose
+
+Le prescripteur se sert du volume de distribution pour calculer la dose qui donne une
+concentration voulue juste après une injection intraveineuse directe
+[[2]](#source-cnpm-parametres) :
+
+$$
+\text{dose} = \text{concentration voulue} \times V_d
+$$
+
+Exemple fictif : pour obtenir 5 mg/L avec un volume de distribution de 40 L, il faut
+5 × 40 = 200 mg. Le même calcul donne la dose de charge, une dose supplémentaire qui permet
+d'atteindre d'emblée la concentration d'équilibre d'une perfusion
+[[5]](#source-cnpm-posologie).
 
 ### Un ou plusieurs compartiments
 
@@ -179,30 +241,41 @@ Le volume de distribution d'un même médicament varie d'un patient à l'autre. 
 - s'il diminue, la concentration augmente ;
 - s'il augmente, la concentration diminue.
 
+Pendant une perfusion continue, la concentration à l'équilibre dépend, elle, du débit de
+perfusion et de la clairance, la capacité de l'organisme à éliminer le médicament
+[[5]](#source-cnpm-posologie).
+
 La variation attendue dépend de la nature du médicament [[2]](#source-cnpm-parametres) :
 
 - pour un médicament hydrosoluble, dont le volume de distribution est petit, la concentration
-  baisse quand le secteur aqueux de l'organisme augmente ;
+  baisse quand le secteur aqueux, c'est-à-dire l'eau de l'organisme, augmente ;
 - pour un médicament liposoluble, le volume de distribution augmente chez le sujet obèse.
 
+D'autres situations peuvent le modifier : albumine très basse, brûlures étendues, rétention
+d'eau et de sel, grossesse. L'âge aussi : il est augmenté chez le nouveau-né et le
+nourrisson ; chez le sujet âgé, il augmente de manière générale pour les molécules lipophiles
+et diminue pour les molécules hydrophiles [[7]](#source-cnpm-variabilites).
+
 C'est pourquoi, selon le médicament, la posologie se calcule sur le poids total ou sur le
-poids idéal [[2]](#source-cnpm-parametres).
+poids idéal [[2]](#source-cnpm-parametres). Chez le sujet obèse, un médicament hydrophile qui
+se distribue dans la masse maigre se dose sur le poids idéal et non sur le poids réel ; mais
+certains médicaments hydrophiles gagnent aussi la masse grasse
+[[7]](#source-cnpm-variabilites).
 
 ## Selon votre filière
 
 <Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · ordres de grandeur et exemples">
 
-Trois valeurs données par le Collège national de pharmacologie médicale
-[[2]](#source-cnpm-parametres) :
+Trois ordres de grandeur [[2]](#source-cnpm-parametres) :
 
-| Médicament | Volume de distribution | Pour 70 kg |
+| Médicament | Vd (L/kg) | Pour 70 kg |
 | --- | --- | --- |
-| Gentamicine | 0,25 L/kg | 17 L |
-| Digoxine | 7 L/kg | 500 L |
-| Chloroquine | 100 L/kg | 10 000 L |
+| Gentamicine | 0,25 | environ 17 L |
+| Digoxine | 7 | environ 500 L |
+| Chloroquine | 100 | des milliers de litres |
 
-Le volume de distribution des antidépresseurs imipraminiques dépasse de même 1 000 litres
-[[1]](#source-cnpm-etapes).
+Le volume de distribution des antidépresseurs imipraminiques est de même estimé à plus de
+1 000 litres [[1]](#source-cnpm-etapes).
 
 Deux exemples de variation [[2]](#source-cnpm-parametres) : la concentration des aminosides,
 hydrosolubles, baisse chez l'insuffisant cardiaque, dont le secteur aqueux est augmenté ; le
@@ -211,35 +284,69 @@ volume de distribution du propofol, liposoluble, augmente chez le sujet obèse.
 Parmi les pourcentages de liaison aux protéines : 95 % pour certains anti-inflammatoires, et
 une liaison nulle pour le paracétamol [[1]](#source-cnpm-etapes).
 
+À la naissance, l'albumine peut être saturée par la bilirubine libre : il existe un risque
+d'ictère nucléaire en cas de déplacement par un médicament très lié
+[[7]](#source-cnpm-variabilites).
+
 </Bloc>
 
 <Bloc filieres="medecine, pharmacie, infirmier" titre="Dosage plasmatique · concentration totale ou libre">
 
 Un dosage mesure en général la concentration totale, liée et libre. Seule la forme libre
 diffuse et agit, mais les deux formes restent souvent dans la même proportion :
-suivre la concentration totale revient alors à suivre la forme libre
-[[1]](#source-cnpm-etapes).
+suivre la concentration totale suffit alors [[1]](#source-cnpm-etapes).
 
-La limite de ce raisonnement est l'albumine très basse : pour un médicament très lié, la
-concentration totale peut être plus faible que chez un sujet sain
+Dans l'insuffisance hépatique, l'albumine baisse : la liaison aux protéines diminue et la
+fraction libre augmente. Une concentration totale doit alors être interprétée avec
+précaution, surtout pour un médicament fortement lié
+[[7]](#source-cnpm-variabilites). Dans une hypoalbuminémie sévère, les concentrations d'un
+médicament très lié peuvent même être plus faibles que chez un sujet sain
 [[1]](#source-cnpm-etapes).
 
 </Bloc>
 
 <Bloc filieres="infirmier" titre="Sciences infirmières · quel poids pour calculer une dose">
 
-Le volume de distribution d'un médicament liposoluble augmente chez le sujet obèse. C'est
-pourquoi, selon le médicament, la posologie se calcule sur le poids total ou sur le poids
-idéal du patient [[2]](#source-cnpm-parametres). Avant un calcul de dose par kilogramme, il faut donc savoir
-quel poids la prescription demande d'utiliser.
+Selon le médicament, une dose prescrite par kilogramme se calcule sur le poids total ou sur le
+poids idéal du patient [[2]](#source-cnpm-parametres). L'écart peut être grand. Exemple
+fictif : pour 5 mg/kg chez un patient de 110 kg dont le poids idéal est de 70 kg, on obtient
+5 × 110 = 550 mg avec le poids total et 5 × 70 = 350 mg avec le poids idéal. Avant un calcul
+de dose par kilogramme, il faut donc savoir quel poids la prescription demande d'utiliser.
 
 </Bloc>
 
-<Bloc filieres="maieutique" titre="Maïeutique · grossesse">
+<Bloc filieres="maieutique" titre="Maïeutique · grossesse, placenta, lait, nouveau-né">
 
 Pendant la grossesse, le volume sanguin maternel augmente de 40 à 50 %, et le volume de
-distribution des médicaments hydrophiles augmente [[4]](#source-costantine-2014). D'après la
-règle de cette leçon, à dose égale, leur concentration baisse.
+distribution des médicaments hydrophiles augmente [[4]](#source-costantine-2014). À partir de
+la 30e semaine d'aménorrhée, le volume plasmatique a augmenté d'environ 50 % et l'albumine est
+abaissée par dilution. Conséquences : la concentration plasmatique des médicaments baisse par dilution et
+leur fraction libre augmente [[6]](#source-cnpm-grossesse).
+
+Des médicaments, et certains de leurs métabolites, passent vers le placenta et le fœtus. Ce
+passage dépend de nombreux paramètres, dont la liposolubilité, le pKa et la taille de la
+molécule [[6]](#source-cnpm-grossesse). Pendant l'allaitement, la plupart des médicaments se
+retrouvent dans le lait maternel, en partie ou concentrés [[7]](#source-cnpm-variabilites).
+
+À la naissance, l'albumine peut être saturée par la bilirubine libre : il existe un risque
+d'ictère nucléaire en cas de déplacement par un médicament très lié. La prudence s'impose en
+période néonatale avec les médicaments fortement liés à l'albumine
+[[7]](#source-cnpm-variabilites).
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · l'anesthésique local, un cas d'ionisation">
+
+Les anesthésiques locaux sont des bases faibles, dont le pKa va de 7,7 à 8,1. Ils doivent
+traverser la membrane sous forme neutre, non ionisée : leur pKa et le pH du milieu comptent donc. La
+ropivacaïne, dont le pKa est élevé, est plus ionisée au pH extracellulaire que la lidocaïne.
+Moins de molécules sont alors disponibles pour traverser les membranes, et son effet met plus
+de temps à s'installer [[8]](#source-cnpm-anesth-locaux).
+
+De même, une molécule fortement liée aux lipoprotéines des membranes nerveuses a un effet
+prolongé, et l'ajout d'un vasoconstricteur (adrénaline) prolonge l'effet en réduisant la
+distribution de l'anesthésique dans le reste de l'organisme
+[[8]](#source-cnpm-anesth-locaux).
 
 </Bloc>
 
@@ -253,4 +360,5 @@ règle de cette leçon, à dose égale, leur concentration baisse.
 - Le volume de distribution est le rapport entre la quantité présente dans l'organisme et la
   concentration plasmatique : il est apparent, et d'autant plus grand que le médicament se
   fixe dans les tissus.
+- Il sert à calculer une dose : dose = concentration voulue × volume de distribution.
 - À dose égale, la concentration baisse quand le volume de distribution augmente.
