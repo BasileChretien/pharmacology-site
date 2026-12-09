@@ -1,6 +1,6 @@
 ---
 // A set of things to look at one by one: the reader picks one, and its picture and text show.
-// With a "scene", the reader also switches the drug on and off in the picture.
+// With a "scene", the reader also switches the picture between its two states.
 // It works without JavaScript: the choice is a group of radio buttons, and CSS does the rest.
 // In MDX:
 // <Explorer title="..." items={[{ label: '...', text: '...', scene: 'channel', off: '...', on: '...' }]} />
@@ -15,9 +15,11 @@ interface Item {
   /** Value of this step, for variant="scale". */
   tick?: string;
   scene?: SceneName;
-  /** What the picture shows without the drug, and with it. Both are needed with a scene. */
+  /** What the picture shows in its first state and in its second. Both are needed with a scene. */
   off?: string;
   on?: string;
+  /** Names of the two states, when they are not "without the drug" and "with the drug". */
+  states?: [string, string];
   /** One more line, for instance examples. */
   more?: string;
 }
@@ -74,11 +76,11 @@ const t = strings.explorer;
                 <legend class="sr-only">{t.drugLegend}</legend>
                 <label>
                   <input type="radio" name={`${uid}-drug-${i}`} value="off" checked />
-                  <span>{t.drugOff}</span>
+                  <span>{item.states?.[0] ?? t.drugOff}</span>
                 </label>
                 <label>
                   <input type="radio" name={`${uid}-drug-${i}`} value="on" />
-                  <span>{t.drugOn}</span>
+                  <span>{item.states?.[1] ?? t.drugOn}</span>
                 </label>
               </fieldset>
             </div>

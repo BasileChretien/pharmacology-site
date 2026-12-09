@@ -9,7 +9,7 @@ new one fits the others and so that the site can be translated.
 | --- | --- | --- |
 | Model | `src/lib/pd.ts`, `src/lib/pk-oral.ts`, `src/lib/pk.ts` | The pharmacology: pure functions, unit-tested |
 | Geometry | `src/lib/plot.ts` | Scales and paths of a chart |
-| View | `src/lib/effect-curve.ts`, `src/lib/time-course.ts` | From the position of the controls to a `View`: paths, texts, attributes, what is shown, and the description |
+| View | `src/lib/effect-curve.ts`, `time-course.ts`, `partition.ts`, `decline.ts` | From the position of the controls to a `View`: paths, texts, attributes, what is shown, and the description |
 | Wiring | `src/lib/diagram-dom.ts` | Browser only, shared by all diagrams: reads the controls, calls the view, applies it |
 | Markup | `src/components/*.astro` | The SVG and the controls, drawn at build time from the same view |
 | Words | `src/i18n/fr.ts` and the lesson | Everything a reader sees or hears |
@@ -23,9 +23,14 @@ browser, at each change. Without JavaScript the reader keeps the picture and its
 - `<EffectCurve mode="shape | agonist | antagonist" title="…" task="…" />`: concentration-effect
   curve (Hill equation) with sliders.
 - `<TimeCourse title="…" task="…" />`: concentration and effect over time after a single dose.
+- `<Partition mode="binding | volume" title="…" task="…" />`: twenty capsules shared between two
+  zones (bound and free; plasma and tissues, with the volume of distribution).
+- `<Decline title="…" task="…" />`: concentration falling after an intravenous dose, with one
+  or two compartments.
 - `<Explorer title="…" task="…" items={[…]} />`: things to look at one by one. An item with a
-  `scene` (`receptor`, `channel`, `enzyme`, `transporter`, `nuclear`) shows a pictogram with a
-  switch for the drug, and needs `off` and `on` sentences. `variant="scale"` lays the items along
+  `scene` (the names are listed in `Scene.astro`) shows a pictogram with a switch between its
+  two states, and needs `off` and `on` sentences; `states` names the two states when they are
+  not "without the drug" and "with the drug". `variant="scale"` lays the items along
   a scale, each with a `tick`. It works with CSS alone, up to eight items.
 
 ## Words and languages

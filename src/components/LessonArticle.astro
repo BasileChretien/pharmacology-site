@@ -8,8 +8,10 @@ import type { LessonBundle } from '../lib/lessons';
 import BacASable from './BacASable.astro';
 import Quiz from './Quiz.astro';
 import Bloc from './Bloc.astro';
+import Decline from './Decline.astro';
 import EffectCurve from './EffectCurve.astro';
 import Explorer from './Explorer.astro';
+import Partition from './Partition.astro';
 import TimeCourse from './TimeCourse.astro';
 import TrackPicker from './TrackPicker.astro';
 import Verif from './Verif.astro';
@@ -81,7 +83,7 @@ const checks = [
 
     <div class="lecon-texte">
       <div class="prose">
-        <Content components={{ BacASable, Bloc, EffectCurve, Explorer, TimeCourse, Verif }} />
+        <Content components={{ BacASable, Bloc, Decline, EffectCurve, Explorer, Partition, TimeCourse, Verif }} />
       </div>
 
       {lesson.questions.length > 0 && <Quiz questions={lesson.questions} sources={data.sources} />}

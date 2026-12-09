@@ -18,6 +18,7 @@ export const fr = {
     concentration: 'mg/L',
     dose: 'mg',
     hours: 'h',
+    litres: 'L',
     percent: '%',
     times: '× {value}',
     withUnit: '{value} {unit}',
@@ -118,6 +119,84 @@ export const fr = {
       "Valeurs fictives : F = 1, k_a = 1 par heure, V_d = 50 L, clairance = 5 L/h (k_e = 0,1 par heure), E_max = 100 %, CE50 = 1 mg/L. Modèle simplifié : l'effet suit la concentration sans délai.",
     describe:
       "Dose unique de {dose} mg. {t} h après la prise : concentration {c} mg/L, effet {effect} % de l'effet maximal. Le pic de concentration, {cmax} mg/L, survient vers {tmax} h. La même dose donne un effet différent selon le moment.",
+  },
+  partition: {
+    zones: {
+      binding: ['Lié aux protéines du plasma', 'Libre'],
+      volume: ['Plasma', 'Tissus'],
+    },
+    vdAxis: 'Volume de distribution (L), échelle logarithmique',
+    controls: {
+      bound: 'Liaison aux protéines',
+      total: 'Concentration totale',
+      share: 'Part du médicament fixée dans les tissus',
+      dose: 'Dose injectée',
+    },
+    readouts: {
+      outTotal: 'Concentration totale',
+      outBound: 'Forme liée',
+      outFree: 'Forme libre',
+      outPlasma: 'Quantité restée dans le plasma',
+      outConcentration: 'Concentration plasmatique',
+      outVd: 'Volume de distribution',
+    },
+    legend: {
+      drug: 'Gélule : une part du médicament (chacune vaut 5 %)',
+      protein: 'Forme claire : protéine du plasma',
+      vd: 'Losange : volume de distribution',
+      plasma: 'Trait plein : volume du plasma du modèle, {plasma} L',
+      water: "Tirets : eau de l'organisme, environ {water} L",
+    },
+    formulas: {
+      binding: ['C_{libre} = C_{totale} \\times (1 - \\text{liaison})'],
+      volume: [
+        'C = \\frac{\\text{dose} \\times (1 - \\text{part dans les tissus})}{V_{plasma}}',
+        'V_d = \\frac{\\text{dose}}{C}',
+      ],
+    },
+    formulaNotes: {
+      binding: '',
+      volume:
+        "Modèle simplifié à deux boîtes : un plasma de 4 L et les tissus, juste après une injection intraveineuse et avant toute élimination. Les gélules montrent la répartition à 5 % près.",
+    },
+    describe: {
+      binding:
+        'Liaison aux protéines : {bound} %. Sur {total} mg/L au total, {boundC} mg/L sont liés et {freeC} mg/L sont libres. Seule la forme libre peut gagner sa cible.',
+      strong: "Au-delà de {limit} %, on parle de médicament fortement lié : c'est le cas ici.",
+      volume:
+        'Dose de {dose} mg, dont {share} % fixés dans les tissus. Il reste {inPlasma} mg dans les {plasma} L de plasma : la concentration plasmatique est de {c} mg/L. Volume de distribution : {dose} / {c} = {vd} L.',
+      plasmaOnly: 'Ce volume est celui du plasma : le médicament y est resté.',
+      beyondPlasma:
+        'Ce volume dépasse celui du plasma : cela laisse penser que le médicament a gagné un autre compartiment que le sang.',
+      beyondWater:
+        "Ce volume dépasse même les {water} L d'eau de l'organisme : ce n'est pas un volume réel, d'où le mot « apparent ».",
+    },
+  },
+  decline: {
+    xAxis: "Temps après l'injection (h)",
+    yAxis: 'Concentration plasmatique (mg/L)',
+    controls: {
+      model: 'Modèle',
+      t: 'Moment observé',
+    },
+    options: {
+      model: { one: 'Un compartiment', two: 'Deux compartiments' },
+    },
+    legend: {
+      band: 'Bande : phase de distribution',
+      cursor: 'Trait vertical : moment observé',
+    },
+    formula: ['C(t) = A \\times e^{-\\alpha t} + B \\times e^{-\\beta t}'],
+    formulaNote:
+      "Valeurs fictives : A = 6 mg/L, α = 2 par heure, B = 4 mg/L, β = 0,15 par heure. Avec un seul compartiment : C(t) = 10 × e^(−0,15 t). Dans ce schéma, la phase de distribution s'arrête, par convention, quand le premier terme ne représente plus que 5 % de la concentration.",
+    describe: {
+      one: "Un compartiment : la concentration baisse d'un seul mouvement, parce que le médicament quitte l'organisme. À {t} h : {c} mg/L.",
+      two: 'Deux compartiments : la courbe montre deux temps. À {t} h : {c} mg/L.',
+      distribution:
+        "C'est la phase de distribution : la concentration baisse surtout parce que le médicament quitte le plasma pour les tissus.",
+      elimination:
+        "C'est la phase d'élimination : la concentration baisse parce que le médicament quitte l'organisme.",
+    },
   },
   explorer: {
     choose: 'Choisir',

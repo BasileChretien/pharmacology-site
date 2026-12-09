@@ -66,6 +66,12 @@ aussi du nombre de sites de liaison disponibles et de la concentration du médic
 quantité de protéines disponibles varie elle-même avec l'état du patient, par exemple quand
 l'albumine est basse [[1]](#source-cnpm-etapes).
 
+<Partition
+  mode="binding"
+  title="Un médicament fictif dans le plasma : forme liée et forme libre"
+  task="Augmentez la liaison aux protéines et regardez ce que devient la forme libre."
+/>
+
 <Verif
   question="La concentration plasmatique totale d'un médicament fictif est de 10 mg/L. Il est lié à 90 % aux protéines. Quelle est sa concentration libre ?"
   options={['1 mg/L', '9 mg/L', '10 mg/L']}
@@ -118,6 +124,48 @@ tissus : une faible liaison aux protéines du plasma, une affinité pour les pro
 tissus, la liposolubilité, l'existence d'un transporteur d'influx. Et il y arrive vite quand
 l'organe est bien irrigué [[1]](#source-cnpm-etapes).
 
+Le schéma reprend ces quatre facteurs, un à la fois [[1]](#source-cnpm-etapes). Les dessins
+sont simplifiés ; les gélules représentent le médicament.
+
+<Explorer
+  title="Quatre facteurs qui limitent le passage dans les tissus"
+  task="Choisissez un facteur, puis comparez les deux cas dans le dessin."
+  items={[
+    {
+      label: "Liaison aux protéines des tissus",
+      scene: "tissue-binding",
+      states: ["Faible affinité", "Forte affinité"],
+      text: "Un tissu retient d'autant plus un médicament qu'il a d'affinité pour lui.",
+      off: "Faible affinité pour le tissu : il retient peu le médicament.",
+      on: "Forte affinité pour le tissu : il retient le médicament. Exemple de la source : le cerveau, riche en lipides, retient les molécules liposolubles.",
+    },
+    {
+      label: "Propriétés de la molécule",
+      scene: "solubility",
+      states: ["Molécule liposoluble", "Molécule hydrophile"],
+      text: "La masse, la liposolubilité et l'ionisation comptent. Les membranes des cellules sont faites de lipides.",
+      off: "Une molécule liposoluble traverse la membrane par diffusion.",
+      on: "Une molécule hydrophile ne traverse pas ainsi : il lui faut un transporteur spécifique (forme ovale), et elle ne passe que si son affinité pour lui est forte.",
+    },
+    {
+      label: "Débit sanguin de l'organe",
+      scene: "blood-flow",
+      states: ["Organe bien irrigué", "Organe peu irrigué"],
+      text: "Plus un organe est irrigué, plus le médicament y arrive vite.",
+      off: "Organes bien irrigués : le foie, les reins, le cœur, les poumons et le cerveau.",
+      on: "Organes peu irrigués : l'os, la peau et les graisses.",
+    },
+    {
+      label: "Transporteurs",
+      scene: "influx-efflux",
+      states: ["Transporteur d'influx", "Transporteur d'efflux"],
+      text: "Certains transporteurs font entrer le médicament dans les cellules, d'autres le font sortir.",
+      off: "Influx : le médicament entre dans la cellule et peut se concentrer dans un organe, comme le foie ou le rein.",
+      on: "Efflux : le médicament est rejeté hors de la cellule. La glycoprotéine P limite ainsi l'entrée de nombreux médicaments dans le cerveau.",
+    },
+  ]}
+/>
+
 <Verif
   question="Juste après une injection intraveineuse, dans lequel de ces tissus un médicament arrive-t-il le plus vite ?"
   options={['Le tissu graisseux', 'Le rein', "L'os"]}
@@ -155,6 +203,14 @@ Après une injection intraveineuse, et pour un médicament qui se comporte comme
 un seul compartiment, on l'estime en divisant la dose par la concentration initiale
 [[2]](#source-cnpm-parametres) [[3]](#source-sp-vd).
 
+Le schéma applique ce calcul à un médicament fictif, dans un modèle simplifié.
+
+<Partition
+  mode="volume"
+  title="Même dose, fixation différente dans les tissus : ce que devient le volume de distribution"
+  task="Augmentez la part fixée dans les tissus. Puis changez la dose : qu'est-ce qui change, qu'est-ce qui ne change pas ?"
+/>
+
 <Verif
   question="On injecte 240 mg d'un médicament fictif par voie intraveineuse. La concentration plasmatique initiale est de 2 mg/L. Que peut-on dire de sa distribution ?"
   options={['Volume de 120 L : il diffuse largement dans les tissus', 'Volume de 120 L : il reste dans le plasma', 'Volume de 4 L : il reste dans le plasma']}
@@ -170,6 +226,11 @@ lentement, un compartiment périphérique formé des autres tissus. La courbe de
 montre alors deux temps : une phase de distribution, où la concentration plasmatique baisse
 surtout parce que le médicament quitte le plasma pour les tissus, puis une phase
 d'élimination, où elle baisse parce qu'il quitte l'organisme [[3]](#source-sp-vd).
+
+<Decline
+  title="Concentration plasmatique d'un médicament fictif après une injection intraveineuse"
+  task="Comparez les deux modèles, puis déplacez le moment observé le long de la courbe."
+/>
 
 ## Quand le volume de distribution change
 

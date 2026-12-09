@@ -214,6 +214,84 @@ section.diagram .formula-line .katex-display {
   margin: 0.6em 0;
 }
 
+/* Partition: twenty capsules in two zones */
+section.diagram .zone-names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+section.diagram .zone {
+  fill: var(--bg);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+section.diagram .zone.second {
+  stroke-dasharray: 6 4;
+}
+
+section.diagram .protein {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+section.diagram .drug {
+  fill: var(--m-corail);
+  stroke: var(--m-trait);
+  stroke-width: 2;
+}
+
+section.diagram svg.vd-axis {
+  margin-top: 0.5rem;
+}
+
+section.diagram .vd-axis .axis {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+section.diagram .band {
+  fill: var(--info-soft);
+}
+
+section.diagram .swatch.capsule,
+section.diagram .swatch.protein,
+section.diagram .swatch.band {
+  width: 1.3rem;
+  height: 0.7rem;
+  border: 2px solid var(--m-trait);
+  border-radius: 0.35rem;
+  background: var(--m-corail);
+}
+
+section.diagram .swatch.protein {
+  height: 0.9rem;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+section.diagram .swatch.band {
+  height: 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--info-soft);
+}
+
+section.diagram .swatch.upright {
+  width: 0;
+  height: 1rem;
+  margin: 0 0.6rem;
+  border-top: 0;
+  border-left: 2px solid var(--ink);
+}
+
 /* Explorer: the choices */
 .explorer .chips {
   display: flex;
@@ -436,6 +514,10 @@ svg.scene {
 /* Motion: only for readers who have not asked to reduce it, and it stops by itself
    within five seconds (WCAG 2.2.2, RGAA 13.8). */
 @media (prefers-reduced-motion: no-preference) {
+  section.diagram .token {
+    transition: transform 0.35s ease-out;
+  }
+
   .scene .flow {
     animation: scene-flow 1.4s ease-in 3 both;
   }

@@ -10,8 +10,8 @@ import { timeCourseView, DEFAULTS as TIME_DEFAULTS } from '../src/lib/time-cours
 const root = process.cwd();
 const read = (...parts: string[]): string => readFileSync(join(root, ...parts), 'utf8');
 
-const COMPONENTS = ['DiagramControls', 'DiagramFormula', 'EffectCurve', 'Explorer', 'Scene', 'TimeCourse'];
-const MODULES = ['diagram', 'diagram-dom', 'plot', 'pd', 'pk-oral', 'effect-curve', 'time-course'];
+const COMPONENTS = ['Decline', 'DiagramControls', 'DiagramFormula', 'EffectCurve', 'Explorer', 'Partition', 'Scene', 'TimeCourse'];
+const MODULES = ['diagram', 'diagram-dom', 'plot', 'pd', 'pk-oral', 'effect-curve', 'time-course', 'partition', 'decline'];
 
 function withoutComments(source: string): string {
   return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/<!--[\s\S]*?-->/g, '');
