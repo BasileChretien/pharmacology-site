@@ -4,6 +4,7 @@
 // They hold no text. The words that say what each state shows come from the lesson, beside
 // the picture, so the picture itself is hidden from screen readers.
 // Shapes carry the meaning: capsule = drug, round dot = ion, square = substrate, diamond = protein.
+import SceneAbsorption, { ABSORPTION_SCENES, type AbsorptionSceneName } from './SceneAbsorption.astro';
 import SceneAutonomic, { AUTONOMIC_SCENES, type AutonomicSceneName } from './SceneAutonomic.astro';
 
 export const SCENES = [
@@ -27,14 +28,14 @@ export const SCENES = [
   'secretion',
   'enterohepatic',
 ] as const;
-export type SceneName = (typeof SCENES)[number] | AutonomicSceneName;
+export type SceneName = (typeof SCENES)[number] | AutonomicSceneName | AbsorptionSceneName;
 
 interface Props {
   name: SceneName;
 }
 
 const { name } = Astro.props;
-const known: readonly string[] = [...SCENES, ...AUTONOMIC_SCENES];
+const known: readonly string[] = [...SCENES, ...AUTONOMIC_SCENES, ...ABSORPTION_SCENES];
 if (!known.includes(name)) throw new Error(`Scene: unknown picture "${name}".`);
 const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
 const at = (x: number, y: number): string => `translate(${x} ${y})`;
@@ -400,4 +401,5 @@ const sites = [
     )
   }
   <SceneAutonomic name={name} />
+  <SceneAbsorption name={name} />
 </svg>

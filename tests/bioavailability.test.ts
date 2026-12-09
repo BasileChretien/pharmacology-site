@@ -1,0 +1,76 @@
+import { describe, expect, it } from 'vitest';
+import { strings } from '../src/i18n';
+import {
+  bioavailabilityView,
+  C_AXIS_MAX,
+  comparisonOf,
+  CONTROLS,
+  DEFAULTS,
+  F_VALUES,
+  IV_DOSE,
+  ivConcentration,
+  KA_VALUES,
+  SPEEDS,
+} from '../src/lib/bioavailability';
+import { oralConcentration } from '../src/lib/pk-oral';
+
+const at = (f: number, ka: number) => ({ f: F_VALUES.indexOf(f), ka: KA_VALUES.indexOf(ka) });
+
+describe('bioavailability', () => {
+  it('has a label and a slider text for every control, and a word for every speed', () => {
+    const view = bioavailabilityView('measure', DEFAULTS, strings);
+    for (const control of CONTROLS) {
+      expect(strings.bioavailability.controls).toHaveProperty(control.name);
+      expect(view.texts[control.name]).toBeTruthy();
+    }
+    expect(SPEEDS).toHaveLength(KA_VALUES.length);
+    for (const speed of SPEEDS) expect(strings.bioavailability.speeds[speed]).toBeTruthy();
+  });
+
+  it('gives F as the ratio of the areas at equal doses', () => {
+    for (const f of F_VALUES) {
+      const c = comparisonOf('measure', at(f, 1));
+      expect(c.oral.dose).toBe(IV_DOSE);
+      expect(c.aucOral / c.aucIv).toBeCloseTo(f, 10);
+    }
+  });
+
+  it('matches the area found by adding up the curve', () => {
+    const c = comparisonOf('measure', at(0.5, 1));
+    let sum = 0;
+    const step = 0.01;
+    for (let t = 0; t < 200; t += step) sum += oralConcentration(t + step / 2, c.oral) * step;
+    expect(sum).toBeCloseTo(c.aucOral, 2);
+  });
+
+  it('changes the peak but not the area when absorption is faster', () => {
+    const slow = comparisonOf('measure', at(0.5, 0.3));
+    const fast = comparisonOf('measure', at(0.5, 3));
+    expect(fast.cmax).toBeGreaterThan(slow.cmax);
+    expect(fast.tmax).toBeLessThan(slow.tmax);
+    expect(fast.aucOral).toBe(slow.aucOral);
+  });
+
+  it('in a relay, divides the intravenous dose by F and keeps the areas equal', () => {
+    const c = comparisonOf('relay', at(0.25, 1));
+    expect(c.oral.dose).toBe(400);
+    expect(c.aucOral).toBeCloseTo(c.aucIv, 10);
+    const text = bioavailabilityView('relay', at(0.25, 1), strings).description;
+    expect(text).toContain('100 / 0,25 = 400 mg');
+  });
+
+  it('stays on the chart', () => {
+    expect(ivConcentration(0)).toBeLessThanOrEqual(C_AXIS_MAX);
+    for (const mode of ['measure', 'relay'] as const) {
+      for (const f of F_VALUES) for (const ka of KA_VALUES) expect(comparisonOf(mode, at(f, ka)).cmax).toBeLessThanOrEqual(C_AXIS_MAX);
+    }
+  });
+
+  it('describes both modes without leftovers', () => {
+    for (const mode of ['measure', 'relay'] as const) {
+      const text = bioavailabilityView(mode, DEFAULTS, strings).description;
+      expect(text).not.toMatch(/[{}]|NaN|undefined/);
+      expect(text).toContain(strings.bioavailability.speeds.medium);
+    }
+  });
+});

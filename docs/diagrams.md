@@ -9,7 +9,7 @@ new one fits the others and so that the site can be translated.
 | --- | --- | --- |
 | Model | `src/lib/pd.ts`, `src/lib/pk-oral.ts`, `src/lib/pk.ts` | The pharmacology: pure functions, unit-tested |
 | Geometry | `src/lib/plot.ts` | Scales and paths of a chart |
-| View | `src/lib/effect-curve.ts`, `time-course.ts`, `partition.ts`, `decline.ts`, `clearance.ts`, `half-life.ts`, `interaction.ts` | From the position of the controls to a `View`: paths, texts, attributes, what is shown, and the description |
+| View | `src/lib/effect-curve.ts`, `time-course.ts`, `partition.ts`, `decline.ts`, `clearance.ts`, `half-life.ts`, `interaction.ts`, `first-pass.ts`, `bioavailability.ts` | From the position of the controls to a `View`: paths, texts, attributes, what is shown, and the description |
 | Wiring | `src/lib/diagram-dom.ts` | Browser only, shared by all diagrams: reads the controls, calls the view, applies it |
 | Markup | `src/components/*.astro` | The SVG and the controls, drawn at build time from the same view |
 | Words | `src/i18n/fr.ts` and the lesson | Everything a reader sees or hears |
@@ -33,8 +33,12 @@ browser, at each change. Without JavaScript the reader keeps the picture and its
   distribution, with a mark at each half-life.
 - `<Interaction title="…" task="…" />`: an enzyme inducer or inhibitor is added; enzyme
   activity and the concentration of the associated drug over fourteen days.
+- `<FirstPass title="…" task="…" />`: what is left of an oral dose after absorption, the gut
+  wall and the liver, as four bars.
+- `<Bioavailability mode="measure|relay" title="…" task="…" />`: the oral curve against the
+  intravenous one; `measure` gives F from the areas, `relay` the oral dose of equal exposure.
 - `<Explorer title="…" task="…" items={[…]} />`: things to look at one by one. An item with a
-  `scene` (the names are listed in `Scene.astro` and `SceneAutonomic.astro`) shows a pictogram with a switch between its
+  `scene` (the names are listed in `Scene.astro`, `SceneAutonomic.astro` and `SceneAbsorption.astro`) shows a pictogram with a switch between its
   two states, and needs `off` and `on` sentences; `states` names the two states when they are
   not "without the drug" and "with the drug". `variant="scale"` lays the items along
   a scale, each with a `tick`. It works with CSS alone, up to eight items. With a single item

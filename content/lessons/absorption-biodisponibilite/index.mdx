@@ -72,6 +72,21 @@ La forme galénique agit sur la libération [[1]](#source-cnpm-etapes) :
 - une forme **gastrorésistante** protège un principe actif détruit en milieu acide : la
   libération n'est pas prolongée, elle est seulement déplacée vers l'intestin.
 
+<Explorer
+  title="De la forme solide au sang : deux étapes"
+  task="Passez d'une étape à l'autre dans le dessin."
+  items={[
+    {
+      label: "Le trajet du principe actif",
+      scene: "release-absorb",
+      states: ["Libération", "Résorption"],
+      text: "En haut, l'intérieur du tube digestif ; au milieu, sa paroi ; en bas, un capillaire sanguin. La grande forme arrondie est le comprimé ; les petites formes allongées représentent le principe actif.",
+      off: "Libération : la forme solide se désagrège et le principe actif se dissout.",
+      on: "Résorption : le principe actif dissous traverse la barrière digestive, puis la paroi des capillaires.",
+    },
+  ]}
+/>
+
 ## Traverser la barrière digestive
 
 Deux mécanismes principaux permettent la résorption par voie orale
@@ -101,6 +116,37 @@ médicament peut aussi freiner ou stimuler son activité : c'est une source d'in
 Tous les transporteurs ne font pas entrer le médicament : la glycoprotéine P (P-gp) semble
 être celui qui limite le plus l'absorption intestinale.
 
+<Explorer
+  title="Traverser la paroi digestive : la forme du médicament et le transporteur"
+  task="Choisissez un cas, puis changez de situation dans le dessin."
+  items={[
+    {
+      label: "Diffusion passive : un acide faible",
+      scene: "ph-acid",
+      states: ["Dans l'estomac, très acide", "Dans l'intestin, moins acide"],
+      text: "En haut, l'intérieur du tube digestif ; en bas, le sang. La forme ionisée est entourée de tirets : elle ne traverse pas la paroi. Les proportions du dessin sont arbitraires.",
+      off: "Dans l'estomac, un acide faible est surtout sous forme non ionisée : sa résorption y est favorisée.",
+      on: "Dans l'intestin, moins acide, la forme non ionisée d'un acide faible est moins abondante.",
+    },
+    {
+      label: "Diffusion passive : une base faible",
+      scene: "ph-base",
+      states: ["Dans l'estomac, très acide", "Dans l'intestin, moins acide"],
+      text: "En haut, l'intérieur du tube digestif ; en bas, le sang. La forme ionisée est entourée de tirets : elle ne traverse pas la paroi. Les proportions du dessin sont arbitraires.",
+      off: "Dans l'estomac, une base faible est surtout sous forme ionisée.",
+      on: "Dans l'intestin, moins acide, elle est moins ionisée : c'est là qu'elle est résorbée.",
+    },
+    {
+      label: "Transport actif",
+      scene: "uptake-competition",
+      states: ["Un médicament", "Deux en concurrence"],
+      text: "Un transporteur (forme ovale) prend en charge le médicament. Il est spécifique et saturable. En haut, l'intérieur du tube digestif ; en bas, le sang.",
+      off: "Le transporteur fait passer le médicament, y compris du côté le moins concentré vers le plus concentré.",
+      on: "Une seconde molécule (carré) emprunte le même transporteur : les deux se font concurrence. Dans ce dessin, moins de médicament passe.",
+    },
+  ]}
+/>
+
 <Verif
   question="Un médicament est une base faible. Où sa résorption digestive est-elle favorisée ?"
   options={["Dans l'estomac, où le pH est acide", "Dans l'intestin, où le pH est plus élevé", "Nulle part : une base faible n'est pas résorbée"]}
@@ -116,6 +162,11 @@ Or les cellules intestinales et les cellules du foie contiennent des enzymes qui
 les médicaments. Une partie de la dose peut donc être transformée avant d'avoir atteint la
 circulation générale : c'est l'effet de premier passage, intestinal puis hépatique
 [[1]](#source-cnpm-etapes) [[2]](#source-cnpm-voies).
+
+<FirstPass
+  title="Ce qu'il reste d'une dose orale d'un médicament fictif, étape par étape"
+  task="Augmentez la part transformée dans le foie, puis celle transformée dans l'intestin : suivez ce qui arrive dans la circulation générale."
+/>
 
 Cet effet n'est pas toujours une perte. Une prodrogue est un médicament inactif, qui devient
 actif grâce aux transformations subies lors du premier passage [[1]](#source-cnpm-etapes).
@@ -166,6 +217,12 @@ Après une prise orale, les concentrations montent tant que l'absorption l'empor
 l'élimination. Au pic, les deux vitesses sont égales. Ensuite l'élimination l'emporte et les
 concentrations décroissent [[3]](#source-cnpm-parametres).
 
+<Bioavailability
+  mode="measure"
+  title="La même dose d'un médicament fictif par voie orale et par voie intraveineuse"
+  task="Changez la biodisponibilité : que devient l'aire sous la courbe ? Puis changez la vitesse d'absorption : que deviennent le pic et l'aire ?"
+/>
+
 ## Passer de la voie intraveineuse à une autre voie
 
 La biodisponibilité sert à calculer la dose lors d'un relais de la voie intraveineuse par une
@@ -175,6 +232,12 @@ intraveineuse [[3]](#source-cnpm-parametres). Plus généralement, pour une mêm
 $$
 \text{dose}_{\text{orale}} = \frac{\text{dose}_{\text{IV}}}{F}
 $$
+
+<Bioavailability
+  mode="relay"
+  title="Relais de la voie intraveineuse par la voie orale, pour un médicament fictif : la dose qui donne la même exposition"
+  task="Diminuez la biodisponibilité : que devient la dose orale ? Les deux aires sous la courbe changent-elles ?"
+/>
 
 <Verif
   question="La biodisponibilité orale d'un médicament fictif est de 25 %. Sa dose intraveineuse est de 10 mg. Quelle dose orale donne la même exposition ?"
@@ -189,6 +252,21 @@ La voie se choisit selon la rapidité et la durée d'effet recherchées, et selo
 [[2]](#source-cnpm-voies). Du point de vue de l'absorption, la question principale est de
 savoir si le médicament passe par le système porte et le foie avant d'atteindre la circulation
 générale [[1]](#source-cnpm-etapes).
+
+<Explorer
+  title="Avant la circulation générale : par le foie, ou non ?"
+  task="Passez de la voie orale à la voie intraveineuse."
+  items={[
+    {
+      label: "Le trajet du médicament",
+      scene: "route-portal",
+      states: ["Voie orale", "Voie intraveineuse"],
+      text: "En bas à gauche, l'intestin ; au centre, le foie ; à droite, la circulation générale.",
+      off: "Voie orale : le médicament résorbé traverse les cellules de l'intestin, puis gagne le foie par le système porte. Une partie peut y être transformée (forme avec un carré) avant d'atteindre la circulation générale.",
+      on: "Voie intraveineuse : toute la dose est dans le sang, sans passer d'abord par le foie.",
+    },
+  ]}
+/>
 
 | Voie | Passage par le foie avant la circulation générale | À retenir |
 | --- | --- | --- |

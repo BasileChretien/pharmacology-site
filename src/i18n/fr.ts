@@ -21,6 +21,7 @@ export const fr = {
     litres: 'L',
     clearance: 'L/h',
     rate: 'mg/h',
+    auc: 'mg·h/L',
     percent: '%',
     times: '× {value}',
     withUnit: '{value} {unit}',
@@ -290,6 +291,76 @@ export const fr = {
           "L'inhibition agit vite, parce que l'enzyme est bloquée directement : le métabolisme du médicament associé ralentit et sa concentration monte.",
         after: '',
       },
+    },
+  },
+  firstPass: {
+    yAxis: 'Quantité de médicament encore intacte (mg)',
+    stages: [
+      'Dose avalée',
+      'Quantité résorbée',
+      "Après les cellules de l'intestin",
+      'Après le foie : circulation générale',
+    ],
+    controls: {
+      absorbed: 'Part de la dose qui est résorbée',
+      gut: "Part transformée dans les cellules de l'intestin",
+      liver: 'Part transformée dans le foie',
+    },
+    readouts: {
+      outAbsorbed: 'Résorbé',
+      outGut: "Après l'intestin",
+      outReach: 'Arrive intact dans la circulation générale',
+      outF: 'Biodisponibilité',
+    },
+    legend: {
+      left: 'Rectangle plein : ce qui reste intact',
+      lost: "Rectangle vide à bord en tirets : ce qui a été perdu à cette étape",
+    },
+    formula: [
+      'F = f_{1} \\times f_{2} \\times f_{3}',
+    ],
+    formulaNote:
+      "f1 : part de la dose qui est résorbée ; f2 : part épargnée par les cellules de l'intestin ; f3 : part épargnée par le foie. Valeurs fictives, pour une dose avalée de 100 mg. Les pertes se suivent : chaque étape s'applique à ce que la précédente a laissé.",
+    describe: {
+      main: "Sur {dose} mg avalés, {absorbed} mg sont résorbés. Les cellules de l'intestin en transforment {gutLost} mg, puis le foie {liverLost} mg : {reach} mg arrivent intacts dans la circulation générale. La biodisponibilité est de {f} %.",
+      large:
+        "L'effet de premier passage est important : pour un tel médicament, la dose orale doit être nettement plus élevée que la dose intraveineuse.",
+      none: "Sans effet de premier passage, seule une résorption incomplète réduit la biodisponibilité.",
+    },
+  },
+  bioavailability: {
+    xAxis: 'Temps après la prise (h)',
+    yAxis: 'Concentration plasmatique (mg/L)',
+    speeds: { slow: 'lente', medium: 'moyenne', fast: 'rapide' },
+    controls: {
+      f: 'Biodisponibilité orale',
+      ka: "Vitesse d'absorption",
+    },
+    readouts: {
+      outOralDose: 'Dose orale',
+      outAucIv: 'ASC par voie intraveineuse',
+      outAucOral: 'ASC par voie orale',
+      outCmax: 'Concentration maximale (Cmax)',
+      outTmax: 'Délai du pic (Tmax)',
+    },
+    legend: {
+      oral: 'Trait plein et surface colorée : voie orale, avec son aire sous la courbe',
+      iv: 'Tirets : voie intraveineuse',
+      peak: 'Point : pic de concentration par voie orale',
+    },
+    formula: {
+      measure: ['F = \\frac{ASC_{\\text{orale}} \\times \\text{dose}_{\\text{IV}}}{ASC_{\\text{IV}} \\times \\text{dose}_{\\text{orale}}}'],
+      relay: ['\\text{dose}_{\\text{orale}} = \\frac{\\text{dose}_{\\text{IV}}}{F}'],
+    },
+    formulaNote:
+      "Valeurs fictives : dose intraveineuse 100 mg en injection rapide, volume de distribution 50 L, clairance 5 L/h. Modèle à un compartiment. Les aires sous la courbe sont calculées jusqu'à élimination complète, au-delà des 24 h du graphique.",
+    describe: {
+      measure:
+        "La même dose de {ivDose} mg est donnée par voie intraveineuse et par voie orale. Biodisponibilité orale {f} % : l'aire sous la courbe est de {aucOral} mg·h/L par voie orale, contre {aucIv} mg·h/L par voie intraveineuse. Le rapport des deux aires redonne F.",
+      relay:
+        "Dose intraveineuse {ivDose} mg, biodisponibilité orale {f} % : la dose orale qui donne la même exposition est de {ivDose} / {fraction} = {oralDose} mg. Les deux aires sous la courbe sont égales, {aucOral} mg·h/L, mais les courbes n'ont pas la même forme.",
+      speed:
+        "Absorption {speed} : le pic par voie orale est de {cmax} mg/L, vers {tmax} h. La vitesse d'absorption change la hauteur et le délai du pic, pas l'aire sous la courbe.",
     },
   },
   explorer: {
