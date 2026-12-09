@@ -25,8 +25,9 @@ opened. Run it again on a lesson only when its text changes substantially.
      against a listed source, or read a new primary source and add it to the lesson. A reader's
      word is never a source: nothing is added or corrected from the panel's memory, or from
      Claude's.
-   - **Set aside**: out of the lesson's scope, belongs to another lesson, or contradicted by
-     the source. Keep one line saying why.
+   - **Set aside**: out of the lesson's scope, belongs to another lesson, contradicted by
+     the source, or neither confirmed nor contradicted by any source read. Keep one line
+     saying why, and list the last kind for Basile: it is never applied on the reader's word.
 3. Apply the first two groups, run the checks, and look at the page at 375 px.
 4. Put the three groups in the pull request description under "Reader panel", so Basile sees
    what the readers asked for, what changed and what was left.
