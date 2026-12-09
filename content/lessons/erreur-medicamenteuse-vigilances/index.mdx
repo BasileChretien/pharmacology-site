@@ -110,6 +110,33 @@ Trois questions permettent de s'y retrouver [[1]](#source-ansm-bppv) :
 3. **Dans quel but ?** Le mésusage a un but médical. L'usage détourné a un but récréatif,
    frauduleux ou lucratif.
 
+<Explorer
+  title="Quatre mots, trois questions"
+  task="Choisissez un mot, et lisez les réponses aux trois questions."
+  items={[
+    {
+      label: "Usage hors AMM",
+      text: "Un usage non conforme à l'autorisation, mais approprié au regard des données acquises de la science.",
+      more: "Voulu : oui. Approprié : oui.",
+    },
+    {
+      label: "Mésusage",
+      text: "Un usage non conforme à l'autorisation et aux recommandations, dans un but médical, et inapproprié.",
+      more: "Voulu : oui. Approprié : non. But : médical.",
+    },
+    {
+      label: "Usage détourné",
+      text: "Une consommation à des fins récréatives ; ou une prescription, un commerce ou toute autre utilisation à des fins frauduleuses ou lucratives.",
+      more: "Voulu : oui. But : récréatif, frauduleux ou lucratif.",
+    },
+    {
+      label: "Erreur médicamenteuse",
+      text: "L'omission ou la réalisation non intentionnelle d'un acte au cours du soin impliquant un médicament.",
+      more: "Voulu : jamais.",
+    },
+  ]}
+/>
+
 Les sources lues ne donnent un exemple que pour certains de ces mots :
 
 - erreur : confondre deux médicaments, se tromper de voie d'administration, prendre une dose
@@ -139,6 +166,21 @@ qu'elle cite, les médicaments étaient en cause dans 24 des 87 événements ind
 évitables survenus pendant une hospitalisation, et dans 39 des 89 événements graves évitables
 qui avaient motivé une hospitalisation [[9]](#source-has-guide-administration).
 
+<Explorer
+  title="La part des médicaments dans les événements graves évitables"
+  task="Comparez les deux mesures de l'enquête ENEIS de 2009, citée par la HAS."
+  items={[
+    {
+      label: "Événements indésirables graves évitables",
+      scene: "share-eneis",
+      states: ["Pendant l'hospitalisation", "À l'origine de l'hospitalisation"],
+      text: "Le cadre représente tous les événements indésirables graves évitables de l'enquête ; la partie pleine, marquée d'une gélule, ceux où un médicament était en cause.",
+      off: "Événements survenus pendant une hospitalisation : 24 sur 87.",
+      on: "Événements qui avaient motivé une hospitalisation : 39 sur 89.",
+    },
+  ]}
+/>
+
 ### Trois situations
 
 On distingue [[1]](#source-ansm-bppv) [[5]](#source-ansm-erreurs) :
@@ -149,6 +191,29 @@ On distingue [[1]](#source-ansm-bppv) [[5]](#source-ansm-erreurs) :
 - l'erreur **interceptée** : elle est arrêtée avant l'administration au patient ;
 - le **risque d'erreur** : une observation a révélé un danger potentiel, par exemple deux
   médicaments dont les boîtes ou les noms se ressemblent.
+
+<Explorer
+  title="Erreur avérée, erreur interceptée, risque d'erreur"
+  task="Choisissez une situation, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "Avérée ou interceptée",
+      scene: "intercepted",
+      states: ["Avérée", "Interceptée"],
+      text: "La gélule est un médicament erroné, ou une dose incorrecte. La silhouette est le patient.",
+      off: "Avérée : le patient l'a reçu. L'erreur peut entraîner un effet indésirable, ou non.",
+      on: "Interceptée : l'erreur est arrêtée avant l'administration au patient.",
+    },
+    {
+      label: "Risque d'erreur",
+      scene: "lookalike",
+      states: ["Deux boîtes distinctes", "Deux boîtes semblables"],
+      text: "Les deux rectangles sont les boîtes de deux médicaments différents.",
+      off: "Les deux boîtes se distinguent d'un coup d'œil.",
+      on: "Les boîtes, ou les noms, se ressemblent : une observation a révélé un danger potentiel, avant toute erreur. C'est un risque d'erreur.",
+    },
+  ]}
+/>
 
 ### À quelle étape
 
@@ -161,6 +226,18 @@ L'erreur peut survenir à chaque étape, de la prescription à l'administration
 | Préparation | Erreur de dilution d'une solution injectable |
 | Délivrance | Erreur de lecture de l'ordonnance |
 | Administration | Consignes de dose ou d'horaire mal respectées |
+
+<Explorer
+  variant="scale"
+  title="Une erreur possible à chaque étape"
+  task="Suivez le médicament, de la prescription à l'administration."
+  items={[
+    { tick: "Prescription", label: "Se tromper en prescrivant", text: "Erreur de médicament, de dose, de durée du traitement ; confusion entre deux spécialités aux noms proches ; ordonnance difficile à relire ou incomplète." },
+    { tick: "Préparation", label: "Se tromper en préparant", text: "Erreur de dilution d'une solution injectable." },
+    { tick: "Délivrance", label: "Se tromper en délivrant", text: "Erreur de lecture de l'ordonnance." },
+    { tick: "Administration", label: "Se tromper en administrant", text: "Consignes de dose ou d'horaire mal respectées." },
+  ]}
+/>
 
 Le Collège ajoute des causes matérielles : un mauvais rangement de l'armoire à pharmacie,
 une confusion entre deux ampoules qui se ressemblent, un mauvais débit d'une perfusion ou
@@ -183,6 +260,25 @@ Pour la HAS, les erreurs d'administration ont le plus souvent plusieurs causes �
 le produit, le patient, les professionnels, l'organisation et l'environnement
 [[9]](#source-has-guide-administration).
 
+<Explorer
+  title="Les deux familles de causes, selon l'ANSM"
+  task="Choisissez une famille."
+  items={[
+    {
+      label: "Le médicament et son information",
+      scene: "lookalike",
+      states: ["Deux boîtes distinctes", "Deux boîtes semblables"],
+      text: "Les deux rectangles sont les boîtes de deux médicaments différents.",
+      off: "Deux présentations qui se distinguent.",
+      on: "Des noms qui prêtent à confusion, un conditionnement inadapté, un problème d'étiquetage ou de notice.",
+    },
+    {
+      label: "L'organisation des soins",
+      text: "Le circuit du médicament, les facteurs humains, l'environnement, les pratiques professionnelles. Pour la HAS, les erreurs d'administration ont le plus souvent plusieurs causes à la fois : le produit, le patient, les professionnels, l'organisation et l'environnement.",
+    },
+  ]}
+/>
+
 ### Ce qui la rend grave
 
 Un mot d'abord. La **marge thérapeutique** d'un médicament est l'écart entre la dose efficace
@@ -192,6 +288,21 @@ et la dose toxique. Elle est dite étroite, ou faible, quand cet écart est mini
 Une même erreur a des conséquences plus lourdes avec un médicament à marge thérapeutique
 étroite, et chez une personne plus fragile, comme un enfant ou une personne âgée
 [[7]](#source-cnpm-surdosage).
+
+<Explorer
+  title="La même erreur de dose, avec une marge large ou étroite"
+  task="Resserrez la marge thérapeutique."
+  items={[
+    {
+      label: "La marge thérapeutique",
+      scene: "vig-margin",
+      states: ["Marge large", "Marge étroite"],
+      text: "La bande est la marge thérapeutique : l'écart entre la dose efficace, en bas, et la dose toxique, le trait en tirets. Le point de gauche est la dose prévue ; la flèche mène à la dose donnée par erreur, la même dans les deux cas. Les hauteurs sont arbitraires.",
+      off: "Marge large : dans ce dessin, la dose donnée par erreur reste sous la dose toxique.",
+      on: "Marge étroite : la même erreur dépasse la dose toxique. Les conséquences sont plus lourdes, et plus encore chez une personne fragile, comme un enfant ou une personne âgée.",
+    },
+  ]}
+/>
 
 ### Les erreurs qui ne devraient jamais arriver
 
@@ -209,6 +320,18 @@ On y trouve par exemple [[6]](#source-ansm-never-events) :
 - l'erreur de programmation d'une pompe à perfusion ou d'une seringue électrique ;
 - l'erreur de schéma d'administration du méthotrexate par voie orale ou sous-cutanée, hors
   cancérologie.
+
+<Explorer
+  title="Cinq exemples de la liste des never events"
+  task="Choisissez un exemple."
+  items={[
+    { label: "Insuline", text: "L'erreur d'administration d'insuline." },
+    { label: "Chlorure de potassium", text: "L'erreur d'administration du chlorure de potassium injectable." },
+    { label: "Voie orale", text: "L'injection d'un médicament prévu pour la voie orale." },
+    { label: "Pompe et seringue électrique", text: "L'erreur de programmation d'une pompe à perfusion ou d'une seringue électrique." },
+    { label: "Méthotrexate", text: "L'erreur de schéma d'administration du méthotrexate par voie orale ou sous-cutanée, hors cancérologie." },
+  ]}
+/>
 
 ### Comment l'éviter
 
@@ -232,6 +355,53 @@ moment. C'est un outil pédagogique de prévention, qui guide chaque geste
 | Bonne dose | Vérifier les calculs, les faire vérifier par un autre professionnel en cas de doute ; double vérification systématique pour certains médicaments à risque |
 | Bonne voie | S'assurer que c'est la voie prescrite ; demander confirmation pour les voies très à risque, comme la voie intrathécale |
 | Bon moment | Respecter les heures et les fréquences prévues |
+
+<Explorer
+  title="La règle des 5 B, case par case"
+  task="Choisissez un B, puis cochez sa case."
+  items={[
+    {
+      label: "Bon patient",
+      scene: "vig-right-1",
+      states: ["À vérifier", "Vérifié"],
+      text: "Les cinq cases sont les 5 B, de gauche à droite : patient, médicament, dose, voie, moment.",
+      off: "Avant d'administrer : est-ce le bon patient ?",
+      on: "Ce que demande la HAS : vérifier l'identité à chaque administration, avec deux identifiants.",
+    },
+    {
+      label: "Bon médicament",
+      scene: "vig-right-2",
+      states: ["À vérifier", "Vérifié"],
+      text: "Les cinq cases sont les 5 B, de gauche à droite : patient, médicament, dose, voie, moment.",
+      off: "Avant d'administrer : est-ce le bon médicament ?",
+      on: "Ce que demande la HAS : lire l'étiquette à trois moments, en prenant le médicament dans le stock, en le préparant, et juste avant de le donner.",
+    },
+    {
+      label: "Bonne dose",
+      scene: "vig-right-3",
+      states: ["À vérifier", "Vérifié"],
+      text: "Les cinq cases sont les 5 B, de gauche à droite : patient, médicament, dose, voie, moment.",
+      off: "Avant d'administrer : est-ce la bonne dose ?",
+      on: "Ce que demande la HAS : vérifier les calculs, et les faire vérifier par un autre professionnel en cas de doute ; une double vérification systématique pour certains médicaments à risque.",
+    },
+    {
+      label: "Bonne voie",
+      scene: "vig-right-4",
+      states: ["À vérifier", "Vérifié"],
+      text: "Les cinq cases sont les 5 B, de gauche à droite : patient, médicament, dose, voie, moment.",
+      off: "Avant d'administrer : est-ce la bonne voie ?",
+      on: "Ce que demande la HAS : s'assurer que c'est la voie prescrite ; demander confirmation pour les voies très à risque, comme la voie intrathécale.",
+    },
+    {
+      label: "Bon moment",
+      scene: "vig-right-5",
+      states: ["À vérifier", "Vérifié"],
+      text: "Les cinq cases sont les 5 B, de gauche à droite : patient, médicament, dose, voie, moment.",
+      off: "Avant d'administrer : est-ce le bon moment ?",
+      on: "Ce que demande la HAS : respecter les heures et les fréquences prévues.",
+    },
+  ]}
+/>
 
 Une condition de réussite, selon la HAS : limiter les interruptions pendant que l'infirmier
 prépare et administre. Après l'administration, il reste à surveiller la survenue d'effets
@@ -268,6 +438,22 @@ une déclaration et une analyse dans l'établissement
 Quand un signal est confirmé, l'ANSM peut faire modifier l'AMM, la notice ou le
 conditionnement, ou informer les professionnels et le public [[5]](#source-ansm-erreurs).
 
+<Explorer
+  title="Signaler une erreur : deux niveaux"
+  task="Choisissez un niveau."
+  items={[
+    {
+      label: "Dans l'établissement",
+      text: "Pour la HAS, toutes les erreurs, avérées ou potentielles, font l'objet d'une déclaration interne. Elles sont analysées à plusieurs, entre professions, pour en comprendre les causes et prévenir leur retour. L'analyse décrit des faits, sans chercher de coupable.",
+    },
+    {
+      label: "Au CRPV",
+      text: "Un effet indésirable dû à une erreur se déclare comme tout effet indésirable. Les professionnels sont aussi encouragés à déclarer une erreur sans effet indésirable, avérée ou interceptée, et un risque d'erreur.",
+      more: "L'ANSM recueille avec les CRPV les erreurs en lien direct avec le médicament : sa présentation, son nom, l'information qui l'accompagne.",
+    },
+  ]}
+/>
+
 <Verif
   question="Une infirmière fictive s'aperçoit, juste avant l'injection, que l'ampoule préparée n'est pas la bonne. Le patient n'a rien reçu. Comment appelle-t-on cette situation ?"
   options={["Une erreur médicamenteuse avérée", "Un mésusage", "Une erreur médicamenteuse interceptée"]}
@@ -292,6 +478,29 @@ Les deux ne s'opposent pas : l'une prend pour repère la dose du RCP, l'autre ce
 personne tolère. Elles se rejoignent sur le résultat : trop de médicament dans l'organisme,
 avec des effets exagérés ou toxiques [[7]](#source-cnpm-surdosage).
 
+<Explorer
+  title="Surdosage : deux repères pour une même idée"
+  task="Choisissez une définition, puis dépassez le repère."
+  items={[
+    {
+      label: "Bonnes pratiques de pharmacovigilance",
+      scene: "level-higher",
+      states: ["Le repère", "Surdosage"],
+      text: "La barre représente une quantité de médicament ; le cadre en tirets rappelle le repère. Les hauteurs sont arbitraires.",
+      off: "Le repère : la dose maximale recommandée par le RCP.",
+      on: "Surdosage : la quantité administrée, par prise ou cumulée, dépasse la dose maximale recommandée par le RCP.",
+    },
+    {
+      label: "Collège de pharmacologie",
+      scene: "level-higher",
+      states: ["Le repère", "Surdosage"],
+      text: "La barre représente une quantité de médicament ; le cadre en tirets rappelle le repère. Les hauteurs sont arbitraires.",
+      off: "Le repère : la dose que l'organisme de la personne peut tolérer.",
+      on: "Surdosage : la dose prise dépasse celle que l'organisme peut tolérer.",
+    },
+  ]}
+/>
+
 ### D'où il vient
 
 En dehors des actes volontaires, le Collège décrit deux origines
@@ -301,6 +510,29 @@ En dehors des actes volontaires, le Collège décrit deux origines
 - une situation qui fait monter la concentration du médicament dans l'organisme alors que la
   dose est normale. Le Collège parle alors de **surexposition**.
 
+<Explorer
+  title="Deux origines d'un surdosage, selon le Collège"
+  task="Choisissez une origine, puis regardez les deux barres."
+  items={[
+    {
+      label: "Une dose trop forte",
+      scene: "overdose-dose",
+      states: ["Dose normale", "Dose trop forte"],
+      text: "La barre de gauche, au-dessus de la gélule, est la dose donnée. Celle de droite est la concentration du médicament dans l'organisme. Les cadres en tirets rappellent les valeurs habituelles ; les hauteurs sont arbitraires.",
+      off: "La dose est normale, la concentration aussi.",
+      on: "Une erreur humaine ou liée au matériel : la dose donnée est trop forte, et la concentration monte.",
+    },
+    {
+      label: "Une surexposition",
+      scene: "overdose-exposure",
+      states: ["Avant", "Surexposition"],
+      text: "La barre de gauche, au-dessus de la gélule, est la dose donnée. Celle de droite est la concentration du médicament dans l'organisme. Les cadres en tirets rappellent les valeurs habituelles ; les hauteurs sont arbitraires.",
+      off: "La dose est normale, la concentration aussi.",
+      on: "La dose reste normale, mais une situation fait monter la concentration du médicament dans l'organisme : le Collège parle de surexposition.",
+    },
+  ]}
+/>
+
 ### Qui est le plus exposé
 
 Les enfants et les personnes âgées sont les plus exposés, car ils cumulent les deux risques.
@@ -309,6 +541,29 @@ Chez la personne âgée, la mauvaise vue, les troubles cognitifs et le nombre de
 favorisent les prises répétées ou les oublis. Et l'organisme du nouveau-né, encore immature,
 comme celui de la personne âgée éliminent moins bien les médicaments
 [[7]](#source-cnpm-surdosage).
+
+<Explorer
+  title="Pourquoi les enfants et les personnes âgées sont les plus exposés"
+  task="Choisissez une raison."
+  items={[
+    {
+      label: "Chez l'enfant : la préparation",
+      text: "L'absence de forme adaptée oblige à préparer le médicament au dernier moment.",
+    },
+    {
+      label: "Chez la personne âgée : les prises",
+      text: "La mauvaise vue, les troubles cognitifs et le nombre de médicaments favorisent les prises répétées ou les oublis.",
+    },
+    {
+      label: "Aux deux âges : l'élimination",
+      scene: "level-lower",
+      states: ["Adulte", "Nouveau-né ou personne âgée"],
+      text: "La barre représente la capacité à éliminer un médicament ; le cadre en tirets rappelle celle de l'adulte. Les hauteurs sont arbitraires.",
+      off: "Adulte : la référence.",
+      on: "L'organisme du nouveau-né, encore immature, comme celui de la personne âgée éliminent moins bien les médicaments.",
+    },
+  ]}
+/>
 
 ### Que faire
 
@@ -326,6 +581,33 @@ peut aggraver l'état du patient [[7]](#source-cnpm-surdosage).
 Les **centres antipoison** informent les professionnels et le public sur les risques
 toxiques de tous les produits, médicaments compris, et apportent par téléphone une aide au
 diagnostic et à la prise en charge des intoxications [[1]](#source-ansm-bppv).
+
+<Explorer
+  title="Devant un surdosage"
+  task="Choisissez un moyen."
+  items={[
+    {
+      label: "Arrêter le médicament",
+      scene: "barred",
+      states: ["Avant", "Arrêt"],
+      text: "La gélule représente le médicament en cause.",
+      off: "Le médicament en cause est encore donné.",
+      on: "Il est arrêté, de façon temporaire ou définitive, avec une surveillance. Quand le surdosage est peu grave, cela suffit souvent, le temps que l'organisme élimine le médicament.",
+    },
+    {
+      label: "Un antidote, parfois",
+      scene: "antidote",
+      states: ["Sans antidote", "Avec antidote"],
+      text: "La gélule est le toxique, le losange un antidote, l'étoile les effets toxiques. Les tailles sont arbitraires.",
+      off: "Le toxique agit seul.",
+      on: "L'antidote modifie le devenir du toxique dans l'organisme, ou en diminue les effets. Il ne se donne pas systématiquement : utilisé sans précaution, il peut aggraver l'état du patient.",
+    },
+    {
+      label: "Les centres antipoison",
+      text: "Ils informent les professionnels et le public sur les risques toxiques de tous les produits, médicaments compris, et apportent par téléphone une aide au diagnostic et à la prise en charge des intoxications.",
+    },
+  ]}
+/>
 
 <Verif
   question="Un patient fictif âgé prend son médicament à la dose prescrite, qui est normale. Ses reins se mettent à moins bien fonctionner, le médicament s'élimine mal et des signes toxiques apparaissent. Comment le Collège appelle-t-il cette situation ?"
@@ -365,6 +647,16 @@ d'addictovigilance [[8]](#source-cnpm-addictovigilance) :
 - le zolpidem, un somnifère : depuis janvier 2017, il se prescrit sur ordonnance sécurisée ;
 - le tramadol, un antalgique : depuis 2020, sa prescription est limitée à trois mois.
 
+<Explorer
+  title="Trois décisions prises après des signaux d'addictovigilance, selon le Collège"
+  task="Choisissez un médicament."
+  items={[
+    { label: "Codéine (2017)", text: "Des adolescents mélangeaient un sirop contre la toux à base de codéine avec d'autres produits, avec des complications graves. Depuis 2017, la codéine ne s'obtient plus sans ordonnance." },
+    { label: "Zolpidem (2017)", text: "Ce somnifère se prescrit depuis janvier 2017 sur ordonnance sécurisée." },
+    { label: "Tramadol (2020)", text: "La prescription de cet antalgique est limitée à trois mois depuis 2020." },
+  ]}
+/>
+
 ## Les autres vigilances
 
 L'ANSM est responsable de cinq vigilances : la pharmacovigilance, l'addictovigilance, et
@@ -387,6 +679,20 @@ santé : selon le produit, la déclaration est prise en charge par le réseau de
 correspondant [[3]](#source-ansm-declarer-pro). En transfusion, le signalement va au
 correspondant d'hémovigilance de l'établissement [[2]](#source-ansm-vigilances).
 
+<Explorer
+  title="À chaque produit sa vigilance"
+  task="Choisissez une vigilance."
+  items={[
+    { label: "Pharmacovigilance", text: "Les médicaments.", more: "Agence responsable : ANSM." },
+    { label: "Addictovigilance", text: "Toute substance psychoactive, médicament ou non, à l'exclusion de l'alcool et du tabac.", more: "Agence responsable : ANSM." },
+    { label: "Hémovigilance", text: "Les produits sanguins labiles. Elle concerne les donneurs de sang comme les receveurs.", more: "Agence responsable : ANSM." },
+    { label: "Matériovigilance", text: "Les dispositifs médicaux.", more: "Agence responsable : ANSM." },
+    { label: "Réactovigilance", text: "Les dispositifs médicaux de diagnostic in vitro.", more: "Agence responsable : ANSM." },
+    { label: "Biovigilance", text: "Elle est prise en charge par une autre agence depuis le 1er décembre 2016.", more: "Agence responsable : Agence de la biomédecine." },
+    { label: "Cosmétiques et tatouage", text: "La vigilance de ces produits est confiée à une autre agence depuis le 1er janvier 2024.", more: "Agence responsable : Anses." },
+  ]}
+/>
+
 ## Selon votre filière
 
 <Bloc filieres="medecine" titre="Médecine · prescrire sans erreur">
@@ -407,6 +713,21 @@ correspondant d'hémovigilance de l'établissement [[2]](#source-ansm-vigilances
   médicaments [[7]](#source-cnpm-surdosage).
 - Tout médecin a l'obligation de signaler au CEIP-A les cas d'abus grave et de
   pharmacodépendance grave [[3]](#source-ansm-declarer-pro).
+
+<Explorer
+  title="Un antidote n'est pas systématique"
+  task="Ajoutez l'antidote, et lisez la mise en garde."
+  items={[
+    {
+      label: "Devant un surdosage",
+      scene: "antidote",
+      states: ["Sans antidote", "Avec antidote"],
+      text: "La gélule est le toxique, le losange un antidote, l'étoile les effets toxiques. Les tailles sont arbitraires.",
+      off: "Le toxique agit seul.",
+      on: "Un antidote peut diminuer les effets du toxique, mais il ne se donne pas systématiquement. Le Collège cite le flumazénil, qui peut faire apparaître des convulsions lors d'une intoxication par plusieurs médicaments.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -429,6 +750,21 @@ correspondant d'hémovigilance de l'établissement [[2]](#source-ansm-vigilances
 - Au moment de la délivrance, les conseils que l'ANSM donne au patient peuvent être
   rappelés : vérifier le nom du médicament, lire la notice, respecter la dose, les heures et
   la voie [[5]](#source-ansm-erreurs).
+
+<Explorer
+  title="Des noms ou des boîtes qui se ressemblent"
+  task="Rapprochez les deux présentations."
+  items={[
+    {
+      label: "Un risque d'erreur au comptoir",
+      scene: "lookalike",
+      states: ["Deux boîtes distinctes", "Deux boîtes semblables"],
+      text: "Les deux rectangles sont les boîtes de deux spécialités différentes.",
+      off: "Les deux spécialités se distinguent.",
+      on: "Un nom ou un conditionnement qui prête à confusion est un risque d'erreur. Les professionnels sont encouragés à le déclarer au CRPV : c'est le type d'erreur sur lequel l'ANSM peut agir.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -455,6 +791,21 @@ correspondant d'hémovigilance de l'établissement [[2]](#source-ansm-vigilances
   labiles se signale sans délai, et au plus tard dans les huit heures, au correspondant
   d'hémovigilance de l'établissement [[3]](#source-ansm-declarer-pro).
 
+<Explorer
+  title="L'erreur arrêtée juste à temps"
+  task="Interceptez l'erreur avant le patient."
+  items={[
+    {
+      label: "Au moment d'administrer",
+      scene: "intercepted",
+      states: ["Avérée", "Interceptée"],
+      text: "La gélule est un médicament erroné, ou une dose incorrecte. La silhouette est le patient.",
+      off: "Avérée : l'erreur a atteint le patient.",
+      on: "Interceptée : l'erreur n'a pas atteint le patient. Elle se déclare dans l'établissement, et les professionnels sont encouragés à la déclarer aussi au CRPV.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="maieutique" titre="Maïeutique · la maternité et le nouveau-né">
@@ -472,6 +823,21 @@ correspondant d'hémovigilance de l'établissement [[2]](#source-ansm-vigilances
   devenu hautement prioritaire pour la personne, avec un désir obsessionnel de se la
   procurer [[1]](#source-ansm-bppv).
 
+<Explorer
+  title="Le nouveau-né élimine moins bien les médicaments"
+  task="Comparez avec l'adulte."
+  items={[
+    {
+      label: "La capacité à éliminer",
+      scene: "level-lower",
+      states: ["Adulte", "Nouveau-né"],
+      text: "La barre représente la capacité à éliminer un médicament ; le cadre en tirets rappelle celle de l'adulte. Les hauteurs sont arbitraires.",
+      off: "Adulte : la référence.",
+      on: "Nouveau-né : son organisme, encore immature, élimine moins bien les médicaments. Il est plus exposé au surdosage.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="odontologie" titre="Odontologie · au cabinet dentaire">
@@ -487,6 +853,15 @@ correspondant d'hémovigilance de l'établissement [[2]](#source-ansm-vigilances
   signaler sur le portail signalement.social-sante.gouv.fr [[3]](#source-ansm-declarer-pro).
   C'est la matériovigilance [[2]](#source-ansm-vigilances).
 
+<Explorer
+  variant="scale"
+  title="Deux décisions à connaître au cabinet dentaire"
+  items={[
+    { tick: "2017", label: "Codéine", text: "Depuis 2017, la codéine ne s'obtient plus sans ordonnance." },
+    { tick: "2020", label: "Tramadol", text: "Depuis 2020, la prescription de tramadol est limitée à trois mois." },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="reeducation" titre="Kinésithérapie et pédicurie-podologie · les dispositifs médicaux">
@@ -500,6 +875,21 @@ correspondant d'hémovigilance de l'établissement [[2]](#source-ansm-vigilances
 - Les personnes âgées sont plus exposées au surdosage : mauvaise vue, troubles cognitifs et
   médicaments nombreux favorisent les prises répétées ou les oublis
   [[7]](#source-cnpm-surdosage).
+
+<Explorer
+  title="Signaler un incident lié à un dispositif médical"
+  task="Changez de lieu d'exercice."
+  items={[
+    {
+      label: "La matériovigilance",
+      scene: "portal",
+      states: ["Dans un établissement", "Ailleurs"],
+      text: "À gauche, le professionnel qui constate l'incident. À droite, la matériovigilance.",
+      off: "Dans un établissement de santé : il est recommandé de s'adresser au correspondant local de matériovigilance.",
+      on: "Ailleurs : tout professionnel de santé peut utiliser le portail signalement.social-sante.gouv.fr.",
+    },
+  ]}
+/>
 
 </Bloc>
 
