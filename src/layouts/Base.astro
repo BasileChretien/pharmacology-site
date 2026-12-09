@@ -48,15 +48,15 @@ const isCurrent = (path: string) => Astro.url.pathname.startsWith(`${base}${path
   </head>
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
-    {
-      preview && (
-        <p class="apercu" role="note">
-          Version de relecture : ce site contient des brouillons non relus. Ne pas utiliser pour
-          réviser ni pour le soin.
-        </p>
-      )
-    }
     <header class="site">
+      {
+        preview && (
+          <p class="apercu" role="note">
+            Version de relecture : ce site contient des brouillons non relus. Ne pas utiliser pour
+            réviser ni pour le soin.
+          </p>
+        )
+      }
       <div class="wrap">
         <a class="name" href={base}>
           <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">

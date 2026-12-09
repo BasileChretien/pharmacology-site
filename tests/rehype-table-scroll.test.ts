@@ -4,10 +4,12 @@ import rehypeTableScroll from '../src/lib/rehype-table-scroll.mjs';
 type Node = {
   type: string;
   tagName?: string;
+  value?: string;
   properties?: Record<string, unknown>;
   children?: Node[];
 };
 
+const text = (value: string): Node => ({ type: 'text', value });
 const el = (tagName: string, children: Node[] = []): Node => ({
   type: 'element',
   tagName,
@@ -15,7 +17,7 @@ const el = (tagName: string, children: Node[] = []): Node => ({
   children,
 });
 const table = (): Node =>
-  el('table', [el('thead', [el('tr', [el('th'), el('th')])]), el('tbody', [el('tr', [el('td')])])]);
+  el('table', [el('thead', [el('tr', [el('th', [text('A')]), el('th', [text('B')])])]), el('tbody', [el('tr', [el('td')])])]);
 
 describe('rehypeTableScroll', () => {
   it('puts a table in a named box that takes keyboard focus', () => {
@@ -42,5 +44,22 @@ describe('rehypeTableScroll', () => {
     rehypeTableScroll()(tree);
     const inner = tree.children![1]!.children![0]!;
     expect(inner.properties?.ariaLabel).toBe('Tableau 2');
+  });
+
+  it('turns an empty corner header into a plain cell', () => {
+    const tree: Node = {
+      type: 'root',
+      children: [el('table', [el('thead', [el('tr', [el('th'), el('th', [text('B')])])])])],
+    };
+    rehypeTableScroll()(tree);
+    const cells = tree.children![0]!.children![0]!.children![0]!.children![0]!.children!;
+    expect(cells.map((c) => c.tagName)).toEqual(['td', 'th']);
+  });
+
+  it('names a displayed formula and lets it take focus', () => {
+    const formula: Node = { ...el('span'), properties: { className: ['katex-display'] } };
+    const tree: Node = { type: 'root', children: [el('p', [formula])] };
+    rehypeTableScroll()(tree);
+    expect(formula.properties).toMatchObject({ role: 'group', tabIndex: 0, ariaLabel: 'Formule 1' });
   });
 });

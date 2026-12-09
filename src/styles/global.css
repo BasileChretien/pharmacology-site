@@ -512,6 +512,10 @@ ul.plain {
   margin: 0;
 }
 
+ul.plain li + li {
+  margin-top: 0.45rem;
+}
+
 ul.cards {
   list-style: none;
   padding: 0;
@@ -568,6 +572,11 @@ ul.cards > li:hover a {
 ul.cards p {
   margin: 0;
   font-size: 0.98rem;
+}
+
+ul.cards .eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
 }
 
 ul.cards .badge {
@@ -630,8 +639,20 @@ td.code {
   font-variant-numeric: tabular-nums;
 }
 
-table.programme {
-  min-width: 34rem;
+/* On a phone the programme tables keep their three columns in view: tighter cells, no side scroll. */
+@media (max-width: 40rem) {
+  table.programme {
+    font-size: 0.92rem;
+  }
+
+  table.programme th,
+  table.programme td {
+    padding: 0.55rem 0.5rem;
+  }
+
+  table.programme td.code {
+    white-space: normal;
+  }
 }
 
 /* Buttons */
@@ -951,6 +972,7 @@ nav.sommaire a:hover {
 }
 
 .katex-display {
+  display: block;
   overflow-x: auto;
   overflow-y: hidden;
   margin: 1.25rem 0;
