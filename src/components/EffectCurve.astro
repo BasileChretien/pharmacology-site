@@ -1,0 +1,139 @@
+---
+// Concentration-effect curve of a fictitious drug, with sliders.
+// In MDX: <EffectCurve mode="shape" title="..." />
+// mode: "shape" (Emax, EC50, slope), "agonist" (intrinsic activity, affinity),
+// "antagonist" (competitive or irreversible). All wording comes from src/i18n and the lesson.
+import '../styles/diagrams.css';
+import { strings } from '../i18n';
+import { hiddenUnless, numberFormatter, significantFormatter } from '../lib/diagram';
+import {
+  CONTROLS,
+  DEFAULTS,
+  EFFECT_CURVE_MODES,
+  effectCurveView,
+  FRAME,
+  X_TICKS,
+  xPosition,
+  Y_TICKS,
+  yPosition,
+  type EffectCurveMode,
+} from '../lib/effect-curve';
+import DiagramControls from './DiagramControls.astro';
+import DiagramFormula from './DiagramFormula.astro';
+
+interface Props {
+  mode: EffectCurveMode;
+  /** What the picture is, in the lesson's words. */
+  title: string;
+  /** What to try, in the lesson's words. */
+  task?: string;
+}
+
+const { mode, title, task } = Astro.props;
+if (!EFFECT_CURVE_MODES.includes(mode)) {
+  throw new Error(`EffectCurve "${title}": unknown mode "${mode}".`);
+}
+const t = strings.effectCurve;
+const state = DEFAULTS[mode];
+const view = effectCurveView(mode, state, strings);
+const uid = `ec-${Math.random().toString(36).slice(2, 8)}`;
+const n = numberFormatter(strings.locale);
+const small = significantFormatter(strings.locale);
+const bottom = FRAME.height - FRAME.bottom;
+const legend = {
+  shape: [
+    ['solid', t.legend.current],
+    ['dashed', t.legend.start],
+    ['dot', t.legend.ec50],
+    ['diamond', t.legend.probe],
+  ],
+  agonist: [
+    ['solid', t.legend.drugB],
+    ['dashed', t.legend.drugA],
+    ['dot', t.legend.ec50],
+  ],
+  antagonist: [
+    ['solid', t.legend.withAntagonist],
+    ['dashed', t.legend.alone],
+    ['dot', t.legend.ec50],
+  ],
+}[mode];
+---
+
+<section class="diagram" data-diagram="effect-curve" data-mode={mode}>
+  <p class="bloc-label">{strings.diagram.label} · {strings.diagram.fictitious}</p>
+  <p class="diagram-title" id={`${uid}-title`}>{title}</p>
+  {task && <p class="task">{task}</p>}
+
+  <figure>
+    <p class="axis-title">{t.yAxis}</p>
+    <svg
+      viewBox={`0 0 ${FRAME.width} ${FRAME.height}`}
+      role="img"
+      aria-labelledby={`${uid}-title`}
+      aria-describedby={`${uid}-state`}
+    >
+      <g class="grid">
+        {X_TICKS.map((c) => <line x1={xPosition(c)} x2={xPosition(c)} y1={FRAME.top} y2={bottom} />)}
+        {Y_TICKS.map((e) => <line x1={FRAME.left} x2={FRAME.width - FRAME.right} y1={yPosition(e)} y2={yPosition(e)} />)}
+      </g>
+      <g class="ticks" aria-hidden="true">
+        {X_TICKS.map((c) => <text x={xPosition(c)} y={bottom + 20} text-anchor="middle">{small(c)}</text>)}
+        {Y_TICKS.map((e) => <text x={FRAME.left - 7} y={yPosition(e) + 5} text-anchor="end">{n(e)}</text>)}
+      </g>
+      <line class="plateau" data-attrs="plateau" {...view.attrs.plateau} />
+      <path class="reference" fill="none" data-path="reference" d={view.paths.reference}></path>
+      <path class="curve" fill="none" data-path="curve" d={view.paths.curve}></path>
+      <g data-show="ec50" {...hiddenUnless(view.shown.ec50)}>
+        <line class="guide" data-attrs="ec50drop" {...view.attrs.ec50drop} />
+        <line class="guide" data-attrs="ec50level" {...view.attrs.ec50level} />
+        <circle class="mark" r="5.5" data-attrs="ec50dot" {...view.attrs.ec50dot} />
+      </g>
+      {
+        mode === 'shape' && (
+          <g data-show="probe">
+            <line class="probe" data-attrs="probeLine" {...view.attrs.probeLine} />
+            <g data-attrs="probeDot" {...view.attrs.probeDot}>
+              <rect class="mark probe-mark" x="-5.5" y="-5.5" width="11" height="11" transform="rotate(45)" />
+            </g>
+          </g>
+        )
+      }
+    </svg>
+    <p class="axis-title x">{t.xAxis}</p>
+  </figure>
+
+  <ul class="legend" aria-label={strings.diagram.legend}>
+    {
+      legend.map(([mark, text]) => (
+        <li>
+          <span class={`swatch ${mark}`} aria-hidden="true" />
+          {text}
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="state" id={`${uid}-state`} data-description aria-live="polite">{view.description}</p>
+
+  <DiagramControls
+    uid={uid}
+    controls={CONTROLS[mode]}
+    state={state}
+    view={view}
+    labels={t.controls}
+    options={t.options}
+  />
+  <DiagramFormula tex={t.formulas[mode]} note={t.formulaNotes[mode]} />
+</section>
+
+<script>
+  import { strings } from '../i18n';
+  import { mountDiagram } from '../lib/diagram-dom';
+  import { CONTROLS, DEFAULTS, effectCurveView, type EffectCurveMode } from '../lib/effect-curve';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-diagram="effect-curve"]')) {
+    const mode = root.dataset.mode as EffectCurveMode;
+    mountDiagram(root, CONTROLS[mode], DEFAULTS[mode], (state) => effectCurveView(mode, state, strings));
+  }
+</script>

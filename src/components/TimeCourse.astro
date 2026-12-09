@@ -1,0 +1,98 @@
+---
+// After a single dose of a fictitious drug: concentration over time, and the effect that
+// follows it. The reader moves through time and changes the dose.
+// In MDX: <TimeCourse title="..." task="..." />
+import '../styles/diagrams.css';
+import { strings } from '../i18n';
+import { numberFormatter } from '../lib/diagram';
+import {
+  C_TICKS,
+  CONTROLS,
+  cPosition,
+  DEFAULTS,
+  E_TICKS,
+  ePosition,
+  FRAME,
+  PANELS,
+  T_TICKS,
+  timeCourseView,
+  xPosition,
+} from '../lib/time-course';
+import DiagramControls from './DiagramControls.astro';
+import DiagramFormula from './DiagramFormula.astro';
+
+interface Props {
+  title: string;
+  task?: string;
+}
+
+const { title, task } = Astro.props;
+const t = strings.timeCourse;
+const view = timeCourseView(DEFAULTS, strings);
+const uid = `tc-${Math.random().toString(36).slice(2, 8)}`;
+const n = numberFormatter(strings.locale);
+const left = FRAME.left;
+const right = FRAME.width - FRAME.right;
+---
+
+<section class="diagram" data-diagram="time-course">
+  <p class="bloc-label">{strings.diagram.label} · {strings.diagram.fictitious}</p>
+  <p class="diagram-title" id={`${uid}-title`}>{title}</p>
+  {task && <p class="task">{task}</p>}
+
+  <figure>
+    <svg
+      viewBox={`0 0 ${FRAME.width} ${FRAME.height}`}
+      role="img"
+      aria-labelledby={`${uid}-title`}
+      aria-describedby={`${uid}-state`}
+    >
+      <g class="grid">
+        {
+          T_TICKS.map((h) => (
+            <>
+              <line x1={xPosition(h)} x2={xPosition(h)} y1={PANELS.concentration[0]} y2={PANELS.concentration[1]} />
+              <line x1={xPosition(h)} x2={xPosition(h)} y1={PANELS.effect[0]} y2={PANELS.effect[1]} />
+            </>
+          ))
+        }
+        {C_TICKS.map((c) => <line x1={left} x2={right} y1={cPosition(c)} y2={cPosition(c)} />)}
+        {E_TICKS.map((e) => <line x1={left} x2={right} y1={ePosition(e)} y2={ePosition(e)} />)}
+      </g>
+      <g class="ticks" aria-hidden="true">
+        {T_TICKS.map((h) => <text x={xPosition(h)} y={PANELS.effect[1] + 20} text-anchor="middle">{n(h)}</text>)}
+        {C_TICKS.map((c) => <text x={left - 7} y={cPosition(c) + 5} text-anchor="end">{n(c)}</text>)}
+        {E_TICKS.map((e) => <text x={left - 7} y={ePosition(e) + 5} text-anchor="end">{n(e)}</text>)}
+        <text class="panel-name" x={right - 4} y={PANELS.concentration[0] + 16} text-anchor="end">{t.concentrationAxis}</text>
+        <text class="panel-name" x={right - 4} y={PANELS.effect[0] + 16} text-anchor="end">{t.effectAxis}</text>
+      </g>
+      <path class="curve" fill="none" data-path="concentration" d={view.paths.concentration}></path>
+      <path class="curve second" fill="none" data-path="effect" d={view.paths.effect}></path>
+      <line class="probe" data-attrs="cursor" {...view.attrs.cursor} />
+      <circle class="mark" r="5.5" data-attrs="cDot" {...view.attrs.cDot} />
+      <circle class="mark" r="5.5" data-attrs="eDot" {...view.attrs.eDot} />
+    </svg>
+    <p class="axis-title x">{t.xAxis}</p>
+  </figure>
+
+  <dl class="readouts">
+    <div><dt>{t.readouts.time}</dt><dd data-text="time">{view.texts.time}</dd></div>
+    <div><dt>{t.readouts.concentration}</dt><dd data-text="concentration">{view.texts.concentration}</dd></div>
+    <div><dt>{t.readouts.effect}</dt><dd data-text="effect">{view.texts.effect}</dd></div>
+  </dl>
+
+  <p class="state" id={`${uid}-state`} data-description aria-live="polite">{view.description}</p>
+
+  <DiagramControls uid={uid} controls={CONTROLS} state={DEFAULTS} view={view} labels={t.controls} />
+  <DiagramFormula tex={t.formula} note={t.formulaNote} />
+</section>
+
+<script>
+  import { strings } from '../i18n';
+  import { mountDiagram } from '../lib/diagram-dom';
+  import { CONTROLS, DEFAULTS, timeCourseView } from '../lib/time-course';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-diagram="time-course"]')) {
+    mountDiagram(root, CONTROLS, DEFAULTS, (state) => timeCourseView(state, strings));
+  }
+</script>

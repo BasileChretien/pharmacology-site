@@ -1,0 +1,104 @@
+---
+// A set of things to look at one by one: the reader picks one, and its picture and text show.
+// With a "scene", the reader also switches the drug on and off in the picture.
+// It works without JavaScript: the choice is a group of radio buttons, and CSS does the rest.
+// In MDX:
+// <Explorer title="..." items={[{ label: '...', text: '...', scene: 'channel', off: '...', on: '...' }]} />
+// variant="scale": the items are steps along a scale, each with a "tick" (its value).
+import '../styles/diagrams.css';
+import { strings } from '../i18n';
+import Scene, { type SceneName } from './Scene.astro';
+
+interface Item {
+  label: string;
+  text: string;
+  /** Value of this step, for variant="scale". */
+  tick?: string;
+  scene?: SceneName;
+  /** What the picture shows without the drug, and with it. Both are needed with a scene. */
+  off?: string;
+  on?: string;
+  /** One more line, for instance examples. */
+  more?: string;
+}
+
+interface Props {
+  title: string;
+  task?: string;
+  items: Item[];
+  variant?: 'cards' | 'scale';
+}
+
+const MAX_ITEMS = 8; // src/styles/diagrams.css pairs choices and panels up to this count
+const { title, task, items, variant = 'cards' } = Astro.props;
+if (items.length < 2 || items.length > MAX_ITEMS) {
+  throw new Error(`Explorer "${title}": between 2 and ${MAX_ITEMS} items, got ${items.length}.`);
+}
+for (const item of items) {
+  if (item.scene && !(item.off && item.on)) {
+    throw new Error(`Explorer "${title}": "${item.label}" has a picture and needs "off" and "on".`);
+  }
+}
+const uid = `ex-${Math.random().toString(36).slice(2, 8)}`;
+const t = strings.explorer;
+---
+
+<section class="diagram explorer" data-variant={variant}>
+  <p class="bloc-label">{strings.diagram.label}</p>
+  <fieldset class="chooser">
+    <legend>{title}</legend>
+    {task && <p class="task">{task}</p>}
+    <div class="chips">
+      {
+        items.map((item, i) => (
+          <label>
+            <input type="radio" name={uid} checked={i === 0} />
+            <span>
+              {item.tick && <strong class="tick">{item.tick}</strong>}
+              {item.label}
+            </span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div class="panels" aria-live="polite">
+    {
+      items.map((item, i) => (
+        <div class="panel">
+          {item.scene && (
+            <div class="stage">
+              <Scene name={item.scene} />
+              <fieldset class="drug-switch">
+                <legend class="sr-only">{t.drugLegend}</legend>
+                <label>
+                  <input type="radio" name={`${uid}-drug-${i}`} value="off" checked />
+                  <span>{t.drugOff}</span>
+                </label>
+                <label>
+                  <input type="radio" name={`${uid}-drug-${i}`} value="on" />
+                  <span>{t.drugOn}</span>
+                </label>
+              </fieldset>
+            </div>
+          )}
+          <div class="panel-text">
+            <p class="panel-title">
+              {item.tick && <span class="tick">{item.tick} · </span>}
+              {item.label}
+            </p>
+            <p>{item.text}</p>
+            {item.scene && (
+              <>
+                <p class="when-off">{item.off}</p>
+                <p class="when-on">{item.on}</p>
+              </>
+            )}
+            {item.more && <p class="more">{item.more}</p>}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

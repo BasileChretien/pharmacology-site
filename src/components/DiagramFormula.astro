@@ -1,0 +1,19 @@
+---
+// The formula behind a diagram, folded under the picture. TeX comes from src/i18n.
+import katex from 'katex';
+import { strings } from '../i18n';
+
+interface Props {
+  tex: readonly string[];
+  note?: string;
+}
+
+const { tex, note } = Astro.props;
+const rendered = tex.map((line) => katex.renderToString(line, { displayMode: true, throwOnError: true }));
+---
+
+<details class="formula">
+  <summary>{strings.diagram.formula}</summary>
+  {rendered.map((html) => <div class="formula-line" set:html={html} />)}
+  {note && <p>{note}</p>}
+</details>

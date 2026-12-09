@@ -1,0 +1,65 @@
+---
+// The controls of a diagram, drawn from its list of controls. Hidden until the page script
+// mounts the diagram: without JavaScript the reader keeps the picture and its description.
+import { strings } from '../i18n';
+import { hiddenUnless, type Control, type DiagramState, type View } from '../lib/diagram';
+
+interface Props {
+  uid: string;
+  controls: readonly Control[];
+  state: DiagramState;
+  view: View;
+  labels: Record<string, string>;
+  /** Wording of each option of a choice control. */
+  options?: Record<string, Record<string, string>>;
+}
+
+const { uid, controls, state, view, labels, options = {} } = Astro.props;
+const label = (name: string): string => {
+  const text = labels[name];
+  if (!text) throw new Error(`No label for the control "${name}" in src/i18n.`);
+  return text;
+};
+---
+
+<div class="controls" hidden>
+  {
+    controls.map((control) =>
+      control.kind === 'range' ? (
+        <label data-show={control.name} {...hiddenUnless(view.shown[control.name])}>
+          <span>
+            {label(control.name)} <output data-text={control.name}>{view.texts[control.name]}</output>
+          </span>
+          <input
+            type="range"
+            name={`${uid}-${control.name}`}
+            data-control={control.name}
+            min={control.min}
+            max={control.max}
+            step={control.step}
+            value={state[control.name]}
+            aria-valuetext={view.texts[control.name]}
+          />
+        </label>
+      ) : (
+        <fieldset class="choice">
+          <legend>{label(control.name)}</legend>
+          {control.options.map((option) => (
+            <label class="check">
+              <input
+                type="radio"
+                name={`${uid}-${control.name}`}
+                data-control={control.name}
+                value={option}
+                checked={state[control.name] === option}
+              />
+              <span>{options[control.name]?.[option] ?? option}</span>
+            </label>
+          ))}
+        </fieldset>
+      ),
+    )
+  }
+  <button type="button" class="reset">{strings.diagram.reset}</button>
+</div>
+<noscript><p class="no-script">{strings.diagram.noScript}</p></noscript>
