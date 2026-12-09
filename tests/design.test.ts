@@ -100,3 +100,10 @@ describe('motion', () => {
     expect(css).not.toMatch(/infinite/);
   });
 });
+
+describe('hidden attribute', () => {
+  it('wins over any display the stylesheet gives an element', () => {
+    // Buttons are inline-flex: without this rule a hidden button would show.
+    expect(css).toMatch(/\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}/);
+  });
+});
