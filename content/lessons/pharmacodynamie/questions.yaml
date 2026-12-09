@@ -16,13 +16,13 @@ questions:
   - id: q-cibles
     type: qrm
     tracks: [all]
-    stem: "Parmi ces structures, lesquelles sont des cibles de médicaments ?"
+    stem: "Parmi ces médicaments, lesquels ont pour cible un transporteur ?"
     options:
-      - { text: "Les canaux ioniques", correct: true }
-      - { text: "Les enzymes", correct: true }
-      - { text: "Les transporteurs", correct: true }
-      - { text: "Les récepteurs qui règlent la transcription de l'ADN", correct: true }
-    explanation: "Avec les récepteurs, ce sont les cinq grandes catégories de cibles. Toutes les propositions sont exactes."
+      - { text: "Les digitaliques", correct: true }
+      - { text: "L'oméprazole", correct: true }
+      - { text: "Le furosémide", correct: true }
+      - { text: "L'aspirine" }
+    explanation: "Les digitaliques inhibent la Na+/K+ ATPase, l'oméprazole la pompe à protons, le furosémide un cotransporteur d'ions. L'aspirine a pour cible une enzyme, la cyclooxygénase."
     sources: [cnpm-cibles]
 
   - id: q-delai
@@ -60,9 +60,9 @@ questions:
   - id: q-emax-calcul
     type: calcul
     tracks: [all]
-    stem: "Un médicament fictif a un effet maximal de 100 % et une CE50 de 5 mg/L. Le coefficient de Hill vaut 1. Quel est l'effet, en pourcentage, à la concentration de 15 mg/L ?"
-    answer: "75"
-    explanation: "E = Emax × C / (CE50 + C) = 100 × 15 / (5 + 15) = 75 %."
+    stem: "Un médicament fictif a un effet maximal de 100 % et une CE50 de 4 mg/L. Le coefficient de Hill vaut 1. Quel est l'effet, en pourcentage, à la concentration de 16 mg/L ?"
+    answer: "80"
+    explanation: "E = Emax × C / (CE50 + C) = 100 × 16 / (4 + 16) = 80 %."
     sources: [cnpm-dose-effet]
 
   - id: q-agoniste-partiel
@@ -140,7 +140,7 @@ questions:
   - id: q-dose-effet
     type: qru
     tracks: [all]
-    stem: "Pourquoi est-il difficile de parler de relation dose-effet après une dose unique ?"
+    stem: "Pourquoi ne peut-on pas parler de relation dose-effet après une dose unique ?"
     options:
       - { text: "Parce que la concentration, donc l'effet, change au cours du temps pour une même dose", correct: true }
       - { text: "Parce qu'une dose unique ne produit aucun effet" }
@@ -158,7 +158,7 @@ questions:
       - { text: "Un agoniste partiel" }
       - { text: "Un antagoniste compétitif" }
       - { text: "Un agoniste entier" }
-    explanation: "L'agoniste inverse déplace l'équilibre vers l'état inactif et réduit l'activité de base du récepteur. Un antagoniste compétitif a la même affinité pour les deux états."
+    explanation: "L'agoniste inverse déplace l'équilibre vers l'état inactif ; si le récepteur a une activité de base, il la réduit. Un antagoniste compétitif a la même affinité pour les deux états."
     sources: [cnpm-concentration-effet]
 
   - id: q-binaire
@@ -194,7 +194,7 @@ questions:
       - { text: "Les canaux calciques de type L" }
       - { text: "La cyclooxygénase" }
       - { text: "La pompe à protons" }
-    explanation: "Les anesthésiques locaux empêchent le passage du courant sodique et la dépolarisation de la membrane, donc la naissance et la conduction de l'influx nerveux."
+    explanation: "Quand les canaux sodiques sont bloqués, le sodium n'entre plus et la membrane ne se dépolarise pas : l'influx nerveux ne peut ni naître ni se propager."
     sources: [cnpm-cibles]
 
   - id: q-steroides
