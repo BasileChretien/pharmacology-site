@@ -17,7 +17,13 @@ interface Props {
 
 const { lesson } = Astro.props;
 const { data } = lesson.entry;
-const { Content } = await render(lesson.entry);
+const { Content, headings } = await render(lesson.entry);
+// The table of contents: the lesson's own sections, then the two the page adds.
+const toc = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text })),
+  ...(lesson.questions.length > 0 ? [{ id: 'entrainement', text: "S'entraîner" }] : []),
+  { id: 'relecture', text: 'Relecture et sources' },
+];
 const day = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
 const checks = [
   { label: "Relecture de l'auteur", check: data.review.author_checked },
@@ -26,66 +32,93 @@ const checks = [
 ---
 
 <article>
-  <p class="meta">{LEVEL_LABELS[data.level]}</p>
-  <h1>{data.title}</h1>
-  <p class="lede">{data.summary}</p>
-  <p class="meta">
-    <span class={`badge ${data.review.status === 'drafted' ? 'warn' : ''}`}>
-      {REVIEW_LABELS[data.review.status]}
-    </span>
-    {' '}Mise à jour le {day.format(data.updated)}
-  </p>
+  <header class="lecon-tete">
+    <p class="eyebrow">{LEVEL_LABELS[data.level]}</p>
+    <h1>{data.title}</h1>
+    <p class="lede">{data.summary}</p>
+    <p class="meta etat">
+      <span class={`badge ${data.review.status === 'drafted' ? 'warn' : ''}`}>
+        {REVIEW_LABELS[data.review.status]}
+      </span>
+      <span>Mise à jour le {day.format(data.updated)}</span>
+    </p>
 
-  {
-    lesson.problems.length > 0 && (
-      <div class="notice" role="note">
-        Brouillon : cette leçon n'est pas publiée et ne doit pas servir à réviser. Elle sera
-        publiée quand ces points seront réglés :
-        <ul>
-          {lesson.problems.map((p) => (
-            <li>{p}</li>
-          ))}
-        </ul>
-      </div>
-    )
-  }
-
-  <TrackPicker />
-
-  <div class="prose">
-    <Content components={{ BacASable, Bloc, Verif }} />
-  </div>
-
-  {lesson.questions.length > 0 && <Quiz questions={lesson.questions} sources={data.sources} />}
-
-  <section class="prose">
-    <h2>Relecture et sources</h2>
     {
-      checks.length === 0 ? (
-        <p>Cette leçon n'a pas encore été relue.</p>
-      ) : (
-        <ul>
-          {checks.map(({ label, check }) => (
-            <li>
-              {label} : {check.name}, le {day.format(check.date)}
-            </li>
-          ))}
-        </ul>
+      lesson.problems.length > 0 && (
+        <div class="notice" role="note">
+          <strong>Brouillon :</strong> cette leçon n'est pas publiée et ne doit pas servir à
+          réviser. Elle sera publiée quand ces points seront réglés :
+          <ul>
+            {lesson.problems.map((p) => (
+              <li>{p}</li>
+            ))}
+          </ul>
+        </div>
       )
     }
-    {
-      data.sources.length > 0 && (
+
+    <TrackPicker />
+  </header>
+
+  <div class="lecon-corps">
+    <nav class="sommaire" aria-label="Sommaire de la leçon">
+      <details>
+        <summary>Sommaire</summary>
         <ol>
-          {data.sources.map((s) => (
-            <li id={`source-${s.id}`}>
-              {s.url ? <a href={s.url}>{s.title}</a> : s.title}
-              {s.publisher && `, ${s.publisher}`}
-              {s.accessed && ` (consulté le ${day.format(s.accessed)})`}
-            </li>
-          ))}
+          {
+            toc.map((item) => (
+              <li>
+                <a href={`#${item.id}`}>{item.text}</a>
+              </li>
+            ))
+          }
         </ol>
-      )
-    }
-    <slot />
-  </section>
+      </details>
+    </nav>
+
+    <div class="lecon-texte">
+      <div class="prose">
+        <Content components={{ BacASable, Bloc, Verif }} />
+      </div>
+
+      {lesson.questions.length > 0 && <Quiz questions={lesson.questions} sources={data.sources} />}
+
+      <section class="prose relecture">
+        <h2 id="relecture">Relecture et sources</h2>
+        {
+          checks.length === 0 ? (
+            <p>Cette leçon n'a pas encore été relue.</p>
+          ) : (
+            <ul>
+              {checks.map(({ label, check }) => (
+                <li>
+                  {label} : {check.name}, le {day.format(check.date)}
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {
+          data.sources.length > 0 && (
+            <ol>
+              {data.sources.map((s) => (
+                <li id={`source-${s.id}`}>
+                  {s.url ? <a href={s.url}>{s.title}</a> : s.title}
+                  {s.publisher && `, ${s.publisher}`}
+                  {s.accessed && ` (consulté le ${day.format(s.accessed)})`}
+                </li>
+              ))}
+            </ol>
+          )
+        }
+        <slot />
+      </section>
+    </div>
+  </div>
 </article>
+
+<script>
+  // The table of contents is folded on a narrow screen and open beside the text on a wide one.
+  const toc = document.querySelector<HTMLDetailsElement>('nav.sommaire details');
+  if (toc && window.matchMedia('(min-width: 66rem)').matches) toc.open = true;
+</script>

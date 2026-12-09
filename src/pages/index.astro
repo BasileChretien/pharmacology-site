@@ -1,20 +1,56 @@
 ---
-import { SITE_NAME, SITE_TAGLINE } from '../config';
+import Mascotte from '../components/Mascotte.astro';
+import { SITE_TAGLINE } from '../config';
 import Base from '../layouts/Base.astro';
 import { loadCurriculum } from '../lib/curriculum';
 
 const tracks = loadCurriculum().tracks;
 const base = import.meta.env.BASE_URL;
+// The last words of the tagline are set in the accent colour.
+const cut = SITE_TAGLINE.lastIndexOf(' en ');
+const [start, end] =
+  cut > 0 ? [SITE_TAGLINE.slice(0, cut), SITE_TAGLINE.slice(cut)] : [SITE_TAGLINE, ''];
 ---
 
 <Base>
-  <h1>{SITE_NAME}</h1>
-  <p class="lede">
-    {SITE_TAGLINE}. Des leçons courtes et interactives, gratuites, classées selon le programme
-    officiel de chaque filière de santé.
-  </p>
+  <div class="accueil-tete">
+    <div>
+      <p class="eyebrow">Gratuit · toutes les filières de santé</p>
+      <h1>{start}<em>{end}</em></h1>
+      <p class="lede">
+        Des leçons courtes et interactives, gratuites, classées selon le programme officiel de
+        chaque filière de santé.
+      </p>
+      <p class="actions">
+        <a class="btn primary" href="#filieres">Choisir ma filière</a>
+        <a class="btn" href={`${base}lecons/`}>Voir les leçons</a>
+      </p>
+    </div>
+    <div class="troupe">
+      <Mascotte nom="gelule" />
+      <Mascotte nom="fiole" />
+      <Mascotte nom="comprime" />
+      <Mascotte nom="goutte" />
+    </div>
+  </div>
 
-  <h2>Choisir sa filière</h2>
+  <h2 id="methode">Trois temps pour apprendre</h2>
+  <ol class="etapes">
+    <li>
+      <h3>Manipuler</h3>
+      <p>Une leçon courte, avec des courbes à faire bouger avant de lire l'explication.</p>
+    </li>
+    <li>
+      <h3>Vérifier</h3>
+      <p>Des questions dans le texte et en fin de leçon, corrigées tout de suite.</p>
+    </li>
+    <li>
+      <h3>Réviser</h3>
+      <p>Des cartes qui reviennent au moment où vous risquez de les oublier.</p>
+    </li>
+  </ol>
+
+  <h2 id="filieres" tabindex="-1">Choisir sa filière</h2>
   <ul class="cards">
     {
       tracks.map((t) => (

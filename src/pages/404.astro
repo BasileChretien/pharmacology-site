@@ -1,0 +1,20 @@
+---
+import Mascotte from '../components/Mascotte.astro';
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Page introuvable">
+  <div class="perdu">
+    <Mascotte nom="gelule" />
+    <div>
+      <h1>Page introuvable</h1>
+      <p class="lede">Cette adresse ne mène à aucune page du site.</p>
+      <p class="actions">
+        <a class="btn primary" href={base}>Retour à l'accueil</a>
+        <a class="btn" href={`${base}lecons/`}>Voir les leçons</a>
+      </p>
+    </div>
+  </div>
+</Base>

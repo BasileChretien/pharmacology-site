@@ -1,6 +1,7 @@
 ---
 // The practice questions of a lesson: answer, check, read the explanation.
 // Nothing is saved; a question for another track is hidden by the track selector.
+import Mascotte from './Mascotte.astro';
 import { toInlineJson } from '../lib/deck-json';
 import { countLabel } from '../lib/quiz';
 import type { Lesson, Question } from '../lib/schemas';
@@ -21,7 +22,7 @@ const cited = (question: Question) => sources.filter((s) => question.sources.inc
 ---
 
 <section class="quiz">
-  <h2>S'entraîner</h2>
+  <h2 id="entrainement">S'entraîner</h2>
   <p class="meta">
     <span class="nombre">{countLabel(questions.length, false)}</span>. Rien n'est enregistré :
     vous pouvez recommencer autant de fois que vous voulez.
@@ -67,6 +68,7 @@ const cited = (question: Question) => sources.filter((s) => question.sources.inc
             </p>
           </form>
           <div class="feedback" aria-live="polite" hidden>
+            <Mascotte nom="comprime" class="bravo" />
             <p class="verdict" />
             <p>{question.explanation}</p>
             {cited(question).length > 0 && (

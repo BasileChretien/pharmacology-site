@@ -1,6 +1,8 @@
 ---
 // A short check inside a lesson: one question, immediate feedback.
 // In MDX: <Verif question="..." options={['a', 'b']} correct={0} explication="..." />
+import Mascotte from './Mascotte.astro';
+
 interface Props {
   question: string;
   options: string[];
@@ -30,6 +32,7 @@ if (correct < 0 || correct >= options.length) {
     </div>
   </fieldset>
   <div class="feedback" aria-live="polite" hidden>
+    <Mascotte nom="comprime" class="bravo" />
     <p class="verdict"></p>
     <p>{explication}</p>
   </div>
