@@ -363,6 +363,107 @@ export const fr = {
         "Absorption {speed} : le pic par voie orale est de {cmax} mg/L, vers {tmax} h. La vitesse d'absorption change la hauteur et le délai du pic, pas l'aire sous la courbe.",
     },
   },
+  variability: {
+    xAxis: 'Temps après la prise (h)',
+    concentrationAxis: 'Concentration (mg/L)',
+    effectAxis: "Effet (% de l'effet maximal)",
+    controls: {
+      cause: 'Ce qui diffère chez le second patient',
+      level: 'Le second patient',
+      profile: 'Profil du second patient',
+    },
+    options: {
+      cause: {
+        pk: 'Le devenir du médicament (cause pharmacocinétique)',
+        pd: 'La réponse de la cible (cause pharmacodynamique)',
+      },
+      profile: {
+        slow: 'Métaboliseur lent',
+        intermediate: 'Métaboliseur intermédiaire',
+        rapid: 'Métaboliseur rapide',
+        ultrarapid: 'Métaboliseur ultrarapide',
+      },
+    },
+    levels: {
+      pk: ['élimine deux fois moins vite', 'élimine comme le patient de référence', 'élimine deux fois plus vite'],
+      pd: ['est deux fois plus sensible', 'répond comme le patient de référence', 'est deux fois moins sensible'],
+    },
+    readouts: {
+      outCRef: 'Concentration à 12 h, patient de référence',
+      outC: 'Concentration à 12 h, second patient',
+      outERef: 'Effet à 12 h, patient de référence',
+      outE: 'Effet à 12 h, second patient',
+    },
+    legend: {
+      second: 'Trait plein : second patient',
+      reference: 'Tirets : patient de référence',
+      cursor: 'Trait vertical : moment où les deux patients sont comparés',
+    },
+    formula: [
+      'C(t) = \\frac{F \\times D \\times k_a}{V_d \\times (k_a - k_e)} \\left(e^{-k_e t} - e^{-k_a t}\\right)',
+      'E = E_{max} \\times \\frac{C}{CE_{50} + C}',
+    ],
+    formulaNote:
+      "Toutes les valeurs sont fictives. Patient de référence : dose orale unique de 100 mg, F = 1, k_a = 1 par heure, V_d = 50 L, clairance 5 L/h, E_max = 100 %, CE50 = 1 mg/L. Chez le second patient, seule la clairance ou seule la CE50 change. Clairances des profils, par rapport au métaboliseur rapide : lent, 10 fois plus basse ; intermédiaire, 2 fois plus basse ; ultrarapide, 3 fois plus haute. Seul l'ordre de grandeur du métaboliseur lent vient de la leçon.",
+    describe: {
+      pk: [
+        'Les deux patients reçoivent la même dose de {dose} mg. Le second élimine le médicament deux fois moins vite : la cause est pharmacocinétique.',
+        'Les deux patients reçoivent la même dose de {dose} mg et le second élimine le médicament comme le premier.',
+        'Les deux patients reçoivent la même dose de {dose} mg. Le second élimine le médicament deux fois plus vite : la cause est pharmacocinétique.',
+      ],
+      pd: [
+        'Les deux patients reçoivent la même dose de {dose} mg. Le second est deux fois plus sensible au médicament : la cause est pharmacodynamique.',
+        'Les deux patients reçoivent la même dose de {dose} mg et le second y répond comme le premier.',
+        'Les deux patients reçoivent la même dose de {dose} mg. Le second est deux fois moins sensible au médicament : la cause est pharmacodynamique.',
+      ],
+      profile: {
+        slow: 'Même dose de {dose} mg chez un métaboliseur rapide, pris comme référence, et chez un métaboliseur lent, dont la clairance est ici 10 fois plus basse.',
+        intermediate:
+          'Même dose de {dose} mg chez un métaboliseur rapide, pris comme référence, et chez un métaboliseur intermédiaire.',
+        rapid:
+          "Même dose de {dose} mg chez deux métaboliseurs rapides : malgré ce nom, l'enzyme fonctionne normalement.",
+        ultrarapid:
+          'Même dose de {dose} mg chez un métaboliseur rapide, pris comme référence, et chez un métaboliseur ultrarapide, qui élimine beaucoup plus vite.',
+      },
+      concentration: {
+        higher: 'Sa concentration monte plus haut et reste élevée plus longtemps : {at} h après la prise, {c} mg/L, contre {cRef} mg/L.',
+        lower: 'Sa concentration monte moins haut et baisse plus vite : {at} h après la prise, {c} mg/L, contre {cRef} mg/L.',
+        same: 'Les deux courbes de concentration sont les mêmes : {at} h après la prise, {c} mg/L.',
+      },
+      effect: {
+        higher: "L'effet est alors plus fort : {e} % de l'effet maximal, contre {eRef} %.",
+        lower: "L'effet est alors plus faible : {e} % de l'effet maximal, contre {eRef} %.",
+        same: "L'effet est alors le même : {e} % de l'effet maximal.",
+      },
+    },
+  },
+  creatinine: {
+    xAxis: 'Âge (années)',
+    yAxis: 'Clairance de la créatinine estimée (mL/min)',
+    units: { years: 'ans', kg: 'kg', creatinine: 'µmol/L', clearance: 'mL/min' },
+    sexes: { male: 'Homme', female: 'Femme' },
+    controls: {
+      sex: 'Sexe',
+      age: 'Âge',
+      weight: 'Poids',
+      creatinine: 'Créatininémie',
+    },
+    options: {
+      sex: { male: 'Homme', female: 'Femme' },
+    },
+    readouts: {
+      outClearance: 'Clairance de la créatinine estimée',
+    },
+    legend: {
+      line: "Trait plein : l'estimation selon l'âge, à poids et créatininémie égaux",
+      mark: 'Point : le patient fictif',
+    },
+    formula: ['CL_{cr} = K \\times \\frac{(140 - \\text{âge}) \\times \\text{poids}}{\\text{créatininémie}}'],
+    formulaNote:
+      "Formule de Cockcroft et Gault. Clairance en mL/min, âge en années, poids en kg, créatininémie en µmol/L. K = 1,23 pour l'homme. Pour la femme, la source de la leçon donne 1,04 et 1,05 : le schéma utilise 1,04. Patient fictif : ce schéma ne sert pas à adapter un traitement.",
+    describe:
+      "{sex} de {age} ans, {weight} kg, créatininémie {creatinine} µmol/L, K = {k} : la clairance de la créatinine est estimée à {clearance} mL/min. À poids et créatininémie égaux, l'estimation baisse quand l'âge augmente.",
+  },
   explorer: {
     choose: 'Choisir',
     drugOff: 'Sans médicament',
