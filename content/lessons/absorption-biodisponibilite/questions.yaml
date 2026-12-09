@@ -6,11 +6,11 @@ questions:
     tracks: [all]
     stem: "Quelle proposition définit la biodisponibilité d'un médicament ?"
     options:
-      - { text: "La part de la dose qui arrive intacte dans la circulation générale, et la vitesse de cette arrivée", correct: true }
+      - { text: "La part de la dose qui arrive sous forme inchangée dans la circulation générale, et la vitesse de cette arrivée", correct: true }
       - { text: "Le volume de plasma totalement épuré du médicament par unité de temps" }
       - { text: "La fraction du médicament liée aux protéines plasmatiques" }
       - { text: "Le temps nécessaire pour que la concentration plasmatique diminue de moitié" }
-    explanation: "La biodisponibilité associe une quantité (la fraction F) et une vitesse. Les autres propositions définissent la clairance, la fixation protéique et la demi-vie."
+    explanation: "La biodisponibilité associe une quantité (la fraction F) et une vitesse (Cmax, Tmax). Les autres propositions définissent la clairance, la fixation protéique et la demi-vie."
     sources: [cnpm-etapes, cnpm-parametres]
 
   - id: q-etapes
@@ -28,7 +28,7 @@ questions:
   - id: q-diffusion
     type: qrm
     tracks: [all]
-    stem: "Quelles propositions décrivent la diffusion passive à travers la membrane digestive ?"
+    stem: "Quelles propositions décrivent la diffusion passive à travers la barrière digestive ?"
     options:
       - { text: "Elle concerne la forme non ionisée et liposoluble", correct: true }
       - { text: "Elle suit le gradient de concentration et ne consomme pas d'énergie", correct: true }
@@ -48,16 +48,39 @@ questions:
     explanation: "Un acide faible est essentiellement non ionisé en milieu acide, et seule la forme non ionisée traverse la membrane."
     sources: [cnpm-etapes]
 
+  - id: q-pgp
+    type: qru
+    tracks: [all]
+    stem: "La glycoprotéine P limite l'absorption intestinale d'un médicament fictif. Un traitement associé inhibe ce transporteur. Que devient l'absorption du médicament ?"
+    options:
+      - { text: "Elle augmente", correct: true }
+      - { text: "Elle diminue" }
+      - { text: "Elle ne change pas, car la diffusion passive n'est pas saturable" }
+    explanation: "La glycoprotéine P est un transporteur d'efflux : elle fait sortir le médicament des cellules et limite son absorption. Inhiber un transporteur d'efflux augmente donc l'absorption."
+    sources: [cnpm-etapes, cnpm-variabilite-pk]
+
+  - id: q-prodrogue
+    type: qru
+    tracks: [all]
+    stem: "Un médicament fictif est une prodrogue, transformée lors du premier passage hépatique. Que produit pour lui cette transformation ?"
+    options:
+      - { text: "La forme active du médicament", correct: true }
+      - { text: "Une perte de médicament actif, comme pour les autres médicaments" }
+      - { text: "Rien : une prodrogue atteint la circulation générale sous forme inchangée pour agir" }
+    explanation: "Une prodrogue est inactive et c'est son métabolite qui est actif. Quand la transformation a lieu lors du premier passage, celui-ci fait apparaître la forme active : il n'est pas toujours une perte."
+    sources: [cnpm-etapes]
+
   - id: q-epp
     type: qrm
     tracks: [all]
-    stem: "Quelles voies d'administration évitent complètement l'effet de premier passage hépatique ?"
+    stem: "Par quelles voies un médicament atteint-il la circulation générale sans effet de premier passage hépatique ?"
     options:
       - { text: "Intraveineuse", correct: true }
       - { text: "Sublinguale", correct: true }
-      - { text: "Orale" }
+      - { text: "Orale, sous forme gastrorésistante" }
       - { text: "Transdermique", correct: true }
-    explanation: "Par voie orale, le médicament gagne le foie par le système porte avant la circulation générale. Les voies intraveineuse, sublinguale et transdermique évitent ce passage. La voie rectale ne l'évite qu'en partie."
+      - { text: "Orale, sous forme à libération prolongée" }
+    explanation: "Par voie orale, quelle que soit la forme, le médicament traverse la barrière digestive puis gagne le foie par le système porte avant la circulation générale. Les voies intraveineuse, sublinguale et transdermique évitent ce passage. La voie rectale ne l'évite qu'en partie."
     sources: [cnpm-etapes, cnpm-voies]
 
   - id: q-f-calcul
@@ -76,6 +99,17 @@ questions:
     explanation: "Dose orale = dose intraveineuse / F = 20 / 0,4 = 50 mg."
     sources: [cnpm-parametres]
 
+  - id: q-relais-f-elevee
+    type: qru
+    tracks: [all]
+    stem: "La biodisponibilité orale d'un médicament fictif est proche de 100 %. On remplace la voie intraveineuse par la voie orale. Quelle dose orale donne la même exposition ?"
+    options:
+      - { text: "Une dose proche de la dose intraveineuse", correct: true }
+      - { text: "Le double de la dose intraveineuse" }
+      - { text: "La moitié de la dose intraveineuse" }
+    explanation: "Dose orale = dose intraveineuse / F. Quand F est proche de 1, la dose orale est proche de la dose intraveineuse. Le double correspondrait à une biodisponibilité de 50 %."
+    sources: [cnpm-parametres]
+
   - id: q-tmax
     type: qru
     tracks: [all]
@@ -86,6 +120,40 @@ questions:
       - { text: "L'élimination n'a pas encore commencé" }
     explanation: "Les concentrations montent tant que l'absorption l'emporte sur l'élimination. Au pic, les deux vitesses sont égales ; ensuite l'élimination l'emporte."
     sources: [cnpm-parametres]
+
+  - id: q-deux-formes
+    type: qru
+    tracks: [all]
+    stem: "Deux formes orales d'un même médicament fictif, données à la même dose, ont la même aire sous la courbe. Le pic est atteint en 1 heure avec la forme A et en 4 heures avec la forme B. Que peut-on en conclure ?"
+    options:
+      - { text: "La même quantité arrive dans le sang, mais plus vite avec la forme A", correct: true }
+      - { text: "La forme A apporte plus de médicament dans le sang que la forme B" }
+      - { text: "La fraction F de la forme B est plus faible" }
+    explanation: "L'aire sous la courbe représente l'exposition, donc la quantité qui atteint le sang : elle est la même. Le délai du pic (Tmax) renseigne sur la vitesse : elle est plus grande avec la forme A."
+    sources: [cnpm-parametres]
+
+  - id: q-variabilite
+    type: qrm
+    tracks: [all]
+    stem: "Quels facteurs peuvent modifier l'absorption d'un médicament pris par voie orale ?"
+    options:
+      - { text: "La vitesse de la vidange gastrique", correct: true }
+      - { text: "Un repas riche en graisses", correct: true }
+      - { text: "Des vomissements", correct: true }
+      - { text: "La vitesse d'injection" }
+    explanation: "Le pH de l'estomac, la vidange gastrique, les mouvements de l'intestin, l'alimentation et les vomissements font varier l'absorption orale. La vitesse d'injection ne concerne que la voie intraveineuse."
+    sources: [cnpm-etapes, cnpm-variabilite-pk]
+
+  - id: q-cirrhose
+    type: qru
+    tracks: [all]
+    stem: "Un patient atteint de cirrhose prend par voie orale un médicament soumis à un fort effet de premier passage hépatique. Par rapport à un patient dont le foie est sain, à quoi faut-il s'attendre ?"
+    options:
+      - { text: "À une biodisponibilité plus élevée", correct: true }
+      - { text: "À une biodisponibilité plus faible" }
+      - { text: "À une biodisponibilité identique, car elle ne dépend que de la résorption" }
+    explanation: "Dans l'insuffisance hépatique, surtout en cas de cirrhose, une partie du sang venu de l'intestin contourne le foie. L'effet de premier passage diminue et la biodisponibilité augmente."
+    sources: [cnpm-variabilite-pk]
 
   - id: q-pamplemousse
     type: calcul
@@ -98,7 +166,7 @@ questions:
   - id: q-interactions
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Un inhibiteur enzymatique est associé à deux médicaments. Pour lequel le risque de surdosage par augmentation de la biodisponibilité est-il le plus grand ?"
+    stem: "Deux médicaments sont transformés par la même enzyme lors du premier passage. On leur associe un inhibiteur de cette enzyme. Pour lequel le risque de surdosage par augmentation de la biodisponibilité est-il le plus grand ?"
     options:
       - { text: "Celui dont la biodisponibilité orale est de 15 %", correct: true }
       - { text: "Celui dont la biodisponibilité orale est de 90 %" }
@@ -111,11 +179,20 @@ questions:
     tracks: [pharmacie]
     stem: "Sur quels paramètres porte la comparaison de deux formes pour établir leur bioéquivalence ?"
     options:
-      - { text: "La fraction F", correct: true }
+      - { text: "La fraction absorbée (F)", correct: true }
       - { text: "La concentration maximale (Cmax)", correct: true }
       - { text: "Le délai du pic (Tmax)", correct: true }
       - { text: "Le volume de distribution" }
-    explanation: "La biodisponibilité relative compare F, Cmax et Tmax de deux formes données par la même voie. Des paramètres comparables définissent la bioéquivalence."
+      - { text: "La demi-vie d'élimination" }
+    explanation: "La biodisponibilité relative compare F, Cmax et Tmax de deux formes données par la même voie. Des paramètres comparables, avec un écart maximal admis de 20 % sur chacun, définissent la bioéquivalence."
+    sources: [cnpm-parametres]
+
+  - id: q-f-relative
+    type: calcul
+    tracks: [pharmacie]
+    stem: "Un comprimé fictif et un sirop de référence sont donnés par voie orale, à la même dose. L'aire sous la courbe est de 45 mg·h/L avec le comprimé et de 50 mg·h/L avec le sirop. Quelle est la fraction absorbée relative du comprimé, en pourcentage ?"
+    answer: "90"
+    explanation: "À doses égales, la fraction absorbée relative = ASC de la forme étudiée / ASC de la forme de référence = 45 / 50 = 0,9, soit 90 %. L'écart de 10 % est inférieur aux 20 % admis ; il reste à comparer les Cmax et les Tmax."
     sources: [cnpm-parametres]
 
   - id: q-forme
@@ -129,13 +206,67 @@ questions:
     explanation: "La vitesse de résorption tient à la façon dont le médicament est fabriqué. Une gélule ouverte n'est plus la forme prévue, et l'exposition du patient au médicament peut être très différente, par exemple avec un pic de concentration plus élevé et plus précoce."
     sources: [cnpm-voies, cnpm-etapes]
 
+  - id: q-gastroresistant-ecrase
+    type: qru
+    tracks: [infirmier]
+    stem: "Un comprimé gastrorésistant est écrasé avant d'être donné. Quel est le risque propre à cette forme ?"
+    options:
+      - { text: "Le principe actif n'est plus protégé et l'acidité de l'estomac peut le détruire", correct: true }
+      - { text: "La libération devient prolongée" }
+      - { text: "Le médicament échappe à l'effet de premier passage hépatique" }
+    explanation: "L'enrobage gastrorésistant protège un principe actif détruit en milieu acide et déplace sa libération vers l'intestin. Écrasé, le comprimé n'assure plus cette protection."
+    sources: [cnpm-etapes]
+
+  - id: q-nouveau-ne
+    type: qru
+    tracks: [maieutique]
+    stem: "Chez le nouveau-né, quelle proposition sur l'absorption d'un médicament donné par la bouche est exacte ?"
+    options:
+      - { text: "La vidange gastrique est plus lente", correct: true }
+      - { text: "L'estomac est plus acide" }
+      - { text: "La résorption intestinale est plus rapide" }
+    explanation: "Chez le nouveau-né, l'estomac est moins acide (hypochlorhydrie), il se vide plus lentement et la résorption intestinale est plus lente. La voie rectale est peu influencée par l'âge."
+    sources: [cnpm-variabilite-pk]
+
   - id: q-voie-locale
     type: qru
     tracks: [odontologie, reeducation]
-    stem: "Un médicament est appliqué localement. Quelle proposition est exacte ?"
+    stem: "Un patient qui applique un médicament localement décrit un effet inattendu, à distance du site d'application. Quelle lecture est exacte ?"
     options:
-      - { text: "Il ne peut pas avoir d'effet à distance" }
-      - { text: "Une partie du médicament peut rejoindre le sang et agir ailleurs", correct: true }
-      - { text: "Sa biodisponibilité est de 100 %" }
-    explanation: "La voie locale apporte le médicament là où l'on veut qu'il agisse, mais elle n'empêche pas qu'une partie rejoigne le sang."
+      - { text: "Le traitement local ne peut pas être en cause, puisqu'il agit sur place" }
+      - { text: "Le traitement local peut être en cause : un passage du médicament dans le sang est toujours possible", correct: true }
+      - { text: "Le traitement local ne peut être en cause que s'il est appliqué sur une muqueuse, pas sur la peau" }
+    explanation: "La voie locale apporte le médicament là où l'on veut qu'il agisse et limite les effets à distance, mais un passage dans le sang reste toujours possible, à travers une muqueuse comme à travers la peau."
     sources: [cnpm-etapes, cnpm-voies]
+
+  - id: q-pka-definition
+    type: qru
+    tracks: [all]
+    stem: "Le pH du milieu est égal au pKa d'un médicament. Quelle part de ses molécules est ionisée ?"
+    options:
+      - { text: "La moitié", correct: true }
+      - { text: "Un dixième" }
+      - { text: "Les neuf dixièmes" }
+      - { text: "Un centième" }
+    explanation: "Le pKa est le pH auquel les formes ionisée et non ionisée sont à parts égales."
+    sources: [openstax-tampons]
+
+  - id: q-pka-calcul
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Un médicament fictif est un acide faible de pKa 5. Dans un milieu de pH 3, combien y a-t-il de molécules non ionisées (HA) pour une molécule ionisée (A⁻) ?"
+    answer: "100"
+    explanation: "pH − pKa = 3 − 5 = −2, donc [A⁻] / [HA] = 10⁻² = 1 / 100 : il y a 100 molécules non ionisées pour une ionisée."
+    sources: [openstax-tampons]
+
+  - id: q-pka-base
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un médicament fictif est une base faible de pKa 8. Dans quel milieu sa forme non ionisée est-elle la plus abondante ?"
+    options:
+      - { text: "Un milieu de pH 9", correct: true }
+      - { text: "Un milieu de pH 2" }
+      - { text: "Un milieu de pH 5" }
+      - { text: "Un milieu de pH 7" }
+    explanation: "Une base faible est surtout non ionisée quand le pH est plus haut que son pKa. Parmi ces milieux, seul celui de pH 9 est au-dessus de 8."
+    sources: [openstax-tampons]
