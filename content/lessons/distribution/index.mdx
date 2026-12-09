@@ -88,6 +88,12 @@ concentration du médicament. La quantité de protéines disponibles varie elle-
 du patient, par exemple quand l'albumine est basse (hypoalbuminémie)
 [[1]](#source-cnpm-etapes).
 
+<Partition
+  mode="binding"
+  title="Un médicament fictif dans le plasma : forme liée et forme libre"
+  task="Augmentez la liaison aux protéines et regardez ce que devient la forme libre."
+/>
+
 <Verif
   question="La concentration plasmatique totale d'un médicament fictif est de 10 mg/L. Il est lié à 90 % aux protéines. Quelle est sa concentration libre ?"
   options={['1 mg/L', '9 mg/L', '10 mg/L']}
@@ -157,6 +163,48 @@ En résumé, ces caractères jouent seuls ou ensemble [[1]](#source-cnpm-etapes)
 | Molécule | liposoluble |
 | Transporteurs | transporteur d'influx |
 
+Le schéma reprend ces quatre facteurs, un à la fois [[1]](#source-cnpm-etapes). Les dessins
+sont simplifiés ; les gélules représentent le médicament.
+
+<Explorer
+  title="Quatre facteurs qui limitent le passage dans les tissus"
+  task="Choisissez un facteur, puis comparez les deux cas dans le dessin."
+  items={[
+    {
+      label: "Liaison aux protéines des tissus",
+      scene: "tissue-binding",
+      states: ["Faible affinité", "Forte affinité"],
+      text: "Un tissu retient d'autant plus un médicament qu'il a d'affinité pour lui.",
+      off: "Faible affinité pour le tissu : il retient peu le médicament.",
+      on: "Forte affinité pour le tissu : il retient le médicament. Exemple de la source : le cerveau, riche en lipides, retient les molécules liposolubles.",
+    },
+    {
+      label: "Propriétés de la molécule",
+      scene: "solubility",
+      states: ["Molécule liposoluble", "Molécule hydrophile"],
+      text: "La masse, la liposolubilité et l'ionisation comptent. Les membranes des cellules sont faites de lipides.",
+      off: "Une molécule liposoluble traverse la membrane par diffusion.",
+      on: "Une molécule hydrophile ne traverse pas ainsi : il lui faut un transporteur spécifique (forme ovale), et elle ne passe que si son affinité pour lui est forte.",
+    },
+    {
+      label: "Débit sanguin de l'organe",
+      scene: "blood-flow",
+      states: ["Organe bien irrigué", "Organe peu irrigué"],
+      text: "Plus un organe est irrigué, plus le médicament y arrive vite.",
+      off: "Organes bien irrigués : le foie, les reins, le cœur, les poumons et le cerveau.",
+      on: "Organes peu irrigués : l'os, la peau et les graisses.",
+    },
+    {
+      label: "Transporteurs",
+      scene: "influx-efflux",
+      states: ["Transporteur d'influx", "Transporteur d'efflux"],
+      text: "Certains transporteurs font entrer le médicament dans les cellules, d'autres le font sortir.",
+      off: "Influx : le médicament entre dans la cellule et peut se concentrer dans un organe, comme le foie ou le rein.",
+      on: "Efflux : le médicament est rejeté hors de la cellule. La glycoprotéine P limite ainsi l'entrée de nombreux médicaments dans le cerveau.",
+    },
+  ]}
+/>
+
 <Verif
   question="Juste après une injection intraveineuse, dans lequel de ces tissus un médicament arrive-t-il le plus vite ?"
   options={['Les graisses', 'Le rein', "L'os"]}
@@ -202,6 +250,14 @@ concentration initiale, notée C0. Celle-ci s'obtient en prolongeant la courbe d
 concentrations jusqu'au moment de l'injection
 [[2]](#source-cnpm-parametres) [[3]](#source-sp-vd).
 
+Le schéma applique ce calcul à un médicament fictif, dans un modèle simplifié.
+
+<Partition
+  mode="volume"
+  title="Même dose, fixation différente dans les tissus : ce que devient le volume de distribution"
+  task="Augmentez la part fixée dans les tissus. Puis changez la dose : qu'est-ce qui change, qu'est-ce qui ne change pas ?"
+/>
+
 <Verif
   question="On injecte 240 mg d'un médicament fictif par voie intraveineuse. La concentration plasmatique initiale est de 2 mg/L. Que peut-on dire de sa distribution ?"
   options={['Volume de 120 L : il diffuse largement dans les tissus', 'Volume de 120 L : il reste dans le plasma', 'Volume de 480 L : il diffuse largement dans les tissus']}
@@ -232,6 +288,11 @@ lentement, un compartiment périphérique formé des autres tissus. La courbe de
 montre alors deux temps : une phase de distribution, où la concentration plasmatique baisse
 surtout parce que le médicament quitte le plasma pour les tissus, puis une phase
 d'élimination, où elle baisse parce qu'il quitte l'organisme [[3]](#source-sp-vd).
+
+<Decline
+  title="Concentration plasmatique d'un médicament fictif après une injection intraveineuse"
+  task="Comparez les deux modèles, puis déplacez le moment observé le long de la courbe."
+/>
 
 ## Quand le volume de distribution change
 
@@ -288,6 +349,16 @@ une liaison nulle pour le paracétamol [[1]](#source-cnpm-etapes).
 d'ictère nucléaire en cas de déplacement par un médicament très lié
 [[7]](#source-cnpm-variabilites).
 
+<Explorer
+  variant="scale"
+  title="Trois volumes de distribution, du plus petit au plus grand"
+  items={[
+    { tick: "0,25 L/kg", label: "Gentamicine", text: "Environ 17 L pour 70 kg." },
+    { tick: "7 L/kg", label: "Digoxine", text: "Environ 500 L pour 70 kg." },
+    { tick: "100 L/kg", label: "Chloroquine", text: "Des milliers de litres pour 70 kg." },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="medecine, pharmacie, infirmier" titre="Dosage plasmatique · concentration totale ou libre">
@@ -303,6 +374,12 @@ précaution, surtout pour un médicament fortement lié
 médicament très lié peuvent même être plus faibles que chez un sujet sain
 [[1]](#source-cnpm-etapes).
 
+<Partition
+  mode="binding"
+  title="Ce qu'un dosage mesure : la concentration totale d'un médicament fictif, liée et libre"
+  task="Augmentez la liaison aux protéines sans changer la concentration totale : que devient la forme libre ?"
+/>
+
 </Bloc>
 
 <Bloc filieres="infirmier" titre="Sciences infirmières · quel poids pour calculer une dose">
@@ -312,6 +389,15 @@ poids idéal du patient [[2]](#source-cnpm-parametres). L'écart peut être gran
 fictif : pour 5 mg/kg chez un patient de 110 kg dont le poids idéal est de 70 kg, on obtient
 5 × 110 = 550 mg avec le poids total et 5 × 70 = 350 mg avec le poids idéal. Avant un calcul
 de dose par kilogramme, il faut donc savoir quel poids la prescription demande d'utiliser.
+
+<Explorer
+  variant="scale"
+  title="Exemple fictif : la même prescription de 5 mg/kg, selon le poids utilisé"
+  items={[
+    { tick: "350 mg", label: "Avec le poids idéal, 70 kg", text: "5 × 70 = 350 mg." },
+    { tick: "550 mg", label: "Avec le poids total, 110 kg", text: "5 × 110 = 550 mg." },
+  ]}
+/>
 
 </Bloc>
 
@@ -333,6 +419,29 @@ d'ictère nucléaire en cas de déplacement par un médicament très lié. La pr
 période néonatale avec les médicaments fortement liés à l'albumine
 [[7]](#source-cnpm-variabilites).
 
+<Explorer
+  title="Un médicament hydrophile pendant la grossesse"
+  task="Choisissez une grandeur, puis comparez avant et pendant la grossesse."
+  items={[
+    {
+      label: "Volume de distribution",
+      scene: "level-higher",
+      states: ["Avant la grossesse", "Pendant la grossesse"],
+      text: "La barre représente le volume de distribution d'un médicament hydrophile ; le cadre en tirets rappelle la référence. Les hauteurs sont arbitraires.",
+      off: "Avant la grossesse : la référence.",
+      on: "Pendant la grossesse : le volume de distribution des médicaments hydrophiles augmente.",
+    },
+    {
+      label: "Concentration plasmatique",
+      scene: "level-lower",
+      states: ["Avant la grossesse", "Pendant la grossesse"],
+      text: "La barre représente la concentration plasmatique d'un médicament ; le cadre en tirets rappelle la référence. Les hauteurs sont arbitraires.",
+      off: "Avant la grossesse : la référence.",
+      on: "Pendant la grossesse : la concentration plasmatique des médicaments baisse par dilution.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="odontologie" titre="Odontologie · l'anesthésique local, un cas d'ionisation">
@@ -347,6 +456,21 @@ De même, une molécule fortement liée aux lipoprotéines des membranes nerveus
 prolongé, et l'ajout d'un vasoconstricteur (adrénaline) prolonge l'effet en réduisant la
 distribution de l'anesthésique dans le reste de l'organisme
 [[8]](#source-cnpm-anesth-locaux).
+
+<Explorer
+  title="Un vasoconstricteur ajouté à l'anesthésique local"
+  task="Ajoutez l'adrénaline."
+  items={[
+    {
+      label: "Un vaisseau, au site d'injection",
+      scene: "vessel-mid-narrow",
+      states: ["Sans adrénaline", "Avec l'adrénaline"],
+      text: "Un vaisseau vu en coupe, dans sa longueur.",
+      off: "Sans vasoconstricteur.",
+      on: "Avec un vasoconstricteur (adrénaline) : l'effet est prolongé, parce que l'anesthésique se distribue moins dans le reste de l'organisme.",
+    },
+  ]}
+/>
 
 </Bloc>
 

@@ -29,6 +29,8 @@ Static site built with Astro 7. Site text is in French; code, comments and docs 
   are tested in `tests/social-sql.test.ts`. Setup: `docs/supabase-setup.md`. In development,
   `/defis/?demo` runs the page on a pretend server.
 - `sources/`: official texts as PDF, with text extracts in `sources/text/`.
+- `src/i18n/fr.ts`: every word the interactive diagrams show that does not belong to one lesson.
+- `docs/diagrams.md`: how the interactive diagrams are built and how to add one.
 - `docs/PLAN.md`: goals, build order, open points. Read it before planning new work.
 - `docs/features.yaml`: the feature map; `npm run features` draws its picture.
 
@@ -44,6 +46,11 @@ Static site built with Astro 7. Site text is in French; code, comments and docs 
 - Do not copy from pharmacomedicale.org, the Collège textbook, Vidal or the CRAT (cite and
   link only). HAS and public medicines database content needs attribution.
 - Calculators are teaching tools: fictitious cases, visible formula, no dose recommendation.
+- Interactive diagrams hold no wording: a component or `src/lib` module of a diagram takes every
+  label, unit, description and formula from `src/i18n` or from props written in the lesson, and
+  formats numbers with the locale of `src/i18n`. `tests/i18n.test.ts` checks it.
+- A diagram states only what its lesson's cited sources support, with the same hedges, and is
+  never redrawn from a figure of a source. Its text alternative changes with its state.
 - New ids in `curriculum.yaml` follow the scheme in `collectIds`: `framework:n` for items,
   `framework:sdd-n` for situations de départ.
 - Astro 7 defaults to the Sätteri Markdown processor, which does not render KaTeX. Keep the

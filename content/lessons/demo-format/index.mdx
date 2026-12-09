@@ -62,6 +62,42 @@ Ici viendrait ce qui concerne ces filières.
 
 </Bloc>
 
+## Schémas interactifs
+
+Chaque section d'une leçon reçoit un schéma que l'étudiant manipule. Il s'écrit en une balise ;
+son titre, sa consigne et les textes de ses dessins sont écrits ici, dans la leçon. Un schéma
+à dessins, avec un interrupteur entre deux états :
+
+<Explorer
+  title="Exemple : une cible et un médicament"
+  task="Choisissez une cible, puis ajoutez le médicament."
+  items={[
+    {
+      label: "Récepteur",
+      scene: "receptor",
+      text: "Ce texte décrit le dessin et reste visible sans JavaScript.",
+      off: "Phrase affichée pour le premier état.",
+      on: "Phrase affichée pour le second état.",
+    },
+    {
+      label: "Enzyme",
+      scene: "enzyme",
+      text: "Un second élément, avec son propre dessin.",
+      off: "Phrase affichée pour le premier état.",
+      on: "Phrase affichée pour le second état.",
+    },
+  ]}
+/>
+
+Un schéma calculé, avec des curseurs, sur un médicament fictif :
+
+<HalfLife
+  title="Exemple : ce qui reste d'un médicament fictif au fil du temps"
+  task="La consigne dit à l'étudiant quoi faire et quoi regarder."
+/>
+
+La liste des schémas disponibles est dans `docs/diagrams.md`.
+
 ## Fichiers d'une leçon
 
 - `index.mdx` : l'en-tête (programme, relecture, sources) et le texte ;

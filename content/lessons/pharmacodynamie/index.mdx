@@ -89,6 +89,56 @@ On range les cibles en cinq grandes catégories [[1]](#source-cnpm-cibles).
 | Transporteur | Il le bloque, dans ces exemples | Digitaliques (pompe Na+/K+ ATPase), oméprazole (pompe à protons), furosémide (cotransporteur Na+/K+/Cl-), fluoxétine (recapture de la sérotonine) |
 | Récepteur qui règle la transcription de l'ADN, ou récepteur nucléaire | Il modifie la synthèse de protéines | Glucocorticoïdes, estradiol, progestérone, testostérone, hormones thyroïdiennes, vitamine D |
 
+Le schéma reprend ces cinq catégories, une à la fois [[1]](#source-cnpm-cibles). Les dessins
+sont simplifiés : ils montrent un seul cas par cible.
+
+<Explorer
+  title="Cinq catégories de cibles : que fait le médicament ?"
+  task="Choisissez une cible, puis ajoutez le médicament dans le dessin."
+  items={[
+    {
+      label: "Récepteur",
+      scene: "receptor",
+      text: "Le médicament se lie au récepteur, qui transmet ou non un signal à la cellule.",
+      off: "Sans médicament : le récepteur est libre.",
+      on: "Avec médicament : il est lié au récepteur. Le dessin montre le cas d'un agoniste : le récepteur transmet un signal à la cellule (chevrons).",
+      more: "Exemples cités par la source : récepteurs de l'adrénaline, de la dopamine, de la morphine ; récepteurs muscariniques de l'acétylcholine.",
+    },
+    {
+      label: "Canal ionique",
+      scene: "channel",
+      text: "Le médicament ouvre ou bloque le passage d'un ion.",
+      off: "Sans médicament : dans ce dessin, le canal laisse passer les ions (points).",
+      on: "Avec médicament : le dessin montre le cas d'un canal bloqué. Les ions ne passent plus.",
+      more: "Exemples cités par la source : anesthésiques locaux (canal sodique), antagonistes calciques (canal calcique de type L).",
+    },
+    {
+      label: "Enzyme",
+      scene: "enzyme",
+      text: "Le plus souvent, le médicament inhibe l'enzyme.",
+      off: "Sans médicament : l'enzyme fait sa réaction. Dans ce dessin, elle transforme une molécule (carré) en produits.",
+      on: "Avec médicament : l'enzyme est inhibée. La réaction ne se fait plus.",
+      more: "Exemples cités par la source : aspirine (cyclooxygénase), statines (HMG-CoA réductase), inhibiteurs de l'enzyme de conversion.",
+    },
+    {
+      label: "Transporteur",
+      scene: "transporter",
+      text: "Dans les exemples cités, le médicament bloque le transporteur.",
+      off: "Sans médicament : le transporteur fait passer une substance (points) à travers la membrane.",
+      on: "Avec médicament : le transporteur est bloqué. La substance ne passe plus.",
+      more: "Exemples cités par la source : digitaliques (Na+/K+ ATPase), oméprazole (pompe à protons), furosémide, fluoxétine (recapture de la sérotonine).",
+    },
+    {
+      label: "Récepteur qui règle la transcription",
+      scene: "nuclear",
+      text: "Le médicament modifie la synthèse de protéines.",
+      off: "Sans médicament : le récepteur, situé dans la cellule, est libre.",
+      on: "Avec médicament : il a traversé la membrane et s'est lié à son récepteur dans la cellule. Le récepteur module la transcription de l'ADN. Dans ce dessin, de nouvelles protéines apparaissent (losanges).",
+      more: "Exemples cités par la source : glucocorticoïdes, estradiol, progestérone, testostérone, hormones thyroïdiennes, vitamine D.",
+    },
+  ]}
+/>
+
 Quelques mots à définir [[1]](#source-cnpm-cibles) :
 
 - les récepteurs cités en exemple sont **couplés à une protéine G** : une fois activés, ils
@@ -104,6 +154,17 @@ récepteur, quelques minutes pour un récepteur-enzyme, quelques heures quand la
 de l'ADN est en jeu [[1]](#source-cnpm-cibles). Ce n'est pas le délai observé chez le
 patient : le médicament doit d'abord atteindre son site d'action, en quantité suffisante
 [[3]](#source-cnpm-dose-effet).
+
+<Explorer
+  variant="scale"
+  title="Délai de la réponse selon la cible, du plus court au plus long"
+  items={[
+    { tick: "Millisecondes", label: "Canal ionique", text: "Le délai est de l'ordre de la milliseconde." },
+    { tick: "Secondes", label: "Récepteur", text: "Le délai est de quelques secondes." },
+    { tick: "Minutes", label: "Récepteur-enzyme", text: "Le délai est de quelques minutes." },
+    { tick: "Heures", label: "Transcription de l'ADN", text: "Le délai est de quelques heures." },
+  ]}
+/>
 
 <Verif
   question="Deux médicaments atteignent leur cible au même moment. L'un bloque un canal ionique, l'autre agit sur la transcription de l'ADN. Lequel a l'effet le plus rapide ?"
@@ -153,6 +214,14 @@ avec $C$. L'exposant $\gamma$ (gamma) est le **coefficient de Hill** : le nombre
 la pente. Quand $\gamma = 1$, la formule se simplifie : $E = E_{max} \times C / (CE_{50} + C)$
 [[3]](#source-cnpm-dose-effet).
 
+Le schéma applique cette formule à un médicament fictif.
+
+<EffectCurve
+  mode="shape"
+  title="Courbe concentration-effet d'un médicament fictif"
+  task="Déplacez un curseur à la fois et regardez ce qui change : le plateau, la position de la courbe ou sa pente."
+/>
+
 <Verif
   question="Un médicament fictif a un effet maximal de 100 % et une concentration efficace 50 de 2 mg/L. Le coefficient de Hill vaut 1. Quel effet attendre à 6 mg/L ?"
   options={["50 %", "75 %", "100 %"]}
@@ -166,6 +235,11 @@ Après une dose unique, la concentration monte, passe par un maximum puis redesc
 fait de même : une même dose donne des effets d'intensité différente selon le moment. Il est
 alors impossible de parler de relation dose-effet, sauf à relier la dose au seul effet maximal
 observé. Il vaut mieux raisonner sur la concentration [[3]](#source-cnpm-dose-effet).
+
+<TimeCourse
+  title="Après une dose unique d'un médicament fictif : la concentration et l'effet au fil du temps"
+  task="Déplacez le moment observé, puis changez la dose."
+/>
 
 Après des administrations répétées, les concentrations varient autour d'une valeur stable :
 c'est l'**état d'équilibre**. La concentration à l'équilibre est alors directement liée à la
@@ -218,6 +292,12 @@ L'affinité et l'activité intrinsèque sont indépendantes
 - deux agonistes de même affinité mais d'activité intrinsèque différente ont la même
   $CE_{50}$. Le plateau de l'un est plus bas.
 
+<EffectCurve
+  mode="agonist"
+  title="Un médicament fictif B comparé à un agoniste entier A, sur le même récepteur"
+  task="Baissez l'activité intrinsèque de B jusqu'à 0, puis changez sa CE50."
+/>
+
 Un agoniste entier peut atteindre l'effet maximal sans occuper tous les récepteurs, parce que
 le signal est amplifié dans la cellule [[4]](#source-sp-pharmacodynamics). Ceux dont il n'a
 pas besoin, et que l'on pourrait détruire sans perdre l'effet maximal, sont les **récepteurs
@@ -239,6 +319,14 @@ allostérique). Augmenter la concentration de l'agoniste ne suffit plus : il res
 récepteurs disponibles, et l'effet maximal de l'agoniste baisse. S'il existe des récepteurs
 de réserve, la courbe glisse d'abord vers la droite, et le plateau ne baisse que lorsque la
 réserve est épuisée [[2]](#source-cnpm-concentration-effet).
+
+Le schéma montre les deux premiers cas sur un agoniste fictif.
+
+<EffectCurve
+  mode="antagonist"
+  title="Courbe d'un agoniste fictif, seul puis en présence d'un antagoniste"
+  task="Choisissez un type d'antagoniste, puis déplacez le curseur."
+/>
 
 **L'antagoniste physiologique, ou fonctionnel.** Il ne touche pas au récepteur de l'agoniste.
 Il s'oppose à son effet en agissant sur un autre récepteur ou un autre système. La courbe est
@@ -270,6 +358,29 @@ l'exposition prolongée à un antagoniste le fait en général augmenter
   stimulés sans aucun blocage, et la maladie traitée risque de s'aggraver. L'arrêt se fait
   donc par diminution progressive des doses [[6]](#source-cnpm-beta-bloquants).
 
+<Explorer
+  title="Exposition prolongée : le nombre de récepteurs change"
+  task="Choisissez un cas, puis prolongez l'exposition."
+  items={[
+    {
+      label: "À un agoniste",
+      scene: "receptors-down",
+      states: ["Au début", "Après une exposition prolongée"],
+      text: "La bande est la membrane de la cellule ; chaque forme en U, un récepteur. Les nombres sont arbitraires.",
+      off: "Au début du traitement.",
+      on: "Après une exposition prolongée à un agoniste : le nombre de récepteurs a baissé.",
+    },
+    {
+      label: "À un antagoniste",
+      scene: "receptors-up",
+      states: ["Au début", "Après une exposition prolongée"],
+      text: "La bande est la membrane de la cellule ; chaque forme en U, un récepteur. Les nombres sont arbitraires.",
+      off: "Au début du traitement.",
+      on: "Après une exposition prolongée à un antagoniste : le nombre de récepteurs a en général augmenté.",
+    },
+  ]}
+/>
+
 ## Associer deux médicaments
 
 On associe des médicaments dont les mécanismes d'action sont identiques ou, plus souvent,
@@ -300,6 +411,29 @@ concentration d'antagoniste qui oblige à doubler la concentration d'agoniste po
 même effet ; le $pA_2$ est le logarithme de cette concentration, changé de signe. Un
 antagoniste puissant a donc un $pA_2$ élevé [[2]](#source-cnpm-concentration-effet).
 
+<Explorer
+  title="Par rapport à l'activité de base du récepteur"
+  task="Choisissez un ligand, puis ajoutez-le."
+  items={[
+    {
+      label: "Agoniste entier",
+      scene: "level-higher",
+      states: ["Récepteur seul", "Avec le ligand"],
+      text: "La barre représente l'activité du récepteur ; le cadre en tirets, son activité de base. Les hauteurs sont arbitraires.",
+      off: "Récepteur seul : son activité de base.",
+      on: "Avec un agoniste entier : l'activité augmente.",
+    },
+    {
+      label: "Agoniste inverse",
+      scene: "level-lower",
+      states: ["Récepteur seul", "Avec le ligand"],
+      text: "La barre représente l'activité du récepteur ; le cadre en tirets, son activité de base. Les hauteurs sont arbitraires.",
+      off: "Récepteur seul : son activité de base.",
+      on: "Avec un agoniste inverse : si le récepteur a une activité de base, elle est réduite.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · effet mesuré ou effet binaire">
@@ -312,6 +446,21 @@ non). Dans les deux cas la courbe est une sigmoïde, mais elle ne dit pas la mê
 - pour un effet binaire, elle donne la proportion d'individus d'une population chez qui
   l'effet survient. La concentration efficace 50 est alors celle qui produit l'effet chez la
   moitié des individus.
+
+<Explorer
+  title="Effet binaire : la courbe compte des individus"
+  task="Passez d'une concentration à l'autre."
+  items={[
+    {
+      label: "Dix individus",
+      scene: "quantal",
+      states: ["Concentration plus faible", "Concentration efficace 50"],
+      text: "Chaque rond est un individu ; un rond coché, un individu chez qui l'effet survient.",
+      off: "À une concentration plus faible, l'effet survient chez moins d'individus. Dans ce dessin, 2 sur 10.",
+      on: "À la concentration efficace 50, l'effet survient chez la moitié des individus : 5 sur 10.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -331,6 +480,37 @@ La façon d'administrer le médicament fixe l'allure des concentrations, donc de
 - en prises séparées (voie orale, intramusculaire, bolus intraveineux), la concentration
   oscille entre un minimum et un maximum, autour d'une moyenne.
 
+<Explorer
+  title="La façon d'administrer fixe l'allure des concentrations"
+  task="Choisissez une façon d'administrer, puis passez d'un moment à l'autre."
+  items={[
+    {
+      label: "Dose unique",
+      scene: "dose-curve",
+      states: ["Au maximum", "Plus tard"],
+      text: "La courbe montre la concentration au fil du temps ; le point, le moment observé. Son allure est arbitraire.",
+      off: "L'effet apparaît et passe par un maximum, comme la concentration.",
+      on: "Puis il disparaît, comme la concentration.",
+    },
+    {
+      label: "Perfusion à débit constant",
+      scene: "plateau",
+      states: ["Au début", "À l'équilibre"],
+      text: "La courbe montre la concentration pendant la perfusion ; les tirets, la concentration d'équilibre. Son allure est arbitraire.",
+      off: "Au début, la concentration d'équilibre n'est pas encore atteinte.",
+      on: "Une fois atteinte, la concentration d'équilibre reste la même pendant toute la perfusion.",
+    },
+    {
+      label: "Prises séparées",
+      scene: "sampling",
+      states: ["Au minimum", "Au maximum"],
+      text: "La courbe montre la concentration d'une prise à la suivante ; le point, le moment observé. Son allure est arbitraire.",
+      off: "La concentration oscille entre un minimum et un maximum, autour d'une moyenne. Ici, le minimum.",
+      on: "Ici, le maximum.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="maieutique" titre="Maïeutique · hormones stéroïdes, passage au fœtus, récepteurs de l'utérus">
@@ -349,6 +529,21 @@ des bronchodilatateurs, y exercent aussi leur effet agoniste par voie orale ou i
 à très forte dose inhalée [[7]](#source-cnpm-beta2-mimetiques). Sur un muscle lisse, un
 agoniste bêta-adrénergique entraîne un relâchement [[5]](#source-cnpm-signalisation).
 
+<Explorer
+  title="Une hormone stéroïde et son récepteur, dans la cellule"
+  task="Ajoutez l'hormone."
+  items={[
+    {
+      label: "Dans la cellule",
+      scene: "nuclear",
+      states: ["Sans l'hormone", "Avec l'hormone"],
+      text: "Le dessin montre une cellule et son noyau.",
+      off: "Sans l'hormone : le récepteur, situé dans la cellule, est libre.",
+      on: "L'hormone stéroïde (gélule), hydrophobe, a traversé la membrane et s'est liée à son récepteur. Le récepteur module la transcription de l'ADN, donc la synthèse de protéines (losanges).",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="odontologie" titre="Odontologie · les anesthésiques locaux">
@@ -357,6 +552,21 @@ Les anesthésiques locaux ont pour cible les canaux sodiques, des canaux qui s'o
 potentiel électrique de la membrane (canaux voltage-dépendants). Quand ces canaux sont
 bloqués, le sodium n'entre plus et la membrane du neurone ne se dépolarise pas : l'influx
 nerveux ne peut ni naître ni se propager [[1]](#source-cnpm-cibles).
+
+<Explorer
+  title="Un anesthésique local et le canal sodique"
+  task="Ajoutez l'anesthésique local."
+  items={[
+    {
+      label: "Le canal sodique du neurone",
+      scene: "channel",
+      states: ["Sans anesthésique local", "Avec un anesthésique local"],
+      text: "La bande est la membrane du neurone ; au centre, un canal sodique ; les points, le sodium.",
+      off: "Sans anesthésique local : le sodium entre par le canal.",
+      on: "Canal bloqué : le sodium n'entre plus et la membrane ne se dépolarise pas. L'influx nerveux ne peut ni naître ni se propager.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -368,6 +578,20 @@ contre-indications sont respectées. Les plus courants sont la bradycardie et l'
 une fatigabilité musculaire à l'effort est possible, par baisse des débits sanguins
 périphériques. La surveillance est surtout clinique : pouls, pression artérielle assis et
 debout [[6]](#source-cnpm-beta-bloquants).
+
+<Explorer
+  title="Sous bêta-bloquant : le cœur"
+  task="Ajoutez le médicament."
+  items={[
+    {
+      label: "Les battements du cœur",
+      scene: "heart-rest-slow",
+      text: "Le tracé représente les battements du cœur.",
+      off: "Sans le médicament.",
+      on: "Les bêta-bloquants ralentissent le cœur et diminuent sa force de contraction. La surveillance est surtout clinique : pouls, pression artérielle assis et debout.",
+    },
+  ]}
+/>
 
 </Bloc>
 

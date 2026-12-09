@@ -1,0 +1,203 @@
+---
+// Pictograms for the track blocks, drawn inside the <svg> of Scene.astro. They hold no text.
+// Curves are concentrations over time with a ringed dot at the moment discussed; bars are
+// sizes to compare; cups on a band are receptors on a membrane.
+export const COURSE_SCENES = [
+  'sampling',
+  'plateau',
+  'accumulation',
+  'dose-curve',
+  'quantal',
+  'receptors-down',
+  'receptors-up',
+  'profile-alpha',
+  'profile-beta',
+  'local-route',
+  'milk',
+] as const;
+export type CourseSceneName = (typeof COURSE_SCENES)[number];
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
+const at = (x: number, y: number): string => `translate(${x} ${y})`;
+const states = [0, 1] as const;
+const stateClass = (i: number): string => (i === 0 ? 's-off' : 's-on');
+const BASE = 130;
+const LEFT = 24;
+const RIGHT = 222;
+const r = (v: number): number => Math.round(v * 10) / 10;
+
+/** A curve from a function of time (0 to duration), as high as `top` leaves room for. */
+function curve(f: (t: number) => number, duration: number, peak: number, top = 30): { d: string; point: (t: number) => [number, number] } {
+  const point = (t: number): [number, number] => [
+    r(LEFT + (t / duration) * (RIGHT - LEFT)),
+    r(BASE - (f(t) / peak) * (BASE - top)),
+  ];
+  let d = '';
+  for (let i = 0; i <= 120; i += 1) {
+    const [x, y] = point((i / 120) * duration);
+    d += `${i === 0 ? 'M' : 'L'}${x} ${y}`;
+  }
+  return { d, point };
+}
+
+// One dose by mouth, in arbitrary units: up fast, down slowly.
+const dose = (t: number): number => (t < 0 ? 0 : Math.exp(-0.25 * t) - Math.exp(-1.5 * t));
+const repeated = (t: number): number => [0, 4, 8, 12, 16, 20].reduce((sum, start) => sum + dose(t - start), 0);
+const DOSE_PEAK = 0.58;
+
+const single = curve(dose, 24, DOSE_PEAK * 1.8);
+const piled = curve(repeated, 24, DOSE_PEAK * 1.8);
+const oneDose = curve(dose, 16, DOSE_PEAK);
+// Steady state under repeated doses: the same saw tooth at each dose.
+const tooth = (t: number): number => Math.exp(-0.35 * (t % 4));
+const saw = curve(tooth, 16, 1, 40);
+// Towards a plateau: one more half of what is missing at each half-life.
+const rise = curve((n) => 1 - 0.5 ** n, 5.4, 1, 40);
+
+const MARKS: Record<string, [[number, number], [number, number]]> = {
+  sampling: [saw.point(11.99), saw.point(12)],
+  plateau: [rise.point(0.4), rise.point(5)],
+  'dose-curve': [oneDose.point(1.45), oneDose.point(13)],
+};
+const marks = MARKS[name];
+
+const RECEPTORS: Record<string, [number, number]> = { 'receptors-down': [4, 2], 'receptors-up': [3, 5] };
+const receptors = RECEPTORS[name];
+const cup = 'M-10 0v7q0 9 10 9q10 0 10 -9v-7';
+const spread = (count: number): number[] => Array.from({ length: count }, (_, i) => 120 + (i - (count - 1) / 2) * 42);
+
+// Bars for the alpha, beta-1 and beta-2 receptors, left to right: none, minor, moderate, major.
+const NONE = 0;
+const MINOR = 28;
+const MODERATE = 56;
+const MAJOR = 86;
+const PROFILES: Record<string, [number[], number[]]> = {
+  'profile-alpha': [[MAJOR, MAJOR, MODERATE], [MAJOR, MINOR, NONE]],
+  'profile-beta': [[NONE, MAJOR, MINOR], [NONE, MAJOR, MAJOR]],
+};
+const profile = PROFILES[name];
+const BAR_X = [44, 104, 164];
+
+const RESPONDERS: [number, number] = [2, 5];
+const people = Array.from({ length: 10 }, (_, i) => ({ x: 40 + (i % 5) * 40, y: i < 5 ? 48 : 102 }));
+---
+
+{
+  (marks || name === 'accumulation') && <path class="arrow" d={`M${LEFT - 6} ${BASE}H${RIGHT + 6}M${LEFT} ${BASE + 6}V22`} />
+}
+{name === 'sampling' && <path class="target-line" fill="none" d={saw.d} />}
+{
+  name === 'plateau' && (
+    <>
+      <path class="filter" d={`M${LEFT} 40H${RIGHT}`} />
+      {[1, 2, 3, 4, 5].map((n) => <path class="arrow" d={`M${rise.point(n)[0]} ${BASE - 5}v10`} />)}
+      <path class="target-line" fill="none" d={rise.d} />
+    </>
+  )
+}
+{name === 'dose-curve' && <path class="target-line" fill="none" d={oneDose.d} />}
+{
+  marks &&
+    states.map((i) => (
+      <g class={stateClass(i)}>
+        <path class="filter" d={`M${marks[i][0]} ${marks[i][1]}V${BASE}`} />
+        <circle class="ion" cx={marks[i][0]} cy={marks[i][1]} r="7" />
+        <circle class="dark" cx={marks[i][0]} cy={marks[i][1]} r="2.5" />
+      </g>
+    ))
+}
+{
+  name === 'accumulation' && (
+    <>
+      <path class="target-line s-off" fill="none" d={single.d} />
+      <path class="target-line s-on" fill="none" d={piled.d} />
+    </>
+  )
+}
+{
+  name === 'quantal' &&
+    states.map((i) => (
+      <g class={stateClass(i)}>
+        {people.map((p, k) =>
+          k < RESPONDERS[i] ? (
+            <>
+              <circle class="target" cx={p.x} cy={p.y} r="14" />
+              <path class="arrow" d={`M${p.x - 7} ${p.y}l5 6l9 -11`} />
+            </>
+          ) : (
+            <circle class="membrane" cx={p.x} cy={p.y} r="14" />
+          ),
+        )}
+      </g>
+    ))
+}
+{
+  receptors && (
+    <>
+      <rect class="membrane" x="-2" y="92" width="244" height="24" />
+      {states.map((i) => (
+        <g class={stateClass(i)}>
+          {spread(receptors[i]).map((x) => (
+            <>
+              <rect class="target" x={x - 5} y="84" width="10" height="26" rx="4" />
+              <path class="target-line" transform={at(x, 62)} d={cup} />
+            </>
+          ))}
+        </g>
+      ))}
+    </>
+  )
+}
+{
+  profile && (
+    <>
+      <path class="arrow" d="M24 112h192" />
+      {BAR_X.map((x, k) =>
+        Array.from({ length: k + 1 }, (_, dot) => <circle class="dark" cx={x + 16 + (dot - k / 2) * 11} cy="128" r="3.5" />),
+      )}
+      {states.map((i) => (
+        <g class={stateClass(i)}>
+          {profile[i].map((h, k) => h > 0 && <rect class="target" x={BAR_X[k]} y={112 - h} width="32" height={h} />)}
+        </g>
+      ))}
+    </>
+  )
+}
+{
+  name === 'local-route' && (
+    <>
+      <rect class="membrane" x="-2" y="52" width="244" height="18" />
+      <rect class="vessel" x="-2" y="118" width="244" height="34" />
+      <path class="drug" transform={at(70, 26)} d={capsule} />
+      <path class="drug" transform={at(108, 14)} d={capsule} />
+      <path class="drug" transform={at(146, 26)} d={capsule} />
+      <path class="arrow" d="M120 44v38m-6 -8l6 8l6 -8" />
+      <path class="drug" transform={at(84, 88)} d={capsule} />
+      <path class="drug" transform={at(132, 92)} d={capsule} />
+      <g class="s-on">
+        <path class="arrow" d="M186 84v44m-6 -8l6 8l6 -8" />
+        <path class="drug" transform={at(196, 128)} d={capsule} />
+      </g>
+    </>
+  )
+}
+{
+  name === 'milk' && (
+    <>
+      <rect class="vessel" x="-2" y="-2" width="244" height="40" />
+      <rect class="membrane" x="-2" y="70" width="244" height="18" />
+      <path class="drug" transform={at(60, 12)} d={capsule} />
+      <path class="drug" transform={at(108, 8)} d={capsule} />
+      <path class="drug" transform={at(156, 14)} d={capsule} />
+      <g class="s-on">
+        <path class="arrow" d="M120 46v62m-6 -8l6 8l6 -8" />
+        <path class="drug" transform={at(107, 118)} d={capsule} />
+      </g>
+    </>
+  )
+}

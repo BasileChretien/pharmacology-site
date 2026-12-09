@@ -1,0 +1,409 @@
+---
+// Pictograms in two states: a drug acting on its target (without the drug, with it), or a
+// drug on its way to a tissue (two cases to compare).
+// They hold no text. The words that say what each state shows come from the lesson, beside
+// the picture, so the picture itself is hidden from screen readers.
+// Shapes carry the meaning: capsule = drug, round dot = ion, square = substrate, diamond = protein.
+import SceneAbsorption, { ABSORPTION_SCENES, type AbsorptionSceneName } from './SceneAbsorption.astro';
+import SceneVariability, { VARIABILITY_SCENES, type VariabilitySceneName } from './SceneVariability.astro';
+import SceneCourse, { COURSE_SCENES, type CourseSceneName } from './SceneCourse.astro';
+import SceneAutonomic, { AUTONOMIC_SCENES, type AutonomicSceneName } from './SceneAutonomic.astro';
+
+export const SCENES = [
+  'receptor',
+  'channel',
+  'enzyme',
+  'transporter',
+  'nuclear',
+  'tissue-binding',
+  'solubility',
+  'blood-flow',
+  'influx-efflux',
+  'tubule',
+  'fate-usual',
+  'fate-active',
+  'fate-toxic',
+  'fate-prodrug',
+  'phase-one',
+  'phase-two',
+  'filtration',
+  'secretion',
+  'enterohepatic',
+] as const;
+export type SceneName = (typeof SCENES)[number] | AutonomicSceneName | AbsorptionSceneName | VariabilitySceneName | CourseSceneName;
+
+interface Props {
+  name: SceneName;
+}
+
+const { name } = Astro.props;
+const known: readonly string[] = [...SCENES, ...AUTONOMIC_SCENES, ...ABSORPTION_SCENES, ...VARIABILITY_SCENES, ...COURSE_SCENES];
+if (!known.includes(name)) throw new Error(`Scene: unknown picture "${name}".`);
+const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
+const at = (x: number, y: number): string => `translate(${x} ${y})`;
+// A metabolite is drawn as the capsule with a square tag; "fate" scenes say which of the two
+// forms acts on the receptor (docked, with chevrons) and whether the metabolite is toxic (burst).
+const FATES: Partial<Record<string, { parent: boolean; metabolite: boolean; toxic: boolean }>> = {
+  'fate-usual': { parent: true, metabolite: false, toxic: false },
+  'fate-active': { parent: true, metabolite: true, toxic: false },
+  'fate-toxic': { parent: true, metabolite: false, toxic: true },
+  'fate-prodrug': { parent: false, metabolite: true, toxic: false },
+};
+const fate = FATES[name];
+const tag = 'M26 2h10v10h-10z';
+const protein = 'M-17 -4a11 11 0 0 1 17 -9a11 11 0 0 1 17 9v8a11 11 0 0 1 -17 9a11 11 0 0 1 -17 -9z';
+const pacman = 'M96 75L130 50A42 42 0 1 0 130 100Z';
+const sites = [
+  [60, 60],
+  [110, 50],
+  [160, 62],
+  [70, 108],
+  [122, 100],
+  [172, 112],
+];
+---
+
+<svg class="scene" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+  {
+    name === 'receptor' && (
+      <>
+        <rect class="membrane" x="-2" y="64" width="244" height="22" />
+        <rect class="target" x="111" y="44" width="18" height="62" rx="6" />
+        <path class="target-line" d="M101 24v10q0 12 19 12q19 0 19 -12v-10" />
+        <path class="drug s-off" transform="translate(34 14)" d={capsule} />
+        <path class="drug s-on" transform="translate(107 24)" d={capsule} />
+        <g class="signal s-on">
+          <path d="M108 114l12 8l12 -8" />
+          <path d="M108 126l12 8l12 -8" />
+          <path d="M108 138l12 8l12 -8" />
+        </g>
+      </>
+    )
+  }
+  {
+    name === 'channel' && (
+      <>
+        <rect class="membrane" x="-2" y="64" width="110" height="22" />
+        <rect class="membrane" x="132" y="64" width="110" height="22" />
+        <rect class="target" x="94" y="54" width="18" height="42" rx="5" />
+        <rect class="target" x="128" y="54" width="18" height="42" rx="5" />
+        <circle class="ion" cx="52" cy="34" r="5" />
+        <circle class="ion" cx="84" cy="20" r="5" />
+        <circle class="ion" cx="158" cy="24" r="5" />
+        <circle class="ion" cx="190" cy="38" r="5" />
+        <circle class="ion" cx="120" cy="14" r="5" />
+        <g class="s-off">
+          <circle class="ion flow" cx="120" cy="36" r="5" />
+          <circle class="ion" cx="120" cy="76" r="5" />
+          <circle class="ion" cx="104" cy="122" r="5" />
+          <circle class="ion" cx="138" cy="132" r="5" />
+          <path class="arrow" d="M120 96v22m-7 -8l7 8l7 -8" />
+        </g>
+        <g class="s-on">
+          <path class="drug" transform="translate(107 44)" d={capsule} />
+          <circle class="ion" cx="120" cy="32" r="5" />
+          <circle class="ion" cx="100" cy="38" r="5" />
+        </g>
+      </>
+    )
+  }
+  {
+    name === 'enzyme' && (
+      <>
+        <path class="target" d="M96 75L130 50A42 42 0 1 0 130 100Z" />
+        <g class="s-off">
+          <rect class="substrate" x="112" y="66" width="18" height="18" />
+          <path class="arrow" d="M140 92q16 22 40 22m-10 -7l10 7l-8 9" />
+          <rect class="substrate" x="190" y="104" width="8" height="18" />
+          <rect class="substrate" x="204" y="110" width="8" height="18" />
+        </g>
+        <g class="s-on">
+          <path class="drug" transform="translate(104 68)" d={capsule} />
+          <rect class="substrate" x="160" y="30" width="18" height="18" />
+          <rect class="substrate" x="186" y="58" width="18" height="18" />
+          <rect class="substrate" x="162" y="90" width="18" height="18" />
+        </g>
+      </>
+    )
+  }
+  {
+    name === 'transporter' && (
+      <>
+        <rect class="membrane" x="-2" y="64" width="244" height="22" />
+        <ellipse class="target" cx="120" cy="75" rx="24" ry="30" />
+        <circle class="ion" cx="50" cy="30" r="5" />
+        <circle class="ion" cx="82" cy="18" r="5" />
+        <circle class="ion" cx="164" cy="20" r="5" />
+        <circle class="ion" cx="194" cy="34" r="5" />
+        <g class="s-off">
+          <circle class="ion flow" cx="120" cy="30" r="5" />
+          <circle class="ion" cx="120" cy="75" r="5" />
+          <path class="arrow" d="M150 50q18 25 0 50m12 -6l-12 6l-2 -13" />
+          <circle class="ion" cx="100" cy="126" r="5" />
+          <circle class="ion" cx="136" cy="134" r="5" />
+        </g>
+        <g class="s-on">
+          <path class="drug" transform="translate(107 38)" d={capsule} />
+          <circle class="ion" cx="120" cy="22" r="5" />
+          <circle class="ion" cx="142" cy="32" r="5" />
+        </g>
+      </>
+    )
+  }
+  {
+    name === 'nuclear' && (
+      <>
+        <rect class="cell" x="10" y="26" width="220" height="118" rx="30" />
+        <circle class="nucleus" cx="158" cy="86" r="38" />
+        <path class="dna" d="M134 86q8 -16 16 0t16 0t16 0" />
+        <path class="target-line" d="M46 76v8q0 12 17 12q17 0 17 -12v-8" />
+        <path class="drug s-off" transform="translate(30 4)" d={capsule} />
+        <g class="s-on">
+          <path class="drug" transform="translate(50 74)" d={capsule} />
+          <path class="arrow" d="M88 86h26m-8 -7l8 7l-8 7" />
+          <path class="protein pop" d="M206 46l7 7l-7 7l-7 -7z" />
+          <path class="protein pop" d="M214 80l7 7l-7 7l-7 -7z" />
+          <path class="protein pop" d="M204 114l7 7l-7 7l-7 -7z" />
+        </g>
+      </>
+    )
+  }
+  {
+    name === 'tissue-binding' && (
+      <>
+        <rect class="cell" x="26" y="30" width="188" height="110" rx="26" />
+        {sites.map(([x, y]) => <ellipse class="target" cx={x} cy={y! + 9} rx="17" ry="7" />)}
+        <g class="s-off">
+          <path class="drug" transform={at(47, 46)} d={capsule} />
+          <path class="drug" transform={at(20, 6)} d={capsule} />
+          <path class="drug" transform={at(70, 8)} d={capsule} />
+          <path class="drug" transform={at(120, 4)} d={capsule} />
+          <path class="drug" transform={at(170, 8)} d={capsule} />
+        </g>
+        <g class="s-on">
+          {sites.slice(0, 5).map(([x, y]) => <path class="drug" transform={at(x! - 13, y! - 7)} d={capsule} />)}
+          <path class="drug" transform={at(120, 4)} d={capsule} />
+        </g>
+      </>
+    )
+  }
+  {
+    name === 'solubility' && (
+      <>
+        <rect class="membrane" x="-2" y="64" width="244" height="22" />
+        <ellipse class="target" cx="186" cy="75" rx="20" ry="28" />
+        <g class="s-off">
+          <path class="drug" transform={at(40, 20)} d={capsule} />
+          <g transform={at(67, 40)}><path class="drug flow" d={capsule} /></g>
+          <path class="drug" transform={at(67, 68)} d={capsule} />
+          <path class="arrow" d="M80 94v20m-7 -8l7 8l7 -8" />
+          <path class="drug" transform={at(50, 122)} d={capsule} />
+          <path class="drug" transform={at(96, 128)} d={capsule} />
+        </g>
+        <g class="s-on">
+          <path class="drug" transform={at(30, 24)} d={capsule} />
+          <path class="drug" transform={at(72, 40)} d={capsule} />
+          <path class="drug" transform={at(110, 22)} d={capsule} />
+          <path class="drug" transform={at(173, 68)} d={capsule} />
+          <path class="arrow" d="M186 108v18m-7 -8l7 8l7 -8" />
+          <path class="drug" transform={at(173, 132)} d={capsule} />
+        </g>
+      </>
+    )
+  }
+  {
+    name === 'blood-flow' && (
+      <>
+        <rect class="target" x="150" y="30" width="80" height="90" rx="22" />
+        <g class="s-off">
+          <rect class="membrane" x="-2" y="56" width="154" height="38" />
+          <path class="arrow" d="M14 75h36m-8 -7l8 7l-8 7" />
+          <path class="drug" transform={at(62, 60)} d={capsule} />
+          <path class="drug" transform={at(96, 74)} d={capsule} />
+          <path class="drug" transform={at(120, 60)} d={capsule} />
+          <path class="drug" transform={at(162, 44)} d={capsule} />
+          <path class="drug" transform={at(192, 58)} d={capsule} />
+          <path class="drug" transform={at(164, 76)} d={capsule} />
+          <path class="drug" transform={at(194, 92)} d={capsule} />
+        </g>
+        <g class="s-on">
+          <rect class="membrane" x="-2" y="68" width="154" height="14" />
+          <path class="arrow" d="M14 52h22m-8 -7l8 7l-8 7" />
+          <path class="drug" transform={at(80, 68)} d={capsule} />
+          <path class="drug" transform={at(178, 68)} d={capsule} />
+        </g>
+      </>
+    )
+  }
+  {
+    name === 'influx-efflux' && (
+      <>
+        <rect class="membrane" x="-2" y="64" width="244" height="22" />
+        <ellipse class="target" cx="120" cy="75" rx="24" ry="30" />
+        <g class="s-off">
+          <path class="arrow" d="M150 52q18 23 0 46m12 -6l-12 6l-2 -13" />
+          <path class="drug" transform={at(60, 24)} d={capsule} />
+          <g transform={at(107, 30)}><path class="drug flow" d={capsule} /></g>
+          <path class="drug" transform={at(50, 104)} d={capsule} />
+          <path class="drug" transform={at(92, 124)} d={capsule} />
+          <path class="drug" transform={at(134, 110)} d={capsule} />
+          <path class="drug" transform={at(176, 126)} d={capsule} />
+        </g>
+        <g class="s-on">
+          <path class="arrow" d="M150 98q18 -23 0 -46m12 6l-12 -6l-2 13" />
+          <path class="drug" transform={at(44, 22)} d={capsule} />
+          <path class="drug" transform={at(88, 36)} d={capsule} />
+          <path class="drug" transform={at(107, 12)} d={capsule} />
+          <path class="drug" transform={at(176, 26)} d={capsule} />
+          <path class="drug" transform={at(107, 112)} d={capsule} />
+        </g>
+      </>
+    )
+  }
+  {
+    name === 'tubule' && (
+      <>
+        <rect class="vessel" x="-2" y="8" width="244" height="30" />
+        <rect class="membrane" x="-2" y="82" width="244" height="40" />
+        <g class="s-off">
+          <path class="drug" transform={at(40, 95)} d={capsule} />
+          <path class="arrow" d="M120 80v-38m-7 8l7 -8l7 8" />
+          <path class="drug" transform={at(140, 16)} d={capsule} />
+        </g>
+        <g class="s-on">
+          <g transform={at(40, 95)}>
+            <path class="drug" d={capsule} />
+            <path class="substrate" d={tag} />
+          </g>
+          <g transform={at(120, 95)}>
+            <path class="drug" d={capsule} />
+            <path class="substrate" d={tag} />
+          </g>
+          <path class="arrow" d="M186 102h34m-8 -7l8 7l-8 7" />
+        </g>
+      </>
+    )
+  }
+  {
+    fate && (
+      <>
+        <rect class="target" x="168" y="66" width="18" height="44" rx="6" />
+        <path class="target-line" d="M158 46v10q0 12 19 12q19 0 19 -12v-10" />
+        <g class="s-off">
+          <path class="drug" transform={fate.parent ? at(164, 46) : at(50, 50)} d={capsule} />
+          {fate.parent && (
+            <g class="signal">
+              <path d="M165 118l12 8l12 -8" />
+              <path d="M165 130l12 8l12 -8" />
+            </g>
+          )}
+        </g>
+        <g class="s-on">
+          <g transform={fate.metabolite ? at(164, 46) : at(50, 50)}>
+            <path class="drug" d={capsule} />
+            <path class="substrate" d={tag} />
+          </g>
+          {fate.metabolite && (
+            <g class="signal">
+              <path d="M165 118l12 8l12 -8" />
+              <path d="M165 130l12 8l12 -8" />
+            </g>
+          )}
+          {fate.toxic && <path class="toxic" d="M64 84l7 13l14 -3l-9 12l9 12l-14 -3l-7 13l-7 -13l-14 3l9 -12l-9 -12l14 3z" />}
+        </g>
+      </>
+    )
+  }
+  {
+    (name === 'phase-one' || name === 'phase-two') && (
+      <>
+        <path class="target" transform="translate(-60 0)" d={pacman} />
+        <g class="s-off" transform={at(120, 68)}>
+          <path class="drug" d={capsule} />
+          {name === 'phase-two' && <circle class="ion" cx="30" cy="7" r="5" />}
+        </g>
+        <g class="s-on">
+          <path class="arrow" d="M96 75h32m-8 -7l8 7l-8 7" />
+          <g transform={at(150, 68)}>
+            <path class="drug" d={capsule} />
+            <circle class="ion" cx="30" cy="7" r="5" />
+            {name === 'phase-two' && <path class="substrate" d="M35 -3h20v20h-20z" />}
+          </g>
+        </g>
+      </>
+    )
+  }
+  {
+    name === 'filtration' && (
+      <>
+        <rect class="vessel" x="-2" y="-2" width="122" height="154" />
+        <path class="filter" d="M120 0v150" />
+        <g class="s-off">
+          <path class="drug" transform={at(24, 30)} d={capsule} />
+          <path class="drug" transform={at(50, 104)} d={capsule} />
+          <path class="arrow" d="M88 75h60m-8 -7l8 7l-8 7" />
+          <path class="drug" transform={at(170, 68)} d={capsule} />
+        </g>
+        <g class="s-on">
+          <path class="protein" transform="translate(60 75) scale(1.7)" d={protein} />
+          <path class="drug" transform={at(47, 68)} d={capsule} />
+          <path class="arrow" d="M94 75h16m0 -12v24" />
+        </g>
+      </>
+    )
+  }
+  {
+    name === 'secretion' && (
+      <>
+        <rect class="vessel" x="-2" y="-2" width="244" height="66" />
+        <rect class="membrane" x="-2" y="64" width="244" height="22" />
+        <ellipse class="target" cx="120" cy="75" rx="24" ry="30" />
+        <g class="s-off">
+          <path class="drug" transform={at(50, 22)} d={capsule} />
+          <g transform={at(107, 30)}><path class="drug flow" d={capsule} /></g>
+          <path class="arrow" d="M150 52q18 23 0 46m12 -6l-12 6l-2 -13" />
+          <path class="drug" transform={at(60, 112)} d={capsule} />
+          <path class="drug" transform={at(107, 126)} d={capsule} />
+          <path class="drug" transform={at(160, 114)} d={capsule} />
+        </g>
+        <g class="s-on">
+          <rect class="substrate" x="111" y="66" width="18" height="18" />
+          <rect class="substrate" x="170" y="22" width="18" height="18" />
+          <path class="drug" transform={at(30, 26)} d={capsule} />
+          <path class="drug" transform={at(72, 12)} d={capsule} />
+          <path class="drug" transform={at(107, 28)} d={capsule} />
+          <rect class="substrate" x="150" y="112" width="18" height="18" />
+          <path class="drug" transform={at(70, 116)} d={capsule} />
+        </g>
+      </>
+    )
+  }
+  {
+    name === 'enterohepatic' && (
+      <>
+        <rect class="vessel" x="-2" y="-2" width="244" height="24" />
+        <rect class="target" x="20" y="34" width="84" height="46" rx="18" />
+        <rect class="membrane" x="30" y="104" width="212" height="34" rx="14" />
+        <path class="arrow" d="M62 82v20m-7 -8l7 8l7 -8" />
+        <g class="s-off">
+          <g transform={at(110, 114)}>
+            <path class="drug" d={capsule} />
+            <path class="substrate" d={tag} />
+          </g>
+          <path class="arrow" d="M170 121h50m-8 -7l8 7l-8 7" />
+        </g>
+        <g class="s-on">
+          <path class="substrate" d="M96 116h10v10h-10z" />
+          <path class="drug" transform={at(118, 114)} d={capsule} />
+          <path class="arrow" d="M160 102v-74m-7 8l7 -8l7 8" />
+          <path class="drug" transform={at(176, 4)} d={capsule} />
+          <path class="arrow" d="M150 12h-70q-14 0 -14 18m-7 -8l7 8l7 -8" />
+        </g>
+      </>
+    )
+  }
+  <SceneAutonomic name={name} />
+  <SceneAbsorption name={name} />
+  <SceneVariability name={name} />
+  <SceneCourse name={name} />
+</svg>

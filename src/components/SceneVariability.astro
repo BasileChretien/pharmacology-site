@@ -1,0 +1,163 @@
+---
+// Pictograms of drug combinations, tolerance, levels to compare, food and stopping a
+// treatment, drawn inside the <svg> of Scene.astro.
+// They hold no text. Bars stand for the size of an effect, capsules for doses.
+export const VARIABILITY_SCENES = [
+  'sum-additive',
+  'sum-potentiation',
+  'sum-antagonism',
+  'tolerance-fade',
+  'tolerance-dose',
+  'level-lower',
+  'level-higher',
+  'share-low',
+  'share-high',
+  'chelation',
+  'gut-enzyme',
+  'taper',
+] as const;
+export type VariabilitySceneName = (typeof VARIABILITY_SCENES)[number];
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
+const at = (x: number, y: number): string => `translate(${x} ${y})`;
+const BASE = 136;
+const A = 44;
+const B = 32;
+// Height of the bar of the two drugs together; the dashed line marks the sum of the two.
+const TOGETHER: Record<string, number> = { 'sum-additive': A + B, 'sum-potentiation': 116, 'sum-antagonism': 50 };
+const together = TOGETHER[name];
+const FULL = 96;
+const FADED = 40;
+// Tolerance: [doses, effect] in the first and in the second state.
+const TOLERANCE: Record<string, [[number, number], [number, number]]> = {
+  'tolerance-fade': [[1, FULL], [1, FADED]],
+  'tolerance-dose': [[1, FADED], [3, FULL]],
+};
+const tolerance = TOLERANCE[name];
+// A level against a reference: height in the first state (also the dashed frame), then in the second.
+const LEVEL: Record<string, [number, number]> = {
+  'level-lower': [FULL, FADED],
+  'level-higher': [60, 104],
+  // Shares of a dose, the frame being the whole dose: 15 % then 45 %, and 90 % then 95 %.
+  'share-low': [15, 45],
+  'share-high': [90, 95],
+};
+const level = LEVEL[name];
+const frame = name.startsWith('share-') ? 100 : level?.[0];
+// Dose of each period, left to right: stopped at once, then stopped step by step.
+const TAPER = [
+  [70, 70, 70, 0, 0, 0],
+  [70, 70, 54, 38, 22, 8],
+] as const;
+const states = [0, 1] as const;
+const stateClass = (i: number): string => (i === 0 ? 's-off' : 's-on');
+---
+
+{
+  together !== undefined && (
+    <>
+      <path class="arrow" d={`M14 ${BASE}h212`} />
+      <rect class="target" x="34" y={BASE - A} width="36" height={A} />
+      <rect class="substrate" x="88" y={BASE - B} width="36" height={B} />
+      <g class="s-on">
+        <path class="filter" d={`M146 ${BASE - A - B}h80`} />
+        <rect class="target" x="166" y={BASE - together} width="40" height={together} />
+      </g>
+    </>
+  )
+}
+{
+  tolerance && (
+    <>
+      <path class="arrow" d={`M130 ${BASE}h96`} />
+      <rect class="filter" x="158" y={BASE - FULL} width="40" height={FULL} />
+      {states.map((i) => {
+        const state = tolerance[i];
+        return (
+          <g class={stateClass(i)}>
+            {Array.from({ length: state[0] }, (_, k) => <path class="drug" transform={at(30, 96 - k * 24)} d={capsule} />)}
+            <path class="arrow" d="M70 103h44m-8 -7l8 7l-8 7" />
+            <rect class="target" x="158" y={BASE - state[1]} width="40" height={state[1]} />
+          </g>
+        );
+      })}
+    </>
+  )
+}
+{
+  level && (
+    <>
+      <path class="arrow" d={`M50 ${BASE}h140`} />
+      {states.map((i) => <rect class={`target ${stateClass(i)}`} x="100" y={BASE - level[i]} width="40" height={level[i]} />)}
+      <rect class="filter" x="100" y={BASE - (frame ?? 0)} width="40" height={frame} />
+    </>
+  )
+}
+{
+  (name === 'chelation' || name === 'gut-enzyme') && (
+    <>
+      <rect class="membrane" x="-2" y="84" width="244" height="18" />
+      <rect class="vessel" x="-2" y="102" width="244" height="50" />
+    </>
+  )
+}
+{
+  name === 'chelation' && (
+    <>
+      <g class="s-off">
+        <path class="drug" transform={at(40, 24)} d={capsule} />
+        <path class="drug" transform={at(150, 40)} d={capsule} />
+        <path class="arrow" d="M120 44v70m-6 -8l6 8l6 -8" />
+        <path class="drug" transform={at(60, 118)} d={capsule} />
+        <path class="drug" transform={at(150, 122)} d={capsule} />
+      </g>
+      <g class="s-on">
+        {[[30, 20], [104, 44], [172, 22]].map(([x, y]) => (
+          <>
+            <path class="drug" transform={at(x ?? 0, y ?? 0)} d={capsule} />
+            <circle class="ion" cx={(x ?? 0) + 33} cy={(y ?? 0) + 7} r="7" />
+          </>
+        ))}
+        <path class="arrow" d="M120 66v12m-10 0h20" />
+      </g>
+    </>
+  )
+}
+{
+  name === 'gut-enzyme' && (
+    <>
+      <path class="target" transform="translate(60 52)" d="M0 0L15 -11A18 18 0 1 0 15 11Z" />
+      <g class="s-off">
+        <path class="drug" transform={at(62, 45)} d={capsule} />
+        <path class="drug" transform={at(150, 30)} d={capsule} />
+        <path class="arrow" d="M163 52v62m-6 -8l6 8l6 -8" />
+        <path class="drug" transform={at(176, 120)} d={capsule} />
+      </g>
+      <g class="s-on">
+        <rect class="substrate" x="64" y="44" width="16" height="16" />
+        <path class="drug" transform={at(150, 30)} d={capsule} />
+        <path class="arrow" d="M163 52v62m-6 -8l6 8l6 -8" />
+        <path class="drug" transform={at(60, 112)} d={capsule} />
+        <path class="drug" transform={at(120, 126)} d={capsule} />
+        <path class="drug" transform={at(180, 114)} d={capsule} />
+      </g>
+    </>
+  )
+}
+{
+  name === 'taper' && (
+    <>
+      <path class="arrow" d={`M20 ${BASE}h200m-8 -7l8 7l-8 7`} />
+      {states.map((i) => (
+        <g class={stateClass(i)}>
+          {TAPER[i].map((h, k) => h > 0 && <rect class="target" x={30 + k * 30} y={BASE - h} width="20" height={h} />)}
+        </g>
+      ))}
+    </>
+  )
+}

@@ -121,6 +121,11 @@ autres. Pour un médicament éliminé principalement par le rein, elle diminue d
 à la baisse de la fonction rénale, mais elle n'est modifiée ni par une insuffisance hépatique
 ni par les interactions qui touchent le métabolisme [[1]](#source-cnpm-parametres).
 
+<Clearance
+  title="Clairance, concentration et quantité éliminée par heure, pour un médicament fictif"
+  task="Changez une clairance, puis la concentration : regardez la surface, qui représente la quantité éliminée par heure."
+/>
+
 <Verif
   question="La clairance totale d'un médicament fictif est de 6 L/h, dont 5 L/h de clairance rénale. Quelle situation fera le plus baisser sa clairance totale ?"
   options={['Une insuffisance rénale', 'Une insuffisance hépatique', 'Une interaction qui ralentit le métabolisme']}
@@ -144,6 +149,14 @@ le plasma pour les tissus, plus sa concentration plasmatique est basse pour une 
 et plus ce volume est grand : une valeur élevée traduit une distribution étendue en dehors des
 vaisseaux (le secteur vasculaire) [[6]](#source-sp-vd). Deux exemples chez un sujet de 70 kg :
 environ 17 L pour la gentamicine, 500 L pour la digoxine [[1]](#source-cnpm-parametres).
+
+Le schéma applique ce calcul à un médicament fictif, dans un modèle simplifié.
+
+<Partition
+  mode="volume"
+  title="Même dose, fixation différente dans les tissus : ce que devient le volume de distribution"
+  task="Augmentez la part fixée dans les tissus. Puis changez la dose : qu'est-ce qui change, qu'est-ce qui ne change pas ?"
+/>
 
 <Verif
   question="Deux médicaments fictifs sont injectés à la même dose de 100 mg par voie intraveineuse. La concentration plasmatique extrapolée au temps zéro est de 10 mg/L pour A et de 0,5 mg/L pour B. Lequel a le plus grand volume de distribution ?"
@@ -186,6 +199,11 @@ Le repère à mémoriser est cinq demi-vies : la quasi-totalité du médicament 
 [[1]](#source-cnpm-parametres). Certaines sources disent quatre à cinq
 [[5]](#source-sp-pharmacokinetics) [[8]](#source-sp-half-life) : à quatre demi-vies, environ
 94 % sont déjà éliminés.
+
+<HalfLife
+  title="Ce qui reste d'un médicament fictif au fil du temps, selon sa clairance et son volume de distribution"
+  task="Divisez la clairance par deux, puis revenez au départ et doublez le volume de distribution : comparez les deux demi-vies."
+/>
 
 <Verif
   question="Le volume de distribution d'un médicament double et sa clairance ne change pas. Que devient sa demi-vie ?"
@@ -290,6 +308,11 @@ diviser par 1,73. Pour un
 médicament à index thérapeutique étroit, l'adaptation devrait se faire en milieu spécialisé, à
 partir du dosage du médicament ou d'une mesure du DFG [[11]](#source-has-mrc-guide).
 
+<Clearance
+  title="Quand la clairance rénale baisse, pour un médicament fictif"
+  task="Diminuez la clairance rénale sans toucher au reste : que devient la clairance totale ?"
+/>
+
 </Bloc>
 
 <Bloc filieres="pharmacie, medecine, infirmier" titre="Dosage plasmatique · quand prélever">
@@ -302,6 +325,21 @@ parfois un autre temps, par exemple le pic pour les aminosides, des antibiotique
 prélèvement fait à un autre moment, ou avant l'équilibre, risque d'être mal interprété et de
 faire modifier la posologie à tort [[3]](#source-cnpm-dosage).
 
+<Explorer
+  title="Quand prélever pour un dosage"
+  task="Passez d'un prélèvement à l'autre."
+  items={[
+    {
+      label: "Le moment du prélèvement",
+      scene: "sampling",
+      states: ["Concentration résiduelle", "Au pic"],
+      text: "La courbe montre la concentration à l'état d'équilibre, d'une administration à la suivante. Le point marque le moment du prélèvement.",
+      off: "Prélèvement habituel : la concentration résiduelle, juste avant une nouvelle administration.",
+      on: "Exception : un prélèvement au pic, par exemple pour les aminosides.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="infirmier" titre="Sciences infirmières · perfusion continue">
@@ -312,6 +350,21 @@ plateau [[2]](#source-cnpm-posologie). Tout dépend donc de la demi-vie, qui va 
 minutes à plusieurs semaines selon les médicaments [[1]](#source-cnpm-parametres) : un quart
 d'heure suffit pour une demi-vie de 3 minutes, il faut 40 heures pour une demi-vie de
 8 heures. Le même délai s'applique après un changement de débit.
+
+<Explorer
+  title="Sous perfusion continue : le temps d'atteindre le plateau"
+  task="Passez d'un moment à l'autre."
+  items={[
+    {
+      label: "La concentration au fil du temps",
+      scene: "plateau",
+      states: ["Peu après la mise en route", "Après cinq demi-vies"],
+      text: "La courbe montre la concentration sous perfusion continue ; les tirets, le plateau ; chaque petit trait sur l'axe, une demi-vie.",
+      off: "Peu après la mise en route : la concentration est encore loin du plateau.",
+      on: "Après cinq demi-vies : environ 97 % du plateau.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -330,6 +383,37 @@ La grossesse modifie le volume de distribution, la clairance et la demi-vie
 Exemple : la clairance du lithium double au troisième trimestre, avec un risque de
 concentrations insuffisantes [[12]](#source-costantine-2014).
 
+<Explorer
+  title="Trois grandeurs pendant la grossesse"
+  task="Choisissez une grandeur, puis comparez avant et pendant la grossesse."
+  items={[
+    {
+      label: "Volume de distribution",
+      scene: "level-higher",
+      states: ["Avant la grossesse", "Pendant la grossesse"],
+      text: "La barre représente le volume de distribution d'un médicament hydrophile ; le cadre en tirets rappelle la référence. Les hauteurs sont arbitraires.",
+      off: "Avant la grossesse : la référence.",
+      on: "Pendant la grossesse : le volume de distribution des médicaments hydrophiles augmente.",
+    },
+    {
+      label: "Filtration glomérulaire",
+      scene: "level-higher",
+      states: ["Avant la grossesse", "Pendant la grossesse"],
+      text: "La barre représente le débit de filtration glomérulaire ; le cadre en tirets rappelle la référence. Les hauteurs sont arbitraires.",
+      off: "Avant la grossesse : la référence.",
+      on: "Pendant la grossesse : le débit de filtration glomérulaire augmente de 50 % dès 14 semaines.",
+    },
+    {
+      label: "Demi-vie",
+      scene: "level-lower",
+      states: ["Avant la grossesse", "Pendant la grossesse"],
+      text: "La barre représente la demi-vie d'un médicament à élimination rénale ; le cadre en tirets rappelle la référence. Les hauteurs sont arbitraires.",
+      off: "Avant la grossesse : la référence.",
+      on: "Pendant la grossesse : l'élimination de ces médicaments augmente, et leur demi-vie raccourcit.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="odontologie" titre="Odontologie · antibiotiques et insuffisance rénale">
@@ -344,6 +428,21 @@ La recommandation ne détaille pas le raisonnement, mais cette leçon l'éclaire
 unique ne conduit pas à un état d'équilibre, alors que des prises répétées s'accumulent quand
 la clairance est diminuée.
 
+<Explorer
+  title="Une prise unique ou des prises répétées, quand la clairance est diminuée"
+  task="Passez d'un cas à l'autre."
+  items={[
+    {
+      label: "La concentration au fil du temps",
+      scene: "accumulation",
+      states: ["Une prise unique", "Des prises répétées"],
+      text: "La courbe montre la concentration au fil du temps. Son allure est arbitraire.",
+      off: "Une prise unique ne conduit pas à un état d'équilibre.",
+      on: "Des prises répétées s'accumulent quand la clairance est diminuée.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="reeducation" titre="Kinésithérapie et pédicurie-podologie · délais">
@@ -354,6 +453,21 @@ l'accumulation d'un médicament peut donc apparaître plusieurs jours après la 
 traitement, et il mérite d'être signalé au prescripteur. Le patient âgé y est plus exposé :
 son élimination rénale diminue, et une déshydratation peut suffire à le conduire au surdosage
 [[4]](#source-cnpm-variabilites).
+
+<Explorer
+  title="Après un changement de dose : le temps de la stabilisation"
+  task="Passez d'un moment à l'autre."
+  items={[
+    {
+      label: "La concentration au fil du temps",
+      scene: "plateau",
+      states: ["Juste après le changement", "Après environ cinq demi-vies"],
+      text: "La courbe montre la concentration après un changement de dose ; les tirets, le nouvel équilibre ; chaque petit trait sur l'axe, une demi-vie.",
+      off: "Juste après le changement : la concentration n'est pas encore stabilisée.",
+      on: "Au bout d'environ cinq demi-vies, la concentration est stabilisée.",
+    },
+  ]}
+/>
 
 </Bloc>
 

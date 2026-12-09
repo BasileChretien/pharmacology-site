@@ -1,0 +1,116 @@
+---
+// A set of things to look at one by one: the reader picks one, and its picture and text show.
+// With a "scene", the reader also switches the picture between its two states.
+// It works without JavaScript: the choice is a group of radio buttons, and CSS does the rest.
+// In MDX:
+// <Explorer title="..." items={[{ label: '...', text: '...', scene: 'channel', off: '...', on: '...' }]} />
+// variant="scale": the items are steps along a scale, each with a "tick" (its value).
+// With a single item there is no choice to make: only its picture and its switch show.
+import '../styles/diagrams.css';
+import { strings } from '../i18n';
+import Scene, { type SceneName } from './Scene.astro';
+
+interface Item {
+  label: string;
+  text: string;
+  /** Value of this step, for variant="scale". */
+  tick?: string;
+  scene?: SceneName;
+  /** What the picture shows in its first state and in its second. Both are needed with a scene. */
+  off?: string;
+  on?: string;
+  /** Names of the two states, when they are not "without the drug" and "with the drug". */
+  states?: [string, string];
+  /** One more line, for instance examples. */
+  more?: string;
+}
+
+interface Props {
+  title: string;
+  task?: string;
+  items: Item[];
+  variant?: 'cards' | 'scale';
+}
+
+const MAX_ITEMS = 8; // src/styles/diagrams.css pairs choices and panels up to this count
+const { title, task, items, variant = 'cards' } = Astro.props;
+if (items.length < 1 || items.length > MAX_ITEMS) {
+  throw new Error(`Explorer "${title}": between 1 and ${MAX_ITEMS} items, got ${items.length}.`);
+}
+for (const item of items) {
+  if (item.scene && !(item.off && item.on)) {
+    throw new Error(`Explorer "${title}": "${item.label}" has a picture and needs "off" and "on".`);
+  }
+}
+const uid = `ex-${Math.random().toString(36).slice(2, 8)}`;
+const t = strings.explorer;
+// A single item needs no choice: its panel is simply shown.
+const single = items.length === 1;
+---
+
+<section class="diagram explorer" data-variant={variant} data-single={single ? '' : undefined}>
+  <p class="bloc-label">{strings.diagram.label}</p>
+  {
+    single ? (
+      <>
+        <p class="diagram-title">{title}</p>
+        {task && <p class="task">{task}</p>}
+      </>
+    ) : (
+      <fieldset class="chooser">
+        <legend>{title}</legend>
+        {task && <p class="task">{task}</p>}
+        <div class="chips">
+          {items.map((item, i) => (
+            <label>
+              <input type="radio" name={uid} checked={i === 0} />
+              <span>
+                {item.tick && <strong class="tick">{item.tick}</strong>}
+                {item.label}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )
+  }
+
+  <div class="panels" aria-live="polite">
+    {
+      items.map((item, i) => (
+        <div class="panel">
+          {item.scene && (
+            <div class="stage">
+              <Scene name={item.scene} />
+              <fieldset class="drug-switch">
+                <legend class="sr-only">{t.drugLegend}</legend>
+                <label>
+                  <input type="radio" name={`${uid}-drug-${i}`} value="off" checked />
+                  <span>{item.states?.[0] ?? t.drugOff}</span>
+                </label>
+                <label>
+                  <input type="radio" name={`${uid}-drug-${i}`} value="on" />
+                  <span>{item.states?.[1] ?? t.drugOn}</span>
+                </label>
+              </fieldset>
+            </div>
+          )}
+          <div class="panel-text">
+            <p class="panel-title">
+              {item.tick && <span class="tick">{item.tick} · </span>}
+              {item.label}
+            </p>
+            <p>{item.text}</p>
+            {item.scene && (
+              <>
+                <p class="when-off">{item.off}</p>
+                <p class="when-on">{item.on}</p>
+              </>
+            )}
+            {item.more && <p class="more">{item.more}</p>}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,150 @@
+---
+// A fictitious drug shared between two places, drawn as twenty capsules that slide from one
+// side to the other. mode="binding": bound or free in the plasma. mode="volume": plasma and
+// tissues, with the volume of distribution that follows.
+// In MDX: <Partition mode="binding" title="..." task="..." />
+import '../styles/diagrams.css';
+import { strings } from '../i18n';
+import { fill, numberFormatter } from '../lib/diagram';
+import {
+  BODY_WATER_LITRES,
+  CONTROLS,
+  DEFAULTS,
+  PARTITION_MODES,
+  partitionView,
+  PICTURE,
+  PLASMA_LITRES,
+  slotPosition,
+  TOKENS,
+  VD_AXIS,
+  vdPosition,
+  type PartitionMode,
+} from '../lib/partition';
+import DiagramControls from './DiagramControls.astro';
+import DiagramFormula from './DiagramFormula.astro';
+
+interface Props {
+  mode: PartitionMode;
+  title: string;
+  task?: string;
+}
+
+const { mode, title, task } = Astro.props;
+if (!PARTITION_MODES.includes(mode)) throw new Error(`Partition "${title}": unknown mode "${mode}".`);
+const t = strings.partition;
+const state = DEFAULTS[mode];
+const view = partitionView(mode, state, strings);
+const uid = `pa-${Math.random().toString(36).slice(2, 8)}`;
+const n = numberFormatter(strings.locale);
+const tokens = Array.from({ length: TOKENS }, (_, i) => i);
+const capsule = 'M-6 -7h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M0 -7v14';
+const readouts = {
+  binding: ['outTotal', 'outBound', 'outFree'],
+  volume: ['outPlasma', 'outConcentration', 'outVd'],
+}[mode] as (keyof typeof t.readouts)[];
+const numbers = { plasma: n(PLASMA_LITRES), water: n(BODY_WATER_LITRES) };
+const legend =
+  mode === 'binding'
+    ? [
+        ['capsule', t.legend.drug],
+        ['protein', t.legend.protein],
+      ]
+    : [
+        ['capsule', t.legend.drug],
+        ['diamond', t.legend.vd],
+        ['solid', fill(t.legend.plasma, numbers)],
+        ['dashed', fill(t.legend.water, numbers)],
+      ];
+---
+
+<section class="diagram" data-diagram="partition" data-mode={mode}>
+  <p class="bloc-label">{strings.diagram.label} · {strings.diagram.fictitious}</p>
+  <p class="diagram-title" id={`${uid}-title`}>{title}</p>
+  {task && <p class="task">{task}</p>}
+
+  <figure>
+    <p class="zone-names" aria-hidden="true">
+      {t.zones[mode].map((name) => <span>{name}</span>)}
+    </p>
+    <svg
+      class="partition"
+      viewBox={`0 0 ${PICTURE.width} ${PICTURE.height}`}
+      role="img"
+      aria-labelledby={`${uid}-title`}
+      aria-describedby={`${uid}-state`}
+    >
+      <rect class="zone first" x="4" y="4" width="212" height={PICTURE.height - 8} rx="10"></rect>
+      <rect class="zone second" x="224" y="4" width="212" height={PICTURE.height - 8} rx="10"></rect>
+      {
+        mode === 'binding' &&
+          tokens.map((i) => (
+            <path
+              class="protein"
+              transform={`translate(${slotPosition(i).x} ${slotPosition(i).y})`}
+              d="M-17 -4a11 11 0 0 1 17 -9a11 11 0 0 1 17 9v8a11 11 0 0 1 -17 9a11 11 0 0 1 -17 -9z"
+            />
+          ))
+      }
+      {tokens.map((i) => <path class="drug token" d={capsule} data-attrs={`token${i}`} {...view.attrs[`token${i}`]} />)}
+    </svg>
+    {
+      mode === 'volume' && (
+        <>
+          <svg class="vd-axis" viewBox="0 0 440 62" aria-hidden="true" focusable="false">
+            <line class="axis" x1={VD_AXIS.left} x2={VD_AXIS.right} y1="30" y2="30" />
+            {VD_AXIS.ticks.map((v) => (
+              <>
+                <line class="axis" x1={vdPosition(v)} x2={vdPosition(v)} y1="26" y2="34" />
+                <text x={vdPosition(v)} y="54" text-anchor="middle">{n(v)}</text>
+              </>
+            ))}
+            <line class="curve" x1={vdPosition(PLASMA_LITRES)} x2={vdPosition(PLASMA_LITRES)} y1="10" y2="38" />
+            <line class="reference" x1={vdPosition(BODY_WATER_LITRES)} x2={vdPosition(BODY_WATER_LITRES)} y1="10" y2="38" />
+            <g data-attrs="vdMark" {...view.attrs.vdMark}>
+              <rect class="mark probe-mark" x="-6.5" y="-6.5" width="13" height="13" transform="translate(0 30) rotate(45)" />
+            </g>
+          </svg>
+          <p class="axis-title x">{t.vdAxis}</p>
+        </>
+      )
+    }
+  </figure>
+
+  <ul class="legend" aria-label={strings.diagram.legend}>
+    {
+      legend.map(([mark, text]) => (
+        <li>
+          <span class={`swatch ${mark}`} aria-hidden="true" />
+          {text}
+        </li>
+      ))
+    }
+  </ul>
+
+  <dl class="readouts">
+    {
+      readouts.map((name) => (
+        <div>
+          <dt>{t.readouts[name]}</dt>
+          <dd data-text={name}>{view.texts[name]}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <p class="state" id={`${uid}-state`} data-description aria-live="polite">{view.description}</p>
+
+  <DiagramControls uid={uid} controls={CONTROLS[mode]} state={state} view={view} labels={t.controls} />
+  <DiagramFormula tex={t.formulas[mode]} note={t.formulaNotes[mode]} />
+</section>
+
+<script>
+  import { strings } from '../i18n';
+  import { mountDiagram } from '../lib/diagram-dom';
+  import { CONTROLS, DEFAULTS, partitionView, type PartitionMode } from '../lib/partition';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-diagram="partition"]')) {
+    const mode = root.dataset.mode as PartitionMode;
+    mountDiagram(root, CONTROLS[mode], DEFAULTS[mode], (state) => partitionView(mode, state, strings));
+  }
+</script>
