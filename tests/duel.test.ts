@@ -3,6 +3,8 @@ import {
   DUEL_SIZE,
   compare,
   draw,
+  inviteMessage,
+  pendingLabel,
   eligible,
   outcomeMessage,
   resolve,
@@ -114,5 +116,25 @@ describe('messages', () => {
       expect(message).not.toMatch(/nul|mauvais|raté|honte/i);
     }
     expect(outcomeMessage('lost', 'Gélule intrépide')).toContain('Gélule intrépide');
+  });
+});
+
+describe('telling the friend', () => {
+  it('says plainly that the friend has not played yet, and that the site sends no notification', () => {
+    const message = outcomeMessage('waiting', 'Fiole zen');
+    expect(message).toContain('En attente de Fiole zen');
+    expect(message).toMatch(/notification/);
+  });
+
+  it('writes a message the student can send, with the lesson and the address of the page', () => {
+    const message = inviteMessage('Pharmacodynamie', 'https://exemple.fr/defis/');
+    expect(message).toContain('Pharmacodynamie');
+    expect(message).toContain('https://exemple.fr/defis/');
+  });
+
+  it('counts the duels that wait for the student, or says nothing when there is none', () => {
+    expect(pendingLabel([])).toBe('');
+    expect(pendingLabel(['Fiole zen'])).toBe('Fiole zen vous a lancé un défi.');
+    expect(pendingLabel(['Fiole zen', 'Fiole zen', 'Goutte sage'])).toBe('3 défis vous attendent.');
   });
 });

@@ -1,6 +1,6 @@
 // Runs the duels page in the browser: sign-in, pseudonym, friends, and the list of duels.
 // The questions of a duel are shown by duel-play-dom.ts.
-import { DUEL_SIZE, compare, draw, eligible, outcomeMessage, resolve, scoreLine, type DuelLesson } from './duel';
+import { DUEL_SIZE, compare, draw, inviteMessage, pendingLabel, eligible, outcomeMessage, resolve, scoreLine, type DuelLesson } from './duel';
 import { el, playDuel, recap, scoreboard, type Players } from './duel-play-dom';
 import type { Question } from './schemas';
 import {
@@ -28,6 +28,8 @@ const ERRORS: Record<SocialErrorKind, string> = {
   too_many_requests: 'Trop de demandes en peu de temps. Réessayez dans quelques minutes.',
   network: "Le serveur n'a pas répondu. Vérifiez votre connexion, puis réessayez.",
 };
+/** How often the list of duels is read again while the student looks at it. */
+const RELOAD_EVERY_MS = 60_000;
 const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
 
 function readLessons(root: ParentNode): DuelLesson[] {
@@ -51,6 +53,7 @@ class DefisPage {
   private duels: Duel[] = [];
   private proposed: PseudonymParts = randomPseudonym(Math.random);
   private opponent: string | null = null;
+  private view = 'chargement';
 
   constructor(
     private readonly root: HTMLElement,
@@ -71,6 +74,7 @@ class DefisPage {
 
   /** Shows one view and moves the focus to its title, so that a screen reader announces it. */
   private show(view: string): void {
+    this.view = view;
     this.say('');
     for (const section of this.root.querySelectorAll<HTMLElement>('[data-vue]')) {
       section.hidden = section.dataset.vue !== view;
@@ -152,7 +156,9 @@ class DefisPage {
   private duelLine(duel: Duel): HTMLElement {
     const mineToPlay = duel.opponent === this.me?.id && duel.opponentResults === null;
     const other = this.nameOf(duel.challenger === this.me?.id ? duel.opponent : duel.challenger);
-    const label = `${other} · ${this.lessonOf(duel.lesson).title} · ${date.format(new Date(duel.createdAt))}`;
+    const sentAndOpen = duel.challenger === this.me?.id && duel.opponentResults === null;
+    const who = sentAndOpen ? `En attente de ${other}` : other;
+    const label = `${who} · ${this.lessonOf(duel.lesson).title} · ${date.format(new Date(duel.createdAt))}`;
     const open = el('button', { type: 'button', text: mineToPlay ? 'Jouer' : 'Voir' });
     if (mineToPlay) open.classList.add('voir');
     open.setAttribute('aria-label', `${mineToPlay ? 'Jouer le duel' : 'Voir le duel'} : ${label}`);
@@ -167,6 +173,35 @@ class DefisPage {
       const empty = el('li', { class: 'meta', text: 'Aucun pour le moment.' });
       this.find(`[data-liste="${list}"]`).replaceChildren(...(lines.length > 0 ? lines : [empty]));
     }
+    // A received duel is announced at the top of the page: the site sends no notification.
+    const banner = pendingLabel(sorted.toPlay.map((duel) => this.nameOf(duel.challenger)));
+    this.find('.invitation').hidden = banner === '';
+    if (this.find('.a-jouer').textContent !== banner) this.find('.a-jouer').textContent = banner;
+    const first = sorted.toPlay[0];
+    this.find<HTMLButtonElement>('.jouer-premier').onclick = first ? () => this.playReceived(first) : null;
+  }
+
+  /** Reads the duels again while the list is on screen, so that a new duel or an answer shows up. */
+  private async reloadDuels(): Promise<void> {
+    if (this.view !== 'accueil' || document.visibilityState !== 'visible' || !this.me) return;
+    try {
+      this.duels = await this.client.duels();
+      this.renderDuels();
+    } catch {
+      // A missed reload is not worth a message: the next one will do.
+    }
+  }
+
+  private tellFriend(lessonTitle: string): void {
+    const text = inviteMessage(lessonTitle, `${location.origin}${location.pathname}`);
+    const copy = (): Promise<void> =>
+      navigator.clipboard
+        .writeText(text)
+        .then(() => this.say('Message copié : collez-le dans la messagerie de votre choix.'))
+        .catch(() => this.say(`La copie a échoué. Message à envoyer : ${text}`));
+    // The phone's own share sheet when there is one; the student chooses the app and the person.
+    if (typeof navigator.share === 'function') void navigator.share({ text }).catch(() => undefined);
+    else void copy();
   }
 
   private async removeFriend(friend: string, name: string): Promise<void> {
@@ -203,6 +238,9 @@ class DefisPage {
       this.find<HTMLSelectElement>('#lecon').value = lesson;
     }
     this.showSize();
+    this.find('.ordre').textContent =
+      `Vous jouez en premier. ${this.nameOf(friend)} jouera ensuite les mêmes questions, à son rythme : ` +
+      "le défi l'attendra sur cette page. Le site n'envoie pas de notification.";
     this.show('nouveau');
   }
 
@@ -280,6 +318,9 @@ class DefisPage {
       recap(resolve(duel.questionIds, lesson.questions), mine, theirs, friend, lesson),
     );
     this.find<HTMLAnchorElement>('.lien-lecon').href = `${this.root.dataset.base ?? '/'}lecons/${lesson.slug}/`;
+    const tell = this.find<HTMLButtonElement>('.prevenir');
+    tell.hidden = !(challenger && result.outcome === 'waiting');
+    tell.onclick = () => this.tellFriend(lesson.title);
     const rematch = this.find<HTMLButtonElement>('.revanche');
     rematch.hidden = !this.friends.has(friendId);
     rematch.onclick = () => this.showNewDuel(friendId, duel.lesson);
@@ -394,8 +435,13 @@ class DefisPage {
     // The track selector saves the choice in its own handler; read it once that has run.
     document.querySelector('#filiere')?.addEventListener('change', () => setTimeout(() => this.showSize(), 0));
     for (const back of this.root.querySelectorAll<HTMLElement>('.retour')) {
-      back.addEventListener('click', () => this.show('accueil'));
+      back.addEventListener('click', () => {
+        this.show('accueil');
+        void this.reloadDuels();
+      });
     }
+    document.addEventListener('visibilitychange', () => void this.reloadDuels());
+    setInterval(() => void this.reloadDuels(), RELOAD_EVERY_MS);
     // Coming back to the tab announces the same student again: that must not interrupt a duel.
     this.client.onSignInChange((userId) => {
       if (userId !== (this.me?.id ?? null)) void this.refresh();

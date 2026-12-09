@@ -69,8 +69,20 @@ export function outcomeMessage(outcome: Outcome, friend: string): string {
     case 'tied':
       return `Égalité parfaite avec ${friend}. Une revanche pour vous départager ?`;
     case 'waiting':
-      return `Défi envoyé. Le résultat s'affichera quand ${friend} aura joué.`;
+      return `Défi envoyé. En attente de ${friend} : le résultat s'affichera ici dès que votre ami aura joué. Le site n'envoie pas de notification, pensez à le prévenir.`;
   }
+}
+
+/** What the student sends to a friend, by the means they choose: the site sends nothing itself. */
+export function inviteMessage(lessonTitle: string, pageUrl: string): string {
+  return `Je t'ai lancé un défi de pharmacologie sur « ${lessonTitle} ». À toi de jouer : ${pageUrl}`;
+}
+
+/** The line at the top of the page for the duels a student has received; empty when there is none. */
+export function pendingLabel(challengers: readonly string[]): string {
+  if (challengers.length === 0) return '';
+  if (challengers.length === 1) return `${challengers[0]} vous a lancé un défi.`;
+  return `${challengers.length} défis vous attendent.`;
 }
 
 /** A lesson as the duel page needs it: its questions and what they cite. */

@@ -21,6 +21,7 @@ export class DemoClient implements SocialApi {
   private profile: Profile | null = null;
   private friendList: Profile[] = [];
   private duelList: Duel[] = [];
+  private sentCount = 0;
   private listener: (userId: string | null) => void = () => undefined;
 
   async currentUser(): Promise<{ id: string; email: string } | null> {
@@ -79,19 +80,23 @@ export class DemoClient implements SocialApi {
     return this.duelList;
   }
 
-  /** The pretend friend answers at once, at random, and sends the same questions back. */
+  /**
+   * The pretend friend sends the same questions back, and answers every second duel at once:
+   * the others stay open, to show the waiting state.
+   */
   async sendDuel(me: string, duel: NewDuel): Promise<void> {
     const now = new Date().toISOString();
     const base = { lesson: duel.lesson, track: duel.track, questionIds: duel.questionIds, createdAt: now };
     const guesses = duel.questionIds.map(() => Math.random() < 0.6);
+    const answered = this.sentCount++ % 2 === 1;
     const sent: Duel = {
       ...base,
       id: crypto.randomUUID(),
       challenger: me,
       opponent: duel.opponent,
       challengerResults: duel.results,
-      opponentResults: this.duelList.length % 2 === 0 ? guesses : null,
-      answeredAt: this.duelList.length % 2 === 0 ? now : null,
+      opponentResults: answered ? guesses : null,
+      answeredAt: answered ? now : null,
     };
     const received: Duel = {
       ...base,
