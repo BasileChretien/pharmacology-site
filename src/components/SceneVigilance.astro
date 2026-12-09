@@ -23,17 +23,17 @@ export const VIGILANCE_SCENES = [
   'tooth-stain',
   'one-many',
   'checklist-four',
-  'right-1',
-  'right-2',
-  'right-3',
-  'right-4',
-  'right-5',
+  'vig-right-1',
+  'vig-right-2',
+  'vig-right-3',
+  'vig-right-4',
+  'vig-right-5',
   'dechallenge',
   'other-cause',
   'portal',
   'intercepted',
   'lookalike',
-  'margin',
+  'vig-margin',
   'overdose-dose',
   'overdose-exposure',
   'share-eneis',
@@ -111,8 +111,8 @@ const DUO: Record<string, [Duo, Duo]> = {
 const duo = DUO[name];
 
 // Boxes in a row. "checklist-four": the last box is ticked in the second state only.
-// "right-n": box n stands out, and is ticked in the second state.
-const rightIndex = name.startsWith('right-') ? Number(name.slice(6)) - 1 : -1;
+// "vig-right-n": box n stands out, and is ticked in the second state.
+const rightIndex = name.startsWith('vig-right-') ? Number(name.slice(10)) - 1 : -1;
 const boxCount = name === 'checklist-four' ? 4 : rightIndex >= 0 ? 5 : 0;
 const lastTicked = rightIndex >= 0 ? rightIndex : boxCount - 1;
 const boxX = (k: number): number => 120 + (k - (boxCount - 1) / 2) * 42 - 15;
@@ -406,7 +406,7 @@ const SHARES: [number, number] = [24 / 87, 39 / 89];
   )
 }
 {
-  name === 'margin' && (
+  name === 'vig-margin' && (
     <>
       <path class="arrow" d="M24 118H216" />
       <rect class="target s-off" x="24" y="30" width="192" height="88" />
