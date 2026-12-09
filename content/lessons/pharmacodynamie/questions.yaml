@@ -1,0 +1,222 @@
+# Numbers in the shared questions describe a fictitious drug.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-definition
+    type: qru
+    tracks: [all]
+    stem: "Quelle proposition définit la pharmacodynamie ?"
+    options:
+      - { text: "L'étude de l'action du médicament sur l'organisme", correct: true }
+      - { text: "L'étude du devenir du médicament dans l'organisme" }
+      - { text: "L'étude de la fabrication des formes galéniques" }
+      - { text: "L'étude du coût des médicaments" }
+    explanation: "La pharmacodynamie étudie ce que le médicament fait à l'organisme. Le devenir du médicament dans l'organisme relève de la pharmacocinétique."
+    sources: [sp-pharmacodynamics]
+
+  - id: q-cibles
+    type: qrm
+    tracks: [all]
+    stem: "Parmi ces structures, lesquelles sont des cibles de médicaments ?"
+    options:
+      - { text: "Les canaux ioniques", correct: true }
+      - { text: "Les enzymes", correct: true }
+      - { text: "Les transporteurs", correct: true }
+      - { text: "Les récepteurs qui règlent la transcription de l'ADN", correct: true }
+    explanation: "Avec les récepteurs, ce sont les cinq grandes catégories de cibles. Toutes les propositions sont exactes."
+    sources: [cnpm-cibles]
+
+  - id: q-delai
+    type: qru
+    tracks: [all]
+    stem: "Pour quelle cible l'effet d'un médicament demande-t-il le plus de temps à l'échelle de la cellule ?"
+    options:
+      - { text: "Un récepteur qui règle la transcription de l'ADN", correct: true }
+      - { text: "Un canal ionique" }
+      - { text: "Un récepteur couplé à une protéine G" }
+      - { text: "Un récepteur doté d'une activité enzymatique" }
+    explanation: "Quand la transcription est en jeu, l'effet demande quelques heures. Il faut de l'ordre de la milliseconde pour un canal, quelques secondes pour un récepteur, quelques minutes pour un récepteur-enzyme."
+    sources: [cnpm-cibles]
+
+  - id: q-puissance
+    type: qru
+    tracks: [all]
+    stem: "Deux médicaments A et B ont le même effet maximal. La CE50 de A est de 1 mg/L, celle de B de 10 mg/L. Quelle proposition est exacte ?"
+    options:
+      - { text: "A est plus puissant que B, et leur efficacité est la même", correct: true }
+      - { text: "B est plus puissant que A, et leur efficacité est la même" }
+      - { text: "A est plus efficace que B" }
+      - { text: "A et B ont la même puissance" }
+    explanation: "La puissance se lit sur la CE50 : plus elle est basse, plus le médicament est puissant. L'efficacité se lit sur l'effet maximal, ici identique."
+    sources: [cnpm-concentration-effet, cnpm-dose-effet]
+
+  - id: q-ce50
+    type: calcul
+    tracks: [all]
+    stem: "Un médicament fictif a un effet maximal de 80 mmHg de baisse de la pression artérielle. Quel effet, en mmHg, obtient-on quand sa concentration est égale à sa CE50 ?"
+    answer: "40"
+    explanation: "Par définition, la CE50 est la concentration qui donne la moitié de l'effet maximal : 80 / 2 = 40 mmHg."
+    sources: [cnpm-concentration-effet]
+
+  - id: q-emax-calcul
+    type: calcul
+    tracks: [all]
+    stem: "Un médicament fictif a un effet maximal de 100 % et une CE50 de 5 mg/L. Le coefficient de Hill vaut 1. Quel est l'effet, en pourcentage, à la concentration de 15 mg/L ?"
+    answer: "75"
+    explanation: "E = Emax × C / (CE50 + C) = 100 × 15 / (5 + 15) = 75 %."
+    sources: [cnpm-dose-effet]
+
+  - id: q-agoniste-partiel
+    type: qrm
+    tracks: [all]
+    stem: "Quelles propositions sont exactes à propos d'un agoniste partiel ?"
+    options:
+      - { text: "Son activité intrinsèque est comprise entre 0 et 1", correct: true }
+      - { text: "Son effet maximal est plus bas que celui d'un agoniste entier", correct: true }
+      - { text: "En présence d'un agoniste entier, il se comporte comme un antagoniste compétitif", correct: true }
+      - { text: "Il atteint l'effet d'un agoniste entier s'il occupe tous les récepteurs" }
+    explanation: "Un agoniste partiel active le récepteur moins qu'un agoniste entier : même en occupant tous les récepteurs, il n'atteint pas le même effet maximal. Face à un agoniste entier, il se comporte comme un antagoniste compétitif."
+    sources: [cnpm-concentration-effet]
+
+  - id: q-affinite
+    type: qru
+    tracks: [all]
+    stem: "Deux agonistes du même récepteur ont la même affinité. L'activité intrinsèque du second est plus faible. Que montrent leurs courbes concentration-effet ?"
+    options:
+      - { text: "La même CE50, et un plateau plus bas pour le second", correct: true }
+      - { text: "Le même plateau, et une CE50 plus élevée pour le second" }
+      - { text: "Deux courbes identiques" }
+      - { text: "Un plateau plus haut pour le second" }
+    explanation: "L'affinité fixe la position de la courbe (la CE50), l'activité intrinsèque fixe la hauteur du plateau. Les deux sont indépendantes."
+    sources: [cnpm-concentration-effet]
+
+  - id: q-competitif
+    type: qru
+    tracks: [all]
+    stem: "Un antagoniste compétitif réversible est ajouté à un agoniste. Comment retrouver l'effet de départ ?"
+    options:
+      - { text: "En augmentant la concentration de l'agoniste", correct: true }
+      - { text: "C'est impossible : l'effet maximal est abaissé" }
+      - { text: "En diminuant la concentration de l'agoniste" }
+      - { text: "En ajoutant un second antagoniste" }
+    explanation: "L'antagonisme compétitif réversible est surmontable : la courbe de l'agoniste est décalée vers la droite, mais son plateau n'est pas abaissé."
+    sources: [cnpm-concentration-effet]
+
+  - id: q-irreversible
+    type: qru
+    tracks: [all]
+    stem: "Dans un tissu sans récepteurs de réserve, que fait un antagoniste irréversible à la courbe concentration-effet de l'agoniste ?"
+    options:
+      - { text: "Il abaisse l'effet maximal, même si l'on augmente la concentration d'agoniste", correct: true }
+      - { text: "Il décale la courbe vers la droite sans changer l'effet maximal" }
+      - { text: "Il décale la courbe vers la gauche" }
+      - { text: "Il ne change pas la courbe" }
+    explanation: "Un antagoniste irréversible laisse moins de récepteurs disponibles : augmenter la concentration d'agoniste ne permet pas de surmonter l'antagonisme, et l'effet maximal baisse."
+    sources: [cnpm-concentration-effet]
+
+  - id: q-reserve
+    type: qru
+    tracks: [all]
+    stem: "Que signifie l'existence de récepteurs de réserve pour un agoniste entier ?"
+    options:
+      - { text: "Il atteint l'effet maximal sans occuper tous les récepteurs", correct: true }
+      - { text: "Il doit occuper tous les récepteurs pour atteindre l'effet maximal" }
+      - { text: "Il ne peut pas atteindre l'effet maximal" }
+      - { text: "Il se comporte comme un antagoniste" }
+    explanation: "Un agoniste entier peut produire l'effet maximal en n'occupant qu'une partie des récepteurs. Les autres sont dits de réserve."
+    sources: [cnpm-concentration-effet, sp-pharmacodynamics]
+
+  - id: q-synergie
+    type: qru
+    tracks: [all]
+    stem: "Seul, le médicament A baisse une mesure de 10 unités, et le médicament B de 15 unités. Associés, ils la baissent de 40 unités. Comment qualifier cette synergie ?"
+    options:
+      - { text: "Potentialisatrice", correct: true }
+      - { text: "Additive" }
+      - { text: "Additive partielle" }
+      - { text: "Il s'agit d'un antagonisme" }
+    explanation: "La somme des effets pris séparément est de 25 unités. L'effet de l'association (40) lui est supérieur : la synergie est potentialisatrice."
+    sources: [cnpm-concentration-effet]
+
+  - id: q-dose-effet
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi est-il difficile de parler de relation dose-effet après une dose unique ?"
+    options:
+      - { text: "Parce que la concentration, donc l'effet, change au cours du temps pour une même dose", correct: true }
+      - { text: "Parce qu'une dose unique ne produit aucun effet" }
+      - { text: "Parce que la concentration reste constante" }
+      - { text: "Parce que l'effet ne dépend pas de la concentration" }
+    explanation: "Après une dose unique, la concentration monte puis redescend et l'effet suit : une même dose donne des effets différents selon le moment. À l'état d'équilibre, la concentration est directement liée à la dose."
+    sources: [cnpm-dose-effet]
+
+  - id: q-agoniste-inverse
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un ligand a une affinité plus forte pour l'état inactif d'un récepteur que pour son état actif. Comment l'appelle-t-on ?"
+    options:
+      - { text: "Un agoniste inverse", correct: true }
+      - { text: "Un agoniste partiel" }
+      - { text: "Un antagoniste compétitif" }
+      - { text: "Un agoniste entier" }
+    explanation: "L'agoniste inverse déplace l'équilibre vers l'état inactif et réduit l'activité de base du récepteur. Un antagoniste compétitif a la même affinité pour les deux états."
+    sources: [cnpm-concentration-effet]
+
+  - id: q-binaire
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Pour un effet binaire, que donne la courbe concentration-effet ?"
+    options:
+      - { text: "La proportion d'individus chez qui l'effet survient, selon la concentration", correct: true }
+      - { text: "L'intensité de l'effet chez un individu, selon la concentration" }
+      - { text: "La durée de l'effet, selon la concentration" }
+      - { text: "La concentration, selon la dose" }
+    explanation: "Pour un effet binaire, la courbe est de nature statistique : elle donne la part des individus qui présentent l'effet. Pour un effet quantitatif, elle donne l'intensité de l'effet chez un individu."
+    sources: [cnpm-dose-effet]
+
+  - id: q-tolerance
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient reçoit un opioïde depuis longtemps, et l'effet de la même dose diminue. Comment s'appelle ce phénomène ?"
+    options:
+      - { text: "La tolérance", correct: true }
+      - { text: "La potentialisation" }
+      - { text: "L'antagonisme compétitif" }
+      - { text: "La biodisponibilité" }
+    explanation: "La tolérance est la baisse de l'effet quand le traitement se poursuit. Elle est fréquente lors d'un traitement prolongé par un opioïde ; la baisse du nombre de récepteurs en est l'un des mécanismes."
+    sources: [sp-pharmacodynamics]
+
+  - id: q-anesthesiques
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Quelle est la cible des anesthésiques locaux ?"
+    options:
+      - { text: "Les canaux sodiques", correct: true }
+      - { text: "Les canaux calciques de type L" }
+      - { text: "La cyclooxygénase" }
+      - { text: "La pompe à protons" }
+    explanation: "Les anesthésiques locaux empêchent le passage du courant sodique et la dépolarisation de la membrane, donc la naissance et la conduction de l'influx nerveux."
+    sources: [cnpm-cibles]
+
+  - id: q-steroides
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Pourquoi les hormones stéroïdes peuvent-elles se lier à un récepteur situé dans la cellule ?"
+    options:
+      - { text: "Parce qu'elles sont hydrophobes et traversent les membranes", correct: true }
+      - { text: "Parce qu'elles ouvrent un canal ionique" }
+      - { text: "Parce qu'elles sont trop grosses pour rester dans le sang" }
+      - { text: "Parce qu'un transporteur de la pompe à protons les fait entrer" }
+    explanation: "Les hormones stéroïdes sont des molécules hydrophobes, capables de franchir les membranes. Elles se lient à un récepteur intracellulaire qui module la transcription de l'ADN."
+    sources: [cnpm-cibles]
+
+  - id: q-cibles-courantes
+    type: qrm
+    tracks: [reeducation, infirmier]
+    stem: "Quels médicaments ont une enzyme pour cible ?"
+    options:
+      - { text: "L'aspirine", correct: true }
+      - { text: "Les statines", correct: true }
+      - { text: "Les anesthésiques locaux" }
+      - { text: "Les antagonistes calciques" }
+    explanation: "L'aspirine inhibe la cyclooxygénase et les statines la HMG-CoA réductase. Les anesthésiques locaux et les antagonistes calciques ont pour cible des canaux ioniques."
+    sources: [cnpm-cibles]

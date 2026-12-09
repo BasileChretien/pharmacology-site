@@ -1,0 +1,312 @@
+---
+title: "Pharmacodynamie : cibles, agonistes et antagonistes"
+summary: "Un médicament agit en se liant à une cible. La relation entre sa concentration et son effet se résume par une puissance, une efficacité et une pente ; elle permet de distinguer agonistes entiers, agonistes partiels et antagonistes."
+level: cycle-1
+tracks: [all]
+curriculum:
+  - core-pd
+  - med-g-bases
+  - pha-g-scpharma
+  - pha-internat:5
+  - pha-internat:6
+  - ide-b1
+  - mai-socle-pharmaco
+  - odo-g-pharmaco
+  - kine-ue3
+review:
+  status: drafted
+sources:
+  - id: cnpm-cibles
+    title: "Différents types de structure sur lesquelles agissent les médicaments"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (mise à jour du 5 juin 2025)"
+    url: "https://pharmacomedicale.org/pharmacologie/pharmacologie-medicale-vue-d-ensemble/32-differents-types-de-structure-sur-lesquelles-agissent-les-medicaments"
+    accessed: 2026-12-09
+  - id: cnpm-concentration-effet
+    title: "Relations concentration – effets"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (mise à jour du 5 juin 2025 ; partie « Notion d'antagoniste » du 20 mai 2015)"
+    url: "https://pharmacomedicale.org/pharmacologie/pharmacologie-medicale-vue-d-ensemble/34-relations-concentration-effets"
+    accessed: 2026-12-09
+  - id: cnpm-dose-effet
+    title: "Relation dose - effet clinique"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (mises à jour du 5 juin 2025 et du 20 mai 2026)"
+    url: "https://pharmacomedicale.org/pharmacologie/pharmacologie-medicale-vue-d-ensemble/35-relation-dose-effet-clinique"
+    accessed: 2026-12-09
+  - id: sp-pharmacodynamics
+    title: "Pharmacodynamics"
+    publisher: "Marino M, Jamal Z, Zito PM. StatPearls, NCBI Bookshelf NBK507791 (mise à jour du 29 janvier 2023)"
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK507791/"
+    accessed: 2026-12-09
+updated: 2026-12-09
+---
+
+La pharmacocinétique décrit ce que l'organisme fait au médicament. La pharmacodynamie décrit
+l'inverse : ce que le médicament fait à l'organisme [[4]](#source-sp-pharmacodynamics). Elle
+répond à deux questions : sur quoi le médicament agit-il, et comment son effet varie-t-il avec
+sa concentration ?
+
+Les exemples chiffrés du tronc commun portent sur un médicament fictif.
+
+## Un médicament agit sur une cible
+
+La plupart des médicaments agissent en se liant à une grosse molécule de l'organisme, leur
+cible. Cette liaison déclenche une suite d'évènements dans la cellule, et c'est elle qui
+aboutit à l'effet, utile ou toxique [[1]](#source-cnpm-cibles).
+
+Deux conséquences en découlent [[1]](#source-cnpm-cibles) :
+
+- un médicament agit là où sa cible est présente. La répartition de la cible dans les tissus
+  explique à la fois ses effets recherchés et ses effets toxiques ;
+- un médicament a rarement une seule cible : il en a souvent plusieurs.
+
+On range les cibles en cinq grandes catégories [[1]](#source-cnpm-cibles).
+
+| Cible | Ce que fait le médicament | Exemples cités par la source |
+| --- | --- | --- |
+| Récepteur, par exemple couplé à une protéine G | Il se lie au récepteur, qui transmet ou non un signal à la cellule | Récepteurs de l'adrénaline, de la dopamine, de la morphine ; récepteurs muscariniques de l'acétylcholine |
+| Canal ionique | Il ouvre ou bloque le passage d'un ion | Anesthésiques locaux (canal sodique), antagonistes calciques (canal calcique de type L) |
+| Enzyme | Le plus souvent, il l'inhibe | Aspirine (cyclooxygénase), statines (HMG-CoA réductase), inhibiteurs de l'enzyme de conversion |
+| Transporteur | Il le bloque, dans les exemples cités | Digitaliques (Na+/K+ ATPase), oméprazole (pompe à protons), furosémide, fluoxétine (recapture de la sérotonine) |
+| Récepteur qui règle la transcription de l'ADN | Il modifie la synthèse de protéines | Glucocorticoïdes, estradiol, progestérone, testostérone, hormones thyroïdiennes, vitamine D |
+
+Ce tableau résume la page du Collège national de pharmacologie médicale
+[[1]](#source-cnpm-cibles).
+
+La nature de la cible fixe le délai de l'effet à l'échelle de la cellule : de l'ordre de la
+milliseconde pour un canal ionique, quelques secondes pour un récepteur, quelques minutes pour
+un récepteur doté d'une activité enzymatique, quelques heures quand la transcription de l'ADN
+est en jeu [[1]](#source-cnpm-cibles).
+
+<Verif
+  question="Deux médicaments atteignent leur cible au même moment. L'un bloque un canal ionique, l'autre agit sur la transcription de l'ADN. Lequel a l'effet le plus rapide ?"
+  options={["Celui qui bloque le canal ionique", "Celui qui agit sur la transcription", "Les deux agissent dans le même délai"]}
+  correct={0}
+  explication="La réponse d'un canal ionique se compte en millisecondes. Quand la transcription est en jeu, il faut fabriquer de nouvelles protéines : l'effet demande des heures."
+/>
+
+## La relation entre concentration et effet
+
+La capacité d'un médicament à se fixer sur son récepteur est son **affinité**. Dans le modèle
+le plus simple, la liaison est réversible et l'effet est proportionnel au nombre de récepteurs
+occupés. Ce modèle laisse de côté l'amplification du signal dans la cellule
+[[2]](#source-cnpm-concentration-effet).
+
+Si l'on trace l'effet en fonction du logarithme de la concentration, on obtient une courbe en
+S, une sigmoïde [[2]](#source-cnpm-concentration-effet). L'effet augmente d'abord lentement,
+puis presque en ligne droite entre 20 et 80 % du maximum, puis de nouveau lentement jusqu'à un
+plateau [[3]](#source-cnpm-dose-effet).
+
+Trois grandeurs décrivent cette courbe [[2]](#source-cnpm-concentration-effet)
+[[3]](#source-cnpm-dose-effet) :
+
+- **l'effet maximal**, $E_{max}$ : la hauteur du plateau. C'est l'**efficacité** du médicament ;
+- **la concentration efficace 50**, $CE_{50}$ : la concentration qui donne la moitié de l'effet
+  maximal. Elle mesure la **puissance** : plus la $CE_{50}$ est basse, plus le médicament est
+  puissant ;
+- **la pente** : plus elle est forte, plus l'effet se rapproche d'un « tout ou rien ».
+
+Chez l'homme, la relation s'écrit le plus souvent ainsi [[3]](#source-cnpm-dose-effet) :
+
+$$
+E = \frac{E_{max} \times C^{\gamma}}{CE_{50}^{\gamma} + C^{\gamma}}
+$$
+
+$C$ est la concentration et $\gamma$ le coefficient de Hill, qui traduit la pente. Quand
+$\gamma = 1$, la formule se simplifie : $E = E_{max} \times C / (CE_{50} + C)$
+[[3]](#source-cnpm-dose-effet).
+
+Puissance et efficacité sont deux choses différentes : un médicament peut agir à faible
+concentration et avoir pourtant un effet maximal plus bas qu'un autre
+[[2]](#source-cnpm-concentration-effet).
+
+<Verif
+  question="Un médicament fictif a un effet maximal de 100 % et une concentration efficace 50 de 2 mg/L. Le coefficient de Hill vaut 1. Quel effet attendre à 6 mg/L ?"
+  options={["50 %", "75 %", "100 %"]}
+  correct={1}
+  explication="E = Emax × C / (CE50 + C) = 100 × 6 / (2 + 6) = 75 %. Tripler la concentration par rapport à la CE50 ne triple pas l'effet : la courbe s'aplatit près du plateau."
+/>
+
+### De la concentration à la dose
+
+Après une dose unique, la concentration monte puis redescend, et l'effet fait de même : une
+même dose donne des effets différents selon le moment. On ne peut donc pas vraiment parler de
+relation dose-effet, et il vaut mieux raisonner sur la concentration
+[[3]](#source-cnpm-dose-effet).
+
+Après des administrations répétées, à l'état d'équilibre, la concentration est directement
+liée à la dose. Parler de relation dose-effet a alors un sens
+[[3]](#source-cnpm-dose-effet).
+
+Ce que l'on observe chez un patient dépend donc de deux séries de facteurs
+[[3]](#source-cnpm-dose-effet) :
+
+- des facteurs pharmacocinétiques (biodisponibilité, volume de distribution, clairance), qui
+  relient la dose à la concentration ;
+- des facteurs pharmacodynamiques (efficacité, puissance), qui relient la concentration à
+  l'effet.
+
+## Agonistes et antagonistes
+
+Un médicament qui se lie à un récepteur et l'active est un **agoniste**. Un médicament qui s'y
+lie sans l'activer est un **antagoniste** [[2]](#source-cnpm-concentration-effet).
+
+Tous les agonistes d'un même récepteur ne produisent pas le même effet maximal. On mesure
+cette capacité par l'**activité intrinsèque**, notée $\alpha$, comprise entre 0 et 1
+[[2]](#source-cnpm-concentration-effet) :
+
+| | Activité intrinsèque | Effet maximal |
+| --- | --- | --- |
+| Agoniste entier | $\alpha = 1$ | Le plus élevé possible sur ce récepteur |
+| Agoniste partiel | $0 < \alpha < 1$ | Plus bas, même quand tous les récepteurs sont occupés |
+| Antagoniste | $\alpha = 0$ | Aucun effet propre |
+
+L'affinité et l'activité intrinsèque sont indépendantes
+[[2]](#source-cnpm-concentration-effet) :
+
+- deux agonistes de même activité intrinsèque mais d'affinité différente ont le même plateau.
+  La courbe de celui dont l'affinité est la plus forte est décalée vers la gauche : sa
+  $CE_{50}$ est plus basse ;
+- deux agonistes de même affinité mais d'activité intrinsèque différente ont la même
+  $CE_{50}$. Le plateau de l'un est plus bas.
+
+Un agoniste entier peut atteindre l'effet maximal sans occuper tous les récepteurs. Ceux dont
+il n'a pas besoin sont appelés **récepteurs de réserve**
+[[2]](#source-cnpm-concentration-effet).
+
+En présence d'un agoniste entier, un agoniste partiel se comporte comme un antagoniste
+compétitif [[2]](#source-cnpm-concentration-effet).
+
+## Les antagonistes ne se ressemblent pas
+
+On distingue les antagonistes par ce qu'ils font à la courbe concentration-effet de
+l'agoniste [[2]](#source-cnpm-concentration-effet).
+
+**L'antagoniste compétitif réversible.** On le dit surmontable : si l'on augmente la
+concentration de l'agoniste, on retrouve l'effet de départ. La courbe de l'agoniste est
+décalée vers la droite, sans que son plateau baisse
+[[2]](#source-cnpm-concentration-effet).
+
+**L'antagoniste irréversible, ou non compétitif.** Il se lie au récepteur très fortement,
+parfois par une liaison covalente, ou bien à un autre site. Augmenter la concentration de
+l'agoniste ne suffit plus : il reste moins de récepteurs disponibles, et l'effet maximal de
+l'agoniste baisse. S'il existe des récepteurs de réserve, la courbe glisse d'abord vers la
+droite, et le plateau ne baisse que lorsque la réserve est épuisée
+[[2]](#source-cnpm-concentration-effet).
+
+**L'antagoniste physiologique, ou fonctionnel.** Il ne touche pas au récepteur de l'agoniste.
+Il s'oppose à son effet en agissant sur un autre récepteur ou un autre système
+[[2]](#source-cnpm-concentration-effet).
+
+<Verif
+  question="En présence d'un antagoniste, la courbe concentration-effet d'un agoniste est décalée vers la droite, et son plateau est inchangé. De quel antagoniste s'agit-il ?"
+  options={["Un antagoniste compétitif réversible", "Un antagoniste irréversible, sans récepteurs de réserve", "Aucun antagoniste ne donne cette courbe"]}
+  correct={0}
+  explication="L'antagonisme compétitif réversible est surmontable : il faut plus d'agoniste pour le même effet (courbe à droite), mais l'effet maximal reste accessible. Un antagoniste irréversible, sans récepteurs de réserve, fait baisser le plateau."
+/>
+
+## Associer deux médicaments
+
+Quand deux médicaments vont dans le même sens, on compare l'effet de l'association à la somme
+des effets de chacun pris seul [[2]](#source-cnpm-concentration-effet) :
+
+- égal à la somme : la synergie est **additive** ;
+- inférieur à la somme : elle est **additive partielle** ;
+- supérieur à la somme : elle est **potentialisatrice**.
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · agoniste inverse et puissance d'un antagoniste">
+
+Un récepteur existe sous au moins deux états, actif et inactif, et ce que fait un ligand
+dépend de son affinité pour chacun [[2]](#source-cnpm-concentration-effet) :
+
+- affinité nettement plus forte pour l'état actif : agoniste entier ;
+- affinité un peu plus forte pour l'état actif : agoniste partiel ;
+- même affinité pour les deux états : antagoniste compétitif, sans effet propre mais qui gêne
+  la liaison des autres ligands ;
+- affinité plus forte pour l'état inactif : **agoniste inverse**. Si le récepteur a une
+  activité de base, il la réduit, et son effet peut être opposé à celui de l'agoniste.
+
+La puissance d'un antagoniste compétitif réversible se mesure par le $pA_2$ : le logarithme
+négatif de la concentration d'antagoniste qui oblige à doubler la concentration d'agoniste
+pour garder le même effet. Plus le $pA_2$ est élevé, plus l'antagoniste est puissant
+[[2]](#source-cnpm-concentration-effet).
+
+</Bloc>
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · effet mesuré ou effet en tout ou rien">
+
+Un effet peut être quantitatif (une pression artérielle) ou binaire (l'effet survient ou
+non). Dans les deux cas la courbe est une sigmoïde, mais elle ne dit pas la même chose
+[[3]](#source-cnpm-dose-effet) :
+
+- pour un effet quantitatif, elle donne l'intensité de l'effet chez un individu ;
+- pour un effet binaire, elle donne la proportion d'individus chez qui l'effet survient. La
+  concentration efficace 50 est alors celle qui produit l'effet chez la moitié des individus.
+
+</Bloc>
+
+<Bloc filieres="medecine, pharmacie, infirmier" titre="Exposition prolongée · le nombre de récepteurs change">
+
+L'exposition prolongée d'un récepteur à un agoniste fait en général baisser le nombre de
+récepteurs ; l'exposition prolongée à un antagoniste le fait en général augmenter
+[[4]](#source-sp-pharmacodynamics). Le premier phénomène participe à la tolérance, c'est-à-dire
+à la baisse de l'effet quand le traitement se poursuit. Elle est fréquente lors d'un
+traitement prolongé par un opioïde, et passe par plusieurs mécanismes
+[[4]](#source-sp-pharmacodynamics).
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Sciences infirmières · l'effet peut se faire attendre">
+
+Un médicament peut être présent dans le plasma avant que son effet n'apparaisse. Deux raisons
+possibles : il doit encore gagner le tissu ou la cellule où il agit, et le signal doit se
+propager dans la cellule [[4]](#source-sp-pharmacodynamics). Le délai dépend aussi de la
+cible : quelques heures quand le médicament agit sur la transcription de l'ADN, comme les
+glucocorticoïdes [[1]](#source-cnpm-cibles).
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · les hormones stéroïdes agissent dans le noyau">
+
+L'estradiol et la progestérone, comme les autres hormones stéroïdes, sont des molécules
+hydrophobes : elles traversent les membranes et se lient à un récepteur situé dans la
+cellule. Ce récepteur module la transcription de l'ADN, donc la synthèse de protéines
+[[1]](#source-cnpm-cibles). Leurs effets par cette voie demandent des heures
+[[1]](#source-cnpm-cibles).
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · les anesthésiques locaux">
+
+Les anesthésiques locaux ont pour cible les canaux sodiques. Ils empêchent le passage du
+courant sodique et la dépolarisation de la membrane : l'influx nerveux ne peut plus naître ni
+se propager [[1]](#source-cnpm-cibles).
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie et pédicurie-podologie · des cibles derrière des médicaments courants">
+
+Quelques médicaments que vos patients peuvent prendre, avec leur cible
+[[1]](#source-cnpm-cibles) :
+
+- l'aspirine inhibe une enzyme, la cyclooxygénase ;
+- les statines inhibent une enzyme, la HMG-CoA réductase ;
+- les antagonistes calciques bloquent l'entrée du calcium dans la cellule par les canaux
+  calciques de type L ;
+- les digitaliques inhibent un transporteur du muscle cardiaque, la Na+/K+ ATPase.
+
+</Bloc>
+
+## À retenir
+
+- La pharmacodynamie étudie l'action du médicament sur l'organisme.
+- Un médicament agit en se liant à une cible : récepteur, canal ionique, enzyme, transporteur,
+  récepteur qui règle la transcription.
+- La courbe concentration-effet est une sigmoïde, décrite par l'effet maximal (efficacité), la
+  $CE_{50}$ (puissance) et la pente.
+- Un agoniste active le récepteur ; un agoniste partiel a un effet maximal plus bas ; un
+  antagoniste n'a pas d'effet propre.
+- Affinité et activité intrinsèque sont indépendantes.
+- Un antagoniste compétitif réversible décale la courbe de l'agoniste vers la droite sans
+  baisser son plateau ; un antagoniste irréversible fait baisser le plateau.
+- On ne parle de relation dose-effet qu'à l'état d'équilibre.

@@ -1,0 +1,197 @@
+# tier: 1 fundamentals, 2 classes and prototypes, 3 clinical traps and populations.
+cards:
+  - id: pd-definition
+    tier: 1
+    tracks: [all]
+    front: "Qu'étudie la pharmacodynamie ?"
+    back: "L'action du médicament sur l'organisme. La pharmacocinétique étudie l'inverse : ce que l'organisme fait au médicament."
+    sources: [sp-pharmacodynamics]
+
+  - id: cibles
+    tier: 1
+    tracks: [all]
+    front: "Quelles sont les cinq grandes catégories de cibles des médicaments ?"
+    back: "Les récepteurs, les canaux ioniques, les enzymes, les transporteurs et les récepteurs qui règlent la transcription de l'ADN."
+    sources: [cnpm-cibles]
+
+  - id: cible-repartition
+    tier: 1
+    tracks: [all]
+    front: "Pourquoi la répartition d'une cible dans les tissus compte-t-elle ?"
+    back: "Parce que le médicament agit là où sa cible est présente : cette répartition explique ses effets recherchés comme ses effets toxiques."
+    sources: [cnpm-cibles]
+
+  - id: cible-delai
+    tier: 1
+    tracks: [all]
+    front: "Classez ces cibles de l'effet le plus rapide au plus lent : récepteur nucléaire, canal ionique, récepteur-enzyme, récepteur."
+    back: "Canal ionique (millisecondes), récepteur (secondes), récepteur-enzyme (minutes), récepteur nucléaire (heures)."
+    sources: [cnpm-cibles]
+
+  - id: affinite
+    tier: 1
+    tracks: [all]
+    front: "Qu'est-ce que l'affinité d'un médicament pour un récepteur ?"
+    back: "Sa capacité à se fixer sur ce récepteur."
+    sources: [cnpm-concentration-effet]
+
+  - id: sigmoide
+    tier: 1
+    tracks: [all]
+    front: "Quelle est la forme de la courbe de l'effet en fonction du logarithme de la concentration ?"
+    back: "Une sigmoïde (courbe en S), qui se termine par un plateau : l'effet maximal."
+    sources: [cnpm-concentration-effet]
+
+  - id: emax
+    tier: 1
+    tracks: [all]
+    front: "Que représente l'effet maximal (Emax) d'un médicament ?"
+    back: "Son efficacité : le plus grand effet qu'il peut produire, c'est-à-dire le plateau de la courbe concentration-effet."
+    sources: [cnpm-concentration-effet, cnpm-dose-effet]
+
+  - id: ce50
+    tier: 1
+    tracks: [all]
+    front: "Qu'est-ce que la concentration efficace 50 (CE50), et que mesure-t-elle ?"
+    back: "La concentration qui donne la moitié de l'effet maximal. Elle mesure la puissance : plus elle est basse, plus le médicament est puissant."
+    sources: [cnpm-concentration-effet, cnpm-dose-effet]
+
+  - id: pente
+    tier: 1
+    tracks: [all]
+    front: "Que signifie une pente forte de la relation concentration-effet ?"
+    back: "Que l'effet se rapproche d'un « tout ou rien » : une petite variation de concentration change beaucoup l'effet."
+    sources: [cnpm-dose-effet, sp-pharmacodynamics]
+
+  - id: agoniste
+    tier: 1
+    tracks: [all]
+    front: "Quelle est la différence entre un agoniste et un antagoniste ?"
+    back: "Les deux se lient au récepteur. L'agoniste l'active ; l'antagoniste ne l'active pas."
+    sources: [cnpm-concentration-effet]
+
+  - id: activite-intrinseque
+    tier: 1
+    tracks: [all]
+    front: "Que vaut l'activité intrinsèque d'un agoniste entier, d'un agoniste partiel et d'un antagoniste ?"
+    back: "1 pour l'agoniste entier, entre 0 et 1 pour l'agoniste partiel, 0 pour l'antagoniste."
+    sources: [cnpm-concentration-effet]
+
+  - id: agoniste-partiel
+    tier: 1
+    tracks: [all]
+    front: "Un agoniste partiel peut-il atteindre l'effet d'un agoniste entier en occupant tous les récepteurs ?"
+    back: "Non. Même en occupant tous les récepteurs, son effet maximal reste plus bas."
+    sources: [cnpm-concentration-effet]
+
+  - id: affinite-activite
+    tier: 1
+    tracks: [all]
+    front: "Deux agonistes ont la même activité intrinsèque, mais l'un a une affinité plus forte. Que voit-on sur leurs courbes ?"
+    back: "Le même plateau. La courbe du plus affin est décalée vers la gauche : sa CE50 est plus basse."
+    sources: [cnpm-concentration-effet]
+
+  - id: recepteurs-reserve
+    tier: 1
+    tracks: [all]
+    front: "Que sont les récepteurs de réserve ?"
+    back: "Les récepteurs dont un agoniste entier n'a pas besoin pour atteindre l'effet maximal."
+    sources: [cnpm-concentration-effet, sp-pharmacodynamics]
+
+  - id: antagoniste-competitif
+    tier: 1
+    tracks: [all]
+    front: "Que fait un antagoniste compétitif réversible à la courbe concentration-effet de l'agoniste ?"
+    back: "Il la décale vers la droite sans baisser son plateau : l'antagonisme est surmontable en augmentant la concentration d'agoniste."
+    sources: [cnpm-concentration-effet]
+
+  - id: antagoniste-irreversible
+    tier: 1
+    tracks: [all]
+    front: "Que fait un antagoniste irréversible à l'effet maximal de l'agoniste ?"
+    back: "Il le fait baisser : l'antagonisme n'est pas surmontable. S'il existe des récepteurs de réserve, le plateau ne baisse qu'une fois la réserve épuisée."
+    sources: [cnpm-concentration-effet]
+
+  - id: antagoniste-physiologique
+    tier: 1
+    tracks: [all]
+    front: "Qu'est-ce qu'un antagoniste physiologique (ou fonctionnel) ?"
+    back: "Un médicament qui s'oppose à l'effet d'un agoniste en agissant sur un autre récepteur ou un autre système."
+    sources: [cnpm-concentration-effet]
+
+  - id: partiel-plus-entier
+    tier: 3
+    tracks: [all]
+    front: "Comment se comporte un agoniste partiel en présence d'un agoniste entier ?"
+    back: "Comme un antagoniste compétitif."
+    sources: [cnpm-concentration-effet]
+
+  - id: synergie
+    tier: 1
+    tracks: [all]
+    front: "Quand dit-on qu'une synergie est potentialisatrice ?"
+    back: "Quand l'effet de l'association est supérieur à la somme des effets de chaque médicament pris seul. Égal à la somme : synergie additive."
+    sources: [cnpm-concentration-effet]
+
+  - id: dose-effet
+    tier: 3
+    tracks: [all]
+    front: "Dans quelle situation peut-on parler de relation dose-effet ?"
+    back: "À l'état d'équilibre, après des administrations répétées : la concentration est alors directement liée à la dose. Après une dose unique, on raisonne sur la concentration."
+    sources: [cnpm-dose-effet]
+
+  - id: agoniste-inverse
+    tier: 2
+    tracks: [medecine, pharmacie]
+    front: "Qu'est-ce qu'un agoniste inverse ?"
+    back: "Un ligand dont l'affinité est plus forte pour l'état inactif du récepteur. Il réduit l'activité de base du récepteur et peut avoir un effet opposé à celui de l'agoniste."
+    sources: [cnpm-concentration-effet]
+
+  - id: pa2
+    tier: 2
+    tracks: [medecine, pharmacie]
+    front: "Que mesure le pA2 ?"
+    back: "La puissance d'un antagoniste compétitif réversible. Plus il est élevé, plus l'antagoniste est puissant."
+    sources: [cnpm-concentration-effet]
+
+  - id: effet-binaire
+    tier: 2
+    tracks: [medecine, pharmacie]
+    front: "Pour un effet binaire (il survient ou non), que représente la concentration efficace 50 ?"
+    back: "La concentration qui produit l'effet chez la moitié des individus."
+    sources: [cnpm-dose-effet]
+
+  - id: regulation
+    tier: 3
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Que devient en général le nombre de récepteurs lors d'une exposition prolongée à un agoniste ? À un antagoniste ?"
+    back: "Il baisse avec un agoniste, il augmente avec un antagoniste."
+    sources: [sp-pharmacodynamics]
+
+  - id: tolerance
+    tier: 3
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Qu'est-ce que la tolérance à un médicament ?"
+    back: "La baisse de son effet quand le traitement se poursuit. Elle est fréquente lors d'un traitement prolongé par un opioïde."
+    sources: [sp-pharmacodynamics]
+
+  - id: anesthesiques-locaux
+    tier: 2
+    tracks: [odontologie, medecine, pharmacie]
+    front: "Quelle est la cible des anesthésiques locaux ?"
+    back: "Les canaux sodiques : ils empêchent le courant sodique et la dépolarisation, donc la naissance et la conduction de l'influx nerveux."
+    sources: [cnpm-cibles]
+
+  - id: steroides
+    tier: 2
+    tracks: [maieutique, medecine, pharmacie]
+    front: "Où se trouvent les récepteurs des hormones stéroïdes, et que modifient-ils ?"
+    back: "Dans la cellule (noyau ou cytoplasme). Ils modulent la transcription de l'ADN, donc la synthèse de protéines."
+    sources: [cnpm-cibles]
+
+  - id: cibles-exemples
+    tier: 2
+    tracks: [reeducation, infirmier]
+    front: "Quelle est la cible de l'aspirine ? Et celle des statines ?"
+    back: "Deux enzymes : la cyclooxygénase pour l'aspirine, la HMG-CoA réductase pour les statines."
+    sources: [cnpm-cibles]
