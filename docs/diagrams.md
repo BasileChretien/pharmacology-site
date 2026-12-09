@@ -9,7 +9,7 @@ new one fits the others and so that the site can be translated.
 | --- | --- | --- |
 | Model | `src/lib/pd.ts`, `src/lib/pk-oral.ts`, `src/lib/pk.ts` | The pharmacology: pure functions, unit-tested |
 | Geometry | `src/lib/plot.ts` | Scales and paths of a chart |
-| View | `src/lib/effect-curve.ts`, `time-course.ts`, `partition.ts`, `decline.ts`, `clearance.ts`, `half-life.ts`, `interaction.ts`, `first-pass.ts`, `bioavailability.ts`, `variability.ts`, `creatinine.ts` | From the position of the controls to a `View`: paths, texts, attributes, what is shown, and the description |
+| View | `src/lib/effect-curve.ts`, `time-course.ts`, `partition.ts`, `decline.ts`, `clearance.ts`, `half-life.ts`, `interaction.ts`, `first-pass.ts`, `bioavailability.ts`, `variability.ts`, `creatinine.ts`, `dose-calc.ts` | From the position of the controls to a `View`: paths, texts, attributes, what is shown, and the description |
 | Wiring | `src/lib/diagram-dom.ts` | Browser only, shared by all diagrams: reads the controls, calls the view, applies it |
 | Markup | `src/components/*.astro` | The SVG and the controls, drawn at build time from the same view |
 | Words | `src/i18n/fr.ts` and the lesson | Everything a reader sees or hears |
@@ -44,6 +44,10 @@ browser, at each change. Without JavaScript the reader keeps the picture and its
   sensitivity, or by genetic profile of metabolism.
 - `<CreatinineClearance title="…" task="…" />`: the Cockcroft and Gault estimate against age,
   for a fictitious patient.
+- `<DoseCalc mode="volume|weight|percent|dilution|flow|drip|rate" title="…" task="…" />`: one dose
+  calculation on a fictitious prescription, as a frame (an ampoule, a syringe, a bag) and the
+  part the calculation gives: volume to draw, dose by weight, percent, dilution, flow in mL/h,
+  drops per minute, and mg/h to mL/h. Each mode starts on a worked example of the lesson.
 - `<Explorer title="…" task="…" items={[…]} />`: things to look at one by one. An item with a
   `scene` (the names are listed in `Scene.astro`, `SceneAutonomic.astro`, `SceneAbsorption.astro`, `SceneVariability.astro`, `SceneCourse.astro`, `SceneVigilance.astro`, `ScenePrescribing.astro`, `SceneDispensing.astro` and `SceneAdministration.astro`) shows a pictogram with a switch between its
   two states, and needs `off` and `on` sentences; `states` names the two states when they are

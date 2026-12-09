@@ -485,6 +485,129 @@ export const fr = {
     describe:
       "{sex} de {age} ans, {weight} kg, créatininémie {creatinine} µmol/L, K = {k} : la clairance de la créatinine est estimée à {clearance} mL/min. À poids et créatininémie égaux, l'estimation baisse quand l'âge augmente.",
   },
+  doseCalc: {
+    units: {
+      mg: 'mg',
+      g: 'g',
+      mL: 'mL',
+      kg: 'kg',
+      h: 'h',
+      min: 'min',
+      percent: '%',
+      mgPerMl: 'mg/mL',
+      mgPerKg: 'mg/kg',
+      mgPerH: 'mg/h',
+      mLPerH: 'mL/h',
+      dropsPerMin: 'gouttes/min',
+    },
+    about: '≈ {value}',
+    duration: '{hours} h {minutes} min',
+    barAxis: 'Volume (mL)',
+    controls: {
+      volume: {
+        amount: "Quantité de médicament dans l'ampoule",
+        ampoule: "Volume de l'ampoule",
+        dose: 'Dose prescrite',
+      },
+      weight: {
+        perKg: 'Dose prescrite par kg et par prise',
+        weight: "Poids de l'enfant",
+        strength: 'Concentration de la solution buvable',
+      },
+      percent: {
+        percent: 'Concentration en pourcentage',
+        ampoule: "Volume de l'ampoule",
+      },
+      dilution: {
+        amount: "Quantité de médicament dans l'ampoule",
+        ampoule: "Volume de l'ampoule",
+        final: 'Volume final de la seringue',
+      },
+      flow: {
+        syringe: 'Volume de la seringue',
+        hours: 'Durée prescrite',
+      },
+      drip: {
+        set: 'Matériel',
+        bag: 'Volume de la poche',
+        hours: 'Durée prescrite',
+      },
+      rate: {
+        strength: 'Concentration dans la seringue',
+        perHour: 'Dose prescrite par heure',
+        syringe: 'Volume de la seringue',
+      },
+    },
+    options: {
+      set: {
+        standard: 'Perfuseur, soluté isotonique : 20 gouttes par mL',
+        blood: 'Transfuseur, sang : 15 gouttes par mL',
+        precise: 'Perfuseur de précision, pédiatrie : 60 gouttes par mL',
+      },
+    },
+    readouts: {
+      volume: { outConcentration: "Concentration de l'ampoule", outVolume: 'Volume à prélever' },
+      weight: { outDose: "Dose d'une prise", outVolume: 'Volume à donner à chaque prise' },
+      percent: { outAmount: "Quantité de produit actif dans l'ampoule" },
+      dilution: { outAdded: 'Volume de soluté à ajouter', outConcentration: 'Concentration finale' },
+      flow: { outFlow: 'Débit' },
+      drip: { outMinutes: 'Durée en minutes', outDrops: 'Débit' },
+      rate: { outFlow: 'Débit à régler', outDuration: 'Durée de la seringue' },
+    },
+    legend: {
+      whole: {
+        volume: "Cadre en tirets : le volume de l'ampoule",
+        weight: 'Cadre en tirets : une échelle de 0 à 30 mL',
+        percent: 'Cadre en tirets : 100 mL de produit',
+        dilution: 'Cadre en tirets : la seringue une fois complétée',
+        flow: 'Cadre en tirets : le volume de la seringue',
+        drip: 'Cadre en tirets : le volume de la poche',
+        rate: 'Cadre en tirets : le volume de la seringue',
+      },
+      part: {
+        volume: 'Partie pleine : le volume à prélever',
+        weight: "Partie pleine : le volume d'une prise",
+        percent: "Partie pleine : le volume de l'ampoule",
+        dilution: "Partie pleine : le volume de l'ampoule de médicament",
+        flow: 'Partie pleine : ce qui passe en une heure',
+        drip: 'Partie pleine : ce qui passe en une heure',
+        rate: 'Partie pleine : ce qui passe en une heure',
+      },
+    },
+    formula: {
+      volume: ["V = \\frac{\\text{dose prescrite} \\times \\text{volume de l'ampoule}}{\\text{quantité dans l'ampoule}}"],
+      weight: [
+        '\\text{dose par prise} = \\text{dose par kg} \\times \\text{poids}',
+        'V = \\frac{\\text{dose par prise}}{\\text{concentration}}',
+      ],
+      percent: ['\\text{quantité (g)} = \\frac{x \\times \\text{volume (mL)}}{100}'],
+      dilution: [
+        'V_{\\text{soluté}} = V_{\\text{final}} - V_{\\text{ampoule}}',
+        'C_{\\text{finale}} = \\frac{\\text{quantité}}{V_{\\text{final}}}',
+      ],
+      flow: ['\\text{débit (mL/h)} = \\frac{\\text{volume (mL)}}{\\text{durée (h)}}'],
+      drip: ['\\text{gouttes/min} = \\frac{\\text{mL} \\times \\text{gouttes par mL}}{\\text{minutes}}'],
+      rate: [
+        '\\text{débit (mL/h)} = \\frac{\\text{dose (mg/h)}}{\\text{concentration (mg/mL)}}',
+        '\\text{durée (h)} = \\frac{\\text{volume (mL)}}{\\text{débit (mL/h)}}',
+      ],
+    },
+    formulaNote:
+      "Exercice sur une prescription inventée : ce schéma ne donne aucune dose à administrer. Les résultats sont arrondis au centième, les gouttes et les minutes à l'unité ; un 5 final est arrondi vers le haut.",
+    describe: {
+      volume:
+        "Ampoule de {amount} mg dans {ampoule} mL, soit {concentration} mg par mL. Pour une dose prescrite de {dose} mg, le volume à prélever est de {volume} mL. Le cadre représente l'ampoule ; la partie pleine, le volume à prélever.",
+      weight:
+        "{perKg} mg par kg pour un enfant de {weight} kg : la dose d'une prise est de {dose} mg. Avec une solution à {strength} mg par mL, le volume à donner à chaque prise est de {volume} mL.",
+      percent:
+        "Un produit à {percent} % contient {percent} g pour 100 mL. Une ampoule de {ampoule} mL en contient donc {grams} g. Le cadre représente 100 mL ; la partie pleine, l'ampoule.",
+      dilution:
+        "Ampoule de {amount} mg dans {ampoule} mL, soit {before} mg par mL. On complète à {final} mL : il faut ajouter {added} mL de soluté. La quantité de médicament ne change pas, et la concentration finale est de {concentration} mg par mL.",
+      flow: 'Une seringue de {syringe} mL doit passer en {hours} h : le débit est de {flow} mL par heure. La partie pleine représente ce qui passe en une heure.',
+      drip: "{set}. Une poche de {bag} mL doit passer en {hours} h, soit {minutes} min : le débit est d'environ {drops} gouttes par minute.",
+      rate: 'Seringue de {syringe} mL à {strength} mg par mL, prescription de {perHour} mg par heure : le débit à régler est de {flow} mL par heure, et la seringue dure {duration}.',
+    },
+  },
   explorer: {
     choose: 'Choisir',
     drugOff: 'Sans médicament',

@@ -55,6 +55,20 @@ erreur sont les moins nombreux. Elle est aussi la dernière où l'on peut encore
 HAS parle d'une « barrière ultime d'interception », le dernier obstacle entre l'erreur et le
 patient [[1]](#source-has-administration).
 
+<Explorer
+  title="La dernière barrière entre l'erreur et le patient"
+  items={[
+    {
+      label: "L'administration, barrière ultime",
+      scene: "barrier-last",
+      states: ["Erreur non arrêtée", "Erreur arrêtée"],
+      text: "À gauche, l'étoile représente une erreur ; à droite, le patient ; entre les deux, la barre représente l'administration et ses contrôles.",
+      off: "Erreur non arrêtée : après l'administration, il n'y a plus d'obstacle entre l'erreur et le patient.",
+      on: "Erreur arrêtée : l'administration est la dernière étape où l'on peut encore arrêter l'erreur.",
+    },
+  ]}
+/>
+
 Cette leçon décrit l'administration telle que l'organise un établissement de santé : qui
 fait quoi, sur quelle prescription, en quelles étapes, et ce qui doit être écrit. Elle
 s'appuie sur :
@@ -106,6 +120,34 @@ leçon.
   **indépendante** : le second refait lui-même le contrôle, et si besoin le calcul, au lieu
   de regarder travailler le premier [[1]](#source-has-administration).
 
+<Explorer
+  variant="scale"
+  title="Quatre mots, de la décision au geste"
+  task="Suivez le médicament d'un mot à l'autre."
+  items={[
+    {
+      tick: "Décider",
+      label: "Prescrire",
+      text: "Décider du traitement et l'écrire. C'est le rôle du prescripteur.",
+    },
+    {
+      tick: "Analyser, remettre",
+      label: "Dispenser",
+      text: "L'acte du pharmacien : il associe à la remise du médicament l'analyse de l'ordonnance, la préparation éventuelle des doses, et les informations utiles au bon usage.",
+    },
+    {
+      tick: "Remettre",
+      label: "Délivrer",
+      text: "Remettre le médicament. C'est une partie de la dispensation.",
+    },
+    {
+      tick: "Donner",
+      label: "Administrer",
+      text: "Donner le médicament au patient, avec tout ce qui entoure ce geste.",
+    },
+  ]}
+/>
+
 ### La règle des 5 B, en rappel
 
 La HAS fait de la règle des « 5 B » le fil conducteur de l'administration : donner au bon
@@ -120,6 +162,53 @@ geste [[1]](#source-has-administration). Le tableau les relie aux étapes décri
 | Bonne dose | Calculs vérifiés ; double vérification en cas de doute sur les calculs, et systématique pour certains médicaments à risque et certains secteurs | Préparer, contrôler |
 | Bonne voie | La voie prescrite ; confirmation pour les voies très à risque | Administrer |
 | Bon moment | Les heures et les fréquences prévues | Administrer |
+
+<Explorer
+  title="Les 5 B, un par un"
+  task="Choisissez un B, puis passez de « à vérifier » à « vérifié »."
+  items={[
+    {
+      label: "Bon patient",
+      scene: "right-1",
+      states: ["À vérifier", "Vérifié"],
+      text: "Cinq cases pour les cinq B ; la flèche désigne celui que vous avez choisi.",
+      off: "À vérifier : l'identité du patient, à chaque administration.",
+      on: "Vérifié : avec deux identifiants. Étape : administrer.",
+    },
+    {
+      label: "Bon médicament",
+      scene: "right-2",
+      states: ["À vérifier", "Vérifié"],
+      text: "Cinq cases pour les cinq B ; la flèche désigne celui que vous avez choisi.",
+      off: "À vérifier : c'est bien le médicament prescrit.",
+      on: "Vérifié : l'étiquette a été lue à trois moments. Étapes : préparer, administrer.",
+    },
+    {
+      label: "Bonne dose",
+      scene: "right-3",
+      states: ["À vérifier", "Vérifié"],
+      text: "Cinq cases pour les cinq B ; la flèche désigne celui que vous avez choisi.",
+      off: "À vérifier : les calculs.",
+      on: "Vérifié : avec une double vérification en cas de doute sur les calculs, et de façon systématique pour certains médicaments à risque et certains secteurs. Étapes : préparer, contrôler.",
+    },
+    {
+      label: "Bonne voie",
+      scene: "right-4",
+      states: ["À vérifier", "Vérifié"],
+      text: "Cinq cases pour les cinq B ; la flèche désigne celui que vous avez choisi.",
+      off: "À vérifier : c'est bien la voie prescrite.",
+      on: "Vérifié : avec une confirmation pour les voies très à risque. Étape : administrer.",
+    },
+    {
+      label: "Bon moment",
+      scene: "right-5",
+      states: ["À vérifier", "Vérifié"],
+      text: "Cinq cases pour les cinq B ; la flèche désigne celui que vous avez choisi.",
+      off: "À vérifier : les heures et les fréquences prévues.",
+      on: "Vérifié : le médicament est donné au moment prévu. Étape : administrer.",
+    },
+  ]}
+/>
 
 ## Qui fait quoi
 
@@ -136,6 +225,44 @@ résume la répartition que donne le guide de la HAS [[1]](#source-has-administr
 | Infirmier | Vérifie la prescription, prépare les doses, administre, informe, surveille |
 | Aide-soignant | Aide à la prise, sous la responsabilité de l'infirmier |
 | Patient | Informe les soignants de ses traitements habituels |
+
+<Explorer
+  variant="scale"
+  title="Une chaîne d'acteurs, du prescripteur au patient"
+  task="Parcourez la chaîne, acteur par acteur."
+  items={[
+    {
+      tick: "1",
+      label: "Prescripteur",
+      text: "Prend la décision thérapeutique et prescrit.",
+    },
+    {
+      tick: "2",
+      label: "Pharmacien",
+      text: "Analyse et valide la prescription, prépare et délivre.",
+    },
+    {
+      tick: "3",
+      label: "Préparateur en pharmacie",
+      text: "Prépare et délivre sous le contrôle effectif du pharmacien.",
+    },
+    {
+      tick: "4",
+      label: "Infirmier",
+      text: "Vérifie la prescription, prépare les doses, administre, informe, surveille.",
+    },
+    {
+      tick: "5",
+      label: "Aide-soignant",
+      text: "Aide à la prise, sous la responsabilité de l'infirmier.",
+    },
+    {
+      tick: "6",
+      label: "Patient",
+      text: "Informe les soignants de ses traitements habituels.",
+    },
+  ]}
+/>
 
 « Sous le contrôle effectif » veut dire que le pharmacien contrôle réellement le travail du
 préparateur.
@@ -159,6 +286,20 @@ Le troisième point réunit deux activités : trois points, donc, mais quatre ac
 L'administration elle-même, l'infirmier la pratique en application d'une prescription
 médicale, ou d'un protocole écrit, daté et signé à l'avance [[5]](#source-omedit-broyage).
 
+<Explorer
+  title="L'infirmier : rôle propre, ou prescription"
+  items={[
+    {
+      label: "Deux cadres pour agir",
+      scene: "order-role",
+      states: ["Rôle propre", "Sur prescription"],
+      text: "Au centre, l'infirmier ; à droite, le patient ; la feuille représente la prescription médicale ou le protocole.",
+      off: "Rôle propre : l'infirmier aide à la prise des médicaments non injectables, vérifie leur prise, surveille leurs effets et éduque le patient.",
+      on: "Sur prescription : l'administration elle-même se fait en application d'une prescription médicale, ou d'un protocole écrit, daté et signé à l'avance.",
+    },
+  ]}
+/>
+
 ### Aider à la prise n'est pas administrer
 
 Sous la responsabilité de l'infirmier, l'aide-soignant, l'auxiliaire de puériculture ou
@@ -180,6 +321,20 @@ L'OMéDIT Centre-Val de Loire trace la limite ainsi [[5]](#source-omedit-broyage
 - l'**administration avec un acte technique** revient à l'infirmier, sans délégation
   possible : préparer un pilulier, la boîte où sont réparties les prises, broyer un
   comprimé, préparer des gouttes ou une solution buvable.
+
+<Explorer
+  title="Aider à la prise, ou administrer avec un acte technique"
+  items={[
+    {
+      label: "La limite que trace l'OMéDIT",
+      scene: "help-vs-act",
+      states: ["Aide à la prise", "Acte technique"],
+      text: "Deux situations que l'OMéDIT Centre-Val de Loire sépare.",
+      off: "Aide à la prise : les médicaments sont déjà préparés ; on les distribue, on aide le patient à les prendre. L'infirmier peut l'assurer, sous sa responsabilité, avec la collaboration d'aides-soignants.",
+      on: "Acte technique : préparer un pilulier, broyer un comprimé, préparer des gouttes ou une solution buvable. Il revient à l'infirmier, sans délégation possible.",
+    },
+  ]}
+/>
 
 L'aide-soignant participe aussi à la surveillance du patient et informe l'infirmier de tout
 changement de son état [[1]](#source-has-administration). L'infirmier qui encadre veille à
@@ -204,6 +359,20 @@ parle [[1]](#source-has-administration) :
   le guide ne retient alors que sa responsabilité ;
 - l'étudiant est en train d'apprendre la technique : sa responsabilité est engagée, ainsi
   que celle de l'**infirmier référent**, l'infirmier qui l'encadre pendant le stage.
+
+<Explorer
+  title="L'étudiant infirmier : deux situations"
+  items={[
+    {
+      label: "Ce que distingue le guide de la HAS",
+      scene: "student",
+      states: ["Il a la compétence", "Il apprend la technique"],
+      text: "Le guide ne précise pas de quel type de responsabilité juridique il parle.",
+      off: "L'étudiant a la compétence technique et professionnelle nécessaire pour réaliser l'acte : le guide ne retient alors que sa responsabilité.",
+      on: "L'étudiant est en train d'apprendre la technique : sa responsabilité est engagée, ainsi que celle de l'infirmier référent, qui l'encadre pendant le stage.",
+    },
+  ]}
+/>
 
 Ce n'est pas toute la question. L'infirmier référent ne confie à l'étudiant que des actes
 qui correspondent à l'autonomie qu'il a acquise ; celle-ci dépend de sa personnalité, des
@@ -236,6 +405,20 @@ Deux règles d'organisation en découlent [[1]](#source-has-administration) :
 - **un support unique** : le document qui porte la prescription est aussi celui où
   l'administration est enregistrée.
 
+<Explorer
+  title="Un seul support, ou une copie"
+  items={[
+    {
+      label: "La prescription et son support",
+      scene: "copy",
+      states: ["Support unique", "Retranscription"],
+      text: "La feuille représente le document qui porte la prescription.",
+      off: "Support unique : le même document porte la prescription et l'enregistrement de l'administration.",
+      on: "Retranscription : la prescription est recopiée sur un autre support. Chaque copie est une occasion d'erreur.",
+    },
+  ]}
+/>
+
 En 2026, la HAS a rappelé que la retranscription d'une prescription par un professionnel
 qui n'est pas habilité à prescrire n'est pas autorisée, quel que soit le support. Elle
 rapporte le cas d'une infirmière d'un établissement pour personnes âgées qui recopie dans un
@@ -257,6 +440,29 @@ Le code de déontologie décrit une conduite en trois temps [[2]](#source-deonto
 3. si la vérification est impossible et que le risque pour le patient est manifeste et
    imminent, il adopte, en vertu de ses compétences propres, l'attitude qui préserve au
    mieux la santé du patient, et ne lui fait prendre aucun risque injustifié.
+
+<Explorer
+  variant="scale"
+  title="Un doute sur la prescription : trois temps"
+  task="Suivez la conduite que décrit le code de déontologie."
+  items={[
+    {
+      tick: "1",
+      label: "Demander",
+      text: "L'infirmier demande au prescripteur un complément d'information chaque fois qu'il le juge utile, notamment s'il s'estime insuffisamment éclairé.",
+    },
+    {
+      tick: "2",
+      label: "Vérifier",
+      text: "S'il a un doute sur la prescription, il la vérifie auprès de son auteur ou, si c'est impossible, auprès d'un autre membre de la profession de celui-ci.",
+    },
+    {
+      tick: "3",
+      label: "Si la vérification est impossible",
+      text: "Quand le risque pour le patient est manifeste et imminent, il adopte, en vertu de ses compétences propres, l'attitude qui préserve au mieux la santé du patient, et ne lui fait prendre aucun risque injustifié.",
+    },
+  ]}
+/>
 
 Le code ne dit pas quelle est cette attitude : elle dépend de la situation. Pour un doute
 sur un calcul, l'OMéDIT donne une règle simple : ne jamais aller jusqu'à l'administration
@@ -281,6 +487,20 @@ HAS l'encadre ainsi [[1]](#source-has-administration) :
 - l'infirmier la **répète mot à mot** au médecin prescripteur ;
 - elle comprend le **nom**, la **dose** et la **voie d'administration** du médicament ;
 - elle est **écrite et contresignée** par le médecin le plus tôt possible.
+
+<Explorer
+  title="La prescription verbale, en urgence"
+  items={[
+    {
+      label: "De vive voix, puis par écrit",
+      scene: "verbal",
+      states: ["Le médecin prescrit", "L'infirmier répète"],
+      text: "À gauche, le médecin ; à droite, l'infirmier. Cette situation doit rester exceptionnelle.",
+      off: "Le médecin prescrit de vive voix : le nom, la dose et la voie d'administration du médicament.",
+      on: "L'infirmier répète la prescription mot à mot au médecin. Celui-ci l'écrit et la contresigne le plus tôt possible.",
+    },
+  ]}
+/>
 
 Le guide et le flash de la HAS parlent ici du médecin
 [[1]](#source-has-administration) [[6]](#source-has-flash-retranscription).
@@ -310,6 +530,29 @@ Les deux situations relèvent de l'urgence, mais elles ne se ressemblent pas
 | L'écrit | Après : écrite et contresignée au plus tôt | Avant : écrit, daté, signé à l'avance |
 | L'infirmier | Répète mot à mot le nom, la dose, la voie | Applique, puis remet un compte rendu écrit |
 
+<Explorer
+  title="Deux urgences, deux places pour l'écrit"
+  task="Choisissez une situation, puis regardez où se place l'écrit."
+  items={[
+    {
+      label: "Prescription verbale",
+      scene: "doc-after",
+      states: ["Pendant l'urgence", "Après"],
+      text: "La flèche représente le temps ; l'étoile, l'urgence ; la feuille, un écrit signé.",
+      off: "Pendant l'urgence : le médecin prescrit de vive voix, et l'infirmier répète mot à mot.",
+      on: "Après : la prescription est écrite et contresignée par le médecin, le plus tôt possible.",
+    },
+    {
+      label: "Protocole d'urgence",
+      scene: "doc-before",
+      states: ["Avant et pendant", "Après"],
+      text: "La flèche représente le temps ; l'étoile, l'urgence ; la feuille, un écrit signé.",
+      off: "Avant : le protocole est écrit, daté et signé à l'avance par le médecin responsable. Pendant l'urgence, en l'absence du médecin, l'infirmier l'applique.",
+      on: "Après : l'infirmier remet au médecin un compte rendu écrit, daté et signé, qui est annexé au dossier du patient.",
+    },
+  ]}
+/>
+
 <Verif
   question="En pleine urgence, un médecin fictif donne de vive voix une prescription à une infirmière. Laquelle de ces conduites le guide de la HAS décrit-il ?"
   options={["L'administrer aussitôt, et demander au médecin de l'écrire quand il en aura le temps", "La répéter mot à mot au médecin, qui l'écrira et la contresignera au plus tôt", "Refuser toute administration tant que la prescription n'est pas écrite, datée et signée"]}
@@ -329,6 +572,39 @@ Le guide de la HAS découpe l'administration en cinq sous-processus, chacun avec
 | 3. Administration proprement dite | Auprès du patient | Vérifier l'identité, puis donner le médicament |
 | 4. Enregistrement | Sur le support unique | Écrire ce qui a été fait |
 | 5. Surveillance | Auprès du patient | Suivre les effets |
+
+<Explorer
+  variant="scale"
+  title="Les cinq étapes, l'une après l'autre"
+  task="Avancez d'étape en étape : où se passe chacune ?"
+  items={[
+    {
+      tick: "1",
+      label: "Préparation extemporanée",
+      text: "En salle de soins : préparer ou reconstituer le médicament, d'après la prescription ou un protocole.",
+    },
+    {
+      tick: "2",
+      label: "Contrôle préalable",
+      text: "En salle de soins : vérifier la concordance entre le produit, le patient et la prescription.",
+    },
+    {
+      tick: "3",
+      label: "Administration proprement dite",
+      text: "Auprès du patient : vérifier l'identité, puis donner le médicament.",
+    },
+    {
+      tick: "4",
+      label: "Enregistrement",
+      text: "Sur le support unique : écrire ce qui a été fait.",
+    },
+    {
+      tick: "5",
+      label: "Surveillance",
+      text: "Auprès du patient : suivre les effets.",
+    },
+  ]}
+/>
 
 Le guide ne définit pas le mot **extemporané**. Il précise que, par préparation, il entend
 la reconstitution extemporanée selon le résumé des caractéristiques du produit, un document
@@ -367,6 +643,49 @@ Quelques règles du guide [[1]](#source-has-administration) :
   qui prépare. Après une interruption, la préparation est recommencée : le guide écrit
   « impérativement ».
 
+<Explorer
+  title="Préparer : cinq règles du guide"
+  task="Choisissez une règle."
+  items={[
+    {
+      label: "Lire l'étiquette trois fois",
+      scene: "label-thrice",
+      states: ["Une lecture", "Trois lectures"],
+      text: "De gauche à droite : le médicament pris dans le stock, pendant la préparation, puis juste avant d'être donné. Chaque œil représente une lecture de l'étiquette.",
+      off: "Une lecture : l'étiquette n'est lue qu'en prenant le médicament dans le stock.",
+      on: "Trois lectures : en prenant le médicament dans le stock, en le préparant, et juste avant de le donner. C'est la règle du guide.",
+    },
+    {
+      label: "Ne pas déconditionner",
+      scene: "blister",
+      states: ["Dans son emballage", "Déconditionné"],
+      text: "Les formes orales ne sont pas sorties à l'avance de l'emballage qui les identifie.",
+      off: "Dans son emballage : le médicament reste identifiable jusqu'à l'administration, avec son nom, son dosage, sa date de péremption et son numéro de lot.",
+      on: "Déconditionné : le médicament a été sorti à l'avance de l'emballage qui l'identifie. C'est ce que le guide demande de ne pas faire.",
+    },
+    {
+      label: "Étiqueter aussitôt",
+      scene: "syringe-label",
+      states: ["Sans étiquette", "Étiquetée"],
+      text: "Toute préparation injectable est étiquetée aussitôt.",
+      off: "Sans étiquette : le médicament est jeté.",
+      on: "Étiquetée : nom et prénom du patient, nom, dosage et dilution du médicament, heure de préparation.",
+    },
+    {
+      label: "Ne pas être interrompu",
+      scene: "interrupted",
+      states: ["Interruption", "On recommence"],
+      text: "Le guide demande d'éviter toute interruption de l'infirmier qui prépare. L'étoile représente une interruption.",
+      off: "Interruption : la préparation en cours est interrompue.",
+      on: "On recommence : après une interruption, la préparation est recommencée, « impérativement » écrit le guide.",
+    },
+    {
+      label: "Une seule préparation à la fois",
+      text: "Pour un patient donné, au plus près du moment de l'administration. De préférence, et autant que possible, l'infirmier qui prépare est celui qui administre.",
+    },
+  ]}
+/>
+
 Un calcul de dose se pose par écrit et, selon le risque, il est contrôlé par un second
 professionnel [[1]](#source-has-administration). Les méthodes de calcul sont traitées dans
 une autre leçon.
@@ -384,6 +703,20 @@ vérifie [[1]](#source-has-administration) :
   et l'âge du patient ;
 - si besoin, les résultats biologiques et l'état clinique du patient.
 
+<Explorer
+  title="Le contrôle préalable : tout doit concorder"
+  items={[
+    {
+      label: "Patient, prescription, médicament",
+      scene: "match",
+      states: ["Avant le contrôle", "Après le contrôle"],
+      text: "En haut à gauche, le patient ; en haut à droite, la prescription ; en bas, le médicament préparé et son étiquette.",
+      off: "Avant le contrôle : les concordances ne sont pas encore vérifiées.",
+      on: "Après le contrôle : l'identité du patient concorde avec la prescription, et le médicament préparé aussi. L'infirmier a aussi vérifié le calcul de dose, l'étiquetage et l'aspect de la préparation, et la cohérence du volume préparé.",
+    },
+  ]}
+/>
+
 ### Administrer
 
 Auprès du patient, l'infirmier vérifie d'abord l'identité, à chaque administration, avec
@@ -392,6 +725,20 @@ prénom, date de naissance. Sinon, d'autres moyens servent, comme le bracelet
 d'identification. Le numéro du lit n'est jamais un identifiant sur une étiquette.
 L'infirmier connaît la procédure de son établissement en cas d'homonymie, c'est-à-dire quand
 deux patients portent le même nom [[1]](#source-has-administration).
+
+<Explorer
+  title="Vérifier l'identité avant de donner"
+  items={[
+    {
+      label: "Deux identifiants",
+      scene: "two-ids",
+      states: ["Numéro du lit", "Deux identifiants"],
+      text: "À gauche, le patient.",
+      off: "Numéro du lit : il n'est jamais un identifiant sur une étiquette. Le carré barré le représente.",
+      on: "Deux identifiants, à chaque administration : si son état le permet, le patient se présente, avec son nom, son prénom et sa date de naissance. Sinon, d'autres moyens servent, comme le bracelet d'identification.",
+    },
+  ]}
+/>
 
 Il vérifie ensuite la concordance entre le patient, la prescription et le médicament,
 l'absence d'allergie, et apprécie le degré d'autonomie du patient. Cette vérification compte
@@ -424,6 +771,20 @@ On trace aussi l'information donnée au patient, les effets indésirables observ
 bénéfices obtenus. Et on trace ce qui n'a pas été fait : la **non-administration** et son
 motif. Le médecin est informé si besoin [[1]](#source-has-administration).
 
+<Explorer
+  title="Enregistrer en temps réel"
+  items={[
+    {
+      label: "Le moment de l'enregistrement",
+      scene: "record-time",
+      states: ["En fin de poste", "En temps réel"],
+      text: "La flèche représente le temps ; la gélule, le moment de l'administration ; la feuille, le support unique.",
+      off: "En fin de poste : l'enregistrement est fait longtemps après le geste. Ce n'est pas ce que demande le guide.",
+      on: "En temps réel : l'enregistrement suit le geste. On y trace aussi ce qui n'a pas été fait : la non-administration et son motif.",
+    },
+  ]}
+/>
+
 ### Surveiller
 
 La surveillance a une périodicité définie. Le guide ne la chiffre pas : il renvoie aux
@@ -433,6 +794,20 @@ d'une perfusion, et les paramètres biologiques et cliniques si besoin. Pour les
 à risque, le guide cite comme repères des résultats biologiques, l'INR, le taux de
 potassium et la glycémie, ainsi que la pression artérielle. La surveillance est tracée,
 elle aussi [[1]](#source-has-administration).
+
+<Explorer
+  title="Surveiller, à intervalles définis"
+  items={[
+    {
+      label: "Après l'administration",
+      scene: "monitor",
+      states: ["Administration", "Surveillance"],
+      text: "La flèche représente le temps ; la gélule, l'administration ; chaque œil, un contrôle.",
+      off: "Administration : le médicament vient d'être donné.",
+      on: "Surveillance : elle revient selon une périodicité définie, que le guide ne chiffre pas. Elle recherche la survenue d'effets indésirables, vérifie le bénéfice obtenu, contrôle les voies d'abord, le débit et la durée d'une perfusion. Elle est tracée, elle aussi.",
+    },
+  ]}
+/>
 
 <Verif
   question="Un patient fictif refuse son comprimé de 8 heures. Que doit faire l'infirmier sur le support d'administration, d'après le guide de la HAS ?"
@@ -449,6 +824,20 @@ risque ou d'un événement indésirable pour le patient. Elle est dite avérée 
 a reçu un médicament erroné, une dose incorrecte, par une mauvaise voie ou selon un mauvais
 schéma thérapeutique ; potentielle quand elle a été interceptée avant l'administration
 [[1]](#source-has-administration).
+
+<Explorer
+  title="Erreur avérée, erreur potentielle"
+  items={[
+    {
+      label: "Deux sortes d'erreur médicamenteuse",
+      scene: "barrier-last",
+      states: ["Erreur avérée", "Erreur potentielle"],
+      text: "À gauche, l'étoile représente l'erreur ; à droite, le patient ; la barre, ce qui peut intercepter l'erreur.",
+      off: "Erreur avérée : le patient a reçu un médicament erroné, une dose incorrecte, par une mauvaise voie ou selon un mauvais schéma thérapeutique.",
+      on: "Erreur potentielle : elle a été interceptée avant l'administration.",
+    },
+  ]}
+/>
 
 Ce que demande le guide de la HAS [[1]](#source-has-administration) :
 
@@ -477,6 +866,39 @@ médicament X ; l'ampoule contient 50 mg dans 10 mL. Le volume à prélever est 
 | Enregistrer | L'injection est notée en fin de poste | Enregistrement en temps réel |
 | Surveiller | L'erreur est découverte aux transmissions | Surveillance tracée ; erreur reconnue et signalée |
 
+<Explorer
+  variant="scale"
+  title="Une erreur fictive, d'étape en étape"
+  task="À chaque étape, cherchez la barrière qui aurait arrêté l'erreur."
+  items={[
+    {
+      tick: "1",
+      label: "Préparer",
+      text: "Ce qui se passe : appelée en plein calcul, l'infirmière reprend et prélève 10 mL au lieu de 4 mL. La barrière prévue : un calcul posé par écrit, et une préparation recommencée après une interruption.",
+    },
+    {
+      tick: "2",
+      label: "Contrôler",
+      text: "Ce qui se passe : la seringue n'est pas étiquetée, le calcul n'est pas revu. La barrière prévue : l'étiquetage immédiat, et un calcul vérifié, par un second professionnel selon le risque.",
+    },
+    {
+      tick: "3",
+      label: "Administrer",
+      text: "Ce qui se passe : une collègue injecte sans comparer la seringue à la prescription. La barrière prévue : la concordance entre la préparation et la prescription.",
+    },
+    {
+      tick: "4",
+      label: "Enregistrer",
+      text: "Ce qui se passe : l'injection est notée en fin de poste. La barrière prévue : l'enregistrement en temps réel.",
+    },
+    {
+      tick: "5",
+      label: "Surveiller",
+      text: "Ce qui se passe : l'erreur est découverte aux transmissions. La barrière prévue : une surveillance tracée, et une erreur reconnue et signalée.",
+    },
+  ]}
+/>
+
 ## Selon votre filière
 
 <Bloc filieres="infirmier" titre="Sciences infirmières · au lit du patient">
@@ -497,6 +919,20 @@ médicament X ; l'ampoule contient 50 mg dans 10 mL. Le volume à prélever est 
 - Les infirmiers figurent parmi les professionnels habilités à prescrire certains produits
   de santé, dans les limites de leur champ d'exercice
   [[6]](#source-has-flash-retranscription).
+
+<Explorer
+  title="Au lit du patient : la prescription, sans copie"
+  items={[
+    {
+      label: "Votre support",
+      scene: "copy",
+      states: ["Support unique", "Retranscription"],
+      text: "La feuille représente le document qui porte la prescription.",
+      off: "Support unique : vous appliquez la prescription écrite, et vous enregistrez l'administration en temps réel.",
+      on: "Retranscription : vous ne recopiez pas la prescription.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -521,6 +957,20 @@ médicament X ; l'ampoule contient 50 mg dans 10 mL. Le volume à prélever est 
   signé, chaque fois qu'il l'estime nécessaire. Il vous transmet les informations utiles à
   l'adaptation du traitement [[2]](#source-deonto-ide).
 
+<Explorer
+  title="Quand vous prescrivez de vive voix"
+  items={[
+    {
+      label: "Seulement dans l'urgence",
+      scene: "verbal",
+      states: ["Vous prescrivez", "L'infirmier répète"],
+      text: "À gauche, le prescripteur ; à droite, l'infirmier.",
+      off: "Vous prescrivez de vive voix : cela n'a sa place que dans l'urgence.",
+      on: "L'infirmier répète. La prescription est ensuite écrite et contresignée le plus tôt possible.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="pharmacie" titre="Pharmacie · en amont de l'administration">
@@ -531,6 +981,20 @@ médicament X ; l'ampoule contient 50 mg dans 10 mL. Le volume à prélever est 
   inhabituelle ou sur un comprimé à écraser [[1]](#source-has-administration).
 - Un médicament obtenu sans passer par la pharmacie échappe à son analyse : c'est une des
   causes d'un surdosage que rapporte la HAS [[6]](#source-has-flash-retranscription).
+
+<Explorer
+  title="L'analyse du pharmacien, sur le trajet du médicament"
+  items={[
+    {
+      label: "Avec ou sans la pharmacie",
+      scene: "bypass",
+      states: ["Par la pharmacie", "Sans la pharmacie"],
+      text: "À gauche, la prescription ; au centre, la pharmacie ; à droite, l'infirmier.",
+      off: "Par la pharmacie : le pharmacien analyse et valide la prescription ; le préparateur prépare et délivre sous son contrôle effectif.",
+      on: "Sans la pharmacie : un médicament obtenu sans passer par elle échappe à son analyse. C'est une des causes d'un surdosage que rapporte la HAS.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -546,6 +1010,20 @@ professionnels de la rééducation. Elles disent ceci, qui vous concerne :
   limites de leur champ d'exercice [[6]](#source-has-flash-retranscription) ;
 - une erreur, ou une erreur évitée de justesse, se signale, quel que soit le professionnel
   qui la constate [[1]](#source-has-administration).
+
+<Explorer
+  title="Une erreur se signale, même évitée de justesse"
+  items={[
+    {
+      label: "Quel que soit le professionnel",
+      scene: "barrier-last",
+      states: ["Erreur", "Erreur évitée de justesse"],
+      text: "À gauche, l'étoile représente l'erreur ; à droite, le patient ; la barre, ce qui peut arrêter l'erreur.",
+      off: "Une erreur : elle se signale, quel que soit le professionnel qui la constate.",
+      on: "Une erreur évitée de justesse : elle se signale aussi.",
+    },
+  ]}
+/>
 
 </Bloc>
 
