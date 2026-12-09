@@ -1,0 +1,139 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious. Calculations use a fictitious
+# "médicament X": they are exercises, not dose recommendations.
+questions:
+  - id: q-calcul-volume
+    type: calcul
+    tracks: [all]
+    stem: "Exercice fictif. Une ampoule contient 50 mg de médicament X dans 10 mL. La prescription demande 20 mg. Quel volume faut-il prélever, en mL ?"
+    answer: "4"
+    explanation: "Règle de trois : V = 20 × 10 / 50 = 4 mL. Ou par la concentration : 50 mg / 10 mL = 5 mg par mL, puis 20 mg / 5 mg par mL = 4 mL. Ordre de grandeur : 20 mg, c'est moins de la moitié de l'ampoule, donc moins de 5 mL."
+    sources: [omedit-calcul-memo, has-administration]
+
+  - id: q-calcul-comprimes
+    type: calcul
+    tracks: [all]
+    stem: "Exercice fictif. La prescription demande 1 g de médicament X par prise. Les comprimés sont dosés à 500 mg. Combien de comprimés faut-il par prise ?"
+    answer: "2"
+    explanation: "On met d'abord les deux valeurs dans la même unité : 1 g = 1 000 mg. Puis 1 000 mg / 500 mg par comprimé = 2 comprimés. Ici, 500 mg est le dosage du comprimé et 1 g la dose prescrite."
+    sources: [omedit-calcul-memo]
+
+  - id: q-calcul-conversion
+    type: calcul
+    tracks: [all]
+    stem: "Exercice fictif. La prescription demande 0,25 g de médicament X. Le flacon contient 500 mg dans 4 mL. Quel volume faut-il prélever, en mL ?"
+    answer: "2"
+    explanation: "Conversion : 0,25 g = 250 mg. Règle de trois : V = 250 × 4 / 500 = 2 mL. Ordre de grandeur : 250 mg est la moitié de 500 mg, donc la moitié de 4 mL."
+    sources: [omedit-calcul-memo]
+
+  - id: q-calcul-poids
+    type: calcul
+    tracks: [infirmier, medecine, pharmacie, maieutique]
+    stem: "Exercice fictif. La prescription demande 5 mg de médicament X par kilogramme, pour un enfant de 14 kg. La solution buvable contient 25 mg par mL. Quel volume faut-il donner, en mL ?"
+    answer: "2,8"
+    explanation: "Dose = 5 mg/kg × 14 kg = 70 mg. Volume = 70 mg / 25 mg par mL = 2,8 mL. En pédiatrie, le guide de la HAS demande de tracer le calcul et de le faire vérifier par un second professionnel."
+    sources: [omedit-calcul-memo, has-administration]
+
+  - id: q-calcul-pourcentage
+    type: calcul
+    tracks: [infirmier, pharmacie]
+    stem: "Exercice fictif. Une ampoule de 10 mL de médicament X est dosée à 10 %. Quelle quantité de médicament X contient-elle, en grammes ?"
+    answer: "1"
+    explanation: "Un produit dosé à 10 % contient 10 g pour 100 mL. Pour 10 mL : 10 g × 10 mL / 100 mL = 1 g."
+    sources: [omedit-calcul-memo]
+
+  - id: q-calcul-dilution
+    type: calcul
+    tracks: [infirmier, pharmacie]
+    stem: "Exercice fictif. Une ampoule contient 200 mg de médicament X dans 5 mL. On la met dans une seringue que l'on complète à 40 mL avec le soluté prescrit. Quelle est la concentration finale, en mg par mL ?"
+    answer: "5"
+    explanation: "La quantité ne change pas : 200 mg. Le volume final est de 40 mL. Concentration = 200 mg / 40 mL = 5 mg par mL. On a ajouté 40 − 5 = 35 mL de soluté."
+    sources: [omedit-calcul-elearning, omedit-calcul-memo]
+
+  - id: q-calcul-debit
+    type: calcul
+    tracks: [infirmier]
+    stem: "Exercice fictif. Une seringue de 60 mL doit passer en 8 heures au pousse-seringue électrique. Quel débit régler, en mL par heure ?"
+    answer: "7,5"
+    explanation: "Débit = volume / temps = 60 mL / 8 h = 7,5 mL/h."
+    sources: [omedit-calcul-memo, omedit-calcul-elearning]
+
+  - id: q-calcul-gouttes
+    type: calcul
+    tracks: [infirmier]
+    stem: "Exercice fictif. Une poche de 1 000 mL de soluté isotonique doit passer en 12 heures, avec un perfuseur qui donne 20 gouttes par mL. Quel est le débit, en gouttes par minute, arrondi à l'unité ?"
+    answer: "28"
+    explanation: "12 heures = 720 minutes. Débit = 1 000 mL × 20 gouttes par mL / 720 min = 27,8, soit 28 gouttes par minute. Pour régler, on compte les gouttes pendant au moins 15 secondes, ici 7 gouttes, puis on contrôle de nouveau après 15 minutes."
+    sources: [omedit-calcul-memo, omedit-calcul-elearning]
+
+  - id: q-calcul-gouttes-pediatrie
+    type: calcul
+    tracks: [infirmier]
+    stem: "Exercice fictif. Chez un enfant, 30 mL de soluté doivent passer en 1 heure, avec un perfuseur de précision qui donne 60 gouttes par mL. Quel est le débit, en gouttes par minute ?"
+    answer: "30"
+    explanation: "1 heure = 60 minutes. Débit = 30 mL × 60 gouttes par mL / 60 min = 30 gouttes par minute. Avec ce matériel, le nombre de gouttes par minute est égal au nombre de mL par heure."
+    sources: [omedit-calcul-memo]
+
+  - id: q-calcul-mg-heure
+    type: calcul
+    tracks: [infirmier]
+    stem: "Exercice fictif, en deux temps. Une ampoule contient 250 mg de médicament X dans 5 mL ; on complète la seringue à 50 mL. La prescription demande 10 mg par heure. Quel débit régler sur le pousse-seringue, en mL par heure ?"
+    answer: "2"
+    explanation: "Premier temps, la concentration : 250 mg / 50 mL = 5 mg par mL. Second temps, le débit : 10 mg/h / 5 mg par mL = 2 mL/h. La prescription est en mg par heure, le pousse-seringue se règle en mL par heure."
+    sources: [omedit-calcul-memo, omedit-calcul-elearning]
+
+  - id: q-calcul-duree
+    type: calcul
+    tracks: [infirmier]
+    stem: "Exercice fictif. Une seringue de 50 mL de médicament X passe à 4 mL par heure. En combien d'heures sera-t-elle vide ?"
+    answer: "12,5"
+    explanation: "Durée = volume / débit = 50 mL / 4 mL/h = 12,5 heures, soit 12 heures 30."
+    sources: [omedit-calcul-memo]
+
+  - id: q-mg-heure-concept
+    type: qru
+    tracks: [infirmier]
+    stem: "Une prescription fictive indique « médicament X : 5 mg par heure ». Le pousse-seringue se règle en mL par heure. Que faut-il connaître pour passer de l'un à l'autre ?"
+    options:
+      - { text: "Le poids du patient, en kilogrammes" }
+      - { text: "Le nombre de gouttes par mL du perfuseur" }
+      - { text: "La durée totale prévue, en heures" }
+      - { text: "La concentration de la seringue, en mg par mL", correct: true }
+    explanation: "Le débit en mL par heure est le débit en mg par heure divisé par la concentration de la seringue en mg par mL. Le nombre de gouttes par mL sert pour une perfusion classique, non pour un pousse-seringue."
+    sources: [omedit-calcul-memo]
+
+  - id: q-gouttes-materiel
+    type: qru
+    tracks: [infirmier]
+    stem: "D'après le mémo de l'OMéDIT Centre-Val de Loire, à combien de gouttes correspond 1 mL avec un perfuseur et un soluté isotonique ?"
+    options:
+      - { text: "10 gouttes" }
+      - { text: "15 gouttes" }
+      - { text: "20 gouttes", correct: true }
+      - { text: "60 gouttes" }
+    explanation: "1 mL = 20 gouttes avec un perfuseur et un soluté isotonique. La valeur change avec le matériel : 15 gouttes pour un transfuseur, 60 gouttes pour un perfuseur de précision, en pédiatrie."
+    sources: [omedit-calcul-memo]
+
+  - id: q-ordre-de-grandeur
+    type: qru
+    tracks: [all]
+    stem: "Exercice fictif. Une ampoule contient 100 mg de médicament X dans 2 mL. La prescription demande 25 mg. Un étudiant trouve 5 mL. Quelle remarque montre que ce résultat est faux, avant même de refaire le calcul ?"
+    options:
+      - { text: "Le résultat est en mL alors que la prescription est en mg" }
+      - { text: "25 mg est le quart de l'ampoule : le volume doit être inférieur à 2 mL", correct: true }
+      - { text: "Le contenu d'une ampoule ne se fractionne jamais" }
+      - { text: "Un volume à prélever n'est jamais un nombre entier" }
+    explanation: "Avoir une idée de l'ordre de grandeur avant de calculer permet de repérer un résultat incohérent. Ici, 25 mg est le quart de 100 mg : il faut le quart de 2 mL, soit 0,5 mL. Une virgule mal placée suffit à passer de 0,5 mL à 5 mL."
+    sources: [omedit-calcul-memo]
+
+  - id: q-prescription-pediatrie
+    type: qru
+    tracks: [medecine, maieutique, odontologie, pharmacie]
+    stem: "D'après le guide de la HAS, que porte systématiquement la prescription d'un médicament pour un enfant ?"
+    options:
+      - { text: "Le nom et la signature des deux parents" }
+      - { text: "Le poids ou la surface corporelle, et l'âge", correct: true }
+      - { text: "Le débit en gouttes par minute, quelle que soit la voie" }
+      - { text: "Le numéro de lot du médicament à utiliser" }
+    explanation: "Chez l'enfant, la dose est adaptée au poids. Le guide demande que la prescription contienne systématiquement le poids ou la surface corporelle, et l'âge."
+    sources: [has-administration]
