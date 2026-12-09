@@ -5,22 +5,29 @@ cards:
     tier: 1
     tracks: [all]
     front: "Qu'est-ce que la clairance d'un médicament ?"
-    back: "Le volume de plasma totalement épuré du médicament par unité de temps. C'est un débit, par exemple en L/h."
+    back: "Le volume de plasma totalement épuré du médicament (entièrement débarrassé de lui) par unité de temps. C'est un débit, par exemple en L/h."
     sources: [cnpm-parametres, sp-clearance]
 
   - id: cl-somme
     tier: 1
     tracks: [all]
-    front: "Comment obtient-on la clairance totale à partir des clairances d'organe ?"
-    back: "En les additionnant : clairance rénale + clairance hépatique + autres."
+    front: "Comment obtient-on la clairance totale à partir des clairances d'organe, et que devient-elle si le médicament est éliminé principalement par le rein et que la fonction rénale baisse ?"
+    back: "En les additionnant : clairance rénale + clairance hépatique + autres. Pour un médicament éliminé principalement par le rein, la clairance totale diminue parallèlement à la fonction rénale."
     sources: [cnpm-parametres]
 
   - id: cl-vitesse
     tier: 1
     tracks: [all]
     front: "Quelle relation lie la vitesse d'élimination, la clairance et la concentration plasmatique ?"
-    back: "Vitesse d'élimination = clairance × concentration."
+    back: "Vitesse d'élimination = clairance × concentration. Exemple : 5 L/h × 2 mg/L = 10 mg éliminés par heure."
     sources: [sp-clearance]
+
+  - id: lineaire
+    tier: 1
+    tracks: [all]
+    front: "Quand dit-on qu'une pharmacocinétique est linéaire, et pourquoi est-ce important ?"
+    back: "Quand les paramètres ne varient pas avec la dose : c'est le cas de la majorité des médicaments. Si un processus sature (exemple : métabolisme de la phénytoïne), un changement de dose entraîne des variations imprévisibles des concentrations."
+    sources: [cnpm-parametres]
 
   - id: vd-formule
     tier: 1
@@ -33,35 +40,49 @@ cards:
     tier: 1
     tracks: [all]
     front: "Pourquoi dit-on que le volume de distribution est « apparent » ?"
-    back: "Parce qu'il ne correspond à aucun volume réel de l'organisme."
+    back: "Parce que c'est un volume fictif, sans réalité physiologique : celui dans lequel le médicament devrait être réparti pour se trouver partout à la même concentration que dans le plasma."
     sources: [cnpm-parametres, sp-vd]
 
   - id: vd-eleve
     tier: 1
     tracks: [all]
     front: "Que traduit un volume de distribution élevé ?"
-    back: "Une distribution étendue en dehors du secteur vasculaire."
+    back: "Une distribution étendue en dehors des vaisseaux : le médicament a quitté le plasma pour les tissus, et sa concentration plasmatique est basse pour une même quantité."
     sources: [sp-vd]
 
   - id: t12-formule
     tier: 1
     tracks: [all]
     front: "De quels paramètres dépend la demi-vie d'élimination, et selon quelle formule ?"
-    back: "Du volume de distribution et de la clairance : demi-vie = ln 2 × Vd / Cl, soit environ 0,693 × Vd / Cl."
+    back: "Du volume de distribution et de la clairance : demi-vie = ln 2 × Vd / Cl, soit environ 0,693 × Vd / Cl. Elle s'allonge si la clairance diminue ou si le volume de distribution augmente."
     sources: [cnpm-parametres, sp-half-life]
 
   - id: t12-cinq
     tier: 1
     tracks: [all]
     front: "Quelle fraction d'un médicament est éliminée au bout de cinq demi-vies ?"
-    back: "Environ 97 % : la quasi-totalité."
+    back: "Environ 97 % : la quasi-totalité. À quatre demi-vies, environ 94 % sont déjà éliminés, d'où le repère « quatre à cinq » de certaines sources."
     sources: [cnpm-parametres, sp-half-life]
+
+  - id: equilibre-definition
+    tier: 1
+    tracks: [all]
+    front: "Que se passe-t-il à l'état d'équilibre (plateau) ?"
+    back: "Ce qui entre pendant un intervalle est égal à ce qui est éliminé pendant le même intervalle : les concentrations restent à peu près constantes."
+    sources: [cnpm-posologie]
+
+  - id: pic-residuelle
+    tier: 1
+    tracks: [all]
+    front: "Avec des prises répétées, qu'appelle-t-on le pic et la concentration résiduelle ?"
+    back: "Le pic est la concentration maximale, après la prise. La concentration résiduelle est celle mesurée juste avant la prise suivante."
+    sources: [cnpm-parametres, cnpm-dosage]
 
   - id: equilibre-delai
     tier: 1
     tracks: [all]
-    front: "Au bout de combien de temps l'état d'équilibre est-il atteint lors d'administrations répétées ?"
-    back: "Environ cinq demi-vies."
+    front: "Au bout de combien de temps l'état d'équilibre est-il atteint lors d'administrations répétées, et la dose change-t-elle ce délai ?"
+    back: "Environ cinq demi-vies. Augmenter la dose ou rapprocher les prises élève le plateau, sans le faire atteindre plus vite."
     sources: [cnpm-parametres, cnpm-posologie, sp-steady-state]
 
   - id: equilibre-perfusion
@@ -75,49 +96,56 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quel paramètre pharmacocinétique fixe la dose d'entretien ?"
-    back: "La clairance : dose d'entretien = clairance × concentration visée à l'équilibre × intervalle entre deux doses (divisé par la biodisponibilité hors voie intraveineuse)."
+    back: "La clairance : dose d'entretien = clairance × concentration moyenne visée à l'équilibre × intervalle entre deux doses (divisé par la biodisponibilité hors voie intraveineuse)."
     sources: [sp-clearance, sp-steady-state]
 
   - id: dose-charge
     tier: 1
     tracks: [all]
     front: "Comment se calcule une dose de charge, et à quoi sert-elle ?"
-    back: "Volume de distribution × concentration visée. Elle permet d'obtenir d'emblée la concentration visée, sans attendre cinq demi-vies."
+    back: "Volume de distribution × concentration visée. Elle permet d'obtenir d'emblée la concentration visée, sans attendre cinq demi-vies. La clairance n'entre pas dans son calcul."
     sources: [cnpm-posologie, sp-vd, sp-steady-state]
 
   - id: ir-clairance
     tier: 3
     tracks: [all]
-    front: "Chez l'insuffisant rénal, que deviennent la clairance et la demi-vie d'un médicament éliminé par le rein ?"
-    back: "La clairance totale diminue parallèlement à la fonction rénale et la demi-vie s'allonge."
+    front: "Quand la fonction rénale baisse, que deviennent la clairance et la demi-vie d'un médicament éliminé principalement par le rein ?"
+    back: "La clairance totale diminue parallèlement à la fonction rénale, et la demi-vie s'allonge puisqu'elle augmente quand la clairance diminue."
     sources: [cnpm-parametres, cnpm-variabilites]
 
   - id: ir-formule-has
     tier: 3
     tracks: [medecine, pharmacie]
     front: "Selon la HAS, à partir de quelle estimation de la fonction rénale adapte-t-on une posologie ?"
-    back: "Du débit de filtration glomérulaire estimé par la formule CKD-EPI. La formule de Cockcroft-Gault ne doit plus être utilisée."
-    sources: [has-mrc-fiche]
+    back: "Du débit de filtration glomérulaire estimé par la formule CKD-EPI. Selon la HAS, la formule de Cockcroft-Gault ne devrait plus être utilisée pour adapter les posologies des médicaments à élimination urinaire : elle sous-estime le débit de filtration glomérulaire quand la créatinine est dosée par une méthode standardisée."
+    sources: [has-mrc-fiche, has-mrc-guide]
 
   - id: residuelle-moment
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
     front: "À quel moment prélève-t-on une concentration résiduelle ?"
-    back: "Juste avant une nouvelle administration, une fois l'état d'équilibre atteint."
+    back: "Juste avant une nouvelle administration, une fois l'état d'équilibre atteint. Un prélèvement fait à un autre moment, ou avant l'équilibre, risque d'être mal interprété."
     sources: [cnpm-dosage]
+
+  - id: perfusion-delai
+    tier: 3
+    tracks: [infirmier]
+    front: "Sous perfusion continue, de quoi dépend le délai pour atteindre le plateau ?"
+    back: "De la demi-vie : il faut cinq demi-vies de perfusion pour atteindre environ 97 % du plateau. Un quart d'heure pour une demi-vie de 3 minutes, 40 heures pour une demi-vie de 8 heures."
+    sources: [cnpm-posologie, cnpm-parametres]
 
   - id: grossesse-dfg
     tier: 3
-    tracks: [maieutique, medecine, pharmacie]
+    tracks: [maieutique]
     front: "Comment évolue le débit de filtration glomérulaire pendant la grossesse, et avec quelle conséquence pour les médicaments à élimination rénale ?"
-    back: "Il augmente de 50 % dès 14 semaines. L'élimination de ces médicaments augmente et leur demi-vie raccourcit."
+    back: "Il augmente de 50 % dès 14 semaines. L'élimination de ces médicaments augmente et leur demi-vie raccourcit : à dose inchangée, leur concentration à l'équilibre tend à baisser."
     sources: [costantine-2014]
 
   - id: grossesse-vd
     tier: 3
     tracks: [maieutique]
     front: "Pendant la grossesse, que devient le volume de distribution des médicaments hydrophiles ?"
-    back: "Il augmente, avec l'eau totale et le volume sanguin maternel (ce dernier de 40 à 50 %)."
+    back: "Il augmente. Le volume sanguin maternel augmente de 40 à 50 %."
     sources: [costantine-2014]
 
   - id: odonto-prophylaxie
@@ -126,3 +154,10 @@ cards:
     front: "Chez l'insuffisant rénal, faut-il adapter la posologie d'une antibioprophylaxie pré-opératoire en une prise ?"
     back: "Non. En revanche, une antibioprophylaxie prolongée post-opératoire est à adapter au débit de filtration glomérulaire (HAS 2026)."
     sources: [has-atb-dentaire]
+
+  - id: age-accumulation
+    tier: 3
+    tracks: [reeducation]
+    front: "Pourquoi un effet lié à l'accumulation d'un médicament peut-il apparaître plusieurs jours après un changement de dose, surtout chez le patient âgé ?"
+    back: "Parce que les concentrations ne se stabilisent qu'au bout d'environ cinq demi-vies. Chez le patient âgé, l'élimination rénale diminue et une déshydratation peut suffire à conduire au surdosage. À signaler au prescripteur."
+    sources: [cnpm-parametres, cnpm-posologie, cnpm-variabilites]
