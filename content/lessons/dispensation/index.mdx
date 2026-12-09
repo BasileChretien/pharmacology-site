@@ -1,0 +1,605 @@
+---
+title: "La dispensation : de l'ordonnance au patient"
+summary: "Dispenser un médicament, ce n'est pas seulement le remettre. Ce que le pharmacien vérifie et analyse, quand il refuse, ce qu'il conseille et ce qu'il doit tracer."
+level: cycle-1
+tracks: [all]
+curriculum:
+  - core-prescription
+  - med-r2c:326
+  - pha-g-cycle
+  - pha-a-disp1
+  - ide-b3
+  - mai-socle-pharmaco
+  - odo-g-pharmaco
+review:
+  status: drafted
+sources:
+  - id: onp-bpd
+    title: "Bonnes pratiques de dispensation des médicaments (arrêté du 28 novembre 2016 modifié, document mis à jour le 26 juillet 2021)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/mediatheque/fichiers/documents-pages/bonnes-pratiques-de-dispensation-des-medicaments"
+    accessed: 2026-12-09
+  - id: onp-quidispense
+    title: "Qui peut dispenser les médicaments à l'officine ? (fiche professionnelle)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/je-suis/pharmacien/pharmacien/mon-exercice-professionnel/les-fiches-professionnelles/qui-peut-dispenser-les-medicaments-a-l-officine"
+    accessed: 2026-12-09
+  - id: onp-listes
+    title: "Délivrance en officine des médicaments relevant des listes I et II : principes généraux (fiche professionnelle)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/je-suis/pharmacien/pharmacien/mon-exercice-professionnel/les-fiches-professionnelles/delivrance-en-officine-des-medicaments-relevant-des-listes-i-et-ii-principes-generaux"
+    accessed: 2026-12-09
+  - id: md-sv
+    title: "Substances vénéneuses : informations générales (mise à jour du 13 septembre 2012)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Substances-veneneuses/Informations-generales"
+    accessed: 2026-12-09
+  - id: md-stup-delivrance
+    title: "Médicaments stupéfiants et assimilés : conditions de délivrance (mise à jour du 1er décembre 2025)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Substances-veneneuses/Medicaments-stupefiants-et-assimiles/Conditions-de-delivrance"
+    accessed: 2026-12-09
+  - id: md-stup-registre
+    title: "Médicaments stupéfiants et assimilés : registre (mise à jour du 25 avril 2024)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Substances-veneneuses/Medicaments-stupefiants-et-assimiles/Registre"
+    accessed: 2026-12-09
+  - id: md-stup-detention
+    title: "Médicaments stupéfiants et assimilés : détention"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Substances-veneneuses/Medicaments-stupefiants-et-assimiles/Detention"
+    accessed: 2026-12-09
+  - id: md-hypno-delivrance
+    title: "Médicaments hypnotiques ou anxiolytiques : conditions de délivrance (mise à jour du 1er juin 2023)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Substances-veneneuses/Medicaments-hypnotiques-ou-anxiolytiques/Conditions-de-delivrance"
+    accessed: 2026-12-09
+  - id: md-restreinte-delivrance
+    title: "Médicaments à prescription restreinte : conditions de délivrance (mise à jour du 5 avril 2017)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Medicaments-a-prescription-restreinte/Conditions-de-delivrance"
+    accessed: 2026-12-09
+  - id: onp-generique
+    title: "Droit de substitution générique en officine (fiche professionnelle)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/je-suis/pharmacien/pharmacien/mon-exercice-professionnel/les-fiches-professionnelles/droit-de-substitution-generique-en-officine"
+    accessed: 2026-12-09
+  - id: ansm-generiques
+    title: "Médicaments génériques"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé, ansm.sante.fr"
+    url: "https://ansm.sante.fr/qui-sommes-nous/notre-perimetre/les-medicaments/p/medicaments-generiques"
+    accessed: 2026-12-09
+  - id: onp-hybride
+    title: "Droit de substitution par un médicament hybride en officine (fiche professionnelle)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/je-suis/pharmacien/pharmacien/mon-exercice-professionnel/les-fiches-professionnelles/droit-de-substitution-par-un-medicament-hybride-en-officine"
+    accessed: 2026-12-09
+  - id: md-bio-criteres
+    title: "Médicaments biologiques et biosimilaires : critères (mise à jour du 15 octobre 2025)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Medicaments-biologiques-et-biosimilaires/Criteres"
+    accessed: 2026-12-09
+  - id: md-bio-delivrance
+    title: "Médicaments biologiques et biosimilaires : conditions de délivrance (mise à jour du 28 avril 2026)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Medicaments-biologiques-et-biosimilaires/Conditions-de-delivrance"
+    accessed: 2026-12-09
+  - id: cnpm-automedication
+    title: "L'automédication"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/pharmacologie/enjeux-financiers-du-medicament/96-l-automedication"
+    accessed: 2026-12-09
+  - id: md-acces-direct
+    title: "Médicaments en accès direct : critères (mise à jour du 26 mars 2021)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Medicaments-en-acces-direct/Criteres"
+    accessed: 2026-12-09
+  - id: md-acces-pratique
+    title: "Médicaments en accès direct : le libre accès en pratique (mise à jour du 6 mai 2019)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Medicaments-en-acces-direct/Le-libre-acces-en-pratique"
+    accessed: 2026-12-09
+  - id: onp-dp
+    title: "Mon Dossier Pharmaceutique"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/je-suis/patient-grand-public/mes-droits/mon-dossier-pharmaceutique"
+    accessed: 2026-12-09
+  - id: md-stup-prescription
+    title: "Médicaments stupéfiants et assimilés : conditions de prescription (mise à jour du 1er décembre 2025)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Substances-veneneuses/Medicaments-stupefiants-et-assimiles/Conditions-de-prescription"
+    accessed: 2026-12-09
+  - id: md-stup-comptable
+    title: "Médicaments stupéfiants et assimilés : registre comptable des stupéfiants (mise à jour du 25 avril 2024)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Substances-veneneuses/Medicaments-stupefiants-et-assimiles/Registre-comptable-des-stupefiants"
+    accessed: 2026-12-09
+  - id: md-surv-prescription
+    title: "Médicaments nécessitant une surveillance particulière pendant le traitement : conditions de prescription (mise à jour du 6 avril 2017)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Medicaments-a-prescription-restreinte/Medicaments-necessitant-une-surveillance-particuliere-pendant-le-traitement/Conditions-de-prescription"
+    accessed: 2026-12-09
+  - id: onp-sagefemme
+    title: "Délivrance d'une prescription émanant d'une sage-femme (fiche professionnelle, mise à jour du 18 octobre 2023)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/je-suis/pharmacien/pharmacien/mon-exercice-professionnel/les-fiches-professionnelles/delivrance-d-une-prescription-emanant-d-une-sage-femme"
+    accessed: 2026-12-09
+  - id: onp-dentiste
+    title: "Délivrance d'une prescription émanant d'un chirurgien-dentiste (fiche professionnelle)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/je-suis/pharmacien/pharmacien/mon-exercice-professionnel/les-fiches-professionnelles/delivrance-d-une-prescription-emanant-d-un-chirurgien-dentiste"
+    accessed: 2026-12-09
+  - id: onp-podologue
+    title: "Délivrance d'une prescription émanant d'un pédicure-podologue (fiche professionnelle)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/je-suis/pharmacien/pharmacien/mon-exercice-professionnel/les-fiches-professionnelles/delivrance-d-une-prescription-emanant-d-un-pedicure-podologue"
+    accessed: 2026-12-09
+  - id: onp-kine
+    title: "Prescription par les masseurs-kinésithérapeutes : un nouveau texte publié (arrêté du 14 septembre 2026)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/les-communications/focus-sur/les-actualites/prescription-par-les-masseurs-kinesitherapeutes-un-nouveau-texte-publie"
+    accessed: 2026-12-09
+  - id: deonto-ide
+    title: "Décret n° 2016-1605 du 25 novembre 2016 portant code de déontologie des infirmiers"
+    publisher: "Journal officiel du 27 novembre 2016, copie de la Fédération hospitalière de France"
+    url: "https://fhf.fr/sites/default/files/documents/D%C3%A9cret%20N%C2%B0%202016-1605%20du%2025%2011%202016.pdf"
+    accessed: 2026-12-09
+updated: 2026-12-09
+---
+
+Entre l'ordonnance et la prise du médicament, il y a une étape que le patient voit peu : la
+**dispensation**. Le mot ne désigne pas le seul fait de remettre une boîte. C'est un acte
+pharmaceutique qui associe quatre choses : l'analyse de l'ordonnance quand il y en a une, la
+préparation éventuelle des doses à administrer, les informations et les conseils nécessaires
+au bon usage, et la **délivrance**, c'est-à-dire la remise du médicament [[1]](#source-onp-bpd).
+
+Cette leçon décrit la dispensation à l'**officine**, la pharmacie de ville : qui dispense,
+ce qui est vérifié, ce qui est conseillé, ce qui est tracé. Elle
+s'appuie surtout sur les **bonnes pratiques de dispensation**, un texte fixé par arrêté, et
+sur les fiches de l'Ordre des pharmaciens.
+
+Elle ne traite pas de la dispensation à l'hôpital. Celle-ci est assurée par la **pharmacie
+à usage intérieur** (PUI) de l'établissement, qui dispense notamment les médicaments
+réservés à l'usage hospitalier [[9]](#source-md-restreinte-delivrance).
+
+Elle ne traite pas non plus des quantités délivrées, des délais et des renouvellements, ni
+du remplacement du médicament prescrit par un autre, que les textes organisent dans certains
+cas : ce sont les objets de deux autres leçons.
+
+Les règles sont celles de la France et changent souvent. La date de chaque source figure
+dans la liste en bas de page. Quand une règle a changé, le texte donne la règle décrite
+aujourd'hui, puis l'ancienne, chacune avec sa date. Les patients et les soignants des
+exemples sont fictifs, comme les médicaments qu'ils prennent.
+
+Quelques mots servent tout au long de la leçon :
+
+- les **listes I et II** réunissent des substances dites vénéneuses ; la liste I regroupe
+  celles qui présentent les risques les plus élevés pour la santé. Les **stupéfiants**
+  suivent un régime plus strict encore [[4]](#source-md-sv) ;
+- un médicament à **prescription médicale facultative** peut être acquis sans ordonnance
+  [[15]](#source-cnpm-automedication). Les bonnes pratiques disent aussi « non soumis à prescription médicale
+  obligatoire » : c'est la même famille [[1]](#source-onp-bpd) ;
+- le **principe actif**, aussi appelé substance active, est le composant du médicament
+  responsable de l'effet thérapeutique [[11]](#source-ansm-generiques). Son nom est la **dénomination
+  commune** du médicament, par opposition au nom de marque [[11]](#source-ansm-generiques) ;
+- un **renouvellement** désigne, dans cette leçon, une nouvelle délivrance faite avec la
+  même ordonnance. La fiche de l'Ordre parle de « renouvellement de la délivrance » sans
+  définir le mot [[3]](#source-onp-listes).
+
+## Qui dispense
+
+En officine, seuls les pharmaciens dispensent les médicaments. Le pharmacien titulaire, qui
+exploite l'officine, et le pharmacien adjoint, qui l'assiste, ont chacun leur indépendance
+professionnelle et répondent de leurs propres actes de dispensation [[2]](#source-onp-quidispense).
+
+Le pharmacien est tenu à un **exercice personnel** : il exécute lui-même les actes
+professionnels, ou en surveille attentivement l'exécution [[2]](#source-onp-quidispense). Deux
+catégories de personnes peuvent le seconder, sous sa responsabilité et son contrôle effectif
+[[2]](#source-onp-quidispense) :
+
+- les **préparateurs en pharmacie**, titulaires du brevet professionnel ou d'une
+  autorisation d'exercice délivrée par le ministre chargé de la santé ;
+- les **étudiants en pharmacie** inscrits en troisième année, qui ont fait leur stage
+  officinal d'initiation : ils peuvent être employés, en dehors des heures de cours, avec
+  les mêmes prérogatives qu'un préparateur.
+
+La limite est la même pour tous : ils secondent, ils ne dispensent pas seuls. Un apprenti
+préparateur, qui n'a pas encore son brevet professionnel, n'est pas habilité à dispenser au
+comptoir à la place d'un préparateur diplômé [[2]](#source-onp-quidispense).
+
+Un cas à part : l'étudiant de troisième cycle muni d'un certificat de remplacement peut
+remplacer un pharmacien, pour quatre mois au plus. Il dispense alors au même titre qu'un
+pharmacien [[2]](#source-onp-quidispense).
+
+La dispensation se fait dans des conditions de confidentialité qui permettent une
+conversation à l'abri des tiers. L'officine prévoit pour cela un **espace de
+confidentialité**, où le pharmacien peut recevoir un patient à part. Le secret professionnel
+s'impose à tous les pharmaciens, qui veillent à ce que leurs collaborateurs le respectent
+[[1]](#source-onp-bpd).
+
+<Verif
+  question="Dans une officine fictive, une préparatrice en pharmacie remet à un patient les médicaments de son ordonnance. Dans quel cadre le fait-elle ?"
+  options={["Sous sa seule responsabilité, comme un pharmacien", "Sous la responsabilité du médecin qui a prescrit", "Sous la responsabilité et le contrôle effectif d'un pharmacien"]}
+  correct={2}
+  explication="Seuls les pharmaciens dispensent. Les préparateurs en pharmacie les secondent dans la délivrance des médicaments, sous la responsabilité et le contrôle effectif d'un pharmacien."
+/>
+
+## Ce que le pharmacien vérifie
+
+### L'ordonnance
+
+Quand un médicament ne peut être dispensé que sur prescription, l'original de l'ordonnance
+doit être présenté [[1]](#source-onp-bpd). L'ordonnance peut aussi être **numérique**. Meddispar la
+décrit pour les stupéfiants, où elle est admise depuis le 22 décembre 2023 : le prescripteur
+l'établit dans son logiciel, l'imprime et la remet au patient. Elle porte un QR code, que
+le logiciel du pharmacien peut lire pour retrouver la prescription
+[[19]](#source-md-stup-prescription).
+
+En présence d'une ordonnance, le pharmacien vérifie [[1]](#source-onp-bpd) :
+
+- la **validité** de l'ordonnance, c'est-à-dire le fait qu'elle peut encore être exécutée le
+  jour où elle est présentée (les délais, liste par liste, sont donnés dans une autre leçon), et
+  l'identité du patient dans la mesure de ses moyens ;
+- la **régularité formelle** de l'ordonnance, selon les médicaments prescrits : ordonnance
+  sécurisée ou non, présence de toutes les mentions, notamment la date et la durée du
+  traitement ;
+- la **qualification du prescripteur** au regard de ce qui est prescrit : médicament dont la
+  première prescription doit venir de l'hôpital (prescription initiale hospitalière),
+  prescription réservée à certains spécialistes, médicaments que peuvent prescrire les
+  chirurgiens-dentistes, les sages-femmes ou les pédicures-podologues ;
+- pour les médicaments dont la délivrance en dépend, que l'**accord de soins** a été
+  recueilli et que les **examens** exigés avant ou pendant le traitement ont été faits.
+
+L'**ordonnance sécurisée** est un support papier particulier : papier filigrané, mentions
+pré-imprimées en bleu, numéro de lot, et un carré où le prescripteur inscrit le nombre de
+médicaments prescrits. Elle est exigée pour un stupéfiant quand l'ordonnance n'est pas
+numérique [[19]](#source-md-stup-prescription).
+
+Un exemple pour les examens. Certains médicaments sont classés « à surveillance particulière
+pendant le traitement » : leur prescription dépend d'examens réguliers, dont l'autorisation
+de mise sur le marché fixe la nature et le rythme. Le prescripteur peut avoir à écrire sur
+l'ordonnance que ces examens ont été faits, et à quelle date
+[[21]](#source-md-surv-prescription).
+
+Plus largement, pour un médicament à **prescription restreinte**, dont l'autorisation
+limite la prescription à l'hôpital ou à certains spécialistes par exemple, le pharmacien
+s'assure que le prescripteur est habilité, que les mentions obligatoires sont présentes et,
+s'il y a lieu, que l'ordonnance initiale est présentée en même temps
+[[9]](#source-md-restreinte-delivrance).
+
+L'ordonnance peut venir d'un autre pays. Le pharmacien ne peut pas refuser celle d'un
+prescripteur établi dans un autre État de l'Union européenne, sauf doutes légitimes et
+justifiés sur son authenticité, son contenu, son intelligibilité ou la qualité de son
+auteur. Hors de l'Union européenne, il peut dispenser si l'ordonnance lui paraît authentique
+et intelligible [[1]](#source-onp-bpd).
+
+### L'analyse pharmaceutique
+
+L'**analyse pharmaceutique** fait partie de l'acte de dispensation, qu'il y ait une
+ordonnance ou une simple demande de médicament sans ordonnance. Elle vérifie [[1]](#source-onp-bpd) :
+
+| Ce qui est vérifié | Exemple de question |
+| --- | --- |
+| Posologies, doses, durées | La dose est-elle cohérente avec le médicament et le patient ? |
+| Mode et rythme d'administration | La voie et les horaires sont-ils ceux du médicament ? |
+| Contre-indications | L'état du patient interdit-il ce médicament ? |
+| Interactions | Deux médicaments se gênent-ils ou s'additionnent-ils ? |
+| Redondances | Le même principe actif est-il prescrit deux fois ? |
+
+Les questions de la colonne de droite sont des illustrations ; la colonne de gauche reprend
+le texte. Une **contre-indication** est une situation dans laquelle un médicament ne doit
+pas être utilisé. Une **interaction** est, ici, la modification de l'effet d'un médicament
+par un autre médicament. Une **redondance** est la présence, deux fois, du même principe
+actif.
+
+Le pharmacien recherche les interactions entre les médicaments délivrés au cours du même
+acte de dispensation, mais aussi avec ceux qui ont été dispensés auparavant, avec ou sans
+ordonnance, et dont il a connaissance. Quand il en trouve une, il l'analyse : son mécanisme, ses conséquences
+possibles (un effet augmenté, des effets indésirables plus marqués), et la possibilité de
+remplacer l'un des médicaments avec l'accord du prescripteur [[1]](#source-onp-bpd).
+
+Pour analyser, il lui faut des informations sur le patient : âge, poids, traitements en
+cours, allergies, grossesse ou allaitement, par exemple. Il peut les recueillir auprès du
+patient ou du prescripteur, dans l'historique de son logiciel, dans le dossier médical
+partagé (DMP), où il peut trouver des résultats d'analyses, ou dans le Dossier
+Pharmaceutique décrit plus bas. Le niveau d'information à recueillir dépend de la situation
+et du médicament [[1]](#source-onp-bpd).
+
+### Quand quelque chose ne va pas
+
+Trois réponses sont prévues [[1]](#source-onp-bpd).
+
+**Proposer.** Le pharmacien peut proposer au prescripteur un traitement mieux adapté. Le
+prescripteur établit alors une nouvelle ordonnance, ou donne son accord pour qu'un autre
+médicament soit délivré. Exemple fictif : une ordonnance porte deux médicaments qui
+contiennent le même principe actif. La pharmacienne appelle le médecin, qui lui donne son
+accord pour n'en délivrer qu'un.
+
+**Écrire.** Quand il repère un problème qui met en jeu l'efficacité ou la sécurité du
+traitement, il lui est conseillé de rédiger une **intervention pharmaceutique** : la mise
+par écrit de son analyse, qui peut être transmise au prescripteur. Exemple fictif : la
+pharmacienne note l'interaction qu'elle a repérée entre un médicament de l'ordonnance et un
+médicament acheté sans ordonnance la semaine précédente, ses conséquences possibles et ce
+qu'elle propose ; elle transmet cette note au médecin.
+
+**Refuser.** Quand l'intérêt de la santé du patient lui paraît l'exiger, le pharmacien
+refuse de dispenser. Si le médicament était prescrit, il en informe immédiatement le
+prescripteur et l'écrit sur l'ordonnance. Exemple fictif : le médicament prescrit est
+contre-indiqué chez la patiente. La pharmacienne ne le délivre pas, appelle aussitôt le
+médecin et écrit son refus sur l'ordonnance.
+
+L'Ordre des pharmaciens cite des circonstances de refus : une demande anormale ou
+irrégulière au regard de la réglementation, des renouvellements trop rapprochés, une
+dispensation contraire à l'intérêt du patient en raison d'une contre-indication ou d'une
+association dangereuse [[3]](#source-onp-listes).
+
+Une limite encadre tout cela. Le pharmacien ne peut pas délivrer un autre médicament que
+celui qui est prescrit, ni un médicament d'une autre dénomination commune, sans l'accord
+exprès et préalable du prescripteur. Il ne le peut qu'en cas d'urgence et dans l'intérêt du
+patient ; il informe alors le prescripteur dans les meilleurs délais [[1]](#source-onp-bpd).
+
+Font exception les remplacements que les textes organisent, appelés **substitutions** et
+traités dans une autre leçon :
+
+- par un **générique**, un médicament de même composition en principes actifs et de même
+  forme pharmaceutique (comprimé, gélule, sirop, par exemple) qu'un médicament déjà
+  autorisé, dit médicament de référence [[1]](#source-onp-bpd) [[11]](#source-ansm-generiques) ;
+- par un **hybride**, qui contient le même principe actif que son médicament de référence
+  mais n'en est pas le générique [[12]](#source-onp-hybride) ;
+- par un **biosimilaire**, un médicament biologique, c'est-à-dire dont le principe actif est
+  produit à partir d'une source biologique ou en est extrait, de même composition en
+  principe actif et de même forme pharmaceutique qu'un médicament biologique de référence,
+  sans lui être identique [[13]](#source-md-bio-criteres) [[14]](#source-md-bio-delivrance).
+
+<Verif
+  question="Une pharmacienne fictive repère, sur une ordonnance, une association de deux médicaments qu'elle juge dangereuse pour le patient. Elle décide de ne pas dispenser. Que doit-elle faire aussi ?"
+  options={["Informer immédiatement le prescripteur et mentionner son refus sur l'ordonnance", "Rien de plus : le refus suffit", "Remplacer d'elle-même l'un des médicaments par un autre"]}
+  correct={0}
+  explication="Le pharmacien refuse de dispenser quand il juge que la santé du patient l'exige. Pour un médicament prescrit, deux gestes accompagnent le refus : prévenir aussitôt le prescripteur, et l'écrire sur l'ordonnance. Remplacer de lui-même un médicament par un autre lui est interdit sans l'accord exprès et préalable du prescripteur, sauf urgence."
+/>
+
+## Conseiller
+
+Lors de toute dispensation, avec ou sans ordonnance, le pharmacien conseille et informe le
+patient, pour assurer le bon usage et une bonne **observance**, c'est-à-dire le fait que le
+patient suive réellement son traitement [[1]](#source-onp-bpd).
+
+Les bonnes pratiques demandent notamment [[1]](#source-onp-bpd) :
+
+- d'informer le patient de la posologie, du mode d'administration, du moment des prises et
+  de la durée du traitement ;
+- d'attirer son attention sur les précautions d'emploi, sur les effets indésirables
+  possibles et sur les interactions avec les médicaments pris sans ordonnance ;
+- des conseils pratiques et compréhensibles, reformulés chaque fois que nécessaire ;
+- un **plan de posologie**, un document qui récapitule les prises, recommandé si besoin
+  pour les patients âgés ou qui prennent beaucoup de médicaments ;
+- lors d'un renouvellement, le recueil des observations du patient et des effets
+  indésirables éventuels.
+
+### Sans ordonnance
+
+Le pharmacien a une **obligation renforcée de conseil** pour les médicaments à prescription
+médicale facultative. Devant une demande, il s'assure qu'il dispose d'informations
+suffisantes pour dispenser en sécurité. Son évaluation aboutit à l'une de trois conduites :
+un conseil sans médicament, un conseil avec médicament, ou une orientation vers un autre
+professionnel de santé [[1]](#source-onp-bpd).
+
+Sans ordonnance, la quantité délivrée ne dépasse pas un mois de traitement à posologie
+usuelle, ou la quantité nécessaire au traitement d'un épisode aigu [[1]](#source-onp-bpd).
+
+### Le libre accès
+
+Parmi les médicaments à prescription médicale facultative, certains, dits de **médication
+officinale**, peuvent être mis à la disposition du public en **libre accès** (on dit aussi
+accès direct) dans l'officine. L'ANSM (Agence nationale de sécurité du médicament et des produits de
+santé) en fixe la liste. Ils ne sont pas remboursables, et
+leur notice permet de les utiliser avec le conseil du pharmacien, sans prescription
+[[16]](#source-md-acces-direct).
+
+Le libre accès est un choix du titulaire, non une obligation. Les médicaments sont alors
+présentés dans un espace dédié, clairement identifié, à proximité immédiate des postes de
+dispensation, de façon que le pharmacien garde un contrôle effectif [[17]](#source-md-acces-pratique).
+
+<Verif
+  question="Un client fictif demande, sans ordonnance, un médicament à prescription médicale facultative pour un symptôme qui dure depuis trois semaines. Que prévoient les bonnes pratiques ?"
+  options={["Le pharmacien recueille des informations, puis conseille avec ou sans médicament, ou oriente vers un autre professionnel", "Le pharmacien remet le médicament : sans ordonnance, il n'a rien à évaluer", "Le pharmacien doit refuser toute vente sans ordonnance"]}
+  correct={0}
+  explication="Pour un médicament à prescription médicale facultative, le pharmacien s'assure qu'il dispose d'informations suffisantes. Son évaluation détermine la conduite : conseil sans médicament, conseil avec médicament, ou orientation. Son obligation de conseil est renforcée pour ces médicaments."
+/>
+
+## Tracer
+
+### L'ordonnancier et le registre comptable
+
+Le pharmacien trace la délivrance des médicaments des listes I et II et des stupéfiants
+[[1]](#source-onp-bpd). Le registre des délivrances s'appelle l'**ordonnancier**. C'est à lui que
+renvoie le « numéro d'enregistrement » porté sur les ordonnances
+[[8]](#source-md-hypno-delivrance) [[14]](#source-md-bio-delivrance).
+
+Meddispar le décrit en détail pour les stupéfiants : les ordonnances y sont transcrites
+aussitôt, sur papier ou par un système informatique qui interdit toute modification après
+validation. Chaque médicament y reçoit un numéro d'ordre, avec le nom et l'adresse du
+prescripteur et du patient, la date de délivrance, le nom du médicament et la quantité
+délivrée [[6]](#source-md-stup-registre).
+
+Les stupéfiants ont un second registre, le **registre comptable** : toute entrée (une
+livraison) et toute sortie (une délivrance) y est inscrite à sa date, avec le nom du
+médicament et la quantité en unités de prise. Une balance des entrées et des sorties est
+faite chaque mois, et un inventaire du stock chaque année. Les « assimilés
+stupéfiants », médicaments des listes I ou II soumis en totalité ou en partie aux règles des
+stupéfiants [[5]](#source-md-stup-delivrance), n'ont pas de comptabilité de ce type
+[[20]](#source-md-stup-comptable).
+
+Trois durées de conservation sont à ne pas confondre, toutes données par Meddispar pour les
+stupéfiants.
+
+| Document | Ce qu'il contient | Durée |
+| --- | --- | --- |
+| Ordonnancier | Les délivrances, une par une | 10 ans [[6]](#source-md-stup-registre) |
+| Registre comptable | Les entrées et les sorties de stupéfiants | 10 ans [[20]](#source-md-stup-comptable) |
+| Copie de l'ordonnance de stupéfiant | L'ordonnance et les mentions du pharmacien | 3 ans [[5]](#source-md-stup-delivrance) |
+
+Les stupéfiants sont détenus dans des armoires ou des locaux qui ne contiennent rien
+d'autre, fermés à clef et protégés contre l'effraction [[7]](#source-md-stup-detention).
+
+### Le Dossier Pharmaceutique
+
+Le **Dossier Pharmaceutique** (DP) enregistre les médicaments délivrés à une personne, avec
+ou sans ordonnance : leur nom, la quantité, la date et la pharmacie. Quand il existe, il
+permet au pharmacien une analyse plus complète [[1]](#source-onp-bpd) [[18]](#source-onp-dp). Il ne
+contient que des dispensations ; les résultats d'analyses, eux, peuvent se trouver dans le
+dossier médical partagé cité plus haut [[1]](#source-onp-bpd).
+
+| Question | Réponse |
+| --- | --- |
+| Comment est-il ouvert ? | Automatiquement, sauf opposition de la personne dans un délai de six semaines |
+| Pendant combien de temps les professionnels y ont-ils accès ? | 12 mois après l'inscription pour les médicaments, 21 ans pour les vaccins ; 3 ans annoncés pour les médicaments biologiques |
+| Combien de temps les données sont-elles conservées ensuite ? | Deux ans de plus, chez l'hébergeur ; elles sont ensuite détruites |
+| Qui le consulte ? | Les pharmaciens d'officine, les pharmaciens des pharmacies à usage intérieur et les médecins des établissements de santé |
+| Avec quoi ? | En officine, la carte Vitale du patient et la carte professionnelle du pharmacien |
+
+Ce tableau résume la page de l'Ordre des pharmaciens, qui cite un décret du 3 avril 2023
+[[18]](#source-onp-dp). Le patient garde des droits : s'opposer à l'ouverture, demander qu'une
+dispensation ne soit pas inscrite, refuser l'accès à un pharmacien ou à un médecin en le lui
+disant, faire corriger une erreur. Il peut obtenir une copie du contenu dans toute
+pharmacie équipée, avec sa carte Vitale et une pièce d'identité [[18]](#source-onp-dp).
+
+### Les effets indésirables
+
+Le pharmacien contribue à la surveillance des **effets indésirables**, les effets nocifs et
+non recherchés des médicaments. Il est tenu de signaler sans délai au centre régional de
+pharmacovigilance tout effet indésirable suspecté d'être dû à un médicament. Ces effets lui
+sont signalés par le patient, ou il les repère lors du suivi du traitement
+[[1]](#source-onp-bpd).
+
+L'officine dispose pour cela du formulaire de déclaration et des coordonnées du centre. Le
+patient peut aussi déclarer lui-même, sur le site de l'ANSM : le pharmacien peut le lui
+indiquer. Et quand le pharmacien a connaissance d'un cas grave d'abus ou de dépendance à un
+médicament qu'il a délivré, il le déclare au centre d'évaluation et d'information sur la
+pharmacodépendance [[1]](#source-onp-bpd).
+
+<Verif
+  question="Une officine fictive conserve une copie d'ordonnance de stupéfiant et l'enregistrement de la délivrance à l'ordonnancier. Quelles sont les durées de conservation ?"
+  options={["Trois ans pour la copie, dix ans pour l'ordonnancier", "Dix ans pour la copie, trois ans pour l'ordonnancier", "Trois mois pour les deux"]}
+  correct={0}
+  explication="La copie de l'ordonnance de stupéfiant est conservée trois ans. Les registres ou les enregistrements informatisés de l'ordonnancier sont conservés dix ans, comme le registre comptable des stupéfiants."
+/>
+
+## Selon votre filière
+
+<Bloc filieres="pharmacie" titre="Pharmacie · au comptoir">
+
+L'ordre des gestes, devant une ordonnance :
+
+1. vérifier l'ordonnance : validité, régularité, qualification du prescripteur, examens
+   exigés [[1]](#source-onp-bpd) ;
+2. enregistrer dans le logiciel d'aide à la dispensation les données du patient et du
+   prescripteur ; pour un stupéfiant, celles de la personne à qui il est remis
+   [[1]](#source-onp-bpd) ;
+3. analyser : posologies, contre-indications, interactions, redondances, avec l'historique
+   et le Dossier Pharmaceutique [[1]](#source-onp-bpd) ;
+4. décider : délivrer, proposer au prescripteur, écrire une intervention pharmaceutique, ou
+   refuser en prévenant le prescripteur et en l'écrivant sur l'ordonnance
+   [[1]](#source-onp-bpd) ;
+5. délivrer la quantité permise par la liste, et substituer si les conditions sont réunies
+   [[3]](#source-onp-listes) [[10]](#source-onp-generique) ;
+6. conseiller, puis tracer : mentions sur l'ordonnance, ordonnancier, et registre comptable
+   pour un stupéfiant [[8]](#source-md-hypno-delivrance) [[20]](#source-md-stup-comptable).
+
+À retenir en plus :
+
+- le registre comptable des stupéfiants est tenu à chaque opération, avec une balance
+  mensuelle et un inventaire annuel ; tout vol ou détournement de stupéfiants est signalé
+  sans délai à la police, à l'agence régionale de santé et à l'ANSM
+  [[20]](#source-md-stup-comptable) [[7]](#source-md-stup-detention).
+
+</Bloc>
+
+<Bloc filieres="medecine" titre="Médecine · ce que devient votre ordonnance">
+
+- Le pharmacien vérifie la régularité de l'ordonnance et la qualification du prescripteur
+  avant d'analyser le traitement [[1]](#source-onp-bpd).
+- Le pharmacien peut vous proposer un traitement mieux adapté : vous établissez alors une
+  nouvelle ordonnance, ou vous donnez votre accord pour un autre médicament [[1]](#source-onp-bpd).
+- S'il refuse de dispenser, il vous en informe immédiatement et l'écrit sur l'ordonnance.
+  Les motifs cités par l'Ordre : demande irrégulière, renouvellements trop rapprochés,
+  contre-indication ou association dangereuse [[1]](#source-onp-bpd) [[3]](#source-onp-listes).
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Sciences infirmières · entre la pharmacie et le patient">
+
+- Votre code de déontologie vous demande de vérifier que le médicament délivré est conforme
+  à la prescription, et de contrôler son dosage et sa date de péremption
+  [[26]](#source-deonto-ide).
+- En cas de doute sur une prescription, vous la vérifiez auprès de son auteur ou, si c'est
+  impossible, auprès d'un autre membre de la profession concernée [[26]](#source-deonto-ide).
+- Le pharmacien peut remettre un plan de posologie aux patients âgés ou qui prennent
+  beaucoup de médicaments [[1]](#source-onp-bpd).
+- Les médicaments achetés sans ordonnance comptent aussi : le pharmacien recherche les
+  interactions avec ce qui a été dispensé auparavant, avec ou sans prescription, s'il en a
+  connaissance [[1]](#source-onp-bpd). De votre côté, vous communiquez au médecin toute information
+  qui peut aider à adapter le traitement [[26]](#source-deonto-ide).
+- La dispensation à l'hôpital, par la pharmacie à usage intérieur, n'est pas traitée dans
+  cette leçon.
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · ordonnances de sage-femme">
+
+- La sage-femme prescrit les médicaments d'une liste fixée par décret. Le pharmacien délivre
+  sur son ordonnance, notamment, les contraceptifs sous toutes leurs formes, des vaccins et
+  des substituts nicotiniques [[22]](#source-onp-sagefemme). Il vérifie que le médicament prescrit
+  fait partie de cette liste [[1]](#source-onp-bpd).
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · votre ordonnance à la pharmacie">
+
+- Le pharmacien délivre, sur l'ordonnance d'un chirurgien-dentiste, les médicaments des
+  listes I et II et les stupéfiants nécessaires à l'exercice de l'art dentaire : la
+  prévention, le diagnostic et le traitement des maladies de la bouche, des dents, des
+  maxillaires et des tissus attenants [[23]](#source-onp-dentiste)
+  [[19]](#source-md-stup-prescription).
+- Il délivre aussi les substituts nicotiniques que vous prescrivez
+  [[23]](#source-onp-dentiste).
+- À chaque ordonnance, il vérifie la qualification du prescripteur au regard des
+  médicaments prescrits. Si le médicament sort de l'art dentaire, la dispensation peut être
+  refusée ; il vous en informe alors et l'écrit sur l'ordonnance [[1]](#source-onp-bpd)
+  [[3]](#source-onp-listes).
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Rééducation · ce que le pharmacien délivre sur votre ordonnance">
+
+- Peu de règles de cette leçon s'appliquent à vos prescriptions : elles portent surtout sur
+  des dispositifs médicaux, et sur quelques médicaments.
+- Masseurs-kinésithérapeutes : un arrêté du 14 septembre 2026 fixe la liste de ce que vous
+  pouvez prescrire, en dehors des produits utilisés pendant la séance et sauf indication
+  contraire du médecin. Cette liste réunit des dispositifs médicaux et des médicaments,
+  sans dire à quelle catégorie appartient chaque ligne. On y lit notamment : substituts
+  nicotiniques, mucolytiques, antiseptiques locaux sans iode, myorelaxants et antalgiques
+  de palier 1 non injectables, crème anesthésiante, sérum physiologique isotonique en
+  unidose [[25]](#source-onp-kine).
+- Pédicures-podologues : le pharmacien délivre les topiques à usage externe que vous
+  prescrivez (antiseptiques, antifongiques, kératolytiques et verrucides, par exemple), à
+  l'exclusion de ceux qui contiennent une substance vénéneuse, ainsi que certains
+  pansements [[24]](#source-onp-podologue).
+- Dans tous les cas, le pharmacien vérifie la qualification du prescripteur au regard de ce
+  qui est prescrit : un médicament hors de la liste peut être refusé [[1]](#source-onp-bpd).
+
+</Bloc>
+
+## À retenir
+
+- Dispenser, c'est analyser, préparer les doses si besoin, conseiller et délivrer. Cette
+  leçon décrit l'officine, pas l'hôpital.
+- Seuls les pharmaciens dispensent ; préparateurs et étudiants de troisième année les
+  secondent sous leur contrôle effectif.
+- L'analyse pharmaceutique vérifie posologies, doses, durées, mode d'administration,
+  contre-indications, interactions et redondances.
+- Le pharmacien refuse de dispenser quand l'intérêt de la santé du patient l'exige ; il
+  prévient le prescripteur et l'écrit sur l'ordonnance.
+- Sans ordonnance : obligation renforcée de conseil.
+- Ordonnancier et registre comptable des stupéfiants conservés dix ans, copie d'ordonnance
+  de stupéfiant trois ans ; Dossier Pharmaceutique ouvert automatiquement sauf opposition.

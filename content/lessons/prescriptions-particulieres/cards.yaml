@@ -1,0 +1,155 @@
+# tier: 1 fundamentals, 2 classes and prototypes, 3 clinical traps and populations.
+cards:
+  - id: restreinte-cinq
+    tier: 1
+    tracks: [all]
+    front: "Quelles sont les cinq catégories de prescription restreinte ?"
+    back: "Réservé à l'usage hospitalier ; prescription hospitalière ; prescription initiale hospitalière ; prescription réservée à certains médecins spécialistes ; surveillance particulière pendant le traitement."
+    sources: [md-restreinte, cnom-art8]
+
+  - id: restreinte-qui-classe
+    tier: 2
+    tracks: [all]
+    front: "Qu'est-ce qui classe un médicament en prescription restreinte, et pour quels motifs ?"
+    back: "Son AMM. Les motifs : les contraintes et les risques de son utilisation, son degré d'innovation, ou un autre motif de santé publique."
+    sources: [md-restreinte, cnom-art8]
+
+  - id: usage-hospitalier
+    tier: 2
+    tracks: [all]
+    front: "Qui délivre un médicament réservé à l'usage hospitalier ?"
+    back: "Seulement la pharmacie à usage intérieur (PUI), c'est-à-dire la pharmacie d'un établissement de santé."
+    sources: [md-restreinte-delivrance, omedit-retrocession]
+
+  - id: retrocession
+    tier: 2
+    tracks: [pharmacie, medecine]
+    front: "Qu'est-ce que la rétrocession ?"
+    back: "L'activité par laquelle une pharmacie à usage intérieur, avec une autorisation, délivre des médicaments à des patients non hospitalisés. Les médicaments concernés figurent sur une liste."
+    sources: [omedit-retrocession, md-restreinte-delivrance]
+
+  - id: prescription-hospitaliere
+    tier: 2
+    tracks: [all]
+    front: "Qui peut prescrire un médicament à prescription hospitalière ?"
+    back: "Un médecin, un chirurgien-dentiste ou une sage-femme exerçant dans un établissement de santé ou dans certains centres (par exemple un CSAPA) ; dans un hôpital public, toute autre personne habilitée à prescrire, sous la responsabilité du responsable de pôle."
+    sources: [md-ph-prescription]
+
+  - id: pih-principe
+    tier: 1
+    tracks: [all]
+    front: "Que signifie « prescription initiale hospitalière » (PIH) ?"
+    back: "La première ordonnance est établie à l'hôpital. Le traitement peut ensuite, en général, être renouvelé par tout prescripteur, sauf restriction particulière."
+    sources: [md-pih-prescription]
+
+  - id: pih-justification
+    tier: 2
+    tracks: [all]
+    front: "Qu'est-ce qui justifie une prescription initiale hospitalière, et en quoi ce critère diffère-t-il de celui de la prescription hospitalière ?"
+    back: "La nécessité de faire le diagnostic dans un établissement qui dispose des moyens adaptés. Le critère de la prescription hospitalière mentionne le diagnostic et le suivi."
+    sources: [md-pih-criteres, md-ph-criteres]
+
+  - id: pih-caducite
+    tier: 3
+    tracks: [medecine, pharmacie]
+    front: "Une ordonnance initiale hospitalière reste-t-elle valable indéfiniment pour les renouvellements ?"
+    back: "Non : l'AMM peut fixer un délai au terme duquel elle n'est plus valable (PIH annuelle ou semestrielle, par exemple). Il faut alors une nouvelle ordonnance hospitalière."
+    sources: [md-pih-prescription]
+
+  - id: specialistes-renouvellement
+    tier: 2
+    tracks: [all]
+    front: "Quand seule la première prescription est réservée à certains spécialistes, qui peut renouveler ?"
+    back: "Tout médecin. Son ordonnance reprend les mentions de l'ordonnance initiale ; elle peut modifier la posologie ou la durée si nécessaire."
+    sources: [md-prs-prescription]
+
+  - id: surveillance-particuliere
+    tier: 2
+    tracks: [all]
+    front: "Qu'implique le classement « surveillance particulière pendant le traitement » ?"
+    back: "La prescription est subordonnée à des examens périodiques, dont l'AMM fixe la nature et le rythme. Ce classement se justifie par la gravité des effets indésirables possibles, et peut s'ajouter à une autre catégorie."
+    sources: [md-surv-prescription, md-surv-criteres, md-restreinte]
+
+  - id: restreinte-controle-pharmacien
+    tier: 2
+    tracks: [pharmacie]
+    front: "Que vérifie le pharmacien devant une ordonnance de médicament à prescription restreinte ?"
+    back: "Que le prescripteur a le droit de le prescrire ; que les mentions obligatoires figurent sur l'ordonnance ; le cas échéant, que l'ordonnance initiale est présentée en même temps."
+    sources: [md-restreinte-delivrance]
+
+  - id: generique-meme-classement
+    tier: 3
+    tracks: [pharmacie]
+    front: "Un médicament de référence est à prescription restreinte. Qu'en est-il de son générique ?"
+    back: "Il reçoit le même classement que son médicament de référence."
+    sources: [md-restreinte]
+
+  - id: exception-definition
+    tier: 2
+    tracks: [all]
+    front: "Qu'est-ce qu'un médicament d'exception ?"
+    back: "Un médicament particulièrement coûteux, aux indications précises, remboursé à certaines conditions seulement. Une fiche d'information thérapeutique rappelle ses indications et ses modalités d'utilisation."
+    sources: [md-exception]
+
+  - id: exception-ordonnance
+    tier: 2
+    tracks: [all]
+    front: "Sur quel support prescrit-on un médicament d'exception pour qu'il soit remboursé, et où vont ses volets ?"
+    back: "Sur une « ordonnance de médicaments ou de produits et prestations d'exception », à quatre volets : le premier pour le patient, les deuxième et troisième joints à la feuille de soins, le quatrième gardé par le pharmacien."
+    sources: [md-exception-delivrance]
+
+  - id: exception-ou-restreinte
+    tier: 3
+    tracks: [all]
+    front: "Quelle différence de nature y a-t-il entre « médicament d'exception » et « prescription restreinte » ?"
+    back: "La prescription restreinte dit qui a le droit de prescrire, et avec quelle surveillance. Le médicament d'exception est une règle de remboursement. Les deux peuvent s'ajouter pour un même médicament."
+    sources: [md-restreinte, md-exception, md-restreinte-delivrance]
+
+  - id: hors-amm-ou-mesusage
+    tier: 2
+    tracks: [all]
+    front: "Qu'est-ce qui sépare un usage hors AMM d'un mésusage ?"
+    back: "Les deux sont voulus et non conformes à l'autorisation. L'usage hors AMM est approprié au regard des données acquises de la science ; le mésusage est inapproprié."
+    sources: [ansm-bppv]
+
+  - id: hors-amm-conditions
+    tier: 1
+    tracks: [all]
+    front: "En dehors d'un cadre de prescription compassionnelle, à quelles conditions peut-on prescrire hors AMM ?"
+    back: "Il n'existe pas d'alternative médicamenteuse appropriée disposant d'une AMM, et le prescripteur juge ce médicament indispensable, au regard des connaissances médicales avérées, pour améliorer ou stabiliser l'état du patient."
+    sources: [onp-horsamm]
+
+  - id: hors-amm-obligations
+    tier: 1
+    tracks: [all]
+    front: "Quelles sont les obligations du prescripteur qui prescrit hors AMM ?"
+    back: "Informer le patient (non-conformité à l'AMM, risques, contraintes, bénéfices attendus) ; l'informer des conditions de prise en charge ; porter la mention sur l'ordonnance. En dehors d'un cadre de prescription compassionnelle, il motive en plus sa prescription dans le dossier médical."
+    sources: [onp-horsamm, md-cpc-prescription]
+
+  - id: cpc-definition
+    tier: 2
+    tracks: [all]
+    front: "Qu'est-ce qu'un cadre de prescription compassionnelle (CPC) ?"
+    back: "Un cadre établi par l'ANSM, pour trois ans au plus, renouvelables, qui sécurise la prescription d'un médicament dans une indication hors AMM, selon un protocole. Il suppose un besoin thérapeutique et un rapport entre bénéfices et risques présumé favorable. Il a remplacé la recommandation temporaire d'utilisation (RTU) le 1er juillet 2021."
+    sources: [onp-horsamm, md-cpc-contexte]
+
+  - id: hors-amm-remboursement
+    tier: 3
+    tracks: [all]
+    front: "Un médicament prescrit hors AMM est-il remboursé ?"
+    back: "Hors CPC, le médicament prescrit avec la mention « Prescription hors autorisation de mise sur le marché » n'est pas remboursable. Dans un CPC, il est pris en charge au même prix et au même taux que s'il était prescrit dans son AMM."
+    sources: [onp-horsamm, md-cpc-delivrance]
+
+  - id: cpc-delivrance
+    tier: 3
+    tracks: [pharmacie]
+    front: "Qui délivre un médicament prescrit dans un cadre de prescription compassionnelle ?"
+    back: "Surtout les pharmacies à usage intérieur autorisées à la rétrocession. L'officine ne le délivre que si un arrêté ministériel l'autorise."
+    sources: [md-cpc-delivrance]
+
+  - id: acces-precoce-compassionnel
+    tier: 3
+    tracks: [medecine, pharmacie]
+    front: "À quoi servent l'autorisation d'accès précoce et l'autorisation d'accès compassionnel, et qui délivre ces médicaments ?"
+    back: "Elles permettent, à titre exceptionnel, d'utiliser un médicament qui n'a pas encore d'AMM, dans une maladie grave ou rare, sans traitement approprié, quand le traitement ne peut pas attendre. Ces médicaments ne sont délivrés que par les pharmacies à usage intérieur."
+    sources: [onp-horsamm]

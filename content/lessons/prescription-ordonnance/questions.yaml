@@ -1,0 +1,297 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-substances-veneneuses
+    type: qrm
+    tracks: [all]
+    stem: "Quels ensembles font partie des substances vénéneuses ?"
+    options:
+      - { text: "Les substances stupéfiantes", correct: true }
+      - { text: "Les substances psychotropes", correct: true }
+      - { text: "Les substances inscrites sur la liste I", correct: true }
+      - { text: "Les substances inscrites sur la liste II", correct: true }
+      - { text: "Les médicaments à prescription médicale facultative" }
+    explanation: "Les substances vénéneuses comprennent les substances stupéfiantes, les substances psychotropes et celles des listes I et II. Les médicaments à prescription médicale facultative sont, par défaut, ceux qui ne remplissent pas les critères d'inscription sur ces listes."
+    sources: [md-sv, ansm-sv, cnpm-automedication]
+
+  - id: q-liste-1
+    type: qru
+    tracks: [all]
+    stem: "Qu'est-ce qui distingue la liste I de la liste II ?"
+    options:
+      - { text: "La liste I réunit les médicaments remboursés par l'assurance maladie, la liste II ceux qui ne le sont pas" }
+      - { text: "La liste I réunit les substances qui présentent les risques les plus élevés pour la santé", correct: true }
+      - { text: "La liste I réunit les médicaments réservés à l'hôpital, la liste II ceux qui sont disponibles en ville" }
+      - { text: "La liste I réunit les médicaments dont le renouvellement est libre, la liste II ceux qui ne se renouvellent pas" }
+    explanation: "Les médicaments qui contiennent des substances vénéneuses sont classés comme stupéfiants, sur la liste I pour les substances qui présentent les risques les plus élevés pour la santé, ou sur la liste II pour les autres. Ce classement ne dit rien du remboursement ni du lieu de prescription, et c'est sur la liste I que le renouvellement est le plus encadré."
+    sources: [md-sv, onp-listes]
+
+  - id: q-psychotropes
+    type: qru
+    tracks: [all]
+    stem: "Un médicament fictif contient une substance psychotrope. Comment est-il classé ?"
+    options:
+      - { text: "Comme stupéfiant, sur la liste I ou sur la liste II, selon la substance", correct: true }
+      - { text: "Sur une liste III, créée pour les psychotropes et distincte des deux autres" }
+      - { text: "Il n'est pas classé : les psychotropes ne sont pas des substances vénéneuses" }
+      - { text: "Toujours comme stupéfiant, quel que soit le psychotrope qu'il contient" }
+    explanation: "Les psychotropes font partie des substances vénéneuses, mais les médicaments ne connaissent que trois classements : stupéfiant, liste I, liste II. Les hypnotiques et les anxiolytiques dont la durée de prescription est limitée, par exemple, sont des psychotropes inscrits sur la liste I."
+    sources: [md-sv, md-hypno-prescription]
+
+  - id: q-regime-strict
+    type: qru
+    tracks: [all]
+    stem: "Un médicament fictif contient une substance de la liste I et une substance de la liste II. Quel régime s'applique ?"
+    options:
+      - { text: "Celui de la liste II, car la dose est partagée" }
+      - { text: "Celui de la liste I", correct: true }
+      - { text: "Celui des stupéfiants, par précaution" }
+      - { text: "Aucun : les deux classements s'annulent" }
+    explanation: "Quand un médicament contient plusieurs substances classées différemment, il suit le régime le plus strict, dans l'ordre décroissant : stupéfiant, liste I, liste II. Ici, aucun stupéfiant n'est présent : c'est le régime de la liste I."
+    sources: [md-sv]
+
+  - id: q-exoneration
+    type: qroc
+    tracks: [all]
+    stem: "Un médicament contient une substance vénéneuse, mais à une dose et à une concentration assez faibles pour ne pas être soumis à cette réglementation. De quel mot désigne-t-on ce bénéfice ?"
+    answer: "exonération"
+    explanation: "Un médicament bénéficie de l'exonération quand les doses et les concentrations sont suffisamment faibles, ou quand il est utilisé pendant une durée de traitement très brève. La liste des médicaments exonérés précise les formes, les doses ou concentrations maximales."
+    sources: [md-sv]
+
+  - id: q-pmf
+    type: qru
+    tracks: [all]
+    stem: "Comment sont définis les médicaments à prescription médicale facultative ?"
+    options:
+      - { text: "Par une liste propre, où chaque médicament est inscrit après examen de son dossier" }
+      - { text: "Par leur prix : ce sont les médicaments vendus en dessous d'un seuil fixé par arrêté" }
+      - { text: "Par défaut : ce sont ceux qui ne remplissent pas les critères des listes I et II", correct: true }
+      - { text: "Par leur forme : ce sont les médicaments qui se prennent par la bouche ou sur la peau" }
+    explanation: "Les médicaments à prescription médicale facultative n'ont pas de définition propre. Ils comprennent, par défaut, tous les médicaments qui ne remplissent pas les critères d'inscription sur la liste I ou la liste II. Le patient peut les acquérir sans ordonnance. Seuls ceux qui sont placés en libre accès figurent sur une liste, fixée par le directeur général de l'ANSM."
+    sources: [cnpm-automedication, md-acces-direct]
+
+  - id: q-pmf-prescrit
+    type: qru
+    tracks: [all]
+    stem: "Une médecin fictive veut inscrire sur son ordonnance un médicament à prescription médicale facultative. Que retenir ?"
+    options:
+      - { text: "Elle ne le peut pas : ces médicaments s'achètent seulement sans ordonnance" }
+      - { text: "Elle le peut : « facultative » veut dire que l'ordonnance n'est pas exigée", correct: true }
+      - { text: "Elle le peut, mais le pharmacien doit alors le classer sur la liste II" }
+      - { text: "Elle le peut, à condition d'écrire « non substituable » en face du nom" }
+    explanation: "Un médicament à prescription médicale facultative peut être acquis sans ordonnance, mais rien n'empêche de le prescrire : certains médicaments non listés peuvent être prescrits, et alors remboursés, ou achetés directement."
+    sources: [cnpm-automedication]
+
+  - id: q-mentions-patient
+    type: qru
+    tracks: [all]
+    stem: "Laquelle de ces mentions sur le patient ne figure sur l'ordonnance que « si nécessaire » ?"
+    options:
+      - { text: "Son nom" }
+      - { text: "Son sexe" }
+      - { text: "Sa taille et son poids", correct: true }
+      - { text: "Sa date de naissance" }
+    explanation: "Trois mentions sur le patient figurent toujours : ses nom et prénoms, son sexe, sa date de naissance. La taille et le poids ne sont notés que si nécessaire."
+    sources: [cnom-art34]
+
+  - id: q-ordonnance-erreurs
+    type: qrm
+    tracks: [all]
+    stem: "Cherchez les erreurs. Une ordonnance fictive porte, dans l'ordre : « Docteur Marc MODÈLE, médecin, spécialiste en médecine générale, identifiant 00 00000000 0, 2 rue du Modèle, 00000 Villefictive, France, +33 1 00 00 00 00, m.modele@cabinet.example. En cas d'urgence : 00 00 00 00 00. Mme Anne MARTIN, femme, née le 4 juin 1980. MÉDICAMENT Y 20 mg, gélule, voie orale : 1 gélule le soir, avec un verre d'eau. » La signature est en bas de la page, dix lignes blanches sous la prescription. Que faut-il corriger ?"
+    options:
+      - { text: "La date de rédaction manque", correct: true }
+      - { text: "Le sexe de la patiente manque" }
+      - { text: "Ni la durée du traitement ni le nombre de boîtes ne sont indiqués", correct: true }
+      - { text: "La voie d'administration manque" }
+      - { text: "L'espace laissé libre au-dessus de la signature permet des ajouts", correct: true }
+      - { text: "Le nom de marque du médicament manque" }
+    explanation: "Trois défauts. L'ordonnance n'est pas datée, alors que la date du jour de la rédaction est obligatoire. Elle ne donne ni la durée du traitement ni le nombre d'unités de conditionnement. Et la signature n'est pas placée immédiatement sous la dernière ligne, sans que l'espace libre ait été rendu inutilisable. Le sexe (« femme ») et la voie (« voie orale ») sont bien écrits ; le nom de marque n'est pas exigé, puisque la prescription se fait en DCI."
+    sources: [cnom-art34, ansm-generiques]
+
+  - id: q-signature
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi le prescripteur signe-t-il immédiatement sous la dernière ligne de sa prescription ?"
+    options:
+      - { text: "Pour empêcher les ajouts et les fraudes", correct: true }
+      - { text: "Pour que la signature tienne lieu de date" }
+      - { text: "Pour valider chaque ligne une par une" }
+      - { text: "Pour autoriser d'avance les renouvellements" }
+    explanation: "Le prescripteur signe immédiatement sous la dernière ligne, ou rend inutilisable l'espace laissé libre entre cette ligne et sa signature, afin d'éviter les ajouts et les fraudes."
+    sources: [cnom-art34]
+
+  - id: q-dci
+    type: qru
+    tracks: [all]
+    stem: "Que doit comporter, au moins, une prescription en DCI ?"
+    options:
+      - { text: "Le nom de marque, le nom du laboratoire, le dosage et la forme pharmaceutique" }
+      - { text: "Le principe actif, son dosage, la forme pharmaceutique et la voie d'administration", correct: true }
+      - { text: "Le principe actif et la durée du traitement, le pharmacien choisissant le dosage" }
+      - { text: "Le nom de la classe du médicament, le dosage et la voie d'administration" }
+    explanation: "La prescription en dénomination commune comporte au moins le ou les principes actifs désignés par leur dénomination commune, le dosage en principe actif, la forme pharmaceutique et la voie d'administration."
+    sources: [ansm-generiques]
+
+  - id: q-dci-marque
+    type: qru
+    tracks: [all]
+    stem: "Un prescripteur fictif écrit la DCI d'un médicament, puis ajoute entre parenthèses un nom de marque. Est-ce conforme ?"
+    options:
+      - { text: "Non : tout nom de marque est interdit sur une ordonnance depuis 2015" }
+      - { text: "Oui : un nom de marque peut s'ajouter à la DCI, sans la remplacer", correct: true }
+      - { text: "Oui, mais le pharmacien doit alors délivrer cette marque, sans substituer" }
+      - { text: "Non, sauf si le médicament est inscrit sur la liste I des substances vénéneuses" }
+    explanation: "Les bonnes pratiques de dispensation prévoient les deux cas : la prescription en dénomination commune seule, et la prescription en dénomination commune avec ajout d'un nom de marque. L'ajout d'un nom de marque n'empêche pas la substitution : seule la mention « non substituable », justifiée, l'exclut."
+    sources: [onp-bpd, ansm-generiques]
+
+  - id: q-biologique
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Comment se prescrit un médicament biologique ?"
+    options:
+      - { text: "En nom de marque seulement, sans dénomination commune" }
+      - { text: "En dénomination commune seulement, comme tout médicament" }
+      - { text: "Par le nom de sa classe, le pharmacien choisissant" }
+      - { text: "En dénomination commune et en nom de marque", correct: true }
+    explanation: "La prescription d'un médicament biologique, qu'il soit de référence ou biosimilaire, se fait en dénomination commune et en nom de marque."
+    sources: [md-bio-prescription]
+
+  - id: q-substitution-groupe
+    type: qru
+    tracks: [all]
+    stem: "Une pharmacienne fictive veut remplacer le médicament prescrit par un générique. Parmi quels médicaments peut-elle choisir ?"
+    options:
+      - { text: "Parmi les médicaments du même groupe générique que le médicament prescrit", correct: true }
+      - { text: "Parmi tous les médicaments qui ont la même indication thérapeutique que lui" }
+      - { text: "Parmi tous les médicaments du même laboratoire, quel que soit le principe actif" }
+      - { text: "Parmi les médicaments de la même classe, si leur prix est moins élevé" }
+    explanation: "La substitution n'est possible qu'à l'intérieur d'un même groupe générique, qui réunit un médicament de référence et ses génériques. Il faut aussi que le prescripteur ne s'y soit pas opposé, et que la substitution n'entraîne pas de dépense supplémentaire pour l'assurance maladie."
+    sources: [ansm-generiques, onp-generique]
+
+  - id: q-non-substituable
+    type: qru
+    tracks: [all]
+    stem: "Un enfant fictif de 4 ans doit recevoir un médicament dont aucun générique n'existe sous une forme adaptée à son âge ; le médicament de référence, lui, en a une. Quel code accompagne la mention « non substituable » ?"
+    options:
+      - { text: "MTE" }
+      - { text: "CIF" }
+      - { text: "EFG", correct: true }
+      - { text: "Aucun : cette situation ne permet pas la mention" }
+    explanation: "EFG correspond à la prescription chez l'enfant de moins de 6 ans, quand aucun générique n'a une forme adaptée et que le médicament de référence permet l'administration. MTE vise les médicaments à marge thérapeutique étroite chez un patient stabilisé ; CIF, une contre-indication formelle, et démontrée, à un excipient à effet notoire que contiennent tous les génériques mais pas le médicament de référence."
+    sources: [ansm-generiques, onp-generique]
+
+  - id: q-non-substituable-ecrire
+    type: qru
+    tracks: [all]
+    stem: "M. R., patient fictif, est stabilisé depuis deux ans avec un médicament à marge thérapeutique étroite. Sa médecin veut qu'il garde exactement ce médicament. Son ordonnance compte trois lignes. Qu'écrit-elle ?"
+    options:
+      - { text: "« Non substituable (MTE) », en face du médicament concerné", correct: true }
+      - { text: "« Non substituable », une fois, en haut de l'ordonnance" }
+      - { text: "Le nom de marque seul, sans la DCI, pour ce médicament" }
+      - { text: "Rien : le pharmacien n'a pas le droit de substituer ce médicament" }
+    explanation: "La mention est justifiée ici par la situation MTE : médicament à marge thérapeutique étroite, patient stabilisé. Elle s'écrit « non substituable » suivi du code entre parenthèses, pour le médicament concerné et non pour toute l'ordonnance. Sans mention, le pharmacien peut substituer à l'intérieur du groupe générique."
+    sources: [onp-generique, ansm-generiques]
+
+  - id: q-delai-3-mois
+    type: qru
+    tracks: [all]
+    stem: "M. T., patient fictif, retrouve le 20 juin une ordonnance datée du 10 janvier, jamais présentée, pour un médicament de la liste I. Que peut faire le pharmacien ?"
+    options:
+      - { text: "Délivrer un mois de traitement : l'ordonnance a moins de douze mois" }
+      - { text: "Ne rien délivrer : l'ordonnance a plus de 3 mois", correct: true }
+      - { text: "Délivrer ce qui reste à courir, soit la moitié du traitement" }
+      - { text: "Délivrer, puis prévenir le médecin dans les trois jours" }
+    explanation: "Pour une première délivrance d'un médicament des listes I et II, l'ordonnance doit avoir moins de 3 mois. Du 10 janvier au 20 juin, il s'est écoulé plus de cinq mois. Les 12 mois sont la durée maximale du traitement prescrit, non le délai pour se présenter."
+    sources: [onp-listes, sp-ordonnance]
+
+  - id: q-renouvellement-liste-1
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive prescrit un médicament de la liste I, une boîte d'un mois, sans autre mention. Le patient revient le mois suivant avec la même ordonnance. Que dit la règle ?"
+    options:
+      - { text: "Le renouvellement est possible : rien ne l'interdit sur l'ordonnance" }
+      - { text: "Le renouvellement est possible chaque mois, dans la limite de 12 mois" }
+      - { text: "Le renouvellement n'est pas possible : le prescripteur ne l'a pas écrit", correct: true }
+      - { text: "Le renouvellement est possible une fois, puis il faut une ordonnance" }
+    explanation: "Pour la liste I, le renouvellement doit avoir été écrit par le prescripteur, avec le nombre de renouvellements ou la durée de traitement. Ici l'ordonnance ne dit rien : la boîte n'est pas renouvelée. C'est l'inverse pour la liste II, renouvelable sauf interdiction expresse."
+    sources: [onp-listes]
+
+  - id: q-renouvellement-compte
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive du 5 janvier porte un médicament de la liste I : « 1 comprimé par jour pendant 1 mois, à renouveler 1 fois ». La patiente reçoit une boîte de 30 comprimés le 12 janvier, une deuxième vers le 11 février. Elle revient vers le 13 mars pour une troisième boîte. Que dit la règle ?"
+    options:
+      - { text: "La boîte peut être délivrée : l'ordonnance a moins de 3 mois" }
+      - { text: "La boîte peut être délivrée : le traitement n'a pas atteint 12 mois" }
+      - { text: "La boîte ne peut pas être délivrée : un seul renouvellement était écrit", correct: true }
+      - { text: "La boîte ne peut pas être délivrée : il fallait attendre le 5 avril" }
+    explanation: "Pour la liste I, le pharmacien ne renouvelle que ce que le prescripteur a écrit : ici une délivrance, puis un renouvellement, soit deux boîtes. Le délai de 3 mois ne concerne que la première délivrance, et les 12 mois sont un plafond pour la durée prescrite, non un droit à renouveler."
+    sources: [onp-listes]
+
+  - id: q-duree-12-mois
+    type: qru
+    tracks: [all]
+    stem: "Un médecin fictif suit une patiente pour une maladie chronique. Il veut lui prescrire son médicament de la liste II pour 18 mois, afin de lui éviter une consultation. Que dit la règle ?"
+    options:
+      - { text: "C'est possible pour la liste II, dont le renouvellement est libre" }
+      - { text: "C'est possible s'il écrit le nombre exact de renouvellements" }
+      - { text: "Ce n'est pas possible : le traitement prescrit ne dépasse pas 3 mois" }
+      - { text: "Ce n'est pas possible : le traitement prescrit ne dépasse pas 12 mois", correct: true }
+    explanation: "La durée du traitement prescrit ne peut pas dépasser 12 mois, pour la liste I comme pour la liste II. Les 3 mois sont le délai pour se présenter une première fois à la pharmacie, non la durée maximale du traitement."
+    sources: [onp-listes]
+
+  - id: q-quantite
+    type: qru
+    tracks: [all]
+    stem: "Une patiente fictive présente une ordonnance de contraceptif oral. Pour quelle durée le pharmacien peut-il le délivrer en une fois ?"
+    options:
+      - { text: "Une semaine" }
+      - { text: "Quatre semaines au plus, comme tout médicament" }
+      - { text: "Douze semaines", correct: true }
+      - { text: "Douze mois" }
+    explanation: "En règle générale, une délivrance couvre au plus quatre semaines, ou un mois de 30 jours selon la boîte. Deux exceptions : les conditionnements trimestriels, délivrés pour trois mois, et les contraceptifs, délivrés en une fois pour douze semaines quel que soit leur conditionnement."
+    sources: [onp-listes]
+
+  - id: q-durees
+    type: qru
+    tracks: [all]
+    stem: "Un médecin fictif veut prescrire un hypnotique de la liste I, indiqué dans l'insomnie. Pour quelle durée maximale ?"
+    options:
+      - { text: "7 jours" }
+      - { text: "4 semaines", correct: true }
+      - { text: "12 semaines" }
+      - { text: "12 mois" }
+    explanation: "Les hypnotiques de la liste I dont l'indication est l'insomnie ne peuvent pas être prescrits pour plus de 4 semaines. La limite est de 12 semaines pour les anxiolytiques, et de 12 mois dans le cas général."
+    sources: [md-hypno-prescription, onp-listes]
+
+  - id: q-calcul-passages
+    type: calcul
+    tracks: [all]
+    stem: "Une ordonnance fictive du 2 février porte un médicament de la liste I : « 1 comprimé par jour pendant 6 mois ». Le médicament existe seulement en boîtes de 30 comprimés, et chaque boîte compte pour un mois de traitement. Combien de passages à la pharmacie faudra-t-il au patient pour recevoir tout son traitement ?"
+    answer: "6"
+    explanation: "Le pharmacien ne délivre pas, en une fois, plus d'un mois de traitement : une boîte de 30 comprimés à chaque passage. Six mois de traitement demandent donc six passages : une première délivrance, à faire avant que l'ordonnance ait 3 mois, puis cinq renouvellements, possibles ici parce que la durée du traitement est écrite."
+    sources: [onp-listes]
+
+  - id: q-durees-liste
+    type: qru
+    tracks: [all]
+    stem: "À quels médicaments s'applique la durée maximale de prescription de 12 semaines ?"
+    options:
+      - { text: "À tous les médicaments utilisés contre l'anxiété, quelle que soit leur liste" }
+      - { text: "À tous les médicaments de la liste I, quelle que soit leur indication" }
+      - { text: "Aux hypnotiques de la liste II quand ils sont indiqués dans l'insomnie" }
+      - { text: "Aux anxiolytiques de la liste I dont les substances sont nommées par arrêté", correct: true }
+    explanation: "La limite de 12 semaines vise les médicaments contenant des substances à propriétés anxiolytiques inscrites sur la liste I, à des doses non exonérées ; un arrêté du 7 octobre 1991 en fixe la liste. Dans le cas général, un médicament de la liste I peut être prescrit pour 12 mois au plus."
+    sources: [md-hypno-prescription, onp-listes]
+
+  - id: q-automedication
+    type: qru
+    tracks: [medecine]
+    stem: "En rédigeant une ordonnance, de quoi le médecin doit-il s'informer auprès du patient, selon l'Ordre des médecins ?"
+    options:
+      - { text: "De ses revenus, pour choisir le médicament qui lui coûtera le moins cher" }
+      - { text: "De la marque qu'il préfère, pour l'inscrire à la place de la DCI" }
+      - { text: "Du nom de sa pharmacie, à inscrire sur toute ordonnance de médicament" }
+      - { text: "Des traitements qu'il suit par ailleurs, pour éviter une incompatibilité", correct: true }
+    explanation: "Le médecin s'informe du traitement que le patient suit par ailleurs, afin d'éviter toute incompatibilité médicamenteuse, et attire son attention sur les risques de l'automédication. L'exemple donné est la prise d'un anti-inflammatoire non stéroïdien par une personne sous anticoagulant."
+    sources: [cnom-art34]

@@ -1,0 +1,165 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious. Calculations use a fictitious
+# "médicament X": they are exercises, not dose recommendations.
+questions:
+  - id: q-rcp
+    type: qroc
+    tracks: [all]
+    stem: "Par quel sigle de trois lettres désigne-t-on le document officiel, annexé à l'autorisation d'un médicament, qui précise comment le reconstituer et s'il peut être broyé ?"
+    answer: "RCP"
+    explanation: "Le résumé des caractéristiques du produit (RCP). Le guide de la HAS demande de s'y conformer pour reconstituer un médicament, et de veiller aux pratiques qu'il contre-indique, à propos du solvant ou du broyage des comprimés par exemple."
+    sources: [has-administration]
+
+  - id: q-medicament-a-risque
+    type: qru
+    tracks: [all]
+    stem: "Qu'est-ce qui caractérise un médicament à risque, selon le guide de la HAS ?"
+    options:
+      - { text: "Les erreurs y sont beaucoup plus fréquentes qu'avec les autres médicaments" }
+      - { text: "Une erreur y cause un dommage plus grave", correct: true }
+      - { text: "Il ne peut être préparé qu'à la pharmacie, jamais dans le service" }
+      - { text: "Il n'est jamais administré sans la présence d'un médecin" }
+    explanation: "Avec un médicament à risque, une erreur peut avoir des conséquences graves ; la marge thérapeutique est le plus souvent étroite. Le guide rapporte la définition utilisée à l'étranger : les erreurs n'y sont pas plus fréquentes qu'avec les autres médicaments, c'est le risque de dommage pour le patient qui est plus élevé."
+    sources: [has-administration]
+
+  - id: q-classer-a-risque
+    type: qrm
+    tracks: [all]
+    stem: "Lesquels de ces médicaments figurent parmi les exemples de médicaments à risque de l'arrêté que cite le guide de la HAS ?"
+    options:
+      - { text: "Un anticoagulant", correct: true }
+      - { text: "Un antibiotique en comprimés" }
+      - { text: "Une solution concentrée de chlorure de potassium", correct: true }
+      - { text: "Un digitalique par voie intraveineuse", correct: true }
+      - { text: "Un antalgique en comprimés effervescents" }
+      - { text: "Un antiarythmique", correct: true }
+    explanation: "Les exemples de l'arrêté : anticoagulants, antiarythmiques, agonistes adrénergiques et digitaliques par voie intraveineuse, insuline, anticancéreux, solutions d'électrolytes concentrées. Chaque établissement dresse ensuite sa propre liste."
+    sources: [has-administration]
+
+  - id: q-electrolytes
+    type: qru
+    tracks: [infirmier, pharmacie]
+    stem: "Dans l'armoire d'un service fictif, des ampoules de chlorure de potassium concentré sont rangées avec les autres ampoules. Que demande le guide de la HAS ?"
+    options:
+      - { text: "Les laisser en place, en limitant leur nombre à quelques ampoules par casier" }
+      - { text: "Les ranger avec les solutés de perfusion, pour les avoir à portée de main" }
+      - { text: "Les garder dans le chariot d'urgence, où elles seront plus vite accessibles" }
+      - { text: "Les retirer du service ou, à défaut, les ranger à part avec une étiquette", correct: true }
+    explanation: "Sauf cas particulier, le guide demande de retirer les électrolytes concentrés des armoires des services et des chariots d'urgence. S'il faut les garder : rangement séparé, étiquette « doit être dilué », double vérification de la préparation."
+    sources: [has-administration]
+
+  - id: q-never-events
+    type: qru
+    tracks: [all]
+    stem: "Que désigne l'expression « never events », d'après l'ANSM ?"
+    options:
+      - { text: "Des effets indésirables rares, que rien ne permet de prévoir" }
+      - { text: "Des incidents graves qui ne devraient jamais se produire", correct: true }
+      - { text: "Des médicaments qui ne doivent jamais être prescrits à l'hôpital" }
+      - { text: "Des erreurs sans conséquence, qu'il est inutile de déclarer" }
+    explanation: "Pour l'ANSM, ce sont des incidents graves qui n'ont pas lieu d'arriver, et que l'on peut le plus souvent éviter. Ils touchent souvent des médicaments dont la marge thérapeutique est étroite. La liste nationale en compte seize, dont l'erreur d'administration du chlorure de potassium injectable."
+    sources: [ansm-never-events]
+
+  - id: q-double-verification
+    type: qru
+    tracks: [all]
+    stem: "Dans un service de pédiatrie fictif, une infirmière vient de calculer la dose d'un médicament pour un enfant. Que demande le guide de la HAS ?"
+    options:
+      - { text: "Qu'elle refasse elle-même le calcul une seconde fois, à voix haute" }
+      - { text: "Qu'une collègue la regarde préparer, puis signe avec elle" }
+      - { text: "Qu'un second professionnel refasse le contrôle de son côté", correct: true }
+      - { text: "Que le patient ou ses parents confirment la dose calculée" }
+    explanation: "La double vérification est un contrôle croisé entre deux professionnels, fait de façon indépendante : le second refait lui-même le contrôle et, si besoin, le calcul. Le guide la demande en pédiatrie dès qu'un calcul de dose est fait. Regarder travailler une collègue n'est pas un contrôle indépendant."
+    sources: [has-administration]
+
+  - id: q-double-verification-urgence
+    type: qru
+    tracks: [infirmier, medecine]
+    stem: "En situation d'urgence, par quoi le guide de la HAS remplace-t-il la procédure de double vérification ?"
+    options:
+      - { text: "Une annonce à voix haute de la prescription, avant d'administrer", correct: true }
+      - { text: "Une vérification par le pharmacien, le lendemain matin" }
+      - { text: "Une signature des deux professionnels, après l'administration" }
+      - { text: "Rien : l'urgence dispense de toute vérification" }
+    explanation: "L'urgence ne supprime pas tout contrôle : à la place de la double vérification, le guide fait annoncer la prescription à voix haute, c'est-à-dire la répéter, avant d'administrer quoi que ce soit."
+    sources: [has-administration]
+
+  - id: q-double-verification-had
+    type: qru
+    tracks: [infirmier, pharmacie]
+    stem: "En hospitalisation à domicile, il n'y a pas de second professionnel auprès du patient. Comment le guide de la HAS propose-t-il de faire la double vérification ?"
+    options:
+      - { text: "Elle est supprimée, puisque l'infirmier est seul" }
+      - { text: "À distance, par téléphone ou par photo", correct: true }
+      - { text: "Elle est faite après coup, à la visite suivante" }
+      - { text: "Elle est confiée à un voisin du patient" }
+    explanation: "Le guide propose un contact téléphonique avec un professionnel de l'HAD, qui fait décrire la préparation pour contre-vérifier le calcul et les concordances ; les photos servent pour les branchements et le réglage des pompes. Le patient peut être sollicité quand c'est possible."
+    sources: [has-administration]
+
+  - id: q-stockage
+    type: qru
+    tracks: [infirmier, pharmacie]
+    stem: "Dans l'armoire d'un service fictif, un même casier contient des comprimés de deux dosages différents du même médicament. Quelle règle du guide de la HAS n'est pas respectée ?"
+    options:
+      - { text: "Un casier contient un seul médicament et un seul dosage", correct: true }
+      - { text: "Les médicaments sont rangés par ordre alphabétique de nom" }
+      - { text: "Les médicaments sont rangés par forme, comprimés d'un côté" }
+      - { text: "Chaque casier porte la date de péremption la plus proche" }
+    explanation: "Le guide ne veut pas de mélange dans un casier : ni deux médicaments, ni deux dosages du même médicament. Dans la même liste, il demande de tenir compte des risques de confusion entre des noms ou des emballages qui se ressemblent."
+    sources: [has-administration]
+
+  - id: q-traitement-personnel
+    type: qru
+    tracks: [all]
+    stem: "M. V., patient fictif, est hospitalisé avec un sac contenant ses médicaments habituels. Que prévoit la règle que reprend le guide de la HAS de 2013 ?"
+    options:
+      - { text: "Il les garde dans sa table de nuit et les prend comme à la maison" }
+      - { text: "Ils sont jetés à l'admission, pour éviter les doublons" }
+      - { text: "Il les garde, et l'infirmier note chaque prise qu'il déclare" }
+      - { text: "Il les remet aux professionnels à l'admission", correct: true }
+    explanation: "L'établissement informe le patient de la nécessité de transmettre son traitement personnel aux professionnels à l'admission : aucun médicament n'est laissé à sa disposition en dehors de ceux prescrits dans l'établissement. Depuis, un arrêté de 2022 a fait évoluer la réglementation, et la HAS propose un cadre pour sécuriser l'auto-administration par le patient hospitalisé, qu'elle considère comme une situation à risque."
+    sources: [has-administration, has-paam]
+
+  - id: q-ecraser-gastro
+    type: qru
+    tracks: [all]
+    stem: "Dans un service fictif, un comprimé gastro-résistant est écrasé pour un patient qui avale mal. Quelle conséquence l'OMéDIT Centre-Val de Loire décrit-il ?"
+    options:
+      - { text: "Le principe actif passe plus lentement dans le sang, et l'effet dure plus longtemps" }
+      - { text: "Rien ne change, tant que toute la poudre est avalée" }
+      - { text: "Le principe actif peut être inactivé par l'acidité de l'estomac", correct: true }
+      - { text: "La dose reçue double, car l'enrobage ne retient plus rien" }
+    explanation: "Une forme gastro-résistante ne se dissout pas dans l'estomac : elle protège le principe actif de l'acidité et le libère dans l'intestin. Écrasée, elle ne le protège plus : l'efficacité baisse. Pour une forme à libération prolongée, le risque est inverse : un effet immédiat plus intense."
+    sources: [omedit-broyage]
+
+  - id: q-ecraser-alternative
+    type: qru
+    tracks: [all]
+    stem: "Mme T., patiente fictive âgée, n'arrive plus à avaler ses comprimés. Quel est le premier réflexe, d'après l'OMéDIT Centre-Val de Loire ?"
+    options:
+      - { text: "Écraser tous ses comprimés ensemble et les mélanger à une compote" }
+      - { text: "Le signaler au médecin et chercher une autre forme", correct: true }
+      - { text: "Couper chaque comprimé en deux, ce qui est toujours sans risque" }
+      - { text: "Ouvrir les gélules et écraser leur contenu, qui passera mieux" }
+    explanation: "Avant d'écraser, on signale la difficulté au médecin et on demande, à lui ou au pharmacien, s'il existe une autre forme ou une autre voie. Le broyage doit rester l'exception ; il se prescrit. Écraser plusieurs médicaments ensemble expose à des incompatibilités."
+    sources: [omedit-broyage]
+
+  - id: q-secable
+    type: qru
+    tracks: [all]
+    stem: "Un comprimé porte une barre de cassure et sa boîte indique « sécable ». Peut-on en conclure qu'il peut être écrasé ?"
+    options:
+      - { text: "Oui : ce qui se coupe peut aussi s'écraser" }
+      - { text: "Oui, à condition de l'écraser très finement" }
+      - { text: "Non, sauf s'il est à libération prolongée" }
+      - { text: "Non : sécable ne veut pas dire broyable", correct: true }
+    explanation: "Un comprimé peut être sécable sans pouvoir être écrasé : c'est le cas de certains comprimés gastro-résistants. On vérifie dans le RCP ou sur la liste du service, et on appelle le pharmacien en cas de doute."
+    sources: [omedit-broyage, has-administration]
+
+  - id: q-biodisponibilite
+    type: qroc
+    tracks: [all]
+    stem: "Quel mot désigne la vitesse et l'importance du passage du principe actif dans la circulation générale, que l'écrasement d'un comprimé peut modifier ?"
+    answer: "biodisponibilité"
+    explanation: "La biodisponibilité. L'OMéDIT Centre-Val de Loire rapporte que l'écrasement peut la diminuer ou l'augmenter selon le médicament."
+    sources: [omedit-broyage]

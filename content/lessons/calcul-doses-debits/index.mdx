@@ -1,0 +1,291 @@
+---
+title: "Calculer une dose, un volume, un débit"
+summary: "Avant de donner un médicament, il faut souvent calculer : convertir des unités, trouver le volume à prélever, la dose selon le poids, une concentration, une dilution, un débit. La règle de trois pas à pas, sur des exemples fictifs, et les précautions qui entourent tout calcul."
+level: cycle-1
+tracks: [all]
+curriculum:
+  - core-prescription
+  - ide-b3
+review:
+  status: drafted
+sources:
+  - id: has-flash-calcul
+    title: "Flash sécurité patient. Calcul de doses médicamenteuses : la règle de trois doit rester la règle (16 décembre 2021)"
+    publisher: "Haute Autorité de santé, has-sante.fr"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2022-01/spa_205_flash_calcul_doses_cd_2021_12_16_v1.pdf"
+    accessed: 2026-12-09
+  - id: omedit-calcul-memo
+    title: "Mémo. Calcul de dose : l'essentiel (version de mai 2022)"
+    publisher: "OMéDIT Centre-Val de Loire, omedit-centre.fr"
+    url: "https://www.omedit-centre.fr/medias/Calcul-dose-essentiel.pdf"
+    accessed: 2026-12-09
+  - id: omedit-calcul-elearning
+    title: "Calculs de dose des formes injectables : les fondamentaux (formation en ligne)"
+    publisher: "OMéDIT Centre-Val de Loire, omedit-centre.fr"
+    url: "https://www.omedit-centre.fr/calcul2dose/co/module_Calculs_de_dose_1_Notions_de_Base.html"
+    accessed: 2026-12-09
+  - id: has-administration
+    title: "Outils de sécurisation et d'auto-évaluation de l'administration des médicaments (guide validé en mai 2013)"
+    publisher: "Haute Autorité de santé, has-sante.fr"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2014-01/3ebat_guide_adm_reduit_261113.pdf"
+    accessed: 2026-12-09
+updated: 2026-12-09
+---
+
+Entre la prescription d'un médicament et son administration, c'est-à-dire le moment où il
+est donné au patient, il faut souvent calculer : une dose d'après le poids, un volume à
+prélever, un débit de perfusion.
+Un calcul de dose peut être nécessaire à chaque étape, et il concerne tous les acteurs.
+Pour la Haute Autorité de santé (HAS), tout professionnel de santé doit maîtriser la règle
+de trois et les bases du calcul : unités de masse, de volume et de temps, conversions,
+concentrations, dilutions, débits [[1]](#source-has-flash-calcul). Dans tous les exemples qui
+suivent, le médicament s'appelle « médicament X » et les prescriptions sont inventées.
+
+Cette leçon s'appuie sur :
+
+- une fiche courte de la HAS, un « Flash sécurité patient » de décembre 2021
+  [[1]](#source-has-flash-calcul) ;
+- un mémo et une formation en ligne de l'OMéDIT Centre-Val de Loire, l'un des
+  observatoires régionaux des médicaments, des dispositifs médicaux et des innovations
+  thérapeutiques [[2]](#source-omedit-calcul-memo) [[3]](#source-omedit-calcul-elearning) ;
+- un guide de la HAS sur l'administration des médicaments, validé en mai 2013
+  [[4]](#source-has-administration).
+
+Les contenus tirés des documents de la HAS lui sont attribués. Les patients, les soignants
+et les médicaments des exemples sont fictifs, sauf les événements que la HAS rapporte et qui
+sont signalés comme tels. Les calculs sont des exercices, non des recommandations de dose.
+Qui administre, sur quelle prescription et en quelles étapes : ces points sont traités dans
+la leçon sur l'administration des médicaments.
+
+### Les mots de cette leçon
+
+- **Dosage** et **dose** : ces textes ne définissent pas les deux mots. D'après l'usage
+  qu'ils en font, le dosage est la quantité de principe actif, la substance active, que
+  contient une unité du médicament : un comprimé à 500 mg, une ampoule à 50 mg dans 10 mL.
+  La dose est la quantité à donner au patient [[4]](#source-has-administration)
+  [[2]](#source-omedit-calcul-memo).
+- **Perfuseur** et **pousse-seringue électrique** : ces textes ne définissent pas les deux
+  appareils. Ils en décrivent l'usage. Le perfuseur a une chambre compte-gouttes, où l'on
+  compte les gouttes pour régler le débit d'une perfusion. Avec un pousse-seringue
+  électrique, le contenu d'une seringue est perfusé à débit constant, à une vitesse réglée
+  en mL par heure [[3]](#source-omedit-calcul-elearning).
+- **Soluté** : le liquide de perfusion, par exemple du chlorure de sodium à 0,9 % ou du
+  glucose à 5 % [[2]](#source-omedit-calcul-memo) [[3]](#source-omedit-calcul-elearning).
+- **Injectable** : les médicaments donnés par injection ou par perfusion
+  [[4]](#source-has-administration).
+- **Reconstituer** un médicament, c'est le mélanger à un solvant, par exemple dissoudre une
+  poudre dans un liquide avant de l'injecter [[4]](#source-has-administration).
+- **Médicaments à risque** : un arrêté du 6 avril 2011, que cite le guide de la HAS, les
+  définit comme ceux qui requièrent une sécurisation de la prescription, de la
+  dispensation, de la détention, du stockage et de l'administration, ainsi qu'un suivi
+  approprié, afin d'éviter des erreurs aux conséquences graves pour le patient
+  [[4]](#source-has-administration).
+- **Double vérification** : un contrôle croisé entre deux professionnels, réalisé de façon
+  **indépendante** : le second refait lui-même le contrôle, et si besoin le calcul, au lieu
+  de regarder travailler le premier [[4]](#source-has-administration).
+
+## Les unités d'abord
+
+Avant de calculer, on met toutes les valeurs dans la même unité
+[[2]](#source-omedit-calcul-memo) :
+
+- masse : 1 g = 1 000 mg ; 1 mg = 1 000 µg ;
+- volume : 1 L = 1 000 mL ;
+- temps : 1 h = 60 min.
+
+À propos de l'enfant, le guide de la HAS cite parmi les causes d'erreurs de dose une
+décimale mal lue, une confusion d'unités et un calcul inexact
+[[4]](#source-has-administration).
+
+## La règle de trois : quel volume prélever ?
+
+La règle de trois, ou produit en croix, permet de trouver une valeur inconnue à partir de
+trois valeurs connues. On s'aide d'un tableau, avec des unités comparables
+[[2]](#source-omedit-calcul-memo).
+
+Exemple 1. Une ampoule contient 50 mg de médicament X dans 10 mL. La prescription demande
+20 mg.
+
+| | Quantité (mg) | Volume (mL) |
+| --- | --- | --- |
+| Ce que l'on connaît | 50 | 10 |
+| Ce que l'on cherche | 20 | V |
+
+$$
+V = \frac{20 \times 10}{50} = 4 \text{ mL}
+$$
+
+On peut aussi passer par la concentration, c'est-à-dire la quantité de produit actif par
+unité de volume [[2]](#source-omedit-calcul-memo) :
+
+- concentration = quantité / volume = 50 mg / 10 mL = 5 mg par mL ;
+- volume à prélever = dose prescrite / concentration = 20 mg / 5 mg par mL = 4 mL.
+
+Exemple 2, avec une conversion. La prescription demande 0,3 g de médicament X. Le flacon
+contient 750 mg dans 5 mL. On convertit d'abord : 0,3 g = 300 mg.
+
+$$
+V = \frac{300 \times 5}{750} = 2 \text{ mL}
+$$
+
+## Une dose selon le poids
+
+Chez l'enfant, la dose est adaptée au poids. Le guide de la HAS préconise que la
+prescription contienne systématiquement le poids, la surface corporelle ou les deux, et
+l'âge [[4]](#source-has-administration).
+
+Exemple 3. La prescription demande 4 mg de médicament X par kilogramme et par prise, pour un
+enfant de 18 kg. La solution buvable contient 20 mg par mL. On calcule la dose d'une prise,
+puis le volume à donner à chaque prise.
+
+$$
+\text{dose par prise} = 4 \text{ mg/kg} \times 18 \text{ kg} = 72 \text{ mg}
+\qquad
+V = \frac{72 \text{ mg}}{20 \text{ mg/mL}} = 3{,}6 \text{ mL}
+$$
+
+En pédiatrie, le guide de la HAS demande de tracer le calcul sur une fiche réservée à cet
+effet, et de faire vérifier la préparation et le calcul par un second professionnel
+[[4]](#source-has-administration).
+
+## Une concentration en pourcentage
+
+Un produit dosé à x % contient x grammes de produit actif pour 100 mL
+[[2]](#source-omedit-calcul-memo).
+
+Exemple 4. Une ampoule de 20 mL de médicament X est dosée à 5 %, soit 5 g pour 100 mL.
+
+$$
+\text{quantité} = \frac{5 \text{ g} \times 20 \text{ mL}}{100 \text{ mL}} = 1 \text{ g}
+$$
+
+## Une dilution
+
+L'OMéDIT ne définit pas la dilution. Dans un de ses exercices, diluer consiste à compléter
+une seringue de médicament avec du chlorure de sodium à 0,9 % : le volume augmente, et la
+quantité de médicament reste celle qui a été prélevée
+[[3]](#source-omedit-calcul-elearning). La concentration, qui est la quantité de produit
+actif par unité de volume, baisse donc [[2]](#source-omedit-calcul-memo).
+
+Exemple 5. Une ampoule de médicament X contient 100 mg dans 10 mL. On complète la seringue
+à 50 mL avec le soluté prescrit.
+
+- volume de soluté à ajouter = 50 mL − 10 mL = 40 mL ;
+- concentration finale = 100 mg / 50 mL = 2 mg par mL.
+
+Oublier une dilution multiplie la dose. La HAS rapporte le cas d'un enfant de 9 ans : le
+protocole prévoyait de diluer la solution au dixième, mais 4 mL de solution pure ont été
+prélevés au lieu de 4 mL de solution diluée. L'enfant a reçu dix fois la dose prescrite et a
+été transféré en réanimation. Parmi les causes relevées : l'infirmière qui avait préparé
+n'était pas celle qui a administré, elle avait travaillé à partir de l'étiquette de la
+seringue et non de la prescription, et le contexte était celui d'interruptions de tâches
+[[1]](#source-has-flash-calcul).
+
+## Un débit
+
+Le débit est un volume divisé par un temps. Celui d'un pousse-seringue électrique s'exprime
+en mL par heure, celui d'une perfusion classique en gouttes par minute
+[[2]](#source-omedit-calcul-memo).
+
+Exemple 6. Une seringue de 50 mL doit passer en 10 heures.
+
+$$
+\text{débit} = \frac{50 \text{ mL}}{10 \text{ h}} = 5 \text{ mL/h}
+$$
+
+Pour compter en gouttes, il faut connaître le matériel [[2]](#source-omedit-calcul-memo) :
+
+| Matériel | 1 mL correspond à |
+| --- | --- |
+| Perfuseur, pour un soluté isotonique (chlorure de sodium à 0,9 %, glucose à 5 %) | 20 gouttes |
+| Transfuseur, pour le sang | 15 gouttes |
+| Perfuseur de précision, en pédiatrie | 60 gouttes |
+
+$$
+\text{débit (gouttes/min)} = \frac{\text{volume (mL)} \times \text{gouttes par mL}}{\text{durée (min)}}
+$$
+
+Exemple 7. Une poche de 500 mL de soluté isotonique doit passer en 4 heures, soit 240 min,
+avec un perfuseur à 20 gouttes par mL.
+
+$$
+\text{débit} = \frac{500 \times 20}{240} \approx 42 \text{ gouttes/min}
+$$
+
+Pour régler le perfuseur, l'OMéDIT conseille de compter les gouttes pendant au moins
+15 secondes, ici 10 à 11 gouttes, puis de contrôler de nouveau le débit après 15 minutes
+[[3]](#source-omedit-calcul-elearning).
+
+## Une prescription en mg par heure
+
+Le pousse-seringue se règle en mL par heure, alors que la prescription est souvent écrite
+en mg par heure : les deux ne se confondent pas [[2]](#source-omedit-calcul-memo).
+
+Exemple 8. La seringue de l'exemple 5 contient 2 mg de médicament X par mL. La prescription
+demande 6 mg par heure.
+
+$$
+\text{débit} = \frac{6 \text{ mg/h}}{2 \text{ mg/mL}} = 3 \text{ mL/h}
+\qquad
+\text{durée} = \frac{50 \text{ mL}}{3 \text{ mL/h}} \approx 16{,}7 \text{ h}
+$$
+
+La seringue durera donc environ 16 heures 40.
+
+## Avant d'aller plus loin
+
+- Avoir une idée de l'ordre de grandeur avant de calculer, et vérifier que le résultat est
+  cohérent [[2]](#source-omedit-calcul-memo).
+- Poser le calcul par écrit [[4]](#source-has-administration).
+- Le faire contrôler par un second professionnel : la HAS demande ce double contrôle pour
+  les médicaments à risque, pour les médicaments injectables, pour toute préparation à
+  reconstituer, et dès qu'un doute apparaît [[1]](#source-has-flash-calcul).
+- Ne pas être interrompu [[1]](#source-has-flash-calcul).
+- En cas de doute, ne pas aller jusqu'à l'administration
+  [[2]](#source-omedit-calcul-memo).
+
+<Verif
+  question="Exercice fictif. Une ampoule contient 40 mg de médicament X dans 2 mL. La prescription demande 10 mg. Quel volume prélever ?"
+  options={["0,5 mL", "2 mL", "5 mL"]}
+  correct={0}
+  explication="Règle de trois : V = 10 × 2 / 40 = 0,5 mL. Ou par la concentration : 40 mg / 2 mL = 20 mg par mL, puis 10 / 20 = 0,5 mL. Ordre de grandeur : on veut le quart de l'ampoule, donc le quart de 2 mL."
+/>
+
+## Selon votre filière
+
+<Bloc filieres="infirmier" titre="Sciences infirmières · au lit du patient">
+
+- Calcul de dose : unités converties d'abord, règle de trois posée par écrit, ordre de
+  grandeur vérifié, contrôle par un second professionnel selon le risque
+  [[4]](#source-has-administration) [[1]](#source-has-flash-calcul)
+  [[2]](#source-omedit-calcul-memo).
+- Débit : en mL par heure pour un pousse-seringue, en gouttes par minute pour un perfuseur
+  [[2]](#source-omedit-calcul-memo).
+
+</Bloc>
+
+<Bloc filieres="pharmacie" titre="Pharmacie · en amont de l'administration">
+
+- Le calcul concerne aussi la pharmacie : la HAS rapporte une reconstitution faite au
+  double de la concentration prévue [[1]](#source-has-flash-calcul).
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · quand vous administrez">
+
+- En néonatologie comme en pédiatrie, le guide de la HAS demande la double vérification
+  dès qu'un calcul de dose est fait [[4]](#source-has-administration).
+
+</Bloc>
+
+## À retenir
+
+- Un calcul : mêmes unités, règle de trois par écrit, ordre de grandeur, contrôle par un
+  second professionnel selon le risque et dès qu'un doute apparaît.
+- Volume à prélever = dose prescrite / concentration.
+- Un produit dosé à x % contient x grammes de produit actif pour 100 mL.
+- Diluer : le volume augmente, la concentration baisse, la quantité de médicament ne change
+  pas.
+- Le débit est un volume divisé par un temps : en mL par heure pour un pousse-seringue
+  électrique, en gouttes par minute pour une perfusion classique.
+- En cas de doute, ne pas aller jusqu'à l'administration.

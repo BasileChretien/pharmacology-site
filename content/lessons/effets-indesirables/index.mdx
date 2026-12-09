@@ -1,0 +1,663 @@
+---
+title: "Les effets indésirables des médicaments"
+summary: "Tout médicament a des risques. Ce qu'est un effet indésirable, comment on le qualifie (grave, attendu, type A ou B), d'où il vient, ce qu'est une allergie à un médicament, et pourquoi les essais ne montrent pas tous les risques."
+level: cycle-1
+tracks: [all]
+curriculum:
+  - core-iatrogenie
+  - med-g-bases
+  - med-r2c:sdd-348
+  - pha-g-patho
+  - mai-socle-pharmaco
+  - odo-g-pharmaco
+  - odo-a-risque
+  - kine-ue3
+review:
+  status: drafted
+sources:
+  - id: cnpm-effets-indesirables
+    title: "Effets indésirables"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/pharmacologie/risque-des-medicaments/47-effets-indesirables"
+    accessed: 2026-12-09
+  - id: cnpm-pharmacovigilance
+    title: "Pharmacovigilance"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/pharmacologie/risque-des-medicaments/30-pharmacovigilance"
+    accessed: 2026-12-09
+  - id: ansm-bppv
+    title: "Bonnes pratiques de pharmacovigilance (mai 2022)"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé, ansm.sante.fr"
+    url: "https://ansm.sante.fr/uploads/2022/06/02/20220602-bppv-mai-2022-3.pdf"
+    accessed: 2026-12-09
+  - id: ansm-vigilances
+    title: "Organiser les vigilances"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé, ansm.sante.fr"
+    url: "https://ansm.sante.fr/qui-sommes-nous/nos-missions/assurer-la-securite-des-produits-de-sante/p/organiser-les-vigilances"
+    accessed: 2026-12-09
+  - id: ansm-declarer-pro
+    title: "Comment déclarer si vous êtes professionnel de santé ?"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé, ansm.sante.fr"
+    url: "https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable/comment-declarer-si-vous-etes-professionnel-de-sante"
+    accessed: 2026-12-09
+  - id: cnpm-interactions
+    title: "Interactions médicamenteuses"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/pharmacologie/risque-des-medicaments/50-interactions-medicamenteuses"
+    accessed: 2026-12-09
+  - id: cnpm-essais
+    title: "Essais cliniques chez l'Homme"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/pharmacologie/developpement-et-suivi-des-medicaments/28-essais-cliniques-chez-l-homme"
+    accessed: 2026-12-09
+  - id: cnpm-allergie
+    title: "Allergie, médicaments du choc : les points essentiels"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/medicaments/par-specialites/item/allergie-medicaments-du-choc-les-points-essentiels"
+    accessed: 2026-12-09
+  - id: has-anaphylaxie
+    title: "Conduite à tenir après le traitement d'urgence d'une suspicion d'anaphylaxie (2013)"
+    publisher: "Haute Autorité de santé, has-sante.fr"
+    url: "https://www.has-sante.fr/jcms/c_1695744/fr/conduite-a-tenir-apres-le-traitement-d-urgence-d-une-suspicion-d-anaphylaxie"
+    accessed: 2026-12-09
+  - id: cnpm-betalactamines
+    title: "Bêta-lactamines (pénicillines, céphalosporines)"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/medicaments/par-specialites/item/beta-lactamines-penicillines-cephalosporines"
+    accessed: 2026-12-09
+  - id: cnpm-cyclines
+    title: "Cyclines"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/medicaments/par-specialites/item/cyclines"
+    accessed: 2026-12-09
+  - id: cnpm-statines
+    title: "Statines"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/medicaments/par-specialites/item/statines"
+    accessed: 2026-12-09
+  - id: cnpm-quinolones
+    title: "Quinolones"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/medicaments/par-specialites/item/quinolones"
+    accessed: 2026-12-09
+  - id: cnpm-bisphosphonates
+    title: "Bisphosphonates"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/medicaments/par-specialites/item/bisphosphonates"
+    accessed: 2026-12-09
+  - id: cnpm-inhibiteurs-calciques
+    title: "Inhibiteurs calciques (sauf comme antiarythmiques)"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/medicaments/par-specialites/item/inhibiteurs-calciques-sauf-comme-antiarythmiques"
+    accessed: 2026-12-09
+  - id: cnpm-grossesse
+    title: "Médicaments et grossesse"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/pharmacologie/medicaments-et-grossesse"
+    accessed: 2026-12-09
+updated: 2026-12-09
+---
+
+Un médicament est donné pour ses bénéfices, mais il a aussi des risques : on parle de balance
+bénéfice/risque [[4]](#source-ansm-vigilances). Le Collège de pharmacologie donne un ordre de
+grandeur de ce qu'il appelle la iatrogénie médicamenteuse : un peu plus d'un million de
+journées d'hospitalisation, pour 130 000 patients, chaque année en France
+[[6]](#source-cnpm-interactions).
+
+Cette leçon porte sur l'effet indésirable lui-même : ce que le mot veut dire, comment on le
+qualifie, d'où il vient, et pourquoi on ne connaît pas tous les risques d'un médicament le
+jour où il arrive sur le marché. La surveillance des médicaments et la déclaration des effets
+indésirables sont enseignées dans la leçon sur la pharmacovigilance ; les erreurs et les
+usages qui sortent de la règle, dans la leçon sur l'erreur médicamenteuse.
+
+Les patients et les soignants des exemples sont fictifs.
+
+## Effet indésirable ou événement indésirable
+
+Un **effet indésirable** est une réaction nocive et non voulue, que l'on suspecte d'être due à
+un médicament [[3]](#source-ansm-bppv).
+
+Un **événement indésirable** est toute manifestation nocive et non recherchée qui survient
+chez une personne traitée par un médicament, sans que l'on préjuge d'un lien avec ce
+médicament [[3]](#source-ansm-bppv).
+
+La différence tient donc à une seule question : pense-t-on que le médicament est en cause ?
+
+- Dire **effet**, c'est déjà suspecter le médicament. Le mot sous-entend un certain degré de
+  relation de cause à effet entre la prise du médicament et ce qui est arrivé
+  [[1]](#source-cnpm-effets-indesirables).
+- Dire **événement**, c'est seulement constater que quelque chose de nocif est arrivé à une
+  personne traitée. On emploie ce mot quand le lien est absent, ou tant qu'il n'a pas été
+  recherché [[1]](#source-cnpm-effets-indesirables).
+
+L'évaluation de ce lien s'appelle l'imputabilité. Elle est enseignée dans la leçon sur la
+pharmacovigilance.
+
+La définition de l'effet indésirable ne se limite pas à l'usage normal du médicament. Elle
+couvre aussi les usages qui s'en écartent [[3]](#source-ansm-bppv). Voici ces mots, en une
+ligne chacun ; la leçon sur l'erreur médicamenteuse les détaille.
+
+- **Surdosage** : une quantité de médicament supérieure à la dose maximale recommandée
+  [[3]](#source-ansm-bppv).
+- **Mésusage** : un usage voulu, dans un but médical, mais non conforme à l'autorisation ou aux
+  recommandations, et inapproprié [[3]](#source-ansm-bppv).
+- **Abus** : l'utilisation excessive et volontaire d'une substance psychoactive, avec des
+  conséquences néfastes pour la santé [[3]](#source-ansm-bppv). Une substance psychoactive
+  entraîne des changements dans les perceptions, l'humeur ou le comportement
+  [[5]](#source-ansm-declarer-pro).
+- **Erreur médicamenteuse** : un acte de soin impliquant un médicament, omis ou réalisé sans
+  le vouloir, qui peut créer un risque ou un événement indésirable
+  [[3]](#source-ansm-bppv).
+- S'y ajoutent l'interaction avec un autre médicament, la prise pendant la grossesse ou
+  l'allaitement, et l'exposition professionnelle, c'est-à-dire l'exposition d'une tierce
+  personne à un médicament pendant un soin [[3]](#source-ansm-bppv).
+
+<Verif
+  question="Un patient fictif tombe et se casse le poignet, deux jours après le début d'un nouveau médicament. Personne n'a encore cherché si le médicament a joué un rôle. Comment qualifier cette fracture ?"
+  options={["Un effet indésirable", "Un événement indésirable", "Une erreur médicamenteuse"]}
+  correct={1}
+  explication="Tant que le lien avec le médicament n'a pas été recherché, on parle d'événement indésirable. Si l'on en vient à suspecter le médicament, par exemple parce qu'il a provoqué un malaise, la fracture devient un effet indésirable suspecté."
+/>
+
+## Grave ou non grave
+
+En pharmacovigilance, le mot « grave » a un sens précis. Un effet indésirable est grave
+quand il [[3]](#source-ansm-bppv) :
+
+- entraîne le décès ;
+- met la vie en danger ;
+- entraîne une invalidité ou une incapacité importante ou durable ;
+- provoque une hospitalisation ou la prolonge ;
+- se manifeste par une anomalie ou une malformation congénitale, c'est-à-dire présente à la
+  naissance.
+
+Deux ajouts figurent dans les bonnes pratiques de pharmacovigilance : un professionnel de
+santé peut juger grave un effet qui ne figure pas dans cette liste, et toute transmission
+d'un agent infectieux par un médicament est considérée comme grave
+[[3]](#source-ansm-bppv). Le Collège de pharmacologie cite aussi les séquelles, et précise que
+la malformation concerne un médicament pris par la mère avant ou pendant la grossesse
+[[1]](#source-cnpm-effets-indesirables).
+
+Un effet indésirable qui ne répond à aucun de ces critères est dit non grave
+[[1]](#source-cnpm-effets-indesirables).
+
+La gravité n'est pas la **sévérité**. La sévérité décrit l'intensité de l'effet et son
+retentissement sur la personne [[3]](#source-ansm-bppv). La gravité, elle, se lit sur la
+liste de critères ci-dessus.
+
+Deux patients fictifs montrent que les deux mots ne se recouvrent pas, si l'on applique ces
+définitions :
+
+- Mme A. a des démangeaisons intenses sur tout le corps, qui l'empêchent de dormir pendant
+  une semaine. Elle reste chez elle et guérit. L'effet est sévère, car il est intense et
+  retentit sur sa vie. Il n'est pas grave au sens de la liste : ni hospitalisation, ni vie
+  en danger, ni invalidité.
+- M. B. a un saignement de nez peu abondant, mais qui ne s'arrête pas. Il est gardé une nuit
+  à l'hôpital. L'effet est peu intense, mais il est grave : il a provoqué une
+  hospitalisation.
+
+<Verif
+  question="Une patiente fictive a des nausées très pénibles pendant une journée sous un nouveau médicament. Elle reste chez elle ce jour-là, reprend ses activités le lendemain et guérit sans séquelle. Comment qualifier cet effet ?"
+  options={["Grave, parce qu'il est intense", "Sévère, mais non grave au sens des critères", "Ni sévère ni grave, puisqu'elle a guéri"]}
+  correct={1}
+  explication="La sévérité décrit l'intensité et le retentissement : ici, ils sont importants. La gravité se lit sur une liste : décès, vie en danger, invalidité ou incapacité importante ou durable, hospitalisation, malformation congénitale. Aucun de ces critères n'est rempli."
+/>
+
+## Attendu ou inattendu
+
+Chaque médicament a un **résumé des caractéristiques du produit** (RCP). C'est un document
+destiné aux professionnels de santé, validé par les autorités, qui contient les informations
+nécessaires au bon usage du médicament. La **notice**, destinée à l'utilisateur, est établie
+en conformité avec le RCP [[3]](#source-ansm-bppv).
+
+- Un effet indésirable **attendu** est mentionné dans le RCP
+  [[1]](#source-cnpm-effets-indesirables).
+- Un effet indésirable **inattendu** est un effet dont la nature, la sévérité ou l'évolution ne
+  correspondent pas à ce que dit le RCP [[3]](#source-ansm-bppv). Le Collège donne une
+  définition voisine : un effet dont la nature, la fréquence ou la gravité ne sont pas
+  mentionnées dans le RCP [[1]](#source-cnpm-effets-indesirables).
+
+Un effet peut donc être inattendu alors que son nom figure dans le RCP. Exemple avec un
+médicament fictif, dont le RCP mentionne des éruptions cutanées peu étendues, qui guérissent
+à l'arrêt :
+
+- une éruption peu étendue, qui guérit à l'arrêt, est un effet attendu ;
+- une éruption qui couvre tout le corps et conduit à l'hôpital est un effet inattendu : sa
+  sévérité ne correspond pas à ce que décrit le RCP ;
+- une atteinte du foie, que le RCP ne mentionne pas du tout, est un effet inattendu : c'est
+  sa nature qui est nouvelle.
+
+Grave et inattendu sont deux qualités indépendantes. La première se lit sur la liste de
+critères, la seconde se lit dans le RCP.
+
+## Type A ou type B
+
+On classe aussi les effets indésirables selon leur lien avec les propriétés pharmacologiques
+du médicament, c'est-à-dire avec ce que l'on sait de son action sur l'organisme
+[[1]](#source-cnpm-effets-indesirables).
+
+Un mot revient dans le tableau : l'**autorisation de mise sur le marché** (AMM). C'est
+l'autorisation administrative qu'un médicament doit obtenir avant d'être commercialisé. Elle
+est délivrée sur des critères de qualité, de sécurité et d'efficacité
+[[3]](#source-ansm-bppv).
+
+| | Type A | Type B |
+| --- | --- | --- |
+| Lien avec une propriété pharmacologique connue | Oui, a priori | Non, a priori |
+| Fréquence | Assez fréquent | Rare, voire exceptionnel |
+| Connu avant l'AMM | En général oui, dès les essais cliniques | Non : il n'a pratiquement aucune chance de survenir pendant les essais |
+| Conséquences | Le plus souvent non grave | Une des principales causes de retrait du marché |
+
+Ce tableau reprend le Collège de pharmacologie [[1]](#source-cnpm-effets-indesirables), qui
+donne deux exemples de type A : l'amnésie sous benzodiazépines et les hémorragies sous
+anticoagulants. Ces deux exemples montrent que « le plus souvent non grave » ne veut pas dire
+toujours : ce sont de réels problèmes de santé publique
+[[1]](#source-cnpm-effets-indesirables).
+
+<Verif
+  question="Un médicament anticoagulant, donné pour empêcher le sang de coaguler, provoque un saignement chez un patient fictif. De quel type d'effet indésirable s'agit-il ?"
+  options={["Type A : il est lié à une propriété pharmacologique connue du médicament", "Type B : il est grave", "Type B : il n'avait pas été recherché"]}
+  correct={0}
+  explication="Le type se lit sur le lien avec une propriété pharmacologique connue, pas sur la gravité. Les hémorragies sous anticoagulants sont l'un des exemples de type A que cite le Collège de pharmacologie : un effet de type A peut être grave."
+/>
+
+## D'où viennent les effets indésirables
+
+Les mécanismes se rangent en deux groupes : ceux qui tiennent au médicament, et ceux qui
+tiennent à la rencontre entre le médicament et le malade
+[[1]](#source-cnpm-effets-indesirables).
+
+### Ce qui tient au médicament
+
+Trois mécanismes ont des noms proches et se confondent facilement. Le tableau résume ce qui
+les distingue [[1]](#source-cnpm-effets-indesirables) ; chacun est repris en dessous.
+
+| Mécanisme | Ce qui est en cause | Exemple du Collège |
+| --- | --- | --- |
+| Toxicité par accumulation | Le rythme des prises, trop rapide pour la vitesse d'élimination | La personne âgée, l'insuffisant rénal |
+| Toxicité cumulative | La dose totale reçue depuis le début du traitement | Certains anticancéreux |
+| Thésaurismose | Le dépôt du médicament dans un tissu ou un organe | Les tétracyclines et les dents de l'enfant |
+
+- **Toxicité par accumulation.** Les prises sont trop rapprochées par rapport à la vitesse à
+  laquelle l'organisme élimine le médicament. Chaque nouvelle prise arrive avant que la
+  précédente soit éliminée : la quantité présente dans l'organisme monte, et le tableau
+  ressemble à celui d'une intoxication aiguë. Cela concerne notamment la personne dont les
+  reins fonctionnent mal (insuffisance rénale) et la personne âgée
+  [[1]](#source-cnpm-effets-indesirables).
+- **Toxicité cumulative.** Ici, le rythme des prises ne compte pas. L'effet apparaît à partir
+  d'une dose seuil, qui est la dose totale reçue depuis le début. Le Collège cite certains
+  anticancéreux : au-delà d'une dose totale reçue, il ne faut plus jamais prescrire le
+  médicament au patient qui l'a reçue [[1]](#source-cnpm-effets-indesirables).
+- **Thésaurismose.** Le médicament, ou les produits de sa transformation (ses métabolites),
+  se dépose dans un tissu ou un organe, de façon plus ou moins réversible. Exemple : les
+  tétracyclines colorent en jaune les dents de l'enfant
+  [[1]](#source-cnpm-effets-indesirables). Cette coloration est définitive, et elle
+  s'accompagne d'un défaut de l'émail (hypoplasie). C'est pourquoi les cyclines, la famille
+  des tétracyclines, sont contre-indiquées chez l'enfant avant huit ans, pendant les
+  deuxième et troisième trimestres de la grossesse, et pendant l'allaitement
+  [[11]](#source-cnpm-cyclines).
+
+Un quatrième mécanisme tient à l'association de plusieurs médicaments.
+
+- **Interaction médicamenteuse.** L'action d'un médicament est modifiée par la présence d'un
+  autre médicament ou d'une autre substance. Une interaction peut provoquer ou augmenter des
+  effets indésirables, ou diminuer l'efficacité d'un traitement [[3]](#source-ansm-bppv).
+
+Selon le Collège, les interactions sont à l'origine d'environ 20 % de la iatrogénie
+médicamenteuse, et elles sont pour la plupart évitables. Trois de ses exemples
+[[6]](#source-cnpm-interactions) :
+
+- deux médicaments antihypertenseurs pris ensemble : la chute de tension au lever
+  (hypotension orthostatique) est plus fréquente ;
+- un médicament de la famille des statines associé à un médicament de la famille des
+  fibrates, deux familles qui font baisser le cholestérol : le risque d'atteinte des muscles
+  augmente ;
+- un anticoagulant oral associé à un anti-inflammatoire non stéroïdien : le risque de
+  saignement digestif augmente.
+
+Les interactions qui modifient la concentration d'un médicament ont surtout des conséquences
+quand ce médicament a un **index thérapeutique étroit**, c'est-à-dire quand la concentration
+à partir de laquelle il devient toxique est proche de celle en dessous de laquelle il est
+inefficace [[6]](#source-cnpm-interactions).
+
+### Ce qui tient à la rencontre entre le médicament et le malade
+
+- **Les gènes.** Les enzymes qui transforment les médicaments, et les cibles sur lesquelles
+  ils agissent, varient d'une personne à l'autre selon ses gènes. Ces variations peuvent être
+  à l'origine d'effets indésirables. Leur étude s'appelle la pharmacogénétique
+  [[1]](#source-cnpm-effets-indesirables).
+- **L'allergie**, détaillée dans la partie suivante.
+
+### Les personnes les plus exposées
+
+Les sources lues pour cette leçon citent plusieurs situations à risque :
+
+- la personne âgée et la personne dont les reins fonctionnent mal, pour la toxicité par
+  accumulation [[1]](#source-cnpm-effets-indesirables) ;
+- la personne qui prend plusieurs médicaments : le risque d'interaction croît avec le nombre
+  de médicaments sur l'ordonnance [[6]](#source-cnpm-interactions) ;
+- la personne très âgée, pour les interactions : elle prend souvent beaucoup de médicaments,
+  et ses reins et son foie fonctionnent moins bien [[6]](#source-cnpm-interactions).
+
+<Verif
+  question="Une patiente fictive de 84 ans, dont les reins fonctionnent mal, reçoit un médicament à un rythme habituel. Elle l'élimine lentement, et la quantité présente dans son organisme monte de prise en prise. Quel est le mécanisme ?"
+  options={["Une toxicité cumulative", "Une toxicité par accumulation", "Une thésaurismose"]}
+  correct={1}
+  explication="C'est le rythme des prises, trop rapide pour la vitesse d'élimination, qui est en cause : toxicité par accumulation. La toxicité cumulative dépend de la dose totale reçue depuis le début, quel que soit le rythme. La thésaurismose est un dépôt dans un tissu."
+/>
+
+## L'allergie à un médicament
+
+### Les mots
+
+L'**hypersensibilité** est une réponse immunitaire disproportionnée à une substance
+normalement sans danger. On en décrit quatre types. Deux sont utiles ici
+[[8]](#source-cnpm-allergie) :
+
+- le type 1, **immédiat**, fait intervenir des **IgE**. Les IgE, ou immunoglobulines E, sont
+  des anticorps, dirigés ici contre une substance précise, l'allergène ;
+- le type 4, **retardé**, fait intervenir des cellules, les lymphocytes T. L'eczéma de
+  contact en est un exemple.
+
+Quand on parle d'allergie à un médicament, on pense en général à l'**anaphylaxie**, qui
+relève du type immédiat [[1]](#source-cnpm-effets-indesirables).
+
+### Deux temps : la sensibilisation, puis l'accident
+
+1. **La sensibilisation.** Lors d'un premier contact avec le médicament, l'organisme fabrique
+   des IgE dirigées contre lui [[1]](#source-cnpm-effets-indesirables). Ces IgE se fixent à
+   la surface de certaines cellules, les mastocytes et les polynucléaires basophiles
+   [[8]](#source-cnpm-allergie). Ce premier traitement peut être bien supporté
+   [[1]](#source-cnpm-effets-indesirables).
+2. **L'accident.** Lors d'un nouveau contact, le médicament est reconnu par les IgE déjà en
+   place. Les mastocytes libèrent alors des substances, dont l'histamine, qui dilatent les
+   vaisseaux, provoquent un œdème et resserrent les bronches : ce sont elles qui donnent les
+   signes [[8]](#source-cnpm-allergie).
+
+### Deux délais à ne pas confondre
+
+**Le temps qu'il faut pour se sensibiliser.** L'accident survient dans l'une de ces deux
+situations [[1]](#source-cnpm-effets-indesirables) :
+
+- pendant un premier traitement, après une certaine durée, en général une dizaine de jours ;
+- à la reprise d'un médicament déjà pris et bien supporté, après un délai très variable,
+  parfois de plusieurs années.
+
+**Le temps entre la prise et les signes.** Une fois la personne sensibilisée, l'accident suit
+la prise de très près [[1]](#source-cnpm-effets-indesirables) :
+
+- voie intraveineuse : à la fin de l'injection ou dans les minutes qui suivent ;
+- voie orale ou intramusculaire : dans les minutes ou les heures qui suivent, en général en
+  moins d'une heure.
+
+Une dizaine de jours et plusieurs années répondent donc à la question « depuis quand la
+personne connaît-elle ce médicament ? ». Quelques minutes répondent à la question « combien
+de temps après la prise d'aujourd'hui ? ».
+
+### Les signes
+
+L'anaphylaxie peut se manifester par [[1]](#source-cnpm-effets-indesirables) :
+
+- une urticaire, dont la forme plus grave est l'œdème de Quincke ;
+- un bronchospasme, c'est-à-dire un resserrement brutal des bronches ;
+- un choc anaphylactique, toujours grave, parfois mortel malgré un traitement immédiat par
+  l'adrénaline.
+
+Certaines réactions ont la même allure sans passer par les IgE, par exemple par une libération
+directe d'histamine, qui peut donner une urticaire ou un bronchospasme. Ce sont des effets
+anaphylactoïdes ; les appeler « allergie » est un abus de langage
+[[1]](#source-cnpm-effets-indesirables).
+
+### Que faire tout de suite
+
+Devant un choc anaphylactique, qui est une urgence vitale, l'adrénaline est le traitement de
+première intention [[8]](#source-cnpm-allergie).
+
+La Haute Autorité de santé (HAS) a publié en 2013 des messages clés sur ce qu'il faut faire
+une fois ce traitement d'urgence commencé, quelle que soit la cause de l'anaphylaxie. Ils ne
+visent pas les réactions allergiques légères à modérées, ni les patients déjà connus pour
+faire des réactions anaphylactiques et qui risquent d'être de nouveau exposés au même
+allergène, ni ceux qui ont une autre maladie comme l'asthme
+[[9]](#source-has-anaphylaxie) :
+
+- noter les symptômes, l'heure de leur début, et les circonstances qui les ont précédés, pour
+  aider à trouver ce qui a déclenché la réaction ;
+- doser la tryptase dans le sang le plus tôt possible, puis une deuxième fois, au mieux une
+  à deux heures après le début de l'épisode et sans dépasser quatre heures ;
+- garder le patient sous surveillance médicale au moins six heures ; un enfant doit être
+  hospitalisé, si possible dans un service de pédiatrie ;
+- adresser tous les patients à une consultation d'allergologie ;
+- prescrire une seringue auto-injectable d'adrénaline et apprendre au patient à s'en
+  servir ;
+- informer le patient : la réaction peut reprendre après une accalmie (réaction en deux
+  temps) ; en cas de nouvelle réaction, il utilise la seringue et appelle le SAMU (15) ou le
+  112 ;
+- envoyer une information écrite au médecin traitant et à l'allergologue.
+
+### Que faire ensuite
+
+D'après le Collège de pharmacologie [[1]](#source-cnpm-effets-indesirables) :
+
+- un bilan allergologique est important. Il se fait à distance de l'accident, environ six
+  semaines après ;
+- ce bilan précise s'il s'agit d'une anaphylaxie vraie. Si plusieurs médicaments avaient été
+  pris juste avant l'accident, il permet parfois de trouver celui qui est en cause ;
+- s'il s'agit d'une anaphylaxie, le médicament en cause ne doit jamais être represcrit : un
+  nouvel accident peut être gravissime, voire mortel. Dans les cas exceptionnels où ce
+  médicament est indispensable, il est réintroduit à l'hôpital, sous surveillance.
+
+### L'allergie croisée
+
+Une personne allergique à un médicament peut réagir à un médicament voisin. L'exemple décrit
+par le Collège est celui des bêta-lactamines, une famille d'antibiotiques qui comprend les
+pénicillines et les céphalosporines. Les réactions allergiques y sont un effet de classe,
+c'est-à-dire commun à toute la famille. Il existe des réactions croisées entre pénicillines
+et céphalosporines, que le Collège chiffre à 3 %. Il est donc particulièrement important de
+connaître les antécédents d'allergie à une bêta-lactamine
+[[10]](#source-cnpm-betalactamines).
+
+<Verif
+  question="Un patient fictif a pris un médicament il y a trois ans, sans aucun problème. Il le reprend aujourd'hui. Un accident allergique est-il possible ?"
+  options={["Non : un médicament bien supporté une fois le sera toujours", "Oui, mais seulement après une dizaine de jours de traitement", "Oui : l'accident peut survenir à la reprise d'un médicament bien supporté auparavant"]}
+  correct={2}
+  explication="L'organisme a pu fabriquer des IgE lors du premier traitement, pourtant bien supporté : c'est la sensibilisation. L'accident survient alors à la reprise, après un délai très variable, parfois de plusieurs années, et dans les minutes ou les heures qui suivent la prise."
+/>
+
+## Pourquoi les essais ne suffisent pas
+
+Avant son AMM, un médicament est étudié par des études non cliniques, puis par des essais
+cliniques chez l'homme. Pour le Collège de pharmacologie, ces données sont indispensables à
+l'AMM, mais très largement insuffisantes pour connaître le profil de risque du médicament
+[[2]](#source-cnpm-pharmacovigilance).
+
+Les études non cliniques évaluent grossièrement certaines toxicités pour un organe, comme le
+foie ou le rein. Elles ne sont pas forcément un bon indicateur du risque : le devenir d'un
+médicament dans l'organisme varie d'une espèce à l'autre
+[[2]](#source-cnpm-pharmacovigilance).
+
+Les essais cliniques, même les plus grands, ont des limites
+[[2]](#source-cnpm-pharmacovigilance) :
+
+- leur but principal est de mesurer l'efficacité ; la sécurité n'est qu'un objectif
+  secondaire ;
+- ils incluent un nombre limité de personnes, très faible par rapport au nombre de patients
+  traités après la commercialisation ;
+- ils tendent à retenir des personnes aussi semblables que possible : même maladie, mêmes
+  médicaments associés ;
+- ce sont des expériences, menées dans des conditions éloignées de la vie réelle ;
+- ils n'incluent généralement pas les enfants, les personnes très âgées, les femmes en âge
+  d'avoir des enfants, et encore moins les femmes enceintes ;
+- leur durée est limitée, alors que les malades prendront parfois le médicament pendant des
+  années.
+
+Quelques ordres de grandeur, donnés par le Collège
+[[7]](#source-cnpm-essais) :
+
+| Phase de l'essai | Personnes | Durée |
+| --- | --- | --- |
+| I et II (essais précoces) | 10 à 100 | Courte |
+| III (avant la demande d'AMM) | Plusieurs centaines | Plusieurs mois, voire années |
+
+Sur la durée, les deux pages du Collège ne disent pas la même chose : l'une parle de
+quelques jours à quelques semaines [[2]](#source-cnpm-pharmacovigilance), l'autre de
+plusieurs mois, voire années pour la phase III, avec une durée « parfois insuffisante »
+[[7]](#source-cnpm-essais). Le point commun : l'essai est plus court que la vie du médicament.
+
+Avec ces effectifs, la détection des effets indésirables rares est limitée. Le Collège situe
+ces effets rares à moins de 1 cas sur 1 000, ou sur 10 000, voire moins
+[[7]](#source-cnpm-essais). Un effet de type B, rare voire exceptionnel, n'a donc
+pratiquement aucune chance de survenir pendant les essais
+[[1]](#source-cnpm-effets-indesirables).
+
+C'est l'utilisation large du médicament qui peut faire apparaître des signaux d'alerte
+inattendus, et la surveillance continue donc après la commercialisation
+[[4]](#source-ansm-vigilances). C'est le rôle de la pharmacovigilance, qui a sa propre leçon.
+
+<Verif
+  question="Un effet indésirable touche environ 1 patient sur 10 000. L'essai de phase III d'un médicament a inclus quelques centaines de personnes. Qu'en attendre ?"
+  options={["L'essai a très probablement montré cet effet", "L'essai n'avait pratiquement aucune chance de le montrer", "L'essai prouve que cet effet n'existe pas"]}
+  correct={1}
+  explication="Les essais incluent un nombre limité de personnes, et la détection des effets rares y est limitée. Ne pas avoir vu un effet pendant les essais ne prouve pas qu'il n'existe pas : c'est pourquoi la surveillance continue après la commercialisation."
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine" titre="Médecine · suspecter et prévenir">
+
+- Parler d'effet indésirable suppose de suspecter un lien avec le médicament : pour le
+  Collège, sans lien causal ou tant que ce lien n'a pas été recherché, on reste devant un
+  événement indésirable
+  [[1]](#source-cnpm-effets-indesirables).
+- Les interactions sont pour la plupart évitables : le Collège conseille de les rechercher
+  dès que l'on prescrit plus d'un médicament, en consultant un dictionnaire des médicaments,
+  plutôt que d'en apprendre des listes [[6]](#source-cnpm-interactions).
+- Avant de prescrire une bêta-lactamine, les antécédents d'allergie à cette famille sont à
+  connaître, en raison des réactions croisées entre pénicillines et céphalosporines
+  [[10]](#source-cnpm-betalactamines).
+- Après une anaphylaxie, la HAS demande d'adresser tous les patients en allergologie et de
+  prescrire une seringue auto-injectable d'adrénaline, avec une démonstration
+  [[9]](#source-has-anaphylaxie).
+- Exemple d'effet à faire surveiller par le patient : sous statine, le Collège recommande de
+  demander au patient de signaler toute douleur musculaire inexpliquée, crampe ou faiblesse
+  musculaire [[12]](#source-cnpm-statines).
+
+</Bloc>
+
+<Bloc filieres="pharmacie" titre="Pharmacie · repérer au comptoir">
+
+- Le risque d'interaction augmente avec le nombre de médicaments, et les personnes les plus
+  âgées sont les plus exposées [[6]](#source-cnpm-interactions).
+- L'association d'une statine et d'un fibrate, pourtant déconseillée, augmente le risque
+  d'effet indésirable musculaire [[12]](#source-cnpm-statines).
+- Les cyclines sont contre-indiquées chez l'enfant avant huit ans, pendant les deuxième et
+  troisième trimestres de la grossesse, et pendant l'allaitement, à cause du risque de
+  coloration définitive des dents et de défaut de l'émail [[11]](#source-cnpm-cyclines).
+- Un antécédent d'allergie à une pénicilline compte au moment de délivrer une
+  céphalosporine : des réactions croisées existent [[10]](#source-cnpm-betalactamines).
+- Un effet indésirable mentionné dans le RCP est attendu ; il reste un effet indésirable
+  [[1]](#source-cnpm-effets-indesirables).
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Sciences infirmières · surveiller après l'administration">
+
+- Après une injection intraveineuse, un accident anaphylactique survient à la fin de
+  l'injection ou dans les minutes qui suivent ; après une prise orale ou une injection
+  intramusculaire, dans les minutes ou les heures qui suivent
+  [[1]](#source-cnpm-effets-indesirables).
+- Les signes à reconnaître : urticaire, œdème de Quincke, bronchospasme, choc
+  [[1]](#source-cnpm-effets-indesirables).
+- Après le traitement d'urgence d'une anaphylaxie, la HAS demande de noter les symptômes,
+  l'heure de leur début et les circonstances qui les ont précédés, et de surveiller le
+  patient au moins six heures [[9]](#source-has-anaphylaxie).
+- La personne âgée et la personne dont les reins fonctionnent mal sont exposées à la toxicité
+  par accumulation : le tableau ressemble à celui d'une intoxication aiguë
+  [[1]](#source-cnpm-effets-indesirables).
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · la grossesse et le nouveau-né">
+
+- Une anomalie ou une malformation congénitale est un critère de gravité
+  [[3]](#source-ansm-bppv).
+- Le risque d'un médicament pris pendant la grossesse dépend de la période
+  [[16]](#source-cnpm-grossesse) :
+
+| Période | Risque |
+| --- | --- |
+| De la fécondation au 12e jour | Fausse couche si le médicament est toxique pour l'embryon : loi dite du « tout ou rien » |
+| Du 13e jour à la 10e semaine | Malformation : le risque tératogène est maximal pendant cette formation des organes |
+| Jusqu'au mois qui précède l'accouchement | Atteinte de la croissance et de la maturation des organes : fœtotoxicité. Un risque de malformation persiste |
+| Fin de grossesse | Effets chez le nouveau-né : imprégnation, puis sevrage |
+
+- Exemples du Collège pour la fin de grossesse : après un traitement de la mère par un
+  morphinique, dépression respiratoire à la naissance puis syndrome de sevrage ; après des
+  benzodiazépines, hypotonie musculaire [[16]](#source-cnpm-grossesse).
+- La période d'exposition ne s'arrête pas à la dernière prise : il faut y ajouter le temps
+  d'élimination du médicament, habituellement estimé à sept demi-vies
+  [[16]](#source-cnpm-grossesse).
+- Pour apprécier le risque d'un médicament chez une femme enceinte, on peut se renseigner
+  auprès du centre régional de pharmacovigilance [[16]](#source-cnpm-grossesse).
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · les effets visibles en bouche">
+
+- Les cyclines donnent une coloration jaune définitive des dents et un défaut de l'émail
+  (hypoplasie). Elles sont contre-indiquées chez l'enfant avant huit ans, pendant les
+  deuxième et troisième trimestres de la grossesse et pendant l'allaitement
+  [[11]](#source-cnpm-cyclines). C'est un
+  exemple de thésaurismose [[1]](#source-cnpm-effets-indesirables).
+- Les bisphosphonates, donnés dans l'ostéoporose ou en cancérologie, exposent à une
+  ostéonécrose de la mâchoire :
+  le risque est exceptionnel quand ils sont donnés pour une ostéoporose, et de 1 % à 15 %
+  quand ils sont donnés en cancérologie. Un bilan bucco-dentaire est recommandé avant le
+  traitement, puis au moins une fois par an [[14]](#source-cnpm-bisphosphonates).
+- Les inhibiteurs calciques, utilisés notamment contre l'hypertension, peuvent donner une
+  hypertrophie gingivale, c'est-à-dire une augmentation de volume de la gencive. Le Collège
+  la dit exceptionnelle [[15]](#source-cnpm-inhibiteurs-calciques).
+- Avant de prescrire une pénicilline, les antécédents d'allergie à une bêta-lactamine sont à
+  connaître [[10]](#source-cnpm-betalactamines).
+- Après un accident allergique, le bilan allergologique, fait environ six semaines plus tard,
+  permet parfois de trouver le médicament en cause quand plusieurs ont été pris juste avant
+  [[1]](#source-cnpm-effets-indesirables).
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie et pédicurie-podologie · ce qui gêne le mouvement">
+
+- **La chute de tension au lever** (hypotension orthostatique). Elle est plus fréquente
+  quand le patient prend deux médicaments antihypertenseurs, ou un antihypertenseur avec
+  certains antidépresseurs [[6]](#source-cnpm-interactions).
+- **Les douleurs musculaires sous statine.** Douleurs, fatigue musculaire ou crampes
+  concernent 7 % à 25 % des patients selon les études. Ces atteintes dépendent de la dose.
+  Le patient est invité à signaler toute douleur musculaire inexpliquée
+  [[12]](#source-cnpm-statines).
+- **Les tendinopathies sous fluoroquinolone**, une famille d'antibiotiques. Les symptômes
+  apparaissent de 2 à 42 jours après le début du traitement. Le risque est plus élevé chez
+  la personne âgée, en cas d'insuffisance rénale, et en cas de traitement prolongé par un
+  corticoïde [[13]](#source-cnpm-quinolones).
+- Un professionnel de la rééducation qui remarque l'un de ces signes peut le signaler : la
+  leçon sur la pharmacovigilance explique comment.
+
+</Bloc>
+
+## À retenir
+
+- Un effet indésirable est une réaction nocive et non voulue, suspectée d'être due à un
+  médicament. Tant que le lien n'a pas été recherché, on parle d'événement indésirable.
+- Grave : décès, vie en danger, invalidité ou incapacité importante ou durable,
+  hospitalisation ou sa prolongation, malformation congénitale. Un professionnel de santé
+  peut aussi juger grave un autre effet.
+- Sévère n'est pas grave : la sévérité décrit l'intensité, la gravité se lit sur la liste.
+- Attendu : mentionné dans le RCP. Inattendu : sa nature, sa sévérité ou son évolution ne
+  correspondent pas au RCP.
+- Type A : lié à une propriété connue du médicament, assez fréquent, parfois grave. Type B :
+  sans lien connu, rare, pratiquement invisible pendant les essais.
+- Accumulation : le rythme des prises. Toxicité cumulative : la dose totale. Thésaurismose :
+  le dépôt dans un tissu.
+- Anaphylaxie : une sensibilisation silencieuse, puis un accident dans les minutes ou les
+  heures qui suivent une prise. Après : bilan allergologique à distance, et le médicament en
+  cause n'est jamais represcrit.
+- Les essais cliniques sont trop petits, trop sélectifs et trop courts pour montrer tous les
+  risques : la surveillance continue après l'AMM.

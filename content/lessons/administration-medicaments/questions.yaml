@@ -1,0 +1,309 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious. Calculations use a fictitious
+# "médicament X": they are exercises, not dose recommendations.
+questions:
+  - id: q-barriere
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi la HAS décrit-elle l'administration comme l'étape la plus sensible ?"
+    options:
+      - { text: "Parce que l'infirmier y travaille seul, sans que personne puisse relire la prescription après lui" }
+      - { text: "Parce qu'elle cumule les risques des étapes d'avant et qu'une erreur y est plus difficile à repérer", correct: true }
+      - { text: "Parce que la plupart des erreurs naissent à cette étape, et très peu à la prescription ou à la dispensation" }
+      - { text: "Parce que c'est la seule étape qui ne laisse aucune trace écrite dans le dossier du patient" }
+    explanation: "Deux raisons, pour le guide. Les risques de la prescription et de la dispensation s'ajoutent à ceux de l'administration. Et c'est à cette étape qu'il existe le moins de moyens de repérer une erreur, et qu'ils sont le plus difficiles à appliquer. C'est aussi la dernière où l'erreur peut encore être arrêtée."
+    sources: [has-administration]
+
+  - id: q-cinq-b
+    type: qrm
+    tracks: [all]
+    stem: "Lesquels de ces éléments font partie de la règle des 5 B que rappelle la HAS ?"
+    options:
+      - { text: "Le bon patient", correct: true }
+      - { text: "Le bon prescripteur" }
+      - { text: "La bonne dose", correct: true }
+      - { text: "La bonne voie", correct: true }
+      - { text: "Le bon service" }
+      - { text: "Le bon moment", correct: true }
+    explanation: "Les 5 B : le bon patient, le bon médicament, la bonne dose, la bonne voie, le bon moment. Le cinquième, absent de la liste proposée, est le bon médicament. Ce sont des objectifs à atteindre à chaque administration."
+    sources: [has-administration]
+
+  - id: q-dispensation
+    type: qrm
+    tracks: [all]
+    stem: "D'après le guide de la HAS, que comprend la dispensation, en plus de la délivrance du médicament ?"
+    options:
+      - { text: "L'analyse pharmaceutique de l'ordonnance", correct: true }
+      - { text: "La décision thérapeutique" }
+      - { text: "La préparation éventuelle des doses à administrer", correct: true }
+      - { text: "Les informations et conseils nécessaires au bon usage", correct: true }
+      - { text: "L'enregistrement de l'administration" }
+    explanation: "La dispensation est l'acte du pharmacien : elle associe à la délivrance l'analyse de l'ordonnance, la préparation éventuelle des doses et les informations de bon usage. La décision thérapeutique revient au prescripteur ; l'enregistrement fait partie de l'administration."
+    sources: [has-administration]
+
+  - id: q-acteurs
+    type: qru
+    tracks: [all]
+    stem: "Dans la répartition des rôles que donne le guide de la HAS, qui analyse et valide la prescription ?"
+    options:
+      - { text: "Le prescripteur lui-même" }
+      - { text: "L'infirmier" }
+      - { text: "Le préparateur en pharmacie" }
+      - { text: "Le pharmacien", correct: true }
+    explanation: "Le pharmacien analyse et valide la prescription, prépare et délivre. Le préparateur travaille sous son contrôle effectif. L'infirmier vérifie la prescription, prépare les doses et administre."
+    sources: [has-administration]
+
+  - id: q-aide-soignant
+    type: qru
+    tracks: [all]
+    stem: "Dans un service fictif, une infirmière demande à un aide-soignant de poser la perfusion d'antibiotique d'un patient, parce qu'elle est débordée. Que disent les textes de la leçon ?"
+    options:
+      - { text: "C'est possible, si l'infirmière reste responsable et contrôle ensuite le débit" }
+      - { text: "C'est possible pour un antibiotique, mais pas pour un médicament à risque" }
+      - { text: "Non : l'aide-soignant aide à la prise des formes non injectables", correct: true }
+      - { text: "Non, sauf si le médecin du service est présent et donne son accord" }
+    explanation: "Sous la responsabilité de l'infirmier, l'aide-soignant aide à la prise des médicaments non injectables. Une perfusion est une forme injectable : elle n'entre pas dans ce cadre, quel que soit le médicament."
+    sources: [has-administration]
+
+  - id: q-aide-ou-acte
+    type: qru
+    tracks: [infirmier]
+    stem: "Dans un service fictif, un aide-soignant propose d'écraser lui-même les comprimés d'une patiente qui avale mal, pour faire gagner du temps à l'infirmière. Que répond l'OMéDIT Centre-Val de Loire ?"
+    options:
+      - { text: "Non : broyer est un acte technique de l'infirmier", correct: true }
+      - { text: "Oui, car écraser un comprimé fait partie de l'aide à la prise" }
+      - { text: "Oui, si les comprimés sont sécables et écrasés ensemble" }
+      - { text: "Non, sauf si la patiente donne son accord par écrit" }
+    explanation: "L'aide à la prise porte sur des médicaments déjà préparés. Le broyage, comme la préparation d'un pilulier ou de gouttes buvables, est un acte technique de l'administration : il revient à l'infirmier, sans délégation possible, et il relève d'une prescription."
+    sources: [omedit-broyage]
+
+  - id: q-etudiant
+    type: qru
+    tracks: [infirmier]
+    stem: "Une étudiante infirmière fictive apprend une technique d'injection et la réalise pour la première fois, avec son infirmier référent. Quelles responsabilités le guide de la HAS dit-il engagées ?"
+    options:
+      - { text: "Celle de l'étudiante seule, puisque la loi l'autorise à exercer en stage" }
+      - { text: "Celle de l'étudiante et celle de l'infirmier référent", correct: true }
+      - { text: "Celle de l'infirmier référent seul, tant qu'elle n'est pas diplômée" }
+      - { text: "Celle du médecin prescripteur seul, puisque l'acte est prescrit" }
+    explanation: "Le guide distingue deux situations. Quand l'étudiant maîtrise l'acte, sur le plan technique et professionnel, il ne retient que sa responsabilité. Quand il apprend encore la technique, comme ici, la sienne et celle de l'infirmier référent sont engagées. Le référent ne confie que des actes à la mesure de l'autonomie acquise."
+    sources: [has-administration]
+
+  - id: q-prescription-forme
+    type: qrm
+    tracks: [all]
+    stem: "D'après le code de déontologie des infirmiers, quelles qualités a, sauf urgence, la prescription médicale que l'infirmier applique ?"
+    options:
+      - { text: "Écrite", correct: true }
+      - { text: "Quantitative et qualitative", correct: true }
+      - { text: "Datée et signée", correct: true }
+      - { text: "Recopiée par l'infirmier sur sa feuille de soins" }
+      - { text: "Contresignée par le patient" }
+    explanation: "Hors urgence, le code attend trois qualités de la prescription que l'infirmier applique : un écrit, qui dit quoi et combien (qualitatif et quantitatif), et qui porte une date et une signature. Recopier n'en fait pas partie : le guide de la HAS demande au contraire de supprimer toute retranscription."
+    sources: [deonto-ide, has-administration]
+
+  - id: q-retranscription
+    type: qru
+    tracks: [all]
+    stem: "Dans un service fictif, les infirmiers recopient chaque matin les prescriptions sur une fiche cartonnée, puis administrent d'après la fiche. Quelle règle rappelée par la HAS cette pratique enfreint-elle ?"
+    options:
+      - { text: "La double vérification des calculs de dose" }
+      - { text: "L'étiquetage immédiat des préparations injectables" }
+      - { text: "L'absence de retranscription", correct: true }
+      - { text: "La règle « un casier, un médicament, un dosage »" }
+    explanation: "Le guide demande de supprimer toute retranscription : le support de la prescription est aussi celui où l'administration est enregistrée. La HAS rappelle que la retranscription par un professionnel non habilité à prescrire n'est pas autorisée : chaque copie peut introduire une erreur."
+    sources: [has-administration, has-flash-retranscription]
+
+  - id: q-doute
+    type: qru
+    tracks: [all]
+    stem: "Un infirmier fictif lit une prescription dont la dose lui paraît dix fois supérieure à la dose habituelle. Le prescripteur est joignable. Que fait-il d'abord ?"
+    options:
+      - { text: "Il demande l'avis d'un collègue infirmier, puis administre la dose prescrite" }
+      - { text: "Il administre la dose habituelle à la place, et le note dans le dossier" }
+      - { text: "Il n'administre rien et attend la visite médicale du lendemain" }
+      - { text: "Il vérifie la prescription auprès de son auteur", correct: true }
+    explanation: "Devant un doute, le code de déontologie fait d'abord vérifier la prescription auprès de celui qui l'a écrite ; un autre membre de sa profession n'est sollicité que s'il est impossible de le joindre. Le guide de la HAS va dans le même sens : une dose qui s'écarte de la posologie habituelle conduit à interroger le prescripteur ou le pharmacien."
+    sources: [deonto-ide, has-administration]
+
+  - id: q-doute-impossible
+    type: qru
+    tracks: [infirmier]
+    stem: "Une infirmière fictive doute d'une prescription. Ni le prescripteur ni aucun autre médecin ne peut être joint, et le risque pour le patient est manifeste et imminent. Que prévoit le code de déontologie des infirmiers ?"
+    options:
+      - { text: "Elle adopte l'attitude qui préserve au mieux la santé du patient", correct: true }
+      - { text: "Elle applique la prescription telle qu'elle est écrite, qui s'impose à elle" }
+      - { text: "Elle laisse le patient ou sa famille décider de la conduite à tenir" }
+      - { text: "Elle remplace le médicament par un autre qu'elle juge plus adapté" }
+    explanation: "Quand la vérification est impossible et que le danger pour le patient est manifeste et imminent, le code s'en remet aux compétences propres de l'infirmier : il choisit la conduite qui protège le mieux la santé du patient, sans lui faire courir de risque injustifié. Le code ne dit pas quelle est cette conduite : elle dépend de la situation."
+    sources: [deonto-ide]
+
+  - id: q-verbale
+    type: qrm
+    tracks: [all]
+    stem: "Quels éléments encadrent la prescription verbale dans le guide de la HAS ?"
+    options:
+      - { text: "Elle reste une situation exceptionnelle, celle de l'urgence", correct: true }
+      - { text: "Elle est répétée mot à mot au médecin", correct: true }
+      - { text: "Elle comprend le nom, la dose et la voie d'administration", correct: true }
+      - { text: "Elle est écrite et contresignée par le médecin le plus tôt possible", correct: true }
+      - { text: "Elle dispense de tout enregistrement" }
+    explanation: "Les quatre premières propositions sont dans le guide : l'exception, réservée à l'urgence ; la répétition au médecin, mot pour mot ; les trois mentions (nom du médicament, dose, voie) ; la mise par écrit et la contresignature par le médecin, dès que possible. Rien n'y dispense d'enregistrer l'administration."
+    sources: [has-administration]
+
+  - id: q-verbale-ou-protocole
+    type: qru
+    tracks: [infirmier, medecine]
+    stem: "Une nuit, dans un service fictif, une infirmière reconnaît une situation d'urgence. Le médecin est absent. Sur quoi peut-elle s'appuyer pour administrer un médicament, d'après les textes de la leçon ?"
+    options:
+      - { text: "Une prescription verbale, que lui dicte une collègue infirmière plus ancienne" }
+      - { text: "La prescription écrite la veille pour un autre patient dans la même situation" }
+      - { text: "Son rôle propre, qui la laisse libre de choisir le médicament et la dose" }
+      - { text: "Un protocole de soins d'urgence écrit, daté et signé à l'avance", correct: true }
+    explanation: "En l'absence du médecin, l'infirmier qui reconnaît une situation d'urgence met en œuvre les protocoles de soins d'urgence écrits, datés et signés à l'avance par le médecin responsable. La prescription verbale, elle, vient d'un médecin : elle lui est répétée mot à mot, puis il l'écrit et la contresigne."
+    sources: [has-administration, deonto-ide]
+
+  - id: q-protocole
+    type: qru
+    tracks: [infirmier, medecine]
+    stem: "Une nuit, dans un service fictif, une infirmière a appliqué un protocole de soins d'urgence en l'absence du médecin. Que doit-elle faire ensuite, d'après son code de déontologie ?"
+    options:
+      - { text: "Faire contresigner le protocole par le médecin dans les vingt-quatre heures" }
+      - { text: "Remettre au médecin un compte rendu écrit, daté et signé", correct: true }
+      - { text: "Transmettre oralement à l'équipe suivante, sans autre écrit que le protocole" }
+      - { text: "Demander au pharmacien de valider après coup les médicaments utilisés" }
+    explanation: "Le code de déontologie prévoit un compte rendu : après avoir appliqué le protocole, l'infirmière l'écrit, le date, le signe et le remet au médecin ; il est joint au dossier du patient. Le protocole, lui, a été écrit, daté et signé à l'avance par le médecin responsable."
+    sources: [deonto-ide, has-administration]
+
+  - id: q-cinq-etapes
+    type: qru
+    tracks: [all]
+    stem: "Dans le découpage de la HAS, quelle étape vient juste après l'administration proprement dite ?"
+    options:
+      - { text: "Le contrôle préalable" }
+      - { text: "La surveillance" }
+      - { text: "L'enregistrement", correct: true }
+      - { text: "La préparation extemporanée" }
+    explanation: "Les cinq sous-processus sont, dans l'ordre : la préparation extemporanée, le contrôle préalable, l'administration proprement dite, l'enregistrement, la surveillance."
+    sources: [has-administration]
+
+  - id: q-classer-etape
+    type: qru
+    tracks: [all]
+    stem: "En salle de soins, sa préparation terminée, une infirmière fictive compare l'étiquette de la seringue à la prescription, relit son calcul et regarde si la solution est limpide. À quelle étape de l'administration ces gestes appartiennent-ils ?"
+    options:
+      - { text: "Le contrôle préalable", correct: true }
+      - { text: "La préparation extemporanée" }
+      - { text: "L'administration proprement dite" }
+      - { text: "La surveillance" }
+    explanation: "Le contrôle préalable se fait en salle de soins, une fois la préparation terminée : concordance entre le médicament préparé, le patient et la prescription, calcul de dose, étiquetage, aspect. L'identité est vérifiée de nouveau auprès du patient, au moment d'administrer."
+    sources: [has-administration]
+
+  - id: q-identite
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif, conscient et orienté, doit recevoir un médicament. Comment le guide de la HAS demande-t-il de vérifier son identité ?"
+    options:
+      - { text: "En lui demandant « Vous êtes bien M. Durand ? », puis en vérifiant le numéro du lit" }
+      - { text: "En lisant son nom sur la porte de la chambre et sur l'étiquette du pilulier" }
+      - { text: "En lui demandant de dire son nom, son prénom et sa date de naissance", correct: true }
+      - { text: "En se fiant à son visage, s'il est hospitalisé depuis plusieurs jours déjà" }
+    explanation: "L'identité se vérifie à chaque administration, avec deux identifiants. Quand le patient est en état de le faire, c'est lui qui se présente : nom, prénom, date de naissance. Dans les autres réponses, ce n'est pas le patient qui dit son identité."
+    sources: [has-administration]
+
+  - id: q-trois-lectures
+    type: qru
+    tracks: [infirmier]
+    stem: "Une infirmière fictive a lu l'étiquette en prenant l'ampoule dans l'armoire, puis en préparant la seringue. Quelle lecture le guide de la HAS prévoit-il encore ?"
+    options:
+      - { text: "Aucune : deux lectures suffisent si elle n'a pas été interrompue" }
+      - { text: "Une lecture juste avant de donner le médicament au patient", correct: true }
+      - { text: "Une lecture après l'administration, au moment d'enregistrer" }
+      - { text: "Une lecture par une collègue, pendant qu'elle administre" }
+    explanation: "Le guide prévoit trois lectures de l'étiquette. Les deux premières sont faites ici : en sortant le médicament du stock du service, puis en le préparant. Il reste la troisième, dans la chambre, au dernier moment avant de le donner."
+    sources: [has-administration]
+
+  - id: q-interruption
+    type: qru
+    tracks: [infirmier]
+    stem: "Une infirmière fictive prépare une seringue. Elle est appelée dans une chambre et revient dix minutes plus tard. Que dit le guide de la HAS ?"
+    options:
+      - { text: "Elle reprend où elle s'était arrêtée, après avoir relu l'étiquette" }
+      - { text: "Elle recommence la préparation", correct: true }
+      - { text: "Elle demande à une collègue de terminer la préparation à sa place" }
+      - { text: "Elle termine, puis fait vérifier la seringue par une collègue" }
+    explanation: "Le guide demande d'éviter toute interruption de l'infirmier qui prépare. Après une interruption, la préparation doit impérativement être recommencée."
+    sources: [has-administration]
+
+  - id: q-etiquette
+    type: qru
+    tracks: [infirmier]
+    stem: "Sur un plan de travail, un infirmier fictif trouve une seringue remplie, sans étiquette. Que prévoit le guide de la HAS ?"
+    options:
+      - { text: "L'étiqueter d'après l'ampoule vide posée à côté" }
+      - { text: "Demander qui l'a préparée, puis l'utiliser" }
+      - { text: "La jeter", correct: true }
+      - { text: "La garder de côté jusqu'à la relève" }
+    explanation: "Le guide demande de jeter un médicament qui n'a pas d'étiquette. Toute préparation injectable est étiquetée aussitôt : identité du patient (nom, prénom), médicament (nom, dosage, dilution), heure de préparation."
+    sources: [has-administration]
+
+  - id: q-enregistrement
+    type: qru
+    tracks: [all]
+    stem: "Quand l'administration d'un médicament doit-elle être enregistrée ?"
+    options:
+      - { text: "En fin de poste, pour tous les patients à la fois" }
+      - { text: "En temps réel", correct: true }
+      - { text: "Avant l'administration, pour gagner du temps" }
+      - { text: "Dans l'heure, sur une feuille à part" }
+    explanation: "Le guide demande un enregistrement en temps réel, sur le document qui porte aussi la prescription. On y note ce qui a été donné (médicament, forme, dose, voie), quand (date, heure), et par qui : la personne s'identifie et signe."
+    sources: [has-administration]
+
+  - id: q-non-administration
+    type: qru
+    tracks: [all]
+    stem: "Mme R., patiente fictive, est partie en examen à l'heure de son traitement, qui n'a pas pu être donné. Que doit figurer sur le support d'administration ?"
+    options:
+      - { text: "Rien, puisque rien n'a été donné" }
+      - { text: "L'administration, à l'heure prévue, pour que le plan de soins reste complet" }
+      - { text: "La non-administration et son motif", correct: true }
+      - { text: "Une croix, sans autre précision" }
+    explanation: "Le guide demande de tracer la non-administration et le motif, et d'informer le médecin si besoin. Ce qui n'a pas été fait compte autant que ce qui a été fait."
+    sources: [has-administration]
+
+  - id: q-erreur-rattrapee
+    type: qru
+    tracks: [all]
+    stem: "Avant d'entrer dans une chambre, une infirmière fictive s'aperçoit qu'elle a préparé le médicament d'un autre patient. Elle corrige : le patient ne reçoit rien d'erroné. Que demande le guide de la HAS ?"
+    options:
+      - { text: "Rien : l'erreur n'a pas atteint le patient" }
+      - { text: "D'en parler à la relève, sans trace écrite" }
+      - { text: "De déclarer cette erreur potentielle dans l'établissement", correct: true }
+      - { text: "D'attendre qu'elle se reproduise pour la signaler" }
+    explanation: "Une erreur interceptée avant l'administration est une erreur potentielle. Le guide demande que les erreurs potentielles comme les erreurs avérées soient déclarées dans l'établissement : leur analyse sert à mettre en place des mesures de prévention."
+    sources: [has-administration]
+
+  - id: q-erreur-analyse
+    type: qru
+    tracks: [all]
+    stem: "Comment le guide de la HAS décrit-il l'analyse d'une erreur médicamenteuse ?"
+    options:
+      - { text: "Par le cadre du service, qui établit la part de faute de chacun" }
+      - { text: "Par le professionnel concerné, seul, qui rédige ses explications" }
+      - { text: "Par la pharmacie, et seulement si le patient a subi un dommage" }
+      - { text: "En équipe, sans chercher de coupable", correct: true }
+    explanation: "L'analyse est faite en groupe, par plusieurs disciplines et plusieurs professions. Pour le guide, ne pas culpabiliser les personnes est indispensable à l'objectivité de la recherche des causes : on décrit les faits pour comprendre et agir, sans jugement sur les personnes."
+    sources: [has-administration]
+
+  - id: q-analyse-chaine
+    type: qrm
+    tracks: [infirmier]
+    stem: "Vignette fictive. Une infirmière calcule une dose de médicament X. Appelée au téléphone au milieu du calcul, elle reprend là où elle s'était arrêtée, remplit la seringue et la pose sans étiquette. Une collègue l'injecte au patient sans relire la prescription ; la dose était fausse. Quelles barrières décrites par le guide de la HAS ont manqué ?"
+    options:
+      - { text: "Recommencer la préparation après une interruption", correct: true }
+      - { text: "Étiqueter la préparation aussitôt", correct: true }
+      - { text: "Rapporter l'ampoule vide à la pharmacie" }
+      - { text: "Vérifier la concordance entre la préparation et la prescription avant d'administrer", correct: true }
+      - { text: "Faire signer le patient avant l'injection" }
+    explanation: "Trois barrières ont manqué. La préparation n'a pas été recommencée après l'interruption. La seringue n'a pas été étiquetée aussitôt, alors qu'un médicament sans étiquette doit être jeté. La concordance entre la préparation et la prescription n'a pas été vérifiée, alors que celle qui administrait n'avait pas préparé. Une fois reconnue, l'erreur est signalée."
+    sources: [has-administration]

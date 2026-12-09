@@ -41,8 +41,8 @@ Static site built with Astro 7. Site text is in French; code, comments and docs 
 - A lesson stays `drafted` until Basile sets `author-checked` with his name and date. Never
   set a review status on his behalf.
 - A curriculum entry is written from the official text. Mark what was not read as `U`.
-- Before a lesson's pull request, run the reader panel (students and a professor) and act on
-  it: `docs/reader-panel/README.md`.
+- Before the pull request of a new or substantially changed lesson, run the reader panel
+  (students and a professor) and act on it: `docs/reader-panel/README.md`.
 - Do not copy from pharmacomedicale.org, the Collège textbook, Vidal or the CRAT (cite and
   link only). HAS and public medicines database content needs attribution.
 - Calculators are teaching tools: fictitious cases, visible formula, no dose recommendation.
