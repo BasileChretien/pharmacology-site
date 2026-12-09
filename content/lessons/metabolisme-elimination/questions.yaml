@@ -1,0 +1,209 @@
+# Numbers in the shared questions describe a fictitious drug, unless a drug is named.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-role
+    type: qru
+    tracks: [all]
+    stem: "Quel est le rôle principal des biotransformations ?"
+    options:
+      - { text: "Rendre hydrosoluble une molécule liposoluble, pour permettre son excrétion", correct: true }
+      - { text: "Rendre liposoluble une molécule hydrosoluble, pour qu'elle atteigne les tissus" }
+      - { text: "Augmenter la liaison du médicament aux protéines du plasma" }
+      - { text: "Augmenter la biodisponibilité du médicament" }
+    explanation: "Une molécule liposoluble traverse les membranes, mais n'est pas excrétée par le rein sous forme inchangée. Les biotransformations la rendent hydrosoluble."
+    sources: [cnpm-etapes]
+
+  - id: q-phases
+    type: qrm
+    tracks: [all]
+    stem: "Quelles réactions appartiennent à la phase I du métabolisme ?"
+    options:
+      - { text: "L'oxydation", correct: true }
+      - { text: "L'hydrolyse", correct: true }
+      - { text: "La réduction", correct: true }
+      - { text: "La glucuronoconjugaison" }
+    explanation: "La phase I réunit l'oxydation, la réduction et l'hydrolyse. La glucuronoconjugaison est la principale réaction de phase II."
+    sources: [cnpm-etapes, sp-elimination]
+
+  - id: q-metabolite
+    type: qrm
+    tracks: [all]
+    stem: "Quelles propositions sont exactes à propos des métabolites ?"
+    options:
+      - { text: "Ils sont en général moins actifs que le médicament administré", correct: true }
+      - { text: "Ils peuvent être plus toxiques que le médicament administré", correct: true }
+      - { text: "Ils sont toujours inactifs" }
+      - { text: "Le métabolite d'une prodrogue est actif", correct: true }
+    explanation: "Les biotransformations donnent le plus souvent des molécules moins actives et moins toxiques, mais un métabolite peut être actif ou plus toxique. Une prodrogue est inactive et son métabolite actif."
+    sources: [cnpm-etapes]
+
+  - id: q-cyp3a4
+    type: qru
+    tracks: [all]
+    stem: "Quel cytochrome P450 métabolise plus de la moitié des médicaments ?"
+    options:
+      - { text: "Le CYP3A4", correct: true }
+      - { text: "Le CYP2D6" }
+      - { text: "Le CYP1A2" }
+      - { text: "Le CYP2E1" }
+    explanation: "Le CYP3A4 est le plus impliqué. Viennent ensuite les CYP2D6, 2C9, 1A2 et 2E1."
+    sources: [cnpm-etapes, sp-elimination]
+
+  - id: q-induction-delai
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi l'induction enzymatique s'installe-t-elle lentement ?"
+    options:
+      - { text: "Parce qu'elle passe par l'expression de gènes et la synthèse de nouvelles enzymes", correct: true }
+      - { text: "Parce que l'inducteur doit d'abord saturer les protéines du plasma" }
+      - { text: "Parce qu'elle bloque directement l'enzyme" }
+      - { text: "Parce qu'elle dépend de la filtration glomérulaire" }
+    explanation: "L'inducteur augmente l'expression des gènes des cytochromes : il faut le temps de fabriquer les protéines. L'inhibition, elle, bloque directement l'enzyme et agit vite."
+    sources: [cnpm-etapes]
+
+  - id: q-inhibition-effet
+    type: qru
+    tracks: [all]
+    stem: "Un inhibiteur enzymatique est ajouté au traitement d'un patient. Le médicament déjà pris est actif par lui-même et métabolisé par l'enzyme inhibée. Que faut-il attendre ?"
+    options:
+      - { text: "Une augmentation de ses effets, recherchés comme toxiques, souvent en moins de 24 heures", correct: true }
+      - { text: "Une diminution de ses effets en quelques jours" }
+      - { text: "Une augmentation de ses effets, mais seulement après plusieurs semaines" }
+      - { text: "Aucun changement" }
+    explanation: "L'inhibition ralentit le métabolisme : un médicament actif par lui-même voit ses effets augmenter. Elle est rapide, avec des effets souvent observés en moins de 24 heures."
+    sources: [cnpm-etapes]
+
+  - id: q-inhibition-prodrogue
+    type: qru
+    tracks: [all]
+    stem: "Un inhibiteur enzymatique bloque l'enzyme qui transforme une prodrogue. Que devient l'effet de cette prodrogue ?"
+    options:
+      - { text: "Il diminue", correct: true }
+      - { text: "Il augmente" }
+      - { text: "Il ne change pas" }
+      - { text: "Il apparaît plus vite" }
+    explanation: "Une prodrogue n'agit que par son métabolite. Si l'enzyme est inhibée, il s'en forme moins et l'effet diminue."
+    sources: [cnpm-etapes]
+
+  - id: q-filtration
+    type: qrm
+    tracks: [all]
+    stem: "Quelles propositions décrivent la filtration glomérulaire ?"
+    options:
+      - { text: "Elle est passive", correct: true }
+      - { text: "Elle ne concerne que la forme libre du médicament", correct: true }
+      - { text: "Elle est saturable" }
+      - { text: "Elle laisse passer l'albumine" }
+    explanation: "La filtration glomérulaire est passive et ne laisse pas passer les protéines : seule la forme libre est filtrée. Le caractère saturable est celui de la sécrétion tubulaire."
+    sources: [cnpm-etapes]
+
+  - id: q-secretion
+    type: qru
+    tracks: [all]
+    stem: "Deux médicaments sont éliminés par sécrétion tubulaire grâce au même transporteur. Que peut-il se passer quand ils sont associés ?"
+    options:
+      - { text: "Une compétition, qui retarde l'élimination de l'un d'eux", correct: true }
+      - { text: "Une induction enzymatique" }
+      - { text: "Une filtration glomérulaire plus forte" }
+      - { text: "Rien : la sécrétion tubulaire n'est pas saturable" }
+    explanation: "La sécrétion tubulaire est un transport actif, saturable, où une compétition est possible. Le probénécide retarde ainsi l'élimination de la pénicilline."
+    sources: [cnpm-etapes]
+
+  - id: q-ph
+    type: qru
+    tracks: [all]
+    stem: "Dans quelle urine l'excrétion d'un médicament acide faible est-elle augmentée ?"
+    options:
+      - { text: "Dans une urine alcaline", correct: true }
+      - { text: "Dans une urine acide" }
+      - { text: "Le pH de l'urine ne change rien" }
+    explanation: "Le pH de l'urine change l'ionisation du médicament. Un acide faible est mieux excrété dans une urine alcaline, une base faible dans une urine acide."
+    sources: [sp-elimination]
+
+  - id: q-cycle
+    type: qru
+    tracks: [all]
+    stem: "Après une prise unique, la courbe des concentrations plasmatiques d'un médicament montre un second pic. Quel phénomène peut l'expliquer ?"
+    options:
+      - { text: "Un cycle entéro-hépatique", correct: true }
+      - { text: "Une induction enzymatique" }
+      - { text: "Une sécrétion tubulaire" }
+      - { text: "Une forte liaison aux protéines du plasma" }
+    explanation: "Le médicament excrété dans la bile sous forme conjuguée peut être déconjugué dans l'intestin, puis de nouveau résorbé : les concentrations plasmatiques remontent."
+    sources: [cnpm-etapes]
+
+  - id: q-clairance-totale
+    type: calcul
+    tracks: [all]
+    stem: "Un médicament fictif a une clairance rénale de 4 L/h et une clairance hépatique de 6 L/h. Aucun autre organe ne l'élimine. Quelle est sa clairance totale, en L/h ?"
+    answer: "10"
+    explanation: "La clairance totale est la somme des clairances des organes qui éliminent le médicament : 4 + 6 = 10 L/h."
+    sources: [cnpm-etapes]
+
+  - id: q-isoniazide
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Chez un acétylateur rapide, la demi-vie d'élimination de l'isoniazide est d'environ 1 heure. Quel pourcentage de la concentration plasmatique de départ reste-t-il après 2 heures, une fois l'absorption et la distribution terminées ?"
+    answer: "25"
+    explanation: "La concentration est divisée par deux à chaque demi-vie : 50 % après 1 heure, 25 % après 2 heures. Chez un acétylateur lent (demi-vie d'environ 3 heures), elle n'aurait pas encore diminué de moitié."
+    sources: [cnpm-etapes]
+
+  - id: q-avk
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient reçoit de la warfarine et de la rifampicine. Sa dose de warfarine a été augmentée pour garder l'effet anticoagulant. La rifampicine est arrêtée, la dose de warfarine reste la même. Quel est le risque ?"
+    options:
+      - { text: "Une hémorragie", correct: true }
+      - { text: "Une thrombose, par perte de l'effet anticoagulant" }
+      - { text: "Aucun, l'induction ne cesse jamais" }
+      - { text: "Une toxicité rénale de la rifampicine" }
+    explanation: "La rifampicine induit le CYP2C9, qui métabolise la warfarine. À son arrêt, l'activité de l'enzyme revient à son niveau de base en quelques jours : la dose augmentée devient trop forte."
+    sources: [cnpm-etapes]
+
+  - id: q-ritonavir
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Pourquoi le ritonavir est-il associé à d'autres antiprotéases dans le traitement de l'infection par le VIH ?"
+    options:
+      - { text: "Pour inhiber le CYP3A4 et augmenter leur biodisponibilité", correct: true }
+      - { text: "Pour induire le CYP3A4 et accélérer leur élimination" }
+      - { text: "Pour son propre effet antiviral avant tout" }
+      - { text: "Pour augmenter leur filtration glomérulaire" }
+    explanation: "Le ritonavir est utilisé ici comme inhibiteur du CYP3A4 : c'est une inhibition recherchée, qui augmente la biodisponibilité des médicaments associés."
+    sources: [cnpm-etapes]
+
+  - id: q-miconazole
+    type: qru
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Un patient traité par un antivitamine K a besoin d'un antifongique. Que faut-il savoir du miconazole ?"
+    options:
+      - { text: "L'association est formellement contre-indiquée, à cause du risque d'hémorragie", correct: true }
+      - { text: "Il diminue l'effet de l'antivitamine K" }
+      - { text: "Il n'interagit pas avec les antivitamines K" }
+      - { text: "Il impose seulement d'espacer les prises de deux heures" }
+    explanation: "Le miconazole inhibe le métabolisme des antivitamines K par les cytochromes P450 et augmente beaucoup leur effet anticoagulant. Le risque d'hémorragie est tel que l'association est formellement contre-indiquée."
+    sources: [cnpm-etapes]
+
+  - id: q-infirmier
+    type: qrm
+    tracks: [infirmier]
+    stem: "Un patient atteint d'une cirrhose reçoit un médicament éliminé par le foie. Quelles propositions sont exactes ?"
+    options:
+      - { text: "Le médicament ou ses métabolites peuvent s'accumuler", correct: true }
+      - { text: "La dose ou le rythme des prises peut devoir être modifié", correct: true }
+      - { text: "La surveillance des effets indésirables est essentielle si le médicament reste indispensable", correct: true }
+      - { text: "L'élimination du médicament est accélérée" }
+    explanation: "Une atteinte du foie réduit l'élimination des médicaments qu'il métabolise et expose à une accumulation. Les doses peuvent devoir être réduites ou espacées, et la surveillance renforcée."
+    sources: [cnpm-etapes, sp-elimination]
+
+  - id: q-age
+    type: qru
+    tracks: [infirmier, reeducation]
+    stem: "Pourquoi les patients âgés sont-ils plus sensibles aux effets indésirables des médicaments ?"
+    options:
+      - { text: "Parce que le métabolisme et l'excrétion des médicaments ralentissent avec l'âge", correct: true }
+      - { text: "Parce que leurs enzymes sont toujours induites" }
+      - { text: "Parce que la filtration glomérulaire augmente avec l'âge" }
+      - { text: "Parce qu'ils n'ont plus de cycle entéro-hépatique" }
+    explanation: "La fonction du foie et celle du rein déclinent avec l'âge : les médicaments sont éliminés plus lentement."
+    sources: [sp-elimination, sp-metabolism]
