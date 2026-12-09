@@ -1,0 +1,109 @@
+// The colour tokens of src/styles/global.css must keep WCAG 2.2 AA contrast in both themes,
+// and the two copies of the dark theme (system setting, reader's choice) must stay the same.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const css = readFileSync(join(process.cwd(), 'src', 'styles', 'global.css'), 'utf8');
+
+function tokens(selector: string): Record<string, string> {
+  const start = css.indexOf(selector);
+  if (start < 0) throw new Error(`No block for ${selector}`);
+  const body = css.slice(css.indexOf('{', start) + 1, css.indexOf('}', start));
+  return Object.fromEntries(
+    [...body.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6})\s*;/g)].map((m) => [m[1]!, m[2]!]),
+  );
+}
+
+function luminance(hex: string): number {
+  const channel = (i: number): number => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+}
+
+function contrast(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const light = tokens(':root {');
+const darkSystem = tokens(":root:not([data-theme='light'])");
+const darkChosen = tokens(":root[data-theme='dark']");
+
+/** Text colour on background: at least 4.5:1. */
+const TEXT_PAIRS: [string, string][] = [
+  ['--ink', '--bg'],
+  ['--ink', '--surface'],
+  ['--ink', '--surface-2'],
+  ['--muted', '--bg'],
+  ['--muted', '--surface'],
+  ['--muted', '--surface-2'],
+  ['--accent', '--bg'],
+  ['--accent', '--surface'],
+  ['--accent', '--surface-2'],
+  ['--accent-strong', '--accent-soft'],
+  ['--ink', '--accent-soft'],
+  ['--on-accent', '--accent'],
+  ['--on-accent', '--accent-strong'],
+  ['--warn', '--warn-soft'],
+  ['--ink', '--warn-soft'],
+  ['--bad', '--surface'],
+  ['--bad', '--bad-soft'],
+  ['--ink', '--bad-soft'],
+  ['--info', '--info-soft'],
+  ['--ink', '--info-soft'],
+  ['--bg', '--ink'],
+];
+
+/** Borders of controls, focus ring, state marks: at least 3:1. */
+const UI_PAIRS: [string, string][] = [
+  ['--line-strong', '--bg'],
+  ['--line-strong', '--surface'],
+  ['--focus', '--bg'],
+  ['--focus', '--surface'],
+  ['--focus', '--accent-soft'],
+  ['--warn-line', '--bg'],
+  ['--warn-line', '--surface'],
+  ['--accent', '--accent-soft'],
+  ['--bad', '--bad-soft'],
+  ['--info', '--surface'],
+];
+
+describe.each([
+  ['light', light],
+  ['dark', darkChosen],
+])('%s theme', (_name, theme) => {
+  it.each(TEXT_PAIRS)('%s on %s reads at 4.5:1 or more', (fg, bg) => {
+    expect(contrast(theme[fg]!, theme[bg]!)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(UI_PAIRS)('%s against %s shows at 3:1 or more', (fg, bg) => {
+    expect(contrast(theme[fg]!, theme[bg]!)).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('dark theme', () => {
+  it('is the same whether the system or the reader asks for it', () => {
+    expect(darkSystem).toEqual(darkChosen);
+    expect(Object.keys(darkChosen).length).toBeGreaterThan(15);
+  });
+});
+
+describe('motion', () => {
+  it('runs no animation outside the reduced-motion guard', () => {
+    const guard = css.indexOf('@media (prefers-reduced-motion: no-preference)');
+    const before = css.slice(0, guard);
+    expect(guard).toBeGreaterThan(0);
+    expect(before).not.toMatch(/^\s*(animation|transition)[\w-]*:/m);
+    expect(css).not.toMatch(/infinite/);
+  });
+});
+
+describe('hidden attribute', () => {
+  it('wins over any display the stylesheet gives an element', () => {
+    // Buttons are inline-flex: without this rule a hidden button would show.
+    expect(css).toMatch(/\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}/);
+  });
+});

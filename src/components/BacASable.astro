@@ -2,6 +2,7 @@
 // Concentration-time sandbox for a fictitious drug: predict, then manipulate, then explain.
 // The sliders stay locked until the reader has committed to a prediction.
 // In MDX: <BacASable question="..." options={['a', 'b', 'c']} correct={1} explication="..." />
+import Mascotte from './Mascotte.astro';
 import { TARGET_ZONE } from '../lib/sandbox';
 
 interface Props {
@@ -103,6 +104,7 @@ const uid = `bac-${Math.random().toString(36).slice(2, 8)}`;
 
     <button type="button" class="reveal">J'ai essayé : voir l'explication</button>
     <div class="feedback" aria-live="polite" hidden>
+      <Mascotte nom="comprime" class="bravo" />
       <p class="verdict"></p>
       <p>{explication}</p>
     </div>

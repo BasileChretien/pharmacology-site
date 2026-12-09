@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import textFont from '../assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import displayFont from '../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2?url';
 import { SITE_NAME, SITE_TAGLINE } from '../config';
 import { draftsVisible } from '../lib/lessons';
 
@@ -13,6 +15,13 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
 const base = import.meta.env.BASE_URL;
 // A build that shows drafts is for reviewers: it must not be indexed.
 const preview = draftsVisible() && !import.meta.env.DEV;
+const sections = [
+  { path: 'etudiants/', label: 'Par filière' },
+  { path: 'lecons/', label: 'Leçons' },
+  { path: 'revision/', label: 'Révision' },
+  { path: 'enseignants/', label: 'Enseignants' },
+];
+const isCurrent = (path: string) => Astro.url.pathname.startsWith(`${base}${path}`);
 ---
 
 <!doctype html>
@@ -21,37 +30,99 @@ const preview = draftsVisible() && !import.meta.env.DEV;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
     {preview && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
     <title>{fullTitle}</title>
+    <script is:inline>
+      // Before the first paint, so a chosen theme never flashes the other one.
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch {
+        // Storage is blocked: the system setting decides.
+      }
+    </script>
   </head>
   <body>
-    {
-      preview && (
-        <p class="apercu" role="note">
-          Version de relecture : ce site contient des brouillons non relus. Ne pas utiliser pour
-          réviser ni pour le soin.
-        </p>
-      )
-    }
+    <a class="skip" href="#contenu">Aller au contenu</a>
     <header class="site">
+      {
+        preview && (
+          <p class="apercu" role="note">
+            Version de relecture : ce site contient des brouillons non relus. Ne pas utiliser pour
+            réviser ni pour le soin.
+          </p>
+        )
+      }
       <div class="wrap">
-        <a class="name" href={base}>{SITE_NAME}</a>
+        <a class="name" href={base}>
+          <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="var(--accent)"></rect>
+            <g transform="rotate(-40 16 16)">
+              <path d="M16 10.5h6.5a5.5 5.5 0 0 1 0 11H16z" fill="var(--m-corail)"></path>
+              <path d="M16 10.5H9.5a5.5 5.5 0 0 0 0 11H16z" fill="var(--m-creme)"></path>
+            </g>
+          </svg>
+          {SITE_NAME}
+        </a>
         <nav aria-label="Navigation principale">
-          <a href={`${base}etudiants/`}>Par filière</a>
-          <a href={`${base}lecons/`}>Leçons</a>
-          <a href={`${base}revision/`}>Révision</a>
-          <a href={`${base}enseignants/`}>Enseignants</a>
+          <ul>
+            {
+              sections.map(({ path, label }) => (
+                <li>
+                  <a href={`${base}${path}`} aria-current={isCurrent(path) ? 'page' : undefined}>
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
         </nav>
+        <button type="button" class="theme" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"
+            ></path>
+          </svg>
+          <span class="libelle">Thème sombre</span>
+        </button>
       </div>
     </header>
-    <main class="wrap">
+    <main class="wrap" id="contenu" tabindex="-1">
       <slot />
     </main>
     <footer class="site">
       <div class="wrap">
-        Site en construction. Contenu pédagogique, sans valeur de recommandation pour le soin.
+        <p>
+          Site en construction. Contenu pédagogique, sans valeur de recommandation pour le soin.
+        </p>
       </div>
     </footer>
+    <script>
+      // The theme button: pressed means dark. Without a saved choice the system setting applies.
+      const button = document.querySelector<HTMLButtonElement>('button.theme');
+      if (button) {
+        const root = document.documentElement;
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        const isDark = (): boolean =>
+          root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
+        const show = (): void => button.setAttribute('aria-pressed', String(isDark()));
+        button.hidden = false;
+        show();
+        systemDark.addEventListener('change', show);
+        button.addEventListener('click', () => {
+          const next = isDark() ? 'light' : 'dark';
+          root.dataset.theme = next;
+          show();
+          try {
+            localStorage.setItem('theme', next);
+          } catch {
+            // Storage is blocked: the choice holds for this page only.
+          }
+        });
+      }
+    </script>
   </body>
 </html>

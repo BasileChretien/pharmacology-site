@@ -48,7 +48,8 @@ const evidence = [
     lessons.length === 0 ? (
       <p>Aucune leçon n'est encore publiée. Les premières sont en cours de relecture.</p>
     ) : (
-      <table>
+      <div class="table-scroll" role="group" tabindex="0" aria-label="Leçons disponibles et fichiers à télécharger">
+      <table class="programme">
         <thead>
           <tr>
             <th scope="col">Leçon</th>
@@ -86,6 +87,7 @@ const evidence = [
           ))}
         </tbody>
       </table>
+      </div>
     )
   }
 

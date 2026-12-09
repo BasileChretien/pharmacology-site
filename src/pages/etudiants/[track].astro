@@ -19,7 +19,7 @@ const covering = (id: string) => lessons.filter((l) => l.entry.data.curriculum.i
 ---
 
 <Base title={track.label}>
-  <p class="meta"><a href={`${base}etudiants/`}>Par filière</a></p>
+  <nav class="fil" aria-label="Fil d'Ariane"><a href={`${base}etudiants/`}>Par filière</a></nav>
   <h1>{track.label}</h1>
   <p class="lede">Programme officiel et leçons disponibles.</p>
 
@@ -40,7 +40,8 @@ const covering = (id: string) => lessons.filter((l) => l.entry.data.curriculum.i
           </p>
           {fw.cohorts && <p class="meta">Promotions concernées : {fw.cohorts}</p>}
           {entries.length > 0 && (
-            <table>
+            <div class="table-scroll" role="group" tabindex="0" aria-label={`Programme : ${fw.label}`}>
+            <table class="programme">
               <thead>
                 <tr>
                   <th scope="col">Code</th>
@@ -70,6 +71,7 @@ const covering = (id: string) => lessons.filter((l) => l.entry.data.curriculum.i
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </section>
       );

@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx';
 import { defineConfig } from 'astro/config';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
+import rehypeTableScroll from './src/lib/rehype-table-scroll.mjs';
 
 // On GitHub Pages the site lives under /<repository>/: the deployment sets SITE_BASE
 // and SITE_URL. Locally both are unset and the site is served from "/".
@@ -17,7 +18,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
-      rehypePlugins: [rehypeKatex],
+      rehypePlugins: [rehypeKatex, rehypeTableScroll],
     }),
   },
 });

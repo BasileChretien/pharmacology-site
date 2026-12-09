@@ -34,6 +34,15 @@ features:
     files: [src/components/TrackPicker.astro]
     limits: "Works in the browser only; no automated test yet."
 
+  - id: reading-comfort
+    says: "Pages are made for long reading and for readers who are blind or have low vision: a legible typeface, light and dark themes, a table of contents in each lesson, full keyboard use, and decorative mascots that never carry information."
+    stage: Apprendre
+    status: partial
+    routes: ["/404/"]
+    files: [src/styles/global.css, src/layouts/Base.astro, src/components/Mascotte.astro, src/lib/rehype-table-scroll.mjs]
+    tests: [tests/design.test.ts, tests/rehype-table-scroll.test.ts]
+    limits: "The automated tests cover colour contrast, the two dark-theme copies, the reduced-motion guard and the table wrapper. Pages were checked with axe and by keyboard, not with a real screen reader. No full RGAA audit."
+
   - id: publish-gate
     says: "A lesson is published only after a named person has checked it and every card and question cites a source."
     stage: Publier
