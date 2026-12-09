@@ -1,0 +1,54 @@
+# Friends and duels: setting up the database
+
+The page `/defis/` needs a Supabase project. Without one the site builds and the page says
+that duels are not open yet. Everything below is done once, by the owner of the project.
+
+## 1. Create the project
+
+- On supabase.com, create a project in the region **West EU (Paris)**.
+- Free plan limits to know: the project is paused after a week of low activity (a warning
+  e-mail comes first), and the built-in e-mail sender is for testing only (a few messages
+  an hour). Before students use the page, set a custom SMTP provider under
+  Authentication > Emails.
+
+## 2. Create the tables
+
+Run the files of `supabase/migrations/` in order, in the SQL editor of the project (or with
+`npx supabase db push` once the CLI is linked to the project). When a later change adds a
+file there, run the new file the same way: the site does not do it. They create four tables
+(`profiles`, `friend_codes`, `friendships`, `duels`), their row-level security, and four
+functions (`add_friend`, `answer_duel`, `delete_account`, `are_friends`).
+
+## 3. Sign-in by e-mail
+
+Under Authentication:
+
+- URL Configuration: set **Site URL** to the address of the site, and add to **Redirect
+  URLs** the address of the duels page, for example
+  `https://<account>.github.io/<repository>/defis/` and `http://localhost:4321/defis/`.
+- Emails > Magic Link template: keep the link, and add the code so that a student can type
+  it instead, for example `Votre code : {{ .Token }}`.
+- Keep "Confirm email" on. No password is ever asked.
+
+## 4. Give the site its two public values
+
+- Locally: copy `.env.example` to `.env` and fill in the project URL and the publishable
+  (or "anon") key.
+- On GitHub: Settings > Secrets and variables > Actions > Variables, add
+  `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_KEY`.
+
+Both values are public by design: the row-level security decides what a visitor can do.
+The `service_role` (or "secret") key must never be put in the site or in the repository.
+
+## What is stored
+
+An e-mail address (for sign-in only), a pseudonym as two numbers, a friend code, the pairs
+of friends, and for each duel: the lesson, the track, the ids of the questions and one
+right-or-wrong mark per question and per player. No free text. `delete_account` removes
+all of it for the student who calls it.
+
+## Still to decide before students use it
+
+- The privacy notice of the site (controller, legal basis, retention, contact).
+- A data processing agreement with Supabase, and the custom SMTP provider.
+- How long a duel and an unused account are kept.

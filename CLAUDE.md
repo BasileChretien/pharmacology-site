@@ -25,6 +25,9 @@ Static site built with Astro 7. Site text is in French; code, comments and docs 
   `lessons.ts` (what pages see), `pk.ts` (curve model), `srs.ts` and `queue.ts` (review
   scheduling and queue rules), `progress-store.ts` (progress in the browser). Files named
   `*-dom.ts` wire a page and run in the browser only.
+- `supabase/migrations/`: the friends and duels database (page `/defis/`); its access rules
+  are tested in `tests/social-sql.test.ts`. Setup: `docs/supabase-setup.md`. In development,
+  `/defis/?demo` runs the page on a pretend server.
 - `sources/`: official texts as PDF, with text extracts in `sources/text/`.
 - `docs/PLAN.md`: goals, build order, open points. Read it before planning new work.
 - `docs/features.yaml`: the feature map; `npm run features` draws its picture.

@@ -1,0 +1,474 @@
+// Runs the duels page in the browser: sign-in, pseudonym, friends, and the list of duels.
+// The questions of a duel are shown by duel-play-dom.ts.
+import { DUEL_SIZE, compare, draw, inviteMessage, pendingLabel, eligible, outcomeMessage, resolve, scoreLine, type DuelLesson } from './duel';
+import { el, playDuel, recap, scoreboard, type Players } from './duel-play-dom';
+import type { Question } from './schemas';
+import {
+  SocialError,
+  formatCode,
+  isEmail,
+  normaliseCode,
+  pseudonym,
+  randomPseudonym,
+  sortDuels,
+  type Duel,
+  type Profile,
+  type PseudonymParts,
+  type SocialApi,
+  type SocialErrorKind,
+} from './social';
+import { connect } from './social-supabase';
+
+const FORMER_FRIEND = 'Un ancien ami';
+const ERRORS: Record<SocialErrorKind, string> = {
+  code_unknown: 'Ce code ne correspond à aucun compte. Vérifiez-le avec votre ami.',
+  code_own: "C'est votre propre code : donnez-le à un ami, et saisissez ici le sien.",
+  duel_not_open: 'Ce duel a déjà été joué.',
+  bad_login_code: 'Ce code de connexion est faux ou a expiré. Demandez-en un nouveau.',
+  too_many_requests: 'Trop de demandes en peu de temps. Réessayez dans quelques minutes.',
+  network: "Le serveur n'a pas répondu. Vérifiez votre connexion, puis réessayez.",
+};
+/** How often the list of duels is read again while the student looks at it. */
+const RELOAD_EVERY_MS = 60_000;
+const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
+
+function readLessons(root: ParentNode): DuelLesson[] {
+  const data: unknown = JSON.parse(root.querySelector('#defis-lecons')?.textContent ?? '[]');
+  return Array.isArray(data) ? (data as DuelLesson[]) : [];
+}
+
+function download(name: string, text: string): void {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  link.download = name;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+class DefisPage {
+  private readonly lessons: DuelLesson[];
+  private me: { id: string; email: string } | null = null;
+  private profile: Profile | null = null;
+  private friends = new Map<string, Profile>();
+  private duels: Duel[] = [];
+  private proposed: PseudonymParts = randomPseudonym(Math.random);
+  private opponent: string | null = null;
+  private view = 'chargement';
+
+  constructor(
+    private readonly root: HTMLElement,
+    private readonly client: SocialApi,
+  ) {
+    this.lessons = readLessons(root);
+  }
+
+  private find<T extends HTMLElement = HTMLElement>(selector: string): T {
+    const found = this.root.querySelector<T>(selector);
+    if (!found) throw new Error(`Missing element: ${selector}`);
+    return found;
+  }
+
+  private say(message: string): void {
+    this.find('.etat').textContent = message;
+  }
+
+  /** Shows one view and moves the focus to its title, so that a screen reader announces it. */
+  private show(view: string): void {
+    this.view = view;
+    this.say('');
+    for (const section of this.root.querySelectorAll<HTMLElement>('[data-vue]')) {
+      section.hidden = section.dataset.vue !== view;
+    }
+    this.root.querySelector<HTMLElement>(`[data-vue="${view}"] h2`)?.focus();
+  }
+
+  /** Runs a call to the server; a failure becomes a sentence instead of a broken page. */
+  private async attempt(work: () => Promise<void>): Promise<void> {
+    try {
+      this.say('');
+      await work();
+    } catch (error: unknown) {
+      this.say(ERRORS[error instanceof SocialError ? error.kind : 'network']);
+    }
+  }
+
+  private nameOf(id: string): string {
+    const friend = this.friends.get(id);
+    return friend ? pseudonym(friend) : FORMER_FRIEND;
+  }
+
+  private lessonOf(slug: string): DuelLesson {
+    return (
+      this.lessons.find((lesson) => lesson.slug === slug) ?? {
+        slug,
+        title: 'Leçon retirée',
+        drafted: false,
+        questions: [],
+        sources: [],
+      }
+    );
+  }
+
+  /** Decides which view the student should see, from what the server knows. */
+  async refresh(): Promise<void> {
+    await this.attempt(async () => {
+      this.me = await this.client.currentUser();
+      if (!this.me) return this.show('connexion');
+      this.profile = await this.client.myProfile(this.me.id);
+      if (!this.profile) return this.showPseudonym();
+      const [code, friends, duels] = await Promise.all([
+        this.client.myCode(),
+        this.client.friends(this.me.id),
+        this.client.duels(),
+      ]);
+      this.friends = new Map(friends.map((friend) => [friend.id, friend]));
+      this.duels = duels;
+      this.find('.moi').textContent = pseudonym(this.profile);
+      this.find('.mon-code').textContent = code ? formatCode(code) : '';
+      this.renderFriends();
+      this.renderDuels();
+      this.show('accueil');
+    });
+  }
+
+  private showPseudonym(): void {
+    this.find('.pseudo').textContent = pseudonym(this.proposed);
+    this.show('pseudonyme');
+  }
+
+  private renderFriends(): void {
+    const friends = [...this.friends.values()];
+    this.find('.aucun-ami').hidden = friends.length > 0;
+    this.find('.amis').replaceChildren(
+      ...friends.map((friend) => {
+        const name = pseudonym(friend);
+        const challenge = el('button', { type: 'button', class: 'voir', text: 'Défier' });
+        challenge.setAttribute('aria-label', `Défier ${name}`);
+        challenge.addEventListener('click', () => this.showNewDuel(friend.id));
+        const remove = el('button', { type: 'button', text: 'Retirer' });
+        remove.setAttribute('aria-label', `Retirer ${name} de mes amis`);
+        remove.addEventListener('click', () => void this.removeFriend(friend.id, name));
+        return el('li', {}, [el('span', { class: 'nom', text: name }), el('span', { class: 'choices' }, [challenge, remove])]);
+      }),
+    );
+  }
+
+  private duelLine(duel: Duel): HTMLElement {
+    const mineToPlay = duel.opponent === this.me?.id && duel.opponentResults === null;
+    const other = this.nameOf(duel.challenger === this.me?.id ? duel.opponent : duel.challenger);
+    const sentAndOpen = duel.challenger === this.me?.id && duel.opponentResults === null;
+    const who = sentAndOpen ? `En attente de ${other}` : other;
+    const label = `${who} · ${this.lessonOf(duel.lesson).title} · ${date.format(new Date(duel.createdAt))}`;
+    const open = el('button', { type: 'button', text: mineToPlay ? 'Jouer' : 'Voir' });
+    if (mineToPlay) open.classList.add('voir');
+    open.setAttribute('aria-label', `${mineToPlay ? 'Jouer le duel' : 'Voir le duel'} : ${label}`);
+    open.addEventListener('click', () => (mineToPlay ? this.playReceived(duel) : this.showResult(duel)));
+    return el('li', {}, [el('span', { class: 'nom', text: label }), open]);
+  }
+
+  private renderDuels(): void {
+    const sorted = sortDuels(this.duels, this.me?.id ?? '');
+    for (const list of ['toPlay', 'waiting', 'finished'] as const) {
+      const lines = sorted[list].map((duel) => this.duelLine(duel));
+      const empty = el('li', { class: 'meta', text: 'Aucun pour le moment.' });
+      this.find(`[data-liste="${list}"]`).replaceChildren(...(lines.length > 0 ? lines : [empty]));
+    }
+    // A received duel is announced at the top of the page: the site sends no notification.
+    const banner = pendingLabel(sorted.toPlay.map((duel) => this.nameOf(duel.challenger)));
+    this.find('.invitation').hidden = banner === '';
+    if (this.find('.a-jouer').textContent !== banner) this.find('.a-jouer').textContent = banner;
+    const first = sorted.toPlay[0];
+    this.find<HTMLButtonElement>('.jouer-premier').onclick = first ? () => this.playReceived(first) : null;
+  }
+
+  /** Reads the duels again while the list is on screen, so that a new duel or an answer shows up. */
+  private async reloadDuels(): Promise<void> {
+    if (this.view !== 'accueil' || document.visibilityState !== 'visible' || !this.me) return;
+    try {
+      this.duels = await this.client.duels();
+      this.renderDuels();
+    } catch {
+      // A missed reload is not worth a message: the next one will do.
+    }
+  }
+
+  private tellFriend(lessonTitle: string): void {
+    const text = inviteMessage(lessonTitle, `${location.origin}${location.pathname}`);
+    const copy = (): Promise<void> =>
+      navigator.clipboard
+        .writeText(text)
+        .then(() => this.say('Message copié : collez-le dans la messagerie de votre choix.'))
+        .catch(() => this.say(`La copie a échoué. Message à envoyer : ${text}`));
+    // The phone's own share sheet when there is one; the student chooses the app and the person.
+    if (typeof navigator.share === 'function') void navigator.share({ text }).catch(() => undefined);
+    else void copy();
+  }
+
+  private async removeFriend(friend: string, name: string): Promise<void> {
+    if (!this.me || !window.confirm(`Retirer ${name} de vos amis ?`)) return;
+    const me = this.me.id;
+    await this.attempt(async () => {
+      await this.client.removeFriend(me, friend);
+      await this.refresh();
+      this.say(`${name} ne fait plus partie de vos amis.`);
+    });
+  }
+
+  private eligibleCount(): number {
+    const lesson = this.lessonOf(this.find<HTMLSelectElement>('#lecon').value);
+    const track = document.querySelector<HTMLSelectElement>('#filiere')?.value ?? '';
+    return lesson.questions.filter((question) => eligible(question, track)).length;
+  }
+
+  private showSize(): void {
+    const count = Math.min(this.eligibleCount(), DUEL_SIZE);
+    const track = document.querySelector<HTMLSelectElement>('#filiere')?.value ?? '';
+    const scope = track === '' ? 'du tronc commun' : 'pour cette filière';
+    this.find('.taille').textContent =
+      count === 0
+        ? `Cette leçon n'a pas de question ${scope}. Choisissez une autre leçon.`
+        : `Ce duel aura ${count} question${count > 1 ? 's' : ''} ${scope}.`;
+    this.find<HTMLButtonElement>('.lancer button[type="submit"]').disabled = count === 0;
+  }
+
+  private showNewDuel(friend: string, lesson?: string): void {
+    this.opponent = friend;
+    this.find('.adversaire').textContent = this.nameOf(friend);
+    if (lesson && this.lessons.some((known) => known.slug === lesson)) {
+      this.find<HTMLSelectElement>('#lecon').value = lesson;
+    }
+    this.showSize();
+    this.find('.ordre').textContent =
+      `Vous jouez en premier. ${this.nameOf(friend)} jouera ensuite les mêmes questions, à son rythme : ` +
+      "le défi l'attendra sur cette page. Le site n'envoie pas de notification.";
+    this.show('nouveau');
+  }
+
+  private showGame(
+    title: string,
+    lesson: DuelLesson,
+    questions: Question[],
+    players: Players,
+    done: (results: boolean[]) => void,
+  ): void {
+    this.find('.titre-jeu').textContent = title;
+    this.find('[data-vue="jeu"] .brouillon').hidden = !lesson.drafted;
+    this.show('jeu');
+    playDuel(this.find('.questions-du-duel'), questions, lesson, players, done);
+  }
+
+  private startNewDuel(): void {
+    const opponent = this.opponent;
+    const lesson = this.lessonOf(this.find<HTMLSelectElement>('#lecon').value);
+    const track = document.querySelector<HTMLSelectElement>('#filiere')?.value ?? '';
+    const questionIds = draw(lesson.questions, track, Math.random);
+    const questions = resolve(questionIds, lesson.questions).filter((q): q is Question => q !== null);
+    if (!this.me || !opponent || questions.length === 0) return;
+    const me = this.me.id;
+    const players = { friend: this.nameOf(opponent), theirs: null };
+    this.showGame(`Duel contre ${players.friend} : ${lesson.title}`, lesson, questions, players, (results) => {
+      void this.attempt(async () => {
+        await this.client.sendDuel(me, { opponent, lesson: lesson.slug, track, questionIds, results });
+        this.duels = await this.client.duels();
+        this.renderDuels();
+        const sent = this.duels.find((duel) => duel.challenger === me && duel.opponent === opponent);
+        if (sent) this.showResult(sent);
+      });
+    });
+  }
+
+  private playReceived(duel: Duel): void {
+    const lesson = this.lessonOf(duel.lesson);
+    const questions = resolve(duel.questionIds, lesson.questions);
+    if (questions.some((question) => question === null)) {
+      this.say('La leçon a changé depuis ce défi : il ne peut plus être joué. Proposez une revanche à votre ami.');
+      return;
+    }
+    const players = { friend: this.nameOf(duel.challenger), theirs: duel.challengerResults };
+    const title = `Défi de ${players.friend} : ${lesson.title}`;
+    this.showGame(title, lesson, questions as Question[], players, (results) => {
+      void this.attempt(async () => {
+        await this.client.answerDuel(duel.id, results);
+        this.duels = await this.client.duels();
+        this.renderDuels();
+        this.showResult(this.duels.find((other) => other.id === duel.id) ?? duel);
+      });
+    });
+  }
+
+  private showResult(duel: Duel): void {
+    const challenger = duel.challenger === this.me?.id;
+    const friendId = challenger ? duel.opponent : duel.challenger;
+    const friend = this.nameOf(friendId);
+    const lesson = this.lessonOf(duel.lesson);
+    const mine = challenger ? duel.challengerResults : (duel.opponentResults ?? []);
+    const theirs = challenger ? duel.opponentResults : duel.challengerResults;
+    const result = compare(mine, theirs);
+
+    this.find('.titre-resultat').textContent = `Duel avec ${friend} : ${lesson.title}`;
+    for (const mascot of this.root.querySelectorAll<HTMLElement>('[data-issue]')) {
+      mascot.hidden = mascot.dataset.issue !== result.outcome;
+    }
+    this.find('.message').textContent = outcomeMessage(result.outcome, friend);
+    const theirLine = result.theirs === null ? '' : ` ${friend} : ${scoreLine(result.theirs, result.total)}.`;
+    this.find('.scores').textContent = `Vous : ${scoreLine(result.mine, result.total)}.${theirLine}`;
+    this.find('[data-vue="resultat"] .brouillon').hidden = !lesson.drafted;
+    this.find('.face-a-face').replaceChildren(scoreboard(mine, { friend, theirs }, result.total));
+    this.find('.detail').replaceChildren(
+      recap(resolve(duel.questionIds, lesson.questions), mine, theirs, friend, lesson),
+    );
+    this.find<HTMLAnchorElement>('.lien-lecon').href = `${this.root.dataset.base ?? '/'}lecons/${lesson.slug}/`;
+    const tell = this.find<HTMLButtonElement>('.prevenir');
+    tell.hidden = !(challenger && result.outcome === 'waiting');
+    tell.onclick = () => this.tellFriend(lesson.title);
+    const rematch = this.find<HTMLButtonElement>('.revanche');
+    rematch.hidden = !this.friends.has(friendId);
+    rematch.onclick = () => this.showNewDuel(friendId, duel.lesson);
+    this.show('resultat');
+  }
+
+  private wireSignIn(): void {
+    const send = this.find<HTMLFormElement>('form.envoi');
+    const confirm = this.find<HTMLFormElement>('form.code');
+    const email = (): string => this.find<HTMLInputElement>('[name="email"]').value;
+    send.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!isEmail(email())) return this.say('Saisissez une adresse e-mail complète, par exemple prenom@exemple.fr.');
+      void this.attempt(async () => {
+        await this.client.sendLoginCode(email(), `${location.origin}${location.pathname}`);
+        this.find('.envoye').textContent =
+          `Un message vient d'être envoyé à ${email().trim()}. Ouvrez le lien qu'il contient, ou saisissez ici le code reçu.`;
+        send.hidden = true;
+        confirm.hidden = false;
+        confirm.querySelector<HTMLInputElement>('input')?.focus();
+      });
+    });
+    confirm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const code = confirm.querySelector<HTMLInputElement>('input')?.value ?? '';
+      void this.attempt(async () => {
+        await this.client.confirmLoginCode(email(), code);
+        await this.refresh();
+      });
+    });
+    this.find('.autre-adresse').addEventListener('click', () => {
+      confirm.hidden = true;
+      send.hidden = false;
+      this.find<HTMLInputElement>('[name="email"]').focus();
+    });
+  }
+
+  private wirePseudonym(): void {
+    this.find('.relancer').addEventListener('click', () => {
+      this.proposed = randomPseudonym(Math.random);
+      this.find('.pseudo').textContent = pseudonym(this.proposed);
+    });
+    this.find('.garder').addEventListener('click', () => {
+      if (!this.me) return;
+      const me = this.me.id;
+      void this.attempt(async () => {
+        if (this.profile) await this.client.changePseudonym(me, this.proposed);
+        else await this.client.createProfile(me, this.proposed);
+        await this.refresh();
+      });
+    });
+    this.find('.changer-pseudo').addEventListener('click', () => this.showPseudonym());
+  }
+
+  private wireFriends(): void {
+    const add = this.find<HTMLFormElement>('form.ajout');
+    add.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const code = normaliseCode(add.querySelector<HTMLInputElement>('input')?.value ?? '');
+      if (!code) return this.say('Un code ami compte dix caractères, par exemple A1B2-C3D4-E5.');
+      void this.attempt(async () => {
+        await this.client.addFriend(code);
+        add.reset();
+        await this.refresh();
+        this.say('Ami ajouté. Vous pouvez le défier.');
+      });
+    });
+    this.find('.copier').addEventListener('click', () => {
+      navigator.clipboard
+        .writeText(this.find('.mon-code').textContent ?? '')
+        .then(() => this.say('Code copié.'))
+        .catch(() => this.say('La copie a échoué : sélectionnez le code à la main.'));
+    });
+  }
+
+  private wireAccount(): void {
+    this.find('.exporter').addEventListener('click', () => {
+      void this.attempt(async () => {
+        const data = await this.client.exportData();
+        if (data) download('mes-donnees-defis.json', JSON.stringify(data, null, 2));
+      });
+    });
+    this.find('.deconnexion').addEventListener('click', () => {
+      void this.attempt(async () => {
+        await this.client.signOut();
+        await this.refresh();
+      });
+    });
+    this.find('.supprimer').addEventListener('click', () => {
+      const sure = window.confirm(
+        'Supprimer votre compte, vos amis et vos duels ? Cette action est immédiate et ne peut pas être annulée.',
+      );
+      if (!sure) return;
+      void this.attempt(async () => {
+        await this.client.deleteAccount();
+        await this.refresh();
+        this.say('Compte supprimé.');
+      });
+    });
+  }
+
+  wire(): void {
+    this.wireSignIn();
+    this.wirePseudonym();
+    this.wireFriends();
+    this.wireAccount();
+    this.find('form.lancer').addEventListener('submit', (event) => {
+      event.preventDefault();
+      this.startNewDuel();
+    });
+    this.find('#lecon').addEventListener('change', () => this.showSize());
+    // The track selector saves the choice in its own handler; read it once that has run.
+    document.querySelector('#filiere')?.addEventListener('change', () => setTimeout(() => this.showSize(), 0));
+    for (const back of this.root.querySelectorAll<HTMLElement>('.retour')) {
+      back.addEventListener('click', () => {
+        this.show('accueil');
+        void this.reloadDuels();
+      });
+    }
+    document.addEventListener('visibilitychange', () => void this.reloadDuels());
+    setInterval(() => void this.reloadDuels(), RELOAD_EVERY_MS);
+    // Coming back to the tab announces the same student again: that must not interrupt a duel.
+    this.client.onSignInChange((userId) => {
+      if (userId !== (this.me?.id ?? null)) void this.refresh();
+    });
+  }
+}
+
+/**
+ * In development, /defis/?demo runs the page on a pretend server kept in memory, with one
+ * pretend friend: the page can be tried and checked without a database.
+ */
+async function chooseClient(root: HTMLElement): Promise<SocialApi | null> {
+  if (import.meta.env.DEV && new URLSearchParams(location.search).has('demo')) {
+    return new (await import('./social-demo')).DemoClient();
+  }
+  return connect(root.dataset.url, root.dataset.key);
+}
+
+export async function mountDefis(root: HTMLElement): Promise<void> {
+  const client = await chooseClient(root);
+  if (!client) {
+    for (const section of root.querySelectorAll<HTMLElement>('[data-vue]')) {
+      section.hidden = section.dataset.vue !== 'ferme';
+    }
+    return;
+  }
+  const page = new DefisPage(root, client);
+  page.wire();
+  void page.refresh();
+}
