@@ -292,7 +292,7 @@ général de l'ANSM en fixe la liste. Pour y figurer, un médicament doit notamm
       scene: "rx-open-shelf",
       states: ["Hors libre accès", "En libre accès"],
       text: "La barre verticale représente le comptoir de la pharmacie.",
-      off: "Hors libre accès : le médicament n'est pas mis à la disposition du public dans la pharmacie.",
+      off: "Hors libre accès : le médicament n'est pas placé en libre accès ; le pharmacien le remet au patient. S'il est à prescription facultative, il s'obtient tout de même sans ordonnance.",
       on: "Médication officinale : le médicament peut être mis à la disposition du public en libre accès. Il n'est ni soumis à prescription obligatoire ni remboursable, et le directeur général de l'ANSM en fixe la liste.",
     },
   ]}
@@ -647,9 +647,9 @@ Les conséquences pour le remboursement [[7]](#source-ansm-generiques) :
     {
       label: "MTE",
       scene: "rx-margin",
-      states: ["Marge large", "Marge étroite"],
+      states: ["Marge plus large", "Marge étroite"],
       text: "Le point est la dose du patient ; la ligne en tirets, la dose efficace ; la ligne pleine, la dose toxique. Les écarts sont arbitraires.",
-      off: "Marge large : l'écart entre la dose efficace et la dose toxique est grand.",
+      off: "Pour comparer : ici, l'écart entre la dose efficace et la dose toxique est plus grand. La leçon ne définit que la marge étroite.",
       on: "Marge thérapeutique étroite : la différence entre la dose efficace et la dose toxique est minime. La mention se justifie chez un patient stabilisé avec ce médicament, en dehors des phases d'adaptation du traitement.",
     },
     {
@@ -690,7 +690,7 @@ que les règles rappelées dans sa fiche restaient valables [[6]](#source-sp-ord
       scene: "rx-support-qr",
       states: ["Sur papier", "Numérique"],
       text: "L'ordonnance remise au patient.",
-      off: "Sur papier : l'ordonnance est rédigée et signée.",
+      off: "Sur papier : l'ordonnance ne porte pas de QR code.",
       on: "Numérique : établie avec les téléservices de l'assurance maladie, elle est imprimée et remise au patient. Elle porte un QR code, qui contient un numéro unique de prescription ; le pharmacien équipé lit l'ordonnance à partir de ce code.",
     },
   ]}
@@ -939,7 +939,7 @@ Deux variantes :
       scene: "rx-swap",
       states: ["Sans mention", "Avec la mention"],
       text: "À gauche l'ordonnance ; au milieu le médicament prescrit ; à droite un générique du même groupe.",
-      off: "Sans mention, le pharmacien peut substituer.",
+      off: "Sans mention, le pharmacien peut substituer, si les autres conditions sont réunies.",
       on: "« Non substituable (MTE) », « (EFG) » ou « (CIF) », en face du médicament : le médicament prescrit est remis. Pour une ordonnance destinée à un autre État de l'Union européenne, le médecin complète la mention par un bref exposé de ses raisons.",
     },
   ]}

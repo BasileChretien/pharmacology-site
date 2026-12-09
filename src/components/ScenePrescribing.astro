@@ -186,6 +186,8 @@ const heart = 'M22 40c-30 -20 -22 -44 0 -28c22 -16 30 8 0 28z';
 const HOSPITAL: [number, number] = [20, 62];
 const HOUSE: [number, number] = [164, 62];
 const usualDelivery = (): Shape[] => [smallBox(176, 34), R('filter', 34, 34, 28, 16, 3)];
+// A prescriber shown apart from both buildings: a person holding a sheet, between them.
+const anyPrescriber = (): Shape[] => [...person(120, 40), ...smallSheet(108, 86)];
 function category(prescribes: Shape[], delivers: Shape[] = usualDelivery()): Picture {
   return { both: [...hospital(...HOSPITAL), ...house(...HOUSE)], off: prescribes, on: delivers };
 }
@@ -194,8 +196,15 @@ const renewBoxes = (count: number): Shape[] => [96, 140, 184].flatMap((x, i) => 
 const mention = (): Shape => P('target-line', 'M30 92h30');
 
 const ROWS = [0, 1, 2, 3, 4, 5].map((i) => 12 + i * 22);
-const checklist = (ticked: number): Shape[] =>
-  ROWS.flatMap((y, i) => [R('membrane', 70, y, 16, 16, 3), P('arrow', `M98 ${y + 8}h70`), ...(i < ticked ? [tick(69, y - 1)] : [])]);
+// Six rules: the first four are ticked. The last two depend on the medicine (dashed boxes), or do not apply (empty boxes, dashed lines).
+const checklist = (lastTwoApply: 'sometimes' | 'never'): Shape[] =>
+  ROWS.flatMap((y, i) =>
+    i < 4
+      ? [R('membrane', 70, y, 16, 16, 3), P('arrow', `M98 ${y + 8}h70`), tick(69, y - 1)]
+      : lastTwoApply === 'sometimes'
+        ? [R('filter', 70, y, 16, 16, 3), P('arrow', `M98 ${y + 8}h70`)]
+        : [R('membrane', 70, y, 16, 16, 3), P('filter', `M98 ${y + 8}h70`)],
+  );
 
 const PICTURES: Record<string, Picture> = {
   'rx-field-wide-mid': field(R('target', 12, 26, 108, 98, 8)),
@@ -272,8 +281,8 @@ const PICTURES: Record<string, Picture> = {
     on: [capsule(34, 67), capsule(107, 67), capsule(180, 67)],
   },
   'rx-support-qr': {
-    both: sheet(74, 10, 92, 130, 4),
-    off: [scribble(116, 126)],
+    both: [...sheet(74, 10, 92, 130, 4), scribble(84, 126)],
+    off: [],
     on: qr(118, 92),
   },
   'rx-support-secure': {
@@ -329,7 +338,7 @@ const PICTURES: Record<string, Picture> = {
     on: [R('target', 64, 60, 132, 30, 2), P('filter', 'M64 50v60M196 50v60')],
     top: [C('ion', 100, 75, 9), C('dark', 100, 75, 3), C('ion', 160, 75, 9)],
   },
-  'rx-rules-partial': { off: checklist(6), on: checklist(4) },
+  'rx-rules-partial': { off: checklist('sometimes'), on: checklist('never') },
   'rx-pharmacist-name': {
     both: [...sheet(34, 30, 60, 84), ...house(160, 42)],
     off: [],
@@ -342,9 +351,9 @@ const PICTURES: Record<string, Picture> = {
   },
   'rx-cat-rh': category([sheetOutline(36, 24, 24, 30)], [smallBox(34, 34), cross(184, 36)]),
   'rx-cat-ph': category(smallSheet(36, 24)),
-  'rx-cat-pih': category([...smallSheet(36, 24), arrowRight(72, 40, 86), ...smallSheet(178, 24)]),
-  'rx-cat-prs': category([...person(120, 40), ...smallSheet(108, 86)]),
-  'rx-cat-surv': category([...smallSheet(36, 24), ...smallSheet(178, 24), ...tube(112, 52, true), tick(110, 100)]),
+  'rx-cat-pih': category([...smallSheet(36, 24), arrowRight(66, 40, 32), ...anyPrescriber()]),
+  'rx-cat-prs': category(anyPrescriber()),
+  'rx-cat-surv': category([...anyPrescriber(), ...tube(140, 74, true), tick(139, 122)]),
   'rx-use-inside-outside': {
     both: [R('filter', 18, 24, 112, 102, 8)],
     off: [capsule(60, 68)],
