@@ -2042,14 +2042,25 @@ section.vide .mascotte {
   box-shadow: var(--shadow);
 }
 
-/* Empty, the status line stays in the page for screen readers but shows nothing. */
-.avis-app:has([role='status']:empty) {
+/* Empty, the status line stays in the page for screen readers but shows nothing. A class the
+   script removes, since older browsers lack the selector that could read the empty line. */
+.avis-app.vide {
   width: 1px;
   height: 1px;
   padding: 0;
   border: 0;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+/* While the notice shows, the page keeps its height free at the bottom, so that a control
+   reached with the keyboard is never under it. The height is measured by the script. */
+.avis-visible {
+  scroll-padding-bottom: calc(var(--avis-hauteur, 6rem) + 2rem);
+}
+
+.avis-visible body {
+  padding-bottom: calc(var(--avis-hauteur, 6rem) + 1.5rem);
 }
 
 .avis-app p {

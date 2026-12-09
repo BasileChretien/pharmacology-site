@@ -10,6 +10,7 @@ import {
   OFFLINE_IGNORES,
   PREVIEW_SUFFIX,
 } from '../src/lib/pwa';
+import { missingOfflinePages } from '../src/lib/offline-pages';
 
 const root = process.cwd();
 
@@ -60,6 +61,49 @@ describe('app manifest', () => {
   });
 });
 
+describe('built list of offline pages', () => {
+  // The shape the build writes in dist/sw.js; scripts/check-offline.mjs reads the real file.
+  const worker =
+    'precacheAndRoute([{url:`index.html`,revision:`a`},{url:`/`,revision:`a`},' +
+    '{url:`lecons/`,revision:`b`},{url:"lecons/distribution/",revision:"c"},' +
+    '{url:`revision`,revision:`d`}])';
+
+  it('finds every page stored under the address its links use', () => {
+    expect(
+      missingOfflinePages(worker, [
+        'index.html',
+        'lecons/index.html',
+        'lecons/distribution/index.html',
+      ]),
+    ).toEqual([]);
+  });
+
+  it('names a page stored without its closing slash, which no link would find offline', () => {
+    expect(missingOfflinePages(worker, ['revision/index.html'])).toEqual(['revision/']);
+  });
+
+  it('names a page that is not stored at all', () => {
+    expect(missingOfflinePages(worker, ['installer/index.html'])).toEqual(['installer/']);
+  });
+
+  it('expects nothing of pages the offline copy leaves out', () => {
+    expect(missingOfflinePages(worker, ['scorm/clairance-demi-vie/index.html'])).toEqual([]);
+  });
+
+  it('expects the home page under the base path of the deployment', () => {
+    const underBase = 'precacheAndRoute([{url:`/pharmacology-site/`,revision:`a`}])';
+    expect(missingOfflinePages(underBase, ['index.html'], '/pharmacology-site/')).toEqual([]);
+    expect(missingOfflinePages(worker, ['index.html'], '/pharmacology-site/')).toEqual([
+      '/pharmacology-site/',
+    ]);
+  });
+
+  it('accepts Windows separators in the built paths', () => {
+    expect(missingOfflinePages(worker, ['lecons\\distribution\\index.html'])).toEqual([]);
+    expect(missingOfflinePages(worker, ['installer\\index.html'])).toEqual(['installer/']);
+  });
+});
+
 describe('offline copy', () => {
   const kept = (path: string): boolean =>
     OFFLINE_GLOBS.some((g) => matchesGlob(path, g)) &&
@@ -80,8 +124,10 @@ describe('offline copy', () => {
     }
   });
 
-  it('stores pages under the address the links use, with its closing slash', () => {
-    // Found by hand: without this setting every page is stored and none is served offline.
+  it('checks the built list of pages at the end of every build', () => {
+    // Found by hand: without the closing slash every page is stored and none is served offline.
+    const scripts = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).scripts;
+    expect(scripts.build).toContain('scripts/check-offline.mjs');
     const config = readFileSync(join(root, 'astro.config.mjs'), 'utf8');
     expect(config).toMatch(/trailingSlash:\s*'always'/);
   });
