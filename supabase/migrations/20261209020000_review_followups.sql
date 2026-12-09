@@ -8,6 +8,8 @@ update public.duels set created_at = now() where created_at > now();
 -- clean-up: end
 
 -- One mark and one id per question, in a single row: nothing the page cannot read.
+-- "not valid": the rule holds for every duel written or changed from now on, and the
+-- migration does not fail on a duel written before it (the page already ignores those).
 alter table public.duels
   add constraint duels_arrays_are_plain check (
     array_ndims(question_ids) = 1
@@ -18,7 +20,7 @@ alter table public.duels
       opponent_results is null
       or (array_ndims(opponent_results) = 1 and array_position(opponent_results, null) is null)
     )
-  );
+  ) not valid;
 
 -- Wrong friend codes typed by a student during the current hour. Only add_friend reads and
 -- writes it: no role is granted anything.

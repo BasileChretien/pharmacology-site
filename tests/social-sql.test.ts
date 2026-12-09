@@ -311,6 +311,26 @@ describe('dates written before the server set them', () => {
   });
 });
 
+describe('a database that already holds a duel the page cannot read', () => {
+  it('still takes the migration, and refuses such duels from then on', async () => {
+    const old = new PGlite();
+    await old.exec(SUPABASE_STAND_IN);
+    const [first, second, third] = readdirSync(migrations).sort();
+    await old.exec(readFileSync(join(migrations, first!), 'utf8'));
+    await old.exec(readFileSync(join(migrations, second!), 'utf8'));
+    await old.exec(`
+      insert into auth.users (id) values ('${ALICE}'), ('${BOB}');
+      insert into profiles (id, noun, adjective) values ('${ALICE}', 1, 1), ('${BOB}', 2, 2);
+    `);
+    const bad = `insert into duels (challenger, opponent, lesson, track, question_ids, challenger_results)
+      values ('${ALICE}', '${BOB}', 'pharmacodynamie', '', '{q-a,NULL}', '{true,false}')`;
+    await old.exec(bad);
+    await old.exec(readFileSync(join(migrations, third!), 'utf8'));
+    await expect(old.exec(bad)).rejects.toThrow(/check/);
+    await old.close();
+  });
+});
+
 describe('deleting the account', () => {
   it('removes the profile, the code, the friendships and the duels of that student only', async () => {
     await befriend(ALICE, BOB);
