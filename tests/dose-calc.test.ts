@@ -11,6 +11,7 @@ import {
   flowRate,
   gramsAtPercent,
   MODES,
+  roundHalfUp,
   volumeForDose,
   WEIGHT_BAR,
 } from '../src/lib/dose-calc';
@@ -131,5 +132,91 @@ describe('dose calculations', () => {
     expect(() => concentration(50, 0)).toThrow(RangeError);
     expect(() => flowRate(50, 0)).toThrow(RangeError);
     expect(() => volumeForDose(10, 0, 5)).toThrow(RangeError);
+  });
+});
+
+describe('what the calculator shows is the exact result, rounded as stated', () => {
+  /** The number in a displayed text such as "0,15 mL" or "≈ 42 gouttes/min". */
+  const shown = (text: string | undefined): number => Number((text ?? '').replace(/[^\d,]/g, '').replace(',', '.'));
+  const HUNDREDTH = 0.005 + 1e-9;
+  const UNIT = 0.5 + 1e-9;
+
+  function states(mode: (typeof MODES)[number]): DiagramState[] {
+    let all: DiagramState[] = [{ ...DEFAULTS[mode] }];
+    for (const control of CONTROLS[mode]) {
+      const values: (number | string)[] = [];
+      if (control.kind === 'range') for (let v = control.min; v <= control.max; v += control.step) values.push(v);
+      else values.push(...control.options);
+      all = all.flatMap((state) => values.map((value) => ({ ...state, [control.name]: value })));
+    }
+    return all;
+  }
+
+  /** Exact results of a mode, by readout, with the rounding each one states. */
+  function exact(mode: (typeof MODES)[number], s: DiagramState): Record<string, [number, number]> {
+    const g = (name: string): number => Number(s[name]);
+    if (mode === 'volume') return { outConcentration: [g('amount') / g('ampoule'), HUNDREDTH], outVolume: [(g('dose') * g('ampoule')) / g('amount'), HUNDREDTH] };
+    if (mode === 'weight') return { outDose: [g('perKg') * g('weight'), HUNDREDTH], outVolume: [(g('perKg') * g('weight')) / g('strength'), HUNDREDTH] };
+    if (mode === 'percent') return { outAmount: [(g('percent') * g('ampoule')) / 100, HUNDREDTH] };
+    if (mode === 'dilution') return { outAdded: [g('final') - g('ampoule'), HUNDREDTH], outConcentration: [g('amount') / g('final'), HUNDREDTH] };
+    if (mode === 'flow') return { outFlow: [g('syringe') / g('hours'), HUNDREDTH] };
+    if (mode === 'drip') {
+      const perMl = { standard: 20, blood: 15, precise: 60 }[String(s.set)]!;
+      return { outMinutes: [g('hours') * 60, 0], outDrops: [(g('bag') * perMl) / (g('hours') * 60), UNIT] };
+    }
+    return { outFlow: [g('perHour') / g('strength'), 1e-9] };
+  }
+
+  it.each(MODES)('%s: every readout, over the whole range of the sliders', (mode) => {
+    for (const state of states(mode)) {
+      const v = doseCalcView(mode, state, strings);
+      for (const [key, [value, tolerance]] of Object.entries(exact(mode, state))) {
+        const display = shown(v.texts[key]);
+        expect(Math.abs(display - value), `${mode} ${key} ${JSON.stringify(state)}: ${v.texts[key]}`).toBeLessThanOrEqual(tolerance);
+        if (value > 0) expect(display, `${mode} ${key} ${JSON.stringify(state)}`).toBeGreaterThan(0);
+      }
+      expect(shown(v.texts.barPart)).toBeGreaterThan(0);
+    }
+  });
+
+  it('shows small results in full', () => {
+    expect(view('percent', { percent: 3, ampoule: 5 }).texts.outAmount).toBe('0,15 g');
+    expect(view('percent', { percent: 1, ampoule: 5 }).texts.outAmount).toBe('0,05 g');
+    expect(view('weight', { perKg: 1, weight: 6, strength: 40 }).texts.outVolume).toBe('0,15 mL');
+    expect(view('volume', { dose: 5, amount: 100, ampoule: 3 }).texts.outVolume).toBe('0,15 mL');
+  });
+
+  it('rounds a 5 at the third decimal up, whatever its binary form', () => {
+    // 7 mg/kg x 10 kg / 40 mg/mL = 1.75 ; 5 x 7 / 40 = 0.875 ; 5 x 7 / 200 would be 0.175
+    expect(view('volume', { dose: 5, amount: 40, ampoule: 7 }).texts.outVolume).toBe('0,88 mL');
+    expect(view('volume', { dose: 5, amount: 40, ampoule: 3 }).texts.outVolume).toBe('0,38 mL');
+    expect(view('volume', { dose: 5, amount: 40, ampoule: 9 }).texts.outVolume).toBe('1,13 mL');
+  });
+
+  it('rate: the flow shown is exact, so the duration shown follows from it', () => {
+    for (const state of states('rate')) {
+      const flow = Number(state.perHour) / Number(state.strength);
+      expect(Number.isInteger(Math.round(flow * 100 * 1e6) / 1e6)).toBe(true);
+      const v = doseCalcView('rate', state, strings);
+      const [hours, minutes] = (v.texts.outDuration ?? '').match(/\d+/g)!.map(Number);
+      const fromShown = (Number(state.syringe) / shown(v.texts.outFlow)) * 60;
+      expect(Math.abs(hours! * 60 + minutes! - fromShown)).toBeLessThanOrEqual(UNIT);
+    }
+  });
+
+  it('dilution: there is always solute to add', () => {
+    for (const state of states('dilution')) expect(Number(state.final) - Number(state.ampoule)).toBeGreaterThan(0);
+    expect(view('dilution').texts.outAdded).toBe('40 mL');
+  });
+
+  it('rounds a final 5 up even when the value has no exact binary form', () => {
+    expect(roundHalfUp(0.175, 2)).toBe(0.18);
+    expect(roundHalfUp(1.005, 2)).toBe(1.01);
+    expect(roundHalfUp(0.15, 1)).toBe(0.2);
+    expect(roundHalfUp(41.5, 0)).toBe(42);
+  });
+
+  it('says how it rounds', () => {
+    expect(strings.doseCalc.formulaNote).toContain('centième');
   });
 });

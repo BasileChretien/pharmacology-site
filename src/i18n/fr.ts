@@ -593,7 +593,7 @@ export const fr = {
       ],
     },
     formulaNote:
-      "Exercice sur une prescription inventée : ce schéma ne donne aucune dose à administrer. Les résultats sont arrondis au dixième, les gouttes et les minutes à l'unité.",
+      "Exercice sur une prescription inventée : ce schéma ne donne aucune dose à administrer. Les résultats sont arrondis au centième, les gouttes et les minutes à l'unité ; un 5 final est arrondi vers le haut.",
     describe: {
       volume:
         "Ampoule de {amount} mg dans {ampoule} mL, soit {concentration} mg par mL. Pour une dose prescrite de {dose} mg, le volume à prélever est de {volume} mL. Le cadre représente l'ampoule ; la partie pleine, le volume à prélever.",

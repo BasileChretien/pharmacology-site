@@ -35,7 +35,7 @@ export const CONTROLS: Record<DoseCalcMode, readonly Control[]> = {
   dilution: [
     { kind: 'range', name: 'amount', min: 50, max: 200, step: 50 },
     { kind: 'range', name: 'ampoule', min: 5, max: 20, step: 5 },
-    { kind: 'range', name: 'final', min: 20, max: 50, step: 10 },
+    { kind: 'range', name: 'final', min: 30, max: 60, step: 10 },
   ],
   flow: [
     { kind: 'range', name: 'syringe', min: 10, max: 60, step: 10 },
@@ -48,8 +48,9 @@ export const CONTROLS: Record<DoseCalcMode, readonly Control[]> = {
   ],
   rate: [
     { kind: 'range', name: 'strength', min: 1, max: 5, step: 1 },
-    { kind: 'range', name: 'perHour', min: 2, max: 12, step: 2 },
-    { kind: 'range', name: 'syringe', min: 20, max: 50, step: 10 },
+    // Multiples of 6 mg/h over 1 to 5 mg/mL: the flow never has more than two decimals.
+    { kind: 'range', name: 'perHour', min: 6, max: 30, step: 6 },
+    { kind: 'range', name: 'syringe', min: 30, max: 60, step: 10 },
   ],
 };
 
@@ -65,6 +66,12 @@ export const DEFAULTS: Record<DoseCalcMode, DiagramState> = {
 };
 
 export const BAR = { width: 440, height: 104, left: 20, right: 420, top: 28, thickness: 40 };
+
+/** Rounds to a count of decimals, a final 5 going up, whatever the binary form of the value. */
+export function roundHalfUp(value: number, digits: number): number {
+  const scale = 10 ** digits;
+  return Math.round(Number((value * scale).toPrecision(12))) / scale;
+}
 
 function positive(value: number, what: string): void {
   if (!(value > 0)) throw new RangeError(`${what} must be positive, got ${value}`);
@@ -112,8 +119,10 @@ interface Result {
 
 export function doseCalcView(mode: DoseCalcMode, state: DiagramState, t: Strings): View {
   const s = t.doseCalc;
-  const n = numberFormatter(t.locale, 1);
-  const n0 = numberFormatter(t.locale, 0);
+  const format = numberFormatter(t.locale, 2);
+  // Results are shown to the hundredth; drops and minutes to the unit.
+  const n = (value: number): string => format(roundHalfUp(value, 2));
+  const n0 = (value: number): string => format(roundHalfUp(value, 0));
   const unit = (value: string, name: keyof typeof s.units): string => fill(t.units.withUnit, { value, unit: s.units[name] });
   const get = (name: string): number => Number(state[name]);
 
@@ -228,7 +237,7 @@ export function doseCalcView(mode: DoseCalcMode, state: DiagramState, t: Strings
     }
     const [strength, perHour, syringe] = [get('strength'), get('perHour'), get('syringe')];
     const flow = volumeForDose(perHour, strength, 1);
-    const totalMinutes = Math.round((syringe / flow) * 60);
+    const totalMinutes = roundHalfUp((syringe / flow) * 60, 0);
     const duration = fill(s.duration, { hours: n0(Math.floor(totalMinutes / 60)), minutes: n0(totalMinutes % 60) });
     return {
       whole: syringe,
