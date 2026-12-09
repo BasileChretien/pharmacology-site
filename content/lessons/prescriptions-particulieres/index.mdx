@@ -209,6 +209,37 @@ Les régimes de la leçon, en une ligne chacun :
 | Médicament d'exception | À quelle condition l'assurance maladie rembourse |
 | Prescription hors autorisation (« hors AMM ») | Que faire quand l'usage n'est pas prévu par l'autorisation du médicament |
 
+<Explorer
+  title="Trois régimes particuliers, trois questions"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "Prescription restreinte",
+      scene: "rx-refer",
+      states: ["Ce prescripteur", "Le prescripteur désigné"],
+      text: "La question : qui a le droit de prescrire, et avec quelle surveillance.",
+      off: "Ce prescripteur ne peut pas prescrire le médicament.",
+      on: "Un prescripteur désigné par la règle le peut.",
+    },
+    {
+      label: "Médicament d'exception",
+      scene: "rx-refund",
+      states: ["Condition non remplie", "Condition remplie"],
+      text: "La question : à quelle condition l'assurance maladie rembourse. À gauche le patient, à droite l'assurance maladie.",
+      off: "Condition non remplie : pas de remboursement.",
+      on: "Condition remplie : le médicament est remboursé.",
+    },
+    {
+      label: "Hors AMM",
+      scene: "rx-use-inside-outside",
+      states: ["Dans l'AMM", "Hors AMM"],
+      text: "La question : que faire quand l'usage n'est pas prévu par l'autorisation du médicament. Le cadre en tirets représente ce que prévoit l'autorisation du médicament ; la gélule, l'usage qui en est fait.",
+      off: "L'usage est prévu par l'autorisation.",
+      on: "L'usage n'est pas prévu par l'autorisation.",
+    },
+  ]}
+/>
+
 ## Le vocabulaire
 
 **L'autorisation de mise sur le marché** (AMM) est demandée par un laboratoire pour son
@@ -221,6 +252,33 @@ due à un médicament [[18]](#source-ansm-bppv).
 Le **mésusage** est un usage voulu, dans un but médical, mais non conforme à
 l'autorisation ainsi qu'aux recommandations de bonnes pratiques, et inapproprié
 [[18]](#source-ansm-bppv).
+
+<Explorer
+  title="Trois mots du vocabulaire"
+  task="Choisissez un mot."
+  items={[
+    {
+      label: "AMM",
+      scene: "rx-use-inside-outside",
+      states: ["L'indication de l'AMM", "Un autre usage"],
+      text: "Le cadre en tirets représente l'indication pour laquelle le laboratoire a demandé l'autorisation ; la gélule, un usage du médicament.",
+      off: "L'AMM est demandée par un laboratoire pour son médicament, dans une indication donnée, sur la base d'un dossier de qualité, d'efficacité et de sécurité.",
+      on: "En dehors du cadre, l'usage n'est pas celui de l'autorisation.",
+    },
+    {
+      label: "Effet indésirable",
+      text: "Une réaction nocive et non voulue, que l'on suspecte d'être due à un médicament.",
+    },
+    {
+      label: "Mésusage",
+      scene: "rx-use-judged",
+      states: ["Approprié", "Inapproprié"],
+      text: "Le cadre en tirets représente ce que prévoit l'autorisation du médicament ; la gélule, l'usage qui en est fait. L'usage est ici voulu, dans un but médical, et non conforme à l'autorisation.",
+      off: "S'il est approprié, ce n'est pas un mésusage : c'est l'usage hors AMM, étudié plus bas.",
+      on: "Mésusage : l'usage est non conforme à l'autorisation ainsi qu'aux recommandations de bonnes pratiques, et inapproprié.",
+    },
+  ]}
+/>
 
 ## Prescription restreinte et médicaments d'exception
 
@@ -250,6 +308,53 @@ médicaments à délivrance particulière [[8]](#source-md-restreinte-delivrance
 ligne : Meddispar décrit ce que l'officine délivre, et ne répertorie donc pas les
 médicaments réservés à l'usage hospitalier ; il indique seulement que leur délivrance est
 réservée aux PUI [[8]](#source-md-restreinte-delivrance).
+
+<Explorer
+  title="Cinq catégories de prescription restreinte : qui prescrit, qui délivre"
+  task="Choisissez une catégorie, puis passez de qui prescrit à qui délivre."
+  items={[
+    {
+      label: "Réservé à l'usage hospitalier",
+      scene: "rx-cat-rh",
+      states: ["Qui prescrit", "Qui délivre"],
+      text: "À gauche l'hôpital et sa pharmacie à usage intérieur (PUI) ; à droite l'officine. Une feuille : qui prescrit. Une boîte : qui délivre ; en tirets, parfois seulement.",
+      off: "Meddispar décrit ce que l'officine délivre, et ne répertorie pas ces médicaments : la feuille reste en tirets.",
+      on: "La PUI seulement.",
+    },
+    {
+      label: "Prescription hospitalière",
+      scene: "rx-cat-ph",
+      states: ["Qui prescrit", "Qui délivre"],
+      text: "À gauche l'hôpital et sa pharmacie à usage intérieur (PUI) ; à droite l'officine. Une feuille : qui prescrit. Une boîte : qui délivre ; en tirets, parfois seulement.",
+      off: "Un prescripteur exerçant à l'hôpital ou dans certains centres.",
+      on: "L'officine, parfois aussi la PUI.",
+    },
+    {
+      label: "Prescription initiale hospitalière",
+      scene: "rx-cat-pih",
+      states: ["Qui prescrit", "Qui délivre"],
+      text: "À gauche l'hôpital et sa pharmacie à usage intérieur (PUI) ; à droite l'officine. Une feuille : qui prescrit. Une boîte : qui délivre ; en tirets, parfois seulement.",
+      off: "L'hôpital pour la première ordonnance, puis en général tout prescripteur (la personne au milieu).",
+      on: "L'officine, parfois aussi la PUI.",
+    },
+    {
+      label: "Réservée à certains spécialistes",
+      scene: "rx-cat-prs",
+      states: ["Qui prescrit", "Qui délivre"],
+      text: "À gauche l'hôpital et sa pharmacie à usage intérieur (PUI) ; à droite l'officine. Une feuille : qui prescrit. Une boîte : qui délivre ; en tirets, parfois seulement.",
+      off: "Ces médecins spécialistes (la personne au milieu), pour toute prescription ou pour la première seulement.",
+      on: "L'officine, parfois aussi la PUI.",
+    },
+    {
+      label: "Surveillance particulière",
+      scene: "rx-cat-surv",
+      states: ["Qui prescrit", "Qui délivre"],
+      text: "À gauche l'hôpital et sa pharmacie à usage intérieur (PUI) ; à droite l'officine. Une feuille : qui prescrit. Une boîte : qui délivre ; en tirets, parfois seulement.",
+      off: "Tout prescripteur habilité (la personne au milieu), à condition que des examens soient faits (le tube).",
+      on: "L'officine, parfois aussi la PUI.",
+    },
+  ]}
+/>
 
 Un exemple par catégorie, pris dans les listes de Meddispar de décembre 2026 :
 
@@ -298,6 +403,21 @@ Quelques précisions.
 - Un médicament générique reçoit le même classement que son médicament de référence
   [[7]](#source-md-restreinte).
 
+<Explorer
+  title="Surveillance particulière : des examens, puis l'ordonnance"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Ce que l'AMM peut imposer",
+      scene: "rx-exam",
+      states: ["Examens à faire", "Examens faits"],
+      text: "À gauche un prélèvement ; à droite l'ordonnance.",
+      off: "L'AMM indique la nature et le rythme des examens.",
+      on: "Le prescripteur peut devoir écrire sur l'ordonnance que les examens ont été faits, et à quelle date.",
+    },
+  ]}
+/>
+
 Devant une ordonnance de médicament à prescription restreinte, le pharmacien vérifie trois
 choses : que le prescripteur a le droit de le prescrire, que les mentions obligatoires
 figurent sur l'ordonnance et, le cas échéant, que l'ordonnance initiale est présentée en
@@ -332,6 +452,21 @@ volets, d'après une page de Meddispar du 13 août 2020 [[16]](#source-md-except
 C'est une règle de **remboursement**, non une règle sur le droit de prescrire. Elle peut
 donc s'ajouter à une prescription restreinte : le médicament doit alors à la fois être
 prescrit par la bonne personne et sur le bon formulaire [[8]](#source-md-restreinte-delivrance).
+
+<Explorer
+  title="L'ordonnance de médicaments d'exception : quatre volets"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Qui garde quoi",
+      scene: "rx-volets",
+      states: ["Le formulaire", "Les quatre volets"],
+      text: "D'après une page de Meddispar du 13 août 2020.",
+      off: "Le médicament d'exception n'est remboursé que s'il est prescrit sur ce formulaire.",
+      on: "De gauche à droite : le volet 1 est gardé par le patient ; les volets 2 et 3 sont joints à la feuille de soins, l'un des deux pour le contrôle médical de l'assurance maladie ; le volet 4 est gardé par le pharmacien.",
+    },
+  ]}
+/>
 
 <Verif
   question="Un traitement fictif est classé « prescription initiale hospitalière ». Six mois après la première ordonnance, établie à l'hôpital, le patient consulte son médecin généraliste. Que peut faire celui-ci, en règle générale ?"
@@ -378,6 +513,29 @@ médicament approprié disposant d'une AMM, et le prescripteur juge ce médicame
 indispensable, au regard des connaissances médicales avérées, pour améliorer ou stabiliser
 l'état de son patient [[3]](#source-onp-horsamm).
 
+<Explorer
+  title="Prescrire hors AMM : deux cas"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "Dans un CPC",
+      scene: "rx-frame-cpc",
+      states: ["Sans cadre", "Avec un CPC"],
+      text: "Le cadre en tirets représente l'AMM ; la gélule, un usage dans une indication que l'AMM ne prévoit pas.",
+      off: "L'usage est en dehors de l'AMM.",
+      on: "L'ANSM a établi un cadre de prescription compassionnelle autour de cet usage : il existe un besoin thérapeutique, et le rapport entre les bénéfices et les risques est présumé favorable. Un protocole précise le prescripteur habilité, l'indication, le schéma de dose et le suivi des patients.",
+    },
+    {
+      label: "En dehors d'un CPC",
+      scene: "rx-use-inside-outside",
+      states: ["Un médicament autorisé convient", "Aucun ne convient"],
+      text: "Le cadre en tirets représente ce que couvrent les médicaments disposant d'une AMM ; la gélule, le traitement dont le patient a besoin.",
+      off: "Un médicament approprié dispose d'une AMM : la première condition n'est pas remplie.",
+      on: "Il n'existe pas d'autre médicament approprié disposant d'une AMM, et le prescripteur juge ce médicament indispensable pour améliorer ou stabiliser l'état de son patient : la prescription hors AMM est possible, sous sa responsabilité.",
+    },
+  ]}
+/>
+
 Dans les deux cas, le prescripteur a trois obligations [[3]](#source-onp-horsamm)
 [[27]](#source-md-cpc-prescription) :
 
@@ -393,6 +551,33 @@ sa prescription** dans le dossier médical du patient [[3]](#source-onp-horsamm)
 Meddispar sur la prescription dans un CPC ne la mentionne pas
 [[27]](#source-md-cpc-prescription).
 
+<Explorer
+  variant="scale"
+  title="Ce que doit faire le prescripteur hors AMM"
+  items={[
+    {
+      tick: "1",
+      label: "Informer le patient",
+      text: "Que la prescription n'est pas conforme à l'AMM, des risques, des contraintes et des bénéfices attendus, et de l'absence d'alternative le cas échéant.",
+    },
+    {
+      tick: "2",
+      label: "L'informer de la prise en charge",
+      text: "Des conditions de prise en charge par l'assurance maladie.",
+    },
+    {
+      tick: "3",
+      label: "L'écrire sur l'ordonnance",
+      text: "« Prescription hors autorisation de mise sur le marché » ou, dans un CPC, « Prescription au titre d'un accès compassionnel en dehors du cadre d'une autorisation de mise sur le marché ».",
+    },
+    {
+      tick: "Hors CPC",
+      label: "Motiver dans le dossier",
+      text: "En dehors d'un CPC, la fiche de l'Ordre des pharmaciens ajoute : motiver sa prescription dans le dossier médical du patient. La page de Meddispar sur le CPC ne mentionne pas cette obligation.",
+    },
+  ]}
+/>
+
 Ce que cela change pour le remboursement et la délivrance :
 
 | | Hors CPC | Dans un CPC |
@@ -402,6 +587,21 @@ Ce que cela change pour le remboursement et la délivrance :
 
 La première colonne vient de la fiche de l'Ordre des pharmaciens [[3]](#source-onp-horsamm), la seconde
 de celle-ci et d'une page de Meddispar du 16 juillet 2026 [[28]](#source-md-cpc-delivrance).
+
+<Explorer
+  title="Hors AMM : le remboursement, hors CPC et dans un CPC"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Le remboursement",
+      scene: "rx-refund",
+      states: ["Hors CPC", "Dans un CPC"],
+      text: "À gauche le patient, à droite l'assurance maladie.",
+      off: "Hors CPC : le médicament n'est pas remboursable.",
+      on: "Dans un CPC : mêmes critères de prix et de taux que pour une prescription conforme à l'AMM.",
+    },
+  ]}
+/>
 
 Deux précisions sur les mots.
 
@@ -436,6 +636,37 @@ Deux précisions sur les mots.
 - Hors AMM : information du patient, mention sur l'ordonnance et, en dehors d'un CPC,
   motivation dans le dossier médical [[3]](#source-onp-horsamm).
 
+<Explorer
+  title="Trois situations : ce que le médecin écrit ou fait"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "Surveillance particulière",
+      scene: "rx-exam",
+      states: ["Examens à faire", "Examens faits"],
+      text: "À gauche un prélèvement ; à droite l'ordonnance.",
+      off: "Des examens sont à faire.",
+      on: "L'AMM peut imposer d'écrire sur l'ordonnance que les examens ont été faits, et leur date.",
+    },
+    {
+      label: "Hors AMM",
+      scene: "rx-use-inside-outside",
+      states: ["Dans l'AMM", "Hors AMM"],
+      text: "Le cadre en tirets représente ce que prévoit l'autorisation du médicament ; la gélule, l'usage qui en est fait.",
+      off: "Usage conforme à l'AMM.",
+      on: "Hors AMM : information du patient, mention sur l'ordonnance et, en dehors d'un CPC, motivation dans le dossier médical.",
+    },
+    {
+      label: "Il ne peut pas prescrire lui-même",
+      scene: "rx-refer",
+      states: ["Lui-même", "Un confrère spécialisé"],
+      text: "Le traitement indiqué est un médicament qu'il ne peut pas prescrire.",
+      off: "Le médecin ne peut pas prescrire lui-même ce traitement.",
+      on: "Il adresse le patient à un confrère spécialisé.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="pharmacie" titre="Pharmacie · ce que le pharmacien contrôle">
@@ -456,6 +687,21 @@ Deux précisions sur les mots.
 - Si l'intérêt de la santé du patient lui paraît l'exiger, le pharmacien refuse de
   délivrer, informe aussitôt le prescripteur et l'écrit sur l'ordonnance [[3]](#source-onp-horsamm).
 
+<Explorer
+  title="Ordonnance d'exception : le volet du pharmacien"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Le quatrième volet",
+      scene: "rx-volets",
+      states: ["Le formulaire", "Les quatre volets"],
+      text: "D'après une page de Meddispar du 13 août 2020.",
+      off: "L'ordonnance de médicaments d'exception est un formulaire en quatre volets.",
+      on: "Le pharmacien garde le quatrième volet, à droite ; Meddispar conseille de le conserver trois ans.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="infirmier" titre="Sciences infirmières · de l'ordonnance au patient">
@@ -467,12 +713,54 @@ Deux précisions sur les mots.
 - Un traitement à surveillance particulière suppose des examens périodiques, dont l'AMM
   fixe la nature et le rythme [[14]](#source-md-surv-prescription).
 
+<Explorer
+  variant="scale"
+  title="Avant d'administrer : de la prescription au médicament"
+  items={[
+    {
+      tick: "1",
+      label: "La prescription",
+      text: "Sauf urgence, elle est écrite, quantitative et qualitative, datée et signée.",
+    },
+    {
+      tick: "2",
+      label: "Le médicament délivré",
+      text: "L'infirmier vérifie qu'il est conforme à cette prescription.",
+    },
+    {
+      tick: "3",
+      label: "Dosage et péremption",
+      text: "Il contrôle le dosage et la date de péremption.",
+    },
+    {
+      tick: "4",
+      label: "En cas de doute",
+      text: "Il lève le doute auprès du prescripteur.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="maieutique" titre="Maïeutique · à l'hôpital">
 
 - En établissement de santé, la sage-femme fait partie des prescripteurs possibles d'un
   médicament à prescription hospitalière [[9]](#source-md-ph-prescription).
+
+<Explorer
+  title="Prescription hospitalière : la sage-femme en établissement de santé"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Prescription hospitalière",
+      scene: "rx-cat-ph",
+      states: ["Qui prescrit", "Qui délivre"],
+      text: "À gauche l'hôpital et sa pharmacie à usage intérieur (PUI) ; à droite l'officine. Une feuille : qui prescrit. Une boîte : qui délivre ; en tirets, parfois seulement.",
+      off: "Un prescripteur exerçant à l'hôpital : en établissement de santé, la sage-femme en fait partie.",
+      on: "L'officine, parfois aussi la PUI.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -482,6 +770,29 @@ Deux précisions sur les mots.
   possibles d'un médicament à prescription hospitalière [[9]](#source-md-ph-prescription).
 - La catégorie « prescription réservée à certains médecins spécialistes » vise, elle, des
   médecins qualifiés spécialistes [[12]](#source-md-prs-prescription).
+
+<Explorer
+  title="Deux catégories vues par le chirurgien-dentiste"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "Prescription hospitalière",
+      scene: "rx-cat-ph",
+      states: ["Qui prescrit", "Qui délivre"],
+      text: "À gauche l'hôpital et sa pharmacie à usage intérieur (PUI) ; à droite l'officine. Une feuille : qui prescrit. Une boîte : qui délivre ; en tirets, parfois seulement.",
+      off: "Un prescripteur exerçant à l'hôpital : en établissement de santé, le chirurgien-dentiste en fait partie.",
+      on: "L'officine, parfois aussi la PUI.",
+    },
+    {
+      label: "Réservée à certains spécialistes",
+      scene: "rx-cat-prs",
+      states: ["Qui prescrit", "Qui délivre"],
+      text: "À gauche l'hôpital et sa pharmacie à usage intérieur (PUI) ; à droite l'officine. Une feuille : qui prescrit. Une boîte : qui délivre ; en tirets, parfois seulement.",
+      off: "Cette catégorie vise des médecins qualifiés spécialistes (la personne au milieu).",
+      on: "L'officine, parfois aussi la PUI.",
+    },
+  ]}
+/>
 
 </Bloc>
 

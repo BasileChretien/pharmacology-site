@@ -197,6 +197,21 @@ inscrites sur la liste I [[10]](#source-md-hypno-prescription).
 Quand un médicament contient plusieurs substances classées différemment, il suit le régime le
 plus strict, dans cet ordre : stupéfiant, liste I, liste II [[2]](#source-md-sv).
 
+<Explorer
+  title="Deux substances classées différemment dans un même médicament"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Le régime le plus strict l'emporte",
+      scene: "rx-strictest",
+      states: ["Les deux substances", "Le médicament"],
+      text: "La hauteur d'une barre représente la sévérité du régime ; les hauteurs sont arbitraires.",
+      off: "Deux substances : l'une suit un régime moins strict, l'autre un régime plus strict.",
+      on: "Le médicament suit le régime le plus strict des deux, dans cet ordre : stupéfiant, liste I, liste II.",
+    },
+  ]}
+/>
+
 Depuis février 2022, l'Agence nationale de sécurité du médicament et des produits de santé
 (ANSM) classe les substances sur les listes I et II, et comme stupéfiants ou psychotropes.
 Cette mission revenait auparavant au ministère chargé de la santé, dont les arrêtés restent
@@ -213,6 +228,21 @@ parfois la durée maximale de traitement [[2]](#source-md-sv).
 C'est pourquoi les textes précisent souvent « à des doses et des concentrations non
 exonérées » [[10]](#source-md-hypno-prescription) : une même substance peut être soumise à la
 réglementation dans un médicament, et y échapper dans un autre, moins dosé.
+
+<Explorer
+  title="L'exonération : la même substance dans deux médicaments"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Dose ou concentration",
+      scene: "rx-threshold",
+      states: ["Au-dessus du maximum", "Au-dessous"],
+      text: "La barre représente la dose ou la concentration de la substance dans le médicament ; la ligne en tirets, le maximum fixé par la liste des médicaments exonérés. Les hauteurs sont arbitraires. La feuille représente la réglementation des substances vénéneuses.",
+      off: "Au-dessus du maximum : le médicament est soumis à la réglementation.",
+      on: "Au-dessous : le médicament bénéficie de l'exonération. Une durée de traitement très brève peut aussi la justifier.",
+    },
+  ]}
+/>
 
 ### Les médicaments sans ordonnance
 
@@ -245,6 +275,29 @@ général de l'ANSM en fixe la liste. Pour y figurer, un médicament doit notamm
 - être présenté dans un conditionnement adapté à la posologie et à la durée de traitement
   recommandées dans la notice.
 
+<Explorer
+  title="Avec ou sans ordonnance, derrière le comptoir ou en libre accès"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "Avec ou sans ordonnance",
+      scene: "rx-sheet-needed",
+      states: ["Prescription obligatoire", "Prescription facultative"],
+      text: "À gauche le patient, à droite le médicament.",
+      off: "Prescription médicale obligatoire : le médicament ne s'obtient que sur ordonnance.",
+      on: "Prescription médicale facultative : le patient peut l'acquérir sans ordonnance. Certains de ces médicaments peuvent aussi être prescrits, et alors remboursés.",
+    },
+    {
+      label: "Le libre accès",
+      scene: "rx-open-shelf",
+      states: ["Hors libre accès", "En libre accès"],
+      text: "La barre verticale représente le comptoir de la pharmacie.",
+      off: "Hors libre accès : le médicament n'est pas placé en libre accès. S'il est à prescription facultative, il s'obtient tout de même sans ordonnance.",
+      on: "Médication officinale : le médicament peut être mis à la disposition du public en libre accès. Il n'est ni soumis à prescription obligatoire ni remboursable, et le directeur général de l'ANSM en fixe la liste.",
+    },
+  ]}
+/>
+
 <Verif
   question="Un médicament fictif associe deux substances : l'une est inscrite sur la liste II, l'autre est classée comme stupéfiant. Quel régime suit-il ?"
   options={["Le régime de la liste II, parce que c'est le moins contraignant", "Le régime de la liste I, intermédiaire entre les deux classements", "Le régime des stupéfiants, parce que le classement le plus sévère l'emporte"]}
@@ -269,6 +322,21 @@ autres traitements suivis, pour éviter une incompatibilité, et attire l'attent
 risques de l'automédication. L'Ordre des médecins donne un exemple : la prise d'un
 anti-inflammatoire non stéroïdien par une personne sous traitement anticoagulant
 [[1]](#source-cnom-art34).
+
+<Explorer
+  title="L'ordonnance vient après la consultation"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Le principe",
+      scene: "rx-consult",
+      states: ["Sans consultation", "Après consultation"],
+      text: "À gauche le prescripteur, au milieu le patient, à droite l'ordonnance.",
+      off: "Sans consultation du patient, pas d'ordonnance, par principe.",
+      on: "Après la consultation, en présence du patient ou par télémédecine, l'ordonnance est établie au nom de la personne à qui le médicament est destiné.",
+    },
+  ]}
+/>
 
 ### Les mentions
 
@@ -297,6 +365,61 @@ Quelques mots du tableau :
   matin » est la posologie, « avec un grand verre d'eau » le mode d'emploi ;
 - une **unité de conditionnement** est, par exemple, une boîte : l'ordonnance peut donner
   une durée (« pendant 1 mois ») ou un nombre de boîtes [[5]](#source-onp-listes).
+
+<Explorer
+  title="Les mentions d'une ordonnance, zone par zone"
+  task="Choisissez une zone, puis faites apparaître la mention."
+  items={[
+    {
+      label: "Le prescripteur",
+      scene: "rx-zone-head",
+      states: ["Emplacement", "Mention écrite"],
+      text: "L'emplacement de la mention sur le dessin est un exemple.",
+      off: "Les tirets marquent l'emplacement de la mention.",
+      on: "Nom et prénoms, qualité, qualification, identifiant ; adresse professionnelle avec la mention « France », téléphone précédé de « +33 », adresse électronique.",
+    },
+    {
+      label: "La date",
+      scene: "rx-zone-date",
+      states: ["Emplacement", "Mention écrite"],
+      text: "L'emplacement de la mention sur le dessin est un exemple.",
+      off: "Les tirets marquent l'emplacement de la mention.",
+      on: "La date du jour de la rédaction.",
+    },
+    {
+      label: "Le patient",
+      scene: "rx-zone-patient",
+      states: ["Emplacement", "Mention écrite"],
+      text: "L'emplacement de la mention sur le dessin est un exemple.",
+      off: "Les tirets marquent l'emplacement de la mention.",
+      on: "Nom et prénoms, sexe, date de naissance ; taille et poids si nécessaire.",
+    },
+    {
+      label: "Le médicament",
+      scene: "rx-zone-drug",
+      states: ["Emplacement", "Mention écrite"],
+      text: "L'emplacement de la mention sur le dessin est un exemple.",
+      off: "Les tirets marquent l'emplacement de la mention.",
+      on: "Principes actifs en DCI, dosage, forme pharmaceutique, voie d'administration, posologie et mode d'emploi.",
+    },
+    {
+      label: "La durée",
+      scene: "rx-zone-duration",
+      states: ["Emplacement", "Mention écrite"],
+      text: "L'emplacement de la mention sur le dessin est un exemple.",
+      off: "Les tirets marquent l'emplacement de la mention.",
+      on: "Durée du traitement, ou nombre d'unités de conditionnement ; nombre de renouvellements s'il y en a.",
+    },
+    {
+      label: "La signature",
+      scene: "rx-zone-sign",
+      states: ["Emplacement", "Mention écrite"],
+      text: "L'emplacement de la mention sur le dessin est un exemple.",
+      off: "Les tirets marquent l'emplacement de la mention.",
+      on: "La signature du prescripteur.",
+    },
+  ]}
+/>
 
 Le médecin a aussi l'obligation de faire figurer sur ses ordonnances la mention « En cas
 d'urgence », suivie du numéro de téléphone que le patient peut appeler : ses coordonnées ne
@@ -341,6 +464,37 @@ répond chaque ligne [[1]](#source-cnom-art34).
 notés : ils ne le sont que « si nécessaire » [[1]](#source-cnom-art34). Cette ordonnance sert
 de nouveau plus bas, pour suivre M. Durand à la pharmacie.
 
+<Explorer
+  title="Trois lignes de l'ordonnance fictive de M. Durand"
+  task="Choisissez une ligne, puis faites-la apparaître."
+  items={[
+    {
+      label: "Le patient",
+      scene: "rx-zone-patient",
+      states: ["Emplacement", "Mention écrite"],
+      text: "L'emplacement de la mention sur le dessin est un exemple.",
+      off: "Les tirets marquent l'emplacement de la mention.",
+      on: "« M. Paul DURAND, homme, né le 12 mai 1961 » : nom et prénoms, sexe, date de naissance. La taille et le poids ne sont notés que si nécessaire.",
+    },
+    {
+      label: "Le médicament",
+      scene: "rx-zone-drug",
+      states: ["Emplacement", "Mention écrite"],
+      text: "L'emplacement de la mention sur le dessin est un exemple.",
+      off: "Les tirets marquent l'emplacement de la mention.",
+      on: "« MÉDICAMENT X 10 mg, comprimé, voie orale » : principe actif en DCI, dosage, forme pharmaceutique, voie d'administration. Puis « 1 comprimé le matin, avec un grand verre d'eau » : posologie et mode d'emploi.",
+    },
+    {
+      label: "La durée",
+      scene: "rx-zone-duration",
+      states: ["Emplacement", "Mention écrite"],
+      text: "L'emplacement de la mention sur le dessin est un exemple.",
+      off: "Les tirets marquent l'emplacement de la mention.",
+      on: "« Pendant 1 mois, à renouveler 2 fois » : durée du traitement et nombre de renouvellements.",
+    },
+  ]}
+/>
+
 ### La forme
 
 L'ordonnance est écrite lisiblement, pour éviter toute méprise sur le nom du médicament, les
@@ -348,6 +502,21 @@ doses, le mode d'administration ou la durée. Le prescripteur signe immédiateme
 dernière ligne, ou rend inutilisable l'espace resté libre, pour empêcher les ajouts et les
 fraudes. En cas de perte ou de vol de ses ordonnances, il le déclare sans délai aux autorités
 de police [[1]](#source-cnom-art34).
+
+<Explorer
+  title="Où signer"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Empêcher les ajouts",
+      scene: "rx-sign-gap",
+      states: ["Espace libre", "Signature sous la dernière ligne"],
+      text: "Une ordonnance, ses lignes et la signature.",
+      off: "Un espace reste libre entre la dernière ligne et la signature : une ligne peut y être ajoutée, comme le trait isolé du dessin.",
+      on: "Le prescripteur signe immédiatement sous la dernière ligne, ou rend inutilisable l'espace resté libre.",
+    },
+  ]}
+/>
 
 Le médecin peut s'aider d'un logiciel d'aide à la prescription certifié par la Haute Autorité
 de santé. Ce logiciel ne doit pas comporter de publicité poussant à prescrire tel ou tel
@@ -372,6 +541,21 @@ pharmacien inscrit sur l'ordonnance le nom du médicament qu'il a remis, quand c
 reprend pas la DCI ou quand il a substitué. L'ajout d'un nom de marque n'empêche pas le
 pharmacien de substituer [[12]](#source-onp-bpd). Ce que la règle écarte, c'est le nom de
 marque seul.
+
+<Explorer
+  title="Prescrire en DCI : nommer le principe actif"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Trois boîtes, un principe actif",
+      scene: "rx-same-active",
+      states: ["Noms de marque", "DCI"],
+      text: "Trois médicaments fictifs de marques différentes.",
+      off: "Par leur nom de marque, les trois boîtes paraissent différentes.",
+      on: "La DCI nomme le principe actif qu'elles contiennent. Le prescripteur peut ajouter un nom de marque à la DCI ; ce que la règle écarte, c'est le nom de marque seul.",
+    },
+  ]}
+/>
 
 Un cas particulier : un **médicament biologique** est un médicament dont la substance active
 est produite à partir d'une source biologique, ou en est extraite. Un **biosimilaire** est un
@@ -448,6 +632,41 @@ Les conséquences pour le remboursement [[7]](#source-ansm-generiques) :
 - si c'est le patient qui refuse le générique, il paie le médicament à la pharmacie, sans
   tiers payant, et il est remboursé sur cette même base.
 
+<Explorer
+  title="La substitution, et les trois situations où le prescripteur peut s'y opposer"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "La substitution",
+      scene: "rx-swap",
+      states: ["Substitution", "Non substituable"],
+      text: "À gauche l'ordonnance ; au milieu le médicament prescrit ; à droite un générique du même groupe.",
+      off: "Le pharmacien remet le générique à la place du médicament prescrit, si le prescripteur ne s'y est pas opposé et sans dépense supplémentaire pour l'assurance maladie.",
+      on: "Le prescripteur a écrit « non substituable », suivi du code de la situation : le médicament prescrit est remis.",
+    },
+    {
+      label: "MTE",
+      scene: "rx-margin",
+      states: ["Marge plus large", "Marge étroite"],
+      text: "Le point est la dose du patient ; la ligne en tirets, la dose efficace ; la ligne pleine, la dose toxique. Les écarts sont arbitraires.",
+      off: "Pour comparer : ici, l'écart entre la dose efficace et la dose toxique est plus grand. La leçon ne définit que la marge étroite.",
+      on: "Marge thérapeutique étroite : la différence entre la dose efficace et la dose toxique est minime. La mention se justifie chez un patient stabilisé avec ce médicament, en dehors des phases d'adaptation du traitement.",
+    },
+    {
+      label: "EFG",
+      text: "Enfant de moins de 6 ans, quand aucun générique n'a une forme adaptée et que le médicament de référence permet l'administration.",
+    },
+    {
+      label: "CIF",
+      scene: "rx-excipient",
+      states: ["Principe actif", "Excipients"],
+      text: "À gauche le médicament de référence, à droite un générique.",
+      off: "Les deux ont la même composition en principes actifs.",
+      on: "Leurs excipients peuvent différer. CIF : contre-indication formelle et démontrée à un excipient à effet notoire (le carré) présent dans tous les génériques et absent du médicament de référence. La situation est rare.",
+    },
+  ]}
+/>
+
 ### Sur papier ou numérique
 
 L'ordonnance peut être **numérique**. Elle est alors établie avec les téléservices de
@@ -461,6 +680,21 @@ peut pas être faite de façon numérique : le prescripteur y inscrit alors le m
 Un texte du 18 novembre 2020 vise à développer la prescription électronique. Le
 1er janvier 2026, Service-Public.fr indiquait qu'il n'était pas encore entré en vigueur, et
 que les règles rappelées dans sa fiche restaient valables [[6]](#source-sp-ordonnance).
+
+<Explorer
+  title="L'ordonnance numérique"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Le QR code",
+      scene: "rx-support-qr",
+      states: ["Sur papier", "Numérique"],
+      text: "L'ordonnance remise au patient.",
+      off: "Sur papier : l'ordonnance ne porte pas de QR code.",
+      on: "Numérique : établie avec les téléservices de l'assurance maladie, elle est imprimée et remise au patient. Elle porte un QR code, qui contient un numéro unique de prescription ; le pharmacien équipé lit l'ordonnance à partir de ce code.",
+    },
+  ]}
+/>
 
 <Verif
   question="Une médecin fictive rédige une ordonnance. Laquelle de ces façons de désigner le médicament respecte l'obligation en vigueur depuis le 1er janvier 2015 ?"
@@ -498,6 +732,37 @@ exceptions : un médicament présenté en conditionnement trimestriel peut être
 trois mois, et un contraceptif pour douze semaines, quel que soit son conditionnement
 [[5]](#source-onp-listes).
 
+<Explorer
+  title="Trois durées pour un médicament des listes I et II"
+  task="Choisissez une question, puis faites apparaître la règle."
+  items={[
+    {
+      label: "Se présenter à la pharmacie",
+      scene: "rx-ruler-first",
+      states: ["L'ordonnance", "La règle"],
+      text: "Chaque case est un mois, à partir de la date de l'ordonnance (la feuille, à gauche).",
+      off: "L'ordonnance vient d'être rédigée.",
+      on: "La première délivrance n'est possible que sur une ordonnance datant de moins de 3 mois. Passé ce délai, le pharmacien ne peut plus remettre les médicaments.",
+    },
+    {
+      label: "La durée du traitement",
+      scene: "rx-ruler-year",
+      states: ["L'ordonnance", "La règle"],
+      text: "Chaque case est un mois, à partir de la date de l'ordonnance (la feuille, à gauche).",
+      off: "L'ordonnance vient d'être rédigée.",
+      on: "Le traitement prescrit ne peut pas dépasser 12 mois.",
+    },
+    {
+      label: "La quantité par passage",
+      scene: "rx-ruler-month",
+      states: ["L'ordonnance", "La règle"],
+      text: "Chaque case est un mois, à partir de la date de l'ordonnance (la feuille, à gauche).",
+      off: "L'ordonnance vient d'être rédigée.",
+      on: "À chaque passage, le pharmacien ne délivre pas plus de quatre semaines ou un mois de 30 jours de traitement. Deux exceptions : un conditionnement trimestriel, trois mois ; un contraceptif, douze semaines.",
+    },
+  ]}
+/>
+
 | Médicament | Durée maximale de prescription |
 | --- | --- |
 | Liste I ou II, cas général | 12 mois [[5]](#source-onp-listes) |
@@ -515,6 +780,33 @@ l'AMM soit l'insomnie. Ces durées sont limitées pour des motifs de santé publ
 7 jours sont désignés un par un ; ils sont étudiés avec les stupéfiants
 [[9]](#source-md-stup-prescription).
 
+<Explorer
+  variant="scale"
+  title="Durée maximale de prescription, de la plus longue à la plus courte"
+  items={[
+    {
+      tick: "12 mois",
+      label: "Liste I ou II, cas général",
+      text: "Le traitement prescrit ne peut pas dépasser 12 mois.",
+    },
+    {
+      tick: "12 semaines",
+      label: "Anxiolytique de la liste I",
+      text: "Pour les substances à propriétés anxiolytiques inscrites sur la liste I, à des doses non exonérées, dont un arrêté du 7 octobre 1991 fixe la liste.",
+    },
+    {
+      tick: "4 semaines",
+      label: "Hypnotique de la liste I",
+      text: "Pour les substances à propriétés hypnotiques de cette même liste, quand l'indication de l'AMM est l'insomnie.",
+    },
+    {
+      tick: "28 jours",
+      label: "Stupéfiant",
+      text: "28 jours au plus, réduits à 14 ou 7 jours pour certains stupéfiants, désignés un par un.",
+    },
+  ]}
+/>
+
 ### Renouveler
 
 Le **renouvellement** est une nouvelle délivrance faite avec la même ordonnance. La règle
@@ -530,6 +822,29 @@ Dans les deux cas, le renouvellement n'a lieu qu'après un délai qui résulte d
 et des quantités déjà délivrées : avec une boîte de 30 comprimés et un comprimé par jour, le
 patient ne revient pas chercher la suite au bout de dix jours. Des renouvellements trop
 rapprochés sont un motif de refus pour le pharmacien [[5]](#source-onp-listes).
+
+<Explorer
+  title="Renouveler : la règle s'inverse entre la liste I et la liste II"
+  task="Choisissez une liste, puis ajoutez la mention du prescripteur."
+  items={[
+    {
+      label: "Liste I",
+      scene: "rx-renew-if-written",
+      states: ["Rien d'écrit", "Renouvellement écrit"],
+      text: "À gauche l'ordonnance ; à droite, une boîte par délivrance. Le nombre de boîtes est un exemple.",
+      off: "Rien n'est écrit : pas de renouvellement après la première délivrance.",
+      on: "Le prescripteur a écrit le nombre de renouvellements ou la durée du traitement : la délivrance est renouvelée.",
+    },
+    {
+      label: "Liste II",
+      scene: "rx-renew-unless-forbidden",
+      states: ["Rien d'écrit", "Interdiction écrite"],
+      text: "À gauche l'ordonnance ; à droite, une boîte par délivrance. Le nombre de boîtes est un exemple.",
+      off: "Rien n'est écrit : la délivrance peut être renouvelée, sans que le traitement prescrit dépasse 12 mois.",
+      on: "Le prescripteur l'a expressément interdit : pas de renouvellement.",
+    },
+  ]}
+/>
 
 ### L'ordonnance de M. Durand, date par date
 
@@ -558,6 +873,38 @@ Deux variantes :
 - l'ordonnance porte seulement « pendant 1 mois », sans renouvellement. Le médicament X
   étant sur la liste I, rien n'est renouvelé après la première boîte.
 
+<Explorer
+  variant="scale"
+  title="L'ordonnance fictive de M. Durand, date par date"
+  items={[
+    {
+      tick: "3 mars",
+      label: "Rédaction",
+      text: "La médecin rédige l'ordonnance : médicament X, un comprimé par jour, pendant 1 mois, à renouveler 2 fois.",
+    },
+    {
+      tick: "10 mars",
+      label: "Première délivrance",
+      text: "L'ordonnance a moins de 3 mois. M. Durand reçoit une boîte, soit un mois.",
+    },
+    {
+      tick: "Vers le 9 avril",
+      label: "Premier renouvellement",
+      text: "La boîte s'achève. Le renouvellement est écrit sur l'ordonnance.",
+    },
+    {
+      tick: "Vers le 9 mai",
+      label: "Second renouvellement",
+      text: "C'est le dernier.",
+    },
+    {
+      tick: "Début juin",
+      label: "Fin de l'ordonnance",
+      text: "Les trois mois ont été délivrés. Pour continuer, il faut en principe une nouvelle ordonnance.",
+    },
+  ]}
+/>
+
 <Verif
   question="Une ordonnance fictive porte une boîte d'un médicament de la liste II, pour un mois, sans mention de renouvellement et sans interdiction. Un mois plus tard, la boîte est finie et le patient revient avec la même ordonnance. Que dit la règle ?"
   options={["Rien ne peut être délivré : tout renouvellement doit être écrit", "La délivrance peut être renouvelée : rien ne l'interdit sur l'ordonnance", "Le pharmacien peut renouveler une seule fois, puis il doit refuser"]}
@@ -582,6 +929,21 @@ Deux variantes :
 - En France, la mention « non substituable » se justifie par l'un des trois codes MTE, EFG
   ou CIF, écrit entre parenthèses en face du médicament [[7]](#source-ansm-generiques)
   [[18]](#source-onp-generique).
+
+<Explorer
+  title="« Non substituable » : ce que le médecin écrit"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "La mention et son code",
+      scene: "rx-swap",
+      states: ["Sans mention", "Avec la mention"],
+      text: "À gauche l'ordonnance ; au milieu le médicament prescrit ; à droite un générique du même groupe.",
+      off: "Sans mention, le pharmacien peut substituer, si les autres conditions sont réunies.",
+      on: "« Non substituable (MTE) », « (EFG) » ou « (CIF) », en face du médicament : le médicament prescrit est remis. Pour une ordonnance destinée à un autre État de l'Union européenne, le médecin complète la mention par un bref exposé de ses raisons.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -621,6 +983,33 @@ Les règles de classement, de durée et de renouvellement vues plus haut (régim
 strict, exonération, 3 mois, 12 mois, un mois à la fois, liste I et liste II) sont celles que
 le pharmacien applique à chaque ordonnance.
 
+<Explorer
+  variant="scale"
+  title="Quatre vérifications devant une ordonnance"
+  items={[
+    {
+      tick: "1",
+      label: "Validité et identité",
+      text: "La validité de l'ordonnance, et l'identité du patient dans la mesure de ses moyens.",
+    },
+    {
+      tick: "2",
+      label: "Régularité formelle",
+      text: "Ordonnance sécurisée ou non selon le médicament, avec toutes les mentions requises, notamment la date et la durée du traitement.",
+    },
+    {
+      tick: "3",
+      label: "Qualification du prescripteur",
+      text: "Au regard des médicaments prescrits : prescription initiale hospitalière, prescription réservée à certains spécialistes, art dentaire, sages-femmes, pédicures-podologues.",
+    },
+    {
+      tick: "4",
+      label: "Accord de soins et examens",
+      text: "Le recueil de l'accord de soins et la réalisation des examens auxquels la délivrance de certains médicaments est subordonnée.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="odontologie" titre="Odontologie · l'ordonnance du chirurgien-dentiste">
@@ -633,6 +1022,29 @@ le pharmacien applique à chaque ordonnance.
   3 mois, un mois de traitement remis à la fois en règle générale [[5]](#source-onp-listes).
 - Le tableau des mentions vu plus haut vient des commentaires de l'Ordre des médecins : les
   sources de cette leçon ne donnent pas la liste détaillée pour le chirurgien-dentiste.
+
+<Explorer
+  title="L'ordonnance du chirurgien-dentiste suit les mêmes durées"
+  task="Choisissez une durée, puis faites apparaître la règle."
+  items={[
+    {
+      label: "Première délivrance",
+      scene: "rx-ruler-first",
+      states: ["L'ordonnance", "La règle"],
+      text: "Chaque case est un mois, à partir de la date de l'ordonnance (la feuille, à gauche).",
+      off: "L'ordonnance vient d'être rédigée.",
+      on: "Pour un médicament des listes I et II, la première délivrance a lieu dans les 3 mois.",
+    },
+    {
+      label: "Un mois à la fois",
+      scene: "rx-ruler-month",
+      states: ["L'ordonnance", "La règle"],
+      text: "Chaque case est un mois, à partir de la date de l'ordonnance (la feuille, à gauche).",
+      off: "L'ordonnance vient d'être rédigée.",
+      on: "Un mois de traitement est remis à la fois, en règle générale.",
+    },
+  ]}
+/>
 
 </Bloc>
 

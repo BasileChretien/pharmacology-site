@@ -1,15 +1,421 @@
 ---
 // Pictograms for the lessons on prescribing, drawn inside the <svg> of Scene.astro.
-// They hold no text.
-export const PRESCRIBING_SCENES = [] as const;
+// They hold no text. Each picture is a list of simple shapes: those of both states, those of
+// the first state only and those of the second only.
+// Shapes: a sheet with lines = a prescription, a head on shoulders = a person, a capsule or a
+// box holding one = a medicine, a block with a cross = a hospital, a small house = a pharmacy,
+// a row of cells = a duration, a tick or a cross = allowed or not.
+export const PRESCRIBING_SCENES = [
+  'rx-field-wide-mid',
+  'rx-field-wide-narrow',
+  'rx-act-prescribe',
+  'rx-act-renew',
+  'rx-act-adapt',
+  'rx-refer',
+  'rx-field-tooth',
+  'rx-recipients',
+  'rx-strictest',
+  'rx-threshold',
+  'rx-sheet-needed',
+  'rx-open-shelf',
+  'rx-consult',
+  'rx-zone-head',
+  'rx-zone-date',
+  'rx-zone-patient',
+  'rx-zone-drug',
+  'rx-zone-duration',
+  'rx-zone-sign',
+  'rx-sign-gap',
+  'rx-same-active',
+  'rx-support-qr',
+  'rx-support-secure',
+  'rx-letters',
+  'rx-volets',
+  'rx-ruler-first',
+  'rx-ruler-year',
+  'rx-ruler-month',
+  'rx-ruler-weeks',
+  'rx-ruler-days',
+  'rx-span-cut',
+  'rx-span-fractions',
+  'rx-span-overlap',
+  'rx-span-extend',
+  'rx-span-window',
+  'rx-rules-partial',
+  'rx-pharmacist-name',
+  'rx-stock',
+  'rx-cat-rh',
+  'rx-cat-ph',
+  'rx-cat-pih',
+  'rx-cat-prs',
+  'rx-cat-surv',
+  'rx-use-inside-outside',
+  'rx-use-judged',
+  'rx-frame-cpc',
+  'rx-refund',
+  'rx-exam',
+  'rx-renew-if-written',
+  'rx-renew-unless-forbidden',
+  'rx-swap',
+  'rx-margin',
+  'rx-excipient',
+] as const;
 export type PrescribingSceneName = (typeof PRESCRIBING_SCENES)[number];
 
 interface Props {
   name: string;
 }
 
+interface Shape {
+  c: string;
+  d: string;
+  tf?: string;
+}
+interface Picture {
+  both?: Shape[];
+  off: Shape[];
+  on: Shape[];
+  /** Drawn above the shapes of the state. */
+  top?: Shape[];
+}
+
 const { name } = Astro.props;
-const shown: readonly string[] = PRESCRIBING_SCENES;
+const BASE = 130;
+const capsulePath = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
+const at = (x: number, y: number): string => `translate(${x} ${y})`;
+
+// Every shape is a path, so that the markup below is a single element.
+const P = (c: string, d: string, tf?: string): Shape => ({ c, d, tf });
+const R = (c: string, x: number, y: number, w: number, h: number, rx = 0): Shape => {
+  const corner = (dx: number, dy: number): string => (rx ? `a${rx} ${rx} 0 0 1 ${dx} ${dy}` : '');
+  return P(c, `M${x + rx} ${y}h${w - 2 * rx}${corner(rx, rx)}v${h - 2 * rx}${corner(-rx, rx)}h${2 * rx - w}${corner(-rx, -rx)}v${2 * rx - h}${corner(rx, -rx)}z`);
+};
+const C = (c: string, x: number, y: number, r: number): Shape => P(c, `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`);
+
+const capsule = (x: number, y: number): Shape => P('drug', capsulePath, at(x, y));
+const tick = (x: number, y: number): Shape => P('arrow', 'M0 8l6 6l12 -15', at(x, y));
+const cross = (x: number, y: number): Shape => P('toxic', 'M0 0l14 14M14 0l-14 14', at(x, y));
+const arrowRight = (x: number, y: number, length: number): Shape => P('arrow', `M${x} ${y}h${length}m-7 -6l7 6l-7 6`);
+const baseline = (from = 14, to = 226): Shape => P('arrow', `M${from} ${BASE}H${to}`);
+const scribble = (x: number, y: number, c = 'arrow'): Shape => P(c, 'M0 0q4 -10 8 0t8 0t8 0t8 0', at(x, y));
+
+/** A sheet of paper with written lines. */
+function sheet(x: number, y: number, w = 54, h = 70, lines = 4, c = 'membrane'): Shape[] {
+  const gap = (h - 16) / Math.max(lines, 1);
+  return [R(c, x, y, w, h, 3), ...Array.from({ length: lines }, (_, i) => P('arrow', `M${x + 8} ${Math.round(y + 12 + i * gap)}h${w - 16}`))];
+}
+const sheetOutline = (x: number, y: number, w = 54, h = 70): Shape => R('filter', x, y, w, h, 3);
+
+/** A person: head and shoulders. */
+function person(x: number, y: number, c = 'protein'): Shape[] {
+  return [C(c, x, y, 9), P(c, `M${x - 14} ${y + 36}v-10a14 14 0 0 1 28 0v10z`)];
+}
+/** A box holding a capsule. */
+function box(x: number, y: number, c = 'membrane', rx = 3): Shape[] {
+  return [R(c, x, y, 40, 26, rx), capsule(x + 7, y + 6)];
+}
+const boxOutline = (x: number, y: number): Shape => R('filter', x, y, 40, 26, 3);
+function hospital(x: number, y: number): Shape[] {
+  return [R('membrane', x, y, 56, 62, 2), P('arrow', `M${x + 28} ${y + 12}v22M${x + 17} ${y + 23}h22`), R('nucleus', x + 21, y + 44, 14, 18)];
+}
+function house(x: number, y: number): Shape[] {
+  return [P('membrane', `M${x} ${y + 24}l26 -22l26 22v38h-52z`), capsule(x + 13, y + 34)];
+}
+const smallSheet = (x: number, y: number): Shape[] => sheet(x, y, 24, 30, 2);
+const smallBox = (x: number, y: number, c = 'drug'): Shape => R(c, x, y, 28, 16, 3);
+function tube(x: number, y: number, full: boolean): Shape[] {
+  const glass = P('membrane', `M${x} ${y}h16v38a8 8 0 0 1 -16 0z`);
+  return full ? [glass, P('vessel', `M${x} ${y + 16}h16v22a8 8 0 0 1 -16 0z`)] : [glass];
+}
+
+/** A row of cells for a duration: `filled` cells are full, starting after `skip`; the others are dashed. */
+function ruler(total: number, filled: number, skip = 0, c = 'target'): Shape[] {
+  const left = 22;
+  const width = 196 / total;
+  const round = (v: number): number => Math.round(v * 10) / 10;
+  return Array.from({ length: total }, (_, i) =>
+    R(i >= skip && i < skip + filled ? c : 'filter', round(left + i * width), 64, round(width - (total > 14 ? 1 : 4)), 30, 2),
+  );
+}
+const start = (): Shape[] => [...sheet(14, 10, 26, 34, 2), P('arrow', 'M27 46v14')];
+
+// A large prescription whose zones can be picked out: head, date, patient, medicine, duration, signature.
+const ZONES: Record<string, string[]> = {
+  head: ['M82 22h44', 'M82 31h36', 'M82 40h40'],
+  date: ['M126 54h32'],
+  patient: ['M82 66h62'],
+  drug: ['M82 82h76', 'M82 92h58'],
+  duration: ['M82 106h46'],
+};
+function zoned(zone: string): Picture {
+  const others = Object.entries(ZONES)
+    .filter(([key]) => key !== zone)
+    .flatMap(([, lines]) => lines.map((d) => P('arrow', d)));
+  const picked = ZONES[zone] ?? [];
+  const sign = zone === 'sign';
+  return {
+    both: [R('membrane', 70, 8, 100, 134, 3), ...others, ...(sign ? [] : [scribble(124, 126)])],
+    off: sign ? [P('filter', 'M122 126h36')] : picked.map((d) => P('filter', d)),
+    on: sign ? [scribble(124, 126, 'target-line')] : picked.map((d) => P('target-line', d)),
+  };
+}
+
+const GRID = [
+  [26, 44],
+  [80, 44],
+  [134, 44],
+  [188, 44],
+  [26, 92],
+  [80, 92],
+  [134, 92],
+  [188, 92],
+] as const;
+const capsules = (): Shape[] => GRID.map(([x, y]) => capsule(x, y));
+function field(frame: Shape): Picture {
+  return { off: [R('target', 12, 26, 216, 98, 8), ...capsules()], on: [frame, ...capsules()] };
+}
+
+const QR = [0, 1, 2, 4, 5, 9, 10, 12, 14, 16, 17, 20, 22, 23, 24];
+const qr = (x: number, y: number): Shape[] => [R('membrane', x - 3, y - 3, 41, 41, 2), ...QR.map((k) => R('dark', x + (k % 5) * 7, y + Math.floor(k / 5) * 7, 6, 6))];
+
+const tooth =
+  'M0 10c0 -14 14 -12 20 -6c6 -6 20 -8 20 6c0 14 -4 16 -6 34c-1 8 -7 8 -8 0l-2 -14c-1 -5 -7 -5 -8 0l-2 14c-1 8 -7 8 -8 0c-2 -18 -6 -20 -6 -34z';
+const heart = 'M22 40c-30 -20 -22 -44 0 -28c22 -16 30 8 0 28z';
+
+// Who prescribes (first state) and who delivers (second state), for a category of restricted prescription.
+const HOSPITAL: [number, number] = [20, 62];
+const HOUSE: [number, number] = [164, 62];
+const usualDelivery = (): Shape[] => [smallBox(176, 34), R('filter', 34, 34, 28, 16, 3)];
+// A prescriber shown apart from both buildings: a person holding a sheet, between them.
+const anyPrescriber = (): Shape[] => [...person(120, 40), ...smallSheet(108, 86)];
+function category(prescribes: Shape[], delivers: Shape[] = usualDelivery()): Picture {
+  return { both: [...hospital(...HOSPITAL), ...house(...HOUSE)], off: prescribes, on: delivers };
+}
+
+const renewBoxes = (count: number): Shape[] => [96, 140, 184].flatMap((x, i) => (i < count ? box(x, 62) : [boxOutline(x, 62)]));
+const mention = (): Shape => P('target-line', 'M30 92h30');
+
+const ROWS = [0, 1, 2, 3, 4, 5].map((i) => 12 + i * 22);
+// Six rules: the first four are ticked. The last two depend on the medicine (dashed boxes), or do not apply (empty boxes, dashed lines).
+const checklist = (lastTwoApply: 'sometimes' | 'never'): Shape[] =>
+  ROWS.flatMap((y, i) =>
+    i < 4
+      ? [R('membrane', 70, y, 16, 16, 3), P('arrow', `M98 ${y + 8}h70`), tick(69, y - 1)]
+      : lastTwoApply === 'sometimes'
+        ? [R('filter', 70, y, 16, 16, 3), P('arrow', `M98 ${y + 8}h70`)]
+        : [R('membrane', 70, y, 16, 16, 3), P('filter', `M98 ${y + 8}h70`)],
+  );
+
+const PICTURES: Record<string, Picture> = {
+  'rx-field-wide-mid': field(R('target', 12, 26, 108, 98, 8)),
+  'rx-field-wide-narrow': field(R('target', 16, 32, 44, 38, 8)),
+  'rx-act-prescribe': {
+    both: person(50, 46),
+    off: [sheetOutline(130, 36)],
+    on: sheet(130, 36),
+  },
+  'rx-act-renew': {
+    both: [...sheet(20, 36), R('target', 96, 62, 56, 26, 2)],
+    off: [R('filter', 158, 62, 56, 26, 2)],
+    on: [R('target', 158, 62, 56, 26, 2), mention()],
+  },
+  'rx-act-adapt': {
+    both: [...sheet(20, 36), baseline(100, 220)],
+    off: [R('target', 140, BASE - 40, 40, 40)],
+    on: [R('target', 140, BASE - 72, 40, 72), R('filter', 140, BASE - 40, 40, 40), mention()],
+  },
+  'rx-refer': {
+    both: person(50, 40),
+    off: [capsule(26, 100), cross(64, 100)],
+    on: [arrowRight(84, 62, 60), ...person(184, 40), capsule(160, 100), tick(198, 99)],
+  },
+  'rx-field-tooth': {
+    both: [R('target', 12, 20, 116, 112, 8), P('membrane', tooth, at(50, 34)), P('vessel', heart, at(160, 30))],
+    off: [capsule(58, 104), tick(96, 102)],
+    on: [capsule(160, 96), cross(198, 96)],
+  },
+  'rx-recipients': {
+    both: person(40, 48),
+    off: [C('filter', 98, 72, 8), ...person(152, 48, 'filter'), ...person(206, 48, 'filter')],
+    on: [C('substrate', 98, 72, 8), P('substrate', 'M88 96v-6a10 10 0 0 1 20 0v6z'), ...person(152, 48, 'substrate'), ...person(206, 48, 'substrate')],
+  },
+  'rx-strictest': {
+    both: [baseline(), R('substrate', 34, BASE - 32, 34, 32), R('substrate', 86, BASE - 84, 34, 84)],
+    off: [R('filter', 160, BASE - 84, 40, 84)],
+    on: [R('target', 160, BASE - 84, 40, 84), P('filter', `M86 ${BASE - 84}h114`)],
+  },
+  'rx-threshold': {
+    both: [baseline(20, 130), P('filter', 'M20 76h110')],
+    off: [R('target', 56, BASE - 92, 38, 92), ...sheet(164, 40, 48, 60)],
+    on: [R('target', 56, BASE - 36, 38, 36), sheetOutline(164, 40, 48, 60)],
+  },
+  'rx-sheet-needed': {
+    both: [...person(34, 44, 'substrate'), ...box(180, 62)],
+    off: [...sheet(70, 52, 36, 46, 3), arrowRight(114, 76, 56)],
+    on: [arrowRight(64, 76, 106)],
+  },
+  'rx-open-shelf': {
+    both: [...person(34, 40, 'substrate'), R('membrane', 118, 24, 10, 106)],
+    off: box(166, 62),
+    on: box(64, 92),
+  },
+  'rx-consult': {
+    both: person(36, 44),
+    off: [...person(104, 44, 'filter'), sheetOutline(162, 40, 50, 64), cross(180, 66)],
+    on: [...person(104, 44, 'substrate'), ...sheet(162, 40, 50, 64), tick(178, 112)],
+  },
+  'rx-zone-head': zoned('head'),
+  'rx-zone-date': zoned('date'),
+  'rx-zone-patient': zoned('patient'),
+  'rx-zone-drug': zoned('drug'),
+  'rx-zone-duration': zoned('duration'),
+  'rx-zone-sign': zoned('sign'),
+  'rx-sign-gap': {
+    both: [R('membrane', 70, 8, 100, 134, 3), P('arrow', 'M82 24h76'), P('arrow', 'M82 36h60'), P('arrow', 'M82 48h70')],
+    off: [P('toxic', 'M82 78h66'), scribble(124, 126)],
+    on: [scribble(124, 64), P('arrow', 'M82 82L158 132')],
+  },
+  'rx-same-active': {
+    both: [R('membrane', 18, 42, 58, 64, 3), R('vessel', 91, 42, 58, 64, 14), R('substrate', 164, 42, 58, 64, 3)],
+    off: [P('arrow', 'M28 60h38M28 72h24'), P('arrow', 'M104 74h32'), P('arrow', 'M174 58h20M174 70h38M174 82h28')],
+    on: [capsule(34, 67), capsule(107, 67), capsule(180, 67)],
+  },
+  'rx-support-qr': {
+    both: [...sheet(74, 10, 92, 130, 4), scribble(84, 126)],
+    off: [],
+    on: qr(118, 92),
+  },
+  'rx-support-secure': {
+    both: [R('membrane', 74, 10, 92, 130, 3)],
+    off: [P('arrow', 'M84 30h72M84 54h72M84 78h72M84 102h50')],
+    on: [
+      P('filter', 'M80 60l40 -44M96 132l64 -70M80 110l80 -88'),
+      R('substrate', 80, 16, 80, 16, 2),
+      P('arrow', 'M84 54h72M84 78h72M84 102h40'),
+      R('nucleus', 138, 112, 18, 18),
+    ],
+  },
+  'rx-letters': {
+    both: [R('membrane', 50, 16, 140, 118, 3), capsule(62, 36), capsule(62, 68), capsule(62, 100)],
+    off: [P('arrow', 'M104 43h8'), P('arrow', 'M104 75h8'), P('arrow', 'M104 107h8')],
+    on: [P('target-line', 'M104 43h70'), P('target-line', 'M104 75h56'), P('target-line', 'M104 107h64')],
+  },
+  'rx-volets': {
+    off: [0, 1, 2, 3].flatMap((i) => sheet(78 + i * 8, 22 + i * 8, 60, 78, 3)),
+    on: [
+      ...[14, 70, 126, 182].flatMap((x) => sheet(x, 14, 44, 56, 3)),
+      C('substrate', 36, 90, 8),
+      P('substrate', 'M24 118v-8a12 12 0 0 1 24 0v8z'),
+      C('ion', 92, 100, 10),
+      C('ion', 148, 100, 10),
+      P('membrane', 'M186 104l18 -16l18 16v22h-36z'),
+    ],
+  },
+  'rx-ruler-first': { both: start(), off: ruler(12, 0), on: ruler(12, 3) },
+  'rx-ruler-year': { both: start(), off: ruler(12, 0), on: ruler(12, 12) },
+  'rx-ruler-month': { both: start(), off: ruler(12, 0), on: ruler(12, 1) },
+  'rx-ruler-weeks': { both: start(), off: ruler(12, 4), on: ruler(12, 12) },
+  'rx-ruler-days': { both: start(), off: ruler(4, 4), on: ruler(4, 1) },
+  'rx-span-cut': { both: start(), off: ruler(28, 28), on: ruler(28, 20, 8) },
+  'rx-span-fractions': {
+    both: start(),
+    off: [R('target', 22, 64, 196, 30, 2)],
+    on: [0, 1, 2, 3].map((i) => R('target', 22 + i * 50, 64, 44, 30, 2)),
+  },
+  'rx-span-overlap': {
+    both: [R('target', 20, 44, 104, 24, 2), P('filter', 'M124 30v96')],
+    off: [R('substrate', 128, 88, 96, 24, 2), tick(60, 86)],
+    on: [R('substrate', 84, 88, 96, 24, 2), cross(40, 92)],
+  },
+  'rx-span-extend': {
+    both: [...start(), ...[0, 1, 2].map((i) => R('target', 22 + i * 33, 64, 29, 30, 2)), P('filter', 'M121 50v58')],
+    off: [3, 4, 5].map((i) => R('filter', 26 + i * 33, 64, 29, 30, 2)),
+    on: [3, 4, 5].map((i) => R('substrate', 26 + i * 33, 64, 29, 30, 2)),
+  },
+  'rx-span-window': {
+    both: [P('arrow', 'M14 104H226')],
+    off: [],
+    on: [R('target', 64, 60, 132, 30, 2), P('filter', 'M64 50v60M196 50v60')],
+    top: [C('ion', 100, 75, 9), C('dark', 100, 75, 3), C('ion', 160, 75, 9)],
+  },
+  'rx-rules-partial': { off: checklist('sometimes'), on: checklist('never') },
+  'rx-pharmacist-name': {
+    both: [...sheet(34, 30, 60, 84), ...house(160, 42)],
+    off: [],
+    on: [P('target-line', 'M44 100h36'), P('filter', 'M96 100h62')],
+  },
+  'rx-stock': {
+    both: [R('membrane', 40, 30, 160, 100, 6), R('nucleus', 110, 16, 20, 16, 2), P('arrow', 'M114 16v-4a6 6 0 0 1 12 0v4')],
+    off: [],
+    on: [0, 1, 2, 3, 4].flatMap((i) => [capsule(50 + i * 29, 54), capsule(50 + i * 29, 92)]),
+  },
+  'rx-cat-rh': category([sheetOutline(36, 24, 24, 30)], [smallBox(34, 34), cross(184, 36)]),
+  'rx-cat-ph': category(smallSheet(36, 24)),
+  'rx-cat-pih': category([...smallSheet(36, 24), arrowRight(66, 40, 32), ...anyPrescriber()]),
+  'rx-cat-prs': category(anyPrescriber()),
+  'rx-cat-surv': category([...anyPrescriber(), ...tube(140, 74, true), tick(139, 122)]),
+  'rx-use-inside-outside': {
+    both: [R('filter', 18, 24, 112, 102, 8)],
+    off: [capsule(60, 68)],
+    on: [capsule(166, 68)],
+  },
+  'rx-use-judged': {
+    both: [R('filter', 18, 24, 112, 102, 8), capsule(166, 60)],
+    off: [tick(170, 92)],
+    on: [cross(172, 92)],
+  },
+  'rx-frame-cpc': {
+    both: [R('filter', 18, 24, 112, 102, 8)],
+    off: [],
+    on: [R('target', 142, 36, 80, 78, 8)],
+    top: [capsule(168, 68)],
+  },
+  'rx-refund': {
+    both: [...person(44, 44, 'substrate'), C('ion', 180, 66, 18)],
+    off: [cross(120, 60)],
+    on: [P('arrow', 'M154 66h-66m7 -6l-7 6l7 6'), C('ion', 60, 112, 9)],
+  },
+  'rx-exam': {
+    both: [R('membrane', 126, 30, 64, 90, 3), P('arrow', 'M136 46h44M136 60h44M136 74h30')],
+    off: [...tube(56, 46, false), P('filter', 'M136 100h40')],
+    on: [...tube(56, 46, true), tick(54, 100), P('target-line', 'M136 100h40')],
+  },
+  'rx-renew-if-written': {
+    both: sheet(20, 36, 50, 66),
+    off: renewBoxes(1),
+    on: [...renewBoxes(3), mention()],
+  },
+  'rx-renew-unless-forbidden': {
+    both: sheet(20, 36, 50, 66),
+    off: renewBoxes(3),
+    on: [...renewBoxes(1), mention()],
+  },
+  'rx-swap': {
+    both: sheet(14, 40, 46, 62),
+    off: [boxOutline(84, 58), arrowRight(130, 71, 30), ...box(172, 58, 'vessel', 12)],
+    on: [P('target-line', 'M22 94h30'), ...box(84, 58), R('filter', 172, 58, 40, 26, 12), cross(146, 64)],
+  },
+  'rx-margin': {
+    both: [baseline(30, 210), C('ion', 120, 75, 8)],
+    off: [P('toxic', 'M40 34h160'), P('filter', 'M40 116h160')],
+    on: [P('toxic', 'M40 60h160'), P('filter', 'M40 90h160')],
+  },
+  'rx-excipient': {
+    both: [R('membrane', 26, 40, 78, 70, 3), R('vessel', 136, 40, 78, 70, 14), capsule(52, 54), capsule(162, 54)],
+    off: [],
+    on: [C('ion', 52, 92, 6), C('ion', 76, 92, 6), C('ion', 162, 92, 6), R('substrate', 180, 85, 14, 14)],
+  },
+};
+
+const picture = PICTURES[name];
+const groups: [string | undefined, Shape[]][] = picture
+  ? [
+      [undefined, picture.both ?? []],
+      ['s-off', picture.off],
+      ['s-on', picture.on],
+      [undefined, picture.top ?? []],
+    ]
+  : [];
 ---
 
-{shown.includes(name) && <g />}
+{groups.map(([state, shapes]) => <g class={state}>{shapes.map((s) => <path class={s.c} d={s.d} transform={s.tf} />)}</g>)}

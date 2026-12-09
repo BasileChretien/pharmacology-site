@@ -162,6 +162,29 @@ restreinte, qui règle qui a le droit de prescrire et avec quelle surveillance ;
 médicament d'exception, qui règle à quelle condition l'assurance maladie rembourse ; et la
 prescription hors de l'autorisation du médicament.
 
+<Explorer
+  title="Les régimes de la leçon, et la question que chacun règle"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "Stupéfiants et assimilés",
+      scene: "rx-support-secure",
+      states: ["Ordonnance ordinaire", "Ordonnance sécurisée"],
+      text: "La question : sur quel support, pour combien de jours, avec quelles mentions.",
+      off: "Une ordonnance ordinaire, sur papier.",
+      on: "L'ordonnance sécurisée sur papier, l'un des deux supports décrits plus bas.",
+    },
+    {
+      label: "Hypnotiques et anxiolytiques",
+      scene: "rx-ruler-weeks",
+      states: ["Hypnotique", "Anxiolytique"],
+      text: "La question : pour combien de semaines. Chaque case est une semaine.",
+      off: "Hypnotique de la liste I : 4 semaines au plus.",
+      on: "Anxiolytique de la liste I : 12 semaines au plus.",
+    },
+  ]}
+/>
+
 Les régimes de la leçon, en une ligne chacun :
 
 | Régime | La question qu'il règle |
@@ -207,6 +230,33 @@ Trois mots reviennent dans les textes sur les stupéfiants [[16]](#source-ansm-b
   prescription, son commerce ou toute autre utilisation à des fins frauduleuses ou
   lucratives.
 
+<Explorer
+  title="Le vocabulaire : un classement et trois mots"
+  task="Choisissez une notion."
+  items={[
+    {
+      label: "Le régime le plus strict l'emporte",
+      scene: "rx-strictest",
+      states: ["Les deux substances", "Le médicament"],
+      text: "La hauteur d'une barre représente la sévérité du régime ; les hauteurs sont arbitraires.",
+      off: "Deux substances : l'une suit un régime moins strict, l'autre un régime plus strict.",
+      on: "Le médicament suit le régime le plus strict des deux, dans cet ordre : stupéfiant, liste I, liste II.",
+    },
+    {
+      label: "Mésusage",
+      text: "Un usage voulu, dans un but médical, mais non conforme à l'autorisation ainsi qu'aux recommandations de bonnes pratiques, et inapproprié.",
+    },
+    {
+      label: "Abus",
+      text: "L'utilisation excessive et volontaire d'une substance psychoactive, avec des conséquences néfastes pour la santé physique ou psychique.",
+    },
+    {
+      label: "Usage détourné",
+      text: "La consommation d'un médicament à des fins récréatives, ou sa prescription, son commerce ou toute autre utilisation à des fins frauduleuses ou lucratives.",
+    },
+  ]}
+/>
+
 ## Les stupéfiants et leurs « assimilés » : de quoi parle-t-on
 
 Les médicaments qui contiennent une substance classée comme **stupéfiant** suivent la
@@ -243,6 +293,21 @@ aussi. Tous sauf la prégabaline s'écrivent en toutes lettres [[11]](#source-md
 La règle pratique : devant un stupéfiant ou un assimilé, on ne récite pas, on ouvre le
 tableau de Meddispar à la ligne du médicament [[5]](#source-md-stup-prescription).
 
+<Explorer
+  title="Stupéfiant ou assimilé : toutes les règles, ou une partie"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Une partie seulement",
+      scene: "rx-rules-partial",
+      states: ["Stupéfiant", "Assimilé"],
+      text: "Chaque ligne est une règle du régime des stupéfiants. Le nombre de lignes et de cases cochées est un exemple.",
+      off: "Stupéfiant : la réglementation la plus stricte, pour la détention, la prescription, la délivrance et la traçabilité. Les deux cases en tirets : des règles qui ne valent que pour certains stupéfiants.",
+      on: "Assimilé : toutes ces règles ou une partie seulement, selon le médicament. Dans cet exemple, quatre s'appliquent et deux ne s'appliquent pas (cases vides). La règle se lit médicament par médicament, dans le tableau de Meddispar.",
+    },
+  ]}
+/>
+
 ## Hypnotiques et anxiolytiques
 
 Un **hypnotique** est ici un médicament dont l'indication est l'insomnie ; un
@@ -277,6 +342,29 @@ ajoute, d'après le tableau de Meddispar [[11]](#source-md-tableau-assimiles) [[
 Ce qu'il n'ajoute pas : la délivrance n'est pas fractionnée, le nom du pharmacien n'a pas à
 figurer sur l'ordonnance, et le patient garde 3 mois pour présenter l'ordonnance, comme
 pour tout médicament des listes I et II.
+
+<Explorer
+  title="Hypnotiques et anxiolytiques de la liste I : les durées, et l'exemple du zolpidem"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "Hypnotiques et anxiolytiques",
+      scene: "rx-ruler-weeks",
+      states: ["Hypnotique", "Anxiolytique"],
+      text: "Chaque case est une semaine. Si le médicament a les deux propriétés et porte l'indication « insomnie », la règle la plus stricte l'emporte : 4 semaines.",
+      off: "Hypnotique de la liste I : 4 semaines au plus.",
+      on: "Anxiolytique de la liste I : 12 semaines au plus.",
+    },
+    {
+      label: "Le zolpidem",
+      scene: "rx-rules-partial",
+      states: ["Les six règles", "Zolpidem"],
+      text: "Six règles, de haut en bas : le support, les toutes lettres, les 28 jours, l'interdiction du chevauchement, le fractionnement, le nom du pharmacien.",
+      off: "Les six règles du régime des stupéfiants : les quatre premières sont cochées ; les deux dernières, en tirets, ne valent que pour certains médicaments.",
+      on: "Zolpidem par voie orale, d'après le tableau de Meddispar : les quatre premières s'appliquent ; le fractionnement et le nom du pharmacien ne s'appliquent pas (cases vides).",
+    },
+  ]}
+/>
 
 <Verif
   question="Un médecin fictif prescrit du zolpidem par voie orale. D'après le tableau de Meddispar, laquelle de ces règles des stupéfiants ne s'applique PAS à ce médicament ?"
@@ -351,6 +439,45 @@ que décrit Meddispar : renouveler ou adapter une ordonnance médicale, pour une
 suit. Ensuite, dans tous les cas, l'ordonnance suit les règles du médicament, lues dans le
 tableau de Meddispar.
 
+<Explorer
+  title="Qui peut prescrire un stupéfiant, et dans quelle limite"
+  task="Choisissez un prescripteur."
+  items={[
+    {
+      label: "Médecin",
+      scene: "rx-refer",
+      states: ["Ce médecin", "Les médecins désignés"],
+      text: "Tout stupéfiant ou assimilé, sauf quand la première prescription est réservée à certains médecins.",
+      off: "Pour certains médicaments, ce médecin ne peut pas faire la première prescription.",
+      on: "Elle est réservée : pour la méthadone en gélules, aux médecins des CSAPA et des services hospitaliers spécialisés dans les soins aux toxicomanes ; pour le méthylphénidate, chaque année, aux spécialistes et aux services de neurologie, de pédiatrie ou de psychiatrie.",
+    },
+    {
+      label: "Chirurgien-dentiste",
+      scene: "rx-field-tooth",
+      states: ["Dans l'art dentaire", "Hors de l'art dentaire"],
+      text: "Le cadre réunit la bouche, les dents, les maxillaires et les tissus attenants.",
+      off: "Ce qui est nécessaire à l'exercice de l'art dentaire : oui.",
+      on: "En dehors de l'art dentaire : non.",
+    },
+    {
+      label: "Sage-femme",
+      scene: "rx-field-wide-narrow",
+      states: ["Tous", "La sage-femme"],
+      text: "Chaque gélule est un médicament ; le cadre, ce que la sage-femme peut prescrire. Le dessin est une image.",
+      off: "Les stupéfiants et leurs assimilés, pris ensemble.",
+      on: "Un seul stupéfiant : le chlorhydrate de morphine en ampoules injectables de 10 mg, deux ampoules au plus par patiente. Pour les assimilés, cette leçon suit l'annexe 41-4, dont la liste d'antalgiques comprend le tramadol, seul ou associé au paracétamol, et l'association de paracétamol et de codéine.",
+    },
+    {
+      label: "Infirmier en pratique avancée",
+      scene: "rx-act-renew",
+      states: ["Ordonnance médicale", "Renouvelée par l'IPA"],
+      text: "D'après la page de Meddispar. Les deux blocs sont deux périodes de traitement.",
+      off: "Un médecin a rédigé l'ordonnance.",
+      on: "L'IPA peut la renouveler ou l'adapter, pour les maladies dont il assure le suivi. L'arrêté du 25 avril 2025 ajoute des listes de médicaments qu'il peut prescrire lui-même, selon son domaine d'intervention ; le mot « stupéfiant » n'y figure pas. Aucun des textes lus pour cette leçon ne dit en toutes lettres si un IPA peut prescrire pour la première fois un médicament classé comme stupéfiant.",
+    },
+  ]}
+/>
+
 ## Sur quel support
 
 Depuis le 22 décembre 2023, deux supports sont possibles [[5]](#source-md-stup-prescription) :
@@ -368,6 +495,29 @@ Depuis le 22 décembre 2023, deux supports sont possibles [[5]](#source-md-stup-
 
 Seuls des éditeurs agréés par l'Association française de normalisation (AFNOR) fabriquent
 les ordonnances sécurisées [[5]](#source-md-stup-prescription).
+
+<Explorer
+  title="Deux supports pour une ordonnance de stupéfiant"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "Ordonnance numérique",
+      scene: "rx-support-qr",
+      states: ["Ordonnance ordinaire", "Ordonnance numérique"],
+      text: "Ce support est possible depuis le 22 décembre 2023 ; l'ordonnance sécurisée sur papier ne sert qu'à défaut.",
+      off: "Une ordonnance ordinaire, sur papier.",
+      on: "Établie dans le logiciel d'aide à la prescription, elle est imprimée et remise au patient. Elle porte un QR code, qui contient un numéro unique de prescription : le pharmacien équipé d'un logiciel compatible y lit directement l'ordonnance.",
+    },
+    {
+      label: "Ordonnance sécurisée",
+      scene: "rx-support-secure",
+      states: ["Ordonnance ordinaire", "Ordonnance sécurisée"],
+      text: "Le support papier, à défaut d'ordonnance numérique.",
+      off: "Une ordonnance ordinaire, sur papier.",
+      on: "Un papier filigrané blanc, des mentions imprimées à l'avance en bleu, un numéro de lot, et un petit carré où le prescripteur inscrit le nombre de médicaments prescrits. Il y écrit aussi le motif qui l'a empêché d'établir une ordonnance numérique.",
+    },
+  ]}
+/>
 
 ## Ce que le prescripteur doit écrire
 
@@ -388,6 +538,45 @@ fixe la durée maximale de chacune. Le prescripteur écrit alors sur l'ordonnanc
 traitement de chaque fraction. Il peut écarter le fractionnement, pour une raison tenant à
 la situation du patient, par la mention « délivrance en une seule fois »
 [[12]](#source-md-stup-delivrance).
+
+<Explorer
+  title="Quatre règles d'écriture pour un stupéfiant"
+  task="Choisissez une règle, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "En toutes lettres",
+      scene: "rx-letters",
+      states: ["En chiffres", "En toutes lettres"],
+      text: "Trois lignes : le nombre d'unités par prise, le nombre de prises, le dosage.",
+      off: "En chiffres : ce n'est pas la règle pour un stupéfiant.",
+      on: "En toutes lettres, pour les trois.",
+    },
+    {
+      label: "28 jours au plus",
+      scene: "rx-ruler-days",
+      states: ["28 jours", "7 jours"],
+      text: "Chaque case est une semaine.",
+      off: "28 jours au plus, soit 4 semaines : il est interdit de prescrire pour une durée plus longue.",
+      on: "Pour certains médicaments, la durée est réduite à 14 ou à 7 jours : ici, 7 jours.",
+    },
+    {
+      label: "Pas de chevauchement",
+      scene: "rx-span-overlap",
+      states: ["À la suite", "Chevauchement"],
+      text: "En haut la période couverte par la première ordonnance, en bas celle de la nouvelle. La ligne en tirets marque la fin de la première.",
+      off: "La nouvelle ordonnance commence après la fin de la précédente.",
+      on: "La nouvelle ordonnance porte sur une période déjà couverte : le même prescripteur ne peut pas l'établir, et elle ne peut pas être exécutée, sauf s'il l'écrit expressément sur l'ordonnance.",
+    },
+    {
+      label: "Le fractionnement",
+      scene: "rx-span-fractions",
+      states: ["En une fois", "Par fractions"],
+      text: "Un traitement fictif de 28 jours.",
+      off: "Sans fractionnement imposé, ou avec la mention « délivrance en une seule fois » : le traitement est remis en une fois.",
+      on: "Fractions de 7 jours : le pharmacien remet le traitement en quatre fois, 28 / 7 = 4. Le prescripteur écrit sur l'ordonnance la durée de traitement de chaque fraction.",
+    },
+  ]}
+/>
 
 Quelques lignes du tableau de Meddispar, au 14 novembre 2025 [[10]](#source-md-tableau-stup) :
 
@@ -447,6 +636,29 @@ troisième jour après la date prévue de sortie [[5]](#source-md-stup-prescript
 Les assimilés ne suivent pas cette règle des 3 jours : le délai de présentation reste de
 3 mois [[12]](#source-md-stup-delivrance).
 
+<Explorer
+  title="Trois jours pour présenter l'ordonnance, et le cas de l'intervention programmée"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "Présentée en retard",
+      scene: "rx-span-cut",
+      states: ["Dans les 3 jours", "Après 8 jours"],
+      text: "Une ordonnance fictive de 28 jours ; chaque case est un jour.",
+      off: "Présentée dans les 3 jours qui suivent sa date : elle est exécutée en totalité.",
+      on: "Présentée alors que 8 jours sont écoulés : le pharmacien délivre pour 28 − 8 = 20 jours.",
+    },
+    {
+      label: "Intervention programmée",
+      scene: "rx-span-window",
+      states: ["Les deux dates", "La période"],
+      text: "Le premier rond marque la date de l'intervention ; le second, la date prévue de sortie.",
+      off: "Le prescripteur écrit ces deux dates, et la période pendant laquelle le pharmacien peut délivrer.",
+      on: "L'ordonnance est exécutée en totalité si elle est présentée entre le troisième jour avant l'intervention et le troisième jour après la date prévue de sortie.",
+    },
+  ]}
+/>
+
 ## Le nom du pharmacien
 
 Pour quelques médicaments exposés au mésusage ou à l'usage détourné, la prise en charge par
@@ -457,6 +669,21 @@ haut dosage (plus de 0,2 mg par prise), le flunitrazépam, la méthadone et le m
 [[5]](#source-md-stup-prescription). Les tableaux de Meddispar du 14 novembre 2025 cochent cette
 mention pour la buprénorphine, la méthadone et le méthylphénidate ; le flunitrazépam n'y
 figure pas [[10]](#source-md-tableau-stup) [[11]](#source-md-tableau-assimiles).
+
+<Explorer
+  title="Le nom du pharmacien sur l'ordonnance"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Une condition de prise en charge",
+      scene: "rx-pharmacist-name",
+      states: ["Sans le nom", "Avec le nom"],
+      text: "À gauche l'ordonnance, à droite la pharmacie. La règle vaut pour quelques médicaments exposés au mésusage ou à l'usage détourné.",
+      off: "Sans le nom : l'ordonnance du dessin avant cette mention. La règle ne vise que quelques médicaments.",
+      on: "Le patient indique à chaque prescription le nom du pharmacien qui délivrera, et le médecin l'inscrit sur l'ordonnance : la prise en charge par l'assurance maladie en dépend.",
+    },
+  ]}
+/>
 
 <Verif
   question="Un médecin fictif prescrit un stupéfiant sur une ordonnance sécurisée. Comment doit-il écrire le nombre d'unités par prise, le nombre de prises et le dosage ?"
@@ -480,6 +707,29 @@ figure pas [[10]](#source-md-tableau-stup) [[11]](#source-md-tableau-assimiles).
 - Pour la buprénorphine orale à haut dosage, la méthadone et le méthylphénidate, le nom du
   pharmacien figure sur l'ordonnance [[5]](#source-md-stup-prescription).
 
+<Explorer
+  title="Avant de prescrire : lire la ligne du médicament"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "Stupéfiant ou assimilé",
+      scene: "rx-rules-partial",
+      states: ["Stupéfiant", "Assimilé"],
+      text: "Six règles, de haut en bas : le support, les toutes lettres, les 28 jours, l'interdiction du chevauchement, le fractionnement, le nom du pharmacien.",
+      off: "Pour un stupéfiant : support numérique ou sécurisé, toutes lettres, 28 jours au plus, pas de chevauchement sans mention expresse ; fractions et nom du pharmacien selon le médicament (cases en tirets).",
+      on: "Pour un assimilé, une partie seulement s'applique : la ligne du tableau de Meddispar dit lesquelles. Le dessin en montre un exemple, avec deux règles qui ne s'appliquent pas (cases vides).",
+    },
+    {
+      label: "Le nom du pharmacien",
+      scene: "rx-pharmacist-name",
+      states: ["Sans le nom", "Avec le nom"],
+      text: "À gauche l'ordonnance, à droite la pharmacie.",
+      off: "Les tableaux de Meddispar du 14 novembre 2025 cochent cette mention pour la buprénorphine, la méthadone et le méthylphénidate ; le flunitrazépam n'y figure pas.",
+      on: "Pour la buprénorphine orale à haut dosage, la méthadone et le méthylphénidate, le nom du pharmacien figure sur l'ordonnance.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="pharmacie" titre="Pharmacie · ce que le pharmacien contrôle">
@@ -495,6 +745,21 @@ figure pas [[10]](#source-md-tableau-stup) [[11]](#source-md-tableau-assimiles).
   lisent médicament par médicament [[12]](#source-md-stup-delivrance) [[11]](#source-md-tableau-assimiles).
 - Les commandes de stupéfiants ou d'assimilés faites par un professionnel pour son exercice
   se font toujours sur ordonnance sécurisée papier [[5]](#source-md-stup-prescription).
+
+<Explorer
+  title="Au comptoir : l'ordonnance de stupéfiant présentée en retard"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "La durée qui reste",
+      scene: "rx-span-cut",
+      states: ["Dans les 3 jours", "Plus tard"],
+      text: "Une ordonnance fictive de 28 jours ; chaque case est un jour.",
+      off: "Présentée dans les 3 jours : le pharmacien l'exécute en totalité.",
+      on: "Présentée plus tard, ici après 8 jours : il ne délivre que pour la durée qui reste, en ouvrant une boîte s'il le faut.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -519,6 +784,29 @@ figure pas [[10]](#source-md-tableau-stup) [[11]](#source-md-tableau-assimiles).
 - En pratique avancée : voir plus haut ce que disent la page de Meddispar et l'arrêté du
   25 avril 2025 [[5]](#source-md-stup-prescription) [[17]](#source-ipa-arrete-2025).
 
+<Explorer
+  title="Reconnaître une ordonnance de stupéfiant"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "Le support",
+      scene: "rx-support-secure",
+      states: ["Ordonnance ordinaire", "Ordonnance sécurisée"],
+      text: "Le support est numérique, avec un QR code, ou sécurisé sur papier : le dessin montre le second.",
+      off: "Une ordonnance ordinaire, sur papier.",
+      on: "L'ordonnance sécurisée : papier filigrané, mentions imprimées à l'avance, petit carré pour le nombre de médicaments prescrits.",
+    },
+    {
+      label: "La posologie",
+      scene: "rx-letters",
+      states: ["En chiffres", "En toutes lettres"],
+      text: "Trois lignes : le nombre d'unités par prise, le nombre de prises, le dosage.",
+      off: "En chiffres : ce n'est pas la règle pour un stupéfiant.",
+      on: "En toutes lettres : une ordonnance de stupéfiant.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="maieutique" titre="Maïeutique · un stupéfiant, et des assimilés">
@@ -536,6 +824,21 @@ figure pas [[10]](#source-md-tableau-stup) [[11]](#source-md-tableau-assimiles).
   [[5]](#source-md-stup-prescription) : les deux sources sont comparées plus haut, et cette
   leçon suit l'annexe, plus récente.
 
+<Explorer
+  title="La provision de la sage-femme"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Dix unités de prise",
+      scene: "rx-stock",
+      states: ["Avant la commande", "La provision"],
+      text: "Chaque gélule du dessin représente une unité de prise.",
+      off: "La sage-femme commande sa provision sur une ordonnance sécurisée papier.",
+      on: "Pour son usage professionnel, elle peut détenir une provision d'un seul stupéfiant, le chlorhydrate de morphine en ampoules injectables de 10 mg, fixée à dix unités de prise.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="odontologie" titre="Odontologie · les stupéfiants de l'art dentaire">
@@ -547,6 +850,29 @@ figure pas [[10]](#source-md-tableau-stup) [[11]](#source-md-tableau-assimiles).
   pour 28 jours au plus [[5]](#source-md-stup-prescription).
 - Pour l'usage de l'art dentaire, il peut détenir une provision de stupéfiants fixée à dix
   unités de prise, commandée sur une ordonnance sécurisée papier [[13]](#source-md-stup-commande).
+
+<Explorer
+  title="Les stupéfiants du chirurgien-dentiste : le champ et la provision"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "L'art dentaire",
+      scene: "rx-field-tooth",
+      states: ["Dans l'art dentaire", "Hors de l'art dentaire"],
+      text: "Le cadre réunit la bouche, les dents, les maxillaires et les tissus attenants.",
+      off: "Le chirurgien-dentiste peut prescrire les stupéfiants nécessaires à l'exercice de l'art dentaire, sur ordonnance numérique ou, à défaut, sécurisée, en toutes lettres et pour 28 jours au plus.",
+      on: "En dehors de l'art dentaire, il ne le peut pas.",
+    },
+    {
+      label: "La provision",
+      scene: "rx-stock",
+      states: ["Avant la commande", "La provision"],
+      text: "Chaque gélule du dessin représente une unité de prise.",
+      off: "Le chirurgien-dentiste commande sa provision sur une ordonnance sécurisée papier.",
+      on: "Pour l'usage de l'art dentaire, il peut détenir une provision de stupéfiants fixée à dix unités de prise.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -567,6 +893,21 @@ figure pas [[10]](#source-md-tableau-stup) [[11]](#source-md-tableau-assimiles).
   reconnaître aide à comprendre leur traitement : un support numérique ou sécurisé et une
   posologie en toutes lettres signalent un stupéfiant ou un assimilé
   [[5]](#source-md-stup-prescription).
+
+<Explorer
+  title="Reconnaître l'ordonnance d'un patient"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      label: "Deux signes",
+      scene: "rx-support-secure",
+      states: ["Ordonnance ordinaire", "Stupéfiant ou assimilé"],
+      text: "Vous ne rédigerez pas ces ordonnances, mais vos patients en reçoivent.",
+      off: "Une ordonnance ordinaire, sur papier.",
+      on: "Un support numérique ou sécurisé, et une posologie en toutes lettres, signalent un stupéfiant ou un assimilé. Le dessin montre le support sécurisé sur papier.",
+    },
+  ]}
+/>
 
 </Bloc>
 
