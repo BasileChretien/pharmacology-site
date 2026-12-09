@@ -84,6 +84,20 @@ la leçon sur l'administration des médicaments.
   **indépendante** : le second refait lui-même le contrôle, et si besoin le calcul, au lieu
   de regarder travailler le premier [[4]](#source-has-administration).
 
+<Explorer
+  title="Perfuseur et pousse-seringue électrique"
+  items={[
+    {
+      label: "Deux appareils",
+      scene: "drip-vs-pump",
+      states: ["Perfuseur", "Pousse-seringue électrique"],
+      text: "Deux appareils dont ces textes décrivent l'usage.",
+      off: "Perfuseur : il a une chambre compte-gouttes, où l'on compte les gouttes pour régler le débit d'une perfusion.",
+      on: "Pousse-seringue électrique : le contenu d'une seringue est perfusé à débit constant, à une vitesse réglée en mL par heure.",
+    },
+  ]}
+/>
+
 ## Les unités d'abord
 
 Avant de calculer, on met toutes les valeurs dans la même unité
@@ -92,6 +106,34 @@ Avant de calculer, on met toutes les valeurs dans la même unité
 - masse : 1 g = 1 000 mg ; 1 mg = 1 000 µg ;
 - volume : 1 L = 1 000 mL ;
 - temps : 1 h = 60 min.
+
+<Explorer
+  variant="scale"
+  title="Mettre toutes les valeurs dans la même unité"
+  task="Choisissez une conversion."
+  items={[
+    {
+      tick: "Masse",
+      label: "1 g = 1 000 mg",
+      text: "Exemple de la leçon : une prescription de 0,3 g se convertit en 300 mg avant le calcul.",
+    },
+    {
+      tick: "Masse",
+      label: "1 mg = 1 000 µg",
+      text: "Un milligramme vaut mille microgrammes.",
+    },
+    {
+      tick: "Volume",
+      label: "1 L = 1 000 mL",
+      text: "Un litre vaut mille millilitres.",
+    },
+    {
+      tick: "Temps",
+      label: "1 h = 60 min",
+      text: "Exemple de la leçon : 4 heures se convertissent en 240 minutes pour compter des gouttes par minute.",
+    },
+  ]}
+/>
 
 À propos de l'enfant, le guide de la HAS cite parmi les causes d'erreurs de dose une
 décimale mal lue, une confusion d'unités et un calcul inexact
@@ -121,6 +163,12 @@ unité de volume [[2]](#source-omedit-calcul-memo) :
 - concentration = quantité / volume = 50 mg / 10 mL = 5 mg par mL ;
 - volume à prélever = dose prescrite / concentration = 20 mg / 5 mg par mL = 4 mL.
 
+<DoseCalc
+  mode="volume"
+  title="La règle de trois : quel volume prélever ?"
+  task="Doublez la quantité contenue dans l'ampoule sans changer la dose prescrite : que devient le volume à prélever ?"
+/>
+
 Exemple 2, avec une conversion. La prescription demande 0,3 g de médicament X. Le flacon
 contient 750 mg dans 5 mL. On convertit d'abord : 0,3 g = 300 mg.
 
@@ -148,6 +196,12 @@ En pédiatrie, le guide de la HAS demande de tracer le calcul sur une fiche rés
 effet, et de faire vérifier la préparation et le calcul par un second professionnel
 [[4]](#source-has-administration).
 
+<DoseCalc
+  mode="weight"
+  title="Une dose selon le poids, pour un enfant fictif"
+  task="Changez le poids de l'enfant : que deviennent la dose d'une prise et le volume à donner ?"
+/>
+
 ## Une concentration en pourcentage
 
 Un produit dosé à x % contient x grammes de produit actif pour 100 mL
@@ -158,6 +212,12 @@ Exemple 4. Une ampoule de 20 mL de médicament X est dosée à 5 %, soit 5 g pou
 $$
 \text{quantité} = \frac{5 \text{ g} \times 20 \text{ mL}}{100 \text{ mL}} = 1 \text{ g}
 $$
+
+<DoseCalc
+  mode="percent"
+  title="Un pourcentage : des grammes pour 100 mL"
+  task="Gardez 5 % et faites varier le volume de l'ampoule : comment la quantité de produit actif change-t-elle ?"
+/>
 
 ## Une dilution
 
@@ -172,6 +232,12 @@ Exemple 5. Une ampoule de médicament X contient 100 mg dans 10 mL. On complète
 
 - volume de soluté à ajouter = 50 mL − 10 mL = 40 mL ;
 - concentration finale = 100 mg / 50 mL = 2 mg par mL.
+
+<DoseCalc
+  mode="dilution"
+  title="Diluer : compléter la seringue"
+  task="Changez le volume final : que devient la concentration, et que devient la quantité de médicament ?"
+/>
 
 Oublier une dilution multiplie la dose. La HAS rapporte le cas d'un enfant de 9 ans : le
 protocole prévoyait de diluer la solution au dixième, mais 4 mL de solution pure ont été
@@ -192,6 +258,12 @@ Exemple 6. Une seringue de 50 mL doit passer en 10 heures.
 $$
 \text{débit} = \frac{50 \text{ mL}}{10 \text{ h}} = 5 \text{ mL/h}
 $$
+
+<DoseCalc
+  mode="flow"
+  title="Un débit en mL par heure"
+  task="Divisez la durée par deux : que devient le débit ?"
+/>
 
 Pour compter en gouttes, il faut connaître le matériel [[2]](#source-omedit-calcul-memo) :
 
@@ -216,6 +288,12 @@ Pour régler le perfuseur, l'OMéDIT conseille de compter les gouttes pendant au
 15 secondes, ici 10 à 11 gouttes, puis de contrôler de nouveau le débit après 15 minutes
 [[3]](#source-omedit-calcul-elearning).
 
+<DoseCalc
+  mode="drip"
+  title="Un débit en gouttes par minute"
+  task="Sans changer le volume ni la durée, changez de matériel : que devient le nombre de gouttes par minute ?"
+/>
+
 ## Une prescription en mg par heure
 
 Le pousse-seringue se règle en mL par heure, alors que la prescription est souvent écrite
@@ -232,6 +310,12 @@ $$
 
 La seringue durera donc environ 16 heures 40.
 
+<DoseCalc
+  mode="rate"
+  title="D'une prescription en mg par heure à un réglage en mL par heure"
+  task="Doublez la concentration dans la seringue : que devient le débit à régler ?"
+/>
+
 ## Avant d'aller plus loin
 
 - Avoir une idée de l'ordre de grandeur avant de calculer, et vérifier que le résultat est
@@ -243,6 +327,37 @@ La seringue durera donc environ 16 heures 40.
 - Ne pas être interrompu [[1]](#source-has-flash-calcul).
 - En cas de doute, ne pas aller jusqu'à l'administration
   [[2]](#source-omedit-calcul-memo).
+
+<Explorer
+  title="Les précautions qui entourent tout calcul"
+  task="Choisissez une précaution."
+  items={[
+    {
+      label: "Un second professionnel",
+      scene: "double-check",
+      states: ["Regarder faire", "Refaire soi-même"],
+      text: "Deux professionnels ; la feuille représente le contrôle et, si besoin, le calcul.",
+      off: "Regarder faire : le second regarde travailler le premier. Ce n'est pas un contrôle indépendant.",
+      on: "Refaire soi-même : le second refait lui-même le contrôle, et si besoin le calcul. La HAS demande ce double contrôle pour les médicaments à risque, pour les médicaments injectables, pour toute préparation à reconstituer, et dès qu'un doute apparaît.",
+    },
+    {
+      label: "Ordre de grandeur",
+      text: "Avoir une idée de l'ordre de grandeur avant de calculer, et vérifier que le résultat est cohérent.",
+    },
+    {
+      label: "Par écrit",
+      text: "Poser le calcul par écrit.",
+    },
+    {
+      label: "Sans interruption",
+      text: "Ne pas être interrompu. Dans le cas de dilution oubliée que rapporte la HAS, le contexte était celui d'interruptions de tâches.",
+    },
+    {
+      label: "En cas de doute",
+      text: "Ne pas aller jusqu'à l'administration.",
+    },
+  ]}
+/>
 
 <Verif
   question="Exercice fictif. Une ampoule contient 40 mg de médicament X dans 2 mL. La prescription demande 10 mg. Quel volume prélever ?"
@@ -262,6 +377,20 @@ La seringue durera donc environ 16 heures 40.
 - Débit : en mL par heure pour un pousse-seringue, en gouttes par minute pour un perfuseur
   [[2]](#source-omedit-calcul-memo).
 
+<Explorer
+  title="Deux appareils, deux unités de débit"
+  items={[
+    {
+      label: "En mL par heure ou en gouttes par minute",
+      scene: "drip-vs-pump",
+      states: ["Perfuseur", "Pousse-seringue électrique"],
+      text: "Deux appareils dont ces textes décrivent l'usage.",
+      off: "Perfuseur : le débit se compte en gouttes par minute.",
+      on: "Pousse-seringue électrique : le débit se règle en mL par heure.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="pharmacie" titre="Pharmacie · en amont de l'administration">
@@ -269,12 +398,40 @@ La seringue durera donc environ 16 heures 40.
 - Le calcul concerne aussi la pharmacie : la HAS rapporte une reconstitution faite au
   double de la concentration prévue [[1]](#source-has-flash-calcul).
 
+<Explorer
+  title="Le calcul concerne aussi la pharmacie"
+  items={[
+    {
+      label: "Une reconstitution que rapporte la HAS",
+      scene: "conc-double",
+      states: ["Concentration prévue", "Le double"],
+      text: "Le rectangle représente un volume de solution ; les gélules, la quantité de produit qu'il contient.",
+      off: "Concentration prévue : ce que la reconstitution devait donner.",
+      on: "Le double : la HAS rapporte une reconstitution faite au double de la concentration prévue.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="maieutique" titre="Maïeutique · quand vous administrez">
 
 - En néonatologie comme en pédiatrie, le guide de la HAS demande la double vérification
   dès qu'un calcul de dose est fait [[4]](#source-has-administration).
+
+<Explorer
+  title="En néonatologie comme en pédiatrie : la double vérification"
+  items={[
+    {
+      label: "Dès qu'un calcul de dose est fait",
+      scene: "double-check",
+      states: ["Regarder faire", "Refaire soi-même"],
+      text: "Deux professionnels ; la feuille représente le contrôle et, si besoin, le calcul.",
+      off: "Regarder faire : ce n'est pas une double vérification.",
+      on: "Refaire soi-même : le guide de la HAS demande la double vérification dès qu'un calcul de dose est fait.",
+    },
+  ]}
+/>
 
 </Bloc>
 

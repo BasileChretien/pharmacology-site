@@ -110,6 +110,21 @@ Son but est d'améliorer le rapport entre les bénéfices et les risques
 - pour un malade donné : choisir le meilleur traitement ;
 - pour la population : maintenir ou non un médicament sur le marché, informer d'un risque.
 
+<Explorer
+  title="Améliorer la balance bénéfice/risque, à deux échelons"
+  task="Passez d'un malade à la population."
+  items={[
+    {
+      label: "Pour qui décide-t-on ?",
+      scene: "one-many",
+      states: ["Un malade", "La population"],
+      text: "Le but de la pharmacovigilance est d'améliorer le rapport entre les bénéfices et les risques des médicaments.",
+      off: "Pour un malade donné : choisir le meilleur traitement.",
+      on: "Pour la population : maintenir ou non un médicament sur le marché, informer d'un risque.",
+    },
+  ]}
+/>
+
 **Pourquoi elle existe.** Les données réunies avant la commercialisation sont
 indispensables, mais très largement insuffisantes pour connaître les risques d'un
 médicament : les essais cliniques incluent un nombre limité de personnes, choisies pour se
@@ -142,6 +157,17 @@ Le système repose sur trois échelons [[4]](#source-ansm-vigilances).
 | National | L'Agence nationale de sécurité du médicament et des produits de santé (ANSM) | Coordonner le réseau, analyser les signaux, prendre les mesures qui préviennent ou réduisent les risques |
 | Européen | L'Agence européenne des médicaments (EMA) et les États membres | Surveiller ensemble les médicaments dans l'Union européenne |
 
+<Explorer
+  variant="scale"
+  title="Les trois échelons de la pharmacovigilance"
+  task="Montez d'un échelon à l'autre."
+  items={[
+    { tick: "Régional", label: "Les 31 centres régionaux de pharmacovigilance (CRPV)", text: "Ils reçoivent les déclarations, les analysent, évaluent le rôle du médicament et les enregistrent dans la base nationale." },
+    { tick: "National", label: "L'ANSM", text: "Elle coordonne le réseau, analyse les signaux et prend les mesures qui préviennent ou réduisent les risques." },
+    { tick: "Européen", label: "L'EMA et les États membres", text: "Ils surveillent ensemble les médicaments dans l'Union européenne. Un comité, le PRAC, y évalue les risques." },
+  ]}
+/>
+
 À l'échelon européen, un comité évalue les risques : le PRAC (*Pharmacovigilance Risk
 Assessment Committee*), qui existe depuis 2012. Il donne des avis sur la sécurité des
 médicaments qui ont une AMM européenne, et de tout médicament commercialisé dans plus d'un
@@ -172,6 +198,16 @@ effets indésirables, les interactions, ou les risques pendant la grossesse et l
 | EudraVigilance | Europe | Les effets indésirables graves et, depuis novembre 2017, non graves survenus en Europe |
 | VigiBase | Monde | La base de l'Organisation mondiale de la santé, créée en 1968 ; plus de 150 pays y participent |
 
+<Explorer
+  variant="scale"
+  title="Trois bases de données, de la France au monde"
+  items={[
+    { tick: "France", label: "BNPV, base nationale de pharmacovigilance", text: "Elle contient les déclarations enregistrées par les CRPV. Les CRPV et l'ANSM y ont accès." },
+    { tick: "Europe", label: "EudraVigilance", text: "Elle contient les effets indésirables graves et, depuis novembre 2017, non graves survenus en Europe." },
+    { tick: "Monde", label: "VigiBase", text: "C'est la base de l'Organisation mondiale de la santé, créée en 1968 ; plus de 150 pays y participent." },
+  ]}
+/>
+
 Ces trois bases sont décrites par l'ANSM [[4]](#source-ansm-vigilances). La BNPV a été créée
 en 1985 et compte plus de 900 000 cas [[8]](#source-ansm-surveillance-renforcee).
 EudraVigilance est alimentée chaque jour par l'ANSM et par les laboratoires
@@ -197,6 +233,18 @@ Voici le chemin d'une déclaration [[4]](#source-ansm-vigilances) :
    déclarations, pour mieux caractériser un risque.
 4. Le cas échéant, l'ANSM met en place des mesures pour prévenir ou réduire le risque.
 
+<Explorer
+  variant="scale"
+  title="Le chemin d'une déclaration"
+  task="Suivez la déclaration, étape par étape."
+  items={[
+    { tick: "1 · CRPV", label: "Enregistrer et analyser", text: "Le CRPV enregistre la déclaration dans la BNPV et l'analyse. Il échange si besoin avec la personne qui a déclaré, puis il détermine l'imputabilité du médicament." },
+    { tick: "2 · Cas marquant", label: "Alerter l'ANSM", text: "Si la déclaration peut constituer un signal, le CRPV la porte à la connaissance de l'ANSM : c'est un « cas marquant »." },
+    { tick: "3 · ANSM", label: "Analyser les signaux", text: "L'ANSM analyse les signaux. Elle peut demander à un CRPV une enquête sur un ensemble de déclarations, pour mieux caractériser un risque." },
+    { tick: "4 · Mesures", label: "Prévenir ou réduire le risque", text: "Le cas échéant, l'ANSM met en place des mesures pour prévenir ou réduire le risque." },
+  ]}
+/>
+
 Les déclarations ne sont pas la seule source de signaux. L'ANSM cite aussi les signalements
 d'erreurs médicamenteuses et de mésusages, les articles scientifiques et les enquêtes des
 CRPV. Elle classe chaque signal selon son niveau de risque, puis croise les données dont elle
@@ -216,6 +264,37 @@ Pour prévenir ou réduire un risque, le directeur général de l'ANSM peut
   programme de prévention des grossesses ;
 - suspendre ou retirer l'AMM.
 
+<Explorer
+  title="Ce que peut décider le directeur général de l'ANSM"
+  task="Choisissez une mesure."
+  items={[
+    {
+      label: "Modifier l'AMM",
+      scene: "doc-change",
+      states: ["Avant", "Après"],
+      text: "La page représente le RCP du médicament.",
+      off: "Le RCP avant la mesure.",
+      on: "L'information du RCP et de la notice est modifiée : posologie, contre-indication.",
+    },
+    {
+      label: "Modifier le conditionnement ou les conditions de prescription",
+      text: "L'ANSM peut demander la modification du conditionnement, de l'étiquetage, ou des conditions de prescription et de délivrance.",
+    },
+    {
+      label: "Mesures additionnelles de réduction des risques",
+      text: "Documents destinés aux professionnels de santé ou aux patients, programme d'accès restreint, programme de prévention des grossesses.",
+    },
+    {
+      label: "Suspendre ou retirer l'AMM",
+      scene: "barred",
+      states: ["AMM en vigueur", "AMM suspendue ou retirée"],
+      text: "La gélule représente le médicament.",
+      off: "Le médicament garde son autorisation.",
+      on: "L'autorisation est suspendue ou retirée.",
+    },
+  ]}
+/>
+
 Certaines de ces mesures sont prévues à l'avance. Le **plan de gestion des risques** (PGR)
 décrit, pour un médicament, les activités destinées à identifier et à décrire son profil de
 sécurité, et à prévenir ou réduire ses risques [[3]](#source-ansm-bppv). Les engagements que
@@ -232,6 +311,29 @@ Les déclarations ne sont pas le seul outil [[8]](#source-ansm-surveillance-renf
 - la détection statistique cherche dans la BNPV les couples médicament/effet anormalement
   fréquents. Elle ne suffit pas seule : ses résultats doivent être confirmés par d'autres
   données.
+
+<Explorer
+  title="Deux outils en plus des déclarations"
+  task="Choisissez un outil."
+  items={[
+    {
+      label: "Pharmaco-épidémiologie",
+      scene: "one-many",
+      states: ["Un cas déclaré", "Une grande population"],
+      text: "Chaque silhouette est une personne traitée.",
+      off: "Une déclaration décrit un cas.",
+      on: "La pharmaco-épidémiologie étudie « en vie réelle », sur de grandes populations, l'usage, l'efficacité et les risques des médicaments. Elle permet de confirmer un signal et de le quantifier.",
+    },
+    {
+      label: "Détection statistique",
+      scene: "level-higher",
+      states: ["Nombre attendu", "Nombre observé"],
+      text: "La barre représente le nombre de cas d'un couple médicament/effet dans la BNPV ; le cadre en tirets rappelle le nombre attendu. Les hauteurs sont arbitraires.",
+      off: "Le nombre de cas attendu pour ce couple.",
+      on: "Ce couple est anormalement fréquent : la détection le fait ressortir. Elle ne suffit pas seule : ses résultats doivent être confirmés par d'autres données.",
+    },
+  ]}
+/>
 
 ### Ce que les déclarations ne peuvent pas dire
 
@@ -250,6 +352,21 @@ base de pharmacovigilance. Et, pour un couple
 médicament-événement, un nombre de cas plus élevé que le nombre attendu est un signal, qui
 pose une hypothèse : il faut ensuite une étude dédiée pour savoir si le risque est réel
 [[10]](#source-cnpm-pharmacoepidemiologie).
+
+<Explorer
+  title="Ce qu'une base de pharmacovigilance ne contient pas"
+  task="Passez des patients traités à ce que la base en retient."
+  items={[
+    {
+      label: "Des cas, et pas tous",
+      scene: "under-reporting",
+      states: ["Chez les patients traités", "Dans la base"],
+      text: "Chaque rond est un patient traité, chaque étoile un patient qui a l'effet indésirable. Les nombres du dessin sont arbitraires.",
+      off: "Chez les patients traités : quelques-uns ont l'effet, les autres non.",
+      on: "Dans la base : seuls les cas déclarés figurent. Les ronds en tirets sont des cas qui n'ont pas été déclarés, c'est la sous-notification ; aucun patient traité sans problème n'y figure. On ne peut donc pas y calculer la fréquence de l'effet.",
+    },
+  ]}
+/>
 
 <Verif
   question="Dans la base nationale, un effet indésirable a été déclaré 40 fois avec un médicament fictif. Peut-on en déduire la fréquence de cet effet chez les patients traités ?"
@@ -293,6 +410,18 @@ chirurgien-dentiste, le pharmacien et la sage-femme, c'est une obligation selon 
 sources. Pour l'infirmier, la page actuelle de l'ANSM emploie les mêmes mots, « vous
 devez ».
 
+<Explorer
+  variant="scale"
+  title="Qui déclare : de l'obligation à la possibilité"
+  task="Choisissez une personne."
+  items={[
+    { tick: "Obligation", label: "Médecin, chirurgien-dentiste, pharmacien, sage-femme", text: "Selon toutes les sources lues. Les bonnes pratiques précisent : immédiatement, tout effet indésirable dont ils ont connaissance, quel que soit leur mode d'exercice." },
+    { tick: "« Vous devez »", label: "Infirmier", text: "La page de l'ANSM destinée aux professionnels, mise à jour le 23 juin 2026, le place dans la même liste que ces quatre professions. Les bonnes pratiques de 2022 et la page de l'ANSM sur les vigilances ne citent que les quatre premières professions. La page du Collège cite ces quatre professions, puis écrit ailleurs que tout professionnel de santé est tenu de notifier." },
+    { tick: "Peut", label: "Autre professionnel de santé", text: "Il peut signaler un effet indésirable dont il a connaissance, et il y est encouragé." },
+    { tick: "Peut", label: "Patient", text: "Il peut déclarer lui-même, ou par un représentant qu'il mandate : le parent d'un enfant, ou une association agréée qu'il sollicite." },
+  ]}
+/>
+
 ### Quoi déclarer
 
 La déclaration porte sur tout effet indésirable suspecté d'être lié à un médicament
@@ -321,6 +450,33 @@ Les professionnels sont aussi encouragés à déclarer, même sans effet indési
 - une exposition à un médicament pendant la grossesse ou l'allaitement ;
 - toute situation que le professionnel juge pertinente.
 
+<Explorer
+  title="Ce qui se déclare"
+  task="Choisissez une question."
+  items={[
+    {
+      label: "Faut-il être certain ?",
+      scene: "suspect-link",
+      states: ["Sans suspicion", "Avec suspicion"],
+      text: "La gélule représente un médicament, l'étoile un effet nocif chez un patient.",
+      off: "Personne ne se pose encore la question du rôle du médicament.",
+      on: "On se pose la question : un doute suffit pour déclarer. C'est le CRPV qui évalue ensuite l'imputabilité.",
+    },
+    {
+      label: "Et si l'effet est déjà dans le RCP ?",
+      scene: "in-document",
+      states: ["Mentionné", "Non mentionné"],
+      text: "La page représente le RCP, l'étoile l'effet observé.",
+      off: "L'effet est mentionné dans le RCP et la notice : il se déclare.",
+      on: "L'effet n'y est pas mentionné : il se déclare aussi.",
+    },
+    {
+      label: "Grave ou non, usage conforme ou non ?",
+      text: "La déclaration porte sur tout effet indésirable suspecté, grave ou non, que le médicament ait été utilisé conformément à son autorisation ou non : surdosage, mésusage, abus, erreur médicamenteuse, interaction, défaut de qualité, exposition pendant la grossesse ou l'allaitement.",
+    },
+  ]}
+/>
+
 ### À qui et comment
 
 La déclaration va au CRPV dont dépend géographiquement le déclarant
@@ -334,6 +490,21 @@ est accessible à tous, professionnels de santé et usagers [[4]](#source-ansm-v
 On peut aussi s'adresser directement au CRPV : par courrier, par courriel ou par téléphone
 [[3]](#source-ansm-bppv).
 
+<Explorer
+  title="Deux façons d'atteindre le CRPV"
+  task="Comparez les deux chemins."
+  items={[
+    {
+      label: "Du déclarant au CRPV",
+      scene: "portal",
+      states: ["Directement", "Par le portail"],
+      text: "À gauche, la personne qui déclare. À droite, le CRPV dont elle dépend géographiquement.",
+      off: "On peut s'adresser directement au CRPV : par courrier, par courriel ou par téléphone.",
+      on: "Le moyen à préférer : le portail signalement.social-sante.gouv.fr. La déclaration est transmise automatiquement au bon CRPV.",
+    },
+  ]}
+/>
+
 ### Ce que contient une bonne déclaration
 
 Pour être valide, une déclaration comporte au minimum quatre éléments
@@ -343,6 +514,21 @@ Pour être valide, une déclaration comporte au minimum quatre éléments
 - un patient identifiable ;
 - un ou plusieurs médicaments suspectés ;
 - la nature de l'effet indésirable, ou de la situation qui motive la déclaration.
+
+<Explorer
+  title="Les quatre éléments d'une déclaration valide"
+  task="Complétez la déclaration."
+  items={[
+    {
+      label: "Le minimum",
+      scene: "checklist-four",
+      states: ["Trois éléments", "Quatre éléments"],
+      text: "Les quatre cases, de gauche à droite : un déclarant identifiable, un patient identifiable, un ou plusieurs médicaments suspectés, la nature de l'effet indésirable ou de la situation.",
+      off: "Il manque un des quatre éléments : la déclaration n'est pas valide.",
+      on: "Les quatre éléments sont réunis : la déclaration est valide.",
+    },
+  ]}
+/>
 
 Plus elle est précise, plus elle est utile. Il importe d'indiquer notamment
 [[3]](#source-ansm-bppv) :
@@ -398,6 +584,37 @@ trois familles de critères [[9]](#source-cnpm-imputabilite) :
 | Sémiologiques (les signes) | Les signes sont-ils évocateurs ? Y a-t-il un facteur favorisant ? Une autre cause, non médicamenteuse ? Un examen spécifique en faveur du médicament ? |
 | Bibliographiques | L'effet est-il déjà décrit dans le RCP, les ouvrages de référence, les publications, les bases de données ? |
 
+<Explorer
+  title="Trois familles de critères, trois sortes de questions"
+  task="Choisissez une famille."
+  items={[
+    {
+      label: "Chronologiques",
+      scene: "dechallenge",
+      states: ["Pendant le traitement", "Après l'arrêt"],
+      text: "La flèche est le temps. Les gélules sont les prises, le trait vertical en tirets l'arrêt du médicament, l'étoile l'effet.",
+      off: "L'effet apparaît pendant le traitement : dans quel délai ?",
+      on: "Le médicament est arrêté : comment l'effet a-t-il évolué ? Dans ce dessin, il a disparu. Est-il réapparu si le médicament a été redonné ?",
+    },
+    {
+      label: "Sémiologiques",
+      scene: "other-cause",
+      states: ["Deux causes possibles", "Autre cause écartée"],
+      text: "La gélule est le médicament, le carré une autre cause, non médicamenteuse, l'étoile l'effet.",
+      off: "Les signes sont-ils évocateurs ? Y a-t-il un facteur favorisant ? Une autre cause, non médicamenteuse ?",
+      on: "Dans ce dessin, l'autre cause a été recherchée et n'a pas été retenue. Un examen spécifique en faveur du médicament compte aussi.",
+    },
+    {
+      label: "Bibliographiques",
+      scene: "in-document",
+      states: ["Déjà décrit", "Jamais décrit"],
+      text: "La page représente ce qui est déjà connu : le RCP, les ouvrages de référence, les publications, les bases de données.",
+      off: "L'effet est déjà décrit.",
+      on: "L'effet n'est décrit nulle part.",
+    },
+  ]}
+/>
+
 Les critères chronologiques et sémiologiques portent sur le cas lui-même : ils donnent
 l'imputabilité intrinsèque. Les critères bibliographiques portent sur ce qui est déjà connu :
 ils donnent l'imputabilité extrinsèque [[9]](#source-cnpm-imputabilite).
@@ -423,6 +640,18 @@ Conclusion : une chronologie cotée 2 et une sémiologie cotée 3 donnent une im
 intrinsèque **vraisemblable**. L'imputabilité extrinsèque est au niveau le plus élevé,
 puisque l'effet est notoire [[9]](#source-cnpm-imputabilite).
 
+<Explorer
+  variant="scale"
+  title="Le cas fictif de Mme L., famille par famille"
+  task="Suivez la cotation, qui reprend la version de 1985 de la méthode."
+  items={[
+    { tick: "Chronologie", label: "Cotée 2 : plausible", text: "Un délai de quelques heures après la dernière prise ; une régression à l'arrêt et sous médicament correcteur ; pas de réadministration." },
+    { tick: "Sémiologie", label: "Cotée 3 : vraisemblable", text: "Des signes évocateurs du mode d'action du médicament ; des facteurs favorisants ; aucune autre cause trouvée ; un test spécifique en faveur du médicament, la réponse au médicament correcteur." },
+    { tick: "Bibliographie", label: "Cotée 3 : notoire", text: "L'effet est décrit dans le RCP et les ouvrages de référence : l'imputabilité extrinsèque est au niveau le plus élevé." },
+    { tick: "Conclusion", label: "Imputabilité intrinsèque vraisemblable", text: "Une chronologie cotée 2 et une sémiologie cotée 3 donnent une imputabilité intrinsèque vraisemblable." },
+  ]}
+/>
+
 Ce que cette conclusion dit, et ne dit pas :
 
 - elle dit que, chez Mme L., le rôle du médicament est vraisemblable ;
@@ -444,6 +673,21 @@ les diagnostics éliminés sont les informations dont le CRPV a besoin
 
 L'imputabilité sert aussi au soin : elle aide à décider s'il faut arrêter le médicament, le
 poursuivre ou en diminuer la dose [[9]](#source-cnpm-imputabilite).
+
+<Explorer
+  title="Imputabilité : le rôle de chacun"
+  task="Choisissez un rôle."
+  items={[
+    {
+      label: "Celui qui déclare",
+      text: "Il n'a pas à coter l'imputabilité, et un doute lui suffit pour déclarer. Mais la cotation dépend de ce qu'il écrit : les dates de début et d'arrêt du médicament, la date de l'effet, son évolution après l'arrêt, les autres traitements et les diagnostics éliminés.",
+    },
+    {
+      label: "Le CRPV",
+      text: "Il cote l'imputabilité à partir de ces informations. Elle sert aussi au soin : elle aide à décider s'il faut arrêter le médicament, le poursuivre ou en diminuer la dose.",
+    },
+  ]}
+/>
 
 <Verif
   question="Dans la déclaration d'un cas fictif, on lit : « l'éruption a disparu cinq jours après l'arrêt du médicament ». À quelle famille de critères cette information appartient-elle ?"
@@ -477,6 +721,21 @@ effets indésirables qui pourraient être liés à ces médicaments
 [[12]](#source-ansm-liste-surveillance). Les CRPV portent une attention particulière à ces
 déclarations [[3]](#source-ansm-bppv).
 
+<Explorer
+  title="Le triangle noir inversé sur la notice"
+  task="Ajoutez le triangle, et lisez ce qu'il veut dire."
+  items={[
+    {
+      label: "Surveillance renforcée",
+      scene: "black-triangle",
+      states: ["Sans triangle", "Avec triangle"],
+      text: "La page représente la notice d'un médicament.",
+      off: "Sans triangle : le médicament est surveillé, comme tous les médicaments mis sur le marché dans l'Union européenne.",
+      on: "Avec le triangle : le médicament est surveillé plus étroitement, en général parce que l'on dispose de moins d'informations sur lui, par exemple parce qu'il est nouveau. Le triangle ne signifie pas que le médicament présente des risques.",
+    },
+  ]}
+/>
+
 <Verif
   question="La notice d'un médicament porte un triangle noir inversé. Que faut-il en conclure ?"
   options={["Ce médicament est plus dangereux que les autres", "Ce médicament est surveillé plus étroitement, souvent parce qu'il est nouveau", "Ce médicament a provoqué des effets indésirables graves en France"]}
@@ -509,6 +768,19 @@ déclarations [[3]](#source-ansm-bppv).
   mesurer, il faut une étude dédiée de pharmaco-épidémiologie
   [[10]](#source-cnpm-pharmacoepidemiologie).
 
+<Explorer
+  variant="scale"
+  title="Les cinq niveaux d'imputabilité intrinsèque (version de 1985)"
+  task="Parcourez l'échelle."
+  items={[
+    { tick: "I0", label: "Paraissant exclue", text: "Le niveau le plus bas. Sauf incompatibilité de la chronologie ou des signes, les méthodes d'imputabilité écartent peu d'hypothèses." },
+    { tick: "I1", label: "Douteuse", text: "Le deuxième niveau de l'échelle." },
+    { tick: "I2", label: "Plausible", text: "Le niveau du milieu de l'échelle." },
+    { tick: "I3", label: "Vraisemblable", text: "Le niveau obtenu dans l'exemple de Mme L., avec une chronologie cotée 2 et une sémiologie cotée 3." },
+    { tick: "I4", label: "Très vraisemblable", text: "Le niveau le plus élevé de la version de 1985. L'actualisation de 2011 porte l'échelle à sept niveaux." },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="pharmacie" titre="Pharmacie · au comptoir">
@@ -530,6 +802,21 @@ déclarations [[3]](#source-ansm-bppv).
   il n'est pas plus dangereux, et le traitement ne s'interrompt pas pour cette raison
   [[12]](#source-ansm-liste-surveillance).
 
+<Explorer
+  title="Le triangle noir : que dire au patient"
+  task="Ajoutez le triangle."
+  items={[
+    {
+      label: "Sur la notice",
+      scene: "black-triangle",
+      states: ["Sans triangle", "Avec triangle"],
+      text: "La page représente la notice d'un médicament.",
+      off: "Une notice sans triangle.",
+      on: "Le message au patient : le médicament est surveillé de plus près, il n'est pas plus dangereux, et le traitement ne s'interrompt pas pour cette raison.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="infirmier" titre="Sciences infirmières · au lit du patient">
@@ -547,6 +834,21 @@ déclarations [[3]](#source-ansm-bppv).
   disponible [[3]](#source-ansm-bppv).
 - Les professionnels qui ont pris part aux soins peuvent être recontactés par le CRPV
   [[3]](#source-ansm-bppv).
+
+<Explorer
+  title="Ce que l'on relève au lit du patient"
+  task="Passez du traitement à son arrêt."
+  items={[
+    {
+      label: "La chronologie",
+      scene: "dechallenge",
+      states: ["Pendant le traitement", "Après l'arrêt"],
+      text: "La flèche est le temps. Les gélules sont les prises, le trait vertical en tirets l'arrêt du médicament, l'étoile l'effet.",
+      off: "À relever : la chronologie des prises et des signes, et la date de survenue de l'effet.",
+      on: "À relever aussi : l'évolution de l'effet. Dans ce dessin, il a disparu après l'arrêt.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -569,6 +871,17 @@ déclarations [[3]](#source-ansm-bppv).
 - Le CRPV répond aussi aux questions sur le risque d'un médicament pendant la grossesse ou
   l'allaitement [[3]](#source-ansm-bppv).
 
+<Explorer
+  title="Comment l'enfant a-t-il été exposé ?"
+  task="Choisissez un mode d'exposition. La déclaration précise le mode et la période."
+  items={[
+    { label: "Par son père ou sa mère : avant la conception", text: "L'enfant a été exposé par l'intermédiaire de son père ou de sa mère, avant la conception : la déclaration le précise." },
+    { label: "Par son père ou sa mère : pendant la grossesse", text: "L'enfant a été exposé par l'intermédiaire de son père ou de sa mère, pendant la grossesse. Les CRPV suivent les déclarations de prise de médicament pendant la grossesse pour en connaître l'issue." },
+    { label: "Par son père ou sa mère : pendant l'allaitement", text: "L'enfant a été exposé par l'intermédiaire de son père ou de sa mère, pendant l'allaitement. Les CRPV suivent, dans la mesure du possible, les enfants exposés." },
+    { label: "L'enfant lui-même", text: "L'enfant a été exposé lui-même au médicament : la déclaration le précise aussi." },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="odontologie" titre="Odontologie · au cabinet dentaire">
@@ -584,6 +897,21 @@ déclarations [[3]](#source-ansm-bppv).
   au CRPV de la région [[3]](#source-ansm-bppv).
 - Quatre éléments suffisent pour qu'elle soit valide : un déclarant, un patient, un
   médicament suspecté, un effet [[3]](#source-ansm-bppv).
+
+<Explorer
+  title="Quatre éléments suffisent"
+  task="Complétez la déclaration."
+  items={[
+    {
+      label: "Une déclaration valide",
+      scene: "checklist-four",
+      states: ["Trois éléments", "Quatre éléments"],
+      text: "Les quatre cases, de gauche à droite : un déclarant, un patient, un médicament suspecté, un effet.",
+      off: "Il manque un des quatre éléments.",
+      on: "Les quatre éléments sont réunis : la déclaration est valide. Elle se fait de préférence sur signalement.social-sante.gouv.fr, qui la transmet au CRPV de la région.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -601,6 +929,21 @@ déclarations [[3]](#source-ansm-bppv).
   pose la question du rôle d'un produit de santé [[5]](#source-ansm-declarer).
 - Les professionnels qui ont pris part aux soins d'un patient peuvent être recontactés par le
   CRPV, qui évalue la déclaration ou en assure le suivi [[3]](#source-ansm-bppv).
+
+<Explorer
+  title="Un doute suffit pour déclarer"
+  task="Faites naître la suspicion."
+  items={[
+    {
+      label: "Faut-il être certain ?",
+      scene: "suspect-link",
+      states: ["Sans suspicion", "Avec suspicion"],
+      text: "La gélule représente un médicament, l'étoile un signe nocif chez un patient.",
+      off: "Personne ne se pose encore la question du rôle du médicament.",
+      on: "Vous vous posez la question : il n'est pas nécessaire d'être certain. Vous pouvez déclarer, et vous y êtes encouragé ; le portail signalement.social-sante.gouv.fr transmet la déclaration au bon CRPV.",
+    },
+  ]}
+/>
 
 </Bloc>
 

@@ -130,6 +130,21 @@ La différence tient donc à une seule question : pense-t-on que le médicament 
   personne traitée. On emploie ce mot quand le lien est absent, ou tant qu'il n'a pas été
   recherché [[1]](#source-cnpm-effets-indesirables).
 
+<Explorer
+  title="Événement ou effet : une seule question"
+  task="Faites naître la suspicion, puis regardez ce qui change."
+  items={[
+    {
+      label: "Le médicament est-il suspecté ?",
+      scene: "suspect-link",
+      states: ["Sans suspicion", "Avec suspicion"],
+      text: "La gélule représente le médicament, l'étoile ce qui est arrivé de nocif à la personne traitée.",
+      off: "Rien ne relie les deux : le lien est absent, ou il n'a pas encore été recherché. C'est un événement indésirable.",
+      on: "Le trait en tirets est une suspicion, pas une preuve : on pense que le médicament est en cause. C'est un effet indésirable.",
+    },
+  ]}
+/>
+
 L'évaluation de ce lien s'appelle l'imputabilité. Elle est enseignée dans la leçon sur la
 pharmacovigilance.
 
@@ -196,6 +211,21 @@ définitions :
   à l'hôpital. L'effet est peu intense, mais il est grave : il a provoqué une
   hospitalisation.
 
+<Explorer
+  title="Sévère n'est pas grave : deux patients fictifs"
+  task="Passez de Mme A. à M. B., et comparez la barre et les cases."
+  items={[
+    {
+      label: "Intensité d'un côté, critères de l'autre",
+      scene: "severe-serious",
+      states: ["Mme A.", "M. B."],
+      text: "À gauche, la barre représente l'intensité de l'effet, c'est-à-dire sa sévérité ; sa hauteur est arbitraire. À droite, les cinq cases sont les critères de gravité, de haut en bas : décès, vie en danger, invalidité ou incapacité, hospitalisation, malformation congénitale.",
+      off: "Mme A. : des démangeaisons intenses pendant une semaine, chez elle. La barre est haute et aucune case n'est cochée : l'effet est sévère, mais non grave.",
+      on: "M. B. : un saignement de nez peu abondant, mais une nuit à l'hôpital. La barre est basse et la case de l'hospitalisation est cochée : l'effet est peu intense, mais grave.",
+    },
+  ]}
+/>
+
 <Verif
   question="Une patiente fictive a des nausées très pénibles pendant une journée sous un nouveau médicament. Elle reste chez elle ce jour-là, reprend ses activités le lendemain et guérit sans séquelle. Comment qualifier cet effet ?"
   options={["Grave, parce qu'il est intense", "Sévère, mais non grave au sens des critères", "Ni sévère ni grave, puisqu'elle a guéri"]}
@@ -227,6 +257,21 @@ médicament fictif, dont le RCP mentionne des éruptions cutanées peu étendues
 - une atteinte du foie, que le RCP ne mentionne pas du tout, est un effet inattendu : c'est
   sa nature qui est nouvelle.
 
+<Explorer
+  title="Attendu ou inattendu : ce que dit le RCP"
+  task="Comparez l'effet observé avec le RCP du médicament fictif."
+  items={[
+    {
+      label: "L'effet correspond-il au RCP ?",
+      scene: "in-document",
+      states: ["Attendu", "Inattendu"],
+      text: "La page représente le RCP d'un médicament fictif, l'étoile l'effet observé chez un patient.",
+      off: "L'effet correspond à une ligne du RCP : une éruption peu étendue, qui guérit à l'arrêt, comme le RCP la décrit. Il est attendu.",
+      on: "Rien dans le RCP ne correspond. Soit l'effet n'y figure pas du tout, comme une atteinte du foie. Soit son nom y figure, mais pas sa sévérité, comme une éruption de tout le corps qui conduit à l'hôpital. Il est inattendu.",
+    },
+  ]}
+/>
+
 Grave et inattendu sont deux qualités indépendantes. La première se lit sur la liste de
 critères, la seconde se lit dans le RCP.
 
@@ -253,6 +298,21 @@ donne deux exemples de type A : l'amnésie sous benzodiazépines et les hémorra
 anticoagulants. Ces deux exemples montrent que « le plus souvent non grave » ne veut pas dire
 toujours : ce sont de réels problèmes de santé publique
 [[1]](#source-cnpm-effets-indesirables).
+
+<Explorer
+  title="Type A et type B : la fréquence, selon le Collège"
+  task="Passez du type A au type B, et comptez les étoiles."
+  items={[
+    {
+      label: "Combien de patients touchés ?",
+      scene: "frequency",
+      states: ["Type A", "Type B"],
+      text: "Chaque rond est un patient traité, chaque étoile un patient qui a l'effet indésirable. Les proportions du dessin sont arbitraires.",
+      off: "Type A : lié a priori à une propriété pharmacologique connue, assez fréquent, en général connu dès les essais cliniques. Le plus souvent non grave, mais pas toujours.",
+      on: "Type B : sans lien a priori avec une propriété pharmacologique connue, rare, voire exceptionnel. Il n'a pratiquement aucune chance de survenir pendant les essais.",
+    },
+  ]}
+/>
 
 <Verif
   question="Un médicament anticoagulant, donné pour empêcher le sang de coaguler, provoque un saignement chez un patient fictif. De quel type d'effet indésirable s'agit-il ?"
@@ -320,6 +380,45 @@ quand ce médicament a un **index thérapeutique étroit**, c'est-à-dire quand 
 à partir de laquelle il devient toxique est proche de celle en dessous de laquelle il est
 inefficace [[6]](#source-cnpm-interactions).
 
+<Explorer
+  title="Quatre mécanismes qui tiennent au médicament"
+  task="Choisissez un mécanisme, puis passez d'un état à l'autre."
+  items={[
+    {
+      label: "Toxicité par accumulation",
+      scene: "accumulation",
+      states: ["Une prise", "Prises trop rapprochées"],
+      text: "La courbe montre la quantité de médicament dans l'organisme au fil du temps. Son allure est arbitraire.",
+      off: "Une seule prise : la quantité monte, puis redescend à mesure que l'organisme élimine le médicament.",
+      on: "Des prises trop rapprochées pour la vitesse d'élimination : chacune arrive avant que la précédente soit éliminée, et la quantité monte.",
+    },
+    {
+      label: "Toxicité cumulative",
+      scene: "cumulative-dose",
+      states: ["Sous le seuil", "Seuil dépassé"],
+      text: "Chaque gélule est une dose reçue depuis le début du traitement ; le trait en tirets est la dose seuil. Le rythme des prises ne compte pas.",
+      off: "La dose totale reçue reste sous le seuil.",
+      on: "La dose totale atteint le seuil : l'effet apparaît. Le Collège cite certains anticancéreux : au-delà d'une dose totale reçue, le médicament ne doit plus jamais être prescrit à ce patient.",
+    },
+    {
+      label: "Thésaurismose",
+      scene: "tissue-binding",
+      states: ["Avant le dépôt", "Dépôt"],
+      text: "Le cadre représente un tissu ou un organe.",
+      off: "Le médicament n'est pas encore déposé dans le tissu.",
+      on: "Le médicament, ou ses métabolites, se dépose dans le tissu, de façon plus ou moins réversible. Exemple du Collège : les tétracyclines colorent en jaune les dents de l'enfant.",
+    },
+    {
+      label: "Interaction",
+      scene: "combine",
+      states: ["Un médicament", "Deux médicaments"],
+      text: "L'étoile représente un effet indésirable. Sa taille est arbitraire.",
+      off: "Le médicament est pris seul.",
+      on: "Un autre médicament, ou une autre substance, modifie son action : dans ce dessin, l'effet indésirable augmente. Une interaction peut aussi diminuer l'efficacité d'un traitement.",
+    },
+  ]}
+/>
+
 ### Ce qui tient à la rencontre entre le médicament et le malade
 
 - **Les gènes.** Les enzymes qui transforment les médicaments, et les cibles sur lesquelles
@@ -327,6 +426,20 @@ inefficace [[6]](#source-cnpm-interactions).
   à l'origine d'effets indésirables. Leur étude s'appelle la pharmacogénétique
   [[1]](#source-cnpm-effets-indesirables).
 - **L'allergie**, détaillée dans la partie suivante.
+
+<Explorer
+  title="Ce qui tient à la rencontre entre le médicament et le malade"
+  items={[
+    {
+      label: "Les gènes",
+      text: "Les enzymes qui transforment les médicaments, et les cibles sur lesquelles ils agissent, varient d'une personne à l'autre selon ses gènes. Ces variations peuvent être à l'origine d'effets indésirables : c'est le domaine de la pharmacogénétique.",
+    },
+    {
+      label: "L'allergie",
+      text: "Le système immunitaire de la personne réagit au médicament. La partie suivante la détaille.",
+    },
+  ]}
+/>
 
 ### Les personnes les plus exposées
 
@@ -338,6 +451,21 @@ Les sources lues pour cette leçon citent plusieurs situations à risque :
   de médicaments sur l'ordonnance [[6]](#source-cnpm-interactions) ;
 - la personne très âgée, pour les interactions : elle prend souvent beaucoup de médicaments,
   et ses reins et son foie fonctionnent moins bien [[6]](#source-cnpm-interactions).
+
+<Explorer
+  title="Plus il y a de médicaments, plus il y a d'interactions possibles"
+  task="Allongez l'ordonnance, et comptez les traits."
+  items={[
+    {
+      label: "Le nombre de médicaments",
+      scene: "polypharmacy",
+      states: ["Deux médicaments", "Six médicaments"],
+      text: "Chaque gélule est un médicament de la même ordonnance. Chaque trait relie deux médicaments pris ensemble : c'est une interaction possible.",
+      off: "Deux médicaments : une seule paire à considérer.",
+      on: "Six médicaments : quinze paires. Le risque d'interaction croît avec le nombre de médicaments sur l'ordonnance. La personne très âgée en prend souvent beaucoup, et ses reins et son foie fonctionnent moins bien.",
+    },
+  ]}
+/>
 
 <Verif
   question="Une patiente fictive de 84 ans, dont les reins fonctionnent mal, reçoit un médicament à un rythme habituel. Elle l'élimine lentement, et la quantité présente dans son organisme monte de prise en prise. Quel est le mécanisme ?"
@@ -362,6 +490,15 @@ normalement sans danger. On en décrit quatre types. Deux sont utiles ici
 Quand on parle d'allergie à un médicament, on pense en général à l'**anaphylaxie**, qui
 relève du type immédiat [[1]](#source-cnpm-effets-indesirables).
 
+<Explorer
+  variant="scale"
+  title="Deux des quatre types d'hypersensibilité"
+  items={[
+    { tick: "Type 1", label: "Immédiat", text: "Il fait intervenir des IgE, des anticorps dirigés contre l'allergène. L'anaphylaxie relève de ce type." },
+    { tick: "Type 4", label: "Retardé", text: "Il fait intervenir des cellules, les lymphocytes T. L'eczéma de contact en est un exemple." },
+  ]}
+/>
+
 ### Deux temps : la sensibilisation, puis l'accident
 
 1. **La sensibilisation.** Lors d'un premier contact avec le médicament, l'organisme fabrique
@@ -373,6 +510,21 @@ relève du type immédiat [[1]](#source-cnpm-effets-indesirables).
    place. Les mastocytes libèrent alors des substances, dont l'histamine, qui dilatent les
    vaisseaux, provoquent un œdème et resserrent les bronches : ce sont elles qui donnent les
    signes [[8]](#source-cnpm-allergie).
+
+<Explorer
+  title="L'anaphylaxie en deux temps"
+  task="Passez de la sensibilisation à l'accident."
+  items={[
+    {
+      label: "Un mastocyte et ses IgE",
+      scene: "allergy",
+      states: ["Sensibilisation", "Accident"],
+      text: "Le grand rond est un mastocyte. Les fourches à sa surface sont des IgE dirigées contre le médicament. Les points sont les substances qu'il contient, dont l'histamine.",
+      off: "Après un premier contact : l'organisme a fabriqué des IgE, qui se sont fixées à la surface de la cellule. Ce premier traitement peut être bien supporté.",
+      on: "Nouveau contact : le médicament est reconnu par les IgE déjà en place. Le mastocyte libère ses substances, qui dilatent les vaisseaux, provoquent un œdème et resserrent les bronches.",
+    },
+  ]}
+/>
 
 ### Deux délais à ne pas confondre
 
@@ -394,6 +546,18 @@ Une dizaine de jours et plusieurs années répondent donc à la question « depu
 personne connaît-elle ce médicament ? ». Quelques minutes répondent à la question « combien
 de temps après la prise d'aujourd'hui ? ».
 
+<Explorer
+  variant="scale"
+  title="Les délais de l'anaphylaxie, selon le Collège"
+  task="Les deux premiers repères disent depuis quand la personne connaît le médicament ; les deux derniers, combien de temps après la prise du jour."
+  items={[
+    { tick: "Une dizaine de jours", label: "Pendant un premier traitement", text: "Le temps de se sensibiliser : l'accident survient après une certaine durée de traitement, en général une dizaine de jours." },
+    { tick: "Jusqu'à des années", label: "À la reprise d'un médicament bien supporté", text: "Le temps de se sensibiliser : le délai depuis le premier traitement est très variable, parfois de plusieurs années." },
+    { tick: "Minutes", label: "Après une injection intraveineuse", text: "Chez la personne sensibilisée : à la fin de l'injection ou dans les minutes qui suivent." },
+    { tick: "Minutes à heures", label: "Après une prise orale ou une injection intramusculaire", text: "Chez la personne sensibilisée : dans les minutes ou les heures qui suivent, en général en moins d'une heure." },
+  ]}
+/>
+
 ### Les signes
 
 L'anaphylaxie peut se manifester par [[1]](#source-cnpm-effets-indesirables) :
@@ -407,6 +571,33 @@ Certaines réactions ont la même allure sans passer par les IgE, par exemple pa
 directe d'histamine, qui peut donner une urticaire ou un bronchospasme. Ce sont des effets
 anaphylactoïdes ; les appeler « allergie » est un abus de langage
 [[1]](#source-cnpm-effets-indesirables).
+
+<Explorer
+  title="Les signes de l'anaphylaxie"
+  task="Choisissez un signe."
+  items={[
+    {
+      label: "Urticaire",
+      scene: "wheals",
+      states: ["Avant", "Urticaire"],
+      text: "La bande représente la peau.",
+      off: "La peau avant l'accident.",
+      on: "Une urticaire. Sa forme plus grave est l'œdème de Quincke.",
+    },
+    {
+      label: "Bronchospasme",
+      scene: "bronchus-wide-narrow",
+      states: ["Avant", "Bronchospasme"],
+      text: "Le dessin représente une bronche en coupe.",
+      off: "La bronche avant l'accident.",
+      on: "Un resserrement brutal des bronches.",
+    },
+    {
+      label: "Choc anaphylactique",
+      text: "Il est toujours grave, parfois mortel malgré un traitement immédiat par l'adrénaline.",
+    },
+  ]}
+/>
 
 ### Que faire tout de suite
 
@@ -434,6 +625,18 @@ allergène, ni ceux qui ont une autre maladie comme l'asthme
   112 ;
 - envoyer une information écrite au médecin traitant et à l'allergologue.
 
+<Explorer
+  title="Une fois le traitement d'urgence commencé : les messages de la HAS (2013)"
+  task="Choisissez un message. Le texte ci-dessus précise à quels patients ces messages ne s'adressent pas."
+  items={[
+    { label: "Noter", text: "Les symptômes, l'heure de leur début et les circonstances qui les ont précédés, pour aider à trouver ce qui a déclenché la réaction." },
+    { label: "Tryptase : le plus tôt possible", text: "La tryptase est dosée dans le sang le plus tôt possible." },
+    { label: "Tryptase : une deuxième fois", text: "Au mieux une à deux heures après le début de l'épisode, sans dépasser quatre heures." },
+    { label: "Surveillance : au moins 6 heures", text: "Le patient reste sous surveillance médicale au moins six heures. Un enfant doit être hospitalisé, si possible dans un service de pédiatrie." },
+    { label: "Prescrire, informer, adresser", text: "Une seringue auto-injectable d'adrénaline, avec l'apprentissage du geste ; l'information du patient sur une reprise possible de la réaction ; une consultation d'allergologie pour tous ; une information écrite au médecin traitant et à l'allergologue." },
+  ]}
+/>
+
 ### Que faire ensuite
 
 D'après le Collège de pharmacologie [[1]](#source-cnpm-effets-indesirables) :
@@ -446,6 +649,21 @@ D'après le Collège de pharmacologie [[1]](#source-cnpm-effets-indesirables) :
   nouvel accident peut être gravissime, voire mortel. Dans les cas exceptionnels où ce
   médicament est indispensable, il est réintroduit à l'hôpital, sous surveillance.
 
+<Explorer
+  title="Après le bilan allergologique"
+  task="Regardez ce que le bilan change pour le médicament en cause."
+  items={[
+    {
+      label: "Le médicament en cause",
+      scene: "barred",
+      states: ["Avant le bilan", "Anaphylaxie confirmée"],
+      text: "La gélule représente le médicament en cause. Le bilan se fait à distance de l'accident, environ six semaines après.",
+      off: "Avant le bilan : on ne sait pas encore s'il s'agit d'une anaphylaxie vraie, ni toujours lequel des médicaments pris est en cause.",
+      on: "Anaphylaxie confirmée : le médicament en cause ne doit jamais être represcrit. Dans les cas exceptionnels où il est indispensable, il est réintroduit à l'hôpital, sous surveillance.",
+    },
+  ]}
+/>
+
 ### L'allergie croisée
 
 Une personne allergique à un médicament peut réagir à un médicament voisin. L'exemple décrit
@@ -455,6 +673,21 @@ c'est-à-dire commun à toute la famille. Il existe des réactions croisées ent
 et céphalosporines, que le Collège chiffre à 3 %. Il est donc particulièrement important de
 connaître les antécédents d'allergie à une bêta-lactamine
 [[10]](#source-cnpm-betalactamines).
+
+<Explorer
+  title="L'allergie croisée entre bêta-lactamines"
+  task="Présentez une céphalosporine à une personne allergique à une pénicilline."
+  items={[
+    {
+      label: "D'une pénicilline à une céphalosporine",
+      scene: "cross-reaction",
+      states: ["Une pénicilline", "Une céphalosporine"],
+      text: "La fourche représente l'allergie de la personne. Les deux gélules sont deux bêta-lactamines : une pénicilline, et une céphalosporine, marquée d'un point.",
+      off: "La personne est allergique à une pénicilline.",
+      on: "Elle peut aussi réagir à une céphalosporine : le Collège chiffre ces réactions croisées à 3 %. Il est donc important de connaître les antécédents d'allergie à une bêta-lactamine.",
+    },
+  ]}
+/>
 
 <Verif
   question="Un patient fictif a pris un médicament il y a trois ans, sans aucun problème. Il le reprend aujourd'hui. Un accident allergique est-il possible ?"
@@ -513,6 +746,21 @@ C'est l'utilisation large du médicament qui peut faire apparaître des signaux 
 inattendus, et la surveillance continue donc après la commercialisation
 [[4]](#source-ansm-vigilances). C'est le rôle de la pharmacovigilance, qui a sa propre leçon.
 
+<Explorer
+  title="Pourquoi un effet rare échappe aux essais"
+  task="Passez de l'essai à l'utilisation large du médicament."
+  items={[
+    {
+      label: "Un effet indésirable rare",
+      scene: "rare-in-crowd",
+      states: ["Pendant l'essai", "Après la commercialisation"],
+      text: "Chaque point est une personne traitée ; le cadre en tirets entoure celles de l'essai. L'étoile est une personne qui a un effet indésirable rare. Les effectifs du dessin sont arbitraires.",
+      off: "L'essai inclut un nombre limité de personnes : l'effet rare n'y apparaît pas. Cela ne prouve pas qu'il n'existe pas.",
+      on: "Le médicament est utilisé largement : l'effet rare apparaît. C'est pourquoi la surveillance continue après la commercialisation.",
+    },
+  ]}
+/>
+
 <Verif
   question="Un effet indésirable touche environ 1 patient sur 10 000. L'essai de phase III d'un médicament a inclus quelques centaines de personnes. Qu'en attendre ?"
   options={["L'essai a très probablement montré cet effet", "L'essai n'avait pratiquement aucune chance de le montrer", "L'essai prouve que cet effet n'existe pas"]}
@@ -541,6 +789,21 @@ inattendus, et la surveillance continue donc après la commercialisation
   demander au patient de signaler toute douleur musculaire inexpliquée, crampe ou faiblesse
   musculaire [[12]](#source-cnpm-statines).
 
+<Explorer
+  title="Rechercher les interactions dès le deuxième médicament"
+  task="Allongez l'ordonnance."
+  items={[
+    {
+      label: "Les paires de médicaments",
+      scene: "polypharmacy",
+      states: ["Deux médicaments", "Six médicaments"],
+      text: "Chaque gélule est un médicament de l'ordonnance. Chaque trait relie deux médicaments : c'est une paire à vérifier.",
+      off: "Dès que l'on prescrit plus d'un médicament, le Collège conseille de rechercher les interactions dans un dictionnaire des médicaments.",
+      on: "Les paires se multiplient avec la longueur de l'ordonnance : le Collège conseille de les rechercher plutôt que d'en apprendre des listes.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="pharmacie" titre="Pharmacie · repérer au comptoir">
@@ -556,6 +819,21 @@ inattendus, et la surveillance continue donc après la commercialisation
   céphalosporine : des réactions croisées existent [[10]](#source-cnpm-betalactamines).
 - Un effet indésirable mentionné dans le RCP est attendu ; il reste un effet indésirable
   [[1]](#source-cnpm-effets-indesirables).
+
+<Explorer
+  title="Avant de délivrer une céphalosporine"
+  task="Présentez une céphalosporine à une personne allergique à une pénicilline."
+  items={[
+    {
+      label: "Un antécédent d'allergie à une pénicilline",
+      scene: "cross-reaction",
+      states: ["Une pénicilline", "Une céphalosporine"],
+      text: "La fourche représente l'allergie de la personne. Les deux gélules sont deux bêta-lactamines : une pénicilline, et une céphalosporine, marquée d'un point.",
+      off: "Le patient a un antécédent d'allergie à une pénicilline.",
+      on: "Cet antécédent compte au moment de délivrer une céphalosporine : des réactions croisées existent.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -573,6 +851,16 @@ inattendus, et la surveillance continue donc après la commercialisation
 - La personne âgée et la personne dont les reins fonctionnent mal sont exposées à la toxicité
   par accumulation : le tableau ressemble à celui d'une intoxication aiguë
   [[1]](#source-cnpm-effets-indesirables).
+
+<Explorer
+  variant="scale"
+  title="Quand surveiller un accident anaphylactique"
+  items={[
+    { tick: "Minutes", label: "Après une injection intraveineuse", text: "L'accident survient à la fin de l'injection ou dans les minutes qui suivent." },
+    { tick: "Minutes à heures", label: "Après une prise orale ou une injection intramusculaire", text: "L'accident survient dans les minutes ou les heures qui suivent." },
+    { tick: "Au moins 6 heures", label: "Après le traitement d'urgence", text: "La HAS demande de surveiller le patient au moins six heures, et de noter les symptômes, l'heure de leur début et les circonstances qui les ont précédés." },
+  ]}
+/>
 
 </Bloc>
 
@@ -599,6 +887,18 @@ inattendus, et la surveillance continue donc après la commercialisation
 - Pour apprécier le risque d'un médicament chez une femme enceinte, on peut se renseigner
   auprès du centre régional de pharmacovigilance [[16]](#source-cnpm-grossesse).
 
+<Explorer
+  variant="scale"
+  title="Le risque d'un médicament selon la période de la grossesse"
+  task="Avancez dans la grossesse."
+  items={[
+    { tick: "Jusqu'au 12e jour", label: "De la fécondation au 12e jour", text: "Fausse couche si le médicament est toxique pour l'embryon : loi dite du « tout ou rien »." },
+    { tick: "13e jour à 10e semaine", label: "Formation des organes", text: "Malformation : le risque tératogène est maximal." },
+    { tick: "Ensuite", label: "Jusqu'au mois qui précède l'accouchement", text: "Atteinte de la croissance et de la maturation des organes : fœtotoxicité. Un risque de malformation persiste." },
+    { tick: "Fin de grossesse", label: "Avant l'accouchement", text: "Effets chez le nouveau-né : imprégnation, puis sevrage." },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="odontologie" titre="Odontologie · les effets visibles en bouche">
@@ -622,6 +922,21 @@ inattendus, et la surveillance continue donc après la commercialisation
   permet parfois de trouver le médicament en cause quand plusieurs ont été pris juste avant
   [[1]](#source-cnpm-effets-indesirables).
 
+<Explorer
+  title="Les cyclines et les dents"
+  task="Regardez ce que laisse une cycline."
+  items={[
+    {
+      label: "Un exemple de thésaurismose",
+      scene: "tooth-stain",
+      states: ["Sans cycline", "Après une cycline"],
+      text: "Le dessin représente une dent. Les traits marquent la coloration.",
+      off: "Une dent qui n'a pas été exposée à une cycline.",
+      on: "Les cyclines donnent une coloration jaune définitive des dents, avec un défaut de l'émail (hypoplasie). Elles sont contre-indiquées chez l'enfant avant huit ans, pendant les deuxième et troisième trimestres de la grossesse et pendant l'allaitement.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="reeducation" titre="Kinésithérapie et pédicurie-podologie · ce qui gêne le mouvement">
@@ -639,6 +954,29 @@ inattendus, et la surveillance continue donc après la commercialisation
   corticoïde [[13]](#source-cnpm-quinolones).
 - Un professionnel de la rééducation qui remarque l'un de ces signes peut le signaler : la
   leçon sur la pharmacovigilance explique comment.
+
+<Explorer
+  title="Trois effets indésirables qui gênent le mouvement"
+  task="Choisissez un effet."
+  items={[
+    {
+      label: "Chute de tension au lever",
+      scene: "combine",
+      states: ["Un antihypertenseur", "Deux antihypertenseurs"],
+      text: "L'étoile représente la chute de tension au lever. Sa taille figure sa fréquence, de façon arbitraire.",
+      off: "Le patient prend un seul médicament antihypertenseur.",
+      on: "Deux antihypertenseurs, ou un antihypertenseur avec certains antidépresseurs : la chute de tension au lever est plus fréquente.",
+    },
+    {
+      label: "Douleurs musculaires sous statine",
+      text: "Douleurs, fatigue musculaire ou crampes concernent 7 % à 25 % des patients selon les études, et dépendent de la dose. Le patient est invité à signaler toute douleur musculaire inexpliquée.",
+    },
+    {
+      label: "Tendinopathies sous fluoroquinolone",
+      text: "Les symptômes apparaissent de 2 à 42 jours après le début du traitement. Le risque est plus élevé chez la personne âgée, en cas d'insuffisance rénale, et en cas de traitement prolongé par un corticoïde.",
+    },
+  ]}
+/>
 
 </Bloc>
 
