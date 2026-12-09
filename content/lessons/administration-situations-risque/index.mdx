@@ -104,6 +104,20 @@ médicaments ; les calculs de dose, dans une autre leçon.
   aider le patient à les prendre [[3]](#source-omedit-broyage).
 - **Pilulier** : la boîte où sont réparties les prises [[3]](#source-omedit-broyage).
 
+<Explorer
+  title="Diluer : même quantité, plus de volume"
+  items={[
+    {
+      label: "Concentration et dilution",
+      scene: "dilute",
+      states: ["Avant de diluer", "Après"],
+      text: "Le rectangle représente le volume de liquide ; les gélules, la quantité de médicament.",
+      off: "Avant de diluer : la quantité de médicament prélevée, dans un petit volume.",
+      on: "Après : le volume a augmenté, et la quantité de médicament est restée la même. La concentration, quantité de produit actif par unité de volume, a donc baissé.",
+    },
+  ]}
+/>
+
 ## Les médicaments à risque
 
 Un arrêté du 6 avril 2011, que cite le guide de la HAS, définit les **médicaments à risque**
@@ -113,6 +127,20 @@ des erreurs aux conséquences graves pour le patient. Ce sont le plus souvent de
 médicaments à **marge thérapeutique étroite** [[1]](#source-has-administration) : la
 différence entre la dose efficace et la dose toxique y est minime
 [[5]](#source-ansm-never-events).
+
+<Explorer
+  title="Une marge thérapeutique étroite"
+  items={[
+    {
+      label: "Dose efficace et dose toxique",
+      scene: "margin",
+      states: ["Par comparaison", "Marge étroite"],
+      text: "La flèche représente la dose, qui augmente vers la droite. Le trait surmonté d'un rond marque la dose efficace ; le trait surmonté d'une étoile, la dose toxique. Les distances sont arbitraires.",
+      off: "Par comparaison : une dose toxique éloignée de la dose efficace.",
+      on: "Marge étroite : la différence entre la dose efficace et la dose toxique est minime. C'est le plus souvent le cas des médicaments à risque.",
+    },
+  ]}
+/>
 
 Les exemples que donne l'arrêté [[1]](#source-has-administration) :
 
@@ -134,6 +162,20 @@ L'exemple classique est le chlorure de potassium concentré. Le guide demande, s
 particulier, de retirer les électrolytes concentrés des armoires des services ; s'ils y
 restent, de les ranger à part, avec une étiquette « doit être dilué », et de faire une
 double vérification de la préparation [[1]](#source-has-administration).
+
+<Explorer
+  title="Le chlorure de potassium concentré : « doit être dilué »"
+  items={[
+    {
+      label: "Un électrolyte concentré",
+      scene: "dilute",
+      states: ["Concentré", "Dilué"],
+      text: "Le rectangle représente le volume de liquide ; les gélules, la quantité de médicament.",
+      off: "Concentré : sauf cas particulier, le guide demande de retirer les électrolytes concentrés des armoires des services. S'ils y restent, ils sont rangés à part, avec une étiquette « doit être dilué ».",
+      on: "Dilué : la préparation fait l'objet d'une double vérification.",
+    },
+  ]}
+/>
 
 Certaines de ces erreurs figurent sur une liste nationale, celle des **never events** : des
 incidents graves, le plus souvent évitables, qui ne devraient jamais se produire. Le
@@ -171,6 +213,37 @@ Le guide de la HAS précise [[1]](#source-has-administration) :
 - **en urgence** : elle est remplacée par une annonce à voix haute de la prescription avant
   toute administration.
 
+<Explorer
+  title="La double vérification, point par point"
+  task="Choisissez un point du guide de la HAS."
+  items={[
+    {
+      label: "Indépendante",
+      scene: "double-check",
+      states: ["Regarder faire", "Refaire soi-même"],
+      text: "Deux professionnels ; la feuille représente le contrôle et, si besoin, le calcul.",
+      off: "Regarder faire : le second regarde travailler le premier. Ce n'est pas une double vérification.",
+      on: "Refaire soi-même : le second refait lui-même le contrôle, et si besoin le calcul. Chacun vérifie de son côté, puis les deux vont ensemble auprès du patient.",
+    },
+    {
+      label: "Quand",
+      text: "En cas de doute sur un calcul. De façon systématique : pour une liste de médicaments à risque propre à l'établissement, pour les médicaments à risque en perfusion réglée par une pompe ou une seringue électrique, pour la voie intrathécale, et en pédiatrie dès qu'un calcul de dose est fait.",
+    },
+    {
+      label: "Sur quoi",
+      text: "Le patient, la prescription, le médicament et sa concentration, la dose calculée et la dilution, la voie, l'heure, le réglage de la pompe.",
+    },
+    {
+      label: "Qui",
+      text: "Le second professionnel peut être un infirmier, un cadre de santé, un médecin, un pharmacien ou un préparateur, une sage-femme, une puéricultrice ; un aide-soignant aussi, sauf pour une forme injectable.",
+    },
+    {
+      label: "En urgence",
+      text: "Elle est remplacée par une annonce à voix haute de la prescription avant toute administration.",
+    },
+  ]}
+/>
+
 Le guide rapporte, d'après des études, que la double vérification réduit les erreurs
 d'administration. Il donne un chiffre sans dire dans quels services ni sur combien
 d'administrations il a été mesuré : la leçon ne le reprend pas
@@ -190,6 +263,20 @@ ressemblent. Le guide demande notamment [[1]](#source-has-administration) :
 - de bonnes conditions de conservation : lumière, température ;
 - le retour à la pharmacie des médicaments non administrés, en trop ou périmés.
 
+<Explorer
+  title="Un casier, un médicament, un dosage"
+  items={[
+    {
+      label: "Le rangement",
+      scene: "bins",
+      states: ["Mélangés", "Rangés"],
+      text: "Trois casiers ; chaque forme représente un médicament ou un dosage différent.",
+      off: "Mélangés : des médicaments différents partagent un casier. Le rangement doit prévenir les confusions entre médicaments dont les noms ou les emballages se ressemblent.",
+      on: "Rangés : un casier, un médicament, un dosage.",
+    },
+  ]}
+/>
+
 L'infirmier prend toutes les précautions en son pouvoir pour que des personnes non
 autorisées n'aient pas accès aux médicaments [[2]](#source-deonto-ide).
 
@@ -199,6 +286,20 @@ Un patient arrive souvent à l'hôpital avec ses propres médicaments. L'établi
 l'informe qu'il doit les remettre aux professionnels à l'admission. La règle que reprend le
 guide de 2013 : aucun médicament n'est mis ou laissé à la disposition du patient en dehors
 de ceux qui lui ont été prescrits dans l'établissement [[1]](#source-has-administration).
+
+<Explorer
+  title="Les médicaments personnels du patient, selon le guide de 2013"
+  items={[
+    {
+      label: "À l'admission",
+      scene: "hand-over",
+      states: ["À l'arrivée", "À l'admission"],
+      text: "À gauche, le patient ; à droite, un professionnel ; la boîte représente les médicaments personnels du patient.",
+      off: "À l'arrivée : le patient vient souvent à l'hôpital avec ses propres médicaments.",
+      on: "À l'admission : il les remet aux professionnels. C'est la règle que reprend le guide de 2013.",
+    },
+  ]}
+/>
 
 Depuis, la réglementation a évolué, avec un arrêté d'octobre 2022. La HAS propose un cadre
 pour sécuriser l'auto-administration, c'est-à-dire le fait qu'un patient hospitalisé prenne
@@ -224,6 +325,33 @@ mieux ; la modifier peut changer son efficacité ou sa tolérance
 Une forme à libération prolongée libère le principe actif peu à peu. Une forme
 gastro-résistante ne se dissout pas dans l'estomac et libère le principe actif dans
 l'intestin [[3]](#source-omedit-broyage).
+
+<Explorer
+  title="Ce que fait l'écrasement, selon la forme"
+  task="Choisissez une forme, puis écrasez le comprimé."
+  items={[
+    {
+      label: "Libération prolongée (LP)",
+      scene: "crush-lp",
+      states: ["Comprimé entier", "Comprimé écrasé"],
+      text: "En haut, l'intérieur du tube digestif ; en bas, le sang. Les gélules représentent le principe actif.",
+      off: "Comprimé entier : la forme libère le principe actif peu à peu.",
+      on: "Comprimé écrasé : le principe actif passe trop vite dans le sang. L'effet immédiat est plus intense, avec un risque de surdosage.",
+    },
+    {
+      label: "Gastro-résistante",
+      scene: "crush-coated",
+      states: ["Comprimé entier", "Comprimé écrasé"],
+      text: "Dans l'estomac : les points représentent son acidité ; le trait épais, l'enrobage du comprimé ; la gélule, le principe actif.",
+      off: "Comprimé entier : l'enrobage protège le principe actif de l'acidité de l'estomac. La forme ne s'y dissout pas et libère le principe actif dans l'intestin.",
+      on: "Comprimé écrasé : sans son enrobage, le principe actif peut être inactivé. L'effet baisse.",
+    },
+    {
+      label: "Toutes les formes",
+      text: "Perte de produit, irritation de la bouche ou de l'estomac, goût désagréable.",
+    },
+  ]}
+/>
 
 L'OMéDIT Centre-Val de Loire ajoute [[3]](#source-omedit-broyage) :
 
@@ -265,6 +393,29 @@ chez l'enfant à naître [[3]](#source-omedit-broyage).
    une liste des médicaments qui peuvent être broyés et de ceux qu'il ne faut pas écraser.
    En cas de doute, on appelle le pharmacien.
 
+<Explorer
+  variant="scale"
+  title="Avant d'écraser : chercher une autre solution"
+  task="Suivez les étapes dans l'ordre."
+  items={[
+    {
+      tick: "1",
+      label: "Signaler",
+      text: "Signaler au médecin que le patient avale mal.",
+    },
+    {
+      tick: "2",
+      label: "Chercher une autre forme",
+      text: "Demander au médecin ou au pharmacien s'il existe une autre forme, une solution buvable par exemple, ou une autre voie.",
+    },
+    {
+      tick: "3",
+      label: "Sinon, vérifier",
+      text: "Vérifier que le médicament peut être écrasé : le résumé des caractéristiques du produit peut contre-indiquer le broyage. En cas de doute, on appelle le pharmacien.",
+    },
+  ]}
+/>
+
 Pour l'OMéDIT, le broyage doit rester l'exception. Il relève d'une prescription médicale, et
 c'est un acte technique de l'infirmier, non une aide à la prise. Les médicaments sont
 écrasés un à un, juste avant l'administration, et donnés dans de l'eau ou de l'eau gélifiée
@@ -279,6 +430,20 @@ alors la prise et en assure la traçabilité « au dire du patient », c'est-à-
 que le patient déclare avoir pris. Les piluliers sont préparés par un infirmier ou un
 pharmacien, de préférence pour 24 heures. Il n'y a pas de second professionnel sur place :
 la double vérification peut se faire par téléphone [[1]](#source-has-administration).
+
+<Explorer
+  title="À domicile, l'infirmier n'est pas présent en continu"
+  items={[
+    {
+      label: "L'hospitalisation à domicile",
+      scene: "home",
+      states: ["Infirmier présent", "Infirmier absent"],
+      text: "La maison représente le domicile du patient.",
+      off: "Infirmier présent : les soins sont faits au domicile du patient, mais l'infirmier n'y est pas en continu.",
+      on: "Infirmier absent : le patient ou son entourage participent parfois à l'administration. L'infirmier vérifie ensuite la prise et en assure la traçabilité « au dire du patient ». Il n'y a pas de second professionnel sur place : la double vérification peut se faire par téléphone.",
+    },
+  ]}
+/>
 
 <Verif
   question="Une infirmière fictive doit donner un comprimé à libération prolongée à un patient âgé qui avale mal. Elle envisage de l'écraser. Que risque-t-on, d'après l'OMéDIT ?"
@@ -295,12 +460,40 @@ la double vérification peut se faire par téléphone [[1]](#source-has-administ
   prise de médicaments déjà préparés peut être assurée avec les aides-soignants
   [[3]](#source-omedit-broyage).
 
+<Explorer
+  title="Broyer n'est pas aider à la prise"
+  items={[
+    {
+      label: "Deux actes différents",
+      scene: "help-vs-act",
+      states: ["Aide à la prise", "Acte technique"],
+      text: "À gauche puis à droite : des médicaments déjà préparés, puis un pilulier et un comprimé broyé.",
+      off: "Aide à la prise : pour des médicaments déjà préparés, elle peut être assurée avec les aides-soignants.",
+      on: "Acte technique : broyer un comprimé vous revient, sur prescription.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="medecine, maieutique, odontologie" titre="Médecine, maïeutique, odontologie · quand vous prescrivez">
 
 - Écraser un comprimé se prescrit : c'est à vous de chercher d'abord une autre forme
   [[3]](#source-omedit-broyage).
+
+<Explorer
+  title="Avant de prescrire d'écraser"
+  items={[
+    {
+      label: "Chercher d'abord une autre forme",
+      scene: "swallow-alt",
+      states: ["Comprimé", "Autre forme"],
+      text: "Un comprimé, puis une autre forme du médicament.",
+      off: "Comprimé : l'écraser se prescrit.",
+      on: "Autre forme : c'est à vous de la chercher d'abord.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -312,6 +505,20 @@ la double vérification peut se faire par téléphone [[1]](#source-has-administ
 - Parmi les never events, l'ANSM signale les erreurs avec les petites unidoses en
   plastique, de sérum physiologique ou d'antiseptique par exemple, notamment à la maternité
   et en pédiatrie [[5]](#source-ansm-never-events).
+
+<Explorer
+  title="La sage-femme et la double vérification"
+  items={[
+    {
+      label: "Premier ou second professionnel",
+      scene: "double-check",
+      states: ["Regarder faire", "Refaire soi-même"],
+      text: "Deux professionnels ; la feuille représente le contrôle et, si besoin, le calcul.",
+      off: "Regarder faire : ce n'est pas une double vérification.",
+      on: "Refaire soi-même : le guide de la HAS cite la sage-femme parmi les professionnels qui réalisent une double vérification, comme premier ou comme second professionnel.",
+    },
+  ]}
+/>
 
 </Bloc>
 
@@ -328,6 +535,20 @@ la double vérification peut se faire par téléphone [[1]](#source-has-administ
 - À domicile, les piluliers sont préparés par un infirmier ou un pharmacien, de préférence
   pour 24 heures [[1]](#source-has-administration).
 
+<Explorer
+  title="Le rangement de l'unité de soins"
+  items={[
+    {
+      label: "Prévenir les confusions",
+      scene: "bins",
+      states: ["Mélangés", "Rangés"],
+      text: "Trois casiers ; chaque forme représente un médicament ou un dosage différent.",
+      off: "Mélangés : le rangement ne prévient pas les confusions.",
+      on: "Rangés : un casier, un médicament, un dosage ; des médicaments à risque identifiés ; une dotation révisée chaque année.",
+    },
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="reeducation" titre="Rééducation · votre part dans la chaîne">
@@ -335,6 +556,20 @@ la double vérification peut se faire par téléphone [[1]](#source-has-administ
 - Un patient qui avale mal : le signaler au médecin est le premier réflexe que l'OMéDIT
   recommande aux soignants, avant qu'un comprimé soit écrasé à tort
   [[3]](#source-omedit-broyage).
+
+<Explorer
+  title="Un patient avale mal : le signaler d'abord"
+  items={[
+    {
+      label: "Le premier réflexe",
+      scene: "swallow-alt",
+      states: ["Le patient avale mal", "Après le signalement"],
+      text: "Un comprimé, puis une autre forme du médicament.",
+      off: "Le patient avale mal son comprimé : le signaler au médecin est le premier réflexe que l'OMéDIT recommande aux soignants.",
+      on: "Après le signalement : on demande au médecin ou au pharmacien s'il existe une autre forme, une solution buvable par exemple, avant qu'un comprimé soit écrasé à tort.",
+    },
+  ]}
+/>
 
 </Bloc>
 

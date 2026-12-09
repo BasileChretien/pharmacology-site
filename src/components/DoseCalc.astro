@@ -1,0 +1,72 @@
+---
+// One dose calculation on a fictitious prescription: the whole (an ampoule, a syringe, a bag)
+// as a dashed frame, and the part the calculation gives, filled. A teaching tool: it gives no dose.
+// In MDX: <DoseCalc mode="volume | weight | percent | dilution | flow | drip | rate" title="..." task="..." />
+import '../styles/diagrams.css';
+import { strings } from '../i18n';
+import { numberFormatter } from '../lib/diagram';
+import { BAR, CONTROLS, DEFAULTS, doseCalcView, MODES, type DoseCalcMode } from '../lib/dose-calc';
+import DiagramControls from './DiagramControls.astro';
+import DiagramFormula from './DiagramFormula.astro';
+
+interface Props {
+  mode: DoseCalcMode;
+  title: string;
+  task?: string;
+}
+
+const { mode, title, task } = Astro.props;
+if (!MODES.includes(mode)) throw new Error(`DoseCalc: unknown mode "${mode}".`);
+const t = strings.doseCalc;
+const view = doseCalcView(mode, DEFAULTS[mode], strings);
+const uid = `dc-${Math.random().toString(36).slice(2, 8)}`;
+const n = numberFormatter(strings.locale);
+const readouts = Object.entries(t.readouts[mode]);
+const below = BAR.top + BAR.thickness + 22;
+---
+
+<section class="diagram" data-diagram="dose-calc" data-mode={mode}>
+  <p class="bloc-label">{strings.diagram.label} · {strings.diagram.fictitious}</p>
+  <p class="diagram-title" id={`${uid}-title`}>{title}</p>
+  {task && <p class="task">{task}</p>}
+
+  <figure>
+    <svg viewBox={`0 0 ${BAR.width} ${BAR.height}`} role="img" aria-labelledby={`${uid}-title`} aria-describedby={`${uid}-state`}>
+      <rect class="area second" x={BAR.left} y={BAR.top} width={BAR.right - BAR.left} height={BAR.thickness}></rect>
+      <rect class="area first" data-attrs="part" {...view.attrs.part}></rect>
+      <g class="ticks" aria-hidden="true">
+        <text x={BAR.left} y={below} text-anchor="start">{n(0)}</text>
+        <text x={BAR.right} y={below} text-anchor="end" data-text="barWhole">{view.texts.barWhole}</text>
+        <text class="panel-name" y={BAR.top - 9} text-anchor="middle" data-attrs="partLabel" data-text="barPart" {...view.attrs.partLabel}>
+          {view.texts.barPart}
+        </text>
+      </g>
+    </svg>
+    <p class="axis-title x">{t.barAxis}</p>
+  </figure>
+
+  <ul class="legend" aria-label={strings.diagram.legend}>
+    <li><span class="swatch area second" aria-hidden="true"></span>{t.legend.whole[mode]}</li>
+    <li><span class="swatch area first" aria-hidden="true"></span>{t.legend.part[mode]}</li>
+  </ul>
+
+  <dl class="readouts">
+    {readouts.map(([key, label]) => <div><dt>{label}</dt><dd data-text={key}>{view.texts[key]}</dd></div>)}
+  </dl>
+
+  <p class="state" id={`${uid}-state`} data-description aria-live="polite">{view.description}</p>
+
+  <DiagramControls uid={uid} controls={CONTROLS[mode]} state={DEFAULTS[mode]} view={view} labels={t.controls[mode]} options={t.options} />
+  <DiagramFormula tex={t.formula[mode]} note={t.formulaNote} />
+</section>
+
+<script>
+  import { strings } from '../i18n';
+  import { CONTROLS, DEFAULTS, doseCalcView, type DoseCalcMode } from '../lib/dose-calc';
+  import { mountDiagram } from '../lib/diagram-dom';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-diagram="dose-calc"]')) {
+    const mode = root.dataset.mode as DoseCalcMode;
+    mountDiagram(root, CONTROLS[mode], DEFAULTS[mode], (state) => doseCalcView(mode, state, strings));
+  }
+</script>
