@@ -7,11 +7,11 @@ questions:
     stem: "Quelle proposition définit la pharmacodynamie ?"
     options:
       - { text: "L'étude de l'action du médicament sur l'organisme", correct: true }
-      - { text: "L'étude du devenir du médicament dans l'organisme" }
-      - { text: "L'étude de la fabrication des formes galéniques" }
-      - { text: "L'étude du coût des médicaments" }
-    explanation: "La pharmacodynamie étudie ce que le médicament fait à l'organisme. Le devenir du médicament dans l'organisme relève de la pharmacocinétique."
-    sources: [sp-pharmacodynamics]
+      - { text: "L'étude de ce que l'organisme fait au médicament" }
+      - { text: "L'étude du passage de la dose à la concentration" }
+      - { text: "L'étude de la répartition du médicament dans les tissus" }
+    explanation: "La pharmacodynamie étudie ce que le médicament fait à l'organisme. Ce que l'organisme fait au médicament, dont le passage de la dose à la concentration, relève de la pharmacocinétique."
+    sources: [sp-pharmacodynamics, cnpm-dose-effet]
 
   - id: q-cibles
     type: qrm
@@ -22,20 +22,20 @@ questions:
       - { text: "L'oméprazole", correct: true }
       - { text: "Le furosémide", correct: true }
       - { text: "L'aspirine" }
-    explanation: "Les digitaliques inhibent la Na+/K+ ATPase, l'oméprazole la pompe à protons, le furosémide un cotransporteur d'ions. L'aspirine a pour cible une enzyme, la cyclooxygénase."
+    explanation: "Les digitaliques bloquent la pompe Na+/K+ ATPase, l'oméprazole la pompe à protons, le furosémide le cotransporteur Na+/K+/Cl-. Une pompe est un transporteur qui consomme de l'énergie. L'aspirine a pour cible une enzyme, la cyclooxygénase."
     sources: [cnpm-cibles]
 
   - id: q-delai
     type: qru
     tracks: [all]
-    stem: "Pour quelle cible l'effet d'un médicament demande-t-il le plus de temps à l'échelle de la cellule ?"
+    stem: "Un médicament se lie à un récepteur-enzyme. Quel est l'ordre de grandeur du délai de la réponse, compté à partir de cette liaison ?"
     options:
-      - { text: "Un récepteur qui règle la transcription de l'ADN", correct: true }
-      - { text: "Un canal ionique" }
-      - { text: "Un récepteur couplé à une protéine G" }
-      - { text: "Un récepteur doté d'une activité enzymatique" }
-    explanation: "Quand la transcription est en jeu, l'effet demande quelques heures. Il faut de l'ordre de la milliseconde pour un canal, quelques secondes pour un récepteur, quelques minutes pour un récepteur-enzyme."
-    sources: [cnpm-cibles]
+      - { text: "Quelques minutes", correct: true }
+      - { text: "De l'ordre de la milliseconde" }
+      - { text: "Quelques secondes" }
+      - { text: "Quelques heures" }
+    explanation: "Il faut de l'ordre de la milliseconde pour un canal ionique, quelques secondes pour un récepteur, quelques minutes pour un récepteur-enzyme, quelques heures quand la transcription de l'ADN est en jeu. Chez le patient s'ajoute le temps que met le médicament à atteindre son site d'action."
+    sources: [cnpm-cibles, cnpm-dose-effet]
 
   - id: q-puissance
     type: qru
@@ -44,9 +44,21 @@ questions:
     options:
       - { text: "A est plus puissant que B, et leur efficacité est la même", correct: true }
       - { text: "B est plus puissant que A, et leur efficacité est la même" }
-      - { text: "A est plus efficace que B" }
-      - { text: "A et B ont la même puissance" }
+      - { text: "A est plus efficace que B, et leur puissance est la même" }
+      - { text: "B est plus efficace que A, et leur puissance est la même" }
     explanation: "La puissance se lit sur la CE50 : plus elle est basse, plus le médicament est puissant. L'efficacité se lit sur l'effet maximal, ici identique."
+    sources: [cnpm-concentration-effet, cnpm-dose-effet]
+
+  - id: q-courbes
+    type: qru
+    tracks: [all]
+    stem: "Sur un même graphique, la courbe concentration-effet du médicament B est à droite de celle du médicament A, et son plateau est plus bas. Quelle lecture est exacte ?"
+    options:
+      - { text: "B est moins puissant et moins efficace que A", correct: true }
+      - { text: "B est moins puissant que A, et aussi efficace" }
+      - { text: "B est plus puissant que A, et moins efficace" }
+      - { text: "B est aussi puissant que A, et moins efficace" }
+    explanation: "Une courbe plus à droite veut dire une CE50 plus élevée, donc une puissance plus faible. Un plateau plus bas veut dire un effet maximal plus faible, donc une efficacité moindre."
     sources: [cnpm-concentration-effet, cnpm-dose-effet]
 
   - id: q-ce50
@@ -60,9 +72,25 @@ questions:
   - id: q-emax-calcul
     type: calcul
     tracks: [all]
-    stem: "Un médicament fictif a un effet maximal de 100 % et une CE50 de 4 mg/L. Le coefficient de Hill vaut 1. Quel est l'effet, en pourcentage, à la concentration de 16 mg/L ?"
+    stem: "Un médicament fictif a un effet maximal de 100 % et une CE50 de 4 mg/L. Le coefficient de Hill vaut 1, donc E = Emax × C / (CE50 + C). Quel est l'effet, en pourcentage, à la concentration de 16 mg/L ?"
     answer: "80"
     explanation: "E = Emax × C / (CE50 + C) = 100 × 16 / (4 + 16) = 80 %."
+    sources: [cnpm-dose-effet]
+
+  - id: q-ce50-inverse
+    type: calcul
+    tracks: [all]
+    stem: "Un médicament fictif suit la relation E = Emax × C / (CE50 + C). Sa CE50 est de 3 mg/L. Quelle concentration, en mg/L, donne 75 % de l'effet maximal ?"
+    answer: "9"
+    explanation: "On cherche C tel que C / (3 + C) = 0,75. Donc C = 0,75 × 3 + 0,75 × C, soit 0,25 × C = 2,25 et C = 9 mg/L. Il faut trois fois la CE50 pour passer de 50 à 75 % de l'effet maximal."
+    sources: [cnpm-dose-effet]
+
+  - id: q-hill
+    type: calcul
+    tracks: [all]
+    stem: "Un médicament fictif a un effet maximal de 100 %, une CE50 de 2 mg/L et un coefficient de Hill de 2, donc E = Emax × C² / (CE50² + C²). Quel est l'effet, en pourcentage, à la concentration de 6 mg/L ?"
+    answer: "90"
+    explanation: "E = 100 × 6² / (2² + 6²) = 100 × 36 / 40 = 90 %. Avec un coefficient de Hill de 1, la même concentration donne 75 %. À 1 mg/L, on passe à l'inverse de 33 % à 20 % : une pente plus forte rapproche l'effet du « tout ou rien »."
     sources: [cnpm-dose-effet]
 
   - id: q-agoniste-partiel
@@ -72,10 +100,22 @@ questions:
     options:
       - { text: "Son activité intrinsèque est comprise entre 0 et 1", correct: true }
       - { text: "Son effet maximal est plus bas que celui d'un agoniste entier", correct: true }
-      - { text: "Ajouté à un agoniste entier, il agit à la manière d'un antagoniste compétitif", correct: true }
+      - { text: "En présence d'un agoniste entier, il se comporte comme un antagoniste compétitif", correct: true }
       - { text: "Il atteint l'effet d'un agoniste entier s'il occupe tous les récepteurs" }
-    explanation: "Un agoniste partiel active le récepteur moins qu'un agoniste entier : même en occupant tous les récepteurs, il n'atteint pas le même effet maximal. Ajouté à un agoniste entier, il agit à la manière d'un antagoniste compétitif."
+    explanation: "Un agoniste partiel active le récepteur moins qu'un agoniste entier : même en occupant tous les récepteurs, il n'atteint pas le même effet maximal. En présence d'un agoniste entier, il se comporte comme un antagoniste compétitif."
     sources: [cnpm-concentration-effet]
+
+  - id: q-partiel-vignette
+    type: qru
+    tracks: [all]
+    stem: "Deux bêta-bloquants sont comparés. Le premier a une activité d'agoniste partiel sur les récepteurs bêta-adrénergiques, le second n'en a pas. Qu'attendre du premier sur la fréquence cardiaque ?"
+    options:
+      - { text: "Il la réduit moins que le second", correct: true }
+      - { text: "Il la réduit davantage que le second" }
+      - { text: "Il la réduit autant que le second" }
+      - { text: "Il l'accélère autant que l'adrénaline" }
+    explanation: "Un agoniste partiel stimule un peu les récepteurs bêta-adrénergiques, moins que l'adrénaline et la noradrénaline. En pratique, la fréquence et le débit cardiaques sont moins réduits."
+    sources: [cnpm-beta-bloquants, cnpm-concentration-effet]
 
   - id: q-affinite
     type: qru
@@ -84,9 +124,9 @@ questions:
     options:
       - { text: "La même CE50, et un plateau plus bas pour le second", correct: true }
       - { text: "Le même plateau, et une CE50 plus élevée pour le second" }
-      - { text: "Deux courbes identiques" }
-      - { text: "Un plateau plus haut pour le second" }
-    explanation: "L'affinité fixe la position de la courbe (la CE50), l'activité intrinsèque fixe la hauteur du plateau. Les deux sont indépendantes."
+      - { text: "La même CE50, et un plateau plus haut pour le second" }
+      - { text: "Une CE50 plus élevée et un plateau plus bas pour le second" }
+    explanation: "À affinité égale, les CE50 sont identiques. L'activité intrinsèque plus faible abaisse le plateau. Affinité et activité intrinsèque sont indépendantes."
     sources: [cnpm-concentration-effet]
 
   - id: q-competitif
@@ -97,8 +137,8 @@ questions:
       - { text: "En augmentant la concentration de l'agoniste", correct: true }
       - { text: "C'est impossible : l'effet maximal est abaissé" }
       - { text: "En diminuant la concentration de l'agoniste" }
-      - { text: "En ajoutant un second antagoniste" }
-    explanation: "L'antagonisme compétitif réversible est surmontable : la courbe de l'agoniste est décalée vers la droite, mais son plateau n'est pas abaissé."
+      - { text: "En ajoutant un agoniste partiel du même récepteur" }
+    explanation: "L'antagonisme compétitif réversible est surmontable : la courbe de l'agoniste est décalée vers la droite, mais son plateau n'est pas abaissé. Un agoniste partiel n'aiderait pas : en présence d'un agoniste entier, il se comporte lui-même comme un antagoniste compétitif."
     sources: [cnpm-concentration-effet]
 
   - id: q-irreversible
@@ -108,8 +148,8 @@ questions:
     options:
       - { text: "Il abaisse l'effet maximal, même si l'on augmente la concentration d'agoniste", correct: true }
       - { text: "Il décale la courbe vers la droite sans changer l'effet maximal" }
-      - { text: "Il décale la courbe vers la gauche" }
-      - { text: "Il ne change pas la courbe" }
+      - { text: "Il décale la courbe vers la gauche sans changer l'effet maximal" }
+      - { text: "Il abaisse l'effet maximal, mais un surcroît d'agoniste le rétablit" }
     explanation: "Un antagoniste irréversible laisse moins de récepteurs disponibles : augmenter la concentration d'agoniste ne permet pas de surmonter l'antagonisme, et l'effet maximal baisse."
     sources: [cnpm-concentration-effet]
 
@@ -120,10 +160,22 @@ questions:
     options:
       - { text: "Il atteint l'effet maximal sans occuper tous les récepteurs", correct: true }
       - { text: "Il doit occuper tous les récepteurs pour atteindre l'effet maximal" }
-      - { text: "Il ne peut pas atteindre l'effet maximal" }
-      - { text: "Il se comporte comme un antagoniste" }
-    explanation: "Un agoniste entier peut produire l'effet maximal en n'occupant qu'une partie des récepteurs. Les autres sont dits de réserve."
+      - { text: "Son effet maximal est plus bas que celui d'un autre agoniste entier" }
+      - { text: "Il se lie à un autre site que les autres agonistes" }
+    explanation: "Un agoniste entier peut produire l'effet maximal en n'occupant qu'une partie des récepteurs, parce que le signal est amplifié dans la cellule. Les autres récepteurs sont dits de réserve."
     sources: [cnpm-concentration-effet, sp-pharmacodynamics]
+
+  - id: q-reserve-irreversible
+    type: qru
+    tracks: [all]
+    stem: "Un tissu possède des récepteurs de réserve. On y ajoute une faible dose d'un antagoniste irréversible. Que devient la courbe concentration-effet de l'agoniste entier ?"
+    options:
+      - { text: "Elle glisse vers la droite, et son plateau est conservé tant que la réserve n'est pas épuisée", correct: true }
+      - { text: "Son plateau baisse dès cette faible dose" }
+      - { text: "Elle ne change pas tant que la réserve n'est pas épuisée" }
+      - { text: "Elle glisse vers la gauche, et son plateau est conservé" }
+    explanation: "Quand il existe des récepteurs de réserve, un antagoniste irréversible fait d'abord glisser la courbe vers la droite, aux faibles doses. Le plateau ne baisse que lorsque la réserve est épuisée."
+    sources: [cnpm-concentration-effet]
 
   - id: q-synergie
     type: qru
@@ -133,8 +185,7 @@ questions:
       - { text: "Potentialisatrice", correct: true }
       - { text: "Additive" }
       - { text: "Additive partielle" }
-      - { text: "Il s'agit d'un antagonisme" }
-    explanation: "La somme des effets pris séparément est de 25 unités. L'effet de l'association (40) lui est supérieur : la synergie est potentialisatrice."
+    explanation: "La somme des effets pris séparément est de 25 unités. L'effet de l'association (40) lui est supérieur : la synergie est potentialisatrice. À 25 unités elle serait additive ; en dessous, additive partielle."
     sources: [cnpm-concentration-effet]
 
   - id: q-dose-effet
@@ -143,11 +194,35 @@ questions:
     stem: "Pourquoi ne peut-on pas parler de relation dose-effet après une dose unique ?"
     options:
       - { text: "Parce que la concentration, donc l'effet, change au cours du temps pour une même dose", correct: true }
-      - { text: "Parce qu'une dose unique ne produit aucun effet" }
-      - { text: "Parce que la concentration reste constante" }
-      - { text: "Parce que l'effet ne dépend pas de la concentration" }
-    explanation: "Après une dose unique, la concentration monte puis redescend et l'effet suit : une même dose donne des effets différents selon le moment. À l'état d'équilibre, la concentration est directement liée à la dose."
+      - { text: "Parce que la concentration est alors directement liée à la dose" }
+      - { text: "Parce que la concentration reste constante après une dose unique" }
+      - { text: "Parce que l'état d'équilibre est atteint dès la première dose" }
+    explanation: "Après une dose unique, la concentration monte puis redescend et l'effet suit : une même dose donne des effets différents selon le moment. On pourrait tout au plus relier la dose à l'effet maximal observé. À l'état d'équilibre, la concentration est directement liée à la dose."
     sources: [cnpm-dose-effet]
+
+  - id: q-tolerance
+    type: qru
+    tracks: [all]
+    stem: "Un patient reçoit un opioïde depuis longtemps, et l'effet de la même dose semble diminuer. Comment s'appelle ce phénomène ?"
+    options:
+      - { text: "La tolérance", correct: true }
+      - { text: "L'effet rebond" }
+      - { text: "Une synergie additive partielle" }
+      - { text: "Un antagonisme physiologique" }
+    explanation: "La tolérance est une diminution de l'effet alors que le traitement se poursuit. Elle est fréquente lors d'un traitement prolongé par un opioïde ; la baisse du nombre de récepteurs en est l'un des mécanismes. L'effet rebond survient à l'arrêt brutal d'un antagoniste comme un bêta-bloquant."
+    sources: [sp-pharmacodynamics, cnpm-beta-bloquants]
+
+  - id: q-rebond
+    type: qru
+    tracks: [all]
+    stem: "Un patient arrête brutalement un bêta-bloquant pris depuis longtemps, et sa maladie s'aggrave. Quel mécanisme l'explique ?"
+    options:
+      - { text: "Le nombre de récepteurs a augmenté sous traitement, et ils sont stimulés sans blocage à l'arrêt", correct: true }
+      - { text: "Le nombre de récepteurs a baissé sous traitement, et l'adrénaline n'agit plus" }
+      - { text: "Le bêta-bloquant est un antagoniste irréversible, et les récepteurs restent bloqués" }
+      - { text: "Une tolérance au bêta-bloquant s'est installée" }
+    explanation: "L'exposition prolongée à un antagoniste fait en général augmenter le nombre de récepteurs. À l'arrêt brutal d'un bêta-bloquant, ces récepteurs plus nombreux sont stimulés sans aucun blocage : c'est l'effet rebond. L'arrêt se fait donc par diminution progressive des doses."
+    sources: [cnpm-beta-bloquants, sp-pharmacodynamics]
 
   - id: q-agoniste-inverse
     type: qru
@@ -168,22 +243,22 @@ questions:
     options:
       - { text: "La proportion d'individus chez qui l'effet survient, selon la concentration", correct: true }
       - { text: "L'intensité de l'effet chez un individu, selon la concentration" }
-      - { text: "La durée de l'effet, selon la concentration" }
-      - { text: "La concentration, selon la dose" }
+      - { text: "La proportion de récepteurs occupés chez un individu, selon la concentration" }
+      - { text: "L'intensité moyenne de l'effet dans la population, selon la concentration" }
     explanation: "Pour un effet binaire, la courbe est de nature statistique : elle donne la part des individus qui présentent l'effet. Pour un effet quantitatif, elle donne l'intensité de l'effet chez un individu."
     sources: [cnpm-dose-effet]
 
-  - id: q-tolerance
+  - id: q-perfusion
     type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Un patient reçoit un opioïde depuis longtemps, et l'effet de la même dose diminue. Comment s'appelle ce phénomène ?"
+    tracks: [infirmier]
+    stem: "Un médicament est perfusé par voie intraveineuse à débit constant, à la seringue électrique. Une fois l'état d'équilibre atteint, que fait sa concentration ?"
     options:
-      - { text: "La tolérance", correct: true }
-      - { text: "La potentialisation" }
-      - { text: "L'antagonisme compétitif" }
-      - { text: "La biodisponibilité" }
-    explanation: "La tolérance est la baisse de l'effet quand le traitement se poursuit. Elle est fréquente lors d'un traitement prolongé par un opioïde ; la baisse du nombre de récepteurs en est l'un des mécanismes."
-    sources: [sp-pharmacodynamics]
+      - { text: "Elle reste la même pendant toute la perfusion", correct: true }
+      - { text: "Elle oscille entre un minimum et un maximum" }
+      - { text: "Elle continue de monter tant que dure la perfusion" }
+      - { text: "Elle passe par un maximum puis redescend" }
+    explanation: "En perfusion à débit constant, la concentration d'équilibre, une fois atteinte, est permanente pendant toute la perfusion. L'oscillation entre un minimum et un maximum est le propre des prises séparées (voie orale, intramusculaire, bolus intraveineux)."
+    sources: [cnpm-dose-effet]
 
   - id: q-anesthesiques
     type: qru
@@ -199,14 +274,14 @@ questions:
 
   - id: q-steroides
     type: qru
-    tracks: [maieutique, medecine, pharmacie]
+    tracks: [maieutique]
     stem: "Pourquoi les hormones stéroïdes peuvent-elles se lier à un récepteur situé dans la cellule ?"
     options:
       - { text: "Parce qu'elles sont hydrophobes et traversent les membranes", correct: true }
-      - { text: "Parce qu'elles ouvrent un canal ionique" }
-      - { text: "Parce qu'elles sont trop grosses pour rester dans le sang" }
-      - { text: "Parce qu'un transporteur de la pompe à protons les fait entrer" }
-    explanation: "Les hormones stéroïdes sont des molécules hydrophobes, capables de franchir les membranes. Elles se lient à un récepteur intracellulaire qui module la transcription de l'ADN."
+      - { text: "Parce qu'un récepteur-canal s'ouvre pour les laisser entrer" }
+      - { text: "Parce qu'une pompe de la membrane les fait entrer" }
+      - { text: "Parce qu'un récepteur couplé à une protéine G les fait entrer" }
+    explanation: "Les hormones stéroïdes sont des molécules hydrophobes, capables de franchir les membranes. Elles se lient à un récepteur intracellulaire, dans le noyau ou, dans certains cas, dans le cytoplasme, qui module la transcription de l'ADN."
     sources: [cnpm-cibles]
 
   - id: q-cibles-courantes
@@ -216,7 +291,7 @@ questions:
     options:
       - { text: "L'aspirine", correct: true }
       - { text: "Les statines", correct: true }
-      - { text: "Les anesthésiques locaux" }
+      - { text: "La fluoxétine" }
       - { text: "Les antagonistes calciques" }
-    explanation: "L'aspirine inhibe la cyclooxygénase et les statines la HMG-CoA réductase. Les anesthésiques locaux et les antagonistes calciques ont pour cible des canaux ioniques."
+    explanation: "L'aspirine inhibe la cyclooxygénase et les statines la HMG-CoA réductase. La fluoxétine a pour cible un transporteur, celui qui assure la recapture de la sérotonine. Les antagonistes calciques ont pour cible un canal ionique."
     sources: [cnpm-cibles]

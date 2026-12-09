@@ -19,7 +19,7 @@ review:
 sources:
   - id: cnpm-etapes
     title: "Étapes du devenir du médicament"
-    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (parties « Biotransformations », mise à jour le 5 juin 2025, et « Excrétion », mise à jour le 20 mai 2026)"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org (parties « Absorption », mise à jour le 23 mai 2024, « Biotransformations », mise à jour le 5 juin 2025, « Distribution » et « Excrétion », mises à jour le 20 mai 2026)"
     url: "https://pharmacomedicale.org/pharmacologie/pharmacocinetique/36-etapes-du-devenir-du-medicament"
     accessed: 2026-12-08
   - id: sp-elimination
@@ -32,7 +32,17 @@ sources:
     publisher: "Susa ST, Hussain A, Preuss CV. StatPearls, NCBI Bookshelf NBK442023 (mise à jour du 17 août 2023)"
     url: "https://www.ncbi.nlm.nih.gov/books/NBK442023/"
     accessed: 2026-12-08
-updated: 2026-12-08
+  - id: cnpm-variabilite-pk
+    title: "Variabilités pharmacocinétiques"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/pharmacologie/les-sources-de-variabilite-de-la-reponse-au-medicament/45-variabilites-pharmacocinetiques"
+    accessed: 2026-12-09
+  - id: has-mrc-guide
+    title: "Guide du parcours de soins : maladie rénale chronique de l'adulte"
+    publisher: "Haute Autorité de santé, juillet 2021, mise à jour de septembre 2023"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2021-09/guide__mrc.pdf"
+    accessed: 2026-12-04
+updated: 2026-12-09
 ---
 
 Une fois dans l'organisme, un médicament n'y reste pas. L'élimination réunit deux processus :
@@ -40,8 +50,8 @@ le métabolisme, qui transforme la molécule, et l'excrétion, qui la fait sorti
 quelle ou transformée [[2]](#source-sp-elimination). Le foie est le principal organe du
 métabolisme, le rein le principal organe de l'excrétion [[2]](#source-sp-elimination).
 
-Les exemples chiffrés du tronc commun portent sur un médicament fictif, sauf quand un
-médicament est nommé.
+Dans le tronc commun, c'est-à-dire la partie de la leçon commune à toutes les filières, les
+exemples chiffrés portent sur un médicament fictif, sauf quand un médicament est nommé.
 
 ## Pourquoi transformer un médicament ?
 
@@ -49,13 +59,14 @@ Les transformations chimiques qu'un médicament subit dans l'organisme s'appelle
 biotransformations. Des enzymes en réalisent la plupart, et les produits obtenus sont des
 métabolites. Un même médicament peut en donner plusieurs [[1]](#source-cnpm-etapes).
 
-Le rôle principal de ces réactions est de rendre hydrosoluble une molécule qui ne l'est pas.
-La liposolubilité aide un médicament à entrer et à se répartir, puisqu'il traverse les
-membranes, mais elle l'empêche de sortir par le rein sous forme inchangée
-[[1]](#source-cnpm-etapes). La raison est la même : filtrée par le rein, une molécule
-liposoluble retraverse la paroi du tubule et retourne dans le sang
-[[3]](#source-sp-metabolism). Une molécule liposoluble a donc deux issues : la bile, ou une
-biotransformation suivie d'une excrétion par le rein ou par la bile
+Le rôle principal de ces réactions est de rendre hydrosoluble (soluble dans l'eau) une
+molécule liposoluble (soluble dans les graisses). La liposolubilité aide un médicament à
+entrer et à se répartir, puisqu'il traverse les membranes, mais elle l'empêche de sortir par
+le rein sous forme inchangée [[1]](#source-cnpm-etapes). Voici pourquoi. Le rein filtre le
+plasma, puis l'urine en formation circule dans un conduit, le tubule rénal. Une molécule
+liposoluble retraverse la paroi du tubule et retourne dans le sang : elle est réabsorbée
+[[3]](#source-sp-metabolism). Elle a donc deux issues : être excrétée directement dans la
+bile, ou être transformée, puis excrétée par le rein ou par la bile
 [[1]](#source-cnpm-etapes).
 
 Une molécule hydrophile, à l'inverse, peut être excrétée directement, sans modification
@@ -81,18 +92,23 @@ Le schéma montre ce que change une biotransformation pour une molécule liposol
 />
 
 Les biotransformations ont lieu surtout dans le foie et l'intestin. Il en existe aussi dans le
-poumon, le rein et le plasma [[1]](#source-cnpm-etapes).
+poumon, le rein et le plasma [[1]](#source-cnpm-etapes). Un médicament pris par la bouche
+traverse justement la paroi de l'intestin, puis le foie, avant d'atteindre la circulation
+générale. S'il y est déjà transformé en quantité importante, il en arrive moins dans le sang :
+c'est l'effet de premier passage [[1]](#source-cnpm-etapes).
 
 ## Ce que deviennent l'effet et la toxicité
 
 En règle générale, un métabolite est moins actif et moins toxique que le médicament dont il
 vient. Ce n'est pas toujours vrai [[1]](#source-cnpm-etapes) :
 
-- un métabolite peut être **actif**. Le diazépam est transformé en desméthyldiazépam, puis en
-  oxazépam, et ces deux métabolites ont des effets semblables aux siens
-  [[3]](#source-sp-metabolism) ;
+- un métabolite peut être **actif**. Le diazépam, un anxiolytique, est transformé en
+  desméthyldiazépam, puis en oxazépam, et ces deux métabolites ont des effets semblables aux
+  siens [[3]](#source-sp-metabolism) ;
 - un métabolite peut être **plus toxique** que le médicament administré
-  [[1]](#source-cnpm-etapes) ;
+  [[1]](#source-cnpm-etapes). L'isoniazide, un antituberculeux, donne par acétylation des
+  dérivés toxiques pour le foie, plus abondants en cas de consommation chronique d'alcool
+  [[4]](#source-cnpm-variabilite-pk) ;
 - le médicament administré peut être inactif, et son métabolite actif : c'est une
   **prodrogue**. Le valganciclovir est une prodrogue du ganciclovir
   [[1]](#source-cnpm-etapes).
@@ -154,19 +170,24 @@ On classe les biotransformations en deux phases [[1]](#source-cnpm-etapes).
 | --- | --- | --- |
 | Nom | Fonctionnalisation | Conjugaison |
 | Principe | Un groupement chimique est modifié ou ajouté | Un groupement polaire est fixé sur la molécule |
-| Réactions | Oxydation, réduction, hydrolyse | Avec l'acide glucuronique (la principale), le sulfate, la glycine, un groupement méthyle ou acétyle |
-| Enzymes | Pour l'oxydation, surtout celles des microsomes, dont les cytochromes P450 | Surtout celles du cytosol |
+| Réactions | Oxydation, réduction, hydrolyse | Avec l'acide glucuronique (la principale), le sulfate, la glycine, un méthyle ou un acétyle |
+| Enzymes | Pour l'oxydation, surtout les cytochromes P450 | Pour l'acide glucuronique, les UGT |
 | Lieu principal | Foie et intestin | Foie, mais aussi poumon et rein |
 
-Ce tableau résume la page du Collège national de pharmacologie médicale
-[[1]](#source-cnpm-etapes).
+Une fois fixé, le groupement polaire rend le métabolite hydrosoluble, donc éliminable par le
+rein [[1]](#source-cnpm-etapes).
 
 La phase I prépare la molécule à la phase II, mais une molécule peut aussi passer par
-une seule des deux [[2]](#source-sp-elimination). L'exemple du diazépam montre l'enchaînement :
-l'oxazépam, issu de la phase I, est ensuite conjugué à l'acide glucuronique, et ce conjugué
-inactif est excrété [[3]](#source-sp-metabolism). Le paracétamol, lui, est métabolisé par
-glucuronoconjugaison. Cette réaction, qui fixe l'acide glucuronique sur la molécule, est
-catalysée par les UDP-glucuronyl-transférases, ou UGT [[1]](#source-cnpm-etapes).
+une seule des deux [[2]](#source-sp-elimination). Le diazépam montre l'enchaînement
+[[3]](#source-sp-metabolism) :
+
+- phase I : le diazépam devient le desméthyldiazépam, puis l'oxazépam, tous deux actifs ;
+- phase II : l'oxazépam est conjugué à l'acide glucuronique ;
+- ce conjugué, inactif, est excrété sans autre transformation.
+
+Le paracétamol est un autre exemple de médicament métabolisé par glucuronoconjugaison. Cette
+réaction, qui fixe l'acide glucuronique sur la molécule, est catalysée par des enzymes, les
+UDP-glucuronyl-transférases, ou UGT [[1]](#source-cnpm-etapes).
 
 <Explorer
   title="Ce que chaque phase fait à la molécule"
@@ -192,23 +213,36 @@ catalysée par les UDP-glucuronyl-transférases, ou UGT [[1]](#source-cnpm-etape
 />
 
 Un métabolite conjugué est le plus souvent moins actif que le médicament
-[[1]](#source-cnpm-etapes). Il y a des exceptions : la morphine-6-glucuronide, métabolite de
-phase II de la morphine, a une activité antalgique importante [[2]](#source-sp-elimination).
+[[1]](#source-cnpm-etapes). Il y a des exceptions : un métabolite de phase II de la morphine,
+appelé morphine-6-glucuronide, a une activité antalgique importante
+[[2]](#source-sp-elimination).
 
 ## Les cytochromes P450
 
 Plus de 90 % des réactions d'oxydation sont catalysées par les cytochromes P450, abrégés CYP
 [[1]](#source-cnpm-etapes). Leur nom se lit en trois niveaux : la famille (CYP3), la
-sous-famille (CYP3A), l'isoenzyme (CYP3A4). Chaque isoenzyme a ses substrats préférés, et un
-même médicament peut être métabolisé par plusieurs isoenzymes [[1]](#source-cnpm-etapes).
+sous-famille (CYP3A), puis l'isoenzyme (CYP3A4), c'est-à-dire l'enzyme précise. Chaque
+isoenzyme a ses substrats préférés, les médicaments qu'elle transforme, et un même médicament
+peut être métabolisé par plusieurs isoenzymes [[1]](#source-cnpm-etapes).
 
 Le CYP3A4 est le plus important : il métabolise plus de la moitié des médicaments
 [[1]](#source-cnpm-etapes) [[2]](#source-sp-elimination). Viennent ensuite, par ordre
 décroissant, les CYP2D6, 2C9, 1A2 et 2E1 [[1]](#source-cnpm-etapes).
 
-L'activité de ces enzymes n'est pas fixe. Des médicaments, mais aussi des aliments ou le
-tabac, peuvent l'augmenter (ce sont des **inducteurs** enzymatiques) ou la diminuer (ce sont
-des **inhibiteurs** enzymatiques) [[1]](#source-cnpm-etapes).
+L'activité de ces enzymes n'est pas fixe. Certaines substances l'augmentent (ce sont des
+**inducteurs** enzymatiques), d'autres la diminuent (ce sont des **inhibiteurs**
+enzymatiques). Ce ne sont pas toujours des médicaments : le millepertuis induit le CYP3A4, le
+jus de pamplemousse l'inhibe, le tabac induit le CYP1A2 [[1]](#source-cnpm-etapes).
+
+Le tableau donne quelques exemples, à consulter plutôt qu'à apprendre par cœur ;
+« imidazolés » y désigne les antifongiques imidazolés [[1]](#source-cnpm-etapes).
+
+| CYP | Substrats | Inhibiteurs | Inducteurs |
+| --- | --- | --- | --- |
+| 3A4 | Benzodiazépines, statines | Macrolides, imidazolés, pamplemousse | Rifampicine, millepertuis |
+| 2D6 | Bêta-bloquants, codéine | Fluoxétine, paroxétine | Aucun cité |
+| 2C9 | Antivitamines K, ibuprofène | Imidazolés, amiodarone | Rifampicine, carbamazépine |
+| 1A2 | Caféine, théophylline | Ciprofloxacine, fluvoxamine | Tabac |
 
 ### L'induction : plus d'enzyme, lentement
 
@@ -218,27 +252,33 @@ Le métabolisme des médicaments concernés s'accélère [[1]](#source-cnpm-etap
 - si les métabolites sont inactifs, l'effet du médicament diminue ;
 - si les métabolites sont actifs, l'effet ou la toxicité augmente.
 
-Comme il faut fabriquer de nouvelles protéines, l'induction s'installe lentement. Avec un
-inducteur puissant comme la rifampicine, ses effets peuvent se voir dès les premières
-24 heures. À l'arrêt de l'inducteur, l'activité enzymatique met encore quelques jours à
-revenir à son niveau de base [[1]](#source-cnpm-etapes).
+L'induction est un phénomène lent, parce qu'il faut fabriquer de nouvelles protéines
+[[1]](#source-cnpm-etapes). Lent veut dire ici quelques jours pour atteindre l'effet maximal,
+avec des conséquences qui se voient en quelques jours à quelques semaines
+[[4]](#source-cnpm-variabilite-pk). Avec un inducteur puissant, comme la rifampicine, les
+effets peuvent toutefois commencer à se voir dès les premières 24 heures. À l'arrêt de
+l'inducteur, l'activité enzymatique met encore quelques jours à revenir à son niveau de base
+[[1]](#source-cnpm-etapes).
 
 Les inducteurs les plus connus sont la rifampicine, le phénobarbital, la carbamazépine et
-l'alcool [[1]](#source-cnpm-etapes).
+l'alcool [[1]](#source-cnpm-etapes). Pour l'alcool, il s'agit de la consommation chronique,
+et l'induction est faible ; chez le buveur occasionnel, l'alcool agit au contraire comme un
+inhibiteur [[4]](#source-cnpm-variabilite-pk).
 
 ### L'inhibition : une enzyme bloquée, vite
 
 Un inhibiteur bloque directement l'enzyme. Le métabolisme des médicaments concernés ralentit
 [[1]](#source-cnpm-etapes) :
 
-- pour un médicament actif par lui-même, les effets augmentent, les effets recherchés comme
+- pour un médicament actif par lui-même, les effets augmentent, les effets bénéfiques comme
   les effets toxiques ;
 - pour une prodrogue, l'effet diminue.
 
-L'inhibition agit vite : il suffit souvent de moins de 24 heures pour en voir les effets. Parmi les
-inhibiteurs les plus connus figurent des antibiotiques (ciprofloxacine, érythromycine), des
-antifongiques (kétoconazole, miconazole), un antidépresseur (fluvoxamine) et un
-antirétroviral (ritonavir) [[1]](#source-cnpm-etapes).
+L'inhibition agit vite : ses conséquences apparaissent en quelques heures
+[[4]](#source-cnpm-variabilite-pk), souvent en moins de 24 heures [[1]](#source-cnpm-etapes).
+Parmi les inhibiteurs les plus connus figurent des antibiotiques (ciprofloxacine,
+érythromycine), des antifongiques (kétoconazole, miconazole), un antidépresseur (fluvoxamine)
+et un antirétroviral (ritonavir) [[1]](#source-cnpm-etapes).
 
 Le schéma compare l'allure des deux phénomènes sur un exemple fictif : seules les vitesses,
 lente pour l'induction et rapide pour l'inhibition, viennent de la source
@@ -259,26 +299,23 @@ lente pour l'induction et rapide pour l'inhibition, viennent de la source
 ## L'excrétion rénale
 
 Le rein est la principale voie d'excrétion des médicaments et de leurs métabolites. Deux
-mécanismes font passer un médicament du sang vers l'urine [[1]](#source-cnpm-etapes).
+mécanismes font passer un médicament du sang vers l'urine, la filtration et la sécrétion
+[[1]](#source-cnpm-etapes). Un troisième, la réabsorption, le ramène de l'urine vers le sang
+[[3]](#source-sp-metabolism).
 
-**La filtration glomérulaire.** Le glomérule filtre le plasma : environ 120 mL par minute.
-C'est un phénomène passif : la différence de pression entre les deux côtés de la paroi pousse
-le liquide à travers elle. Le
-filtre laisse passer les molécules de moins de 65 000 Da, donc pas les protéines comme
-l'albumine. Conséquence : seule la forme libre d'un médicament est filtrée, et un médicament
-très lié aux protéines du plasma est peu filtré [[1]](#source-cnpm-etapes).
+**La filtration glomérulaire.** Le glomérule agit comme un filtre : il filtre environ 120 mL
+de plasma par minute. C'est un phénomène passif : la différence de pression entre les deux
+côtés de la paroi pousse le liquide à travers elle. Le filtre laisse passer les molécules de
+moins de 65 000 Da, donc pas les protéines comme l'albumine. Conséquence : seule la forme
+libre d'un médicament est filtrée, et un médicament très lié aux protéines du plasma est peu
+filtré [[1]](#source-cnpm-etapes).
 
-**La sécrétion tubulaire.** Dans le tube contourné proximal, des transporteurs font passer
-certains médicaments dans l'urine. Ce transport est actif : il consomme de l'énergie. Il est
-saturable, et deux molécules peuvent entrer en compétition pour le même transporteur. Les
-pénicillines, des antiviraux et la metformine sont sécrétés ainsi. La compétition peut être
-utilisée : le probénécide retarde l'élimination de la pénicilline
+**La sécrétion tubulaire.** Dans une partie du tubule, le tube contourné proximal, des
+transporteurs font passer certains médicaments dans l'urine. Ce transport est actif : il
+consomme de l'énergie. Il est saturable, et deux molécules peuvent entrer en compétition pour
+le même transporteur. Les pénicillines, des antiviraux et la metformine sont sécrétés ainsi.
+La compétition peut être utilisée : le probénécide retarde l'élimination de la pénicilline
 [[1]](#source-cnpm-etapes).
-
-Une fois dans le tubule, une molécule polaire y reste en général et part dans l'urine. Le pH
-de l'urine compte, parce qu'il change l'ionisation du médicament : un acide faible est mieux
-excrété dans une urine alcaline, une base faible dans une urine acide
-[[2]](#source-sp-elimination).
 
 <Explorer
   title="Deux mécanismes font passer un médicament du sang vers l'urine"
@@ -303,16 +340,34 @@ excrété dans une urine alcaline, une base faible dans une urine acide
   ]}
 />
 
+**La réabsorption tubulaire.** Une molécule liposoluble retraverse la paroi du tubule et
+retourne dans le sang [[3]](#source-sp-metabolism). Une molécule polaire, elle, n'est en
+général pas réabsorbée et part dans l'urine [[2]](#source-sp-elimination). Le pH de l'urine
+compte, parce qu'il change l'ionisation du médicament, et que seule la forme non ionisée
+traverse les membranes. Un acide faible est surtout non ionisé en milieu acide. Dans une urine
+alcaline, il est davantage ionisé : il reste dans le tubule et il est mieux excrété. C'est
+l'inverse pour une base faible, mieux excrétée dans une urine acide
+[[1]](#source-cnpm-etapes) [[2]](#source-sp-elimination).
+
+<Verif
+  question="Un médicament est lié à 95 % à l'albumine. Quelle part de ce médicament la filtration glomérulaire peut-elle atteindre ?"
+  options={["Tout le médicament présent dans le plasma", "Seulement la forme libre, soit 5 %", "Aucune : un médicament lié n'est jamais éliminé par le rein"]}
+  correct={1}
+  explication="L'albumine ne passe pas le filtre glomérulaire. Seule la forme libre est filtrée. Le médicament peut aussi être éliminé autrement, par exemple par sécrétion tubulaire ou après métabolisme."
+/>
+
 ## L'excrétion biliaire et le cycle entéro-hépatique
 
 La bile est la deuxième voie d'excrétion importante. Le foie y sécrète des médicaments,
-métabolisés ou non, souvent sous forme conjuguée ; la bile les déverse dans le duodénum
-[[1]](#source-cnpm-etapes).
+métabolisés ou non, souvent sous forme conjuguée ; la bile les déverse dans l'intestin, au
+niveau du duodénum [[1]](#source-cnpm-etapes).
 
 L'histoire peut ne pas s'arrêter là. Dans l'intestin, une hydrolyse peut défaire la
-conjugaison : la molécule qui avait été conjuguée est libérée, traverse la paroi digestive,
-et une partie regagne le sang. C'est le **cycle entéro-hépatique**. Sur la courbe des concentrations
-plasmatiques, il se traduit par un rebond, un second pic [[1]](#source-cnpm-etapes).
+conjugaison, c'est-à-dire la liaison créée en phase II. La molécule de départ est libérée,
+elle est de nouveau résorbée (elle retraverse la paroi digestive), et une partie regagne le
+sang. C'est le **cycle entéro-hépatique** : foie, bile, intestin, puis retour dans le sang.
+Il s'oppose à l'élimination par la bile. Sur la courbe des concentrations plasmatiques, il se
+traduit par un rebond, un second pic [[1]](#source-cnpm-etapes).
 
 <Explorer
   title="De la bile à l'intestin, avec ou sans cycle entéro-hépatique"
@@ -333,16 +388,18 @@ Les autres voies sont accessoires. Le poumon élimine surtout les produits volat
 certains anesthésiques [[1]](#source-cnpm-etapes). Un médicament peut aussi passer dans le
 lait maternel, la sueur, la salive et les larmes [[2]](#source-sp-elimination).
 
-<Verif
-  question="Un médicament est lié à 95 % à l'albumine. Quelle part de ce médicament la filtration glomérulaire peut-elle atteindre ?"
-  options={["Tout le médicament présent dans le plasma", "Seulement la forme libre, soit 5 %", "Aucune : un médicament lié n'est jamais éliminé par le rein"]}
-  correct={1}
-  explication="L'albumine ne passe pas le filtre glomérulaire. Seule la forme libre est filtrée. Le médicament peut aussi être éliminé autrement, par exemple par sécrétion tubulaire ou après métabolisme."
-/>
-
 ## Quand l'élimination varie
 
-Le métabolisme n'est pas le même chez tous, ni chez une même personne au fil du temps
+Deux paramètres résument l'élimination [[1]](#source-cnpm-etapes) :
+
+- la **clairance** est le volume de plasma épuré du médicament par unité de temps, en général
+  par heure. La clairance totale additionne la clairance rénale, la clairance hépatique et
+  celle des autres organes du métabolisme ;
+- la **demi-vie d'élimination** est le temps nécessaire pour que la concentration plasmatique
+  diminue de moitié. Elle dépend de la clairance et du volume de distribution.
+
+La leçon « Clairance, volume de distribution et demi-vie » leur est consacrée. Ces paramètres
+ne sont pas les mêmes chez tous, ni chez une même personne au fil du temps
 [[1]](#source-cnpm-etapes).
 
 **L'organe qui élimine fonctionne moins bien.** Toute atteinte de l'organe chargé de
@@ -351,8 +408,23 @@ maladie du foie, comme la cirrhose, touche les médicaments éliminés par le fo
 du débit sanguin hépatique (état de choc, hypovolémie, hypotension) peut aussi ralentir le
 métabolisme. Une maladie rénale chronique freine l'excrétion [[2]](#source-sp-elimination).
 
+La fonction du rein s'évalue à partir de la créatininémie, la concentration de créatinine
+dans le sang. Le Collège décrit la clairance de la créatinine, calculée par la formule de
+Cockcroft et Gault avec l'âge, le poids et le sexe [[4]](#source-cnpm-variabilite-pk). La
+Haute Autorité de santé demande aujourd'hui d'adapter les posologies à partir du débit de
+filtration glomérulaire estimé par la formule CKD-EPI : selon elle, la formule de
+Cockcroft-Gault ne devrait plus être utilisée pour les médicaments éliminés dans l'urine [[5]](#source-has-mrc-guide). Plus la
+fonction rénale baisse, plus la demi-vie des médicaments éliminés par le rein s'allonge : la
+posologie est adaptée à la fonction rénale. Des
+métabolites actifs ou toxiques éliminés par le rein peuvent aussi s'accumuler. Pour le foie,
+il n'existe pas de règle de ce type : on surveille l'apparition de signes de toxicité ou une
+perte d'efficacité [[4]](#source-cnpm-variabilite-pk).
+
 **L'âge.** La fonction du foie et celle du rein déclinent avec l'âge, et les doses peuvent
-devoir être adaptées [[2]](#source-sp-elimination).
+devoir être adaptées [[2]](#source-sp-elimination). C'est surtout l'élimination par le rein
+qui s'altère. À l'autre bout de la vie, chez le nouveau-né, les réactions de phase I et de
+phase II sont immatures et la filtration glomérulaire est fortement réduite : la demi-vie des
+médicaments est allongée à la naissance [[4]](#source-cnpm-variabilite-pk).
 
 **Les médicaments associés.** Un inducteur ou un inhibiteur enzymatique change le métabolisme
 des médicaments pris en même temps. L'effet est parfois si marqué que l'association est
@@ -364,36 +436,34 @@ demi-vie d'élimination est d'environ 1 heure chez les acétylateurs rapides et 
 3 heures chez les acétylateurs lents, chez qui des surdosages peuvent apparaître
 [[1]](#source-cnpm-etapes).
 
-Deux paramètres résument l'élimination : la clairance, dont la valeur totale additionne la
-clairance rénale, la clairance hépatique et celle des autres organes du métabolisme, et la
-demi-vie, qui dépend de la clairance et du volume de distribution
-[[1]](#source-cnpm-etapes). La leçon « Clairance, volume de distribution et demi-vie » leur est
-consacrée.
-
 ## Selon votre filière
 
 <Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · interactions par les cytochromes">
 
 Les interactions par induction ou inhibition comptent surtout pour les médicaments dont
-l'index thérapeutique est étroit : un petit écart de concentration suffit à les rendre
-inefficaces ou toxiques [[1]](#source-cnpm-etapes). Trois exemples du Collège national de
-pharmacologie médicale [[1]](#source-cnpm-etapes) :
+l'index thérapeutique, ou marge thérapeutique, est étroit : la marge entre efficacité et
+toxicité est faible, et un petit écart de concentration suffit à les rendre inefficaces ou
+toxiques [[1]](#source-cnpm-etapes). Connaître les principaux inducteurs et inhibiteurs permet
+de prévoir ces interactions ou de les repérer [[1]](#source-cnpm-etapes). Quatre exemples du
+Collège national de pharmacologie médicale :
 
 - **Induction.** La rifampicine et la carbamazépine induisent le CYP2C9, qui métabolise la
-  warfarine, un antivitamine K. Il faut augmenter la dose de warfarine pour garder l'effet
-  anticoagulant. Si l'inducteur est arrêté sans que la dose soit corrigée, le patient est
-  exposé à une hémorragie.
+  warfarine, un antivitamine K (AVK). Il faut augmenter la dose de warfarine pour garder
+  l'effet anticoagulant. Si l'inducteur est arrêté sans que la dose soit corrigée, le patient
+  est exposé à une hémorragie [[1]](#source-cnpm-etapes).
 - **Inhibition.** Les macrolides et les antifongiques imidazolés inhibent le métabolisme du
-  tacrolimus et augmentent sa toxicité rénale. Le miconazole augmente tellement l'effet des
-  antivitamines K que l'association est formellement contre-indiquée.
-- **Inhibition recherchée.** Associé à d'autres antiprotéases, le ritonavir sert d'inhibiteur
-  du CYP3A4 : on attend de lui qu'il augmente leur biodisponibilité, pas qu'il agisse sur le
-  virus. Le
-  cobicistat est utilisé de la même façon.
-
-Les inducteurs et les inhibiteurs ne sont pas tous des médicaments : le millepertuis induit
-le CYP3A4, le jus de pamplemousse l'inhibe, le tabac induit le CYP1A2
-[[1]](#source-cnpm-etapes).
+  tacrolimus, un immunosuppresseur, et augmentent sa toxicité rénale. Le miconazole augmente
+  tellement l'effet des AVK que l'association est formellement contre-indiquée
+  [[1]](#source-cnpm-etapes) [[4]](#source-cnpm-variabilite-pk).
+- **Ampleur de l'inhibition.** La simvastatine subit un important effet de premier passage
+  par le CYP3A4 ; la pravastatine n'est pas métabolisée. Avec un inhibiteur du CYP3A4, les
+  concentrations de simvastatine s'élèvent près de 20 fois et sa toxicité musculaire devient
+  plus fréquente, alors que celles de pravastatine ne changent pas
+  [[4]](#source-cnpm-variabilite-pk).
+- **Inhibition recherchée.** Dans le traitement de l'infection par le VIH, le ritonavir est
+  associé à d'autres antiprotéases comme inhibiteur du CYP3A4 : on attend de lui qu'il
+  augmente leur biodisponibilité, pas qu'il agisse sur le virus. Le cobicistat est utilisé de
+  la même façon [[1]](#source-cnpm-etapes).
 
 </Bloc>
 
@@ -415,35 +485,67 @@ Chez un patient atteint d'une maladie du foie ou du rein, l'élimination des mé
 arrêtés. Si un médicament reste indispensable, la surveillance des effets indésirables est
 essentielle [[2]](#source-sp-elimination).
 
+Une déshydratation suffit à faire moins bien fonctionner le rein. Elle est très fréquente
+chez la personne âgée, qui perd peu à peu la sensation de soif et reçoit souvent des
+diurétiques : les médicaments éliminés surtout par l'urine peuvent alors se trouver surdosés
+[[4]](#source-cnpm-variabilite-pk).
+
 Même sans maladie du foie ou du rein, la concentration plasmatique de certains médicaments,
 comme la vancomycine ou la phénytoïne, doit être suivie pour rester dans la zone
 thérapeutique [[2]](#source-sp-elimination).
 
 </Bloc>
 
-<Bloc filieres="maieutique" titre="Maïeutique · le lait maternel">
+<Bloc filieres="maieutique" titre="Maïeutique · contraception, grossesse, nouveau-né, allaitement">
 
-Le lait maternel fait partie des voies d'excrétion des médicaments
-[[2]](#source-sp-elimination). Cette leçon ne dit pas quels médicaments sont compatibles avec
-l'allaitement.
+- **Contraception.** Des grossesses non désirées sont survenues chez des femmes sous
+  contraception orale après le début d'un traitement antituberculeux comprenant de la
+  rifampicine : cet inducteur accélère le métabolisme des estrogènes
+  [[4]](#source-cnpm-variabilite-pk).
+- **Grossesse.** Le métabolisme hépatique est normal ou augmenté et l'excrétion rénale est
+  augmentée ; la demi-vie des médicaments est normale ou diminuée
+  [[4]](#source-cnpm-variabilite-pk).
+- **Nouveau-né.** La glucuronoconjugaison est immature, même chez l'enfant né à terme. La
+  filtration glomérulaire, fortement réduite, rejoint celle de l'adulte au bout de 6 à
+  8 mois. À la naissance, la demi-vie des médicaments est allongée, avec de grandes
+  différences d'un enfant à l'autre [[4]](#source-cnpm-variabilite-pk).
+- **Allaitement.** L'allaitement ne modifie pas la pharmacocinétique chez la mère, mais la
+  plupart des médicaments se retrouvent dans le lait, en partie ou concentrés. Le Collège
+  indique de placer la prise dans les 30 à 60 minutes qui suivent une tétée et 3 à 4 heures
+  avant la suivante, pour que la concentration dans le sang de la mère soit au plus bas au
+  moment de la tétée. Un médicament sans aucune donnée de sécurité pendant l'allaitement
+  devrait être évité, ou l'allaitement interrompu le temps du traitement
+  [[4]](#source-cnpm-variabilite-pk).
 
 </Bloc>
 
 <Bloc filieres="odontologie" titre="Odontologie · antifongiques imidazolés et macrolides">
 
-Les antifongiques imidazolés inhibent le CYP2C9, qui métabolise les antivitamines K, et le
-CYP3A4 ; les macrolides inhibent le CYP3A4. Le miconazole, un antifongique imidazolé,
-augmente tellement l'effet des antivitamines K que l'association est formellement
-contre-indiquée. Connaître les principaux inhibiteurs permet de prévoir ou de
-repérer ces interactions [[1]](#source-cnpm-etapes).
+Les antifongiques imidazolés inhibent le CYP2C9, qui métabolise les antivitamines K (AVK), et
+le CYP3A4 ; les macrolides inhibent le CYP3A4 [[1]](#source-cnpm-etapes). Parmi les
+inhibiteurs puissants du CYP3A4, le Collège national de pharmacologie médicale nomme quatre
+macrolides (érythromycine, josamycine, clarithromycine, télithromycine) et quatre
+antifongiques azolés (kétoconazole, itraconazole, miconazole, fluconazole)
+[[4]](#source-cnpm-variabilite-pk). Le miconazole augmente tellement l'effet des AVK que
+l'association est formellement contre-indiquée [[1]](#source-cnpm-etapes).
+
+Parmi les substrats figurent la lidocaïne (CYP1A2 et CYP3A4) et l'ibuprofène (CYP2C9)
+[[1]](#source-cnpm-etapes) [[4]](#source-cnpm-variabilite-pk). Connaître les principaux
+inhibiteurs permet de prévoir ou de repérer ces interactions [[1]](#source-cnpm-etapes).
 
 </Bloc>
 
 <Bloc filieres="reeducation" titre="Kinésithérapie et pédicurie-podologie · le patient âgé">
 
 Le métabolisme des médicaments ralentit avec l'âge, ce qui rend les patients âgés plus
-sensibles aux effets indésirables [[3]](#source-sp-metabolism). La fonction du rein décline
+sensibles aux effets indésirables [[3]](#source-sp-metabolism), notamment pendant les
+traitements au long cours [[4]](#source-cnpm-variabilite-pk). La fonction du rein décline
 elle aussi, et l'excrétion devient moins efficace [[2]](#source-sp-elimination).
+
+La personne âgée perd peu à peu la sensation de soif, et elle reçoit souvent des
+diurétiques : la déshydratation est très fréquente. Le rein fonctionne alors moins bien, et
+les médicaments éliminés surtout par l'urine peuvent se trouver surdosés
+[[4]](#source-cnpm-variabilite-pk).
 
 </Bloc>
 
@@ -456,10 +558,10 @@ elle aussi, et l'excrétion devient moins efficace [[2]](#source-sp-elimination)
 - Un métabolite est en général moins actif, mais il peut être actif ou toxique ; une prodrogue
   n'agit qu'après transformation.
 - Phase I : oxydation, réduction, hydrolyse ; les cytochromes P450 font la plupart des
-  oxydations. Phase II :
-  conjugaison, surtout à l'acide glucuronique.
+  oxydations. Phase II : conjugaison, surtout à l'acide glucuronique.
 - Le CYP3A4 métabolise plus de la moitié des médicaments.
-- L'induction est lente et accélère le métabolisme ; l'inhibition est rapide et le ralentit.
+- L'induction accélère le métabolisme et s'installe en quelques jours ; l'inhibition le
+  ralentit et agit en quelques heures.
 - Le rein excrète par filtration glomérulaire (forme libre seulement) et par sécrétion
-  tubulaire (active, saturable).
+  tubulaire (active, saturable) ; une molécule liposoluble est réabsorbée.
 - Le cycle entéro-hépatique ramène dans le sang une partie du médicament excrété dans la bile.

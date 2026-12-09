@@ -1,5 +1,6 @@
 # tier: 1 fundamentals, 2 classes and prototypes, 3 clinical traps and populations.
-# This lesson has no drug class, so it has no tier 2 card.
+# This lesson has no drug class: its tier 2 cards hold the pKa tools of the
+# medicine and pharmacy block.
 cards:
   - id: abs-definition
     tier: 1
@@ -18,29 +19,50 @@ cards:
   - id: abs-diffusion
     tier: 1
     tracks: [all]
-    front: "Sous quelle forme une molécule traverse-t-elle la membrane digestive par diffusion passive ?"
-    back: "Sous forme liposoluble et non ionisée."
+    front: "Quelles sont les deux conditions pour qu'une molécule traverse la barrière digestive par diffusion passive ?"
+    back: "Être liposoluble (soluble dans les graisses) et non ionisée (sans charge électrique)."
     sources: [cnpm-etapes]
+
+  - id: abs-ionisation
+    tier: 1
+    tracks: [all]
+    front: "Comment un acide faible s'ionise-t-il ? Et une base faible ?"
+    back: "L'acide faible en cédant un proton, la base faible en captant un. En milieu acide, riche en protons, l'acide reste donc non ionisé et la base s'ionise."
+    sources: [openstax-tampons, cnpm-etapes]
 
   - id: abs-acide-base
     tier: 1
     tracks: [all]
-    front: "Où la résorption d'un acide faible et celle d'une base faible sont-elles favorisées ?"
-    back: "Acide faible : dans l'estomac, où il est surtout non ionisé. Base faible : dans l'intestin, où le pH est plus élevé."
+    front: "Où la résorption d'un acide faible est-elle favorisée, et pourquoi ?"
+    back: "Dans l'estomac : en milieu acide, il est surtout sous forme non ionisée, la seule qui traverse."
+    sources: [cnpm-etapes]
+
+  - id: abs-base-faible
+    tier: 1
+    tracks: [all]
+    front: "Où une base faible est-elle résorbée, et pourquoi ?"
+    back: "Dans l'intestin, où le pH est plus élevé. Dans l'estomac, acide, elle est très ionisée et n'est pas résorbée."
     sources: [cnpm-etapes]
 
   - id: abs-passif-actif
     tier: 1
     tracks: [all]
     front: "Qu'est-ce qui distingue le transport actif de la diffusion passive ?"
-    back: "Le transport actif utilise un transporteur et va contre le gradient de concentration : il est spécifique, saturable et sujet à compétition. La diffusion passive suit le gradient et n'est ni spécifique ni saturable."
+    back: "Le transport actif utilise un transporteur et va contre le gradient de concentration (du moins concentré vers le plus concentré) : il est spécifique, saturable et sujet à compétition. La diffusion passive suit le gradient et n'est ni spécifique ni saturable."
     sources: [cnpm-etapes]
 
   - id: abs-pgp
     tier: 1
     tracks: [all]
-    front: "Quel transporteur de l'intestin semble limiter le plus l'absorption des médicaments ?"
-    back: "La glycoprotéine P (P-gp)."
+    front: "Quel est le rôle de la glycoprotéine P (P-gp) dans l'intestin ?"
+    back: "C'est un transporteur d'efflux : elle fait sortir des médicaments des cellules. Elle semble être au premier rang des transporteurs qui limitent l'absorption intestinale."
+    sources: [cnpm-etapes]
+
+  - id: systeme-porte
+    tier: 1
+    tracks: [all]
+    front: "Par où passe un médicament avalé entre la barrière digestive et la circulation générale ?"
+    back: "Par le système porte, les veines qui conduisent le sang du tube digestif au foie, puis par le foie."
     sources: [cnpm-etapes]
 
   - id: epp-definition
@@ -61,14 +83,14 @@ cards:
     tier: 1
     tracks: [all]
     front: "Qu'est-ce qu'une prodrogue ?"
-    back: "Un médicament inactif qui devient actif grâce aux transformations qu'il subit dans l'organisme, par exemple lors du premier passage."
+    back: "Un médicament inactif dont le métabolite (le produit de sa transformation) est actif. Quand la transformation a lieu lors du premier passage, celui-ci fait apparaître la forme active. Exemple de prodrogue : le valganciclovir, pour le ganciclovir."
     sources: [cnpm-etapes]
 
   - id: f-definition
     tier: 1
     tracks: [all]
-    front: "Comment définit-on la biodisponibilité (F) ?"
-    back: "Par deux choses : la part de la dose qui arrive intacte dans la circulation générale, et la vitesse à laquelle elle y arrive."
+    front: "Que décrit la biodisponibilité d'un médicament ?"
+    back: "Deux choses : la part de la dose qui arrive sous forme inchangée dans la circulation générale (la fraction F), et la vitesse à laquelle elle y arrive (Cmax, Tmax)."
     sources: [cnpm-etapes, cnpm-parametres]
 
   - id: f-iv
@@ -89,7 +111,7 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quels paramètres décrivent la vitesse de l'absorption ?"
-    back: "La concentration maximale (Cmax) et le délai pour l'atteindre (Tmax)."
+    back: "La concentration maximale (Cmax), qui est la hauteur du pic, et le délai pour l'atteindre (Tmax)."
     sources: [cnpm-parametres]
 
   - id: f-relais
@@ -110,33 +132,103 @@ cards:
     tier: 3
     tracks: [all]
     front: "Une administration locale (collyre, inhalation, application sur la peau) exclut-elle un effet à distance ?"
-    back: "Non : une partie du médicament peut rejoindre le sang et agir ailleurs."
+    back: "Non : un passage du médicament dans le sang est toujours possible, et avec lui un effet à distance."
     sources: [cnpm-etapes, cnpm-voies]
+
+  - id: variabilite-orale
+    tier: 3
+    tracks: [all]
+    front: "Citez des facteurs, autres que le médicament et sa forme, qui font varier l'absorption orale."
+    back: "Le patient (pH de l'estomac, vidange gastrique, mouvements de l'intestin, vomissements), l'alimentation (repas riche en graisses, calcium du lait), les traitements associés (inhibiteurs ou inducteurs des enzymes et des transporteurs) et l'état du foie."
+    sources: [cnpm-etapes, cnpm-variabilite-pk]
+
+  - id: epp-cirrhose
+    tier: 3
+    tracks: [all]
+    front: "Que devient la biodisponibilité orale d'un médicament à fort effet de premier passage dans l'insuffisance hépatique, surtout en cas de cirrhose ?"
+    back: "Elle augmente : une partie du sang venu de l'intestin contourne le foie (anastomoses porto-caves), ce qui diminue l'effet de premier passage."
+    sources: [cnpm-variabilite-pk]
 
   - id: f-faible-interactions
     tier: 3
     tracks: [medecine, pharmacie]
-    front: "Pourquoi les médicaments à faible biodisponibilité orale sont-ils les plus exposés aux interactions ?"
-    back: "Parce qu'une inhibition du premier passage change beaucoup leur exposition : passer de 15 à 45 % la multiplie par trois, alors que passer de 90 à 95 % la change peu."
+    front: "Pourquoi une interaction change-t-elle beaucoup l'exposition à un médicament dont la biodisponibilité orale est faible à cause du premier passage ?"
+    back: "Parce qu'une inhibition du premier passage peut multiplier sa biodisponibilité : passer de 15 à 45 % multiplie l'exposition par trois, alors que passer de 90 à 95 % la change peu."
     sources: [cnpm-etapes]
 
   - id: pamplemousse
     tier: 3
     tracks: [medecine, pharmacie]
     front: "Que devient la biodisponibilité de la félodipine avec le jus de pamplemousse, et par quel mécanisme ?"
-    back: "Elle passe de 15 à 45 % : le jus de pamplemousse inhibe le cytochrome P450 3A4 de l'intestin. Risque de surdosage."
+    back: "Elle passe de 15 à 45 % : le jus de pamplemousse inhibe le cytochrome P450 3A4 (CYP3A4) de l'intestin. Risque de surdosage."
     sources: [cnpm-etapes]
 
   - id: bioequivalence
     tier: 3
     tracks: [pharmacie]
     front: "Sur quels paramètres repose la bioéquivalence de deux formes d'un même médicament ?"
-    back: "F, Cmax et Tmax, comparés entre les deux formes données par la même voie. C'est un critère essentiel pour reconnaître un médicament générique."
+    back: "La fraction absorbée (F), Cmax et Tmax, comparés entre les deux formes données par la même voie. L'écart maximal admis sur chaque paramètre est de 20 %. Ces critères sont obligatoires pour qu'un médicament soit reconnu comme générique."
+    sources: [cnpm-parametres]
+
+  - id: f-relative
+    tier: 3
+    tracks: [pharmacie]
+    front: "Qu'est-ce qui distingue la biodisponibilité relative de la biodisponibilité absolue ?"
+    back: "La référence. Absolue : la voie intraveineuse. Relative : une autre forme donnée par la même voie (comprimé et sirop, par exemple). La formule est la même, la forme de référence prenant la place de la voie intraveineuse."
     sources: [cnpm-parametres]
 
   - id: forme-modifiee
     tier: 3
     tracks: [infirmier]
     front: "Pourquoi vérifier avant d'ouvrir une gélule ou d'écraser un comprimé ?"
-    back: "Parce que la vitesse de résorption tient à la façon dont le médicament est fabriqué : une gélule ouverte n'est plus la forme prévue, et l'exposition du patient au médicament peut être très différente, par exemple avec un pic de concentration plus élevé et plus précoce."
-    sources: [cnpm-voies, cnpm-etapes]
+    back: "Parce que la vitesse de résorption tient à la façon dont le médicament est fabriqué : une gélule ouverte n'est plus la forme prévue, et l'exposition du patient au médicament peut être très différente, par exemple avec un pic de concentration plus élevé et plus précoce. L'effet ne se devine pas : il varie d'une spécialité à l'autre."
+    sources: [cnpm-voies, cnpm-etapes, cnpm-variabilite-pk]
+
+  - id: nouveau-ne-oral
+    tier: 3
+    tracks: [maieutique]
+    front: "Quelles particularités du nouveau-né modifient l'absorption d'un médicament donné par la bouche ?"
+    back: "Un estomac moins acide (hypochlorhydrie), une vidange gastrique plus lente et une résorption intestinale plus lente. La voie rectale est peu influencée par l'âge."
+    sources: [cnpm-variabilite-pk]
+
+  - id: voie-buccale
+    tier: 3
+    tracks: [odontologie, reeducation]
+    front: "Que peut-on attendre de l'absorption d'un médicament à travers une muqueuse de la bouche (gencive, dessous de la langue) ?"
+    back: "Une absorption qui peut être rapide et intense, sans effet de premier passage."
+    sources: [cnpm-etapes, cnpm-voies]
+
+  - id: pka-definition
+    tier: 1
+    tracks: [all]
+    front: "Qu'est-ce que le pKa d'un médicament ?"
+    back: "Le pH auquel la moitié de ses molécules est ionisée, et l'autre moitié non."
+    sources: [openstax-tampons]
+
+  - id: henderson-hasselbalch
+    tier: 2
+    tracks: [medecine, pharmacie]
+    front: "Que dit l'équation de Henderson-Hasselbalch ?"
+    back: "pH = pKa + log([base] / [acide]). Ce sont les deux formes du même médicament : la forme acide porte le proton, la forme base l'a perdu."
+    sources: [openstax-tampons]
+
+  - id: pka-une-unite
+    tier: 2
+    tracks: [medecine, pharmacie]
+    front: "De combien change le rapport entre les deux formes quand le pH s'écarte du pKa d'une unité ?"
+    back: "D'un facteur 10 : il est multiplié ou divisé par 10 selon le sens de l'écart."
+    sources: [openstax-tampons]
+
+  - id: pka-acide-base
+    tier: 2
+    tracks: [medecine, pharmacie]
+    front: "À quel pH, par rapport à son pKa, un acide faible est-il surtout non ionisé ? Et une base faible ?"
+    back: "Un acide faible : à un pH plus bas que son pKa. Une base faible : à un pH plus haut que son pKa."
+    sources: [openstax-tampons]
+
+  - id: pka-extremes
+    tier: 3
+    tracks: [medecine, pharmacie]
+    front: "Sous quelle forme est, au pH physiologique, un acide de pKa inférieur à 4 ou une base de pKa supérieur à 10 ?"
+    back: "Sous forme chargée (ionisée) plus de 99 % du temps : la forme non ionisée, la seule qui diffuse passivement, est très minoritaire."
+    sources: [manallack-pka, cnpm-etapes]

@@ -15,6 +15,11 @@ function textOf(node) {
   return node.type === 'text' ? (node.value ?? '') : (node.children ?? []).map(textOf).join('');
 }
 
+/** A cell with no text and no element in it, such as an image, heads nothing. @param {Node} cell */
+function isEmpty(cell) {
+  return textOf(cell).trim() === '' && !(cell.children ?? []).some((c) => c.type === 'element');
+}
+
 /** @param {Node} node @param {(cell: Node) => void} visit */
 function eachHeaderCell(node, visit) {
   for (const child of node.children ?? []) {
@@ -56,12 +61,14 @@ export default function rehypeTableScroll() {
         for (const part of child.children ?? []) {
           if (part.type === 'element' && part.tagName === 'thead') {
             eachHeaderCell(part, (cell) => {
-              if (textOf(cell).trim() === '') cell.tagName = 'td';
+              if (isEmpty(cell)) cell.tagName = 'td';
               else cell.properties = { scope: 'col', ...cell.properties };
             });
           }
         }
         tables += 1;
+        // A formula or a table inside a cell gets the same treatment.
+        walk(child);
         return {
           type: 'element',
           tagName: 'div',
