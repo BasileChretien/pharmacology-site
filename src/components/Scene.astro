@@ -4,6 +4,8 @@
 // They hold no text. The words that say what each state shows come from the lesson, beside
 // the picture, so the picture itself is hidden from screen readers.
 // Shapes carry the meaning: capsule = drug, round dot = ion, square = substrate, diamond = protein.
+import SceneAutonomic, { AUTONOMIC_SCENES, type AutonomicSceneName } from './SceneAutonomic.astro';
+
 export const SCENES = [
   'receptor',
   'channel',
@@ -25,19 +27,20 @@ export const SCENES = [
   'secretion',
   'enterohepatic',
 ] as const;
-export type SceneName = (typeof SCENES)[number];
+export type SceneName = (typeof SCENES)[number] | AutonomicSceneName;
 
 interface Props {
   name: SceneName;
 }
 
 const { name } = Astro.props;
-if (!SCENES.includes(name)) throw new Error(`Scene: unknown picture "${name}".`);
+const known: readonly string[] = [...SCENES, ...AUTONOMIC_SCENES];
+if (!known.includes(name)) throw new Error(`Scene: unknown picture "${name}".`);
 const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
 const at = (x: number, y: number): string => `translate(${x} ${y})`;
 // A metabolite is drawn as the capsule with a square tag; "fate" scenes say which of the two
 // forms acts on the receptor (docked, with chevrons) and whether the metabolite is toxic (burst).
-const FATES: Partial<Record<SceneName, { parent: boolean; metabolite: boolean; toxic: boolean }>> = {
+const FATES: Partial<Record<string, { parent: boolean; metabolite: boolean; toxic: boolean }>> = {
   'fate-usual': { parent: true, metabolite: false, toxic: false },
   'fate-active': { parent: true, metabolite: true, toxic: false },
   'fate-toxic': { parent: true, metabolite: false, toxic: true },
@@ -396,4 +399,5 @@ const sites = [
       </>
     )
   }
+  <SceneAutonomic name={name} />
 </svg>

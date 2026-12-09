@@ -1,0 +1,249 @@
+---
+// Pictograms of the autonomic nervous system, drawn inside the <svg> of Scene.astro.
+// They hold no text. A name such as "pupil-large-small" gives the first and the second state.
+// Shapes carry the meaning: round dot = acetylcholine, square = noradrenaline, capsule = drug.
+export const AUTONOMIC_SCENES = [
+  'heart-fast-slow',
+  'heart-rest-fast',
+  'heart-rest-slow',
+  'bronchus-wide-narrow',
+  'bronchus-mid-wide',
+  'vessel-mid-narrow',
+  'pupil-large-small',
+  'pupil-mid-large',
+  'gut-still-moving',
+  'gut-moving-still',
+  'bladder-hold-void',
+  'pathway',
+  'synapse-agonist',
+  'synapse-antagonist',
+  'synapse-esterase',
+] as const;
+export type AutonomicSceneName = (typeof AUTONOMIC_SCENES)[number];
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
+const at = (x: number, y: number): string => `translate(${x} ${y})`;
+const MID = 75;
+
+/** A vertical arrow from y1 to y2. */
+function arrow(x: number, y1: number, y2: number): string {
+  const s = y2 > y1 ? 1 : -1;
+  return `M${x} ${y1}V${y2}m-6 ${-8 * s}l6 ${8 * s}l6 ${-8 * s}`;
+}
+
+// Heart: beats drawn on a trace. More and taller spikes = faster and stronger.
+const BEATS = { slow: { count: 2, height: 16 }, rest: { count: 3, height: 24 }, fast: { count: 5, height: 34 } };
+type Pace = keyof typeof BEATS;
+const HEARTS: Record<string, [Pace, Pace]> = {
+  'heart-fast-slow': ['fast', 'slow'],
+  'heart-rest-fast': ['rest', 'fast'],
+  'heart-rest-slow': ['rest', 'slow'],
+};
+function trace(pace: Pace): string {
+  const { count, height } = BEATS[pace];
+  const from = 96;
+  const width = 136;
+  let d = `M${from} ${MID}`;
+  for (let i = 0; i < count; i += 1) {
+    const x = from + ((i + 0.5) * width) / count;
+    d += `L${x - 6} ${MID}L${x} ${MID - height}L${x + 5} ${MID + height / 3}L${x + 9} ${MID}`;
+  }
+  return `${d}L${from + width} ${MID}`;
+}
+const heart = HEARTS[name];
+
+// Tubes: a bronchus or a vessel, with the half-height of its opening in each state.
+const OPENINGS = { narrow: 9, mid: 20, wide: 32 };
+type Opening = keyof typeof OPENINGS;
+const TUBES: Record<string, { vessel: boolean; states: [Opening, Opening] }> = {
+  'bronchus-wide-narrow': { vessel: false, states: ['wide', 'narrow'] },
+  'bronchus-mid-wide': { vessel: false, states: ['mid', 'wide'] },
+  'vessel-mid-narrow': { vessel: true, states: ['mid', 'narrow'] },
+};
+const tube = TUBES[name];
+const WALL = 10;
+/** Arrows that show which way the wall has moved: inward when narrow, outward when wide. */
+function wallArrows(opening: Opening): string[] {
+  const h = OPENINGS[opening];
+  if (opening === 'mid') return [];
+  const near = h + WALL + 5;
+  const far = near + 20;
+  return opening === 'narrow'
+    ? [arrow(120, MID - far, MID - near), arrow(120, MID + far, MID + near)]
+    : [arrow(120, MID - near, MID - far), arrow(120, MID + near, MID + far)];
+}
+
+const PUPIL_RADIUS = { small: 6, mid: 11, large: 18 };
+type PupilSize = keyof typeof PUPIL_RADIUS;
+const PUPILS: Record<string, [PupilSize, PupilSize]> = {
+  'pupil-large-small': ['large', 'small'],
+  'pupil-mid-large': ['mid', 'large'],
+};
+const pupil = PUPILS[name];
+
+// Gut: true = moving (waves and an arrow), false = still (a straight tube).
+const GUTS: Record<string, [boolean, boolean]> = {
+  'gut-still-moving': [false, true],
+  'gut-moving-still': [true, false],
+};
+const gut = GUTS[name];
+const WAVY = 'M8 55Q36 73 64 55T120 55T176 55T232 55V95Q204 77 176 95T120 95T64 95T8 95Z';
+
+const SYNAPSES = ['synapse-agonist', 'synapse-antagonist', 'synapse-esterase'];
+const synapse = SYNAPSES.includes(name);
+const cup = 'M101 82v10q0 12 19 12q19 0 19 -12v-10';
+const eater = 'M0 0L15 -11A18 18 0 1 0 15 11Z';
+const chevrons = ['M108 116l12 8l12 -8', 'M108 128l12 8l12 -8'];
+const states = [0, 1] as const;
+const stateClass = (i: number): string => (i === 0 ? 's-off' : 's-on');
+---
+
+{
+  heart && (
+    <>
+      <path class="target" d="M50 104C14 78 18 44 36 44C45 44 50 53 50 58C50 53 55 44 64 44C82 44 86 78 50 104Z" />
+      {states.map((i) => <path class={`target-line ${stateClass(i)}`} fill="none" d={trace(heart[i])} />)}
+    </>
+  )
+}
+{
+  tube &&
+    states.map((i) => {
+      const h = OPENINGS[tube.states[i]];
+      return (
+        <g class={stateClass(i)}>
+          {tube.vessel && <rect class="vessel" x="-2" y={MID - h} width="244" height={2 * h} />}
+          <rect class={tube.vessel ? 'membrane' : 'target'} x="-4" y={MID - h - WALL} width="248" height={WALL} />
+          <rect class={tube.vessel ? 'membrane' : 'target'} x="-4" y={MID + h} width="248" height={WALL} />
+          {wallArrows(tube.states[i]).map((d) => <path class="arrow" d={d} />)}
+        </g>
+      );
+    })
+}
+{
+  pupil && (
+    <>
+      <path class="membrane" d="M30 75Q120 -5 210 75Q120 155 30 75Z" />
+      <circle class="target" cx="120" cy="75" r="32" />
+      {states.map((i) => <circle class={`dark ${stateClass(i)}`} cx="120" cy="75" r={PUPIL_RADIUS[pupil[i]]} />)}
+    </>
+  )
+}
+{
+  gut &&
+    states.map((i) =>
+      gut[i] ? (
+        <g class={stateClass(i)}>
+          <path class="membrane" d={WAVY} />
+          <path class="arrow" d="M82 75h70m-8 -7l8 7l-8 7" />
+        </g>
+      ) : (
+        <rect class={`membrane ${stateClass(i)}`} x="8" y="55" width="224" height="40" />
+      ),
+    )
+}
+{
+  name === 'bladder-hold-void' && (
+    <>
+      <g class="s-off">
+        <circle class="vessel" cx="120" cy="58" r="46" />
+        <path class="membrane" d="M110 102v40h20v-40z" />
+        <path class="target-line" d="M100 124h40" />
+      </g>
+      <g class="s-on">
+        <circle class="vessel" cx="120" cy="64" r="30" />
+        <path class="arrow" d={arrow(120, 4, 28)} />
+        <path class="arrow" d="M52 64h30m-8 -7l8 7l-8 7" />
+        <path class="arrow" d="M188 64h-30m8 -7l-8 7l8 7" />
+        <path class="membrane" d="M110 93v49h20v-49z" />
+        <path class="target-line" d="M92 124h12M136 124h12" />
+        <path class="arrow" d={arrow(120, 104, 146)} />
+      </g>
+    </>
+  )
+}
+{
+  name === 'pathway' && (
+    <>
+      <rect class="cell" x="6" y="45" width="30" height="60" rx="8" />
+      <path class="target-line" d="M36 75h44" />
+      <circle class="target" cx="84" cy="75" r="7" />
+      <ellipse class="filter" cx="112" cy="75" rx="34" ry="36" />
+      <circle class="ion" cx="97" cy="67" r="4.5" />
+      <circle class="ion" cx="100" cy="81" r="4.5" />
+      <path class="arrow" d="M108 62v26M114 62v26" />
+      <circle class="target" cx="128" cy="75" r="12" />
+      <path class="target-line" d="M140 75h36" />
+      <circle class="target" cx="180" cy="75" r="7" />
+      <rect class="membrane" x="214" y="30" width="30" height="90" />
+      <g class="s-off">
+        <circle class="ion" cx="193" cy="67" r="4.5" />
+        <circle class="ion" cx="196" cy="82" r="4.5" />
+        <path class="target-line" d="M202 60h6q8 0 8 15q0 15 -8 15h-6" />
+      </g>
+      <g class="s-on">
+        <rect class="substrate" x="189" y="62" width="9" height="9" />
+        <rect class="substrate" x="192" y="78" width="9" height="9" />
+        <path class="target-line" d="M202 60h14v30h-14" />
+      </g>
+    </>
+  )
+}
+{
+  synapse && (
+    <>
+      <rect class="cell" x="70" y="-20" width="100" height="56" rx="22" />
+      <rect class="membrane" x="-2" y="104" width="244" height="48" />
+      <path class="target-line" d={cup} />
+    </>
+  )
+}
+{
+  name === 'synapse-agonist' && (
+    <g class="s-on">
+      <path class="drug" transform={at(107, 84)} d={capsule} />
+      <g class="signal">{chevrons.map((d) => <path d={d} />)}</g>
+    </g>
+  )
+}
+{
+  name === 'synapse-antagonist' && (
+    <>
+      <circle class="ion" cx="96" cy="54" r="6" />
+      <circle class="ion" cx="146" cy="60" r="6" />
+      <g class="s-off">
+        <circle class="ion" cx="120" cy="92" r="6" />
+        <g class="signal">{chevrons.map((d) => <path d={d} />)}</g>
+      </g>
+      <g class="s-on">
+        <circle class="ion" cx="120" cy="62" r="6" />
+        <path class="drug" transform={at(107, 84)} d={capsule} />
+      </g>
+    </>
+  )
+}
+{
+  name === 'synapse-esterase' && (
+    <>
+      <path class="target" transform={at(188, 66)} d={eater} />
+      <circle class="ion" cx="120" cy="92" r="6" />
+      <g class="s-off">
+        <circle class="ion" cx="200" cy="66" r="6" />
+        <g class="signal"><path d={chevrons[0]} /></g>
+      </g>
+      <g class="s-on">
+        <path class="drug" transform={at(190, 59)} d={capsule} />
+        <circle class="ion" cx="58" cy="60" r="6" />
+        <circle class="ion" cx="86" cy="78" r="6" />
+        <circle class="ion" cx="150" cy="52" r="6" />
+        <circle class="ion" cx="154" cy="80" r="6" />
+        <g class="signal">{chevrons.map((d) => <path d={d} />)}</g>
+      </g>
+    </>
+  )
+}

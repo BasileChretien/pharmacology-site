@@ -34,7 +34,7 @@ browser, at each change. Without JavaScript the reader keeps the picture and its
 - `<Interaction title="…" task="…" />`: an enzyme inducer or inhibitor is added; enzyme
   activity and the concentration of the associated drug over fourteen days.
 - `<Explorer title="…" task="…" items={[…]} />`: things to look at one by one. An item with a
-  `scene` (the names are listed in `Scene.astro`) shows a pictogram with a switch between its
+  `scene` (the names are listed in `Scene.astro` and `SceneAutonomic.astro`) shows a pictogram with a switch between its
   two states, and needs `off` and `on` sentences; `states` names the two states when they are
   not "without the drug" and "with the drug". `variant="scale"` lays the items along
   a scale, each with a `tick`. It works with CSS alone, up to eight items. With a single item
