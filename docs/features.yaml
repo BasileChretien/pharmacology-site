@@ -134,3 +134,12 @@ features:
     says: "An optional account keeps progress in step between phone and laptop, with export and deletion."
     stage: Réviser
     status: planned
+
+  - id: installable-app
+    says: "The site installs on a phone's home screen like an application, with no store, and its lessons, review cards and questions stay readable without a connection."
+    stage: Trouver
+    status: partial
+    routes: ["/installer/"]
+    files: [src/lib/pwa.ts, src/lib/pwa-dom.ts, astro.config.mjs, scripts/make-icons.mjs]
+    tests: [tests/pwa.test.ts]
+    limits: "The tests cover the manifest, the list of files kept offline and the install advice; the service worker itself was checked by hand in a production preview, not on a real iPhone or Android phone. Teacher downloads and SCORM pages need a connection. No notifications. A review build installs under a name marked as a preview. An installed app is tied to the site's address: changing the domain leaves installed copies and their progress behind."

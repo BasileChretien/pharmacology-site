@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import { draftsVisible } from '../../lib/lessons';
+
+const base = import.meta.env.BASE_URL;
+const preview = draftsVisible() && !import.meta.env.DEV;
+---
+
+<Base
+  title="Installer l'application"
+  description="Installer le site sur l'écran d'accueil d'un téléphone et l'utiliser sans connexion."
+>
+  <h1>Installer l'application</h1>
+  <p class="lede">
+    Le site s'installe sur l'écran d'accueil de votre téléphone, sans passer par une boutique
+    d'applications. C'est gratuit, sans compte et sans publicité.
+  </p>
+
+  {
+    preview && (
+      <p class="note-apercu" role="note">
+        Version de relecture : l'installation est réservée aux relecteurs. L'adresse du site
+        changera à son ouverture, et une application installée depuis cette adresse ne suivra
+        pas : exportez votre progression avant de changer.
+      </p>
+    )
+  }
+
+  <div id="installation">
+    <p class="etat" role="status"></p>
+    <button type="button" class="voir installer" hidden>Installer l'application</button>
+  </div>
+
+  <div class="prose">
+    <h2>iPhone et iPad</h2>
+    <ol>
+      <li>Ouvrez cette page dans Safari.</li>
+      <li>
+        Touchez le bouton « Partager » : un carré d'où sort une flèche vers le haut. Sur les
+        versions récentes, il peut se trouver derrière le bouton « … ».
+      </li>
+      <li>Faites défiler la liste et choisissez « Sur l'écran d'accueil ».</li>
+      <li>Touchez « Ajouter ».</li>
+    </ol>
+
+    <h2>Android</h2>
+    <ol>
+      <li>Ouvrez cette page dans Chrome.</li>
+      <li>Ouvrez le menu : les trois points en haut à droite.</li>
+      <li>Choisissez « Ajouter à l'écran d'accueil », puis « Installer ».</li>
+    </ol>
+
+    <h2>Ordinateur</h2>
+    <p>
+      Dans Chrome ou Edge, une icône d'installation apparaît à droite de la barre d'adresse.
+      Dans Safari sur Mac, ouvrez le menu « Fichier », puis « Ajouter au Dock ».
+    </p>
+
+    <h2>Ce que l'installation change</h2>
+    <ul>
+      <li>
+        <strong>Sans connexion.</strong> Après une première ouverture avec du réseau, les leçons,
+        les cartes de révision et les questions restent lisibles sans connexion. Les fichiers
+        destinés aux enseignants demandent toujours une connexion.
+      </li>
+      <li>
+        <strong>Votre progression reste sur l'appareil.</strong> Rien n'est envoyé : pas de
+        compte, pas de suivi, pas de notification.
+      </li>
+      <li>
+        <strong>Sur iPhone et iPad, l'installation protège votre progression.</strong> Safari
+        peut effacer les données d'un site resté sept jours sans visite ; l'application
+        installée n'est pas concernée.
+      </li>
+      <li>
+        <strong>L'application installée a sa propre mémoire.</strong> Sur iPhone et iPad, une
+        progression commencée dans Safari ne la suit pas. Avant d'installer, utilisez « Exporter
+        ma progression » sur la page <a href={`${base}revision/`}>Révision</a>, puis « Importer
+        une progression » dans l'application.
+      </li>
+      <li>
+        <strong>Mises à jour.</strong> Quand une nouvelle version est prête, un message propose
+        « Mettre à jour ». Rien ne se recharge sans votre accord.
+      </li>
+    </ul>
+
+    <h2>Désinstaller</h2>
+    <p>
+      Supprimez l'icône comme pour toute autre application. Sur iPhone et iPad, la progression
+      enregistrée dans l'application est effacée avec elle : exportez-la d'abord si vous
+      voulez la garder.
+    </p>
+  </div>
+</Base>

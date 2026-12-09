@@ -172,6 +172,7 @@ exam papers are not hosted: they belong to the faculties.
 | Sync (optional) | Supabase, Paris region, row-level security | Free tier: 50,000 monthly users, 500 MB |
 | Sign-in | Google or email one-time code | Needs a custom SMTP provider: the built-in sender is limited to 2 messages an hour |
 | Hosting | Cloudflare Pages (or GitHub Pages) | Free; GitHub Pages terms exclude commercial use |
+| Phone application | Installable web app (`@vite-pwa/astro`): manifest and service worker | No store, no fee, one codebase; a store listing (Trusted Web Activity) can come later |
 | Analytics | Consent-exempt audience measurement only | CNIL conditions: no cross-site tracking |
 
 The site works fully without an account. The account only adds phone and laptop
@@ -298,7 +299,8 @@ prescribing lists, the podiatry prescribing list.
 
 To decide:
 
-- Site name and domain.
+- Site name and domain. Decide before telling students to install the application: an
+  installed copy and its progress are tied to the address it was installed from.
 - Sign-in method: one-time code or password.
 - Which colleagues review, and for which tracks.
 

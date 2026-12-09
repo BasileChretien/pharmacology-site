@@ -1788,3 +1788,74 @@ section.vide .mascotte {
     background: #fff;
   }
 }
+
+/* Installable app: the notice of a new version, and the install page */
+.avis-app {
+  position: fixed;
+  inset-inline: 0.75rem;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* Empty, the status line stays in the page for screen readers but shows nothing. */
+.avis-app:has([role='status']:empty) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.avis-app p {
+  flex: 1 1 14rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.avis-app .actions {
+  margin-top: 0;
+}
+
+/* The hidden attribute must win over the flex display of buttons and of .actions. */
+.avis-app [hidden],
+#installation [hidden] {
+  display: none;
+}
+
+footer.site p + p {
+  margin-top: 0.5rem;
+}
+
+#installation {
+  margin-block: 1.5rem;
+}
+
+#installation .etat {
+  font-weight: 600;
+}
+
+#installation .etat:empty {
+  display: none;
+}
+
+p.note-apercu {
+  max-width: var(--measure);
+  padding: 0.8rem 1rem;
+  border-inline-start: 4px solid var(--warn-line);
+  border-radius: var(--radius-s);
+  background: var(--warn-soft);
+  color: var(--ink);
+}
