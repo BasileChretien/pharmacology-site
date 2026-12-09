@@ -70,6 +70,12 @@ distribution, métabolisme (la transformation du médicament, surtout par le foi
 pathologiques, liés à l'environnement (les aliments, les boissons), ou dus à un autre
 médicament [[2]](#source-cnpm-variabilite-pk).
 
+<Variability
+  mode="cause"
+  title="La même dose d'un médicament fictif chez deux patients : d'où vient la différence ?"
+  task="Choisissez une cause, puis réglez le second patient. Regardez laquelle des deux courbes change en premier : la concentration, ou l'effet."
+/>
+
 <Verif
   question="Un patient prend le même médicament à la même dose depuis un an. L'effet diminue depuis qu'il prend un second médicament. De quelle variabilité s'agit-il ?"
   options={["Intra-individuelle : la réponse change chez la même personne", "Interindividuelle : la réponse diffère entre deux personnes", "Chronopharmacologique : la réponse dépend de l'heure de la prise"]}
@@ -96,6 +102,11 @@ dans les graisses, une molécule hydrophile dans l'eau. Les réactions de phase 
 surtout par les cytochromes P450, modifient la molécule ; celles de phase II lui fixent un
 groupement soluble dans l'eau. La demi-vie s'allonge quand le médicament est éliminé plus
 lentement.
+
+<HalfLife
+  title="Quand l'élimination ralentit : la demi-vie d'un médicament fictif"
+  task="Diminuez la clairance, comme lorsque le rein filtre moins : que devient la demi-vie ?"
+/>
 
 En pratique, la personne âgée est plus exposée aux effets indésirables, et les doses doivent
 être adaptées. La prudence est de mise avec les médicaments éliminés surtout par le rein et à
@@ -130,6 +141,29 @@ croissance [[2]](#source-cnpm-variabilite-pk) :
   anormalement élevée certains produits toxiques, surtout quand elle est irritée. Des
   nourrissons sont morts d'un talc contaminé par de l'hexachlorophène.
 
+<Explorer
+  title="Éliminer un médicament selon l'âge, par rapport à l'adulte"
+  task="Choisissez un âge, puis comparez avec l'adulte."
+  items={[
+    {
+      label: "Nouveau-né (jusqu'à 30 jours)",
+      scene: "level-lower",
+      states: ["Adulte", "Nouveau-né"],
+      text: "La barre représente la capacité à éliminer un médicament ; le cadre en tirets rappelle celle de l'adulte. Les hauteurs sont arbitraires.",
+      off: "Adulte : la référence.",
+      on: "Nouveau-né : les réactions de phase I et de phase II sont immatures, et la filtration glomérulaire est fortement réduite. La demi-vie des médicaments est allongée.",
+    },
+    {
+      label: "Nourrisson (de 1 mois à 2 ans)",
+      scene: "level-higher",
+      states: ["Adulte", "Nourrisson"],
+      text: "La barre représente la clairance rapportée au poids ; le cadre en tirets rappelle celle de l'adulte. Les hauteurs sont arbitraires.",
+      off: "Adulte : la référence.",
+      on: "Nourrisson : l'activité métabolique est en général importante, et la clairance rapportée au poids dépasse celle de l'adulte. Les prises doivent être plus rapprochées.",
+    },
+  ]}
+/>
+
 ### La grossesse et l'allaitement
 
 Pendant la grossesse, les changements physiologiques modifient la pharmacocinétique : le
@@ -141,6 +175,16 @@ il dépend de la période de la grossesse [[3]](#source-cnpm-variabilite-pd) :
   est maximal ;
 - ensuite, un risque persiste, plus particulièrement pour le cerveau ;
 - en fin de grossesse, le médicament peut provoquer un accident chez le nouveau-né.
+
+<Explorer
+  variant="scale"
+  title="Le risque pour l'enfant à naître, du début à la fin de la grossesse"
+  items={[
+    { tick: "Début", label: "Formation des organes", text: "Le risque de malformation (risque tératogène) est maximal." },
+    { tick: "Ensuite", label: "Suite de la grossesse", text: "Un risque persiste, plus particulièrement pour le cerveau." },
+    { tick: "Fin", label: "Fin de grossesse", text: "Le médicament peut provoquer un accident chez le nouveau-né." },
+  ]}
+/>
 
 On met donc ce risque en balance avec le bénéfice du traitement
 [[3]](#source-cnpm-variabilite-pd).
@@ -182,6 +226,11 @@ Ce résultat sert à adapter le traitement : le degré d'insuffisance rénale co
 et le rythme des prises des médicaments éliminés par le rein
 [[2]](#source-cnpm-variabilite-pk).
 
+<CreatinineClearance
+  title="La formule de Cockcroft et Gault, pour un patient fictif"
+  task="Faites vieillir le patient sans changer sa créatininémie : que devient la clairance estimée ?"
+/>
+
 <Verif
   question="Deux hommes ont la même créatininémie et le même poids. L'un a 40 ans, l'autre 90 ans. Que donne la formule de Cockcroft et Gault ?"
   options={["Une clairance deux fois plus basse chez l'homme de 90 ans", "La même clairance, puisque la créatininémie est la même", "Une clairance plus haute chez l'homme de 90 ans"]}
@@ -202,6 +251,13 @@ L'insuffisance hépatique agit sur plusieurs étapes à la fois
   sang : leur fraction libre, la seule active, augmente ;
 - l'activité des enzymes diminue, surtout celle des cytochromes P450 : le métabolisme
   ralentit.
+
+Le schéma illustre le premier de ces trois points sur un médicament fictif.
+
+<FirstPass
+  title="Quand le sang contourne en partie le foie : ce qui arrive dans la circulation générale"
+  task="Diminuez la part transformée dans le foie : que devient la biodisponibilité ?"
+/>
 
 Adapter les doses est possible mais difficile, et il n'existe pas de règle. Il faut donc
 surveiller l'apparition d'effets toxiques ou d'une inefficacité
@@ -224,6 +280,12 @@ Un exemple : l'oméprazole, un médicament de l'ulcère, est métabolisé par un
 le CYP2C19. Chez les métaboliseurs lents, sa concentration est plus élevée et l'acidité de
 l'estomac baisse davantage [[2]](#source-cnpm-variabilite-pk).
 
+<Variability
+  mode="metaboliser"
+  title="La même dose d'un médicament fictif selon le profil de métaboliseur"
+  task="Passez d'un profil à l'autre et comparez avec le métaboliseur rapide, en tirets."
+/>
+
 ## Les autres médicaments
 
 ### Quand un médicament change la concentration d'un autre
@@ -241,6 +303,11 @@ s'opposent [[2]](#source-cnpm-variabilite-pk) :
 
 L'induction est plus lente parce que l'organisme doit fabriquer davantage d'enzyme, ce qui
 prend quelques jours [[2]](#source-cnpm-variabilite-pk).
+
+<Interaction
+  title="Un inducteur ou un inhibiteur enzymatique s'ajoute au traitement : l'enzyme et le médicament touché au fil des jours"
+  task="Choisissez l'inducteur ou l'inhibiteur, puis déplacez le moment observé du jour 0 au jour 14."
+/>
 
 Exemples pour une enzyme, le CYP3A4 : parmi ses inhibiteurs puissants, les antibiotiques
 macrolides et les antifongiques azolés ; parmi ses inducteurs, la rifampicine, la
@@ -267,6 +334,37 @@ L'effet des deux médicaments réunis peut égaler la somme de leurs effets (add
 dépasser (potentialisation) ou rester en dessous (antagonisme)
 [[3]](#source-cnpm-variabilite-pd).
 
+<Explorer
+  title="Deux médicaments réunis : trois issues possibles"
+  task="Choisissez un cas, puis réunissez les deux médicaments."
+  items={[
+    {
+      label: "Additivité",
+      scene: "sum-additive",
+      states: ["Chacun seul", "Les deux réunis"],
+      text: "La hauteur d'une barre représente la taille d'un effet. Les tirets marquent la somme des deux effets.",
+      off: "À gauche, l'effet de chaque médicament pris seul.",
+      on: "L'effet des deux médicaments réunis égale la somme de leurs effets.",
+    },
+    {
+      label: "Potentialisation",
+      scene: "sum-potentiation",
+      states: ["Chacun seul", "Les deux réunis"],
+      text: "La hauteur d'une barre représente la taille d'un effet. Les tirets marquent la somme des deux effets.",
+      off: "À gauche, l'effet de chaque médicament pris seul.",
+      on: "L'effet des deux médicaments réunis dépasse la somme de leurs effets.",
+    },
+    {
+      label: "Antagonisme",
+      scene: "sum-antagonism",
+      states: ["Chacun seul", "Les deux réunis"],
+      text: "La hauteur d'une barre représente la taille d'un effet. Les tirets marquent la somme des deux effets.",
+      off: "À gauche, l'effet de chaque médicament pris seul.",
+      on: "L'effet des deux médicaments réunis reste en dessous de la somme de leurs effets.",
+    },
+  ]}
+/>
+
 Exemples [[3]](#source-cnpm-variabilite-pd) : un antivitamine K avec un antiagrégant
 plaquettaire, et le risque de saignement augmente ; un analgésique morphinique avec une
 benzodiazépine ou de l'alcool, et l'effet dépresseur sur le système nerveux central est plus
@@ -287,11 +385,65 @@ la toxicité du digitalique augmente.
   fin de journée : les corticoïdes sont plus efficaces en une seule prise le matin
   [[1]](#source-cnpm-variabilite-generalites).
 
+<Explorer
+  title="Un aliment, une boisson, une heure : trois exemples"
+  task="Choisissez un exemple, puis changez de situation dans le dessin."
+  items={[
+    {
+      label: "Lait et tétracyclines",
+      scene: "chelation",
+      states: ["Sans lait", "Avec du lait"],
+      text: "En haut, l'intérieur du tube digestif ; au milieu, sa paroi ; en bas, le sang.",
+      off: "Sans lait : le médicament est absorbé.",
+      on: "Le calcium du lait (ronds) se lie au médicament et empêche son absorption. Dans ce dessin, rien ne passe.",
+    },
+    {
+      label: "Jus de pamplemousse",
+      scene: "gut-enzyme",
+      states: ["Sans jus", "Avec du jus"],
+      text: "En haut, l'intestin, avec une enzyme, le CYP3A4, qui dégrade une partie du médicament ; en bas, le sang.",
+      off: "Sans jus : l'enzyme dégrade une partie du médicament.",
+      on: "Le jus de pamplemousse (carré) inhibe le CYP3A4 de l'intestin : la concentration des médicaments que cette enzyme dégrade monte.",
+    },
+    {
+      label: "Cortisol et heure de la prise",
+      scene: "level-lower",
+      states: ["Vers 7 heures", "En fin de journée"],
+      text: "La barre représente le cortisol du sang, chez une personne qui dort la nuit et s'active le jour. Les hauteurs sont arbitraires.",
+      off: "Vers 7 heures : le cortisol est au plus haut. Les corticoïdes sont plus efficaces en une seule prise le matin.",
+      on: "En fin de journée : le cortisol est au plus bas.",
+    },
+  ]}
+/>
+
 ## Quand l'organisme s'habitue
 
 La **tolérance** est la diminution de l'effet d'un médicament quand on le donne de façon
 répétée : il faut augmenter la dose pour retrouver l'effet du début. Quand elle apparaît dès
 les premières doses, on parle de **tachyphylaxie** [[3]](#source-cnpm-variabilite-pd).
+
+<Explorer
+  title="La tolérance : même dose, effet moindre"
+  task="Choisissez une étape, puis changez de situation dans le dessin."
+  items={[
+    {
+      label: "La prise se répète",
+      scene: "tolerance-fade",
+      states: ["Au début", "Après des prises répétées"],
+      text: "À gauche, la dose ; à droite, l'effet (barre). Le cadre en tirets rappelle l'effet du début. Les hauteurs sont arbitraires.",
+      off: "Au début : la dose donne son plein effet.",
+      on: "Après des prises répétées : la même dose donne un effet moindre.",
+    },
+    {
+      label: "La dose augmente",
+      scene: "tolerance-dose",
+      states: ["Même dose", "Dose augmentée"],
+      text: "À gauche, la dose ; à droite, l'effet (barre). Le cadre en tirets rappelle l'effet du début. Les hauteurs sont arbitraires.",
+      off: "Une fois la tolérance installée, la dose de départ donne un effet moindre.",
+      on: "Il faut augmenter la dose pour retrouver l'effet du début.",
+    },
+  ]}
+/>
 
 Si l'effet baisse parce que le médicament accélère son propre métabolisme, il ne s'agit pas
 d'une tolérance à proprement parler. La tolérance est pharmacodynamique : par exemple, les
@@ -305,6 +457,21 @@ Un traitement prolongé peut aussi modifier les boucles de régulation de l'orga
 l'axe corticotrope : c'est une dépendance, qui ne concerne pas que les psychotropes. Elle
 existe avec les bêta-bloquants ou les corticoïdes : leur arrêt doit être progressif, pour
 laisser à ces boucles le temps de se remettre en route [[3]](#source-cnpm-variabilite-pd).
+
+<Explorer
+  title="Arrêter un traitement prolongé"
+  task="Passez d'un arrêt à l'autre dans le dessin."
+  items={[
+    {
+      label: "La dose au fil du temps",
+      scene: "taper",
+      states: ["Arrêt brutal", "Arrêt progressif"],
+      text: "Chaque barre représente la dose d'une période, de gauche à droite. Les hauteurs sont arbitraires.",
+      off: "Arrêt brutal : la dose passe d'un coup à zéro.",
+      on: "Arrêt progressif : la dose baisse par paliers, ce qui laisse aux boucles de régulation le temps de se remettre en route. C'est le cas pour les bêta-bloquants ou les corticoïdes.",
+    },
+  ]}
+/>
 
 ## Selon votre filière
 
