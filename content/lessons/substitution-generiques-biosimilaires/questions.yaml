@@ -1,0 +1,123 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients, carers and medicines in the vignettes are fictitious.
+questions:
+  - id: q-substitution-conditions
+    type: qrm
+    tracks: [all]
+    stem: "Quelles conditions la substitution par un générique doit-elle remplir ?"
+    options:
+      - { text: "Le générique appartient au même groupe générique que le médicament prescrit", correct: true }
+      - { text: "Le prescripteur ne s'y est pas opposé par la mention « non substituable »", correct: true }
+      - { text: "Elle n'entraîne pas de dépense supplémentaire pour l'assurance maladie", correct: true }
+      - { text: "Le générique contient exactement les mêmes excipients" }
+      - { text: "Le patient a plus de 18 ans" }
+    explanation: "La substitution se fait à l'intérieur d'un même groupe générique, si le prescripteur ne s'y est pas opposé, et sans dépense supplémentaire pour l'assurance maladie. Le générique peut contenir des excipients différents."
+    sources: [ansm-generiques, onp-generique]
+
+  - id: q-hors-repertoire
+    type: qru
+    tracks: [pharmacie]
+    stem: "Un pharmacien fictif dispose d'un médicament de même principe actif et de même dosage que le médicament prescrit, mais qui n'est pas inscrit au répertoire des génériques. Peut-il le substituer ?"
+    options:
+      - { text: "Oui, puisque la composition est identique" }
+      - { text: "Non : la substitution n'a lieu qu'à l'intérieur d'un groupe générique du répertoire", correct: true }
+      - { text: "Oui, si le prix est inférieur" }
+      - { text: "Oui, si le patient est d'accord" }
+    explanation: "La substitution ne peut avoir lieu qu'à l'intérieur d'un même groupe générique figurant au répertoire des médicaments génériques de l'ANSM. Un équivalent non inscrit au répertoire ne peut pas être substitué."
+    sources: [onp-generique]
+
+  - id: q-excipient
+    type: qru
+    tracks: [all]
+    stem: "Une patiente fictive est allergique à un excipient à effet notoire. Le générique disponible en contient, alors que le médicament prescrit n'en contient pas. Que retenir ?"
+    options:
+      - { text: "La substitution est toujours interdite quand les excipients diffèrent" }
+      - { text: "Les excipients n'ont aucune importance" }
+      - { text: "La substitution n'est possible que si, après renseignement, la personne ne risque pas de réagir à cet excipient : ici, ce générique ne convient pas", correct: true }
+      - { text: "Le pharmacien doit délivrer le générique dans tous les cas" }
+    explanation: "La substitution par un générique contenant un excipient à effet notoire absent du médicament prescrit est possible s'il apparaît, après renseignement, que l'utilisateur ne présente pas de risque de réaction à cet excipient. Chez une personne allergique, ce n'est pas le cas."
+    sources: [ansm-generiques]
+
+  - id: q-non-substituable-efg
+    type: qru
+    tracks: [medecine, pharmacie, odontologie, maieutique]
+    stem: "Un médecin fictif prescrit à un enfant de 4 ans un médicament de référence en sirop : aucun générique n'existe sous une forme que l'enfant puisse prendre. Quelle mention peut-il porter sur l'ordonnance ?"
+    options:
+      - { text: "« Non substituable (MTE) »" }
+      - { text: "« Non substituable (EFG) »", correct: true }
+      - { text: "« Non substituable (CIF) »" }
+      - { text: "« Non substituable (MTE-PH) »" }
+    explanation: "EFG vise l'enfant de moins de 6 ans, quand aucun générique n'a une forme adaptée et que le médicament de référence permet l'administration. MTE vise un médicament à marge thérapeutique étroite chez un patient stabilisé ; CIF, une contre-indication formelle à un excipient à effet notoire. MTE-PH est la mention portée par le pharmacien, non par le prescripteur."
+    sources: [onp-generique, ansm-generiques]
+
+  - id: q-mte-vignette
+    type: qru
+    tracks: [all]
+    stem: "Mme S., patiente fictive, est stabilisée depuis longtemps avec un médicament de référence dont le principe actif figure sur la liste des médicaments à marge thérapeutique étroite. Son ordonnance ne dit rien de la substitution. Le pharmacien estime qu'un changement de médicament pourrait la déséquilibrer. Que peut-il faire ?"
+    options:
+      - { text: "Il doit substituer, puisque le prescripteur n'a rien écrit" }
+      - { text: "Il refuse de dispenser" }
+      - { text: "Il attend l'accord écrit du médecin avant de délivrer le médicament prescrit" }
+      - { text: "Il délivre le médicament prescrit, écrit « non substituable (MTE-PH) » sur l'ordonnance et informe le prescripteur", correct: true }
+    explanation: "Pour un médicament à marge thérapeutique étroite, dont la dose efficace est très proche de la dose toxique, le pharmacien peut écarter lui-même la substitution, même si le prescripteur ne l'a pas exclue. Il porte sur l'ordonnance la mention « non substituable (MTE-PH) » et informe le prescripteur."
+    sources: [onp-generique, ansm-never-events]
+
+  - id: q-refus-generique
+    type: qru
+    tracks: [all]
+    stem: "M. B., patient fictif, refuse le générique que lui propose le pharmacien. L'ordonnance ne porte pas la mention « non substituable ». Que se passe-t-il ?"
+    options:
+      - { text: "Le pharmacien impose le générique" }
+      - { text: "Le médicament prescrit est délivré sans aucune conséquence" }
+      - { text: "Le pharmacien refuse toute délivrance" }
+      - { text: "Le pharmacien respecte sa volonté ; M. B. ne bénéficie pas du tiers payant pour ce médicament", correct: true }
+    explanation: "Le pharmacien doit respecter la volonté du patient. Dans ce cas, le patient ne bénéficie pas du tiers payant : il paie le médicament à la pharmacie, et l'assurance maladie le rembourse ensuite sur la base du prix du générique le plus cher."
+    sources: [onp-generique, ansm-generiques]
+
+  - id: q-biosimilaire
+    type: qru
+    tracks: [all]
+    stem: "Une médecin fictive décide, au cours du traitement, de remplacer le médicament biologique de son patient par un biosimilaire. Comment appelle-t-on cet acte ?"
+    options:
+      - { text: "L'interchangeabilité", correct: true }
+      - { text: "La substitution" }
+      - { text: "La bioéquivalence" }
+      - { text: "La mention « non substituable »" }
+    explanation: "L'interchangeabilité est un acte médical : à l'initiative du prescripteur, un médicament biologique est remplacé par un autre similaire. Elle suppose d'informer le patient et de recueillir son accord, d'assurer une surveillance clinique et la traçabilité. La substitution est le geste du pharmacien."
+    sources: [ansm-biosimilaires]
+
+  - id: q-biosimilaire-substitution
+    type: qru
+    tracks: [pharmacie, medecine]
+    stem: "Un pharmacien fictif reçoit une ordonnance pour un médicament biologique de référence. Il dispose d'un biosimilaire du même groupe biologique similaire, mais ce groupe ne figure pas sur la liste fixée par arrêté. Peut-il substituer ?"
+    options:
+      - { text: "Oui, si le patient est d'accord" }
+      - { text: "Non : la substitution n'est permise que dans les groupes inscrits sur cette liste", correct: true }
+      - { text: "Oui : tout biosimilaire se substitue comme un générique" }
+      - { text: "Oui, à condition d'enregistrer le numéro de lot" }
+    explanation: "Le pharmacien ne substitue un biosimilaire que si celui-ci appartient au même groupe biologique similaire que le médicament prescrit, si ce groupe figure sur la liste fixée par arrêté, si le prescripteur ne l'a pas exclu et sans dépense supplémentaire. Tous les médicaments biologiques ne sont donc pas substituables."
+    sources: [md-bio-delivrance, md-bio-prescription]
+
+  - id: q-classer-generique-hybride
+    type: qru
+    tracks: [all]
+    stem: "Un médicament fictif reprend le principe actif d'un médicament de référence, mais sous une autre forme pharmaceutique. De quelle catégorie peut-il relever ?"
+    options:
+      - { text: "Générique" }
+      - { text: "Hybride", correct: true }
+      - { text: "Biosimilaire" }
+      - { text: "Médicament de référence" }
+    explanation: "Le générique a la même forme pharmaceutique que le médicament de référence. Un médicament qui en diffère par la forme, le dosage, la voie d'administration ou les indications ne répond pas à la définition du générique : c'est un médicament hybride. Le biosimilaire concerne les médicaments biologiques."
+    sources: [ansm-hybrides, ansm-generiques]
+
+  - id: q-infirmier-conformite
+    type: qru
+    tracks: [infirmier]
+    stem: "Une infirmière fictive prépare les médicaments d'un patient à son domicile. La boîte rapportée de la pharmacie porte un autre nom que celui de l'ordonnance. Que fait-elle d'abord ?"
+    options:
+      - { text: "Elle donne le médicament : le pharmacien a déjà tout vérifié" }
+      - { text: "Elle vérifie que le médicament délivré est conforme à la prescription, en cherchant sur l'ordonnance le nom que le pharmacien y a écrit", correct: true }
+      - { text: "Elle écarte la boîte et la remplace par un autre médicament du patient" }
+      - { text: "Elle attend le prochain renouvellement" }
+    explanation: "Le code de déontologie des infirmiers demande de vérifier que le médicament délivré est conforme à la prescription, et d'en contrôler le dosage et la date de péremption. Après une substitution, le pharmacien écrit sur l'ordonnance le nom du médicament qu'il a délivré. Si un doute persiste sur la prescription, l'infirmière la vérifie auprès de son auteur."
+    sources: [deonto-ide, ansm-generiques]

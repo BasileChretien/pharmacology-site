@@ -1,0 +1,203 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients, carers and medicines in the vignettes are fictitious.
+questions:
+  - id: q-dispensation-composantes
+    type: qrm
+    tracks: [all]
+    stem: "Quels éléments font partie de l'acte de dispensation ?"
+    options:
+      - { text: "L'analyse pharmaceutique de l'ordonnance, si elle existe", correct: true }
+      - { text: "La préparation éventuelle des doses à administrer", correct: true }
+      - { text: "Les informations et conseils nécessaires au bon usage", correct: true }
+      - { text: "La délivrance du médicament", correct: true }
+      - { text: "Le diagnostic de la maladie" }
+    explanation: "La dispensation associe à la délivrance des médicaments l'analyse pharmaceutique de l'ordonnance si elle existe, la préparation éventuelle des doses à administrer, et la mise à disposition des informations et conseils nécessaires au bon usage. Le diagnostic n'en fait pas partie."
+    sources: [onp-bpd]
+
+  - id: q-qui-dispense
+    type: qru
+    tracks: [all]
+    stem: "Dans une officine, qui dispense les médicaments ?"
+    options:
+      - { text: "Seuls les pharmaciens, qui peuvent être secondés sous leur contrôle effectif", correct: true }
+      - { text: "Toute personne employée par l'officine" }
+      - { text: "Les préparateurs, sous leur seule responsabilité" }
+      - { text: "Le médecin prescripteur, par l'intermédiaire de l'officine" }
+    explanation: "En officine, seuls les pharmaciens dispensent. Les préparateurs en pharmacie et les étudiants en pharmacie de troisième année peuvent les seconder, sous leur responsabilité et leur contrôle effectif."
+    sources: [onp-quidispense]
+
+  - id: q-etudiant
+    type: qru
+    tracks: [pharmacie]
+    stem: "Un étudiant fictif en pharmacie, inscrit en troisième année et ayant fait son stage officinal d'initiation, travaille le samedi dans une officine. Avec quelles prérogatives ?"
+    options:
+      - { text: "Celles d'un pharmacien adjoint" }
+      - { text: "Celles d'un préparateur en pharmacie, sous le contrôle effectif d'un pharmacien", correct: true }
+      - { text: "Aucune : il ne peut que ranger les commandes" }
+      - { text: "Celles d'un pharmacien titulaire, en son absence" }
+    explanation: "Les étudiants en pharmacie régulièrement inscrits en troisième année, ayant effectué le stage officinal d'initiation, peuvent être employés en officine avec les mêmes prérogatives qu'un préparateur, sous la responsabilité et le contrôle effectif d'un pharmacien."
+    sources: [onp-quidispense]
+
+  - id: q-verifications
+    type: qru
+    tracks: [all]
+    stem: "Parmi ces points, lequel le pharmacien vérifie-t-il en présence d'une ordonnance, selon les bonnes pratiques de dispensation ?"
+    options:
+      - { text: "Le prix payé par le patient lors de la consultation" }
+      - { text: "Le diagnostic, qu'il doit confirmer par un examen" }
+      - { text: "La qualification du prescripteur au regard des médicaments prescrits", correct: true }
+      - { text: "L'adresse du domicile du prescripteur" }
+    explanation: "Le pharmacien vérifie la validité de l'ordonnance et l'identité du patient, la régularité formelle de l'ordonnance, la qualification du prescripteur selon les médicaments prescrits, et la réalisation des examens auxquels certaines délivrances sont subordonnées."
+    sources: [onp-bpd]
+
+  - id: q-analyse
+    type: qru
+    tracks: [all]
+    stem: "Sur une ordonnance fictive, le même principe actif figure deux fois, sous deux noms de marque différents. Quel volet de l'analyse pharmaceutique permet de le repérer ?"
+    options:
+      - { text: "La vérification de la qualification du prescripteur" }
+      - { text: "La vérification de l'identité du patient" }
+      - { text: "La vérification de la date de l'ordonnance" }
+      - { text: "La recherche de redondances", correct: true }
+    explanation: "L'analyse pharmaceutique vérifie les posologies, les doses, les durées, le mode et les rythmes d'administration, et l'absence de contre-indications, d'interactions et de redondances médicamenteuses. Deux médicaments de même principe actif sont une redondance."
+    sources: [onp-bpd]
+
+  - id: q-redondance-decision
+    type: qru
+    tracks: [all]
+    stem: "Sur l'ordonnance d'un patient fictif, une pharmacienne repère deux médicaments de marques différentes qui contiennent le même principe actif. Le médecin est joignable. Quelle suite est conforme aux bonnes pratiques ?"
+    options:
+      - { text: "Elle délivre les deux : l'ordonnance n'engage que le prescripteur" }
+      - { text: "Elle retire d'elle-même l'un des deux et le remplace par un médicament d'un autre principe actif" }
+      - { text: "Elle appelle le médecin et lui propose de n'en garder qu'un ; elle peut mettre son analyse par écrit", correct: true }
+      - { text: "Elle délivre la moitié de chaque boîte" }
+    explanation: "La redondance est repérée par l'analyse pharmaceutique. Le pharmacien peut proposer au prescripteur un traitement mieux adapté ; le prescripteur établit une nouvelle ordonnance ou donne son accord. La mise par écrit de l'analyse est une intervention pharmaceutique, conseillée quand la sécurité du traitement est en jeu. Le pharmacien ne délivre pas un autre médicament sans l'accord exprès et préalable du prescripteur, sauf urgence."
+    sources: [onp-bpd]
+
+  - id: q-interactions-automedication
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif a acheté la semaine dernière, sans ordonnance, un médicament dans la pharmacie où il présente aujourd'hui une ordonnance. L'achat figure dans l'historique du logiciel de la pharmacie. Le pharmacien en tient-il compte dans son analyse ?"
+    options:
+      - { text: "Oui : il recherche aussi les interactions avec les médicaments déjà dispensés dont il a connaissance, même sans ordonnance", correct: true }
+      - { text: "Non : seuls les médicaments de l'ordonnance du jour sont analysés" }
+      - { text: "Oui, mais seulement si le médecin le lui demande" }
+      - { text: "Non : un médicament vendu sans ordonnance n'entre pas dans l'analyse" }
+    explanation: "Le pharmacien vérifie la présence d'interactions entre les médicaments délivrés au cours d'un même acte, mais aussi avec ceux qui ont été dispensés antérieurement, avec ou sans prescription, et dont il a connaissance. Ici, l'historique du logiciel lui donne cette connaissance."
+    sources: [onp-bpd]
+
+  - id: q-refus
+    type: qru
+    tracks: [all]
+    stem: "Un pharmacien fictif estime qu'un médicament prescrit est contre-indiqué chez la patiente qui le demande, et que le lui remettre serait dangereux. Que prévoit la règle ?"
+    options:
+      - { text: "Il délivre : l'ordonnance engage le seul prescripteur" }
+      - { text: "Il refuse de dispenser, informe immédiatement le prescripteur et l'écrit sur l'ordonnance", correct: true }
+      - { text: "Il délivre la moitié de la dose" }
+      - { text: "Il remplace le médicament par un autre de son choix" }
+    explanation: "Lorsque l'intérêt de la santé du patient lui paraît l'exiger, le pharmacien refuse de dispenser un médicament. Si le médicament est prescrit, il informe immédiatement le prescripteur de son refus et le mentionne sur l'ordonnance. Il ne peut pas délivrer un autre médicament sans l'accord exprès et préalable du prescripteur, sauf urgence."
+    sources: [onp-bpd, onp-listes]
+
+  - id: q-autre-medicament
+    type: qru
+    tracks: [all]
+    stem: "Sans accord préalable du prescripteur, et en dehors des substitutions prévues par les textes, dans quel cas le pharmacien peut-il délivrer un autre médicament que celui qui est prescrit ?"
+    options:
+      - { text: "Quand le patient le demande" }
+      - { text: "Quand l'autre médicament coûte moins cher" }
+      - { text: "En cas d'urgence et dans l'intérêt du patient ; il informe alors le prescripteur dans les meilleurs délais", correct: true }
+      - { text: "Jamais, même en urgence" }
+    explanation: "Le pharmacien ne peut délivrer un médicament autre que celui prescrit qu'avec l'accord exprès et préalable du prescripteur, sauf en cas d'urgence et dans l'intérêt du patient. Il informe alors le prescripteur dans les meilleurs délais."
+    sources: [onp-bpd]
+
+  - id: q-intervention
+    type: qroc
+    tracks: [pharmacie]
+    stem: "Comment appelle-t-on, en deux mots, la mise par écrit de l'analyse du pharmacien lorsqu'il repère un problème mettant en jeu l'efficacité ou la sécurité du traitement ?"
+    answer: "intervention pharmaceutique"
+    explanation: "La rédaction d'une intervention pharmaceutique est conseillée quand le pharmacien identifie un problème mettant en jeu l'efficacité ou la sécurité du traitement. Elle formalise par écrit l'analyse pharmaceutique et peut être transmise au prescripteur."
+    sources: [onp-bpd]
+
+  - id: q-registre-comptable
+    type: qru
+    tracks: [pharmacie]
+    stem: "Qu'inscrit le pharmacien dans le registre comptable des stupéfiants ?"
+    options:
+      - { text: "Les ventes de médicaments en libre accès" }
+      - { text: "Les refus de substitution des patients" }
+      - { text: "Chaque entrée et chaque sortie de stupéfiant, avec une balance chaque mois", correct: true }
+      - { text: "Les ouvertures de Dossier Pharmaceutique" }
+    explanation: "Toute entrée et toute sortie de stupéfiant est inscrite au registre comptable, à sa date, avec le nom du médicament et la quantité en unités de prise. Une balance est faite chaque mois et un inventaire chaque année. Le registre est conservé dix ans, comme l'ordonnancier ; la copie de l'ordonnance de stupéfiant l'est trois ans."
+    sources: [md-stup-comptable, md-stup-registre, md-stup-delivrance]
+
+  - id: q-conseil-pmf
+    type: qru
+    tracks: [all]
+    stem: "Pour quels médicaments l'obligation de conseil du pharmacien est-elle renforcée ?"
+    options:
+      - { text: "Les stupéfiants" }
+      - { text: "Les médicaments à prescription restreinte" }
+      - { text: "Les médicaments à prescription médicale facultative", correct: true }
+      - { text: "Les génériques" }
+    explanation: "Le pharmacien conseille et informe le patient lors de toute dispensation. Il a une obligation renforcée de conseil pour les médicaments à prescription médicale facultative, c'est-à-dire non soumis à prescription médicale obligatoire."
+    sources: [onp-bpd]
+
+  - id: q-libre-acces
+    type: qru
+    tracks: [pharmacie]
+    stem: "Où les médicaments en libre accès sont-ils présentés dans une officine qui a fait ce choix ?"
+    options:
+      - { text: "N'importe où dans la surface de vente" }
+      - { text: "À l'entrée, près de la porte" }
+      - { text: "Derrière le comptoir, hors de portée du public" }
+      - { text: "Dans un espace dédié, clairement identifié, à proximité immédiate des postes de dispensation", correct: true }
+    explanation: "Les médicaments de médication officinale en libre accès sont présentés dans un espace dédié, clairement identifié et situé à proximité immédiate des postes de dispensation, de façon à permettre un contrôle effectif du pharmacien. Le libre accès n'est pas obligatoire."
+    sources: [md-acces-pratique]
+
+  - id: q-dp
+    type: qru
+    tracks: [all]
+    stem: "Comment un Dossier Pharmaceutique est-il ouvert, selon la page de l'Ordre des pharmaciens ?"
+    options:
+      - { text: "Automatiquement, sauf opposition de la personne dans un délai de six semaines", correct: true }
+      - { text: "Sur ordonnance du médecin traitant" }
+      - { text: "Uniquement à la demande écrite du patient" }
+      - { text: "À la première hospitalisation" }
+    explanation: "En application d'un décret du 3 avril 2023, l'ouverture d'un Dossier Pharmaceutique est automatique, sauf opposition de la personne dans un délai de six semaines. La personne garde le droit de refuser l'accès à son dossier ou l'inscription d'une dispensation."
+    sources: [onp-dp]
+
+  - id: q-pharmacovigilance
+    type: qru
+    tracks: [pharmacie]
+    stem: "Une patiente fictive signale au comptoir un effet indésirable qu'elle attribue à son nouveau traitement. Quelle obligation le pharmacien a-t-il ?"
+    options:
+      - { text: "Aucune : c'est au médecin de s'en occuper" }
+      - { text: "Signaler sans délai l'effet indésirable suspecté au centre régional de pharmacovigilance", correct: true }
+      - { text: "Arrêter lui-même le traitement" }
+      - { text: "Attendre trois signalements identiques" }
+    explanation: "Les pharmaciens sont tenus de signaler, sans délai, tout effet indésirable suspecté d'être dû à un médicament au centre régional de pharmacovigilance. Ces effets peuvent être signalés par le patient ou repérés par le pharmacien lors du suivi. Le patient peut aussi déclarer lui-même, sur le site de l'ANSM."
+    sources: [onp-bpd]
+
+  - id: q-dentiste-champ
+    type: qru
+    tracks: [odontologie]
+    stem: "Une chirurgienne-dentiste fictive prescrit un médicament de la liste I. Qu'est-ce que le pharmacien vérifie, en plus de la régularité de l'ordonnance ?"
+    options:
+      - { text: "Que le médicament est un générique" }
+      - { text: "Que la prescription entre dans ce qui est nécessaire à l'exercice de l'art dentaire", correct: true }
+      - { text: "Qu'un médecin a contresigné l'ordonnance" }
+      - { text: "Que le médicament est en libre accès" }
+    explanation: "Le pharmacien vérifie la qualification du prescripteur au regard des médicaments prescrits. Sur l'ordonnance d'un chirurgien-dentiste, il délivre les médicaments des listes I et II et les stupéfiants nécessaires à l'exercice de l'art dentaire."
+    sources: [onp-bpd, onp-dentiste]
+
+  - id: q-kine-champ
+    type: qru
+    tracks: [reeducation]
+    stem: "Parmi ces médicaments, lequel figure sur la liste de ce qu'un masseur-kinésithérapeute peut prescrire ?"
+    options:
+      - { text: "Un myorelaxant injectable" }
+      - { text: "Un stupéfiant" }
+      - { text: "Un antalgique de palier 1 en comprimés", correct: true }
+      - { text: "Un anxiolytique" }
+    explanation: "La liste fixée par l'arrêté du 14 septembre 2026 comprend quelques médicaments, dont les antalgiques de palier 1 et les myorelaxants, à l'exclusion des formes injectables. Les stupéfiants sont prescrits par un médecin, un chirurgien-dentiste ou, dans un cas très limité, une sage-femme ; les anxiolytiques ne figurent pas sur la liste."
+    sources: [onp-kine, md-stup-prescription]

@@ -1,0 +1,158 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients, carers and medicines in the vignettes are fictitious.
+questions:
+  - id: q-quantite-mois
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive prescrit pour 6 mois, avec la mention du renouvellement, un médicament imaginaire de la liste I : un comprimé par jour, en boîtes de 30 comprimés. Combien de boîtes le pharmacien remet-il lors de la première délivrance ?"
+    options:
+      - { text: "Six boîtes" }
+      - { text: "Trois boîtes" }
+      - { text: "Deux boîtes" }
+      - { text: "Une boîte", correct: true }
+    explanation: "Le pharmacien ne peut délivrer en une seule fois plus de quatre semaines ou un mois de 30 jours de traitement, selon le conditionnement : ici, une boîte de 30 comprimés. La durée du traitement prescrit, elle, peut aller jusqu'à 12 mois ; les boîtes suivantes sont remises par renouvellement."
+    sources: [onp-listes]
+
+  - id: q-liste1-renouvellement
+    type: qru
+    tracks: [all]
+    stem: "M. P., patient fictif, présente le 2 mars une ordonnance datée du 20 février : un médicament imaginaire de la liste I, une boîte de 30 comprimés, un comprimé par jour. L'ordonnance ne mentionne ni renouvellement ni durée de traitement. Il reçoit sa boîte, puis revient le 1er avril avec la même ordonnance. Que fait le pharmacien ?"
+    options:
+      - { text: "Il renouvelle : un mois s'est écoulé depuis la première délivrance" }
+      - { text: "Il ne renouvelle pas : pour la liste I, le prescripteur doit avoir écrit le renouvellement", correct: true }
+      - { text: "Il renouvelle : la liste I se renouvelle sauf interdiction du prescripteur" }
+      - { text: "Il renouvelle pour trois mois en une fois" }
+    explanation: "La délivrance d'un médicament de la liste I ne peut être renouvelée que si le prescripteur l'a mentionné sur l'ordonnance, avec le nombre de renouvellements ou la durée du traitement. C'est la liste II qui se renouvelle sauf interdiction expresse. Le délai d'un mois depuis la première délivrance ne suffit donc pas."
+    sources: [onp-listes]
+
+  - id: q-trimestriel
+    type: qru
+    tracks: [all]
+    stem: "Un médicament fictif existe en conditionnement trimestriel. Pour quelle durée le pharmacien peut-il le délivrer en une fois ?"
+    options:
+      - { text: "Un mois seulement" }
+      - { text: "Trois mois", correct: true }
+      - { text: "Six mois" }
+      - { text: "Douze mois" }
+    explanation: "Les médicaments présentés sous un conditionnement trimestriel peuvent être délivrés pour cette durée, dans la limite de trois mois. C'est l'une des deux exceptions à la règle du mois, l'autre étant les contraceptifs, délivrés pour douze semaines."
+    sources: [onp-listes]
+
+  - id: q-hypno-duree
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive prescrit un hypnotique pour 8 semaines. Que remarque le pharmacien ?"
+    options:
+      - { text: "Rien : un hypnotique peut être prescrit jusqu'à 12 semaines" }
+      - { text: "Rien : la limite est de 12 mois, comme pour toute la liste I" }
+      - { text: "La durée dépasse le maximum de 4 semaines prévu pour un hypnotique", correct: true }
+      - { text: "L'ordonnance aurait dû être présentée dans les trois jours" }
+    explanation: "Les hypnotiques et les anxiolytiques suivent les règles de la liste I, avec une durée de prescription limitée : 4 semaines pour un hypnotique, 12 semaines pour un anxiolytique. Le délai de trois jours concerne les stupéfiants."
+    sources: [md-hypno-delivrance, md-hypno-prescription]
+
+  - id: q-stup-delai
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive de stupéfiant, sans fractionnement, est datée du 6 mai. Le patient la présente le 8 mai. Que délivre le pharmacien ?"
+    options:
+      - { text: "La totalité du traitement prescrit", correct: true }
+      - { text: "Seulement la durée restant à courir" }
+      - { text: "Rien : il fallait venir le jour même" }
+      - { text: "La moitié du traitement" }
+    explanation: "L'ordonnance est exécutée en totalité si elle est présentée dans les trois jours suivant sa date d'établissement. Le 8 mai, deux jours après le 6, est dans ce délai. Au-delà, seule la durée restant à courir serait délivrée."
+    sources: [md-stup-delivrance]
+
+  - id: q-stup-retard
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive de stupéfiant prescrit 28 jours de traitement. Elle est présentée dix jours après sa date. Quelle conséquence pratique pour le pharmacien ?"
+    options:
+      - { text: "Il délivre des boîtes entières pour 28 jours" }
+      - { text: "Il peut avoir à déconditionner, pour ne délivrer que le nombre d'unités de la durée restant à courir", correct: true }
+      - { text: "Il demande au patient de payer un supplément" }
+      - { text: "Il détruit l'ordonnance" }
+    explanation: "Présentée au-delà du délai de trois jours, l'ordonnance n'est exécutée que pour la durée de prescription restant à courir. Pour respecter cette règle, le pharmacien est amené à déconditionner le médicament et à ne délivrer que le nombre exact d'unités."
+    sources: [md-stup-delivrance]
+
+  - id: q-calcul-stup-jours
+    type: calcul
+    tracks: [all]
+    stem: "Exercice. Une ordonnance fictive de stupéfiant, sans fractionnement, est datée du 3 juin et prescrit 28 jours de traitement : la période prescrite va du 3 au 30 juin. Le patient la présente le 13 juin. Pour combien de jours le pharmacien délivre-t-il ? Réponse en jours."
+    answer: "18"
+    explanation: "Le 13 juin est au-delà des trois jours qui suivent la date de l'ordonnance : elle n'est exécutée que pour la durée restant à courir. Du 3 au 12 juin, 10 jours sont écoulés. Il reste 28 − 10 = 18 jours, du 13 au 30 juin."
+    sources: [md-stup-delivrance]
+
+  - id: q-calcul-stup-unites
+    type: calcul
+    tracks: [pharmacie, infirmier]
+    stem: "Exercice. Un stupéfiant imaginaire est prescrit le 2 septembre pour 14 jours, soit du 2 au 15 septembre, à raison de 3 comprimés par jour, sans fractionnement. L'ordonnance est présentée le 9 septembre. Combien de comprimés le pharmacien délivre-t-il ?"
+    answer: "21"
+    explanation: "Présentée plus de trois jours après sa date, l'ordonnance n'est exécutée que pour la durée restant à courir : du 9 au 15 septembre, soit 7 jours. 7 jours × 3 comprimés = 21 comprimés. Si les boîtes ne tombent pas juste, le pharmacien déconditionne pour délivrer le nombre exact."
+    sources: [md-stup-delivrance]
+
+  - id: q-calcul-fraction
+    type: calcul
+    tracks: [pharmacie, medecine]
+    stem: "Exercice. Un stupéfiant imaginaire soumis à fractionnement est prescrit le 1er avril pour 28 jours, par fractions de 7 jours : du 1er au 7, du 8 au 14, du 15 au 21 et du 22 au 28 avril. Le patient a reçu à temps les deux premières fractions. Il se présente le 19 avril pour la troisième. Pour combien de jours le pharmacien délivre-t-il ce jour-là ? Réponse en jours."
+    answer: "3"
+    explanation: "Une fraction n'est délivrée en totalité que si l'ordonnance est présentée dans les trois jours qui suivent la fin de la fraction précédente, ici le 14 avril. Le 19 avril est au-delà : le pharmacien ne délivre que ce qui reste de la troisième fraction, les 19, 20 et 21 avril, soit 3 jours."
+    sources: [md-stup-delivrance]
+
+  - id: q-stup-porteur
+    type: qru
+    tracks: [pharmacie]
+    stem: "Une personne inconnue du pharmacien présente une ordonnance de stupéfiant établie pour un voisin. Que fait le pharmacien ?"
+    options:
+      - { text: "Il refuse : seul le malade peut venir" }
+      - { text: "Il délivre sans rien noter" }
+      - { text: "Il demande une justification d'identité et en note les références, avec le nom et l'adresse du porteur", correct: true }
+      - { text: "Il appelle la police" }
+    explanation: "Le pharmacien enregistre le nom et l'adresse du porteur de l'ordonnance quand celui-ci n'est pas le malade. Si le porteur lui est inconnu, il demande une justification d'identité, dont il reporte les références."
+    sources: [md-stup-delivrance]
+
+  - id: q-exceptionnelle-quantite
+    type: qru
+    tracks: [all]
+    stem: "L'ordonnance renouvelable de Mme V., patiente fictive, pour un traitement chronique prescrit six mois, a expiré le 2 juin. Elle se présente le 10 juin ; son prochain rendez-vous médical est dans quatre mois. Que permet au plus la dispensation supplémentaire exceptionnelle, selon la règle décrite aujourd'hui ?"
+    options:
+      - { text: "Un mois de traitement, une seule fois" }
+      - { text: "Trois mois de traitement, par délivrances d'un mois", correct: true }
+      - { text: "Quatre mois de traitement, jusqu'au rendez-vous" }
+      - { text: "Six mois de traitement, non renouvelables" }
+    explanation: "La dispensation supplémentaire exceptionnelle se fait dans la limite de trois mois, par délivrances successives d'un mois ; la première a lieu dans le mois qui suit l'expiration de l'ordonnance. Le pharmacien ne modifie pas la posologie et informe le médecin. Les six mois non renouvelables sont la règle des contraceptifs oraux."
+    sources: [onp-listes, sp-ordonnance]
+
+  - id: q-exceptionnelle-delai
+    type: qru
+    tracks: [all]
+    stem: "L'ordonnance renouvelable de M. D., patient fictif, pour un traitement chronique de six mois qui n'est ni un stupéfiant, ni un hypnotique, ni un anxiolytique, a expiré le 4 mars. Il se présente pour la première fois le 22 avril. La dispensation supplémentaire exceptionnelle est-elle possible ?"
+    options:
+      - { text: "Oui, pour un mois" }
+      - { text: "Oui, pour trois mois en une fois" }
+      - { text: "Non : elle est réservée aux contraceptifs oraux" }
+      - { text: "Non : la première délivrance doit avoir lieu dans le mois qui suit l'expiration", correct: true }
+    explanation: "Parmi les conditions de la dispensation supplémentaire exceptionnelle, la première délivrance intervient dans le mois qui suit l'expiration de l'ordonnance. Le 22 avril, plus d'un mois s'est écoulé depuis le 4 mars : la condition n'est pas remplie."
+    sources: [onp-listes, sp-ordonnance]
+
+  - id: q-exceptionnelle-exclus
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif prend un anxiolytique, prescrit pour 12 semaines. L'ordonnance a été entièrement exécutée et il n'a pas de rendez-vous médical avant quinze jours. Peut-il bénéficier de la dispensation supplémentaire exceptionnelle ?"
+    options:
+      - { text: "Non : les hypnotiques et les anxiolytiques sont exclus de cette procédure", correct: true }
+      - { text: "Oui, pour une boîte" }
+      - { text: "Oui, pour un mois" }
+      - { text: "Oui, si le médecin est informé ensuite" }
+    explanation: "Sont exclus de la dispensation supplémentaire exceptionnelle les stupéfiants et leurs assimilés, et les médicaments dont la durée de prescription est réduite pour des motifs de santé publique, comme les hypnotiques et les anxiolytiques."
+    sources: [onp-listes, md-hypno-delivrance]
+
+  - id: q-sagefemme-contraceptif
+    type: qru
+    tracks: [maieutique]
+    stem: "Une sage-femme fictive prescrit un contraceptif oral pour un an. Pour quelle durée le pharmacien peut-il le délivrer en une seule fois ?"
+    options:
+      - { text: "Un mois, comme tout médicament des listes I et II" }
+      - { text: "Douze semaines, quel que soit le conditionnement", correct: true }
+      - { text: "Six mois" }
+      - { text: "Douze mois" }
+    explanation: "Les contraceptifs peuvent être délivrés en une seule fois pour douze semaines, quel que soit leur conditionnement : c'est une exception à la règle du mois. Les six mois sont la durée de la dispensation supplémentaire sur une ordonnance de contraceptif oral expirée."
+    sources: [onp-listes, onp-sagefemme]
