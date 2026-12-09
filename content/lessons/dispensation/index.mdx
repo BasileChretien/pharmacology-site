@@ -153,6 +153,29 @@ pharmaceutique qui associe quatre choses : l'analyse de l'ordonnance quand il y 
 préparation éventuelle des doses à administrer, les informations et les conseils nécessaires
 au bon usage, et la **délivrance**, c'est-à-dire la remise du médicament [[1]](#source-onp-bpd).
 
+<Explorer
+  title="Ce que réunit la dispensation"
+  task="Parcourez les quatre parts de l'acte."
+  items={[
+    {
+      "label": "Analyser",
+      "text": "L'analyse de l'ordonnance, quand il y en a une."
+    },
+    {
+      "label": "Préparer",
+      "text": "La préparation éventuelle des doses à administrer."
+    },
+    {
+      "label": "Conseiller",
+      "text": "Les informations et les conseils nécessaires au bon usage."
+    },
+    {
+      "label": "Délivrer",
+      "text": "La délivrance, c'est-à-dire la remise du médicament."
+    }
+  ]}
+/>
+
 Cette leçon décrit la dispensation à l'**officine**, la pharmacie de ville : qui dispense,
 ce qui est vérifié, ce qui est conseillé, ce qui est tracé. Elle
 s'appuie surtout sur les **bonnes pratiques de dispensation**, un texte fixé par arrêté, et
@@ -207,6 +230,39 @@ La limite est la même pour tous : ils secondent, ils ne dispensent pas seuls. U
 préparateur, qui n'a pas encore son brevet professionnel, n'est pas habilité à dispenser au
 comptoir à la place d'un préparateur diplômé [[2]](#source-onp-quidispense).
 
+<Explorer
+  title="Seconder le pharmacien"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Préparateur en pharmacie",
+      "scene": "supervised",
+      "states": [
+        "Seul",
+        "Sous le contrôle du pharmacien"
+      ],
+      "text": "Le personnage à la croix est le pharmacien ; l'autre, la personne qui le seconde.",
+      "off": "Seul : il ne dispense pas. Il seconde le pharmacien, il ne le remplace pas.",
+      "on": "Il seconde le pharmacien dans la délivrance des médicaments, sous sa responsabilité et son contrôle effectif."
+    },
+    {
+      "label": "Étudiant en pharmacie de troisième année",
+      "scene": "supervised",
+      "states": [
+        "Seul",
+        "Sous le contrôle du pharmacien"
+      ],
+      "text": "Après son stage officinal d'initiation, il peut être employé en dehors des heures de cours, avec les mêmes prérogatives qu'un préparateur.",
+      "off": "Seul : il ne dispense pas.",
+      "on": "Il seconde le pharmacien, sous sa responsabilité et son contrôle effectif."
+    },
+    {
+      "label": "Apprenti préparateur",
+      "text": "Il n'a pas encore son brevet professionnel : il n'est pas habilité à dispenser au comptoir à la place d'un préparateur diplômé."
+    }
+  ]}
+/>
+
 Un cas à part : l'étudiant de troisième cycle muni d'un certificat de remplacement peut
 remplacer un pharmacien, pour quatre mois au plus. Il dispense alors au même titre qu'un
 pharmacien [[2]](#source-onp-quidispense).
@@ -249,6 +305,57 @@ En présence d'une ordonnance, le pharmacien vérifie [[1]](#source-onp-bpd) :
   chirurgiens-dentistes, les sages-femmes ou les pédicures-podologues ;
 - pour les médicaments dont la délivrance en dépend, que l'**accord de soins** a été
   recueilli et que les **examens** exigés avant ou pendant le traitement ont été faits.
+
+<Explorer
+  title="Quatre vérifications sur l'ordonnance"
+  task="Choisissez une vérification, puis passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Validité",
+      "scene": "rx-valid",
+      "states": [
+        "À vérifier",
+        "Vérifié"
+      ],
+      "text": "Le calendrier renvoie à la date de l'ordonnance.",
+      "off": "À vérifier : l'ordonnance peut-elle encore être exécutée le jour où elle est présentée ?",
+      "on": "Vérifié : l'ordonnance peut encore être exécutée ce jour-là. Le pharmacien vérifie aussi l'identité du patient, dans la mesure de ses moyens."
+    },
+    {
+      "label": "Régularité formelle",
+      "scene": "rx-regular",
+      "states": [
+        "À vérifier",
+        "Vérifié"
+      ],
+      "text": "Chaque ligne de la feuille représente une mention.",
+      "off": "À vérifier, selon les médicaments prescrits : le support (ordonnance sécurisée ou non) et la présence de toutes les mentions.",
+      "on": "Vérifié : toutes les mentions sont présentes, notamment la date et la durée du traitement."
+    },
+    {
+      "label": "Qualification du prescripteur",
+      "scene": "rx-prescriber",
+      "states": [
+        "À vérifier",
+        "Vérifié"
+      ],
+      "text": "Le personnage au losange est le prescripteur.",
+      "off": "À vérifier : ce prescripteur peut-il prescrire ce médicament ?",
+      "on": "Vérifié. La question se pose par exemple pour une prescription initiale hospitalière, pour une prescription réservée à certains spécialistes, ou pour les médicaments que peuvent prescrire les chirurgiens-dentistes, les sages-femmes ou les pédicures-podologues."
+    },
+    {
+      "label": "Accord de soins et examens",
+      "scene": "rx-exams",
+      "states": [
+        "À vérifier",
+        "Vérifié"
+      ],
+      "text": "Le tube représente un examen. Ce point ne concerne que les médicaments dont la délivrance en dépend.",
+      "off": "À vérifier : l'accord de soins a-t-il été recueilli, les examens exigés ont-ils été faits ?",
+      "on": "Vérifié : l'accord de soins a été recueilli, et les examens exigés avant ou pendant le traitement ont été faits."
+    }
+  ]}
+/>
 
 L'**ordonnance sécurisée** est un support papier particulier : papier filigrané, mentions
 pré-imprimées en bleu, numéro de lot, et un carré où le prescripteur inscrit le nombre de
@@ -298,6 +405,24 @@ ordonnance, et dont il a connaissance. Quand il en trouve une, il l'analyse : so
 possibles (un effet augmenté, des effets indésirables plus marqués), et la possibilité de
 remplacer l'un des médicaments avec l'accord du prescripteur [[1]](#source-onp-bpd).
 
+<Explorer
+  title="Avec quoi le pharmacien recherche les interactions"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "La recherche des interactions",
+      "scene": "history",
+      "states": [
+        "Le même acte",
+        "Ce qui a été dispensé avant"
+      ],
+      "text": "Les boîtes de droite sont délivrées aujourd'hui (le point sur l'axe du temps). Les traits relient les médicaments comparés.",
+      "off": "Les médicaments délivrés au cours du même acte de dispensation sont comparés entre eux.",
+      "on": "Le pharmacien compare aussi avec les médicaments dispensés auparavant, avec ou sans ordonnance, dont il a connaissance."
+    }
+  ]}
+/>
+
 Pour analyser, il lui faut des informations sur le patient : âge, poids, traitements en
 cours, allergies, grossesse ou allaitement, par exemple. Il peut les recueillir auprès du
 patient ou du prescripteur, dans l'historique de son logiciel, dans le dossier médical
@@ -327,6 +452,46 @@ refuse de dispenser. Si le médicament était prescrit, il en informe immédiate
 prescripteur et l'écrit sur l'ordonnance. Exemple fictif : le médicament prescrit est
 contre-indiqué chez la patiente. La pharmacienne ne le délivre pas, appelle aussitôt le
 médecin et écrit son refus sur l'ordonnance.
+
+<Explorer
+  title="Trois réponses quand quelque chose ne va pas"
+  task="Choisissez une réponse, puis passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Proposer",
+      "scene": "propose",
+      "states": [
+        "La proposition",
+        "La réponse"
+      ],
+      "text": "Le personnage à la croix est le pharmacien, celui au losange le prescripteur.",
+      "off": "Le pharmacien propose au prescripteur un traitement mieux adapté.",
+      "on": "Le prescripteur établit une nouvelle ordonnance, ou donne son accord pour qu'un autre médicament soit délivré."
+    },
+    {
+      "label": "Écrire",
+      "scene": "note",
+      "states": [
+        "L'analyse est écrite",
+        "Elle peut être transmise"
+      ],
+      "text": "Le personnage à la croix est le pharmacien, celui au losange le prescripteur.",
+      "off": "Devant un problème qui met en jeu l'efficacité ou la sécurité du traitement, il est conseillé au pharmacien de mettre son analyse par écrit : c'est l'intervention pharmaceutique.",
+      "on": "Cet écrit peut être transmis au prescripteur."
+    },
+    {
+      "label": "Refuser",
+      "scene": "refuse",
+      "states": [
+        "Avant",
+        "Le refus"
+      ],
+      "text": "Le personnage à la croix est le pharmacien, celui au losange le prescripteur.",
+      "off": "Un médicament est prescrit ; l'intérêt de la santé du patient paraît exiger de ne pas le dispenser.",
+      "on": "Le pharmacien ne le délivre pas. Il informe immédiatement le prescripteur et écrit son refus sur l'ordonnance (le point sur la feuille)."
+    }
+  ]}
+/>
 
 L'Ordre des pharmaciens cite des circonstances de refus : une demande anormale ou
 irrégulière au regard de la réglementation, des renouvellements trop rapprochés, une
@@ -376,6 +541,24 @@ Les bonnes pratiques demandent notamment [[1]](#source-onp-bpd) :
 - lors d'un renouvellement, le recueil des observations du patient et des effets
   indésirables éventuels.
 
+<Explorer
+  title="Délivrer et conseiller"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Au comptoir",
+      "scene": "advice",
+      "states": [
+        "La boîte seule",
+        "Avec les conseils"
+      ],
+      "text": "Le personnage à la croix est le pharmacien, l'autre le patient.",
+      "off": "La boîte seule : toute dispensation, avec ou sans ordonnance, s'accompagne d'informations et de conseils.",
+      "on": "Le pharmacien informe sur la posologie, le mode d'administration, le moment des prises et la durée du traitement. Il attire l'attention sur les précautions d'emploi, les effets indésirables possibles et les interactions avec les médicaments pris sans ordonnance. La feuille représente le plan de posologie, recommandé si besoin pour les patients âgés ou qui prennent beaucoup de médicaments."
+    }
+  ]}
+/>
+
 ### Sans ordonnance
 
 Le pharmacien a une **obligation renforcée de conseil** pour les médicaments à prescription
@@ -383,6 +566,46 @@ médicale facultative. Devant une demande, il s'assure qu'il dispose d'informati
 suffisantes pour dispenser en sécurité. Son évaluation aboutit à l'une de trois conduites :
 un conseil sans médicament, un conseil avec médicament, ou une orientation vers un autre
 professionnel de santé [[1]](#source-onp-bpd).
+
+<Explorer
+  title="Sans ordonnance : trois conduites possibles"
+  task="Choisissez une conduite, puis passez de la demande à la conduite."
+  items={[
+    {
+      "label": "Conseil sans médicament",
+      "scene": "counsel-only",
+      "states": [
+        "La demande",
+        "La conduite"
+      ],
+      "text": "Le cadre en tirets représente le médicament demandé.",
+      "off": "Devant la demande, le pharmacien s'assure d'abord qu'il dispose d'informations suffisantes pour dispenser en sécurité.",
+      "on": "Le pharmacien conseille, sans remettre de médicament."
+    },
+    {
+      "label": "Conseil avec médicament",
+      "scene": "counsel-box",
+      "states": [
+        "La demande",
+        "La conduite"
+      ],
+      "text": "Le cadre en tirets représente le médicament demandé.",
+      "off": "Devant la demande, le pharmacien s'assure d'abord qu'il dispose d'informations suffisantes pour dispenser en sécurité.",
+      "on": "Le pharmacien remet un médicament, avec ses conseils."
+    },
+    {
+      "label": "Orientation",
+      "scene": "refer",
+      "states": [
+        "La demande",
+        "La conduite"
+      ],
+      "text": "Le cadre en tirets représente le médicament demandé.",
+      "off": "Devant la demande, le pharmacien s'assure d'abord qu'il dispose d'informations suffisantes pour dispenser en sécurité.",
+      "on": "Le pharmacien oriente la personne vers un autre professionnel de santé."
+    }
+  ]}
+/>
 
 Sans ordonnance, la quantité délivrée ne dépasse pas un mois de traitement à posologie
 usuelle, ou la quantité nécessaire au traitement d'un épisode aigu [[1]](#source-onp-bpd).
@@ -399,6 +622,24 @@ leur notice permet de les utiliser avec le conseil du pharmacien, sans prescript
 Le libre accès est un choix du titulaire, non une obligation. Les médicaments sont alors
 présentés dans un espace dédié, clairement identifié, à proximité immédiate des postes de
 dispensation, de façon que le pharmacien garde un contrôle effectif [[17]](#source-md-acces-pratique).
+
+<Explorer
+  title="Le libre accès dans l'officine"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Devant ou derrière le comptoir",
+      "scene": "open-shelf",
+      "states": [
+        "Sans libre accès",
+        "Avec libre accès"
+      ],
+      "text": "La barre verticale est le comptoir : le pharmacien est à gauche, le public à droite.",
+      "off": "Les médicaments sont derrière le comptoir. Le libre accès est un choix du titulaire, non une obligation.",
+      "on": "Des médicaments de médication officinale sont présentés dans un espace dédié et clairement identifié (le cadre en tirets), à proximité immédiate des postes de dispensation : le pharmacien garde un contrôle effectif."
+    }
+  ]}
+/>
 
 <Verif
   question="Un client fictif demande, sans ordonnance, un médicament à prescription médicale facultative pour un symptôme qui dure depuis trois semaines. Que prévoient les bonnes pratiques ?"
@@ -442,6 +683,28 @@ stupéfiants.
 Les stupéfiants sont détenus dans des armoires ou des locaux qui ne contiennent rien
 d'autre, fermés à clef et protégés contre l'effraction [[7]](#source-md-stup-detention).
 
+<Explorer
+  variant="scale"
+  title="Stupéfiants : combien de temps garder chaque document"
+  items={[
+    {
+      "tick": "3 ans",
+      "label": "Copie de l'ordonnance",
+      "text": "L'ordonnance de stupéfiant et les mentions du pharmacien."
+    },
+    {
+      "tick": "10 ans",
+      "label": "Ordonnancier",
+      "text": "Les délivrances, une par une."
+    },
+    {
+      "tick": "10 ans",
+      "label": "Registre comptable",
+      "text": "Les entrées et les sorties de stupéfiants, avec une balance chaque mois et un inventaire chaque année."
+    }
+  ]}
+/>
+
 ### Le Dossier Pharmaceutique
 
 Le **Dossier Pharmaceutique** (DP) enregistre les médicaments délivrés à une personne, avec
@@ -464,6 +727,24 @@ dispensation ne soit pas inscrite, refuser l'accès à un pharmacien ou à un m�
 disant, faire corriger une erreur. Il peut obtenir une copie du contenu dans toute
 pharmacie équipée, avec sa carte Vitale et une pièce d'identité [[18]](#source-onp-dp).
 
+<Explorer
+  title="Ce que le Dossier Pharmaceutique ajoute à l'analyse"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Trois pharmacies, une personne",
+      "scene": "shared-record",
+      "states": [
+        "Sans le Dossier Pharmaceutique",
+        "Avec le Dossier Pharmaceutique"
+      ],
+      "text": "Trois pharmacies ont délivré des médicaments à la même personne. Celle du milieu fait l'analyse ; la feuille représente ce dont elle dispose.",
+      "off": "Dans l'historique de son logiciel, le pharmacien trouve ce que sa pharmacie a délivré.",
+      "on": "Le Dossier Pharmaceutique enregistre les médicaments délivrés à la personne, avec ou sans ordonnance, avec la date et la pharmacie : l'analyse est plus complète."
+    }
+  ]}
+/>
+
 ### Les effets indésirables
 
 Le pharmacien contribue à la surveillance des **effets indésirables**, les effets nocifs et
@@ -477,6 +758,24 @@ patient peut aussi déclarer lui-même, sur le site de l'ANSM : le pharmacien pe
 indiquer. Et quand le pharmacien a connaissance d'un cas grave d'abus ou de dépendance à un
 médicament qu'il a délivré, il le déclare au centre d'évaluation et d'information sur la
 pharmacodépendance [[1]](#source-onp-bpd).
+
+<Explorer
+  title="Le trajet d'un signalement d'effet indésirable"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Du patient au centre",
+      "scene": "report",
+      "states": [
+        "Jusqu'au pharmacien",
+        "Jusqu'au centre"
+      ],
+      "text": "L'étoile représente un effet indésirable suspecté ; la maison, le centre régional de pharmacovigilance.",
+      "off": "Le patient signale l'effet au pharmacien, ou le pharmacien le repère lors du suivi du traitement.",
+      "on": "Le pharmacien le signale sans délai au centre régional de pharmacovigilance. Le patient peut aussi déclarer lui-même, sur le site de l'ANSM."
+    }
+  ]}
+/>
 
 <Verif
   question="Une officine fictive conserve une copie d'ordonnance de stupéfiant et l'enregistrement de la délivrance à l'ordonnancier. Quelles sont les durées de conservation ?"
@@ -513,6 +812,43 @@ L'ordre des gestes, devant une ordonnance :
   sans délai à la police, à l'agence régionale de santé et à l'ANSM
   [[20]](#source-md-stup-comptable) [[7]](#source-md-stup-detention).
 
+<Explorer
+  variant="scale"
+  title="Devant une ordonnance : six gestes dans l'ordre"
+  items={[
+    {
+      "tick": "1",
+      "label": "Vérifier",
+      "text": "L'ordonnance : validité, régularité, qualification du prescripteur, examens exigés."
+    },
+    {
+      "tick": "2",
+      "label": "Enregistrer",
+      "text": "Dans le logiciel d'aide à la dispensation, les données du patient et du prescripteur ; pour un stupéfiant, celles de la personne à qui il est remis."
+    },
+    {
+      "tick": "3",
+      "label": "Analyser",
+      "text": "Posologies, contre-indications, interactions, redondances, avec l'historique et le Dossier Pharmaceutique."
+    },
+    {
+      "tick": "4",
+      "label": "Décider",
+      "text": "Délivrer, proposer au prescripteur, écrire une intervention pharmaceutique, ou refuser en prévenant le prescripteur et en l'écrivant sur l'ordonnance."
+    },
+    {
+      "tick": "5",
+      "label": "Délivrer",
+      "text": "La quantité permise par la liste, en substituant si les conditions sont réunies."
+    },
+    {
+      "tick": "6",
+      "label": "Conseiller, puis tracer",
+      "text": "Mentions sur l'ordonnance, ordonnancier, et registre comptable pour un stupéfiant."
+    }
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="medecine" titre="Médecine · ce que devient votre ordonnance">
@@ -524,6 +860,35 @@ L'ordre des gestes, devant une ordonnance :
 - S'il refuse de dispenser, il vous en informe immédiatement et l'écrit sur l'ordonnance.
   Les motifs cités par l'Ordre : demande irrégulière, renouvellements trop rapprochés,
   contre-indication ou association dangereuse [[1]](#source-onp-bpd) [[3]](#source-onp-listes).
+
+<Explorer
+  title="Quand le pharmacien vous appelle"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Il propose",
+      "scene": "propose",
+      "states": [
+        "Sa proposition",
+        "Votre réponse"
+      ],
+      "text": "Le personnage à la croix est le pharmacien ; celui au losange, c'est vous.",
+      "off": "Le pharmacien vous propose un traitement mieux adapté.",
+      "on": "Vous établissez une nouvelle ordonnance, ou vous donnez votre accord pour un autre médicament."
+    },
+    {
+      "label": "Il refuse",
+      "scene": "refuse",
+      "states": [
+        "Avant",
+        "Le refus"
+      ],
+      "text": "Le personnage à la croix est le pharmacien ; celui au losange, c'est vous.",
+      "off": "Le pharmacien juge que l'intérêt de la santé du patient exige de ne pas dispenser.",
+      "on": "Il vous en informe immédiatement et l'écrit sur l'ordonnance (le point sur la feuille)."
+    }
+  ]}
+/>
 
 </Bloc>
 
@@ -543,6 +908,24 @@ L'ordre des gestes, devant une ordonnance :
 - La dispensation à l'hôpital, par la pharmacie à usage intérieur, n'est pas traitée dans
   cette leçon.
 
+<Explorer
+  title="Du médicament délivré à la prescription"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Vos contrôles",
+      "scene": "box-check",
+      "states": [
+        "À vérifier",
+        "Vérifié"
+      ],
+      "text": "La feuille est la prescription, la boîte le médicament délivré.",
+      "off": "Votre code de déontologie vous demande de vérifier le médicament délivré.",
+      "on": "Trois contrôles : la conformité à la prescription, le dosage, la date de péremption."
+    }
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="maieutique" titre="Maïeutique · ordonnances de sage-femme">
@@ -551,6 +934,24 @@ L'ordre des gestes, devant une ordonnance :
   sur son ordonnance, notamment, les contraceptifs sous toutes leurs formes, des vaccins et
   des substituts nicotiniques [[22]](#source-onp-sagefemme). Il vérifie que le médicament prescrit
   fait partie de cette liste [[1]](#source-onp-bpd).
+
+<Explorer
+  title="Ordonnance de sage-femme : la liste"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Le médicament prescrit",
+      "scene": "in-list",
+      "states": [
+        "Dans la liste",
+        "Hors de la liste"
+      ],
+      "text": "Le cadre représente la liste, fixée par décret, des médicaments que la sage-femme prescrit.",
+      "off": "Le médicament prescrit fait partie de la liste : le pharmacien délivre sur l'ordonnance de la sage-femme.",
+      "on": "Le médicament prescrit n'en fait pas partie : c'est ce que la vérification du pharmacien cherche à repérer."
+    }
+  ]}
+/>
 
 </Bloc>
 
@@ -567,6 +968,24 @@ L'ordre des gestes, devant une ordonnance :
   médicaments prescrits. Si le médicament sort de l'art dentaire, la dispensation peut être
   refusée ; il vous en informe alors et l'écrit sur l'ordonnance [[1]](#source-onp-bpd)
   [[3]](#source-onp-listes).
+
+<Explorer
+  title="Ordonnance de chirurgien-dentiste : l'art dentaire"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Le médicament prescrit",
+      "scene": "in-list",
+      "states": [
+        "Dans l'art dentaire",
+        "Hors de l'art dentaire"
+      ],
+      "text": "Le cadre représente les médicaments nécessaires à l'exercice de l'art dentaire.",
+      "off": "Le médicament est nécessaire à l'exercice de l'art dentaire : le pharmacien le délivre sur votre ordonnance.",
+      "on": "Le médicament sort de l'art dentaire : la dispensation peut être refusée. Le pharmacien vous en informe alors et l'écrit sur l'ordonnance."
+    }
+  ]}
+/>
 
 </Bloc>
 
@@ -587,6 +1006,24 @@ L'ordre des gestes, devant une ordonnance :
   pansements [[24]](#source-onp-podologue).
 - Dans tous les cas, le pharmacien vérifie la qualification du prescripteur au regard de ce
   qui est prescrit : un médicament hors de la liste peut être refusé [[1]](#source-onp-bpd).
+
+<Explorer
+  title="Votre ordonnance : la liste de votre profession"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Ce qui est prescrit",
+      "scene": "in-list",
+      "states": [
+        "Dans la liste",
+        "Hors de la liste"
+      ],
+      "text": "Le cadre représente la liste de ce que votre profession peut prescrire.",
+      "off": "Le pharmacien vérifie la qualification du prescripteur au regard de ce qui est prescrit : ici, le médicament est dans la liste.",
+      "on": "Un médicament hors de la liste peut être refusé."
+    }
+  ]}
+/>
 
 </Bloc>
 

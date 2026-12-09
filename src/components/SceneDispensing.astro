@@ -1,15 +1,368 @@
 ---
 // Pictograms for the lessons on dispensing, delivery rules and substitution, drawn inside the <svg> of Scene.astro.
-// They hold no text.
-export const DISPENSING_SCENES = [] as const;
+// They hold no text. A person with a cross is the pharmacist, with a diamond the prescriber,
+// plain the patient. A sheet with lines is the prescription, a small case with a capsule a
+// box of medicine. Along a time bar, filled cells are what is delivered and a ringed dot is
+// the day the prescription is presented. A tick is "yes", a saltire is "no".
+export const DISPENSING_SCENES = [
+  'supervised',
+  'rx-valid',
+  'rx-regular',
+  'rx-prescriber',
+  'rx-exams',
+  'history',
+  'propose',
+  'note',
+  'refuse',
+  'advice',
+  'counsel-only',
+  'counsel-box',
+  'refer',
+  'open-shelf',
+  'shared-record',
+  'report',
+  'box-check',
+  'in-list',
+  'in-time',
+  'monthly',
+  'span',
+  'remainder',
+  'fractions',
+  'extra-months',
+  'loose-units',
+  'swap-agreed',
+  'same-active',
+  'excipient',
+  'ns-mention',
+  'cost',
+  'narrow-margin',
+  'form-change',
+  'decider',
+  'similar',
+  'name-on-box',
+] as const;
 export type DispensingSceneName = (typeof DISPENSING_SCENES)[number];
 
 interface Props {
   name: string;
 }
 
+type Shape =
+  | { k: 'p'; c: string; d: string }
+  | { k: 'r'; c: string; x: number; y: number; w: number; h: number; rx?: number }
+  | { k: 'c'; c: string; x: number; y: number; r: number };
+interface Picture {
+  base: Shape[];
+  off: Shape[];
+  on: Shape[];
+}
+
 const { name } = Astro.props;
-const shown: readonly string[] = DISPENSING_SCENES;
+
+const p = (c: string, d: string): Shape => ({ k: 'p', c, d });
+const rect = (c: string, x: number, y: number, w: number, h: number, rx = 0): Shape => ({ k: 'r', c, x, y, w, h, rx });
+const dot = (c: string, x: number, y: number, r: number): Shape => ({ k: 'c', c, x, y, r });
+
+type Badge = 'cross' | 'diamond' | 'none';
+function person(x: number, y: number, c: string, badge: Badge = 'none'): Shape[] {
+  const shapes = [dot(c, x, y, 9), p(c, `M${x - 15} ${y + 38}v-10a15 15 0 0 1 30 0v10z`)];
+  if (badge === 'cross') shapes.push(p('arrow', `M${x} ${y + 20}v12M${x - 6} ${y + 26}h12`));
+  if (badge === 'diamond') shapes.push(p('dark', `M${x} ${y + 19}l6 7l-6 7l-6 -7z`));
+  return shapes;
+}
+const pharmacist = (x: number, y: number): Shape[] => person(x, y, 'target', 'cross');
+const prescriber = (x: number, y: number): Shape[] => person(x, y, 'protein', 'diamond');
+const patient = (x: number, y: number): Shape[] => person(x, y, 'membrane');
+
+type Inner = 'capsule' | 'square' | 'none';
+function box(x: number, y: number, c = 'membrane', inner: Inner = 'capsule'): Shape[] {
+  const shapes = [rect(c, x, y, 36, 26, 3)];
+  if (inner === 'capsule') shapes.push(p('drug', `M${x + 11} ${y + 8}h14a5 5 0 0 1 0 10h-14a5 5 0 0 1 0 -10z`));
+  if (inner === 'square') shapes.push(rect('substrate', x + 12, y + 7, 12, 12));
+  return shapes;
+}
+function doc(x: number, y: number, w = 36, h = 46, lines = 3): Shape[] {
+  const gap = (h - 16) / lines;
+  const d = Array.from(
+    { length: lines },
+    (_, i) => `M${x + 7} ${Math.round(y + 12 + i * gap)}h${i === lines - 1 ? Math.round((w - 14) * 0.6) : w - 14}`,
+  ).join('');
+  return [rect('membrane', x, y, w, h, 2), p('arrow', d)];
+}
+const tick = (x: number, y: number): Shape => p('arrow', `M${x - 7} ${y}l5 6l9 -12`);
+const saltire = (x: number, y: number): Shape => p('toxic', `M${x - 7} ${y - 7}l14 14M${x + 7} ${y - 7}l-14 14`);
+const right = (x1: number, x2: number, y: number): Shape => p('arrow', `M${x1} ${y}H${x2}m-7 -6l7 6l-7 6`);
+const left = (x1: number, x2: number, y: number): Shape => p('arrow', `M${x1} ${y}H${x2}m7 -6l-7 6l7 6`);
+const marker = (x: number, y: number): Shape[] => [dot('ion', x, y, 7), dot('dark', x, y, 2.5)];
+const speech = (x: number, y: number): Shape =>
+  p('arrow', `M${x} ${y - 6}q5 6 0 12M${x + 8} ${y - 11}q9 11 0 22M${x + 16} ${y - 16}q13 16 0 32`);
+const burst = (x: number, y: number): Shape =>
+  p('toxic', `M${x} ${y - 11}l3 6l7 -2l-2 7l6 3l-6 3l2 7l-7 -2l-3 6l-3 -6l-7 2l2 -7l-6 -3l6 -3l-2 -7l7 2z`);
+const house = (x: number, y: number, c: string): Shape => p(c, `M${x} ${y + 14}l18 -14l18 14v22h-36z`);
+const ring = (x: number, y: number, r: number): Shape => dot('filter', x, y, r);
+const capsule = (x: number, y: number): Shape => p('drug', `M${x + 7} ${y}h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14zM${x + 13} ${y}v14`);
+const axis = p('arrow', 'M14 116H226m-7 -6l7 6l-7 6');
+
+/** A prescription seen large, with one thing to check on it: where it is, and what is ticked. */
+function checked(extra: Shape[], ringAt: [number, number, number], ticks: [number, number][]): Picture {
+  return {
+    base: [...doc(92, 18, 64, 108, 5), ...extra],
+    off: [ring(...ringAt)],
+    on: ticks.map(([x, y]) => tick(x, y)),
+  };
+}
+
+/** Cells along a time bar: `filled` of them delivered in each state. */
+function cells(count: number, width: number, step: number, filled: [number, number], capsules: boolean): Picture {
+  const x = (i: number): number => Math.round(120 - ((count - 1) * step + width) / 2 + i * step);
+  const drawn = (n: number): Shape[] =>
+    Array.from({ length: n }, (_, i) => [
+      rect('target', x(i), 58, width, 34),
+      ...(capsules ? [capsule(x(i) + (width - 26) / 2, 68)] : []),
+    ]).flat();
+  return {
+    base: [axis, ...Array.from({ length: count }, (_, i) => rect('membrane', x(i), 58, width, 34))],
+    off: drawn(filled[0]),
+    on: drawn(filled[1]),
+  };
+}
+
+const DAY = 200 / 28; // width of one day on a 28-day bar that starts at x = 20
+const day = (n: number): number => Math.round(20 + n * DAY);
+const FRACTION_X = [20, 71, 122, 173] as const;
+const FRACTION_W = 47;
+const SECOND = FRACTION_X[1];
+const blob = 'M72 66a30 30 0 0 1 48 -26a30 30 0 0 1 48 26v20a30 30 0 0 1 -48 26a30 30 0 0 1 -48 -26z';
+
+const PICTURES: Record<DispensingSceneName, () => Picture> = {
+  supervised: () => ({
+    base: [p('arrow', 'M14 122H226'), ...person(140, 44, 'substrate'), ...box(176, 92)],
+    off: [saltire(194, 62)],
+    on: [...pharmacist(56, 44), p('filter', 'M76 62H120'), tick(194, 64)],
+  }),
+  'rx-valid': () =>
+    checked(
+      [rect('membrane', 28, 26, 40, 36, 3), p('arrow', 'M28 38h40M38 20v10M58 20v10'), p('filter', 'M70 34H96')],
+      [48, 42, 30],
+      [[48, 52]],
+    ),
+  'rx-regular': () =>
+    checked(
+      [],
+      [124, 72, 62],
+      [
+        [176, 30],
+        [176, 48],
+        [176, 67],
+        [176, 85],
+        [176, 104],
+      ],
+    ),
+  'rx-prescriber': () => checked([...prescriber(42, 34), p('filter', 'M62 40H96')], [42, 52, 32], [[42, 100]]),
+  'rx-exams': () =>
+    checked(
+      [rect('membrane', 188, 28, 18, 56, 9), rect('vessel', 190, 52, 14, 30, 7), p('filter', 'M152 56H184')],
+      [197, 56, 36],
+      [[197, 112]],
+    ),
+  history: () => ({
+    base: [axis, ...marker(170, 116), ...box(132, 44), ...box(184, 44), p('arrow', 'M150 40q20 -22 52 0')],
+    off: [],
+    on: [...box(16, 44, 'vessel'), ...box(66, 44, 'vessel', 'square'), p('arrow', 'M34 40q50 -38 110 -2M84 76q50 30 110 -2')],
+  }),
+  propose: () => ({
+    base: [...pharmacist(50, 30), ...prescriber(190, 30)],
+    off: [right(76, 164, 50)],
+    on: [left(164, 76, 50), ...doc(102, 76), tick(120, 136)],
+  }),
+  note: () => ({
+    base: [...pharmacist(50, 30), ...prescriber(190, 30)],
+    off: [...doc(32, 84)],
+    on: [right(76, 150, 106), ...doc(172, 84)],
+  }),
+  refuse: () => ({
+    base: [...pharmacist(50, 30), ...prescriber(190, 30), ...box(32, 96)],
+    off: [],
+    on: [saltire(50, 82), right(76, 164, 50), ...doc(102, 76), dot('ion', 128, 112, 6)],
+  }),
+  advice: () => ({
+    base: [...pharmacist(50, 34), ...patient(190, 34), ...box(102, 96)],
+    off: [],
+    on: [speech(74, 40), ...doc(158, 84, 40, 50, 4), p('arrow', 'M178 90v40')],
+  }),
+  'counsel-only': () => ({
+    base: [...pharmacist(50, 34), ...patient(170, 34)],
+    off: [rect('filter', 92, 92, 36, 26, 3)],
+    on: [speech(74, 40)],
+  }),
+  'counsel-box': () => ({
+    base: [...pharmacist(50, 34), ...patient(170, 34)],
+    off: [rect('filter', 92, 92, 36, 26, 3)],
+    on: [speech(74, 40), ...box(92, 92)],
+  }),
+  refer: () => ({
+    base: [...pharmacist(40, 34), ...patient(124, 34)],
+    off: [rect('filter', 64, 92, 36, 26, 3)],
+    on: [speech(62, 40), right(146, 184, 56), ...prescriber(210, 34)],
+  }),
+  'open-shelf': () => ({
+    base: [...pharmacist(36, 30), rect('membrane', 84, 14, 12, 122), ...box(6, 96), ...box(46, 96), ...patient(206, 30)],
+    off: [rect('filter', 106, 84, 88, 44, 4)],
+    on: [rect('filter', 106, 84, 88, 44, 4), ...box(112, 93), ...box(152, 93)],
+  }),
+  'shared-record': () => ({
+    base: [
+      house(22, 10, 'membrane'),
+      house(102, 10, 'target'),
+      house(182, 10, 'membrane'),
+      ...box(22, 52),
+      ...box(102, 52),
+      ...box(182, 52),
+      ...doc(102, 98, 36, 46),
+    ],
+    off: [p('arrow', 'M120 80v16')],
+    on: [p('arrow', 'M120 80v16M44 82L98 116M196 82L142 116')],
+  }),
+  report: () => ({
+    base: [
+      ...patient(36, 34),
+      burst(36, 100),
+      ...pharmacist(120, 34),
+      p('membrane', 'M180 52l24 -18l24 18v40h-48z'),
+      p('arrow', 'M198 92v-18h12v18'),
+    ],
+    off: [right(58, 96, 54)],
+    on: [right(58, 96, 54), right(142, 174, 54), ...doc(140, 84, 30, 38)],
+  }),
+  'box-check': () => ({
+    base: [...doc(22, 30, 56, 86, 4), rect('membrane', 112, 46, 72, 52, 4), capsule(135, 65)],
+    off: [ring(148, 72, 50)],
+    on: [tick(212, 52), tick(212, 74), tick(212, 96), p('filter', 'M80 72H110')],
+  }),
+  'in-list': () => ({
+    base: [rect('membrane', 12, 16, 132, 118, 8), ...box(24, 30), ...box(86, 30), ...box(24, 92)],
+    off: [...box(86, 92, 'target'), tick(104, 78)],
+    on: [...box(178, 62, 'target'), saltire(196, 44)],
+  }),
+  'in-time': () => ({
+    base: [...doc(10, 12, 30, 38), rect('membrane', 20, 100, 130, 16), axis, p('arrow', 'M20 92v32M150 92v32')],
+    off: [...marker(84, 108), ...box(66, 46), tick(120, 60)],
+    on: [...marker(192, 116), saltire(192, 62)],
+  }),
+  monthly: () => cells(6, 30, 35, [1, 6], true),
+  span: () => cells(12, 14, 18, [4, 12], false),
+  remainder: () => ({
+    base: [rect('membrane', 20, 60, 200, 30), p('filter', `M${day(3)} 48v54`), axis],
+    off: [rect('target', 20, 60, 200, 30), ...marker(day(2), 116)],
+    on: [rect('target', day(9), 60, 220 - day(9), 30), ...marker(day(9), 116)],
+  }),
+  fractions: () => ({
+    base: [
+      ...FRACTION_X.map((x, i) => rect(i === 0 ? 'target' : 'membrane', x, 60, FRACTION_W, 30)),
+      p('filter', `M${Math.round(SECOND + (3 / 7) * FRACTION_W)} 48v54`),
+      axis,
+    ],
+    off: [rect('target', SECOND, 60, FRACTION_W, 30), ...marker(SECOND + 3, 116)],
+    on: [
+      rect('target', Math.round(SECOND + (4 / 7) * FRACTION_W), 60, Math.round((3 / 7) * FRACTION_W), 30),
+      ...marker(Math.round(SECOND + (4 / 7) * FRACTION_W), 116),
+    ],
+  }),
+  'extra-months': () => ({
+    base: [...Array.from({ length: 6 }, (_, i) => rect('target', 12 + i * 24, 58, 20, 34)), p('filter', 'M160 40v72'), axis],
+    off: [],
+    on: [0, 1, 2].map((i) => rect('vessel', 166 + i * 24, 58, 20, 34)),
+  }),
+  'loose-units': () => ({
+    base: [...box(24, 40), ...box(74, 40)],
+    off: [...box(124, 40), ...box(174, 40)],
+    on: [rect('filter', 124, 40, 36, 26, 3), capsule(30, 96), capsule(66, 96), capsule(102, 96)],
+  }),
+  'swap-agreed': () => ({
+    base: [...doc(10, 22, 36, 46), ...box(64, 32), p('arrow', 'M108 45H160m-7 -6l7 6l-7 6')],
+    off: [...box(172, 32)],
+    on: [...box(172, 32, 'vessel', 'square'), ...prescriber(110, 84), p('filter', 'M130 96H190V66'), tick(210, 100)],
+  }),
+  'same-active': () => ({
+    base: [],
+    off: [
+      rect('membrane', 40, 20, 160, 110, 8),
+      capsule(72, 54),
+      capsule(72, 84),
+      dot('ion', 136, 50, 9),
+      dot('ion', 164, 76, 9),
+      dot('ion', 136, 102, 9),
+    ],
+    on: [
+      rect('vessel', 40, 20, 160, 110, 8),
+      capsule(72, 54),
+      capsule(72, 84),
+      rect('substrate', 128, 42, 17, 17),
+      rect('substrate', 156, 68, 17, 17),
+      rect('substrate', 128, 94, 17, 17),
+    ],
+  }),
+  excipient: () => ({
+    base: [rect('membrane', 40, 20, 160, 110, 8), capsule(72, 54), capsule(72, 84), dot('ion', 136, 50, 9), dot('ion', 136, 102, 9)],
+    off: [],
+    on: [burst(168, 76)],
+  }),
+  'ns-mention': () => ({
+    base: [...doc(24, 18, 64, 108, 4), p('arrow', 'M100 72H150m-7 -6l7 6l-7 6')],
+    off: [...box(164, 59, 'vessel', 'square')],
+    on: [rect('toxic', 32, 102, 48, 16, 2), ...box(164, 59)],
+  }),
+  cost: () => ({
+    base: [p('arrow', 'M30 126H210'), rect('membrane', 62, 56, 44, 70), p('filter', 'M30 56H210')],
+    off: [rect('target', 134, 76, 44, 50), tick(198, 100)],
+    on: [rect('toxic', 134, 28, 44, 98), saltire(200, 40)],
+  }),
+  'narrow-margin': () => ({
+    base: [axis],
+    off: [p('arrow', 'M62 116V50'), dot('target', 62, 42, 10), p('arrow', 'M186 116V54'), burst(186, 42), p('filter', 'M78 84H170')],
+    on: [p('arrow', 'M106 116V50'), dot('target', 106, 42, 10), p('arrow', 'M136 116V54'), burst(136, 42)],
+  }),
+  'form-change': () => ({
+    base: [],
+    off: [rect('membrane', 70, 46, 100, 62, 5), dot('drug', 104, 77, 13), dot('drug', 138, 77, 13), p('arrow', 'M95 77h18M129 77h18')],
+    on: [rect('membrane', 108, 14, 24, 18, 2), rect('membrane', 94, 32, 52, 100, 8), rect('drug', 98, 76, 44, 52, 5)],
+  }),
+  decider: () => ({
+    base: [...prescriber(60, 30), ...doc(42, 84), ...pharmacist(180, 30), ...box(162, 94)],
+    off: [ring(60, 50, 38), p('arrow', 'M92 104h28m-7 -6l7 6l-7 6')],
+    on: [ring(180, 50, 38), p('arrow', 'M148 107h-28m7 -6l-7 6l7 6')],
+  }),
+  similar: () => ({
+    base: [rect('membrane', 30, 14, 180, 122, 8), p('protein', blob)],
+    off: [],
+    on: [dot('protein', 70, 54, 8), dot('protein', 172, 98, 8), dot('protein', 120, 118, 7)],
+  }),
+  'name-on-box': () => ({
+    base: [...doc(22, 24, 64, 100, 4), dot('ion', 74, 37, 7), rect('membrane', 136, 44, 80, 56, 4), rect('substrate', 168, 64, 16, 16)],
+    off: [],
+    on: [rect('substrate', 58, 96, 14, 14), p('filter', 'M132 100L78 104')],
+  }),
+};
+
+/** Every shape as a path, so that the markup below holds a single kind of element. */
+function outline(s: Shape): string {
+  if (s.k === 'p') return s.d;
+  if (s.k === 'c') return `M${s.x - s.r} ${s.y}a${s.r} ${s.r} 0 1 0 ${2 * s.r} 0a${s.r} ${s.r} 0 1 0 ${-2 * s.r} 0z`;
+  const q = Math.min(s.rx ?? 0, s.w / 2, s.h / 2);
+  if (q === 0) return `M${s.x} ${s.y}h${s.w}v${s.h}h${-s.w}z`;
+  const arc = (dx: number, dy: number): string => `a${q} ${q} 0 0 1 ${dx} ${dy}`;
+  return `M${s.x + q} ${s.y}h${s.w - 2 * q}${arc(q, q)}v${s.h - 2 * q}${arc(-q, q)}h${2 * q - s.w}${arc(-q, -q)}v${2 * q - s.h}${arc(q, -q)}z`;
+}
+
+const build = PICTURES[name as DispensingSceneName];
+const picture = build ? build() : undefined;
+const groups: [string | undefined, Shape[]][] = picture
+  ? [
+      [undefined, picture.base],
+      ['s-off', picture.off],
+      ['s-on', picture.on],
+    ]
+  : [];
 ---
 
-{shown.includes(name) && <g />}
+{groups.map(([state, shapes]) => <g class={state}>{shapes.map((s) => <path class={s.c} d={outline(s)} />)}</g>)}

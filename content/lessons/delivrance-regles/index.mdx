@@ -103,6 +103,24 @@ Le **conditionnement** est la boîte, avec le nombre d'unités qu'elle contient.
 trois mois, la prescription n'est plus valable pour une première délivrance
 [[3]](#source-sp-ordonnance).
 
+<Explorer
+  title="Listes I et II : le délai pour la première délivrance"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "La première présentation",
+      "scene": "in-time",
+      "states": [
+        "Dans les 3 mois",
+        "Plus tard"
+      ],
+      "text": "La bande représente les trois mois qui suivent la date de l'ordonnance ; le point, le jour où elle est présentée pour la première fois.",
+      "off": "L'ordonnance date de moins de 3 mois : la première délivrance est possible.",
+      "on": "L'ordonnance date de plus de 3 mois : elle n'est plus valable pour une première délivrance."
+    }
+  ]}
+/>
+
 Le **renouvellement** désigne, dans cette leçon, une nouvelle délivrance faite avec la même
 ordonnance. La fiche de l'Ordre emploie le mot sans le définir, et en donne les règles
 [[2]](#source-onp-listes) :
@@ -113,6 +131,35 @@ ordonnance. La fiche de l'Ordre emploie le mot sans le définir, et en donne les
 - dans les deux cas, il n'a lieu qu'après un délai qui dépend de la posologie et des
   quantités déjà délivrées : on ne renouvelle pas une boîte de 30 jours au bout d'une
   semaine.
+
+<Explorer
+  title="Renouveler : liste I et liste II"
+  task="Choisissez une liste, puis passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Liste I",
+      "scene": "monthly",
+      "states": [
+        "Rien d'écrit",
+        "Renouvellement écrit"
+      ],
+      "text": "Chaque case représente un mois ; une case pleine, une délivrance. Le nombre de cases est arbitraire.",
+      "off": "Sans mention du prescripteur, une seule délivrance : la liste I ne se renouvelle pas.",
+      "on": "Le prescripteur a indiqué le nombre de renouvellements ou la durée du traitement : les délivrances se suivent, après un délai qui dépend de la posologie et des quantités déjà délivrées."
+    },
+    {
+      "label": "Liste II",
+      "scene": "monthly",
+      "states": [
+        "Renouvellement interdit",
+        "Rien d'écrit"
+      ],
+      "text": "Chaque case représente un mois ; une case pleine, une délivrance. Le nombre de cases est arbitraire.",
+      "off": "Le prescripteur a expressément interdit le renouvellement : une seule délivrance.",
+      "on": "Sans interdiction, le renouvellement est possible, après un délai qui dépend de la posologie et des quantités déjà délivrées."
+    }
+  ]}
+/>
 
 **Un exemple.** Mme L., patiente fictive, reçoit le 5 janvier une ordonnance pour un
 médicament imaginaire de la liste I : un comprimé par jour pendant 6 mois. Le médicament
@@ -153,6 +200,24 @@ anxiolytiques inscrite sur la liste I ; un arrêté du 7 octobre 1991 en fixe la
 les hypnotiques, la limite vise ceux dont l'indication est l'insomnie. Quand une substance
 est à la fois hypnotique et anxiolytique et que le médicament est indiqué dans l'insomnie,
 c'est la règle la plus stricte qui s'applique : 4 semaines [[8]](#source-md-hypno-prescription).
+
+<Explorer
+  title="Durée maximale de prescription"
+  task="Passez d'un médicament à l'autre."
+  items={[
+    {
+      "label": "Hypnotique ou anxiolytique",
+      "scene": "span",
+      "states": [
+        "Hypnotique",
+        "Anxiolytique"
+      ],
+      "text": "Chaque case représente une semaine.",
+      "off": "Hypnotique : 4 semaines au plus.",
+      "on": "Anxiolytique : 12 semaines au plus."
+    }
+  ]}
+/>
 
 À la délivrance, les règles sont celles de la liste I : ordonnance de moins de trois mois,
 quatre semaines ou 30 jours au plus par délivrance, renouvellement après un délai qui dépend
@@ -225,6 +290,35 @@ seule fois » [[5]](#source-md-stup-delivrance) [[7]](#source-md-stup-prescripti
 - **La copie.** Le pharmacien conserve pendant trois ans une copie de l'ordonnance, avec les
   mentions qu'il y a portées.
 
+<Explorer
+  title="Stupéfiants : ce que change le jour de la présentation"
+  task="Choisissez un cas, puis présentez l'ordonnance plus tard."
+  items={[
+    {
+      "label": "Sans fractionnement",
+      "scene": "remainder",
+      "states": [
+        "Dans les trois jours",
+        "Plus tard"
+      ],
+      "text": "La barre représente la durée prescrite ; le trait en tirets, la fin du délai de trois jours ; le point, le jour où l'ordonnance est présentée. Cas général, hors intervention programmée.",
+      "off": "Présentée dans les trois jours qui suivent sa date, l'ordonnance est exécutée en totalité.",
+      "on": "Présentée plus tard, elle n'est exécutée que pour la durée qui reste à courir. Le pharmacien peut avoir à déconditionner."
+    },
+    {
+      "label": "Avec fractionnement",
+      "scene": "fractions",
+      "states": [
+        "Dans les trois jours",
+        "Plus tard"
+      ],
+      "text": "Quatre fractions se suivent ; la première a déjà été délivrée. Le trait en tirets marque trois jours après la fin de la première fraction ; le point, le jour où l'ordonnance est présentée.",
+      "off": "Présentée dans les trois jours qui suivent la fin de la fraction précédente, l'ordonnance donne droit à toute la fraction.",
+      "on": "Présentée plus tard, elle ne donne droit qu'à ce qui reste de la fraction."
+    }
+  ]}
+/>
+
 **Comment les jours sont comptés ici.** Les sources parlent de la durée « restant à
 courir », sans dire comment compter les jours [[5]](#source-md-stup-delivrance). Les exemples
 et les exercices de cette leçon suivent donc une convention qui leur est propre, rappelée
@@ -243,6 +337,24 @@ de l'ordonnance, soit du 1er au 28 mars, et le jour de la présentation compte.
 | Le 10 mars | Ce qui reste à courir, du 10 au 28 mars : 19 jours, soit 19 × 2 = 38 gélules. C'est 2 boîtes et 10 gélules d'une troisième, déconditionnée |
 
 Les neuf jours écoulés, du 1er au 9 mars, ne sont pas délivrés.
+
+<Explorer
+  title="Le premier exemple, en boîtes"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Des boîtes entières, ou non",
+      "scene": "loose-units",
+      "states": [
+        "Présentée le 3 mars",
+        "Présentée le 10 mars"
+      ],
+      "text": "Stupéfiant imaginaire en boîtes de 14 gélules, avec la convention de la leçon. Le dessin ne compte pas les gélules une à une.",
+      "off": "56 gélules : 4 boîtes entières.",
+      "on": "38 gélules : 2 boîtes entières, et 10 gélules d'une troisième boîte, déconditionnée (le cadre en tirets)."
+    }
+  ]}
+/>
 
 **Second exemple, avec fractionnement.** Un autre stupéfiant imaginaire est prescrit le
 1er mars pour 28 jours, par fractions de 7 jours, hors intervention programmée. Convention
@@ -297,6 +409,24 @@ supplémentaire exceptionnelle », la date et le timbre de l'officine ; avec une
 numérique, il le saisit dans son logiciel. Si un patient y recourt régulièrement, il peut
 lui rappeler que cette voie est exceptionnelle [[2]](#source-onp-listes).
 
+<Explorer
+  title="Après l'expiration de l'ordonnance"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Un traitement chronique",
+      "scene": "extra-months",
+      "states": [
+        "Ordonnance expirée",
+        "Dispensation exceptionnelle"
+      ],
+      "text": "Les cases de gauche représentent l'ordonnance d'origine, qui prévoyait au moins trois mois de traitement ; le trait en tirets, son expiration. Chaque case vaut un mois.",
+      "off": "L'ordonnance renouvelable est expirée, et le patient n'a pas encore revu son médecin.",
+      "on": "À titre exceptionnel, le pharmacien peut délivrer trois mois au plus, un mois à la fois, la première fois dans le mois qui suit l'expiration. Il ne modifie pas la posologie et informe le médecin dès que possible."
+    }
+  ]}
+/>
+
 **La règle antérieure.** Les bonnes pratiques de dispensation (arrêté du 28 novembre 2016,
 document mis à jour le 26 juillet 2021) limitaient cette dispensation à une seule boîte par
 ligne d'ordonnance, pour un traitement d'au moins trois mois, sous réserve d'informer le
@@ -346,6 +476,24 @@ patiente qu'il lui faudra consulter un médecin ou une sage-femme pour poursuivr
 - Après une dispensation supplémentaire exceptionnelle sur ordonnance expirée, le pharmacien
   vous informe [[2]](#source-onp-listes).
 
+<Explorer
+  title="Liste I : ce que vous écrivez décide"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Votre ordonnance",
+      "scene": "monthly",
+      "states": [
+        "Rien d'écrit",
+        "Renouvellement écrit"
+      ],
+      "text": "Chaque case représente un mois ; une case pleine, une délivrance. Le nombre de cases est arbitraire.",
+      "off": "Sans le nombre de renouvellements ni la durée du traitement : pas de renouvellement.",
+      "on": "Vous avez écrit le nombre de renouvellements ou la durée du traitement : les délivrances se suivent."
+    }
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="infirmier" titre="Sciences infirmières · entre la pharmacie et le patient">
@@ -357,6 +505,24 @@ patiente qu'il lui faudra consulter un médecin ou une sage-femme pour poursuivr
   de stupéfiants ou d'assimilés, pour les maladies dont ils assurent le suivi
   [[7]](#source-md-stup-prescription). Les infirmiers peuvent renouveler une prescription de pilule
   contraceptive datant de moins d'un an, pour six mois au plus [[3]](#source-sp-ordonnance).
+
+<Explorer
+  title="Stupéfiant : ce que le patient a reçu"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Des boîtes entières, ou non",
+      "scene": "loose-units",
+      "states": [
+        "Présentée dans le délai",
+        "Présentée après"
+      ],
+      "text": "Cas général : le délai est de trois jours après la date de l'ordonnance. Le dessin ne compte pas les unités une à une.",
+      "off": "Le patient a reçu la totalité de ce qui était prescrit.",
+      "on": "Le patient peut avoir reçu un nombre d'unités qui ne correspond pas à des boîtes entières (le cadre en tirets est une boîte ouverte)."
+    }
+  ]}
+/>
 
 </Bloc>
 
@@ -376,6 +542,24 @@ patiente qu'il lui faudra consulter un médecin ou une sage-femme pour poursuivr
   patiente de la nécessité de consulter un médecin ou une sage-femme pour poursuivre
   [[2]](#source-onp-listes).
 
+<Explorer
+  title="Contraceptifs : une exception à la règle du mois"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "En une délivrance",
+      "scene": "span",
+      "states": [
+        "Règle générale",
+        "Contraceptif"
+      ],
+      "text": "Chaque case représente une semaine de traitement remise en une fois.",
+      "off": "Listes I et II : quatre semaines ou un mois de 30 jours par délivrance, selon ce que contient la boîte.",
+      "on": "Contraceptif : douze semaines en une fois, quel que soit le conditionnement."
+    }
+  ]}
+/>
+
 </Bloc>
 
 <Bloc filieres="odontologie" titre="Odontologie · votre ordonnance à la pharmacie">
@@ -383,6 +567,28 @@ patiente qu'il lui faudra consulter un médecin ou une sage-femme pour poursuivr
 - Les règles de quantité sont les mêmes que pour tout prescripteur : un mois par délivrance
   pour les listes I et II, 28 jours au plus et écriture en toutes lettres pour un
   stupéfiant [[2]](#source-onp-listes) [[7]](#source-md-stup-prescription).
+
+<Explorer
+  variant="scale"
+  title="Les mêmes règles que pour tout prescripteur"
+  items={[
+    {
+      "tick": "1 mois",
+      "label": "Listes I et II",
+      "text": "Un mois par délivrance."
+    },
+    {
+      "tick": "28 jours",
+      "label": "Stupéfiant",
+      "text": "28 jours de prescription au plus."
+    },
+    {
+      "tick": "En lettres",
+      "label": "Stupéfiant",
+      "text": "Écriture en toutes lettres."
+    }
+  ]}
+/>
 
 </Bloc>
 
