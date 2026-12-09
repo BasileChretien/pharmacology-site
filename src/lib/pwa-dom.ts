@@ -38,6 +38,14 @@ function wireAppNotice(): void {
     },
     focusTarget: document.querySelector<HTMLElement>('#contenu'),
     now: () => Date.now(),
+    later: (run, delayMs) => {
+      window.setTimeout(run, delayMs);
+    },
+    watchSize: (element, onChange) => {
+      // Older browsers lack the observer: the window's own resize covers rotation there.
+      if (typeof ResizeObserver === 'function') new ResizeObserver(onChange).observe(element);
+      else globalThis.addEventListener('resize', onChange);
+    },
     root: document.documentElement,
   });
 }

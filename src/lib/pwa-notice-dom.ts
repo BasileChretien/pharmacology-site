@@ -25,6 +25,10 @@ export interface NoticeOptions {
   focusTarget: HTMLElement | null;
   /** The time in milliseconds; passed in so the quiet period is tested without waiting. */
   now: () => number;
+  /** Runs something after a delay: the browser's timer, passed in for the tests. */
+  later: (run: () => void, delayMs: number) => void;
+  /** Calls back each time the element changes size (rotation, resize, text zoom). */
+  watchSize: (element: HTMLElement, onChange: () => void) => void;
   /** The element that makes room for the notice: the page's root. */
   root: HTMLElement;
 }
@@ -33,7 +37,8 @@ export interface NoticeOptions {
 export const DISMISSED_KEY = 'pharmaco:maj-plus-tard';
 /**
  * How long a closed offer stays quiet. The mark holds a time, not a version: past this
- * delay the offer returns, so a window left open still hears of later versions.
+ * delay the offer returns, on the page where it was closed as on the next ones, so a
+ * window left open still hears of the version that waits.
  */
 export const QUIET_MS = 60 * 60 * 1000;
 const VISIBLE_CLASS = 'avis-visible';
@@ -49,12 +54,15 @@ const MESSAGES = {
 
 type Offer = 'update' | 'reload' | 'none';
 
-function declined(storage: NoticeOptions['storage'], now: number): boolean {
+/** Milliseconds the offer must still stay quiet; 0 when it may be shown. */
+function quietLeft(storage: NoticeOptions['storage'], now: number): number {
   try {
     const closedAt = Number(storage.getItem(DISMISSED_KEY) ?? Number.NaN);
-    return Number.isFinite(closedAt) && now - closedAt < QUIET_MS;
+    // A mark from the future means the clock moved back: it says nothing about an hour ago.
+    if (!Number.isFinite(closedAt) || closedAt > now) return 0;
+    return Math.max(0, closedAt + QUIET_MS - now);
   } catch {
-    return false; // storage refused: the offer is simply shown again
+    return 0; // storage refused: the offer is simply shown again
   }
 }
 
@@ -76,6 +84,13 @@ export function wireNotice(notice: HTMLElement, options: NoticeOptions): void {
   const { root, storage } = options;
   let offer: Offer = 'none';
   let asked = false;
+  /** A new version is installed and has not taken over yet. */
+  let waiting = false;
+
+  const reserveRoom = (): void => {
+    if (offer === 'none' && notice.classList.contains(EMPTY_CLASS)) return;
+    root.style.setProperty('--avis-hauteur', `${notice.offsetHeight}px`);
+  };
 
   const say = (message: string, next: Offer): void => {
     offer = next;
@@ -84,36 +99,48 @@ export function wireNotice(notice: HTMLElement, options: NoticeOptions): void {
     reloadButton.hidden = next !== 'reload';
     actions.hidden = false;
     notice.classList.remove(EMPTY_CLASS);
-    root.style.setProperty('--avis-hauteur', `${notice.offsetHeight}px`);
+    reserveRoom();
     root.classList.add(VISIBLE_CLASS);
   };
 
   const close = (): void => {
     const hadFocus = notice.contains(document.activeElement);
-    if (offer === 'update') rememberDeclined(storage, options.now());
+    const declinedNow = offer === 'update';
+    if (declinedNow) rememberDeclined(storage, options.now());
     offer = 'none';
     text.textContent = '';
     actions.hidden = true;
     notice.classList.add(EMPTY_CLASS);
     root.classList.remove(VISIBLE_CLASS);
     if (hadFocus) options.focusTarget?.focus();
+    if (declinedNow) options.later(offerUpdate, QUIET_MS);
   };
+
+  /** Shows the waiting version, now or once the quiet hour is over. */
+  function offerUpdate(): void {
+    if (!waiting || asked || offer !== 'none') return;
+    const wait = options.onInstallPage ? 0 : quietLeft(storage, options.now());
+    if (wait > 0) options.later(offerUpdate, wait);
+    else say(MESSAGES.update, 'update');
+  }
 
   const update = options.register({
     onNeedRefresh: () => {
-      if (declined(storage, options.now()) && !options.onInstallPage) return;
-      say(MESSAGES.update, 'update');
+      waiting = true;
+      offerUpdate();
     },
     onOfflineReady: () => {
       // Said only where it was asked for: in the installed app and on the install page.
       if (options.standalone || options.onInstallPage) say(MESSAGES.offline, 'none');
     },
     onNeedReload: () => {
+      waiting = false;
       if (asked) options.reload();
       else say(MESSAGES.elsewhere, 'reload');
     },
   });
 
+  options.watchSize(notice, reserveRoom);
   closeButton.addEventListener('click', close);
   reloadButton.addEventListener('click', () => options.reload());
   updateButton.addEventListener('click', () => {
