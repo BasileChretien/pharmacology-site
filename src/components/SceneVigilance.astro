@@ -1,7 +1,43 @@
 ---
 // Pictograms for the lessons on adverse effects, pharmacovigilance and medication errors, drawn inside the <svg> of Scene.astro.
-// They hold no text.
-export const VIGILANCE_SCENES = [] as const;
+// They hold no text. Shapes carry the meaning: capsule = medicine, spiky star = harmful
+// effect, head and shoulders = person, page with lines = reference document, square box =
+// item of a checklist, dashed line = what is only suspected, expected or missing.
+export const VIGILANCE_SCENES = [
+  'suspect-link',
+  'severe-serious',
+  'in-document',
+  'doc-change',
+  'black-triangle',
+  'frequency',
+  'rare-in-crowd',
+  'under-reporting',
+  'cumulative-dose',
+  'polypharmacy',
+  'combine',
+  'antidote',
+  'allergy',
+  'wheals',
+  'barred',
+  'cross-reaction',
+  'tooth-stain',
+  'one-many',
+  'checklist-four',
+  'right-1',
+  'right-2',
+  'right-3',
+  'right-4',
+  'right-5',
+  'dechallenge',
+  'other-cause',
+  'portal',
+  'intercepted',
+  'lookalike',
+  'margin',
+  'overdose-dose',
+  'overdose-exposure',
+  'share-eneis',
+] as const;
 export type VigilanceSceneName = (typeof VIGILANCE_SCENES)[number];
 
 interface Props {
@@ -9,7 +45,400 @@ interface Props {
 }
 
 const { name } = Astro.props;
-const shown: readonly string[] = VIGILANCE_SCENES;
+const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
+const star = 'M0 -22l7 13l14 -3l-9 12l9 12l-14 -3l-7 13l-7 -13l-14 3l9 -12l-9 -12l14 3z';
+const body = 'M-11 13v-5a11 11 0 0 1 22 0v5z';
+const tooth =
+  'M84 40q36 -20 72 0q10 24 -2 46l-8 40q-5 10 -9 -4l-6 -30q-11 -9 -22 0l-6 30q-4 14 -9 4l-8 -40q-12 -22 -2 -46z';
+const tick = 'l5 6l9 -11';
+const at = (x: number, y: number, scale = 1): string => `translate(${x} ${y})${scale === 1 ? '' : ` scale(${scale})`}`;
+/** A capsule centred on a point. */
+const pill = (x: number, y: number): string => at(x - 13, y - 7);
+const states = [0, 1] as const;
+const stateClass = (i: number): string => (i === 0 ? 's-off' : 's-on');
+const range = (count: number): number[] => Array.from({ length: count }, (_, i) => i);
+const r = (v: number): number => Math.round(v * 10) / 10;
+
+// A page: where it starts, and the height of each of its lines.
+const PAGE_LINES = [42, 60, 78, 96, 114];
+const PAGE_X: Record<string, number> = { 'in-document': 24, 'doc-change': 74, 'black-triangle': 74 };
+const pageX = PAGE_X[name];
+
+// People as dots on a grid of 8 by 4: who has the harmful effect in each state.
+const GRID = range(32).map((k) => ({ x: 29 + (k % 8) * 26, y: 30 + Math.floor(k / 8) * 30 }));
+const CASES = [1, 6, 11, 12, 18, 21, 27, 30];
+const AFFECTED: Record<string, [number[], number[]]> = {
+  frequency: [CASES, [19]],
+  'under-reporting': [CASES, [6, 12, 27]],
+};
+const affected = AFFECTED[name];
+/** What a dot of the grid shows in a state: a case, a case missing from the records, a person, or nothing. */
+function dotKind(state: number, k: number): 'case' | 'missing' | 'person' | 'none' {
+  if (affected?.[state]?.includes(k)) return 'case';
+  if (name !== 'under-reporting' || state === 0) return 'person';
+  return CASES.includes(k) ? 'missing' : 'none';
+}
+
+// A large population as small dots (16 by 8); the trial is the framed block of 12.
+const CROWD = range(128).map((k) => ({ c: k % 16, r: Math.floor(k / 16) }));
+const inTrial = (c: number, row: number): boolean => c >= 6 && c <= 9 && row >= 2 && row <= 4;
+const RARE = { c: 12, r: 6 };
+
+// Several medicines: where each sits, and every pair linked.
+const RING = range(6).map((k) => ({
+  x: Math.round(120 + 58 * Math.cos((k * Math.PI) / 3)),
+  y: Math.round(75 + 52 * Math.sin((k * Math.PI) / 3)),
+}));
+const MANY: [number[], number[]] = [[3, 0], range(6)];
+const pairs = (list: number[]): [number, number][] => list.flatMap((a, i) => list.slice(i + 1).map((b) => [a, b] as [number, number]));
+
+// One or two things on the left, a harmful effect of a given size on the right.
+interface Duo {
+  pills: number;
+  partner: boolean;
+  size: number;
+}
+const DUO: Record<string, [Duo, Duo]> = {
+  combine: [
+    { pills: 1, partner: false, size: 0.5 },
+    { pills: 2, partner: false, size: 1 },
+  ],
+  antidote: [
+    { pills: 1, partner: false, size: 1 },
+    { pills: 1, partner: true, size: 0.45 },
+  ],
+};
+const duo = DUO[name];
+
+// Boxes in a row. "checklist-four": the last box is ticked in the second state only.
+// "right-n": box n stands out, and is ticked in the second state.
+const rightIndex = name.startsWith('right-') ? Number(name.slice(6)) - 1 : -1;
+const boxCount = name === 'checklist-four' ? 4 : rightIndex >= 0 ? 5 : 0;
+const lastTicked = rightIndex >= 0 ? rightIndex : boxCount - 1;
+const boxX = (k: number): number => 120 + (k - (boxCount - 1) / 2) * 42 - 15;
+
+// Two bars against their usual height (dashed): the dose given, then the amount in the blood.
+const BARS: Record<string, [[number, number], [number, number]]> = {
+  'overdose-dose': [[50, 50], [92, 92]],
+  'overdose-exposure': [[50, 50], [50, 92]],
+};
+const bars = BARS[name];
+const BAR_X = [66, 138];
+
+// Share of a whole, as the filled part of a frame: 24 of 87, then 39 of 89.
+const SHARES: [number, number] = [24 / 87, 39 / 89];
 ---
 
-{shown.includes(name) && <g />}
+{
+  name === 'suspect-link' && (
+    <>
+      <path class="drug" transform={at(22, 65, 1.4)} d={capsule} />
+      <path class="toxic" transform={at(196, 75)} d={star} />
+      <g class="s-on">
+        <path class="filter" d="M72 75H152" />
+        <path class="arrow" d="M150 67l10 8l-10 8" />
+      </g>
+    </>
+  )
+}
+{
+  name === 'severe-serious' && (
+    <>
+      <rect class="filter" x="44" y="24" width="36" height="102" />
+      <rect class="target s-off" x="44" y="38" width="36" height="88" />
+      <rect class="target s-on" x="44" y="98" width="36" height="28" />
+      {range(5).map((k) => <rect class="membrane" x="150" y={20 + k * 23} width="18" height="18" />)}
+      <path class="arrow s-on" d={`M152 ${20 + 3 * 23 + 9}${tick}`} />
+    </>
+  )
+}
+{
+  pageX !== undefined && (
+    <>
+      <rect class="membrane" x={pageX} y="18" width="92" height="114" rx="4" />
+      {PAGE_LINES.map((y) => <path class="arrow" d={`M${pageX + 12} ${y}h${name === 'black-triangle' && y === 42 ? 40 : 68}`} />)}
+    </>
+  )
+}
+{
+  name === 'in-document' && (
+    <>
+      <path class="toxic" transform={at(186, 75, 0.9)} d={star} />
+      <g class="s-off">
+        <path class="target-line" d="M36 78h68" />
+        <path class="arrow" d="M160 76H124m8 -7l-8 7l8 7" />
+      </g>
+      <circle class="filter s-on" cx="186" cy="75" r="32" />
+    </>
+  )
+}
+{name === 'doc-change' && <path class="target-line s-on" d="M86 78h68" />}
+{name === 'black-triangle' && <path class="dark s-on" d="M136 34h20l-10 17z" />}
+{
+  affected &&
+    states.map((i) => (
+      <g class={stateClass(i)}>
+        {GRID.map((p, k) => dotKind(i, k) === 'case' && <path class="toxic" transform={at(p.x, p.y, 0.5)} d={star} />)}
+        {GRID.map((p, k) => dotKind(i, k) === 'missing' && <circle class="filter" cx={p.x} cy={p.y} r="8" />)}
+        {GRID.map((p, k) => dotKind(i, k) === 'person' && <circle class="membrane" cx={p.x} cy={p.y} r="8" />)}
+      </g>
+    ))
+}
+{
+  name === 'rare-in-crowd' && (
+    <>
+      {CROWD.filter((p) => inTrial(p.c, p.r)).map((p) => <circle class="membrane" cx={15 + p.c * 14} cy={22 + p.r * 15} r="4.5" />)}
+      <rect class="filter" x="90" y="43" width="60" height="48" />
+      <g class="s-on">
+        {CROWD.filter((p) => !inTrial(p.c, p.r)).map((p) =>
+          p.c === RARE.c && p.r === RARE.r ? (
+            <path class="toxic" transform={at(15 + p.c * 14, 22 + p.r * 15, 0.42)} d={star} />
+          ) : (
+            <circle class="membrane" cx={15 + p.c * 14} cy={22 + p.r * 15} r="4.5" />
+          ),
+        )}
+      </g>
+    </>
+  )
+}
+{
+  name === 'cumulative-dose' && (
+    <>
+      <path class="filter" d="M40 78H200" />
+      {range(3).map((k) => <path class="drug" transform={pill(110, 130 - k * 20)} d={capsule} />)}
+      <g class="s-on">
+        {range(3).map((k) => <path class="drug" transform={pill(110, 66 - k * 20)} d={capsule} />)}
+        <path class="toxic" transform={at(176, 40, 0.7)} d={star} />
+      </g>
+    </>
+  )
+}
+{
+  name === 'polypharmacy' &&
+    states.map((i) => (
+      <g class={stateClass(i)}>
+        {pairs(MANY[i]).map(([a, b]) => <path class="arrow" d={`M${RING[a]!.x} ${RING[a]!.y}L${RING[b]!.x} ${RING[b]!.y}`} />)}
+        {MANY[i].map((k) => <path class="drug" transform={pill(RING[k]!.x, RING[k]!.y)} d={capsule} />)}
+      </g>
+    ))
+}
+{
+  duo &&
+    states.map((i) => (
+      <g class={stateClass(i)}>
+        {range(duo[i].pills).map((k) => <path class="drug" transform={at(26, duo[i].pills === 1 ? 65 : 42 + k * 46, 1.4)} d={capsule} />)}
+        {duo[i].partner && <path class="protein" d="M44 98l16 16l-16 16l-16 -16z" />}
+        <path class="arrow" d="M84 75h62m-9 -8l9 8l-9 8" />
+        <path class="toxic" transform={at(192, 75, duo[i].size)} d={star} />
+      </g>
+    ))
+}
+{
+  name === 'allergy' && (
+    <>
+      <circle class="cell" cx="120" cy="104" r="36" />
+      {[94, 120, 146].map((x) => <path class="arrow" transform={at(x, x === 120 ? 66 : 72)} d="M0 0v-12l-8 -10M0 -12l8 -10" />)}
+      <g class="s-off">
+        {[[106, 96], [132, 94], [112, 116], [130, 114], [120, 104]].map(([x, y]) => <circle class="ion" cx={x} cy={y} r="5" />)}
+      </g>
+      <g class="s-on">
+        <path class="drug" transform={pill(107, 36)} d={capsule} />
+        <path class="drug" transform={pill(137, 38)} d={capsule} />
+        {[[40, 64], [34, 100], [52, 130], [200, 64], [206, 100], [188, 130]].map(([x, y]) => <circle class="ion pop" cx={x} cy={y} r="5" />)}
+        <path class="arrow" d="M80 92H60m7 -6l-7 6l7 6M160 92h20m-7 -6l7 6l-7 6" />
+      </g>
+    </>
+  )
+}
+{
+  name === 'wheals' && (
+    <>
+      <rect class="membrane" x="-2" y="92" width="244" height="60" />
+      <g class="s-on">
+        <path class="toxic" d="M36 92q22 -34 44 0z" />
+        <path class="toxic" d="M98 92q26 -44 52 0z" />
+        <path class="toxic" d="M166 92q20 -30 40 0z" />
+      </g>
+    </>
+  )
+}
+{
+  name === 'barred' && (
+    <>
+      <path class="drug" transform={at(89, 58, 2.4)} d={capsule} />
+      <path class="target-line s-on" d="M84 39l72 72M156 39l-72 72" />
+    </>
+  )
+}
+{
+  name === 'cross-reaction' && (
+    <>
+      <path class="arrow" d="M120 138V96L92 62M120 96l28 -34" />
+      <path class="drug" transform={pill(86, 50)} d={capsule} />
+      <g class="s-off">
+        <path class="drug" transform={pill(196, 30)} d={capsule} />
+        <circle class="ion" cx="212" cy="30" r="5" />
+      </g>
+      <g class="s-on">
+        <path class="drug" transform={pill(154, 50)} d={capsule} />
+        <circle class="ion" cx="170" cy="50" r="5" />
+        <path class="toxic" transform={at(200, 112, 0.6)} d={star} />
+      </g>
+    </>
+  )
+}
+{
+  name === 'tooth-stain' && (
+    <>
+      <path class="membrane s-off" d={tooth} />
+      <g class="s-on">
+        <path class="ion" d={tooth} />
+        <path class="arrow" d="M88 50h64M86 62h68M88 74h64" />
+      </g>
+    </>
+  )
+}
+{
+  name === 'one-many' && (
+    <>
+      <g class="s-off" transform={at(120, 78, 2.4)}>
+        <circle class="target" cx="0" cy="-8" r="7" />
+        <path class="target" d={body} />
+      </g>
+      <g class="s-on">
+        {range(15).map((k) => (
+          <g transform={at(40 + (k % 5) * 40, 36 + Math.floor(k / 5) * 42)}>
+            <circle class="target" cx="0" cy="-8" r="7" />
+            <path class="target" d={body} />
+          </g>
+        ))}
+      </g>
+    </>
+  )
+}
+{
+  boxCount > 0 && (
+    <>
+      {range(boxCount).map((k) => (
+        <>
+          <rect class={k === rightIndex ? 'target' : 'membrane'} x={boxX(k)} y="60" width="30" height="30" rx="3" />
+          {rightIndex < 0 && k < lastTicked && <path class="arrow" d={`M${boxX(k) + 6} 75${tick}`} />}
+        </>
+      ))}
+      <path class="arrow s-on" d={`M${boxX(lastTicked) + 6} 75${tick}`} />
+    </>
+  )
+}
+{
+  name === 'dechallenge' && (
+    <>
+      <path class="arrow" d="M18 124H222m-9 -7l9 7l-9 7" />
+      {[36, 66, 96].map((x) => <path class="drug" transform={pill(x, 104)} d={capsule} />)}
+      <path class="filter" d="M124 20V124" />
+      <path class="toxic s-off" transform={at(84, 52, 0.8)} d={star} />
+      <circle class="filter s-on" cx="178" cy="52" r="20" />
+    </>
+  )
+}
+{
+  name === 'other-cause' && (
+    <>
+      <path class="drug" transform={at(22, 30, 1.4)} d={capsule} />
+      <path class="toxic" transform={at(192, 75, 0.9)} d={star} />
+      <g class="s-off">
+        <rect class="substrate" x="28" y="98" width="24" height="24" />
+        <path class="filter" d="M70 46L156 68M62 108L156 84" />
+      </g>
+      <g class="s-on">
+        <rect class="filter" x="28" y="98" width="24" height="24" />
+        <path class="arrow" d="M70 46L156 68m-11 -10l11 10l-14 4" />
+      </g>
+    </>
+  )
+}
+{
+  name === 'portal' && (
+    <>
+      <g transform={at(34, 92, 1.3)}>
+        <circle class="target" cx="0" cy="-8" r="7" />
+        <path class="target" d={body} />
+      </g>
+      <path class="protein" d="M178 116V78l26 -18l26 18v38z" />
+      <path class="arrow" d="M198 116V96h12v20" />
+      <path class="arrow s-off" d="M62 98H166m-9 -7l9 7l-9 7" />
+      <g class="s-on">
+        <rect class="membrane" x="92" y="20" width="56" height="38" rx="4" />
+        <path class="arrow" d="M110 66h20M100 32h40M100 44h26" />
+        <path class="arrow" d="M48 62L84 44m-11 -1l11 1l-6 10" />
+        <path class="arrow" d="M156 44L186 62m-6 -10l6 10l-11 0" />
+      </g>
+    </>
+  )
+}
+{
+  name === 'intercepted' && (
+    <>
+      <g transform={at(204, 80, 1.3)}>
+        <circle class="target" cx="0" cy="-8" r="7" />
+        <path class="target" d={body} />
+      </g>
+      <g class="s-off">
+        <path class="arrow" d="M22 75H128m-9 -7l9 7l-9 7" />
+        <path class="drug" transform={at(138, 65, 1.4)} d={capsule} />
+      </g>
+      <g class="s-on">
+        <path class="drug" transform={at(22, 65, 1.4)} d={capsule} />
+        <path class="arrow" d="M68 75h36m-9 -7l9 7l-9 7" />
+        <path class="target-line" d="M120 34V116" />
+      </g>
+    </>
+  )
+}
+{
+  name === 'lookalike' && (
+    <>
+      <rect class="membrane" x="34" y="48" width="72" height="54" rx="4" />
+      <rect class="membrane" x="134" y="48" width="72" height="54" rx="4" />
+      <rect class="target" x="34" y="62" width="72" height="14" />
+      <circle class="ion s-off" cx="170" cy="75" r="14" />
+      <rect class="target s-on" x="134" y="62" width="72" height="14" />
+    </>
+  )
+}
+{
+  name === 'margin' && (
+    <>
+      <path class="arrow" d="M24 118H216" />
+      <rect class="target s-off" x="24" y="30" width="192" height="88" />
+      <path class="filter s-off" d="M24 30H216" />
+      <rect class="target s-on" x="24" y="88" width="192" height="30" />
+      <path class="filter s-on" d="M24 88H216" />
+      <circle class="ion" cx="96" cy="104" r="7" />
+      <path class="arrow" d="M124 104V66m-7 9l7 -9l7 9" />
+      <circle class="ion" cx="124" cy="56" r="7" />
+      <path class="toxic s-on" transform={at(170, 54, 0.6)} d={star} />
+    </>
+  )
+}
+{
+  bars && (
+    <>
+      <path class="arrow" d="M40 112H200" />
+      {BAR_X.map((x) => <rect class="filter" x={x} y="62" width="36" height="50" />)}
+      {states.map((i) => (
+        <g class={stateClass(i)}>{BAR_X.map((x, k) => <rect class="target" x={x} y={112 - bars[i][k]!} width="36" height={bars[i][k]} />)}</g>
+      ))}
+      <path class="drug" transform={pill(84, 130)} d={capsule} />
+      <rect class="vessel" x="138" y="122" width="36" height="16" rx="8" />
+    </>
+  )
+}
+{
+  name === 'share-eneis' && (
+    <>
+      <rect class="membrane" x="30" y="52" width="180" height="46" />
+      {states.map((i) => <rect class={`target ${stateClass(i)}`} x="30" y="52" width={r(180 * SHARES[i])} height="46" />)}
+      {states.map((i) => <path class={`drug ${stateClass(i)}`} transform={pill(30 + r(90 * SHARES[i]), 75)} d={capsule} />)}
+    </>
+  )
+}
