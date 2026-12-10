@@ -11,7 +11,7 @@ import {
   loadProgress,
   saveProgress,
 } from './progress-store';
-import { summarize, summarizeByLesson, summaryLabel } from './progress-summary';
+import { summarize, summarizeByLesson, summaryLabel, visibleTo } from './progress-summary';
 import { buildQueue, type DeckCard, type Mode, type Queue } from './queue';
 import { newProgress, previewDueDates, RATINGS, review, type Progress, type Rating } from './srs';
 
@@ -98,8 +98,11 @@ export function mountRevision(root: HTMLElement): void {
     if (plan === null) {
       line.textContent = 'Cochez les leçons de votre partiel et donnez sa date.';
     } else if ('daysLeft' in q) {
-      // A lesson since removed from the site, or hidden as a draft, is not counted.
-      const known = plan.lessons.filter((slug) => deck.some((card) => card.lesson === slug));
+      // Counted as the session counts: a lesson with no card for this track, removed from the
+      // site or hidden as a draft is left out.
+      const known = plan.lessons.filter((slug) =>
+        deck.some((card) => card.lesson === slug && visibleTo(card, track())),
+      );
       line.textContent = planLabel(q, known.length);
     } else {
       const day = new Date(`${plan.date}T12:00:00`);
