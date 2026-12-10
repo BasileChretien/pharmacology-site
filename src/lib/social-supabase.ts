@@ -1,6 +1,5 @@
 // Talks to the friends and duels database (Supabase). Browser only. Everything that comes
 // back is read through social.ts, which drops what does not look right.
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
   SocialError,
   readDuel,
@@ -12,79 +11,11 @@ import {
   type PseudonymParts,
   type SocialApi,
 } from './social';
-
-interface Failure {
-  message?: string;
-  status?: number;
-  code?: string;
-}
-
-const SERVER_REASONS = ['code_unknown', 'code_own', 'duel_not_open'] as const;
-
-function toError(failure: Failure): SocialError {
-  const reason = SERVER_REASONS.find((kind) => failure.message?.includes(kind));
-  if (reason) return new SocialError(reason);
-  if (failure.message?.includes('too_many_attempts')) return new SocialError('too_many_attempts');
-  if (failure.status === 429 || failure.code === 'over_email_send_rate_limit') {
-    return new SocialError('too_many_requests');
-  }
-  if (failure.code === 'otp_expired' || failure.status === 403) return new SocialError('bad_login_code');
-  return new SocialError('network');
-}
-
-function check<T>(result: { data: T; error: Failure | null }): T {
-  if (result.error) throw toError(result.error);
-  return result.data;
-}
+import { AuthClient, check } from './supabase-auth';
 
 const present = <T>(value: T | null): value is T => value !== null;
 
-export class SocialClient implements SocialApi {
-  private readonly supabase: SupabaseClient;
-
-  constructor(url: string, key: string) {
-    this.supabase = createClient(url, key);
-  }
-
-  /** The signed-in student, or null. */
-  async currentUser(): Promise<{ id: string; email: string } | null> {
-    const { data } = await this.supabase.auth.getSession();
-    const user = data.session?.user;
-    return user ? { id: user.id, email: user.email ?? '' } : null;
-  }
-
-  /**
-   * Tells the page who is signed in whenever that may have changed. The same student is
-   * announced again each time the tab comes back to the front: the page compares ids.
-   */
-  onSignInChange(listener: (userId: string | null) => void): void {
-    this.supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') listener(session?.user.id ?? null);
-    });
-  }
-
-  /** Sends a message with a sign-in link and a one-time code. No password exists. */
-  async sendLoginCode(email: string, returnTo: string): Promise<void> {
-    const { error } = await this.supabase.auth.signInWithOtp({
-      email: email.trim(),
-      options: { emailRedirectTo: returnTo, shouldCreateUser: true },
-    });
-    if (error) throw toError(error);
-  }
-
-  async confirmLoginCode(email: string, code: string): Promise<void> {
-    const { error } = await this.supabase.auth.verifyOtp({
-      email: email.trim(),
-      token: code.replace(/\s/g, ''),
-      type: 'email',
-    });
-    if (error) throw toError(error);
-  }
-
-  async signOut(): Promise<void> {
-    await this.supabase.auth.signOut();
-  }
-
+export class SocialClient extends AuthClient implements SocialApi {
   async myProfile(me: string): Promise<Profile | null> {
     return readProfile(check(await this.supabase.from('profiles').select('*').eq('id', me).maybeSingle()));
   }
@@ -157,11 +88,6 @@ export class SocialClient implements SocialApi {
     return { email: user.email, profile, friendCode, friends, duels };
   }
 
-  /** Removes the account and everything attached to it on the server. Cannot be undone. */
-  async deleteAccount(): Promise<void> {
-    check(await this.supabase.rpc('delete_account'));
-    await this.supabase.auth.signOut({ scope: 'local' });
-  }
 }
 
 /** Null when the site was built without a database: the page then says duels are closed. */

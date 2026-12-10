@@ -27,7 +27,7 @@ const migrations = join(process.cwd(), 'supabase', 'migrations');
 /** The statements of a migration between its "clean-up" markers, to run them again on rows a test made. */
 function extractCleanUp(sql: string): string {
   const [, body] = sql.split('-- clean-up: begin');
-  if (!body) throw new Error('The last migration has no clean-up block.');
+  if (!body) throw new Error('This migration has no clean-up block.');
   return body.split('-- clean-up: end')[0]!;
 }
 let db: PGlite;
@@ -64,7 +64,8 @@ beforeAll(async () => {
   for (const file of readdirSync(migrations).sort()) {
     await db.exec(readFileSync(join(migrations, file), 'utf8'));
   }
-});
+  // Starting the embedded database can take longer than the default ten seconds.
+}, 60_000);
 
 beforeEach(async () => {
   await db.exec('delete from auth.users');
@@ -305,8 +306,8 @@ describe('dates written before the server set them', () => {
     await befriend(ALICE, BOB);
     await as(ALICE, () => rows(DUEL, [ALICE, BOB]));
     await db.exec(`update duels set created_at = '2999-01-01'`);
-    const files = readdirSync(migrations).sort();
-    await db.exec(extractCleanUp(readFileSync(join(migrations, files[files.length - 1]!), 'utf8')));
+    const file = join(migrations, '20261209020000_review_followups.sql');
+    await db.exec(extractCleanUp(readFileSync(file, 'utf8')));
     expect(await rows('select 1 from duels where created_at > now()')).toHaveLength(0);
   });
 });
@@ -328,7 +329,8 @@ describe('a database that already holds a duel the page cannot read', () => {
     await old.exec(readFileSync(join(migrations, third!), 'utf8'));
     await expect(old.exec(bad)).rejects.toThrow(/check/);
     await old.close();
-  });
+    // A second embedded database starts here: slow on a busy machine.
+  }, 60_000);
 });
 
 describe('deleting the account', () => {

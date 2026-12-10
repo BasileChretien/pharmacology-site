@@ -1,5 +1,6 @@
 // Runs the revision page in the browser: shows one card at a time, records the
 // answer, saves progress on the device.
+import type { Account } from './account-dom';
 import { PROGRESS_EVENT } from './due-notice-dom';
 import { buildExamQueue, daysUntil, planLabel, type ExamQueue } from './exam';
 import { mountExamPanel } from './exam-dom';
@@ -59,6 +60,8 @@ export function mountRevision(root: HTMLElement): void {
 
   let progress: Progress = loadProgress(localStorage);
   let current: DeckCard | null = null;
+  // The optional account, once its code is loaded (see loadAccount).
+  let account: Account | null = null;
   let revealed = false;
 
   const examBox = find('.partiel');
@@ -258,7 +261,42 @@ export function mountRevision(root: HTMLElement): void {
   /** After the saved progress changed: the menu's count follows, then the next card. */
   function changed(): void {
     document.dispatchEvent(new Event(PROGRESS_EVENT));
+    account?.changed();
     next();
+  }
+
+  /**
+   * The account's code and its server library are loaded only for a reader who has an
+   * account on this device, comes back from a sign-in link, or opens the account section.
+   */
+  async function loadAccount(box: HTMLElement): Promise<void> {
+    if (account !== null) return;
+    const demo = import.meta.env.DEV && new URLSearchParams(window.location.search).has('demo');
+    const api = demo
+      ? new (await import('./sync-demo')).DemoSyncClient()
+      : (await import('./sync-supabase')).connectSync(box.dataset.url, box.dataset.key);
+    if (api === null || account !== null) return;
+    const { mountAccount } = await import('./account-dom');
+    account = mountAccount(box, api, {
+      read: () => progress,
+      write: (merged) => {
+        progress = merged;
+        saveProgress(localStorage, progress);
+        document.dispatchEvent(new Event(PROGRESS_EVENT));
+        // The card on screen stays; counters and summary follow.
+        if (current === null || !revealed) next();
+        else showSummary();
+      },
+    });
+  }
+
+  function hasSession(): boolean {
+    try {
+      const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i) ?? '');
+      return keys.some((key) => key.startsWith('sb-') && key.endsWith('-auth-token'));
+    } catch {
+      return false;
+    }
   }
 
   cardBox?.querySelector('.voir')?.addEventListener('click', () => setRevealed(true));
@@ -320,12 +358,27 @@ export function mountRevision(root: HTMLElement): void {
   });
 
   find('.effacer')?.addEventListener('click', () => {
-    if (!window.confirm('Effacer toute la progression enregistrée sur cet appareil ?')) return;
+    const question = account
+      ? 'Effacer toute la progression enregistrée sur cet appareil et, si vous êtes connecté, sur votre compte ?'
+      : 'Effacer toute la progression enregistrée sur cet appareil ?';
+    if (!window.confirm(question)) return;
     clearProgress(localStorage);
     progress = {};
     say('Progression effacée.');
-    changed();
+    // The server's copy goes first, or the next sync would bring the cards back.
+    void (account?.erase() ?? Promise.resolve()).then(changed);
   });
+
+  const accountBox = find('.compte');
+  const params = new URLSearchParams(window.location.search);
+  const demoAsked = import.meta.env.DEV && params.has('demo');
+  if (accountBox && ((accountBox.dataset.url && accountBox.dataset.key) || demoAsked)) {
+    accountBox.hidden = false;
+    const fromLink = window.location.hash.includes('access_token') || params.has('code');
+    const open = accountBox.querySelector('details');
+    open?.addEventListener('toggle', () => void loadAccount(accountBox), { once: true });
+    if (hasSession() || fromLink) void loadAccount(accountBox);
+  }
 
   next();
 }

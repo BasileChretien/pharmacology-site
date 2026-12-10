@@ -1,7 +1,8 @@
-# Friends and duels: setting up the database
+# Friends, duels and the optional account: setting up the database
 
-The page `/defis/` needs a Supabase project. Without one the site builds and the page says
-that duels are not open yet. Everything below is done once, by the owner of the project.
+The page `/defis/` and the optional account of `/revision/` need a Supabase project. Without
+one the site builds, the duels page says that duels are not open yet, and the review page
+shows no account. Everything below is done once, by the owner of the project.
 
 ## 1. Create the project
 
@@ -15,17 +16,22 @@ that duels are not open yet. Everything below is done once, by the owner of the 
 
 Run the files of `supabase/migrations/` in order, in the SQL editor of the project (or with
 `npx supabase db push` once the CLI is linked to the project). When a later change adds a
-file there, run the new file the same way: the site does not do it. They create five tables
-(`profiles`, `friend_codes`, `friendships`, `duels`, `friend_code_misses`), their row-level security, and four
+file there, run the new file the same way: the site does not do it. They create six tables
+(`profiles`, `friend_codes`, `friendships`, `duels`, `friend_code_misses`, `progress`), their row-level security, and four
 functions (`add_friend`, `answer_duel`, `delete_account`, `are_friends`).
+
+The last file, `20261210000000_progress_sync.sql`, is the optional account's: run it before
+the review page is built with the two public values, or signing in there ends on an error.
 
 ## 3. Sign-in by e-mail
 
 Under Authentication:
 
 - URL Configuration: set **Site URL** to the address of the site, and add to **Redirect
-  URLs** the address of the duels page, for example
-  `https://<account>.github.io/<repository>/defis/` and `http://localhost:4321/defis/`.
+  URLs** the addresses of the duels page and of the review page, for example
+  `https://<account>.github.io/<repository>/defis/`, `https://<account>.github.io/<repository>/revision/`,
+  `http://localhost:4321/defis/` and `http://localhost:4321/revision/`. Without the review
+  page's address, the link of the message does not come back to it; the code still works.
 - Emails > Magic Link template: keep the link, and add the code so that a student can type
   it instead, for example `Votre code : {{ .Token }}`.
 - Keep "Confirm email" on. No password is ever asked.
@@ -45,8 +51,11 @@ The `service_role` (or "secret") key must never be put in the site or in the rep
 An e-mail address (for sign-in only), a pseudonym as two numbers, a friend code, the pairs
 of friends, and for each duel: the lesson, the track, the ids of the questions and one
 right-or-wrong mark per question and per player, with the dates of creation and of answer,
-and the number of unknown friend codes typed in the current hour. No free text. `delete_account` removes
-all of it for the student who calls it.
+and the number of unknown friend codes typed in the current hour. No free text there. For a
+student who syncs their progress: one row with, for each review card started, its id, its
+dates and its scheduling numbers. The server bounds the size of that row and does not check
+its content, which only its owner can read. `delete_account` removes all of it for the
+student who calls it.
 
 ## Still to decide before students use it
 

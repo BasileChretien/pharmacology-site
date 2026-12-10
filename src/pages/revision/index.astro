@@ -9,6 +9,8 @@ import { NEW_PER_DAY } from '../../lib/queue';
 
 const deck = await buildDeck();
 const base = import.meta.env.BASE_URL;
+const url = import.meta.env.PUBLIC_SUPABASE_URL ?? '';
+const key = import.meta.env.PUBLIC_SUPABASE_KEY ?? '';
 const lessons = [...new Map(deck.map((card) => [card.lesson, card.lessonTitle])).entries()];
 const answers = [
   { rating: 'again', label: 'À revoir', key: '1' },
@@ -158,6 +160,60 @@ const answers = [
         </label>
         <button type="button" class="effacer">Tout effacer</button>
       </div>
+    </section>
+
+    {/* Shown by src/lib/revision-dom.ts when the site was built with a database. */}
+    <section class="compte" data-url={url} data-key={key} hidden>
+      <h2>Mon compte (facultatif)</h2>
+      <p class="meta">
+        Le site fonctionne en entier sans compte. Un compte ne sert qu'à retrouver la même
+        progression sur votre téléphone et sur votre ordinateur. Il ne demande qu'une adresse
+        e-mail, sans mot de passe.
+      </p>
+      <p class="etat-compte meta" role="status"></p>
+      <details>
+        <summary>Se connecter ou gérer mon compte</summary>
+        <div data-vue="chargement"><p class="meta">Chargement…</p></div>
+        <div data-vue="connexion" hidden>
+          <form class="envoi" novalidate>
+            <label class="champ">
+              <span>Adresse e-mail</span>
+              <input type="email" name="email" autocomplete="email" inputmode="email" required />
+            </label>
+            <button type="submit">Recevoir le code</button>
+          </form>
+          <form class="code" novalidate hidden>
+            <p class="envoye"></p>
+            <label class="champ">
+              <span>Code reçu par e-mail</span>
+              <input type="text" name="code" autocomplete="one-time-code" inputmode="numeric" />
+            </label>
+            <div class="choices">
+              <button type="submit">Se connecter</button>
+              <button type="button" class="autre-adresse">Changer d'adresse</button>
+            </div>
+          </form>
+          <p class="meta">
+            C'est le même compte que pour les défis entre amis. À la première connexion, la
+            progression de cet appareil est envoyée sur le compte.
+          </p>
+        </div>
+        <div data-vue="connecte" hidden>
+          <p>Connecté : <strong class="adresse"></strong></p>
+          <div class="choices">
+            <button type="button" class="synchroniser">Synchroniser maintenant</button>
+            <button type="button" class="deconnexion">Se déconnecter</button>
+            <button type="button" class="supprimer-compte">Supprimer mon compte</button>
+          </div>
+          <p class="meta">
+            La progression est envoyée quelques secondes après vos réponses, sur cette page. Le
+            serveur (Supabase, hébergé à Paris) conserve votre adresse e-mail et, pour chaque carte
+            commencée, ses dates et ses réglages de révision. Le partiel enregistré reste sur cet
+            appareil. Quand deux appareils ont vu la même carte, la réponse la plus récente est
+            gardée.
+          </p>
+        </div>
+      </details>
     </section>
   </div>
 </Base>
