@@ -1,6 +1,7 @@
 // "Je prépare un partiel": the reader names the lessons of an exam and its date. New cards
 // are spread over the days that remain, and every card comes back once just before the exam.
 import type { KeyValueStore } from './progress-store';
+import { visibleTo } from './progress-summary';
 import { buildQueue, type DeckCard, type Queue } from './queue';
 import type { Progress } from './srs';
 
@@ -61,7 +62,10 @@ export function buildExamQueue(
   progress: Progress,
   { track, plan, now }: { track: string; plan: ExamPlan; now: Date },
 ): ExamQueue {
-  const cards = deck.filter((card) => plan.lessons.includes(card.lesson));
+  // The reader's own cards of the exam: everything below counts within this set only.
+  const cards = deck.filter(
+    (card) => plan.lessons.includes(card.lesson) && visibleTo(card, track),
+  );
   // Free mode: nothing is locked and no site-wide limit applies; the plan sets its own.
   const open = buildQueue(cards, progress, { track, mode: 'free', now });
   const daysLeft = daysUntil(plan, now);
@@ -77,7 +81,10 @@ export function buildExamQueue(
 
   // In the last days, a started card not reviewed since they began comes back once.
   const exam = localDay(plan.date);
-  const lastDaysStart = exam ? exam.getTime() - FINAL_DAYS * DAY : Infinity;
+  // By the calendar, not by hours: a clock change inside the last days must not move their start.
+  const lastDaysStart = exam
+    ? new Date(exam.getFullYear(), exam.getMonth(), exam.getDate() - FINAL_DAYS).getTime()
+    : Infinity;
   const last =
     daysLeft > FINAL_DAYS
       ? []
@@ -106,7 +113,7 @@ export function readPlan(data: unknown): ExamPlan | null {
   if (typeof data !== 'object' || data === null) return null;
   const { lessons, date } = data as Record<string, unknown>;
   if (!Array.isArray(lessons) || typeof date !== 'string' || localDay(date) === null) return null;
-  const slugs = lessons.filter((slug): slug is string => typeof slug === 'string');
+  const slugs = [...new Set(lessons.filter((slug): slug is string => typeof slug === 'string'))];
   return slugs.length > 0 ? { lessons: slugs, date } : null;
 }
 

@@ -118,6 +118,27 @@ describe('buildExamQueue', () => {
     expect(q.fresh.map((c) => c.id)).toEqual(['m']);
   });
 
+  it('leaves the cards of another track out of the last review and of the count of the day', () => {
+    const mixed = [card('n', { tracks: ['infirmier'] }), card('m', { tracks: ['medecine'] })];
+    const old: Progress = { n: seen(days(-20), days(-10), days(30)) };
+    expect(buildExamQueue(mixed, old, { track: 'medecine', plan: plan(2), now }).last).toEqual([]);
+    const today: Progress = { n: seen(now, now, days(2)) };
+    const q = buildExamQueue(mixed, today, { track: 'medecine', plan: plan(FINAL_DAYS + 1), now });
+    expect(q.fresh.map((c) => c.id)).toEqual(['m']);
+  });
+
+  it('starts the last days at midnight by the calendar', () => {
+    const exam = days(2);
+    const start = new Date(exam.getFullYear(), exam.getMonth(), exam.getDate() - FINAL_DAYS);
+    const before = new Date(start.getTime() - 60_000);
+    const progress: Progress = {
+      a0: seen(days(-20), before, days(30)),
+      a1: seen(days(-20), start, days(30)),
+    };
+    const q = buildExamQueue(deck, progress, { track: '', plan: plan(2), now });
+    expect(q.last.map((c) => c.id)).toEqual(['a0']);
+  });
+
   it('puts due cards first, as in any review', () => {
     const progress: Progress = { a0: seen(days(-9), days(-8), days(-1)) };
     const q = buildExamQueue(deck, progress, { track: '', plan: plan(10 + FINAL_DAYS), now });
@@ -150,6 +171,7 @@ describe('the saved plan', () => {
     expect(readPlan({ lessons: [], date: '2026-12-24' })).toBeNull();
     expect(readPlan({ lessons: ['l1'], date: 'demain' })).toBeNull();
     expect(readPlan('l1')).toBeNull();
+    expect(readPlan({ lessons: ['l1', 'l1'], date: '2026-12-24' })?.lessons).toEqual(['l1']);
     expect(readPlan({ lessons: ['l1', 3], date: '2026-12-24' })).toEqual({
       lessons: ['l1'],
       date: '2026-12-24',
