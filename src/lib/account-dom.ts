@@ -34,6 +34,12 @@ export interface Account {
  */
 export const LINKED_KEY = 'compte-synchronise';
 
+/**
+ * The account that last synced this device. Stopping or deleting the account leaves it:
+ * the cards are still here, and another account must be asked before it takes them.
+ */
+export const LAST_KEY = 'compte-dernier';
+
 /** Answers come in bursts: one write a little after the last of them. */
 export const SEND_DELAY_MS = 4000;
 
@@ -82,10 +88,28 @@ export function mountAccount(
 
   function setLinked(user: string | null): void {
     try {
-      if (user === null) hooks.store.removeItem(LINKED_KEY);
-      else hooks.store.setItem(LINKED_KEY, user);
+      if (user === null) return hooks.store.removeItem(LINKED_KEY);
+      hooks.store.setItem(LINKED_KEY, user);
+      hooks.store.setItem(LAST_KEY, user);
     } catch {
-      // Storage is blocked: the device is not tied, and the page shows it.
+      // Storage is blocked: the device is not tied, and switchOn says so.
+    }
+  }
+
+  /** True when the cards of this device were last synced with another account. */
+  function usedByAnother(user: string): boolean {
+    try {
+      const last = hooks.store.getItem(LAST_KEY) ?? hooks.store.getItem(LINKED_KEY);
+      return last !== null && last !== user;
+    } catch {
+      return false;
+    }
+  }
+
+  function switchOn(user: string): void {
+    setLinked(user);
+    if (linked() !== user) {
+      say("La synchronisation a besoin du stockage de ce navigateur, qui est bloqué : elle n'est pas activée.");
     }
   }
 
@@ -110,6 +134,8 @@ export function mountAccount(
     const sent = hooks.read();
     try {
       const merged = await synchronize(api, user, sent);
+      // Stopped or signed out meanwhile: what came back is not written on the device.
+      if (!active() || me !== user) return;
       // Cards answered while the server was busy stay: they go out with the next sync.
       const current = hooks.read();
       const result = mergeProgress(current, merged);
@@ -150,8 +176,8 @@ export function mountAccount(
       stopTimer();
       return show('connexion');
     }
-    // Signing in on this page, on a device no other account uses, is the reader's yes.
-    if (typedHere && linked() === null) setLinked(user.id);
+    // Typing the code on this page, on a device no other account synced, is the reader's yes.
+    if (typedHere && linked() === null && !usedByAnother(user.id)) switchOn(user.id);
     const address = find('.adresse');
     if (address) address.textContent = user.email;
     const wasActive = before === me && !typedHere;
@@ -216,14 +242,13 @@ export function mountAccount(
 
   find('.activer')?.addEventListener('click', () => {
     if (me === null) return;
-    const other = linked() !== null && linked() !== me;
     const sure =
-      !other ||
+      !usedByAnother(me) ||
       hooks.ask(
         "Cet appareil était synchronisé avec un autre compte. Réunir ses cartes avec celles de ce compte ? Si elles ne sont pas les vôtres, répondez non, puis utilisez « Tout effacer ».",
       );
     if (!sure) return;
-    setLinked(me);
+    switchOn(me);
     show('connecte');
     void syncNow();
   });
