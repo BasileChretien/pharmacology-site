@@ -109,6 +109,11 @@ describe('the review block of a lesson', () => {
     expect(root.querySelector<HTMLElement>('a')?.hidden).toBe(true);
   });
 
+  it('counts every track when the saved track is no longer offered', () => {
+    localStorage.setItem('filiere', 'ancienne');
+    expect(mount({}).status()).toBe('3 cartes de révision, aucune commencée.');
+  });
+
   it('counts for the chosen track when it changes', () => {
     const { status, select } = mount({});
     select.value = 'medecine';
