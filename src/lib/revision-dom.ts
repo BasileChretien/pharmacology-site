@@ -98,7 +98,9 @@ export function mountRevision(root: HTMLElement): void {
     if (plan === null) {
       line.textContent = 'Cochez les leçons de votre partiel et donnez sa date.';
     } else if ('daysLeft' in q) {
-      line.textContent = planLabel(q, plan.lessons.length);
+      // A lesson since removed from the site, or hidden as a draft, is not counted.
+      const known = plan.lessons.filter((slug) => deck.some((card) => card.lesson === slug));
+      line.textContent = planLabel(q, known.length);
     } else {
       const day = new Date(`${plan.date}T12:00:00`);
       line.textContent = `Votre partiel du ${dateOnly.format(day)} est passé : le parcours guidé a repris. Donnez une nouvelle date ou supprimez ce partiel.`;
@@ -151,21 +153,24 @@ export function mountRevision(root: HTMLElement): void {
     );
   }
 
-  function showEmpty(q: Queue): void {
+  function showEmpty(q: Queue | ExamQueue): void {
     if (cardBox) cardBox.hidden = true;
     if (!emptyBox) return;
     emptyBox.hidden = false;
     const text = emptyBox.querySelector('p');
     if (!text) return;
-    const scope = lesson() === '' ? '' : ' dans cette leçon';
+    // In exam mode the lesson menu does not apply and no level is locked.
+    const inExam = 'daysLeft' in q;
+    const scope = inExam || lesson() === '' ? '' : ' dans cette leçon';
     if (deck.length === 0) {
       text.textContent = "Aucune carte n'est encore publiée.";
     } else {
       // Both reasons can hold at once: new cards held back, and a started card due later.
-      const fresh =
-        q.locked > 0 || q.waiting > 0
-          ? ' De nouvelles cartes arriveront demain ou quand le niveau précédent sera maîtrisé.'
-          : '';
+      const held = q.locked > 0 || q.waiting > 0;
+      const reason = inExam
+        ? ' De nouvelles cartes arriveront demain.'
+        : ' De nouvelles cartes arriveront demain ou quand le niveau précédent sera maîtrisé.';
+      const fresh = held ? reason : '';
       const later = q.nextDue
         ? ` Prochaine carte à revoir : ${dateTime.format(new Date(q.nextDue))}.`
         : '';
