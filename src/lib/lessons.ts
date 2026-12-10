@@ -1,6 +1,7 @@
 // Lessons as the pages see them: joined with their cards and questions, and
 // filtered by the publish gate outside development.
 import { getCollection, type CollectionEntry } from 'astro:content';
+import type { LessonRef } from './coverage';
 import { publishProblems } from './review';
 import type { Card, Question } from './schemas';
 
@@ -42,8 +43,12 @@ export async function visibleLessons(): Promise<LessonBundle[]> {
   return draftsVisible() ? lessons : lessons.filter((l) => l.problems.length === 0);
 }
 
-export function lessonsFor(lessons: readonly LessonBundle[], trackId: string): LessonBundle[] {
-  return lessons.filter(({ entry }) =>
-    entry.data.tracks.some((t) => t === 'all' || t === trackId),
-  );
+/** The lessons as the coverage count reads them. */
+export function lessonRefs(lessons: readonly LessonBundle[]): LessonRef[] {
+  return lessons.map(({ slug, entry }) => ({
+    slug,
+    title: entry.data.title,
+    tracks: entry.data.tracks,
+    curriculum: entry.data.curriculum,
+  }));
 }

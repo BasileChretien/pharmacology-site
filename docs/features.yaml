@@ -3,13 +3,13 @@
 # status: works | partial | planned. A "works" entry names at least one test.
 features:
   - id: curriculum-map
-    says: "Each health track is shown with its official programme: items, units or themes, with the legal text and how well it was verified."
+    says: "Each health track is shown with its official programme: items, units or themes, with the legal text and how well it was verified. The page counts what already has a lesson, for the shared first-cycle themes and for each framework, and marks the rest as coming."
     stage: Trouver
     status: works
     routes: ["/etudiants/", "/etudiants/[track]/"]
-    files: [curriculum/curriculum.yaml, src/lib/curriculum.ts]
-    tests: [tests/curriculum.test.ts]
-    limits: "Entries with status S or U are shown with a warning badge, not hidden."
+    files: [curriculum/curriculum.yaml, src/lib/curriculum.ts, src/lib/coverage.ts, src/components/EntryLessons.astro]
+    tests: [tests/curriculum.test.ts, tests/coverage.test.ts]
+    limits: "Entries with status S or U are shown with a warning badge, not hidden. An entry counts as soon as one lesson is filed under it, whatever share of it the lesson teaches. The public build counts checked lessons only, so every count is zero until lessons are checked."
 
   - id: home
     says: "The home page lets a student pick their track."
