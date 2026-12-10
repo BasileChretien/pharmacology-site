@@ -439,6 +439,26 @@ header.site nav a[aria-current] {
   text-underline-offset: 0.3em;
 }
 
+/* How many cards are due, beside the menu's review link. */
+header.site nav .a-revoir {
+  display: inline-block;
+  min-width: 1.5rem;
+  margin-left: 0.3rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--accent-strong);
+  color: var(--accent-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+header.site nav .a-revoir[hidden] {
+  display: none;
+}
+
 button.theme {
   position: relative;
   display: inline-flex;
@@ -1372,6 +1392,14 @@ section.relecture li:target {
   flex-wrap: wrap;
   gap: 0 2rem;
   min-width: 0;
+}
+
+section.bilan {
+  max-width: var(--measure);
+}
+
+section.bilan td {
+  font-variant-numeric: tabular-nums;
 }
 
 dl.compteurs {

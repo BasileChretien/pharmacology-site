@@ -52,6 +52,26 @@ describe('buildQueue: which cards a reader sees', () => {
   });
 });
 
+describe('buildQueue: one lesson', () => {
+  const deck = [card('a'), card('b', { lesson: 'l2' }), card('c', { lesson: 'l2' })];
+
+  it('keeps the cards of the lesson asked for', () => {
+    const q = buildQueue(deck, {}, options({ lesson: 'l2' }));
+    expect(q.fresh.map((c) => c.id)).toEqual(['b', 'c']);
+  });
+
+  it('leaves due cards of other lessons out of the session', () => {
+    const progress: Progress = { a: { ...mastered(), dueAt: days(-1).toISOString() } };
+    const q = buildQueue(deck, progress, options({ lesson: 'l2' }));
+    expect(q.due).toEqual([]);
+    expect(q.nextDue).toBeNull();
+  });
+
+  it('takes every lesson when none is asked for', () => {
+    expect(buildQueue(deck, {}, options({ lesson: '' })).fresh).toHaveLength(3);
+  });
+});
+
 describe('buildQueue: due and new cards', () => {
   it('puts due cards first, oldest due date first, then new cards', () => {
     const deck = [card('a'), card('b'), card('c')];

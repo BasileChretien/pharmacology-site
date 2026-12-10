@@ -1,6 +1,7 @@
 ---
 import LessonArticle from '../../components/LessonArticle.astro';
 import Base from '../../layouts/Base.astro';
+import { toInlineJson } from '../../lib/deck-json';
 import { visibleLessons, type LessonBundle } from '../../lib/lessons';
 
 export async function getStaticPaths() {
@@ -14,12 +15,41 @@ interface Props {
 
 const { lesson } = Astro.props;
 const { data } = lesson.entry;
+const base = import.meta.env.BASE_URL;
+// The same ids as the review page's deck, with what the count needs and no card text.
+const cards = lesson.cards.map((card) => ({ id: `${lesson.slug}/${card.id}`, tracks: card.tracks }));
 ---
 
 <Base title={data.title} description={data.summary}>
   <LessonArticle lesson={lesson}>
-    <p class="meta">
-      {lesson.cards.length} cartes de révision, à retrouver dans l'onglet Révision
-    </p>
+    {
+      cards.length > 0 && (
+        <section class="prose reviser" slot="revision">
+          <h2 id="reviser">Réviser cette leçon</h2>
+          <p>
+            Les cartes de cette leçon reviennent à intervalles croissants, au moment où vous
+            risquez de les oublier.
+          </p>
+          <p class="suivi" role="status">
+            {cards.length} {cards.length > 1 ? 'cartes' : 'carte'} de révision.
+          </p>
+          <script type="application/json" class="cartes" set:html={toInlineJson(cards)} />
+          <p class="actions">
+            <a class="btn primary" href={`${base}revision/?lecon=${lesson.slug}`}>
+              Réviser les cartes de cette leçon
+            </a>
+          </p>
+        </section>
+      )
+    }
   </LessonArticle>
 </Base>
+
+<script>
+  import { mountLessonRevision } from '../../lib/lesson-revision-dom';
+
+  const root = document.querySelector<HTMLElement>('section.reviser');
+  if (root) {
+    mountLessonRevision(root, localStorage, document.querySelector<HTMLSelectElement>('#filiere'));
+  }
+</script>

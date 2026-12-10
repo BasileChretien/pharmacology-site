@@ -8,6 +8,7 @@ import { NEW_PER_DAY } from '../../lib/queue';
 
 const deck = await buildDeck();
 const base = import.meta.env.BASE_URL;
+const lessons = [...new Map(deck.map((card) => [card.lesson, card.lessonTitle])).entries()];
 const answers = [
   { rating: 'again', label: 'À revoir', key: '1' },
   { rating: 'hard', label: 'Difficile', key: '2' },
@@ -28,6 +29,13 @@ const answers = [
 
     <div class="reglages">
       <TrackPicker />
+      <div class="picker">
+        <label for="lecon">Leçon</label>
+        <select id="lecon" name="lecon">
+          <option value="">Toutes les leçons</option>
+          {lessons.map(([slug, title]) => <option value={slug}>{title}</option>)}
+        </select>
+      </div>
       <div class="picker">
         <label for="mode">Mode</label>
         <select id="mode" name="mode">
@@ -73,6 +81,27 @@ const answers = [
     </section>
 
     <p class="etat meta" role="status"></p>
+
+    <section class="bilan">
+      <h2>Ma progression</h2>
+      <p class="resume"></p>
+      <details>
+        <summary>Leçon par leçon</summary>
+        <div class="table-scroll" tabindex="0" role="group" aria-label="Progression par leçon">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Leçon</th>
+                <th scope="col">Commencées</th>
+                <th scope="col">Maîtrisées</th>
+                <th scope="col">À revoir</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
 
     <section class="donnees">
       <h2>Mes données</h2>

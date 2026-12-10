@@ -19,7 +19,7 @@ const preview = draftsVisible() && !import.meta.env.DEV;
 const sections = [
   { path: 'etudiants/', label: 'Par filière' },
   { path: 'lecons/', label: 'Leçons' },
-  { path: 'revision/', label: 'Révision' },
+  { path: 'revision/', label: 'Révision', due: true },
   { path: 'defis/', label: 'Défis' },
   { path: 'enseignants/', label: 'Enseignants' },
 ];
@@ -87,10 +87,19 @@ const isCurrent = (path: string) => Astro.url.pathname.startsWith(`${base}${path
         <nav aria-label="Navigation principale">
           <ul>
             {
-              sections.map(({ path, label }) => (
+              sections.map(({ path, label, due }) => (
                 <li>
                   <a href={`${base}${path}`} aria-current={isCurrent(path) ? 'page' : undefined}>
                     {label}
+                    {
+                      /* Filled by src/lib/due-notice-dom.ts from the progress saved on the device. */
+                      due && (
+                        <span class="a-revoir" hidden>
+                          <span class="nombre" />
+                          <span class="sr-only" />
+                        </span>
+                      )
+                    }
                   </a>
                 </li>
               ))
@@ -119,6 +128,15 @@ const isCurrent = (path: string) => Astro.url.pathname.startsWith(`${base}${path
     </footer>
     <script>
       import '../lib/pwa-dom';
+    </script>
+    <script>
+      import { wireDue } from '../lib/due-notice-dom';
+
+      try {
+        wireDue(document, localStorage);
+      } catch {
+        // Storage is blocked: the menu shows no count.
+      }
     </script>
     <script>
       // The theme button: pressed means dark. Without a saved choice the system setting applies.
