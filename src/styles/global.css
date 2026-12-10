@@ -842,6 +842,7 @@ button.effacer:hover:not(:disabled) {
 /* Form controls */
 select,
 input[type='text'],
+input[type='date'],
 input[type='email'] {
   min-height: 2.75rem;
   max-width: 100%; /* a long option must not push the page wider than a phone screen */
@@ -1394,8 +1395,31 @@ section.relecture li:target {
   min-width: 0;
 }
 
-section.bilan {
+section.bilan,
+section.partiel {
   max-width: var(--measure);
+}
+
+section.partiel form {
+  margin: 1rem 0;
+}
+
+/* The lessons of the exam: one tick box a line, two columns where there is room. */
+ul.cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul.cases label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
 }
 
 section.bilan td {
