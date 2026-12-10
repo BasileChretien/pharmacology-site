@@ -93,6 +93,22 @@ describe('the review block of a lesson', () => {
     expect(mount({ 'l/a': dueLater }).link()).toBe('Continuer les cartes de cette leçon');
   });
 
+  it('counts for the saved track from the start', () => {
+    localStorage.setItem('filiere', 'medecine');
+    expect(mount({}).status()).toBe('2 cartes de révision, aucune commencée.');
+  });
+
+  it('says so and offers no link when the track has no card in the lesson', () => {
+    document.body.innerHTML = BLOCK.replaceAll('"all"', '"infirmier"');
+    localStorage.setItem('filiere', 'medecine');
+    const root = document.querySelector<HTMLElement>('.reviser')!;
+    mountLessonRevision(root, localStorage, null, () => now);
+    expect(root.querySelector('.suivi')?.textContent).toBe(
+      "Cette leçon n'a pas de carte de révision pour votre filière.",
+    );
+    expect(root.querySelector<HTMLElement>('a')?.hidden).toBe(true);
+  });
+
   it('counts for the chosen track when it changes', () => {
     const { status, select } = mount({});
     select.value = 'medecine';

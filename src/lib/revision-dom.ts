@@ -120,17 +120,12 @@ export function mountRevision(root: HTMLElement): void {
     const scope = lesson() === '' ? '' : ' dans cette leçon';
     if (deck.length === 0) {
       text.textContent = "Aucune carte n'est encore publiée.";
-    } else if (scope !== '') {
-      text.textContent = q.nextDue
-        ? `Rien à réviser pour l'instant${scope}. Prochaine carte : ${dateTime.format(new Date(q.nextDue))}.`
-        : `Rien à réviser pour l'instant${scope}.`;
     } else if (q.nextDue) {
-      text.textContent = `Rien à réviser pour l'instant. Prochaine carte : ${dateTime.format(new Date(q.nextDue))}.`;
+      text.textContent = `Rien à réviser pour l'instant${scope}. Prochaine carte : ${dateTime.format(new Date(q.nextDue))}.`;
     } else if (q.locked > 0 || q.waiting > 0) {
-      text.textContent =
-        "Rien à réviser pour l'instant. De nouvelles cartes arriveront demain ou quand le niveau précédent sera maîtrisé.";
+      text.textContent = `Rien à réviser pour l'instant${scope}. De nouvelles cartes arriveront demain ou quand le niveau précédent sera maîtrisé.`;
     } else {
-      text.textContent = "Rien à réviser pour l'instant.";
+      text.textContent = `Rien à réviser pour l'instant${scope}.`;
     }
   }
 

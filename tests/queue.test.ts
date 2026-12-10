@@ -67,6 +67,15 @@ describe('buildQueue: one lesson', () => {
     expect(q.nextDue).toBeNull();
   });
 
+  it('counts the cards introduced today in other lessons against the daily limit', () => {
+    const today = Array.from({ length: NEW_PER_DAY }, (_, i) => card(`t${i}`));
+    const learning = { ...review(newProgress(now), 'good', now), dueAt: days(2).toISOString() };
+    const progress: Progress = Object.fromEntries(today.map((c) => [c.id, learning]));
+    const q = buildQueue([...today, ...deck], progress, options({ lesson: 'l2' }));
+    expect(q.fresh).toEqual([]);
+    expect(q.waiting).toBe(2);
+  });
+
   it('takes every lesson when none is asked for', () => {
     expect(buildQueue(deck, {}, options({ lesson: '' })).fresh).toHaveLength(3);
   });
