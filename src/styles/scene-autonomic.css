@@ -1,2 +1,269 @@
 /* Styles of the pictograms of SceneAutonomic.astro: classes this file alone uses.
  * Colours come from the tokens of global.css, never from a value written here. */
+
+/* Heart and its trace */
+.scene .ans-heart {
+  fill: var(--o-heart);
+  stroke: var(--o-blood-deep);
+  stroke-width: 2;
+}
+
+.scene .ans-heart-line {
+  fill: none;
+  stroke: var(--o-blood-deep);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.scene :is(.ans-aorta-edge, .ans-aorta, .ans-vena-edge, .ans-vena) {
+  fill: none;
+  stroke-linecap: butt;
+}
+
+.scene .ans-aorta-edge {
+  stroke: var(--o-blood-deep);
+  stroke-width: 14;
+}
+
+.scene .ans-aorta {
+  stroke: var(--o-blood);
+  stroke-width: 10.5;
+}
+
+.scene .ans-vena-edge {
+  stroke: var(--o-vein-deep);
+  stroke-width: 12;
+}
+
+.scene .ans-vena {
+  stroke: var(--o-vein);
+  stroke-width: 8.5;
+}
+
+.scene .ans-screen {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.scene .ans-grid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.scene .ans-trace {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Bronchus and vessel */
+.scene .ans-airway {
+  fill: var(--o-tissue);
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.5;
+}
+
+.scene .ans-vessel-muscle {
+  fill: var(--o-muscle);
+  stroke: var(--o-blood-deep);
+  stroke-width: 1.5;
+}
+
+.scene .ans-fibre {
+  fill: none;
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.scene .ans-cartilage {
+  fill: var(--o-bone);
+  stroke: var(--o-paper-line);
+  stroke-width: 1.4;
+}
+
+/* Eye */
+.scene .ans-sclera {
+  fill: var(--o-paper);
+  stroke: var(--m-trait);
+  stroke-width: 1.5;
+}
+
+.scene .ans-caruncle {
+  fill: var(--o-tissue);
+  stroke: var(--o-tissue-line);
+  stroke-width: 1;
+}
+
+.scene .ans-iris {
+  fill: var(--o-fluid);
+  stroke: var(--o-vein-deep);
+  stroke-width: 2.5;
+}
+
+.scene .ans-iris-line {
+  fill: none;
+  stroke: var(--o-vein-deep);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.scene .ans-lid {
+  fill: none;
+  stroke: var(--m-trait);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.scene .ans-crease {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.scene .ans-pupil {
+  fill: var(--m-encre);
+}
+
+.scene .ans-glint {
+  fill: var(--o-paper);
+  opacity: 0.9;
+}
+
+/* Digestive tube, bladder */
+.scene .ans-tube {
+  fill: var(--o-tissue);
+  stroke: var(--o-tissue-line);
+  stroke-width: 2.5;
+}
+
+.scene .ans-detrusor {
+  fill: var(--o-muscle);
+  stroke: var(--o-tissue-line);
+  stroke-width: 2;
+}
+
+.scene .ans-urine {
+  fill: var(--m-soleil);
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.2;
+}
+
+.scene .ans-urethra {
+  fill: var(--o-tissue);
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.5;
+}
+
+.scene .ans-ureter {
+  fill: none;
+  stroke: var(--o-tissue-line);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.scene .ans-sphincter {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+/* Neurons */
+.scene .ans-brain {
+  fill: var(--o-brain);
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.5;
+}
+
+.scene .ans-brain-line {
+  fill: none;
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.scene :is(.ans-cord-edge, .ans-cord, .ans-axon-edge, .ans-axon) {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.scene .ans-cord-edge {
+  stroke: var(--o-tissue-line);
+  stroke-width: 10;
+}
+
+.scene .ans-cord {
+  stroke: var(--o-brain);
+  stroke-width: 7;
+}
+
+.scene .ans-axon-edge {
+  stroke: var(--m-trait);
+  stroke-width: 6;
+}
+
+.scene .ans-axon {
+  stroke: var(--o-nerve);
+  stroke-width: 3;
+}
+
+.scene .ans-neuron {
+  fill: var(--o-nerve);
+  stroke: var(--m-trait);
+  stroke-width: 1.8;
+}
+
+.scene .ans-neuron-core {
+  fill: var(--m-creme);
+  stroke: var(--m-trait);
+  stroke-width: 1.2;
+}
+
+.scene .ans-ganglion {
+  fill: var(--surface-2);
+}
+
+.scene .ans-organ {
+  fill: var(--o-muscle);
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.5;
+}
+
+.scene :is(.ans-receptor, .ans-receptor-wide) {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scene .ans-receptor-wide {
+  stroke-width: 5.5;
+}
+
+.scene .ans-signal {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene .ans-signal {
+    animation: scene-pulse 1.2s ease-in-out 3 both;
+  }
+
+  .scene .ans-signal-2 {
+    animation-delay: 0.15s;
+  }
+}

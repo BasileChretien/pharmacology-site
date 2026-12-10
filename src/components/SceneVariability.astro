@@ -1,7 +1,9 @@
 ---
 // Pictograms of drug combinations, tolerance, levels to compare, food and stopping a
 // treatment, drawn inside the <svg> of Scene.astro.
-// They hold no text. Bars stand for the size of an effect, capsules for doses.
+// They hold no text. Bars stand for the size of an effect, capsules for doses; the digestive
+// wall is a row of tall cells over a capillary with its red cells.
+// Every shape is a path built here, so the markup below holds one element.
 export const VARIABILITY_SCENES = [
   'sum-additive',
   'sum-potentiation',
@@ -18,13 +20,13 @@ export const VARIABILITY_SCENES = [
 ] as const;
 export type VariabilitySceneName = (typeof VARIABILITY_SCENES)[number];
 
+import { arrow, ellipse, pill, shape, square, wall, type Picture, type Shape } from '../lib/scene-shapes';
+
 interface Props {
   name: string;
 }
 
 const { name } = Astro.props;
-const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
-const at = (x: number, y: number): string => `translate(${x} ${y})`;
 const BASE = 136;
 const A = 44;
 const B = 32;
@@ -48,116 +50,104 @@ const LEVEL: Record<string, [number, number]> = {
   'share-high': [90, 95],
 };
 const level = LEVEL[name];
-const frame = name.startsWith('share-') ? 100 : level?.[0];
+const frame = name.startsWith('share-') ? 100 : (level?.[0] ?? 0);
 // Dose of each period, left to right: stopped at once, then stopped step by step.
-const TAPER = [
+const TAPER: [number[], number[]] = [
   [70, 70, 70, 0, 0, 0],
   [70, 70, 54, 38, 22, 8],
-] as const;
-const states = [0, 1] as const;
-const stateClass = (i: number): string => (i === 0 ? 's-off' : 's-on');
+];
+
+/** A bar standing on the base line, with a rounded top. */
+function bar(x: number, width: number, height: number): string {
+  const q = Math.min(5, height / 2, width / 2);
+  return `M${x} ${BASE}V${BASE - height + q}q0 ${-q} ${q} ${-q}h${width - 2 * q}q${q} 0 ${q} ${q}V${BASE}z`;
+}
+const floor = (from: number, to: number): Shape => shape('var-axis', `M${from} ${BASE}H${to}`);
+
+function effect([doses, height]: [number, number]): Shape[] {
+  return [
+    ...Array.from({ length: doses }, (_, k) => pill(30, 96 - k * 24)).flat(),
+    arrow(70, 103, 114, 103),
+    shape('target', bar(158, 40, height)),
+  ];
+}
+
+// The enzyme in the cells of the wall: a rounded protein with a cleft, open towards the right.
+const ENZYME = shape('protein', 'M60 62L75 51A18 18 0 1 0 75 73Z');
+const calcium = (x: number, y: number): Shape => shape('ion', ellipse(x, y, 7, 7));
+const BOUND: [number, number][] = [
+  [30, 12],
+  [104, 22],
+  [172, 12],
+];
+
+const PICTURES: Record<string, Picture> = {
+  chelation: {
+    base: wall(64, 88, [
+      [20, 108],
+      [104, 106],
+      [118, 130],
+      [200, 112],
+      [228, 130],
+    ]),
+    off: [...pill(40, 20), ...pill(150, 34), arrow(120, 40, 120, 114), ...pill(60, 118), ...pill(150, 120)],
+    on: [...BOUND.flatMap(([x, y]) => [...pill(x, y), calcium(x + 33, y + 7)]), shape('arrow', 'M120 42v12m-10 0h20')],
+  },
+  'gut-enzyme': {
+    base: [
+      ...wall(40, 84, [
+        [16, 104],
+        [36, 126],
+        [104, 104],
+        [150, 128],
+        [226, 124],
+      ]),
+      ENZYME,
+    ],
+    off: [...pill(62, 55), ...pill(150, 8), arrow(163, 26, 163, 104), ...pill(176, 110)],
+    on: [square(63, 53), ...pill(150, 8), arrow(163, 26, 163, 100), ...pill(52, 108), ...pill(110, 116), ...pill(182, 106)],
+  },
+  taper: {
+    base: [shape('var-axis', `M20 ${BASE}h200m-8 -6l8 6l-8 6`)],
+    off: TAPER[0].flatMap((h, k) => (h > 0 ? [shape('target', bar(30 + k * 30, 20, h))] : [])),
+    on: TAPER[1].flatMap((h, k) => (h > 0 ? [shape('target', bar(30 + k * 30, 20, h))] : [])),
+  },
+};
+
+function pictureOf(): Picture | undefined {
+  if (together !== undefined) {
+    return {
+      base: [shape('target', bar(34, 36, A)), shape('substrate', bar(88, 36, B)), floor(14, 226)],
+      off: [],
+      on: [shape('target', bar(166, 40, together)), shape('var-dash', `M146 ${BASE - A - B}h80`)],
+    };
+  }
+  if (tolerance) {
+    return {
+      base: [floor(130, 226)],
+      off: [...effect(tolerance[0]), shape('var-dash', bar(158, 40, FULL))],
+      on: [...effect(tolerance[1]), shape('var-dash', bar(158, 40, FULL))],
+    };
+  }
+  if (level) {
+    const outline = shape('var-dash', bar(100, 40, frame));
+    return {
+      base: [floor(50, 190)],
+      off: [shape('target', bar(100, 40, level[0])), outline],
+      on: [shape('target', bar(100, 40, level[1])), outline],
+    };
+  }
+  return PICTURES[name];
+}
+const picture = pictureOf();
 ---
 
 {
-  together !== undefined && (
+  picture && (
     <>
-      <path class="arrow" d={`M14 ${BASE}h212`} />
-      <rect class="target" x="34" y={BASE - A} width="36" height={A} />
-      <rect class="substrate" x="88" y={BASE - B} width="36" height={B} />
-      <g class="s-on">
-        <path class="filter" d={`M146 ${BASE - A - B}h80`} />
-        <rect class="target" x="166" y={BASE - together} width="40" height={together} />
-      </g>
-    </>
-  )
-}
-{
-  tolerance && (
-    <>
-      <path class="arrow" d={`M130 ${BASE}h96`} />
-      <rect class="filter" x="158" y={BASE - FULL} width="40" height={FULL} />
-      {states.map((i) => {
-        const state = tolerance[i];
-        return (
-          <g class={stateClass(i)}>
-            {Array.from({ length: state[0] }, (_, k) => <path class="drug" transform={at(30, 96 - k * 24)} d={capsule} />)}
-            <path class="arrow" d="M70 103h44m-8 -7l8 7l-8 7" />
-            <rect class="target" x="158" y={BASE - state[1]} width="40" height={state[1]} />
-          </g>
-        );
-      })}
-    </>
-  )
-}
-{
-  level && (
-    <>
-      <path class="arrow" d={`M50 ${BASE}h140`} />
-      {states.map((i) => <rect class={`target ${stateClass(i)}`} x="100" y={BASE - level[i]} width="40" height={level[i]} />)}
-      <rect class="filter" x="100" y={BASE - (frame ?? 0)} width="40" height={frame} />
-    </>
-  )
-}
-{
-  (name === 'chelation' || name === 'gut-enzyme') && (
-    <>
-      <rect class="membrane" x="-2" y="84" width="244" height="18" />
-      <rect class="vessel" x="-2" y="102" width="244" height="50" />
-    </>
-  )
-}
-{
-  name === 'chelation' && (
-    <>
-      <g class="s-off">
-        <path class="drug" transform={at(40, 24)} d={capsule} />
-        <path class="drug" transform={at(150, 40)} d={capsule} />
-        <path class="arrow" d="M120 44v70m-6 -8l6 8l6 -8" />
-        <path class="drug" transform={at(60, 118)} d={capsule} />
-        <path class="drug" transform={at(150, 122)} d={capsule} />
-      </g>
-      <g class="s-on">
-        {[[30, 20], [104, 44], [172, 22]].map(([x, y]) => (
-          <>
-            <path class="drug" transform={at(x ?? 0, y ?? 0)} d={capsule} />
-            <circle class="ion" cx={(x ?? 0) + 33} cy={(y ?? 0) + 7} r="7" />
-          </>
-        ))}
-        <path class="arrow" d="M120 66v12m-10 0h20" />
-      </g>
-    </>
-  )
-}
-{
-  name === 'gut-enzyme' && (
-    <>
-      <path class="target" transform="translate(60 52)" d="M0 0L15 -11A18 18 0 1 0 15 11Z" />
-      <g class="s-off">
-        <path class="drug" transform={at(62, 45)} d={capsule} />
-        <path class="drug" transform={at(150, 30)} d={capsule} />
-        <path class="arrow" d="M163 52v62m-6 -8l6 8l6 -8" />
-        <path class="drug" transform={at(176, 120)} d={capsule} />
-      </g>
-      <g class="s-on">
-        <rect class="substrate" x="64" y="44" width="16" height="16" />
-        <path class="drug" transform={at(150, 30)} d={capsule} />
-        <path class="arrow" d="M163 52v62m-6 -8l6 8l6 -8" />
-        <path class="drug" transform={at(60, 112)} d={capsule} />
-        <path class="drug" transform={at(120, 126)} d={capsule} />
-        <path class="drug" transform={at(180, 114)} d={capsule} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'taper' && (
-    <>
-      <path class="arrow" d={`M20 ${BASE}h200m-8 -7l8 7l-8 7`} />
-      {states.map((i) => (
-        <g class={stateClass(i)}>
-          {TAPER[i].map((h, k) => h > 0 && <rect class="target" x={30 + k * 30} y={BASE - h} width="20" height={h} />)}
-        </g>
-      ))}
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
     </>
   )
 }
