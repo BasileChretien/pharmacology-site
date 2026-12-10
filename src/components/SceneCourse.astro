@@ -1,7 +1,9 @@
 ---
 // Pictograms for the track blocks, drawn inside the <svg> of Scene.astro. They hold no text.
 // Curves are concentrations over time with a ringed dot at the moment discussed; bars are
-// sizes to compare; cups on a band are receptors on a membrane.
+// sizes to compare; cups on a stem are receptors, set in a membrane drawn as its two rows of
+// lipids; people are drawn as people; blood is a capillary with its red cells.
+// Every shape is a path built here, so the markup below holds one element.
 export const COURSE_SCENES = [
   'sampling',
   'plateau',
@@ -17,22 +19,27 @@ export const COURSE_SCENES = [
 ] as const;
 export type CourseSceneName = (typeof COURSE_SCENES)[number];
 
+import { arrow, box, capillary, ellipse, pill, r, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
 interface Props {
   name: string;
 }
 
 const { name } = Astro.props;
-const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
-const at = (x: number, y: number): string => `translate(${x} ${y})`;
-const states = [0, 1] as const;
-const stateClass = (i: number): string => (i === 0 ? 's-off' : 's-on');
 const BASE = 130;
 const LEFT = 24;
 const RIGHT = 222;
-const r = (v: number): number => Math.round(v * 10) / 10;
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const steps = (from: number, to: number, step: number): number[] =>
+  Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
+
+interface Curve {
+  d: string;
+  point: (t: number) => [number, number];
+}
 
 /** A curve from a function of time (0 to duration), as high as `top` leaves room for. */
-function curve(f: (t: number) => number, duration: number, peak: number, top = 30): { d: string; point: (t: number) => [number, number] } {
+function curve(f: (t: number) => number, duration: number, peak: number, top = 30): Curve {
   const point = (t: number): [number, number] => [
     r(LEFT + (t / duration) * (RIGHT - LEFT)),
     r(BASE - (f(t) / peak) * (BASE - top)),
@@ -59,17 +66,63 @@ const saw = curve(tooth, 16, 1, 40);
 // Towards a plateau: one more half of what is missing at each half-life.
 const rise = curve((n) => 1 - 0.5 ** n, 5.4, 1, 40);
 
-const MARKS: Record<string, [[number, number], [number, number]]> = {
-  sampling: [saw.point(11.99), saw.point(12)],
-  plateau: [rise.point(0.4), rise.point(5)],
-  'dose-curve': [oneDose.point(1.45), oneDose.point(13)],
-};
-const marks = MARKS[name];
+const AXES = shape('crs-axis', `M${LEFT} ${BASE + 5}V18m-4.5 7l4.5 -7l4.5 7M${LEFT - 5} ${BASE}H${RIGHT + 10}m-7 -4.5l7 4.5l-7 4.5`);
+/** A curve with the soft area under it. */
+const drawn = (c: Curve): Shape[] => [
+  shape('crs-area', `${c.d}L${RIGHT} ${BASE}L${LEFT} ${BASE}Z`),
+  shape('crs-curve', c.d),
+];
+/** The moment discussed: a ringed dot on the curve, and a dashed line down to the time axis. */
+const moment = ([x, y]: [number, number]): Shape[] => [
+  shape('crs-drop', `M${x} ${y}V${BASE}`),
+  shape('ion', disc(x, y, 7)),
+  shape('dark', disc(x, y, 2.5)),
+];
 
+const CHARTS: Record<string, Picture> = {
+  sampling: { base: [...drawn(saw), AXES], off: moment(saw.point(11.99)), on: moment(saw.point(12)) },
+  plateau: {
+    base: [
+      ...drawn(rise),
+      shape('crs-dash', `M${LEFT} 40H${RIGHT}`),
+      AXES,
+      shape('crs-tick', [1, 2, 3, 4, 5].map((n) => `M${rise.point(n)[0]} ${BASE - 5}v10`).join('')),
+    ],
+    off: moment(rise.point(0.4)),
+    on: moment(rise.point(5)),
+  },
+  'dose-curve': { base: [...drawn(oneDose), AXES], off: moment(oneDose.point(1.45)), on: moment(oneDose.point(13)) },
+  accumulation: { base: [], off: [...drawn(single), AXES], on: [...drawn(piled), AXES] },
+};
+
+// Ten people, in two rows: a head and shoulders. A tick marks those in whom the effect occurs.
+const RESPONDERS: [number, number] = [2, 5];
+const PEOPLE = Array.from({ length: 10 }, (_, i) => ({ x: 40 + (i % 5) * 40, y: i < 5 ? 46 : 104 }));
+function person(x: number, y: number, responds: boolean): Shape[] {
+  const c = responds ? 'target' : 'crs-person';
+  return [
+    shape(c, `M${x - 14} ${y + 18}v-4a14 13 0 0 1 28 0v4z`),
+    shape(c, disc(x, y - 9, 8.5)),
+    ...(responds ? [shape('arrow', `M${x - 6} ${y + 8}l4.5 5l8 -10`)] : []),
+  ];
+}
+const crowd = (count: number): Shape[] => PEOPLE.flatMap((p, k) => person(p.x, p.y, k < count));
+
+// Receptors in a cell membrane: the membrane is a double row of lipids, round head and tail.
 const RECEPTORS: Record<string, [number, number]> = { 'receptors-down': [4, 2], 'receptors-up': [3, 5] };
 const receptors = RECEPTORS[name];
-const cup = 'M-10 0v7q0 9 10 9q10 0 10 -9v-7';
 const spread = (count: number): number[] => Array.from({ length: count }, (_, i) => 120 + (i - (count - 1) / 2) * 42);
+const LIPIDS = steps(4, 236, 8);
+const MEMBRANE: Shape[] = [
+  shape('stroma', 'M-2 104H242V152H-2z'),
+  shape('crs-bilayer', 'M-2 92H242V116H-2z'),
+  shape('crs-lipid-tail', LIPIDS.map((x) => `M${x} 98v5M${x} 110v-5`).join('')),
+  shape('crs-lipid-head', LIPIDS.map((x) => `${disc(x, 95, 3)}${disc(x, 113, 3)}`).join('')),
+];
+const receptor = (x: number): Shape[] => [
+  shape('target', box(x - 5, 78, 10, 44, 4)),
+  shape('target', `M${x - 13} 60h6v8q0 7 7 7q7 0 7 -7v-8h6v9q0 13 -13 13q-13 0 -13 -13z`),
+];
 
 // Bars for the alpha, beta-1 and beta-2 receptors, left to right: none, minor, moderate, major.
 const NONE = 0;
@@ -82,122 +135,102 @@ const PROFILES: Record<string, [number[], number[]]> = {
 };
 const profile = PROFILES[name];
 const BAR_X = [44, 104, 164];
+const FLOOR = 112;
+/** A bar standing on a line, with a rounded top. */
+const bar = (x: number, width: number, height: number): string =>
+  `M${x} ${FLOOR}V${FLOOR - height + 5}q0 -5 5 -5h${width - 10}q5 0 5 5V${FLOOR}z`;
+const bars = (heights: number[]): Shape[] =>
+  heights.flatMap((h, k) => (h > 0 ? [shape('target', bar(BAR_X[k] ?? 0, 32, h))] : []));
+const PROFILE_BASE: Shape[] = [
+  shape('crs-grid', [MINOR, MODERATE, MAJOR].map((h) => `M24 ${FLOOR - h}h192`).join('')),
+  shape('crs-axis', `M24 ${FLOOR}h192`),
+  shape('dark', BAR_X.map((x, k) => Array.from({ length: k + 1 }, (_, dot) => disc(x + 16 + (dot - k / 2) * 11, 128, 3.5)).join('')).join('')),
+];
 
-const RESPONDERS: [number, number] = [2, 5];
-const people = Array.from({ length: 10 }, (_, i) => ({ x: 40 + (i % 5) * 40, y: i < 5 ? 48 : 102 }));
+// A covering of several layers of cells, flatter towards the surface: skin or a mucosa.
+const COVERING: Shape[] = [
+  ...steps(-6, 234, 16).map((x) => shape('epithelium', box(x, 62, 16, 12, 3))),
+  ...steps(-14, 232, 22).map((x) => shape('epithelium', box(x, 53, 22, 9, 3))),
+  ...steps(-4, 226, 30).map((x) => shape('epithelium', box(x, 46, 30, 7, 3))),
+  shape('cell-nucleus', steps(-6, 234, 16).map((x) => ellipse(x + 8, 68, 3, 2.4)).join('')),
+  shape('cell-nucleus', steps(-14, 232, 22).map((x) => ellipse(x + 11, 57.5, 3.2, 1.8)).join('')),
+];
+// The wall between the mother's blood and the milk: one row of milk-making cells.
+const MILK_CELLS = steps(-8, 232, 24);
+const DROPLETS: [number, number, number][] = [
+  [22, 106, 4],
+  [48, 132, 5.5],
+  [76, 112, 3],
+  [164, 108, 4.5],
+  [190, 134, 3.5],
+  [220, 114, 5],
+  [152, 140, 2.5],
+  [88, 140, 3.5],
+];
+
+const PICTURES: Record<string, Picture> = {
+  ...CHARTS,
+  quantal: { base: [], off: crowd(RESPONDERS[0]), on: crowd(RESPONDERS[1]) },
+  'local-route': {
+    base: [
+      shape('stroma', 'M-2 72H242V152H-2z'),
+      ...capillary(112, 154, [
+        [20, 124],
+        [62, 140],
+        [110, 126],
+        [150, 142],
+        [176, 122],
+        [230, 128],
+      ]),
+      ...COVERING,
+      ...pill(70, 20),
+      ...pill(108, 8),
+      ...pill(146, 20),
+      arrow(120, 30, 120, 82),
+      ...pill(72, 84),
+      ...pill(134, 88),
+    ],
+    off: [],
+    on: [arrow(186, 80, 186, 124), ...pill(196, 130)],
+  },
+  milk: {
+    base: [
+      shape('stroma', 'M-2 36H242V66H-2z'),
+      ...capillary(-4, 38, [
+        [20, 12],
+        [40, 28],
+        [96, 31],
+        [145, 7],
+        [202, 28],
+        [226, 10],
+      ]),
+      shape('crs-milk', 'M-2 88H242V152H-2z'),
+      ...DROPLETS.map(([x, y, radius]) => shape('crs-droplet', disc(x, y, radius))),
+      ...MILK_CELLS.map((x) => shape('epithelium', box(x, 62, 24, 26, 5))),
+      shape('cell-nucleus', MILK_CELLS.map((x) => disc(x + 12, 77, 4.5)).join('')),
+      ...pill(60, 12),
+      ...pill(108, 8),
+      ...pill(156, 14),
+    ],
+    off: [],
+    on: [arrow(120, 44, 120, 110), ...pill(107, 118)],
+  },
+};
+
+function pictureOf(): Picture | undefined {
+  if (receptors) return { base: MEMBRANE, off: spread(receptors[0]).flatMap(receptor), on: spread(receptors[1]).flatMap(receptor) };
+  if (profile) return { base: PROFILE_BASE, off: bars(profile[0]), on: bars(profile[1]) };
+  return PICTURES[name];
+}
+const picture = pictureOf();
 ---
 
 {
-  (marks || name === 'accumulation') && <path class="arrow" d={`M${LEFT - 6} ${BASE}H${RIGHT + 6}M${LEFT} ${BASE + 6}V22`} />
-}
-{name === 'sampling' && <path class="target-line" fill="none" d={saw.d} />}
-{
-  name === 'plateau' && (
+  picture && (
     <>
-      <path class="filter" d={`M${LEFT} 40H${RIGHT}`} />
-      {[1, 2, 3, 4, 5].map((n) => <path class="arrow" d={`M${rise.point(n)[0]} ${BASE - 5}v10`} />)}
-      <path class="target-line" fill="none" d={rise.d} />
-    </>
-  )
-}
-{name === 'dose-curve' && <path class="target-line" fill="none" d={oneDose.d} />}
-{
-  marks &&
-    states.map((i) => (
-      <g class={stateClass(i)}>
-        <path class="filter" d={`M${marks[i][0]} ${marks[i][1]}V${BASE}`} />
-        <circle class="ion" cx={marks[i][0]} cy={marks[i][1]} r="7" />
-        <circle class="dark" cx={marks[i][0]} cy={marks[i][1]} r="2.5" />
-      </g>
-    ))
-}
-{
-  name === 'accumulation' && (
-    <>
-      <path class="target-line s-off" fill="none" d={single.d} />
-      <path class="target-line s-on" fill="none" d={piled.d} />
-    </>
-  )
-}
-{
-  name === 'quantal' &&
-    states.map((i) => (
-      <g class={stateClass(i)}>
-        {people.map((p, k) =>
-          k < RESPONDERS[i] ? (
-            <>
-              <circle class="target" cx={p.x} cy={p.y} r="14" />
-              <path class="arrow" d={`M${p.x - 7} ${p.y}l5 6l9 -11`} />
-            </>
-          ) : (
-            <circle class="membrane" cx={p.x} cy={p.y} r="14" />
-          ),
-        )}
-      </g>
-    ))
-}
-{
-  receptors && (
-    <>
-      <rect class="membrane" x="-2" y="92" width="244" height="24" />
-      {states.map((i) => (
-        <g class={stateClass(i)}>
-          {spread(receptors[i]).map((x) => (
-            <>
-              <rect class="target" x={x - 5} y="84" width="10" height="26" rx="4" />
-              <path class="target-line" transform={at(x, 62)} d={cup} />
-            </>
-          ))}
-        </g>
-      ))}
-    </>
-  )
-}
-{
-  profile && (
-    <>
-      <path class="arrow" d="M24 112h192" />
-      {BAR_X.map((x, k) =>
-        Array.from({ length: k + 1 }, (_, dot) => <circle class="dark" cx={x + 16 + (dot - k / 2) * 11} cy="128" r="3.5" />),
-      )}
-      {states.map((i) => (
-        <g class={stateClass(i)}>
-          {profile[i].map((h, k) => h > 0 && <rect class="target" x={BAR_X[k]} y={112 - h} width="32" height={h} />)}
-        </g>
-      ))}
-    </>
-  )
-}
-{
-  name === 'local-route' && (
-    <>
-      <rect class="membrane" x="-2" y="52" width="244" height="18" />
-      <rect class="vessel" x="-2" y="118" width="244" height="34" />
-      <path class="drug" transform={at(70, 26)} d={capsule} />
-      <path class="drug" transform={at(108, 14)} d={capsule} />
-      <path class="drug" transform={at(146, 26)} d={capsule} />
-      <path class="arrow" d="M120 44v38m-6 -8l6 8l6 -8" />
-      <path class="drug" transform={at(84, 88)} d={capsule} />
-      <path class="drug" transform={at(132, 92)} d={capsule} />
-      <g class="s-on">
-        <path class="arrow" d="M186 84v44m-6 -8l6 8l6 -8" />
-        <path class="drug" transform={at(196, 128)} d={capsule} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'milk' && (
-    <>
-      <rect class="vessel" x="-2" y="-2" width="244" height="40" />
-      <rect class="membrane" x="-2" y="70" width="244" height="18" />
-      <path class="drug" transform={at(60, 12)} d={capsule} />
-      <path class="drug" transform={at(108, 8)} d={capsule} />
-      <path class="drug" transform={at(156, 14)} d={capsule} />
-      <g class="s-on">
-        <path class="arrow" d="M120 46v62m-6 -8l6 8l6 -8" />
-        <path class="drug" transform={at(107, 118)} d={capsule} />
-      </g>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
     </>
   )
 }

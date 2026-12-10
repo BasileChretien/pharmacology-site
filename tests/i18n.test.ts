@@ -11,7 +11,7 @@ const root = process.cwd();
 const read = (...parts: string[]): string => readFileSync(join(root, ...parts), 'utf8');
 
 const COMPONENTS = ['DoseCalc', 'SceneVigilance', 'ScenePrescribing', 'SceneDispensing', 'SceneAdministration', 'SceneCourse', 'Variability', 'CreatinineClearance', 'SceneVariability', 'Bioavailability', 'FirstPass', 'SceneAbsorption', 'Clearance', 'Decline', 'HalfLife', 'Interaction', 'SceneAutonomic', 'DiagramControls', 'DiagramFormula', 'EffectCurve', 'Explorer', 'Partition', 'Scene', 'TimeCourse'];
-const MODULES = ['dose-calc', 'diagram', 'diagram-dom', 'plot', 'pd', 'pk-oral', 'effect-curve', 'time-course', 'partition', 'decline', 'clearance', 'half-life', 'interaction', 'first-pass', 'bioavailability', 'variability', 'creatinine'];
+const MODULES = ['scene-shapes', 'dose-calc', 'diagram', 'diagram-dom', 'plot', 'pd', 'pk-oral', 'effect-curve', 'time-course', 'partition', 'decline', 'clearance', 'half-life', 'interaction', 'first-pass', 'bioavailability', 'variability', 'creatinine'];
 
 function withoutComments(source: string): string {
   return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/<!--[\s\S]*?-->/g, '');
@@ -88,5 +88,8 @@ describe('diagram stylesheet', () => {
 
   it('uses the tokens of the site, not colours of its own', () => {
     expect(withoutComments(css)).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(/i);
+    for (const file of readdirSync(join(root, 'src', 'styles')).filter((f) => f.startsWith('scene-'))) {
+      expect(withoutComments(read('src', 'styles', file)), file).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(/i);
+    }
   });
 });

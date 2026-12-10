@@ -1,0 +1,408 @@
+/* Styles of the pictograms of ScenePrescribing.astro: classes this file alone uses.
+ * Colours come from the tokens of global.css, never from a value written here.
+ * What is written on paper uses --m-encre, which stays dark on every theme, as paper stays light. */
+
+/* Paper: a prescription, a form. */
+.scene .rx-paper {
+  fill: var(--o-paper);
+  stroke: var(--o-paper-line);
+  stroke-width: 1.5;
+}
+
+.scene .rx-paper-shadow {
+  fill: var(--m-ombre);
+}
+
+.scene .rx-fold {
+  fill: var(--o-tablet-side);
+  stroke: var(--o-paper-line);
+  stroke-width: 1.2;
+}
+
+.scene .rx-line,
+.scene .rx-ink,
+.scene .rx-sign,
+.scene .rx-added,
+.scene .rx-detail,
+.scene .rx-watermark,
+.scene .rx-preprint-line,
+.scene .rx-link,
+.scene .rx-shelf,
+.scene .rx-floor {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.scene .rx-line {
+  stroke: var(--o-paper-line);
+  stroke-width: 2;
+}
+
+.scene .rx-faded {
+  opacity: 0.4;
+}
+
+.scene .rx-ink {
+  stroke: var(--m-encre);
+  stroke-width: 2.4;
+}
+
+.scene .rx-sign {
+  stroke: var(--m-encre);
+  stroke-width: 1.7;
+}
+
+.scene .rx-added {
+  stroke: var(--bad);
+  stroke-width: 3;
+}
+
+/* A stroke of highlighter under a mention. */
+.scene .rx-hi {
+  fill: var(--m-soleil);
+  stroke: var(--m-encre);
+  stroke-width: 1;
+}
+
+/* Not there, or not always: in dashes. On the background, then on paper. */
+.scene .rx-ghost,
+.scene .rx-dash {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 4 4.5;
+  stroke-linecap: round;
+}
+
+.scene .rx-dash {
+  stroke: var(--m-encre);
+  stroke-width: 1.8;
+}
+
+.scene .rx-watermark {
+  stroke: var(--o-paper-line);
+  stroke-width: 1.4;
+  opacity: 0.5;
+}
+
+.scene .rx-preprint {
+  fill: var(--m-ciel);
+  stroke: var(--m-encre);
+  stroke-width: 1.2;
+}
+
+.scene .rx-preprint-line {
+  stroke: var(--m-encre);
+  stroke-width: 2;
+}
+
+.scene .rx-qr {
+  fill: var(--m-encre);
+}
+
+.scene .rx-qr-frame {
+  fill: var(--o-paper);
+  stroke: var(--m-encre);
+  stroke-width: 1.6;
+}
+
+/* People. */
+.scene .rx-skin {
+  fill: var(--o-skin);
+  stroke: var(--m-trait);
+  stroke-width: 1.5;
+}
+
+.scene .rx-hair {
+  fill: var(--o-kidney);
+  stroke: var(--m-trait);
+  stroke-width: 1.2;
+}
+
+.scene .rx-coat {
+  fill: var(--o-paper);
+  stroke: var(--o-paper-line);
+  stroke-width: 1.6;
+}
+
+.scene .rx-shirt,
+.scene .rx-shirt-b,
+.scene .rx-shirt-c {
+  stroke: var(--m-trait);
+  stroke-width: 1.5;
+}
+
+.scene .rx-shirt {
+  fill: var(--m-ciel);
+}
+
+.scene .rx-shirt-b {
+  fill: var(--m-menthe-fonce);
+}
+
+.scene .rx-shirt-c {
+  fill: var(--m-soleil);
+}
+
+.scene .rx-detail {
+  stroke: var(--m-encre);
+  stroke-width: 1.2;
+  opacity: 0.6;
+}
+
+.scene .rx-steth {
+  fill: none;
+  stroke: var(--m-encre);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.scene .rx-steth-end {
+  fill: var(--o-metal);
+  stroke: var(--m-encre);
+  stroke-width: 1.2;
+}
+
+.scene .rx-star {
+  fill: var(--m-soleil);
+  stroke: var(--m-encre);
+  stroke-width: 1.1;
+}
+
+/* Buildings. */
+.scene .rx-wall {
+  fill: var(--o-bone);
+  stroke: var(--o-paper-line);
+  stroke-width: 1.6;
+}
+
+.scene .rx-trim {
+  fill: var(--o-metal);
+  stroke: var(--o-paper-line);
+  stroke-width: 1.4;
+}
+
+.scene .rx-roof {
+  fill: var(--o-tissue-deep);
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.6;
+}
+
+.scene .rx-awning {
+  fill: var(--m-menthe);
+  stroke: var(--m-encre);
+  stroke-width: 1.2;
+}
+
+.scene .rx-window {
+  fill: var(--o-fluid);
+  stroke: var(--o-paper-line);
+  stroke-width: 1.2;
+}
+
+.scene .rx-door {
+  fill: var(--o-metal);
+  stroke: var(--m-encre);
+  stroke-width: 1.2;
+}
+
+.scene .rx-plate {
+  fill: var(--info-soft);
+  stroke: var(--info);
+  stroke-width: 1.4;
+}
+
+.scene .rx-plate-cross {
+  fill: none;
+  stroke: var(--info);
+  stroke-width: 4;
+}
+
+.scene .rx-coin {
+  fill: var(--m-soleil);
+  stroke: var(--m-trait);
+  stroke-width: 1.6;
+}
+
+.scene .rx-coin-ring {
+  fill: none;
+  stroke: var(--m-encre);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.scene .rx-link {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+/* Medicines and objects. */
+.scene .rx-carton,
+.scene .rx-carton-top,
+.scene .rx-carton-side {
+  stroke: var(--o-paper-line);
+  stroke-width: 1.5;
+}
+
+.scene .rx-carton {
+  fill: var(--o-paper);
+}
+
+.scene .rx-carton-top {
+  fill: var(--o-bone);
+}
+
+.scene .rx-carton-side {
+  fill: var(--o-tablet-side);
+}
+
+.scene .rx-band {
+  fill: var(--m-menthe-fonce);
+}
+
+.scene .rx-band-b {
+  fill: var(--o-vein);
+}
+
+.scene .rx-band-c {
+  fill: var(--m-soleil);
+  stroke: var(--m-encre);
+  stroke-width: 0.8;
+}
+
+.scene .rx-tooth {
+  fill: var(--o-bone);
+  stroke: var(--o-paper-line);
+  stroke-width: 2;
+}
+
+.scene .rx-heart {
+  fill: var(--o-heart);
+  stroke: var(--o-blood-deep);
+  stroke-width: 1.8;
+}
+
+.scene .rx-heart-vein {
+  fill: var(--o-vein);
+  stroke: var(--o-vein-deep);
+  stroke-width: 1.6;
+}
+
+.scene .rx-glass {
+  fill: var(--o-glass);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.scene .rx-blood {
+  fill: var(--o-blood);
+}
+
+.scene .rx-cap {
+  fill: var(--o-vein);
+  stroke: var(--m-trait);
+  stroke-width: 1.4;
+}
+
+.scene .rx-board {
+  fill: var(--o-skin-deep);
+  stroke: var(--m-trait);
+  stroke-width: 1.6;
+}
+
+.scene .rx-metal {
+  fill: var(--o-metal);
+  stroke: var(--m-trait);
+  stroke-width: 1.6;
+}
+
+.scene .rx-recess {
+  fill: var(--surface-2);
+  stroke: var(--line-strong);
+  stroke-width: 1.4;
+}
+
+.scene .rx-counter {
+  fill: var(--o-skin-deep);
+  stroke: var(--m-trait);
+  stroke-width: 1.5;
+}
+
+.scene .rx-counter-top {
+  fill: var(--o-metal);
+  stroke: var(--m-trait);
+  stroke-width: 1.5;
+}
+
+.scene .rx-shelf,
+.scene .rx-floor {
+  stroke: var(--line-strong);
+  stroke-width: 2.5;
+}
+
+/* Durations: the leaves of a calendar. */
+.scene .rx-slot {
+  fill: var(--surface-2);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+}
+
+.scene .rx-slot-on {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+
+.scene .rx-tab {
+  fill: var(--accent);
+}
+
+.scene .rx-slot-on-b {
+  fill: var(--info-soft);
+  stroke: var(--info);
+  stroke-width: 1.8;
+}
+
+.scene .rx-tab-b {
+  fill: var(--info);
+}
+
+.scene .rx-band-zone {
+  fill: var(--accent-soft);
+  opacity: 0.7;
+}
+
+/* Allowed or not: a tick or a cross in a disc. */
+.scene .rx-ok-disc,
+.scene .rx-no-disc {
+  fill: var(--surface);
+  stroke-width: 2;
+}
+
+.scene .rx-ok-disc {
+  stroke: var(--accent);
+}
+
+.scene .rx-no-disc {
+  stroke: var(--bad);
+}
+
+.scene .rx-ok,
+.scene .rx-no {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.scene .rx-ok {
+  stroke: var(--accent);
+}
+
+.scene .rx-no {
+  stroke: var(--bad);
+}
+
+/* Narrow leaves (a day among twenty-eight) take a thinner edge. */
+.scene .rx-thin {
+  stroke-width: 1;
+}

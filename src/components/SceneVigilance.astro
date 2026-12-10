@@ -1,8 +1,12 @@
 ---
 // Pictograms for the lessons on adverse effects, pharmacovigilance and medication errors, drawn inside the <svg> of Scene.astro.
-// They hold no text. Shapes carry the meaning: capsule = medicine, spiky star = harmful
-// effect, head and shoulders = person, page with lines = reference document, square box =
-// item of a checklist, dashed line = what is only suspected, expected or missing.
+// They hold no text. They are drawn to be recognised: a person has a head, hair and
+// shoulders; a reference document is a sheet of paper with a folded corner; the skin is a
+// band with its hairs; a tooth has its crown and its roots in the gum; a medicine box has
+// three faces. Shapes still carry the meaning: two-coloured capsule = medicine, spiky star
+// with a core = harmful effect, tick box = item of a checklist, dashed line = what is only
+// suspected, expected or missing.
+// Every shape is a path built here, so the markup below holds one element.
 export const VIGILANCE_SCENES = [
   'suspect-link',
   'severe-serious',
@@ -40,405 +44,431 @@ export const VIGILANCE_SCENES = [
 ] as const;
 export type VigilanceSceneName = (typeof VIGILANCE_SCENES)[number];
 
+import { arrow, box, ellipse, pill, r, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
 interface Props {
   name: string;
 }
 
 const { name } = Astro.props;
-const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
-const star = 'M0 -22l7 13l14 -3l-9 12l9 12l-14 -3l-7 13l-7 -13l-14 3l9 -12l-9 -12l14 3z';
-const body = 'M-11 13v-5a11 11 0 0 1 22 0v5z';
-const tooth =
-  'M84 40q36 -20 72 0q10 24 -2 46l-8 40q-5 10 -9 -4l-6 -30q-11 -9 -22 0l-6 30q-4 14 -9 4l-8 -40q-12 -22 -2 -46z';
-const tick = 'l5 6l9 -11';
-const at = (x: number, y: number, scale = 1): string => `translate(${x} ${y})${scale === 1 ? '' : ` scale(${scale})`}`;
-/** A capsule centred on a point. */
-const pill = (x: number, y: number): string => at(x - 13, y - 7);
-const states = [0, 1] as const;
-const stateClass = (i: number): string => (i === 0 ? 's-off' : 's-on');
 const range = (count: number): number[] => Array.from({ length: count }, (_, i) => i);
-const r = (v: number): number => Math.round(v * 10) / 10;
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
 
-// A page: where it starts, and the height of each of its lines.
+/** A capsule of any size: its corner is (x, y); it is 26 by 14 times its scale. */
+function capsule(x: number, y: number, k = 1): Shape[] {
+  if (k === 1) return pill(x, y);
+  const q = r(7 * k);
+  return [
+    shape('drug', `M${r(x + q)} ${y}h${r(12 * k)}a${q} ${q} 0 0 1 0 ${r(14 * k)}h${r(-12 * k)}a${q} ${q} 0 0 1 0 ${r(-14 * k)}z`),
+    shape('drug-half', `M${r(x + 13 * k)} ${y}h${r(6 * k)}a${q} ${q} 0 0 1 0 ${r(14 * k)}h${r(-6 * k)}z`),
+    shape('shine', `M${r(x + q)} ${r(y + 3.6 * k)}h${r(11 * k)}`),
+  ];
+}
+/** A capsule centred on a point. */
+const pillAt = (cx: number, cy: number, extra = ''): Shape[] => pill(cx - 13, cy - 7, extra);
+
+/** A harmful effect: a spiky star with a core. */
+const SPIKES = [
+  [0, -22],
+  [7, -9],
+  [21, -12],
+  [12, 0],
+  [21, 12],
+  [7, 9],
+  [0, 22],
+  [-7, 9],
+  [-21, 12],
+  [-12, 0],
+  [-21, -12],
+  [-7, -9],
+];
+const star = (cx: number, cy: number, s = 1): Shape[] => [
+  shape('toxic', `M${SPIKES.map(([x, y]) => `${r(cx + x! * s)} ${r(cy + y! * s)}`).join('L')}z`),
+  shape('vg-toxic-core', disc(cx, cy, r(4.5 * s))),
+];
+
+const bustPath = (cx: number, cy: number, s: number): string =>
+  `M${r(cx - 10 * s)} ${r(cy + 11 * s)}v${r(-3 * s)}q0 ${r(-8 * s)} ${r(10 * s)} ${r(-8 * s)}q${r(10 * s)} 0 ${r(10 * s)} ${r(8 * s)}v${r(3 * s)}z`;
+const headPath = (cx: number, cy: number, s: number): string => disc(cx, r(cy - 6 * s), r(5.5 * s));
+const hairPath = (cx: number, cy: number, s: number): string =>
+  `M${r(cx - 5.5 * s)} ${r(cy - 6.5 * s)}a${r(5.5 * s)} ${r(5.5 * s)} 0 0 1 ${r(11 * s)} 0q${r(-5.5 * s)} ${r(-3.5 * s)} ${r(-11 * s)} 0z`;
+/** A person: shoulders, head and hair, around a centre. */
+const person = (cx: number, cy: number, s = 1): Shape[] => [
+  shape('bust', bustPath(cx, cy, s)),
+  shape('head', headPath(cx, cy, s)),
+  shape('vg-hair', hairPath(cx, cy, s)),
+];
+/** The outline of a person who is missing from a record. */
+const ghost = (cx: number, cy: number, s = 1): Shape => shape('ghost', bustPath(cx, cy, s) + headPath(cx, cy, s));
+/** Many small people drawn as two paths. */
+const crowd = (points: [number, number][], s: number): Shape[] => [
+  shape('crowd-bust', points.map(([x, y]) => bustPath(x, y, s)).join('')),
+  shape('crowd-head', points.map(([x, y]) => headPath(x, y, s)).join('')),
+];
+
+/** A sheet of paper with a folded corner, its shadow and its lines of text. */
+function sheet(x: number, y: number, w: number, h: number, lines: [number, number, number][] = []): Shape[] {
+  const outline = (ox: number, oy: number): string => `M${ox} ${oy}h${w - 14}l14 14v${h - 14}h${-w}z`;
+  return [
+    shape('paper-shade', outline(x + 3, y + 3)),
+    shape('vg-paper', outline(x, y)),
+    shape('vg-paper-fold', `M${x + w - 14} ${y}v14h14z`),
+    ...lines.map(([lx, ly, length]) => shape('vg-paper-line', `M${lx} ${ly}h${length}`)),
+  ];
+}
+const TICK = 'l5 6l9 -11';
+
+// A page of a reference document: where it starts, and the height of each of its lines.
 const PAGE_LINES = [42, 60, 78, 96, 114];
-const PAGE_X: Record<string, number> = { 'in-document': 24, 'doc-change': 74, 'black-triangle': 74 };
-const pageX = PAGE_X[name];
+const page = (x: number, firstLine = 68): Shape[] =>
+  sheet(
+    x,
+    18,
+    92,
+    114,
+    PAGE_LINES.map((y) => [x + 12, y, y === 42 ? firstLine : 68]),
+  );
+/** A line of the page picked out with a highlighter. */
+const highlight = (x: number): Shape[] => [shape('highlight', `M${x + 12} 78h68`), shape('vg-ink-line', `M${x + 12} 78h68`)];
 
-// People as dots on a grid of 8 by 4: who has the harmful effect in each state.
-const GRID = range(32).map((k) => ({ x: 29 + (k % 8) * 26, y: 30 + Math.floor(k / 8) * 30 }));
+// People on a grid of 8 by 4: who has the harmful effect in each state.
+const GRID: [number, number][] = range(32).map((k) => [29 + (k % 8) * 26, 30 + Math.floor(k / 8) * 30]);
 const CASES = [1, 6, 11, 12, 18, 21, 27, 30];
-const AFFECTED: Record<string, [number[], number[]]> = {
-  frequency: [CASES, [19]],
-  'under-reporting': [CASES, [6, 12, 27]],
-};
-const affected = AFFECTED[name];
-/** What a dot of the grid shows in a state: a case, a case missing from the records, a person, or nothing. */
-function dotKind(state: number, k: number): 'case' | 'missing' | 'person' | 'none' {
-  if (affected?.[state]?.includes(k)) return 'case';
-  if (name !== 'under-reporting' || state === 0) return 'person';
-  return CASES.includes(k) ? 'missing' : 'none';
+/** A group of treated people: the cases are stars, the others are people. */
+function group(cases: number[], shown: number[], missing: number[] = []): Shape[] {
+  const people = shown.filter((k) => !cases.includes(k) && !missing.includes(k));
+  return [
+    ...crowd(
+      people.map((k) => GRID[k]!),
+      0.85,
+    ),
+    ...missing.map((k) => ghost(GRID[k]![0], GRID[k]![1], 0.85)),
+    ...cases.flatMap((k) => star(GRID[k]![0], GRID[k]![1], 0.5)),
+  ];
 }
 
-// A large population as small dots (16 by 8); the trial is the framed block of 12.
-const CROWD = range(128).map((k) => ({ c: k % 16, r: Math.floor(k / 16) }));
+// A large population as small people (16 by 8); the trial is the framed block of 12.
+const CROWD = range(128).map((k) => ({ c: k % 16, row: Math.floor(k / 16) }));
 const inTrial = (c: number, row: number): boolean => c >= 6 && c <= 9 && row >= 2 && row <= 4;
-const RARE = { c: 12, r: 6 };
+const RARE = { c: 12, row: 6 };
+const spot = (p: { c: number; row: number }): [number, number] => [15 + p.c * 14, 22 + p.row * 15];
 
-// Several medicines: where each sits, and every pair linked.
+// Several medicines of one prescription: where each sits, and every pair linked.
 const RING = range(6).map((k) => ({
   x: Math.round(120 + 58 * Math.cos((k * Math.PI) / 3)),
-  y: Math.round(75 + 52 * Math.sin((k * Math.PI) / 3)),
+  y: Math.round(75 + 50 * Math.sin((k * Math.PI) / 3)),
 }));
-const MANY: [number[], number[]] = [[3, 0], range(6)];
 const pairs = (list: number[]): [number, number][] => list.flatMap((a, i) => list.slice(i + 1).map((b) => [a, b] as [number, number]));
+const prescription = (list: number[]): Shape[] => [
+  ...pairs(list).map(([a, b]) => shape('vg-ink-line', `M${RING[a]!.x} ${RING[a]!.y}L${RING[b]!.x} ${RING[b]!.y}`)),
+  ...list.flatMap((k) => pillAt(RING[k]!.x, RING[k]!.y, 'on-paper')),
+];
 
-// One or two things on the left, a harmful effect of a given size on the right.
-interface Duo {
-  pills: number;
-  partner: boolean;
-  size: number;
+/** One or two medicines on the left, a harmful effect of a given size on the right. */
+const consequence = (size: number): Shape[] => [arrow(84, 75, 146, 75), ...star(192, 75, size)];
+// The antidote: a small glass vial with its cap and its liquid.
+const VIAL: Shape[] = [
+  shape('vg-fluid', box(33, 106, 22, 22, 3)),
+  shape('vg-glass', box(31, 90, 26, 40, 5)),
+  shape('vg-glass', box(38, 82, 12, 8)),
+  shape('vg-metal', box(35, 75, 18, 8, 2)),
+  shape('shine', 'M36 96v26'),
+];
+
+// A clipboard with tick boxes in a row. "checklist-four": the last box is ticked in the
+// second state only. "vig-right-n": box n stands out, and is ticked in the second state.
+function checklist(count: number, marked: number): Picture {
+  const boxX = (k: number): number => 120 + (k - (count - 1) / 2) * 42 - 15;
+  const last = marked >= 0 ? marked : count - 1;
+  return {
+    base: [
+      shape('board', box(6, 26, 228, 112, 8)),
+      shape('vg-paper', box(13, 36, 214, 95, 3)),
+      shape('vg-metal', box(96, 17, 48, 20, 5)),
+      shape('vg-paper-line', range(count).map((k) => `M${boxX(k) + 2} 112h26`).join('')),
+      ...range(count).map((k) => shape(k === marked ? 'check-on' : 'check', box(boxX(k), 64, 30, 30, 4))),
+      ...(marked >= 0 ? [shape('pointer', `M${boxX(marked) + 15} 50l-7 -9h14z`)] : []),
+      ...range(marked >= 0 ? 0 : last).map((k) => shape('tick', `M${boxX(k) + 6} 79${TICK}`)),
+    ],
+    off: [],
+    on: [shape('tick', `M${boxX(last) + 6} 79${TICK}`)],
+  };
 }
-const DUO: Record<string, [Duo, Duo]> = {
-  combine: [
-    { pills: 1, partner: false, size: 0.5 },
-    { pills: 2, partner: false, size: 1 },
-  ],
-  antidote: [
-    { pills: 1, partner: false, size: 1 },
-    { pills: 1, partner: true, size: 0.45 },
-  ],
-};
-const duo = DUO[name];
-
-// Boxes in a row. "checklist-four": the last box is ticked in the second state only.
-// "vig-right-n": box n stands out, and is ticked in the second state.
-const rightIndex = name.startsWith('vig-right-') ? Number(name.slice(10)) - 1 : -1;
-const boxCount = name === 'checklist-four' ? 4 : rightIndex >= 0 ? 5 : 0;
-const lastTicked = rightIndex >= 0 ? rightIndex : boxCount - 1;
-const boxX = (k: number): number => 120 + (k - (boxCount - 1) / 2) * 42 - 15;
 
 // Two bars against their usual height (dashed): the dose given, then the amount in the blood.
-const BARS: Record<string, [[number, number], [number, number]]> = {
-  'overdose-dose': [[50, 50], [92, 92]],
-  'overdose-exposure': [[50, 50], [50, 92]],
-};
-const bars = BARS[name];
 const BAR_X = [66, 138];
+function bars(off: [number, number], on: [number, number]): Picture {
+  const level = (heights: [number, number]): Shape[] => BAR_X.map((x, k) => shape('target', box(x, 112 - heights[k]!, 36, heights[k]!)));
+  return {
+    base: [
+      shape('arrow', 'M40 112H200'),
+      ...pillAt(84, 130),
+      shape('vessel', box(138, 122, 36, 16, 8)),
+      ...redCell(150, 130),
+      ...redCell(163, 130),
+    ],
+    off: [...level(off), ...BAR_X.map((x) => shape('filter', box(x, 62, 36, 50)))],
+    on: [...level(on), ...BAR_X.map((x) => shape('filter', box(x, 62, 36, 50)))],
+  };
+}
 
 // Share of a whole, as the filled part of a frame: 24 of 87, then 39 of 89.
-const SHARES: [number, number] = [24 / 87, 39 / 89];
+const share = (part: number, whole: number): Shape[] => [
+  shape('target', box(30, 52, r((180 * part) / whole), 46)),
+  ...pillAt(30 + r((90 * part) / whole), 75),
+];
+
+// The mast cell: its membrane, its nucleus and, on its surface, three antibodies.
+const MAST: Shape[] = [
+  shape('mast', disc(120, 106, 36)),
+  shape('cell-nucleus', ellipse(120, 114, 11, 8)),
+  shape('antibody', [94, 120, 146].map((x) => `M${x} ${x === 120 ? 68 : 74}v-12l-8 -10m8 10l8 -10`).join('')),
+];
+const GRANULES: [number, number][] = [
+  [101, 94],
+  [119, 88],
+  [138, 95],
+  [97, 113],
+  [143, 113],
+  [106, 130],
+  [133, 130],
+];
+const RELEASED: [number, number][] = [
+  [40, 66],
+  [34, 102],
+  [52, 132],
+  [200, 66],
+  [206, 102],
+  [188, 132],
+];
+
+// The skin seen in section: its surface, its hairs and the wavy line under the epidermis.
+const SKIN: Shape[] = [
+  shape('vg-skin', 'M-2 92H242V152H-2z'),
+  shape('skin-line', 'M-2 110q10 -7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0'),
+  shape('hair-line', 'M18 92l5 -20M90 92l5 -20M158 92l5 -20M222 92l5 -20'),
+];
+const WHEALS = ['M34 93q24 -40 48 0z', 'M98 93q27 -50 54 0z', 'M166 93q21 -34 42 0z'];
+
+// A tooth with two roots, set in the gum.
+const TOOTH =
+  'M82 60C78 32 96 22 110 28C116 31 124 31 130 28C144 22 162 32 158 60C157 74 152 82 150 94L144 128C142 138 136 138 134 126L129 100C127 92 113 92 111 100L106 126C104 138 98 138 96 128L90 94C88 82 83 74 82 60Z';
+const GUM = 'M-2 152V96Q40 84 82 86Q120 98 158 86Q200 84 242 96V152z';
+
+// A medicine box seen from the front and slightly from above.
+const pack = (x: number): Shape[] => [
+  shape('pack-side', `M${x + 72} 54l10 -10v52l-10 10z`),
+  shape('pack-top', `M${x} 54l10 -10h72l-10 10z`),
+  shape('pack', box(x, 54, 72, 52)),
+  shape('vg-paper-line', `M${x + 8} 88h40M${x + 8} 97h26`),
+];
+const band = (x: number): Shape => shape('pack-band', box(x, 62, 72, 14));
+
+// The centre that receives the report: a building with its door and its windows.
+const BUILDING: Shape[] = [
+  shape('building', box(172, 72, 56, 46)),
+  shape('vg-roof', box(167, 63, 66, 10, 2)),
+  shape('window', box(179, 81, 11, 10) + box(210, 81, 11, 10)),
+  shape('door', box(194, 96, 12, 22)),
+  shape('arrow', 'M162 118H238'),
+];
+// The portal: a screen on its stand, with a form on it.
+const SCREEN: Shape[] = [
+  shape('vg-metal', box(112, 56, 16, 8) + box(104, 63, 32, 5, 2)),
+  shape('vg-metal', box(90, 14, 60, 42, 5)),
+  shape('vg-screen', box(95, 19, 50, 32, 2)),
+  shape('vg-paper-line', 'M101 28h38M101 36h26M101 44h32'),
+];
+
+const PICTURES: Record<string, () => Picture> = {
+  'suspect-link': () => ({
+    base: [...capsule(22, 65, 1.4), ...person(198, 84, 2.8), ...star(148, 75, 0.8)],
+    off: [],
+    on: [shape('filter', 'M68 75H112'), shape('arrow', 'M110 67l10 8l-10 8')],
+  }),
+  'severe-serious': () => ({
+    base: [
+      shape('gauge', box(44, 24, 36, 102, 6)),
+      shape('vg-paper-line', 'M30 126h8M30 100.5h8M30 75h8M30 49.5h8M30 24h8'),
+      ...sheet(132, 8, 92, 134),
+      shape('vg-paper-line', range(5).map((k) => `M176 ${30 + k * 23}h34`).join('')),
+      ...range(5).map((k) => shape('check', box(146, 21 + k * 23, 18, 18, 3))),
+    ],
+    off: [shape('target', box(44, 38, 36, 88, 6))],
+    on: [shape('target', box(44, 98, 36, 28, 6)), shape('tick', `M148 ${21 + 3 * 23 + 9}${TICK}`)],
+  }),
+  'in-document': () => ({
+    base: [...page(24), ...star(186, 75, 0.9)],
+    off: [...highlight(24), shape('arrow', 'M160 76H126m8 -7l-8 7l8 7')],
+    on: [shape('filter', disc(186, 75, 32))],
+  }),
+  'doc-change': () => ({
+    base: page(74),
+    off: [],
+    on: [
+      ...highlight(74),
+      shape('pencil', 'M172 76L205.9 42.1L198.9 35.1L165 69z'),
+      shape('pencil-tip', 'M160 81L172 76L165 69z'),
+    ],
+  }),
+  'black-triangle': () => ({
+    base: page(74, 40),
+    off: [],
+    on: [shape('triangle', 'M128 36h22l-11 19z')],
+  }),
+  frequency: () => ({
+    base: [],
+    off: group(CASES, range(32)),
+    on: group([19], range(32)),
+  }),
+  'under-reporting': () => ({
+    base: [],
+    off: group(CASES, range(32)),
+    on: group(
+      [6, 12, 27],
+      CASES,
+      CASES.filter((k) => ![6, 12, 27].includes(k)),
+    ),
+  }),
+  'rare-in-crowd': () => ({
+    base: [
+      ...crowd(
+        CROWD.filter((p) => inTrial(p.c, p.row)).map(spot),
+        0.42,
+      ),
+      shape('filter', box(90, 43, 60, 46)),
+    ],
+    off: [],
+    on: [
+      ...crowd(
+        CROWD.filter((p) => !inTrial(p.c, p.row) && !(p.c === RARE.c && p.row === RARE.row)).map(spot),
+        0.42,
+      ),
+      ...star(spot(RARE)[0], spot(RARE)[1], 0.42),
+    ],
+  }),
+  'cumulative-dose': () => ({
+    base: [shape('filter', 'M40 78H200'), ...range(3).flatMap((k) => pillAt(110, 130 - k * 20))],
+    off: [],
+    on: [...range(3).flatMap((k) => pillAt(110, 66 - k * 20)), ...star(176, 40, 0.7)],
+  }),
+  polypharmacy: () => ({
+    base: sheet(28, 5, 184, 138),
+    off: prescription([3, 0]),
+    on: prescription(range(6)),
+  }),
+  combine: () => ({
+    base: [],
+    off: [...capsule(26, 65, 1.4), ...consequence(0.5)],
+    on: [...capsule(26, 42, 1.4), ...capsule(26, 88, 1.4), ...consequence(1)],
+  }),
+  antidote: () => ({
+    base: [],
+    off: [...capsule(26, 65, 1.4), ...consequence(1)],
+    on: [...capsule(26, 34, 1.4), ...VIAL, ...consequence(0.45)],
+  }),
+  allergy: () => ({
+    base: MAST,
+    off: GRANULES.map(([x, y]) => shape('ion', disc(x, y, 4.5))),
+    on: [
+      ...pillAt(104, 43),
+      ...pillAt(136, 44),
+      ...RELEASED.map(([x, y], i) => shape(['ion pop', 'ion pop pop-2', 'ion pop pop-3'][i % 3], disc(x, y, 5))),
+      shape('arrow', 'M80 94H60m7 -6l-7 6l7 6M160 94h20m-7 -6l7 6l-7 6'),
+    ],
+  }),
+  wheals: () => ({
+    base: SKIN,
+    off: [shape('skin-top', 'M-2 92H242')],
+    on: [...WHEALS.map((d) => shape('wheal', d)), shape('skin-top', 'M-2 92H34M82 92H98M152 92H166M208 92H242')],
+  }),
+  barred: () => ({
+    base: capsule(89, 58, 2.4),
+    off: [],
+    on: [shape('forbid', 'M84 39l72 72M156 39l-72 72')],
+  }),
+  'cross-reaction': () => ({
+    base: [shape('antibody', 'M120 138V96L92 62M120 96l28 -34'), ...pillAt(86, 50)],
+    off: [...pillAt(196, 30), shape('ion', disc(212, 30, 5))],
+    on: [...pillAt(154, 50), shape('ion', disc(170, 50, 5)), ...star(200, 112, 0.6)],
+  }),
+  'tooth-stain': () => ({
+    base: [shape('gum', GUM)],
+    off: [shape('tooth', TOOTH), shape('shine', 'M92 50Q94 38 104 34')],
+    on: [shape('tooth-stained', TOOTH), shape('stain', 'M90 44h60M86 57h68M88 70h64')],
+  }),
+  'one-many': () => ({
+    base: [],
+    off: person(120, 72, 3.4),
+    on: range(15).flatMap((k) => person(40 + (k % 5) * 40, 32 + Math.floor(k / 5) * 44, 1.3)),
+  }),
+  'checklist-four': () => checklist(4, -1),
+  'vig-right-1': () => checklist(5, 0),
+  'vig-right-2': () => checklist(5, 1),
+  'vig-right-3': () => checklist(5, 2),
+  'vig-right-4': () => checklist(5, 3),
+  'vig-right-5': () => checklist(5, 4),
+  dechallenge: () => ({
+    base: [arrow(18, 124, 222, 124), ...[36, 66, 96].flatMap((x) => pillAt(x, 104)), shape('filter', 'M124 20V124')],
+    off: star(84, 52, 0.8),
+    on: [shape('filter', disc(178, 52, 20))],
+  }),
+  'other-cause': () => ({
+    base: [...capsule(22, 30, 1.4), ...star(192, 75, 0.9)],
+    off: [shape('substrate', box(28, 98, 24, 24, 3)), shape('filter', 'M70 46L156 68M62 108L156 84')],
+    on: [shape('filter', box(28, 98, 24, 24, 3)), shape('arrow', 'M70 46L156 68m-11 -10l11 10l-14 4')],
+  }),
+  portal: () => ({
+    base: [...person(34, 98, 1.8), ...BUILDING],
+    off: [arrow(64, 104, 156, 104)],
+    on: [...SCREEN, shape('arrow', 'M46 62L80 44m-11 -1l11 1l-6 10'), shape('arrow', 'M158 40L186 54m-6 -10l6 10l-11 0')],
+  }),
+  intercepted: () => ({
+    base: person(204, 76, 2),
+    off: [arrow(22, 75, 124, 75), ...capsule(134, 65, 1.4)],
+    on: [...capsule(22, 65, 1.4), arrow(68, 75, 104, 75), shape('barrier', box(114, 28, 12, 96, 5)), shape('shine', 'M117.5 34v84')],
+  }),
+  lookalike: () => ({
+    base: [...pack(26), band(26), ...pack(132)],
+    off: [shape('pack-dot', disc(168, 71, 11))],
+    on: [band(132)],
+  }),
+  'vig-margin': () => ({
+    base: [shape('arrow', 'M24 118H216')],
+    off: [
+      shape('target', 'M24 30H216V118H24z'),
+      shape('filter', 'M24 30H216'),
+      shape('ion', disc(96, 104, 7)),
+      shape('arrow', 'M124 104V66m-7 9l7 -9l7 9'),
+      shape('ion', disc(124, 56, 7)),
+    ],
+    on: [
+      shape('target', 'M24 88H216V118H24z'),
+      shape('filter', 'M24 88H216'),
+      shape('ion', disc(96, 104, 7)),
+      shape('arrow', 'M124 104V66m-7 9l7 -9l7 9'),
+      shape('ion', disc(124, 56, 7)),
+      ...star(170, 54, 0.6),
+    ],
+  }),
+  'overdose-dose': () => bars([50, 50], [92, 92]),
+  'overdose-exposure': () => bars([50, 50], [50, 92]),
+  'share-eneis': () => ({
+    base: [shape('frame', box(30, 52, 180, 46))],
+    off: share(24, 87),
+    on: share(39, 89),
+  }),
+};
+
+const picture = PICTURES[name]?.();
 ---
 
 {
-  name === 'suspect-link' && (
+  picture && (
     <>
-      <path class="drug" transform={at(22, 65, 1.4)} d={capsule} />
-      <path class="toxic" transform={at(196, 75)} d={star} />
-      <g class="s-on">
-        <path class="filter" d="M72 75H152" />
-        <path class="arrow" d="M150 67l10 8l-10 8" />
-      </g>
-    </>
-  )
-}
-{
-  name === 'severe-serious' && (
-    <>
-      <rect class="filter" x="44" y="24" width="36" height="102" />
-      <rect class="target s-off" x="44" y="38" width="36" height="88" />
-      <rect class="target s-on" x="44" y="98" width="36" height="28" />
-      {range(5).map((k) => <rect class="membrane" x="150" y={20 + k * 23} width="18" height="18" />)}
-      <path class="arrow s-on" d={`M152 ${20 + 3 * 23 + 9}${tick}`} />
-    </>
-  )
-}
-{
-  pageX !== undefined && (
-    <>
-      <rect class="membrane" x={pageX} y="18" width="92" height="114" rx="4" />
-      {PAGE_LINES.map((y) => <path class="arrow" d={`M${pageX + 12} ${y}h${name === 'black-triangle' && y === 42 ? 40 : 68}`} />)}
-    </>
-  )
-}
-{
-  name === 'in-document' && (
-    <>
-      <path class="toxic" transform={at(186, 75, 0.9)} d={star} />
-      <g class="s-off">
-        <path class="target-line" d="M36 78h68" />
-        <path class="arrow" d="M160 76H124m8 -7l-8 7l8 7" />
-      </g>
-      <circle class="filter s-on" cx="186" cy="75" r="32" />
-    </>
-  )
-}
-{name === 'doc-change' && <path class="target-line s-on" d="M86 78h68" />}
-{name === 'black-triangle' && <path class="dark s-on" d="M136 34h20l-10 17z" />}
-{
-  affected &&
-    states.map((i) => (
-      <g class={stateClass(i)}>
-        {GRID.map((p, k) => dotKind(i, k) === 'case' && <path class="toxic" transform={at(p.x, p.y, 0.5)} d={star} />)}
-        {GRID.map((p, k) => dotKind(i, k) === 'missing' && <circle class="filter" cx={p.x} cy={p.y} r="8" />)}
-        {GRID.map((p, k) => dotKind(i, k) === 'person' && <circle class="membrane" cx={p.x} cy={p.y} r="8" />)}
-      </g>
-    ))
-}
-{
-  name === 'rare-in-crowd' && (
-    <>
-      {CROWD.filter((p) => inTrial(p.c, p.r)).map((p) => <circle class="membrane" cx={15 + p.c * 14} cy={22 + p.r * 15} r="4.5" />)}
-      <rect class="filter" x="90" y="43" width="60" height="48" />
-      <g class="s-on">
-        {CROWD.filter((p) => !inTrial(p.c, p.r)).map((p) =>
-          p.c === RARE.c && p.r === RARE.r ? (
-            <path class="toxic" transform={at(15 + p.c * 14, 22 + p.r * 15, 0.42)} d={star} />
-          ) : (
-            <circle class="membrane" cx={15 + p.c * 14} cy={22 + p.r * 15} r="4.5" />
-          ),
-        )}
-      </g>
-    </>
-  )
-}
-{
-  name === 'cumulative-dose' && (
-    <>
-      <path class="filter" d="M40 78H200" />
-      {range(3).map((k) => <path class="drug" transform={pill(110, 130 - k * 20)} d={capsule} />)}
-      <g class="s-on">
-        {range(3).map((k) => <path class="drug" transform={pill(110, 66 - k * 20)} d={capsule} />)}
-        <path class="toxic" transform={at(176, 40, 0.7)} d={star} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'polypharmacy' &&
-    states.map((i) => (
-      <g class={stateClass(i)}>
-        {pairs(MANY[i]).map(([a, b]) => <path class="arrow" d={`M${RING[a]!.x} ${RING[a]!.y}L${RING[b]!.x} ${RING[b]!.y}`} />)}
-        {MANY[i].map((k) => <path class="drug" transform={pill(RING[k]!.x, RING[k]!.y)} d={capsule} />)}
-      </g>
-    ))
-}
-{
-  duo &&
-    states.map((i) => (
-      <g class={stateClass(i)}>
-        {range(duo[i].pills).map((k) => <path class="drug" transform={at(26, duo[i].pills === 1 ? 65 : 42 + k * 46, 1.4)} d={capsule} />)}
-        {duo[i].partner && <path class="protein" d="M44 98l16 16l-16 16l-16 -16z" />}
-        <path class="arrow" d="M84 75h62m-9 -8l9 8l-9 8" />
-        <path class="toxic" transform={at(192, 75, duo[i].size)} d={star} />
-      </g>
-    ))
-}
-{
-  name === 'allergy' && (
-    <>
-      <circle class="cell" cx="120" cy="104" r="36" />
-      {[94, 120, 146].map((x) => <path class="arrow" transform={at(x, x === 120 ? 66 : 72)} d="M0 0v-12l-8 -10M0 -12l8 -10" />)}
-      <g class="s-off">
-        {[[106, 96], [132, 94], [112, 116], [130, 114], [120, 104]].map(([x, y]) => <circle class="ion" cx={x} cy={y} r="5" />)}
-      </g>
-      <g class="s-on">
-        <path class="drug" transform={pill(107, 36)} d={capsule} />
-        <path class="drug" transform={pill(137, 38)} d={capsule} />
-        {[[40, 64], [34, 100], [52, 130], [200, 64], [206, 100], [188, 130]].map(([x, y]) => <circle class="ion pop" cx={x} cy={y} r="5" />)}
-        <path class="arrow" d="M80 92H60m7 -6l-7 6l7 6M160 92h20m-7 -6l7 6l-7 6" />
-      </g>
-    </>
-  )
-}
-{
-  name === 'wheals' && (
-    <>
-      <rect class="membrane" x="-2" y="92" width="244" height="60" />
-      <g class="s-on">
-        <path class="toxic" d="M36 92q22 -34 44 0z" />
-        <path class="toxic" d="M98 92q26 -44 52 0z" />
-        <path class="toxic" d="M166 92q20 -30 40 0z" />
-      </g>
-    </>
-  )
-}
-{
-  name === 'barred' && (
-    <>
-      <path class="drug" transform={at(89, 58, 2.4)} d={capsule} />
-      <path class="target-line s-on" d="M84 39l72 72M156 39l-72 72" />
-    </>
-  )
-}
-{
-  name === 'cross-reaction' && (
-    <>
-      <path class="arrow" d="M120 138V96L92 62M120 96l28 -34" />
-      <path class="drug" transform={pill(86, 50)} d={capsule} />
-      <g class="s-off">
-        <path class="drug" transform={pill(196, 30)} d={capsule} />
-        <circle class="ion" cx="212" cy="30" r="5" />
-      </g>
-      <g class="s-on">
-        <path class="drug" transform={pill(154, 50)} d={capsule} />
-        <circle class="ion" cx="170" cy="50" r="5" />
-        <path class="toxic" transform={at(200, 112, 0.6)} d={star} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'tooth-stain' && (
-    <>
-      <path class="membrane s-off" d={tooth} />
-      <g class="s-on">
-        <path class="ion" d={tooth} />
-        <path class="arrow" d="M88 50h64M86 62h68M88 74h64" />
-      </g>
-    </>
-  )
-}
-{
-  name === 'one-many' && (
-    <>
-      <g class="s-off" transform={at(120, 78, 2.4)}>
-        <circle class="target" cx="0" cy="-8" r="7" />
-        <path class="target" d={body} />
-      </g>
-      <g class="s-on">
-        {range(15).map((k) => (
-          <g transform={at(40 + (k % 5) * 40, 36 + Math.floor(k / 5) * 42)}>
-            <circle class="target" cx="0" cy="-8" r="7" />
-            <path class="target" d={body} />
-          </g>
-        ))}
-      </g>
-    </>
-  )
-}
-{
-  boxCount > 0 && (
-    <>
-      {range(boxCount).map((k) => (
-        <>
-          <rect class={k === rightIndex ? 'target' : 'membrane'} x={boxX(k)} y="60" width="30" height="30" rx="3" />
-          {rightIndex < 0 && k < lastTicked && <path class="arrow" d={`M${boxX(k) + 6} 75${tick}`} />}
-        </>
-      ))}
-      <path class="arrow s-on" d={`M${boxX(lastTicked) + 6} 75${tick}`} />
-    </>
-  )
-}
-{
-  name === 'dechallenge' && (
-    <>
-      <path class="arrow" d="M18 124H222m-9 -7l9 7l-9 7" />
-      {[36, 66, 96].map((x) => <path class="drug" transform={pill(x, 104)} d={capsule} />)}
-      <path class="filter" d="M124 20V124" />
-      <path class="toxic s-off" transform={at(84, 52, 0.8)} d={star} />
-      <circle class="filter s-on" cx="178" cy="52" r="20" />
-    </>
-  )
-}
-{
-  name === 'other-cause' && (
-    <>
-      <path class="drug" transform={at(22, 30, 1.4)} d={capsule} />
-      <path class="toxic" transform={at(192, 75, 0.9)} d={star} />
-      <g class="s-off">
-        <rect class="substrate" x="28" y="98" width="24" height="24" />
-        <path class="filter" d="M70 46L156 68M62 108L156 84" />
-      </g>
-      <g class="s-on">
-        <rect class="filter" x="28" y="98" width="24" height="24" />
-        <path class="arrow" d="M70 46L156 68m-11 -10l11 10l-14 4" />
-      </g>
-    </>
-  )
-}
-{
-  name === 'portal' && (
-    <>
-      <g transform={at(34, 92, 1.3)}>
-        <circle class="target" cx="0" cy="-8" r="7" />
-        <path class="target" d={body} />
-      </g>
-      <path class="protein" d="M178 116V78l26 -18l26 18v38z" />
-      <path class="arrow" d="M198 116V96h12v20" />
-      <path class="arrow s-off" d="M62 98H166m-9 -7l9 7l-9 7" />
-      <g class="s-on">
-        <rect class="membrane" x="92" y="20" width="56" height="38" rx="4" />
-        <path class="arrow" d="M110 66h20M100 32h40M100 44h26" />
-        <path class="arrow" d="M48 62L84 44m-11 -1l11 1l-6 10" />
-        <path class="arrow" d="M156 44L186 62m-6 -10l6 10l-11 0" />
-      </g>
-    </>
-  )
-}
-{
-  name === 'intercepted' && (
-    <>
-      <g transform={at(204, 80, 1.3)}>
-        <circle class="target" cx="0" cy="-8" r="7" />
-        <path class="target" d={body} />
-      </g>
-      <g class="s-off">
-        <path class="arrow" d="M22 75H128m-9 -7l9 7l-9 7" />
-        <path class="drug" transform={at(138, 65, 1.4)} d={capsule} />
-      </g>
-      <g class="s-on">
-        <path class="drug" transform={at(22, 65, 1.4)} d={capsule} />
-        <path class="arrow" d="M68 75h36m-9 -7l9 7l-9 7" />
-        <path class="target-line" d="M120 34V116" />
-      </g>
-    </>
-  )
-}
-{
-  name === 'lookalike' && (
-    <>
-      <rect class="membrane" x="34" y="48" width="72" height="54" rx="4" />
-      <rect class="membrane" x="134" y="48" width="72" height="54" rx="4" />
-      <rect class="target" x="34" y="62" width="72" height="14" />
-      <circle class="ion s-off" cx="170" cy="75" r="14" />
-      <rect class="target s-on" x="134" y="62" width="72" height="14" />
-    </>
-  )
-}
-{
-  name === 'vig-margin' && (
-    <>
-      <path class="arrow" d="M24 118H216" />
-      <rect class="target s-off" x="24" y="30" width="192" height="88" />
-      <path class="filter s-off" d="M24 30H216" />
-      <rect class="target s-on" x="24" y="88" width="192" height="30" />
-      <path class="filter s-on" d="M24 88H216" />
-      <circle class="ion" cx="96" cy="104" r="7" />
-      <path class="arrow" d="M124 104V66m-7 9l7 -9l7 9" />
-      <circle class="ion" cx="124" cy="56" r="7" />
-      <path class="toxic s-on" transform={at(170, 54, 0.6)} d={star} />
-    </>
-  )
-}
-{
-  bars && (
-    <>
-      <path class="arrow" d="M40 112H200" />
-      {BAR_X.map((x) => <rect class="filter" x={x} y="62" width="36" height="50" />)}
-      {states.map((i) => (
-        <g class={stateClass(i)}>{BAR_X.map((x, k) => <rect class="target" x={x} y={112 - bars[i][k]!} width="36" height={bars[i][k]} />)}</g>
-      ))}
-      <path class="drug" transform={pill(84, 130)} d={capsule} />
-      <rect class="vessel" x="138" y="122" width="36" height="16" rx="8" />
-    </>
-  )
-}
-{
-  name === 'share-eneis' && (
-    <>
-      <rect class="membrane" x="30" y="52" width="180" height="46" />
-      {states.map((i) => <rect class={`target ${stateClass(i)}`} x="30" y="52" width={r(180 * SHARES[i])} height="46" />)}
-      {states.map((i) => <path class={`drug ${stateClass(i)}`} transform={pill(30 + r(90 * SHARES[i]), 75)} d={capsule} />)}
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
     </>
   )
 }

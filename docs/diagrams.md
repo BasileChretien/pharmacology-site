@@ -68,6 +68,11 @@ A site in another language translates the lessons and `src/i18n/fr.ts`, nothing 
 - Numbers go through `numberFormatter(strings.locale)`: never `toFixed` into a text.
 - Pictograms hold no letters. Shapes carry the meaning: capsule for the drug, dot for an ion,
   square for a substrate, diamond for a protein.
+- Pictograms are drawn to be recognised, in the manner of a plain textbook plate: the digestive
+  wall is a row of cells over a capillary with red cells, the intestine a coiled tube, the liver
+  has its lobes. `SceneAbsorption.astro` is the model: every shape is a path built in the
+  frontmatter, and the colours of living tissue are the `--o-` tokens of `global.css`, with dark
+  values. The drawing is original, and its sizes stay arbitrary: the text beside it says so.
 - To add a language: copy `fr.ts`, translate it, and point `src/i18n/index.ts` at it. The type
   `Strings` makes the build fail on a missing entry.
 

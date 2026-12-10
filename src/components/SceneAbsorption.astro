@@ -1,137 +1,151 @@
 ---
 // Pictograms of absorption, drawn inside the <svg> of Scene.astro. They hold no text.
-// Shapes carry the meaning: capsule = active substance, capsule in a dashed ring = its ionised
-// form, large rounded box = the solid form that is swallowed, square = a competing molecule.
+// They are drawn to be recognised: the digestive wall is a row of tall cells with their
+// nuclei and their brush border, the blood is a capillary with red cells, the intestine is a
+// coiled tube and the liver has its two lobes and its gallbladder.
+// Two-coloured capsule = active substance; capsule in a dashed ring = its ionised form;
+// tablet = the solid form that is swallowed; square = another molecule.
+// Every shape is a path built here, so the markup below holds one element.
 export const ABSORPTION_SCENES = ['release-absorb', 'ph-acid', 'ph-base', 'uptake-competition', 'route-portal'] as const;
 export type AbsorptionSceneName = (typeof ABSORPTION_SCENES)[number];
+
+import { arrow, ellipse, metabolite, pill, redCell, shape, square, wall, type Picture, type Shape } from '../lib/scene-shapes';
 
 interface Props {
   name: string;
 }
 
 const { name } = Astro.props;
-const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
-const tag = 'M26 2h10v10h-10z';
-const at = (x: number, y: number): string => `translate(${x} ${y})`;
 
-/** A straight arrow from one point to another. */
-function arrowTo(x1: number, y1: number, x2: number, y2: number): string {
-  const length = Math.hypot(x2 - x1, y2 - y1);
-  const ux = (x2 - x1) / length;
-  const uy = (y2 - y1) / length;
-  const bx = x2 - 9 * ux;
-  const by = y2 - 9 * uy;
-  const r = (v: number): number => Math.round(v * 10) / 10;
-  return `M${x1} ${y1}L${x2} ${y2}M${r(bx - 6 * uy)} ${r(by + 6 * ux)}L${x2} ${y2}L${r(bx + 6 * uy)} ${r(by - 6 * ux)}`;
+// How many of the four molecules are in the non-ionised form, in the first state then in the second.
+const IONISATION: Record<string, [number, number]> = { 'ph-acid': [3, 1], 'ph-base': [1, 3] };
+const COLUMNS = [22, 78, 134, 190];
+
+/** Four molecules above the wall: the non-ionised ones cross it, the ionised ones are stopped. */
+function crossing(free: number): Shape[] {
+  return COLUMNS.flatMap((x, k) =>
+    k < free
+      ? [...pill(x, 16), arrow(x + 13, 38, x + 13, 106), ...pill(x, 114)]
+      : [shape('filter', ellipse(x + 13, 23, 20, 14)), ...pill(x, 16), shape('arrow', `M${x + 13} 42v12m-9 0h18`)],
+  );
 }
 
-// How many of the four molecules are in the non-ionised form, in the stomach then in the intestine.
-const IONISATION: Record<string, [number, number]> = { 'ph-acid': [3, 1], 'ph-base': [1, 3] };
-const ionisation = IONISATION[name];
-const COLUMNS = [22, 78, 134, 190];
-const states = [0, 1] as const;
-const stateClass = (i: number): string => (i === 0 ? 's-off' : 's-on');
+function ionisationPicture(counts: [number, number]): Picture {
+  return {
+    base: wall(64, 88, [
+      [8, 130],
+      [62, 108],
+      [118, 132],
+      [174, 108],
+      [232, 130],
+    ]),
+    off: crossing(counts[0]),
+    on: crossing(counts[1]),
+  };
+}
+
+// The transporter: two facing halves of a protein set in the wall, with a way through between them.
+const TRANSPORTER: Shape[] = [
+  shape('transporter', 'M108 53q-20 23 0 46q7 -9 7 -23q0 -14 -7 -23z'),
+  shape('transporter', 'M132 53q20 23 0 46q-7 -9 -7 -23q0 -14 7 -23z'),
+];
+
+// The intestine: one tube folded on itself, drawn as an edge, a body and a light streak.
+const COILS = 'M14 92h60a7.5 7.5 0 0 1 0 15h-52a7.5 7.5 0 0 0 0 15h52a7.5 7.5 0 0 1 0 15h-60';
+const COIL_SHINE = 'M16 88.6h57M24 103.6h49M24 118.6h49M16 133.6h57';
+const COIL_FOLDS = [30, 46, 62].map((x) => `M${x} 86v12M${x - 4} 101v12M${x} 116v12M${x - 4} 131v12`).join('');
+const LIVER = 'M100 56C99 40 116 31 138 31C158 31 176 37 177 49C178 58 168 62 156 66C142 71 132 84 116 86C104 87 101 72 100 56Z';
+const VEINS = 'M83 99C104 100 124 96 132 80M166 46C180 41 188 39 198 39';
+const BLOOD_CELLS: [number, number][] = [
+  [222, 10],
+  [220, 54],
+  [210, 92],
+  [226, 126],
+  [208, 142],
+];
+
+const PICTURES: Record<string, Picture> = {
+  'release-absorb': {
+    base: wall(72, 94, [
+      [18, 118],
+      [50, 136],
+      [88, 114],
+      [104, 138],
+      [226, 136],
+    ]),
+    off: [
+      shape('tablet-side', 'M24 30v9a34 13 0 0 0 68 0v-9z'),
+      shape('tablet', ellipse(58, 30, 34, 13)),
+      shape('tablet-line', 'M30 31q28 6 56 0'),
+      shape('tablet', ellipse(100, 20, 3.4, 2.6)),
+      shape('tablet', ellipse(103, 50, 2.8, 2.2)),
+      shape('tablet', ellipse(113, 57, 2.2, 1.8)),
+      arrow(106, 36, 136, 36),
+      ...pill(146, 10),
+      ...pill(184, 26),
+      ...pill(150, 46),
+    ],
+    on: [...pill(60, 30), arrow(120, 40, 120, 120), ...pill(140, 118), ...pill(186, 112)],
+  },
+  'uptake-competition': {
+    base: [
+      ...wall(64, 88, [
+        [14, 108],
+        [40, 132],
+        [206, 132],
+        [228, 110],
+      ]),
+      ...TRANSPORTER,
+    ],
+    off: [
+      ...pill(50, 22),
+      ...pill(107, 30, 'flow'),
+      shape('arrow', 'M156 52q18 23 0 46m12 -6l-12 6l-2 -13'),
+      ...pill(60, 112),
+      ...pill(107, 122),
+      ...pill(160, 114),
+    ],
+    on: [square(111, 67), square(170, 22), ...pill(30, 26), ...pill(72, 12), ...pill(107, 28), square(150, 112), ...pill(70, 116)],
+  },
+  'route-portal': {
+    base: [
+      shape('plasma', 'M196 -2H242V152H196z'),
+      shape('vessel-wall', 'M196 -2V152'),
+      ...BLOOD_CELLS.flatMap(([x, y]) => redCell(x, y)),
+      shape('vein-edge', VEINS),
+      shape('vein', VEINS),
+      shape('gut-edge', COILS),
+      shape('gut', COILS),
+      shape('gut-fold', COIL_FOLDS),
+      shape('gut-shine', COIL_SHINE),
+      shape('gall', 'M119 82q-7 9 0 15q7 -6 0 -15z'),
+      shape('liver', LIVER),
+      shape('liver-line', 'M143 32Q137 52 141 71'),
+      shape('shine', 'M109 47Q116 39 130 37'),
+    ],
+    off: [
+      ...pill(14, 93),
+      ...pill(46, 123),
+      arrow(82, 84, 99, 71),
+      ...pill(108, 42),
+      ...metabolite(114, 62),
+      arrow(176, 60, 198, 60),
+      ...pill(206, 70),
+    ],
+    on: [arrow(150, 8, 198, 22), ...pill(206, 30), ...pill(206, 66), ...pill(206, 102)],
+  },
+};
+
+const counts = IONISATION[name];
+const picture = counts ? ionisationPicture(counts) : PICTURES[name];
 ---
 
 {
-  name === 'release-absorb' && (
+  picture && (
     <>
-      <rect class="membrane" x="-2" y="84" width="244" height="18" />
-      <rect class="vessel" x="-2" y="102" width="244" height="50" />
-      <g class="s-off">
-        <rect class="cell" x="22" y="18" width="78" height="44" rx="20" />
-        <path class="filter" d="M61 18v44M40 40h42" />
-        <path class="arrow" d={arrowTo(108, 40, 136, 40)} />
-        <path class="drug" transform={at(146, 16)} d={capsule} />
-        <path class="drug" transform={at(180, 34)} d={capsule} />
-        <path class="drug" transform={at(150, 54)} d={capsule} />
-      </g>
-      <g class="s-on">
-        <path class="drug" transform={at(60, 40)} d={capsule} />
-        <path class="arrow" d={arrowTo(120, 50, 120, 116)} />
-        <path class="drug" transform={at(140, 120)} d={capsule} />
-        <path class="drug" transform={at(184, 112)} d={capsule} />
-      </g>
-    </>
-  )
-}
-{
-  ionisation && (
-    <>
-      <rect class="membrane" x="-2" y="64" width="244" height="22" />
-      <rect class="vessel" x="-2" y="86" width="244" height="66" />
-      {states.map((i) => (
-        <g class={stateClass(i)}>
-          {COLUMNS.map((x, k) =>
-            k < ionisation[i] ? (
-              <>
-                <path class="drug" transform={at(x, 16)} d={capsule} />
-                <path class="arrow" d={arrowTo(x + 13, 38, x + 13, 104)} />
-                <path class="drug" transform={at(x, 112)} d={capsule} />
-              </>
-            ) : (
-              <>
-                <path class="drug" transform={at(x, 16)} d={capsule} />
-                <ellipse class="filter" cx={x + 13} cy="23" rx="20" ry="14" />
-                <path class="arrow" d={`M${x + 13} 44v12m-9 0h18`} />
-              </>
-            ),
-          )}
-        </g>
-      ))}
-    </>
-  )
-}
-{
-  name === 'uptake-competition' && (
-    <>
-      <rect class="membrane" x="-2" y="64" width="244" height="22" />
-      <rect class="vessel" x="-2" y="86" width="244" height="66" />
-      <ellipse class="target" cx="120" cy="75" rx="24" ry="30" />
-      <g class="s-off">
-        <path class="drug" transform={at(50, 22)} d={capsule} />
-        <g transform={at(107, 30)}><path class="drug flow" d={capsule} /></g>
-        <path class="arrow" d="M150 52q18 23 0 46m12 -6l-12 6l-2 -13" />
-        <path class="drug" transform={at(60, 112)} d={capsule} />
-        <path class="drug" transform={at(107, 126)} d={capsule} />
-        <path class="drug" transform={at(160, 114)} d={capsule} />
-      </g>
-      <g class="s-on">
-        <rect class="substrate" x="111" y="66" width="18" height="18" />
-        <rect class="substrate" x="170" y="22" width="18" height="18" />
-        <path class="drug" transform={at(30, 26)} d={capsule} />
-        <path class="drug" transform={at(72, 12)} d={capsule} />
-        <path class="drug" transform={at(107, 28)} d={capsule} />
-        <rect class="substrate" x="150" y="112" width="18" height="18" />
-        <path class="drug" transform={at(70, 116)} d={capsule} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'route-portal' && (
-    <>
-      <rect class="membrane" x="6" y="92" width="76" height="48" rx="14" />
-      <rect class="target" x="100" y="36" width="72" height="54" rx="18" />
-      <rect class="vessel" x="196" y="-2" width="46" height="154" />
-      <g class="s-off">
-        <path class="drug" transform={at(14, 100)} d={capsule} />
-        <path class="drug" transform={at(46, 118)} d={capsule} />
-        <path class="arrow" d={arrowTo(76, 96, 102, 78)} />
-        <path class="drug" transform={at(110, 44)} d={capsule} />
-        <g transform={at(116, 66)}>
-          <path class="drug" d={capsule} />
-          <path class="substrate" d={tag} />
-        </g>
-        <path class="arrow" d={arrowTo(174, 58, 198, 58)} />
-        <path class="drug" transform={at(206, 70)} d={capsule} />
-      </g>
-      <g class="s-on">
-        <path class="arrow" d={arrowTo(150, 8, 198, 22)} />
-        <path class="drug" transform={at(206, 30)} d={capsule} />
-        <path class="drug" transform={at(206, 66)} d={capsule} />
-        <path class="drug" transform={at(206, 102)} d={capsule} />
-      </g>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
     </>
   )
 }

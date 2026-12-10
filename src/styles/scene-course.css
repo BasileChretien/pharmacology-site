@@ -1,0 +1,83 @@
+/* Styles of the pictograms of SceneCourse.astro: classes this file alone uses.
+ * Colours come from the tokens of global.css, never from a value written here. */
+
+/* Curves over time */
+.scene :is(.crs-axis, .crs-curve, .crs-drop, .crs-dash, .crs-tick, .crs-grid) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scene .crs-axis {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.scene .crs-curve {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.scene .crs-area {
+  fill: var(--accent-soft);
+  opacity: 0.85;
+}
+
+.scene .crs-drop {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 2 5;
+}
+
+.scene .crs-dash {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 7;
+}
+
+.scene .crs-tick {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.scene .crs-grid {
+  stroke: var(--line);
+  stroke-width: 1.2;
+  stroke-dasharray: 1 5;
+}
+
+/* People */
+.scene .crs-person {
+  fill: var(--surface-2);
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+/* Cell membrane */
+.scene .crs-bilayer {
+  fill: var(--o-lumen);
+}
+
+.scene .crs-lipid-head {
+  fill: var(--o-tissue);
+  stroke: var(--o-tissue-line);
+  stroke-width: 1;
+}
+
+.scene .crs-lipid-tail {
+  fill: none;
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+/* Milk */
+.scene .crs-milk {
+  fill: var(--m-verre);
+}
+
+.scene .crs-droplet {
+  fill: var(--o-shine);
+  stroke: var(--o-paper-line);
+  stroke-width: 1;
+}

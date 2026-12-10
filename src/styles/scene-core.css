@@ -1,0 +1,183 @@
+/* Styles of the pictograms of Scene.astro: classes this file alone uses.
+ * Colours come from the tokens of global.css, never from a value written here. */
+
+/* A cell membrane at molecular scale: two sheets of lipids. */
+.scene .lipid-core {
+  fill: var(--o-stroma);
+}
+
+.scene .lipid-tail {
+  fill: none;
+  stroke: var(--o-tissue-deep);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.scene .lipid-head {
+  fill: var(--o-tissue);
+  stroke: var(--o-tissue-line);
+  stroke-width: 1;
+}
+
+.scene .cytoplasm {
+  fill: var(--o-lumen);
+}
+
+.scene .pore {
+  fill: var(--bg);
+}
+
+/* The signal of a receptor, and the lines that give a protein its folds. */
+.scene path.signal {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.scene .fold {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+/* A whole cell: its membrane, its nucleus and the DNA in it, a mitochondrion. */
+.scene .cell-edge {
+  fill: none;
+  stroke: var(--o-tissue-line);
+  stroke-width: 7;
+}
+
+.scene .cell-fill {
+  fill: var(--o-lumen);
+  stroke: var(--o-tissue);
+  stroke-width: 4.5;
+}
+
+.scene .nucleus-body {
+  fill: color-mix(in srgb, var(--o-vein) 26%, var(--bg));
+  stroke: var(--o-vein-deep);
+  stroke-width: 2.6;
+  stroke-dasharray: 15 3;
+}
+
+.scene .dna-2,
+.scene .dna-rung {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.scene .dna-2 {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.scene .dna-rung {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  opacity: 0.6;
+}
+
+.scene .mito {
+  fill: var(--o-tissue);
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.4;
+}
+
+.scene .mito-line {
+  fill: none;
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+/* A tissue made of cells, and an organ seen whole. */
+.scene .tissue-block {
+  fill: var(--o-stroma);
+  stroke: var(--o-tissue-line);
+  stroke-width: 2.5;
+}
+
+.scene .tissue-line {
+  fill: none;
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.scene .organ {
+  fill: var(--o-tissue);
+  stroke: var(--o-tissue-line);
+  stroke-width: 2;
+}
+
+/* The kidney: urine, and the filter of the glomerulus. */
+.scene .urine {
+  fill: color-mix(in srgb, var(--o-nerve) 24%, var(--bg));
+}
+
+.scene .filter-wall {
+  fill: var(--o-tissue);
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.5;
+}
+
+/* The intestine cut along its length, and the bile duct that reaches it. */
+.scene .gut-wide-edge,
+.scene .gut-wide,
+.scene .gut-lumen,
+.scene .bile-edge,
+.scene .bile {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.scene .gut-wide-edge {
+  stroke: var(--o-tissue-line);
+  stroke-width: 37;
+}
+
+.scene .gut-wide {
+  stroke: var(--o-tissue);
+  stroke-width: 34;
+}
+
+.scene .gut-lumen {
+  stroke: var(--o-lumen);
+  stroke-width: 23;
+}
+
+.scene .bile-edge {
+  stroke: var(--m-trait);
+  stroke-width: 6;
+}
+
+.scene .bile {
+  stroke: var(--o-gall);
+  stroke-width: 3.6;
+}
+
+/* Motion: only for readers who have not asked to reduce it; it stops by itself. */
+@media (prefers-reduced-motion: no-preference) {
+  .scene path.signal {
+    animation: scene-pulse 1.2s ease-in-out 3 both;
+  }
+
+  .scene path.signal.signal-2 {
+    animation-delay: 0.15s;
+  }
+
+  .scene path.signal.signal-3 {
+    animation-delay: 0.3s;
+  }
+
+  .scene path.pop.pop-2 {
+    animation-delay: 0.3s;
+  }
+
+  .scene path.pop.pop-3 {
+    animation-delay: 0.6s;
+  }
+}

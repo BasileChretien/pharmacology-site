@@ -4,6 +4,14 @@
 // They hold no text. The words that say what each state shows come from the lesson, beside
 // the picture, so the picture itself is hidden from screen readers.
 // Shapes carry the meaning: capsule = drug, round dot = ion, square = substrate, diamond = protein.
+import '../styles/scene-core.css';
+import '../styles/scene-autonomic.css';
+import '../styles/scene-variability.css';
+import '../styles/scene-course.css';
+import '../styles/scene-vigilance.css';
+import '../styles/scene-prescribing.css';
+import '../styles/scene-dispensing.css';
+import '../styles/scene-administration.css';
 import SceneAbsorption, { ABSORPTION_SCENES, type AbsorptionSceneName } from './SceneAbsorption.astro';
 import SceneVariability, { VARIABILITY_SCENES, type VariabilitySceneName } from './SceneVariability.astro';
 import SceneCourse, { COURSE_SCENES, type CourseSceneName } from './SceneCourse.astro';
@@ -12,6 +20,7 @@ import SceneVigilance, { VIGILANCE_SCENES, type VigilanceSceneName } from './Sce
 import ScenePrescribing, { PRESCRIBING_SCENES, type PrescribingSceneName } from './ScenePrescribing.astro';
 import SceneDispensing, { DISPENSING_SCENES, type DispensingSceneName } from './SceneDispensing.astro';
 import SceneAdministration, { ADMINISTRATION_SCENES, type AdministrationSceneName } from './SceneAdministration.astro';
+import { arrow, box, capillary, ellipse, metabolite, pill, redCell, shape, square, type Picture, type Shape } from '../lib/scene-shapes';
 
 export const SCENES = [
   'receptor',
@@ -43,366 +52,365 @@ interface Props {
 const { name } = Astro.props;
 const known: readonly string[] = [...SCENES, ...AUTONOMIC_SCENES, ...ABSORPTION_SCENES, ...VARIABILITY_SCENES, ...COURSE_SCENES, ...VIGILANCE_SCENES, ...PRESCRIBING_SCENES, ...DISPENSING_SCENES, ...ADMINISTRATION_SCENES];
 if (!known.includes(name)) throw new Error(`Scene: unknown picture "${name}".`);
-const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
-const at = (x: number, y: number): string => `translate(${x} ${y})`;
-// A metabolite is drawn as the capsule with a square tag; "fate" scenes say which of the two
-// forms acts on the receptor (docked, with chevrons) and whether the metabolite is toxic (burst).
+// Every shape is a path built here, so the markup below holds one element per shape.
+const dot = (x: number, y: number): Shape => shape('ion', ellipse(x, y, 5, 5));
+const cells = (list: [number, number][]): Shape[] => list.flatMap(([x, y]) => redCell(x, y));
+
+/**
+ * A cell membrane at molecular scale: two sheets of lipids, heads outside and tails inside.
+ * It crosses the picture between `top` and `top + 26`; no lipid is drawn inside a gap, where
+ * a protein sits.
+ */
+function bilayer(top: number, gaps: [number, number][] = []): Shape[] {
+  const bottom = top + 26;
+  const xs = Array.from({ length: 31 }, (_, i) => 1 + i * 8).filter((x) => !gaps.some(([a, b]) => x >= a && x <= b));
+  const tails = (x: number): string =>
+    `M${x - 1.3} ${top + 7}v5.5M${x + 1.3} ${top + 7}v5.5M${x - 1.3} ${bottom - 7}v-5.5M${x + 1.3} ${bottom - 7}v-5.5`;
+  return [
+    shape('lipid-core', `M-2 ${top + 3}H242V${bottom - 3}H-2z`),
+    shape('lipid-tail', xs.map(tails).join('')),
+    shape('lipid-head', xs.map((x) => ellipse(x, top + 3.6, 3.4, 3.4) + ellipse(x, bottom - 3.6, 3.4, 3.4)).join('')),
+  ];
+}
+
+// The inside of the cell, under the membrane.
+const CYTOPLASM = shape('cytoplasm', 'M-2 88H242V152H-2z');
+
+/** A receptor through the membrane: a pocket outside the cell, a stalk, a foot inside. */
+const receptor = (dx: number): Shape[] => [
+  shape(
+    'target',
+    `M${100 + dx} 26q-2 0 -2 3v10q0 10 10 10h2v44q0 5 -6 7q-6 2 -6 8q0 6 8 6h28q8 0 8 -6q0 -6 -6 -8q-6 -2 -6 -7v-44h2q10 0 10 -10v-10q0 -3 -2 -3h-3q-2 0 -2 3v8q0 5 -5 5h-20q-5 0 -5 -5v-8q0 -3 -2 -3z`,
+  ),
+  shape('shine', `M${115 + dx} 55v34`),
+];
+
+/** The signal a receptor passes on: three chevrons under its foot. */
+const signal = (dx: number): Shape[] =>
+  [119, 129, 139].map((y, i) => shape(i === 0 ? 'signal' : `signal signal-${i + 1}`, `M${108 + dx} ${y}l12 7l12 -7`));
+
+/** A transporter: two facing halves of a protein set in a membrane or a wall, around x. */
+const transporter = (x: number, c = 'transporter'): Shape[] => [
+  shape(c, `M${x - 12} 53q-20 23 0 46q7 -9 7 -23q0 -14 -7 -23z`),
+  shape(c, `M${x + 12} 53q20 23 0 46q-7 -9 -7 -23q0 -14 7 -23z`),
+];
+
+/** An enzyme: a folded protein with its active site open to the right. */
+const enzyme = (dx: number): Shape[] => [
+  shape(
+    'target',
+    `M${128 + dx} 62C${126 + dx} 44 ${110 + dx} 31 ${88 + dx} 31C${62 + dx} 31 ${42 + dx} 50 ${42 + dx} 75C${42 + dx} 100 ${62 + dx} 119 ${88 + dx} 119C${110 + dx} 119 ${126 + dx} 106 ${128 + dx} 88H${104 + dx}q-6 0 -6 -6v-14q0 -6 6 -6Z`,
+  ),
+  shape('fold', `M${58 + dx} 62q8 -14 26 -12M${56 + dx} 94q12 14 32 9M${66 + dx} 76q10 -5 18 1`),
+  shape('shine', `M${52 + dx} 60Q${58 + dx} 44 ${76 + dx} 38`),
+];
+
+/** A row of cube-shaped cells, as in the wall of a kidney tubule. */
+function cellRow(top: number, bottom: number, brush = false): Shape[] {
+  const xs = Array.from({ length: 13 }, (_, i) => -4 + i * 19);
+  const hairs = (x: number): string => [3.5, 7.5, 11.5, 15.5].map((dx) => `M${x + dx} ${bottom}v4`).join('');
+  return [
+    ...(brush ? [shape('brush', xs.map(hairs).join(''))] : []),
+    ...xs.map((x) => shape('epithelium', box(x, top, 19, bottom - top, 4))),
+    ...xs.map((x) => shape('cell-nucleus', ellipse(x + 9.5, (top + bottom) / 2, 4.4, 3.2))),
+  ];
+}
+
+/** A star around a point: what marks a toxic molecule. */
+function burst(cx: number, cy: number, rx: number, ry: number): string {
+  const points = Array.from({ length: 16 }, (_, i) => {
+    const k = i % 2 === 0 ? 1 : 0.7;
+    const a = (i * Math.PI) / 8;
+    return `${Math.round(cx + rx * k * Math.sin(a))} ${Math.round(cy - ry * k * Math.cos(a))}`;
+  });
+  return `M${points.join('L')}z`;
+}
+
+// A tissue: six cells side by side, each with its nucleus and one protein that can hold the drug.
+const TISSUE_CELLS: [number, number][] = [
+  [57, 59],
+  [120, 59],
+  [183, 59],
+  [57, 113],
+  [120, 113],
+  [183, 113],
+];
+const TISSUE: Shape[] = [
+  shape('tissue-block', box(26, 32, 188, 108, 22)),
+  shape('tissue-line', 'M89 32q3 27 0 54t0 54M151 32q-3 27 0 54t0 54M26 86q31 -3 63 0t62 0t63 0'),
+  ...TISSUE_CELLS.map(([x, y]) => shape('cell-nucleus', ellipse(x - 17, y - 14, 6.5, 5))),
+  ...TISSUE_CELLS.map(([x, y]) => shape('target', `M${x - 18} ${y + 5}q0 12 12 12h12q12 0 12 -12h-5q0 6 -7 6h-12q-7 0 -7 -6z`)),
+];
+
+// An organ, with no particular one meant, and the vessel that feeds it.
+const ORGAN: Shape[] = [
+  shape('organ', 'M152 75C150 45 168 26 192 28C218 30 234 50 232 78C230 106 214 124 190 122C166 120 154 102 152 75Z'),
+  shape('shine', 'M164 56Q172 40 190 37'),
+];
+const artery = (top: number, bottom: number, list: [number, number][]): Shape[] => [
+  shape('plasma', `M-2 ${top}H160V${bottom}H-2z`),
+  shape('vessel-wall', `M-2 ${top}H160M-2 ${bottom}H160`),
+  ...cells(list),
+];
+
+// The filter of the glomerulus: a wall with slits.
+const FILTER: Shape[] = [-15, 9, 33, 57, 81, 105, 129, 153].map((y) => shape('filter-wall', box(115, y, 10, 12, 3)));
+const ALBUMIN = 'M31 68a19 19 0 0 1 29 -15a19 19 0 0 1 29 15v14a19 19 0 0 1 -29 15a19 19 0 0 1 -29 -15z';
+
+// Metabolite scenes: which of the two forms acts on the receptor, and whether the metabolite is toxic.
 const FATES: Partial<Record<string, { parent: boolean; metabolite: boolean; toxic: boolean }>> = {
   'fate-usual': { parent: true, metabolite: false, toxic: false },
   'fate-active': { parent: true, metabolite: true, toxic: false },
   'fate-toxic': { parent: true, metabolite: false, toxic: true },
   'fate-prodrug': { parent: false, metabolite: true, toxic: false },
 };
+
+function fatePicture(fate: { parent: boolean; metabolite: boolean; toxic: boolean }): Picture {
+  return {
+    base: [CYTOPLASM, ...bilayer(62, [[166, 188]]), ...receptor(57)],
+    off: fate.parent ? [...pill(164, 27), ...signal(57)] : pill(28, 24),
+    on: [
+      ...(fate.toxic ? [shape('toxic', burst(46, 31, 34, 25))] : []),
+      ...(fate.metabolite ? [...metabolite(164, 27), ...signal(57)] : metabolite(28, 24)),
+    ],
+  };
+}
+
+/** Phase I adds a small group (round); phase II fixes a polar group (square) on a molecule that has one. */
+function phasePicture(second: boolean): Picture {
+  return {
+    base: enzyme(-56),
+    off: [...pill(88, 68), ...(second ? [dot(118, 75)] : [])],
+    on: [arrow(80, 75, 132, 75), ...pill(146, 68), dot(176, 75), ...(second ? [shape('substrate', box(181, 65, 20, 20, 3))] : [])],
+  };
+}
+
+const PICTURES: Record<string, Picture> = {
+  receptor: {
+    base: [CYTOPLASM, ...bilayer(62, [[109, 131]]), ...receptor(0)],
+    off: pill(34, 14),
+    on: [...pill(107, 27), ...signal(0)],
+  },
+  channel: {
+    base: [
+      CYTOPLASM,
+      ...bilayer(62, [[93, 147]]),
+      shape('pore', 'M112 56h16v40h-16z'),
+      shape('target', 'M100 53h7q6 0 6 7q-4 15 0 30q0 7 -6 7h-7q-6 0 -6 -7v-30q0 -7 6 -7z'),
+      shape('target', 'M140 53h-7q-6 0 -6 7q4 15 0 30q0 7 6 7h7q6 0 6 -7v-30q0 -7 -6 -7z'),
+      shape('shine', 'M99 60v30M141 60v30'),
+      dot(52, 34),
+      dot(84, 20),
+      dot(158, 24),
+      dot(190, 38),
+      dot(120, 14),
+    ],
+    off: [shape('ion flow', ellipse(120, 36, 5, 5)), dot(120, 75), dot(104, 124), dot(138, 134), arrow(120, 100, 120, 122)],
+    on: [...pill(107, 42), dot(120, 30), dot(100, 34)],
+  },
+  enzyme: {
+    base: enzyme(0),
+    off: [
+      square(104, 66),
+      shape('arrow', 'M138 96q16 20 40 20m-10 -7l10 7l-8 9'),
+      shape('substrate', box(190, 104, 8, 18, 2)),
+      shape('substrate', box(204, 110, 8, 18, 2)),
+    ],
+    on: [...pill(101, 68), square(160, 30), square(186, 58), square(162, 90)],
+  },
+  transporter: {
+    base: [...bilayer(62, [[102, 138]]), ...transporter(120, 'target'), dot(50, 30), dot(82, 18), dot(164, 20), dot(194, 34)],
+    off: [
+      shape('ion flow', ellipse(120, 30, 5, 5)),
+      dot(120, 75),
+      shape('arrow', 'M158 46q20 29 0 58m12 -6l-12 6l-2 -13'),
+      dot(100, 126),
+      dot(136, 134),
+    ],
+    on: [...pill(107, 38), dot(120, 22), dot(144, 30)],
+  },
+  nuclear: {
+    base: [
+      shape('cell-edge', box(10, 26, 220, 118, 30)),
+      shape('cell-fill', box(10, 26, 220, 118, 30)),
+      shape('mito', ellipse(62, 124, 17, 8)),
+      shape('mito-line', 'M50 124l4 -4l4 8l4 -8l4 8l4 -8l4 4'),
+      shape('nucleus-body', ellipse(156, 86, 36, 36)),
+      shape('dna-rung', [138, 150, 162, 174].map((x) => `M${x} 80v12`).join('')),
+      shape('dna', 'M132 86q6 -14 12 0t12 0t12 0t12 0'),
+      shape('dna-2', 'M132 86q6 14 12 0t12 0t12 0t12 0'),
+      shape('target', 'M43 74q0 -3 3 -3q3 0 3 3v8q0 6 6 6h16q6 0 6 -6v-8q0 -3 3 -3q3 0 3 3v10q0 14 -14 14h-12q-14 0 -14 -14z'),
+    ],
+    off: pill(30, 4),
+    on: [
+      ...pill(50, 74),
+      arrow(90, 86, 116, 86),
+      shape('protein pop', 'M207 46l7 7l-7 7l-7 -7z'),
+      shape('protein pop pop-2', 'M214 80l7 7l-7 7l-7 -7z'),
+      shape('protein pop pop-3', 'M205 112l7 7l-7 7l-7 -7z'),
+    ],
+  },
+  'tissue-binding': {
+    base: TISSUE,
+    off: [...pill(113, 36), ...pill(20, 6), ...pill(70, 8), ...pill(120, 4), ...pill(170, 8)],
+    on: [...TISSUE_CELLS.slice(0, 5).flatMap(([x, y]) => pill(x - 13, y - 3)), ...pill(120, 4)],
+  },
+  solubility: {
+    base: [CYTOPLASM, ...bilayer(62, [[168, 204]]), ...transporter(186)],
+    off: [...pill(30, 20), ...pill(67, 28, 'flow'), ...pill(67, 68), arrow(80, 94, 80, 114), ...pill(50, 122), ...pill(96, 128)],
+    on: [...pill(30, 24), ...pill(72, 40), ...pill(110, 22), ...pill(173, 68), arrow(186, 106, 186, 126), ...pill(173, 132)],
+  },
+  'blood-flow': {
+    base: [],
+    off: [
+      ...artery(56, 94, [
+        [20, 64],
+        [50, 87],
+        [78, 84],
+        [108, 63],
+        [136, 86],
+      ]),
+      ...ORGAN,
+      arrow(14, 75, 50, 75),
+      ...pill(62, 60),
+      ...pill(96, 74),
+      ...pill(120, 60),
+      ...pill(164, 44),
+      ...pill(194, 58),
+      ...pill(166, 76),
+      ...pill(194, 94),
+    ],
+    on: [
+      ...artery(68, 82, [
+        [48, 75],
+        [128, 75],
+      ]),
+      ...ORGAN,
+      arrow(14, 52, 36, 52),
+      ...pill(80, 68),
+      ...pill(180, 68),
+    ],
+  },
+  'influx-efflux': {
+    base: [CYTOPLASM, ...bilayer(62, [[102, 138]]), ...transporter(120)],
+    off: [
+      shape('arrow', 'M158 46q20 29 0 58m12 -6l-12 6l-2 -13'),
+      ...pill(60, 24),
+      ...pill(107, 30, 'flow'),
+      ...pill(50, 104),
+      ...pill(92, 124),
+      ...pill(134, 110),
+      ...pill(176, 126),
+    ],
+    on: [
+      shape('arrow', 'M158 104q20 -29 0 -58m12 6l-12 -6l-2 13'),
+      ...pill(44, 22),
+      ...pill(78, 38),
+      ...pill(107, 12),
+      ...pill(176, 26),
+      ...pill(107, 112),
+    ],
+  },
+  tubule: {
+    base: [
+      shape('stroma', 'M-2 36H242V152H-2z'),
+      ...capillary(6, 36, [
+        [20, 16],
+        [70, 27],
+        [112, 15],
+        [200, 26],
+        [228, 14],
+      ]),
+      shape('urine', 'M-2 84H242V122H-2z'),
+      ...cellRow(68, 84),
+      ...cellRow(122, 138),
+    ],
+    off: [...pill(40, 96), arrow(120, 96, 120, 42), ...pill(140, 14)],
+    on: [...metabolite(40, 96), ...metabolite(120, 96), arrow(186, 103, 222, 103)],
+  },
+  filtration: {
+    base: [
+      shape('plasma', 'M-2 -2H120V152H-2z'),
+      shape('urine', 'M120 -2H242V152H120z'),
+      ...cells([
+        [96, 22],
+        [12, 66],
+        [100, 128],
+        [22, 134],
+        [104, 46],
+        [60, 10],
+      ]),
+      ...FILTER,
+    ],
+    off: [...pill(24, 30), ...pill(50, 104), arrow(88, 75, 150, 75), ...pill(170, 68)],
+    on: [shape('protein', ALBUMIN), shape('shine', 'M39 62Q44 55 53 56'), ...pill(47, 68), shape('arrow', 'M94 75h14m0 -12v24')],
+  },
+  secretion: {
+    base: [
+      shape('plasma', 'M-2 -2H242V56H-2z'),
+      shape('vessel-wall', 'M-2 56H242'),
+      shape('stroma', 'M-2 57.5H242V64H-2z'),
+      shape('urine', 'M-2 86H242V152H-2z'),
+      ...cells([
+        [14, 46],
+        [150, 10],
+        [212, 46],
+        [224, 12],
+        [90, 50],
+      ]),
+      ...cellRow(62, 88, true),
+      ...transporter(120),
+    ],
+    off: [
+      ...pill(50, 22),
+      ...pill(107, 30, 'flow'),
+      shape('arrow', 'M158 46q20 29 0 58m12 -6l-12 6l-2 -13'),
+      ...pill(60, 112),
+      ...pill(107, 126),
+      ...pill(168, 114),
+    ],
+    on: [square(111, 67), square(170, 22), ...pill(30, 26), ...pill(72, 12), ...pill(107, 28), square(150, 112), ...pill(70, 116)],
+  },
+  enterohepatic: {
+    base: [
+      ...capillary(-2, 22, [
+        [20, 9],
+        [46, 15],
+        [226, 11],
+      ]),
+      shape('gut-wide-edge', 'M48 121H250'),
+      shape('gut-wide', 'M48 121H250'),
+      shape('gut-lumen', 'M48 121H250'),
+      shape('bile-edge', 'M54 74Q51 92 60 106'),
+      shape('bile', 'M54 74Q51 92 60 106'),
+      shape('gall', 'M35 82q-7 9 0 15q7 -6 0 -15z'),
+      shape('liver', 'M16 56C15 40 32 31 54 31C74 31 92 37 93 49C94 58 84 62 72 66C58 71 48 84 32 86C20 87 17 72 16 56Z'),
+      shape('liver-line', 'M59 32Q53 52 57 71'),
+      shape('shine', 'M25 47Q32 39 46 37'),
+      arrow(80, 74, 80, 100),
+    ],
+    off: [...metabolite(110, 114), arrow(170, 121, 222, 121)],
+    on: [
+      shape('substrate', box(96, 116, 10, 10)),
+      ...pill(118, 114),
+      arrow(160, 112, 160, 28),
+      ...pill(176, 4),
+      shape('arrow', 'M150 12h-70q-14 0 -14 14m-7 -8l7 8l7 -8'),
+    ],
+  },
+};
+
 const fate = FATES[name];
-const tag = 'M26 2h10v10h-10z';
-const protein = 'M-17 -4a11 11 0 0 1 17 -9a11 11 0 0 1 17 9v8a11 11 0 0 1 -17 9a11 11 0 0 1 -17 -9z';
-const pacman = 'M96 75L130 50A42 42 0 1 0 130 100Z';
-const sites = [
-  [60, 60],
-  [110, 50],
-  [160, 62],
-  [70, 108],
-  [122, 100],
-  [172, 112],
-];
+const picture = fate ? fatePicture(fate) : name === 'phase-one' || name === 'phase-two' ? phasePicture(name === 'phase-two') : PICTURES[name];
 ---
 
 <svg class="scene" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
   {
-    name === 'receptor' && (
+    picture && (
       <>
-        <rect class="membrane" x="-2" y="64" width="244" height="22" />
-        <rect class="target" x="111" y="44" width="18" height="62" rx="6" />
-        <path class="target-line" d="M101 24v10q0 12 19 12q19 0 19 -12v-10" />
-        <path class="drug s-off" transform="translate(34 14)" d={capsule} />
-        <path class="drug s-on" transform="translate(107 24)" d={capsule} />
-        <g class="signal s-on">
-          <path d="M108 114l12 8l12 -8" />
-          <path d="M108 126l12 8l12 -8" />
-          <path d="M108 138l12 8l12 -8" />
-        </g>
-      </>
-    )
-  }
-  {
-    name === 'channel' && (
-      <>
-        <rect class="membrane" x="-2" y="64" width="110" height="22" />
-        <rect class="membrane" x="132" y="64" width="110" height="22" />
-        <rect class="target" x="94" y="54" width="18" height="42" rx="5" />
-        <rect class="target" x="128" y="54" width="18" height="42" rx="5" />
-        <circle class="ion" cx="52" cy="34" r="5" />
-        <circle class="ion" cx="84" cy="20" r="5" />
-        <circle class="ion" cx="158" cy="24" r="5" />
-        <circle class="ion" cx="190" cy="38" r="5" />
-        <circle class="ion" cx="120" cy="14" r="5" />
-        <g class="s-off">
-          <circle class="ion flow" cx="120" cy="36" r="5" />
-          <circle class="ion" cx="120" cy="76" r="5" />
-          <circle class="ion" cx="104" cy="122" r="5" />
-          <circle class="ion" cx="138" cy="132" r="5" />
-          <path class="arrow" d="M120 96v22m-7 -8l7 8l7 -8" />
-        </g>
-        <g class="s-on">
-          <path class="drug" transform="translate(107 44)" d={capsule} />
-          <circle class="ion" cx="120" cy="32" r="5" />
-          <circle class="ion" cx="100" cy="38" r="5" />
-        </g>
-      </>
-    )
-  }
-  {
-    name === 'enzyme' && (
-      <>
-        <path class="target" d="M96 75L130 50A42 42 0 1 0 130 100Z" />
-        <g class="s-off">
-          <rect class="substrate" x="112" y="66" width="18" height="18" />
-          <path class="arrow" d="M140 92q16 22 40 22m-10 -7l10 7l-8 9" />
-          <rect class="substrate" x="190" y="104" width="8" height="18" />
-          <rect class="substrate" x="204" y="110" width="8" height="18" />
-        </g>
-        <g class="s-on">
-          <path class="drug" transform="translate(104 68)" d={capsule} />
-          <rect class="substrate" x="160" y="30" width="18" height="18" />
-          <rect class="substrate" x="186" y="58" width="18" height="18" />
-          <rect class="substrate" x="162" y="90" width="18" height="18" />
-        </g>
-      </>
-    )
-  }
-  {
-    name === 'transporter' && (
-      <>
-        <rect class="membrane" x="-2" y="64" width="244" height="22" />
-        <ellipse class="target" cx="120" cy="75" rx="24" ry="30" />
-        <circle class="ion" cx="50" cy="30" r="5" />
-        <circle class="ion" cx="82" cy="18" r="5" />
-        <circle class="ion" cx="164" cy="20" r="5" />
-        <circle class="ion" cx="194" cy="34" r="5" />
-        <g class="s-off">
-          <circle class="ion flow" cx="120" cy="30" r="5" />
-          <circle class="ion" cx="120" cy="75" r="5" />
-          <path class="arrow" d="M150 50q18 25 0 50m12 -6l-12 6l-2 -13" />
-          <circle class="ion" cx="100" cy="126" r="5" />
-          <circle class="ion" cx="136" cy="134" r="5" />
-        </g>
-        <g class="s-on">
-          <path class="drug" transform="translate(107 38)" d={capsule} />
-          <circle class="ion" cx="120" cy="22" r="5" />
-          <circle class="ion" cx="142" cy="32" r="5" />
-        </g>
-      </>
-    )
-  }
-  {
-    name === 'nuclear' && (
-      <>
-        <rect class="cell" x="10" y="26" width="220" height="118" rx="30" />
-        <circle class="nucleus" cx="158" cy="86" r="38" />
-        <path class="dna" d="M134 86q8 -16 16 0t16 0t16 0" />
-        <path class="target-line" d="M46 76v8q0 12 17 12q17 0 17 -12v-8" />
-        <path class="drug s-off" transform="translate(30 4)" d={capsule} />
-        <g class="s-on">
-          <path class="drug" transform="translate(50 74)" d={capsule} />
-          <path class="arrow" d="M88 86h26m-8 -7l8 7l-8 7" />
-          <path class="protein pop" d="M206 46l7 7l-7 7l-7 -7z" />
-          <path class="protein pop" d="M214 80l7 7l-7 7l-7 -7z" />
-          <path class="protein pop" d="M204 114l7 7l-7 7l-7 -7z" />
-        </g>
-      </>
-    )
-  }
-  {
-    name === 'tissue-binding' && (
-      <>
-        <rect class="cell" x="26" y="30" width="188" height="110" rx="26" />
-        {sites.map(([x, y]) => <ellipse class="target" cx={x} cy={y! + 9} rx="17" ry="7" />)}
-        <g class="s-off">
-          <path class="drug" transform={at(47, 46)} d={capsule} />
-          <path class="drug" transform={at(20, 6)} d={capsule} />
-          <path class="drug" transform={at(70, 8)} d={capsule} />
-          <path class="drug" transform={at(120, 4)} d={capsule} />
-          <path class="drug" transform={at(170, 8)} d={capsule} />
-        </g>
-        <g class="s-on">
-          {sites.slice(0, 5).map(([x, y]) => <path class="drug" transform={at(x! - 13, y! - 7)} d={capsule} />)}
-          <path class="drug" transform={at(120, 4)} d={capsule} />
-        </g>
-      </>
-    )
-  }
-  {
-    name === 'solubility' && (
-      <>
-        <rect class="membrane" x="-2" y="64" width="244" height="22" />
-        <ellipse class="target" cx="186" cy="75" rx="20" ry="28" />
-        <g class="s-off">
-          <path class="drug" transform={at(40, 20)} d={capsule} />
-          <g transform={at(67, 40)}><path class="drug flow" d={capsule} /></g>
-          <path class="drug" transform={at(67, 68)} d={capsule} />
-          <path class="arrow" d="M80 94v20m-7 -8l7 8l7 -8" />
-          <path class="drug" transform={at(50, 122)} d={capsule} />
-          <path class="drug" transform={at(96, 128)} d={capsule} />
-        </g>
-        <g class="s-on">
-          <path class="drug" transform={at(30, 24)} d={capsule} />
-          <path class="drug" transform={at(72, 40)} d={capsule} />
-          <path class="drug" transform={at(110, 22)} d={capsule} />
-          <path class="drug" transform={at(173, 68)} d={capsule} />
-          <path class="arrow" d="M186 108v18m-7 -8l7 8l7 -8" />
-          <path class="drug" transform={at(173, 132)} d={capsule} />
-        </g>
-      </>
-    )
-  }
-  {
-    name === 'blood-flow' && (
-      <>
-        <rect class="target" x="150" y="30" width="80" height="90" rx="22" />
-        <g class="s-off">
-          <rect class="membrane" x="-2" y="56" width="154" height="38" />
-          <path class="arrow" d="M14 75h36m-8 -7l8 7l-8 7" />
-          <path class="drug" transform={at(62, 60)} d={capsule} />
-          <path class="drug" transform={at(96, 74)} d={capsule} />
-          <path class="drug" transform={at(120, 60)} d={capsule} />
-          <path class="drug" transform={at(162, 44)} d={capsule} />
-          <path class="drug" transform={at(192, 58)} d={capsule} />
-          <path class="drug" transform={at(164, 76)} d={capsule} />
-          <path class="drug" transform={at(194, 92)} d={capsule} />
-        </g>
-        <g class="s-on">
-          <rect class="membrane" x="-2" y="68" width="154" height="14" />
-          <path class="arrow" d="M14 52h22m-8 -7l8 7l-8 7" />
-          <path class="drug" transform={at(80, 68)} d={capsule} />
-          <path class="drug" transform={at(178, 68)} d={capsule} />
-        </g>
-      </>
-    )
-  }
-  {
-    name === 'influx-efflux' && (
-      <>
-        <rect class="membrane" x="-2" y="64" width="244" height="22" />
-        <ellipse class="target" cx="120" cy="75" rx="24" ry="30" />
-        <g class="s-off">
-          <path class="arrow" d="M150 52q18 23 0 46m12 -6l-12 6l-2 -13" />
-          <path class="drug" transform={at(60, 24)} d={capsule} />
-          <g transform={at(107, 30)}><path class="drug flow" d={capsule} /></g>
-          <path class="drug" transform={at(50, 104)} d={capsule} />
-          <path class="drug" transform={at(92, 124)} d={capsule} />
-          <path class="drug" transform={at(134, 110)} d={capsule} />
-          <path class="drug" transform={at(176, 126)} d={capsule} />
-        </g>
-        <g class="s-on">
-          <path class="arrow" d="M150 98q18 -23 0 -46m12 6l-12 -6l-2 13" />
-          <path class="drug" transform={at(44, 22)} d={capsule} />
-          <path class="drug" transform={at(88, 36)} d={capsule} />
-          <path class="drug" transform={at(107, 12)} d={capsule} />
-          <path class="drug" transform={at(176, 26)} d={capsule} />
-          <path class="drug" transform={at(107, 112)} d={capsule} />
-        </g>
-      </>
-    )
-  }
-  {
-    name === 'tubule' && (
-      <>
-        <rect class="vessel" x="-2" y="8" width="244" height="30" />
-        <rect class="membrane" x="-2" y="82" width="244" height="40" />
-        <g class="s-off">
-          <path class="drug" transform={at(40, 95)} d={capsule} />
-          <path class="arrow" d="M120 80v-38m-7 8l7 -8l7 8" />
-          <path class="drug" transform={at(140, 16)} d={capsule} />
-        </g>
-        <g class="s-on">
-          <g transform={at(40, 95)}>
-            <path class="drug" d={capsule} />
-            <path class="substrate" d={tag} />
-          </g>
-          <g transform={at(120, 95)}>
-            <path class="drug" d={capsule} />
-            <path class="substrate" d={tag} />
-          </g>
-          <path class="arrow" d="M186 102h34m-8 -7l8 7l-8 7" />
-        </g>
-      </>
-    )
-  }
-  {
-    fate && (
-      <>
-        <rect class="target" x="168" y="66" width="18" height="44" rx="6" />
-        <path class="target-line" d="M158 46v10q0 12 19 12q19 0 19 -12v-10" />
-        <g class="s-off">
-          <path class="drug" transform={fate.parent ? at(164, 46) : at(50, 50)} d={capsule} />
-          {fate.parent && (
-            <g class="signal">
-              <path d="M165 118l12 8l12 -8" />
-              <path d="M165 130l12 8l12 -8" />
-            </g>
-          )}
-        </g>
-        <g class="s-on">
-          <g transform={fate.metabolite ? at(164, 46) : at(50, 50)}>
-            <path class="drug" d={capsule} />
-            <path class="substrate" d={tag} />
-          </g>
-          {fate.metabolite && (
-            <g class="signal">
-              <path d="M165 118l12 8l12 -8" />
-              <path d="M165 130l12 8l12 -8" />
-            </g>
-          )}
-          {fate.toxic && <path class="toxic" d="M64 84l7 13l14 -3l-9 12l9 12l-14 -3l-7 13l-7 -13l-14 3l9 -12l-9 -12l14 3z" />}
-        </g>
-      </>
-    )
-  }
-  {
-    (name === 'phase-one' || name === 'phase-two') && (
-      <>
-        <path class="target" transform="translate(-60 0)" d={pacman} />
-        <g class="s-off" transform={at(120, 68)}>
-          <path class="drug" d={capsule} />
-          {name === 'phase-two' && <circle class="ion" cx="30" cy="7" r="5" />}
-        </g>
-        <g class="s-on">
-          <path class="arrow" d="M96 75h32m-8 -7l8 7l-8 7" />
-          <g transform={at(150, 68)}>
-            <path class="drug" d={capsule} />
-            <circle class="ion" cx="30" cy="7" r="5" />
-            {name === 'phase-two' && <path class="substrate" d="M35 -3h20v20h-20z" />}
-          </g>
-        </g>
-      </>
-    )
-  }
-  {
-    name === 'filtration' && (
-      <>
-        <rect class="vessel" x="-2" y="-2" width="122" height="154" />
-        <path class="filter" d="M120 0v150" />
-        <g class="s-off">
-          <path class="drug" transform={at(24, 30)} d={capsule} />
-          <path class="drug" transform={at(50, 104)} d={capsule} />
-          <path class="arrow" d="M88 75h60m-8 -7l8 7l-8 7" />
-          <path class="drug" transform={at(170, 68)} d={capsule} />
-        </g>
-        <g class="s-on">
-          <path class="protein" transform="translate(60 75) scale(1.7)" d={protein} />
-          <path class="drug" transform={at(47, 68)} d={capsule} />
-          <path class="arrow" d="M94 75h16m0 -12v24" />
-        </g>
-      </>
-    )
-  }
-  {
-    name === 'secretion' && (
-      <>
-        <rect class="vessel" x="-2" y="-2" width="244" height="66" />
-        <rect class="membrane" x="-2" y="64" width="244" height="22" />
-        <ellipse class="target" cx="120" cy="75" rx="24" ry="30" />
-        <g class="s-off">
-          <path class="drug" transform={at(50, 22)} d={capsule} />
-          <g transform={at(107, 30)}><path class="drug flow" d={capsule} /></g>
-          <path class="arrow" d="M150 52q18 23 0 46m12 -6l-12 6l-2 -13" />
-          <path class="drug" transform={at(60, 112)} d={capsule} />
-          <path class="drug" transform={at(107, 126)} d={capsule} />
-          <path class="drug" transform={at(160, 114)} d={capsule} />
-        </g>
-        <g class="s-on">
-          <rect class="substrate" x="111" y="66" width="18" height="18" />
-          <rect class="substrate" x="170" y="22" width="18" height="18" />
-          <path class="drug" transform={at(30, 26)} d={capsule} />
-          <path class="drug" transform={at(72, 12)} d={capsule} />
-          <path class="drug" transform={at(107, 28)} d={capsule} />
-          <rect class="substrate" x="150" y="112" width="18" height="18" />
-          <path class="drug" transform={at(70, 116)} d={capsule} />
-        </g>
-      </>
-    )
-  }
-  {
-    name === 'enterohepatic' && (
-      <>
-        <rect class="vessel" x="-2" y="-2" width="244" height="24" />
-        <rect class="target" x="20" y="34" width="84" height="46" rx="18" />
-        <rect class="membrane" x="30" y="104" width="212" height="34" rx="14" />
-        <path class="arrow" d="M62 82v20m-7 -8l7 8l7 -8" />
-        <g class="s-off">
-          <g transform={at(110, 114)}>
-            <path class="drug" d={capsule} />
-            <path class="substrate" d={tag} />
-          </g>
-          <path class="arrow" d="M170 121h50m-8 -7l8 7l-8 7" />
-        </g>
-        <g class="s-on">
-          <path class="substrate" d="M96 116h10v10h-10z" />
-          <path class="drug" transform={at(118, 114)} d={capsule} />
-          <path class="arrow" d="M160 102v-74m-7 8l7 -8l7 8" />
-          <path class="drug" transform={at(176, 4)} d={capsule} />
-          <path class="arrow" d="M150 12h-70q-14 0 -14 18m-7 -8l7 8l7 -8" />
-        </g>
+        {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+        <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+        <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
       </>
     )
   }
