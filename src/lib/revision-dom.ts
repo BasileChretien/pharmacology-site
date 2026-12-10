@@ -1,6 +1,6 @@
 // Runs the revision page in the browser: shows one card at a time, records the
 // answer, saves progress on the device.
-import type { Account } from './account-dom';
+import { LINKED_KEY, type Account } from './account-dom';
 import { PROGRESS_EVENT } from './due-notice-dom';
 import { buildExamQueue, daysUntil, planLabel, type ExamQueue } from './exam';
 import { mountExamPanel } from './exam-dom';
@@ -269,19 +269,29 @@ export function mountRevision(root: HTMLElement): void {
    * The account's code and its server library are loaded only for a reader who has an
    * account on this device, comes back from a sign-in link, or opens the account section.
    */
-  async function loadAccount(box: HTMLElement): Promise<void> {
-    if (account !== null) return;
+  let loading: Promise<void> | null = null;
+  function loadAccount(box: HTMLElement): Promise<void> {
+    // One load, however many things ask for it: a second would wire every button twice.
+    loading ??= mountAccountIn(box);
+    return loading;
+  }
+
+  async function mountAccountIn(box: HTMLElement): Promise<void> {
     const demo = import.meta.env.DEV && new URLSearchParams(window.location.search).has('demo');
     const api = demo
       ? new (await import('./sync-demo')).DemoSyncClient()
       : (await import('./sync-supabase')).connectSync(box.dataset.url, box.dataset.key);
-    if (api === null || account !== null) return;
+    if (api === null) return;
     const { mountAccount } = await import('./account-dom');
     account = mountAccount(box, api, {
       read: () => progress,
+      ask: (question) => window.confirm(question),
+      store: localStorage,
       write: (merged) => {
         progress = merged;
-        saveProgress(localStorage, progress);
+        if (!saveProgress(localStorage, progress)) {
+          say("La progression reçue n'a pas pu être enregistrée sur cet appareil.");
+        }
         document.dispatchEvent(new Event(PROGRESS_EVENT));
         // The card on screen stays; counters and summary follow.
         if (current === null || !revealed) next();
@@ -290,10 +300,10 @@ export function mountRevision(root: HTMLElement): void {
     });
   }
 
-  function hasSession(): boolean {
+  /** True when the reader agreed, on this device, to sync it with an account. */
+  function isLinked(): boolean {
     try {
-      const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i) ?? '');
-      return keys.some((key) => key.startsWith('sb-') && key.endsWith('-auth-token'));
+      return localStorage.getItem(LINKED_KEY) !== null;
     } catch {
       return false;
     }
@@ -362,11 +372,18 @@ export function mountRevision(root: HTMLElement): void {
       ? 'Effacer toute la progression enregistrée sur cet appareil et, si vous êtes connecté, sur votre compte ?'
       : 'Effacer toute la progression enregistrée sur cet appareil ?';
     if (!window.confirm(question)) return;
-    clearProgress(localStorage);
-    progress = {};
-    say('Progression effacée.');
     // The server's copy goes first, or the next sync would bring the cards back.
-    void (account?.erase() ?? Promise.resolve()).then(changed);
+    void (account?.erase() ?? Promise.resolve(true)).then((erased) => {
+      if (!erased) {
+        return say(
+          "Le serveur n'a pas répondu : rien n'a été effacé. Réessayez une fois la connexion revenue, ou déconnectez-vous d'abord pour n'effacer que cet appareil.",
+        );
+      }
+      clearProgress(localStorage);
+      progress = {};
+      say('Progression effacée.');
+      changed();
+    });
   });
 
   const accountBox = find('.compte');
@@ -377,7 +394,8 @@ export function mountRevision(root: HTMLElement): void {
     const fromLink = window.location.hash.includes('access_token') || params.has('code');
     const open = accountBox.querySelector('details');
     open?.addEventListener('toggle', () => void loadAccount(accountBox), { once: true });
-    if (hasSession() || fromLink) void loadAccount(accountBox);
+    // A session opened on the duels page alone loads nothing here: syncing is asked for.
+    if (isLinked() || fromLink) void loadAccount(accountBox);
   }
 
   next();
