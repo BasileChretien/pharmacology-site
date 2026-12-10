@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // The optional account on the review page, with a server kept in memory.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { LINKED_KEY, mountAccount } from '../src/lib/account-dom';
+import { LAST_KEY, LINKED_KEY, mountAccount } from '../src/lib/account-dom';
 import { SocialError } from '../src/lib/social';
 import { newProgress, review, type Progress } from '../src/lib/srs';
 import { DemoSyncClient } from '../src/lib/sync-demo';
@@ -174,6 +174,70 @@ describe('a session the reader did not open here', () => {
   });
 });
 
+describe('a shared device', () => {
+  it('asks the next account even after the first one stopped syncing and signed out', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    await page.click('.arreter');
+    await page.click('.deconnexion');
+    expect(localStorage.getItem(LAST_KEY)).toBe('demo-me');
+    localStorage.setItem(LAST_KEY, 'someone-else');
+    await page.api.erase();
+    await page.signIn();
+    expect(page.syncing()).toBe(false);
+    expect(await page.api.pull()).toBeNull();
+    page.ask.mockReturnValue(false);
+    await page.click('.activer');
+    expect(page.ask).toHaveBeenCalledTimes(1);
+    expect(await page.api.pull()).toBeNull();
+  });
+
+  it('keeps the mark of the last account when that account is deleted', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    await page.click('.supprimer-compte');
+    expect(localStorage.getItem(LINKED_KEY)).toBeNull();
+    expect(localStorage.getItem(LAST_KEY)).toBe('demo-me');
+  });
+
+  it('writes nothing on the device from a sync that ends after syncing was stopped', async () => {
+    const api = new DemoSyncClient();
+    await api.push('demo-me', { 'l/b': card(5) }, null);
+    const page = await mount({}, api);
+    localStorage.setItem(LAST_KEY, 'someone-else');
+    await page.signIn();
+    let release = (): void => {};
+    const pull = api.pull.bind(api);
+    vi.spyOn(api, 'pull').mockImplementation(async () => {
+      await new Promise<void>((done) => (release = done));
+      return pull();
+    });
+    await page.click('.activer');
+    await page.click('.arreter');
+    release();
+    await settle();
+    expect(page.write).not.toHaveBeenCalled();
+  });
+
+  it('says so when the storage is blocked and syncing cannot be switched on', async () => {
+    document.body.innerHTML = SECTION;
+    const root = document.querySelector<HTMLElement>('.compte')!;
+    const store = {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error('blocked');
+      },
+      removeItem: () => {},
+    };
+    mountAccount(root, await signedIn(), { read: () => ({}), write: () => {}, ask: () => true, store });
+    await settle();
+    root.querySelector<HTMLElement>('.activer')!.click();
+    await settle();
+    expect(root.querySelector('.etat-compte')!.textContent).toContain('stockage');
+    expect(root.querySelector<HTMLElement>('.actif')!.hidden).toBe(true);
+  });
+});
+
 describe('syncing', () => {
   it('brings the cards of the account onto this device', async () => {
     const api = new DemoSyncClient();
@@ -276,11 +340,14 @@ describe('erasing', () => {
       await new Promise((done) => setTimeout(done, 6000));
       await erase();
     });
+    const push = vi.spyOn(page.api, 'push');
+    page.write({ 'l/a': card(3), 'l/c': card(7) });
     const erased = page.account.erase();
     page.account.changed();
     void page.account.syncNow();
     await vi.advanceTimersByTimeAsync(7000);
     expect(await erased).toBe(true);
+    expect(push).not.toHaveBeenCalled();
     expect(await page.api.pull()).toBeNull();
   });
 });
