@@ -12,6 +12,7 @@ export const AUTONOMIC_SCENES = [
   'heart-rest-slow',
   'bronchus-wide-narrow',
   'bronchus-mid-wide',
+  'bronchus-mid-narrow',
   'vessel-mid-narrow',
   'vessel-mid-wide',
   'pupil-large-small',
@@ -82,6 +83,7 @@ type Opening = keyof typeof OPENINGS;
 const TUBES: Record<string, { vessel: boolean; states: [Opening, Opening] }> = {
   'bronchus-wide-narrow': { vessel: false, states: ['wide', 'narrow'] },
   'bronchus-mid-wide': { vessel: false, states: ['mid', 'wide'] },
+  'bronchus-mid-narrow': { vessel: false, states: ['mid', 'narrow'] },
   'vessel-mid-narrow': { vessel: true, states: ['mid', 'narrow'] },
   'vessel-mid-wide': { vessel: true, states: ['mid', 'wide'] },
 };
@@ -164,7 +166,7 @@ const eyeState = (size: PupilSize): Shape[] => [
   shape('ans-glint', ellipse(109, 63, 4.5, 3.5)),
 ];
 
-// Gut: true = moving (waves and an arrow), false = still (a straight tube).
+// Gut: true = moving (deep waves and two arrows), false = moving less (shallow waves, one short arrow).
 const GUTS: Record<string, [boolean, boolean]> = {
   'gut-still-moving': [false, true],
   'gut-moving-still': [true, false],
@@ -172,14 +174,14 @@ const GUTS: Record<string, [boolean, boolean]> = {
 const gut = GUTS[name];
 const WAVY = 'M8 55Q36 73 64 55T120 55T176 55T232 55V95Q204 113 176 95T120 95T64 95T8 95Z';
 const STILL: Shape[] = [
-  shape('ans-tube', box(8, 55, 224, 40, 8)),
+  shape('ans-tube', 'M8 55Q36 60 64 55T120 55T176 55T232 55V95Q204 100 176 95T120 95T64 95T8 95Z'),
   shape(
     'gut-fold',
     steps(34, 216, 26)
       .map((x) => `M${x} 58q5 17 0 34`)
       .join(''),
   ),
-  shape('gut-shine', 'M18 61H222'),
+  arrow(100, 75, 140, 75),
 ];
 const MOVING: Shape[] = [
   shape('ans-tube', WAVY),
