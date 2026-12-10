@@ -1,8 +1,10 @@
 ---
+import EntryLessons from '../../components/EntryLessons.astro';
 import { STATUS_LABELS } from '../../config';
 import Base from '../../layouts/Base.astro';
-import { frameworkEntries, loadCurriculum, type Track } from '../../lib/curriculum';
-import { lessonsFor, visibleLessons } from '../../lib/lessons';
+import { tallyLabel, tallySentence, trackCoverage } from '../../lib/coverage';
+import { loadCurriculum, type Track } from '../../lib/curriculum';
+import { lessonRefs, visibleLessons } from '../../lib/lessons';
 
 export function getStaticPaths() {
   return loadCurriculum().tracks.map((track) => ({ params: { track: track.id }, props: { track } }));
@@ -13,68 +15,110 @@ interface Props {
 }
 
 const { track } = Astro.props;
-const lessons = lessonsFor(await visibleLessons(), track.id);
+const curriculum = loadCurriculum();
+const coverage = trackCoverage(track, curriculum.meta.shared_core, lessonRefs(await visibleLessons()));
 const base = import.meta.env.BASE_URL;
-const covering = (id: string) => lessons.filter((l) => l.entry.data.curriculum.includes(id));
+const percent = (covered: number, total: number): number =>
+  total === 0 ? 0 : Math.round((100 * covered) / total);
 ---
 
 <Base title={track.label}>
   <nav class="fil" aria-label="Fil d'Ariane"><a href={`${base}etudiants/`}>Par filière</a></nav>
   <h1>{track.label}</h1>
-  <p class="lede">Programme officiel et leçons disponibles.</p>
+  <p class="lede">Ce que le site couvre déjà du programme officiel, et ce qui reste à venir.</p>
+
+  <dl class="readouts">
+    <div>
+      <dt>Leçons pour cette filière</dt>
+      <dd>{coverage.lessons.length}</dd>
+    </div>
+    <div>
+      <dt>Thèmes du tronc commun avec une leçon</dt>
+      <dd>{tallyLabel(coverage.coreTally)}</dd>
+    </div>
+    <div>
+      <dt>Entrées du programme officiel avec une leçon</dt>
+      <dd>{tallyLabel(coverage.programme)}</dd>
+    </div>
+  </dl>
+  <p class="meta">
+    Une entrée est comptée dès qu'une leçon s'y rapporte : cela ne veut pas dire que tout son
+    contenu est traité.
+  </p>
+
+  <section>
+    <h2 id="tronc-commun">Tronc commun du premier cycle</h2>
+    <p class="meta">
+      Six thèmes communs à toutes les filières. Ce découpage est celui du site, pas un texte
+      officiel.
+    </p>
+    <div class="table-scroll" role="group" tabindex="0" aria-label="Tronc commun du premier cycle">
+      <table class="programme">
+        <thead>
+          <tr>
+            <th scope="col">Thème</th>
+            <th scope="col">Leçons</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            coverage.core.map((entry) => (
+              <tr>
+                <td>{entry.title}</td>
+                <td><EntryLessons lessons={entry.lessons} /></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   {
-    track.frameworks.map((fw) => {
-      const entries = frameworkEntries(fw);
-      return (
-        <section>
-          <h2>{fw.label}</h2>
-          <p class="meta">
-            {fw.text}
-            {fw.status && (
-              <>
-                {' '}
-                <span class={`badge ${fw.status === 'P' ? '' : 'warn'}`}>{STATUS_LABELS[fw.status]}</span>
-              </>
-            )}
-          </p>
-          {fw.cohorts && <p class="meta">Promotions concernées : {fw.cohorts}</p>}
-          {entries.length > 0 && (
-            <div class="table-scroll" role="group" tabindex="0" aria-label={`Programme : ${fw.label}`}>
-            <table class="programme">
-              <thead>
-                <tr>
-                  <th scope="col">Code</th>
-                  <th scope="col">Intitulé</th>
-                  <th scope="col">Leçons</th>
-                </tr>
-              </thead>
-              <tbody>
-                {entries.map((e) => (
-                  <tr>
-                    <td class="code">{e.code ?? ''}</td>
-                    <td>{e.title}</td>
-                    <td>
-                      {covering(e.id).length === 0 ? (
-                        <span class="meta">À venir</span>
-                      ) : (
-                        <ul class="plain">
-                          {covering(e.id).map((l) => (
-                            <li>
-                              <a href={`${base}lecons/${l.slug}/`}>{l.entry.data.title}</a>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            </div>
+    coverage.frameworks.map(({ framework: fw, entries, covered, total }) => (
+      <section>
+        <h2>{fw.label}</h2>
+        <p class="meta">
+          {fw.text}
+          {fw.status && (
+            <>
+              {' '}
+              <span class={`badge ${fw.status === 'P' ? '' : 'warn'}`}>{STATUS_LABELS[fw.status]}</span>
+            </>
           )}
-        </section>
-      );
-    })
+        </p>
+        {fw.cohorts && <p class="meta">Promotions concernées : {fw.cohorts}</p>}
+        {total > 0 && (
+          <>
+            <p class="couverture">
+              {tallySentence({ covered, total })}
+              <span class="jauge" aria-hidden="true">
+                <span style={`width: ${percent(covered, total)}%`} />
+              </span>
+            </p>
+            <div class="table-scroll" role="group" tabindex="0" aria-label={`Programme : ${fw.label}`}>
+              <table class="programme">
+                <thead>
+                  <tr>
+                    <th scope="col">Code</th>
+                    <th scope="col">Intitulé</th>
+                    <th scope="col">Leçons</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {entries.map((entry) => (
+                    <tr>
+                      <td class="code">{entry.code ?? ''}</td>
+                      <td>{entry.title}</td>
+                      <td><EntryLessons lessons={entry.lessons} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </section>
+    ))
   }
 </Base>

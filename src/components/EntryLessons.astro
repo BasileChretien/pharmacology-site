@@ -1,0 +1,25 @@
+---
+// The lessons filed under one entry of a programme, or the word that says none is written yet.
+import type { LessonRef } from '../lib/coverage';
+
+interface Props {
+  lessons: readonly LessonRef[];
+}
+
+const { lessons } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+{
+  lessons.length === 0 ? (
+    <span class="meta">À venir</span>
+  ) : (
+    <ul class="plain">
+      {lessons.map((lesson) => (
+        <li>
+          <a href={`${base}lecons/${lesson.slug}/`}>{lesson.title}</a>
+        </li>
+      ))}
+    </ul>
+  )
+}
