@@ -159,11 +159,6 @@ export function mountAccount(
       if (!sameProgress(result, merged)) schedule();
       say(`Progression synchronisée à ${hour.format(now())}.`);
     } catch (error) {
-      // The server asked for a pause: what waits goes out a few seconds later.
-      if (error instanceof SocialError && error.kind === 'too_many_requests') {
-        say(SYNC_LATER);
-        return schedule();
-      }
       say(explain(error, SYNC_LATER));
     }
   }
