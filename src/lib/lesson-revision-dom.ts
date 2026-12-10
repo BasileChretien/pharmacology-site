@@ -21,6 +21,9 @@ export function mountLessonRevision(
   let track = '';
   try {
     track = store.getItem(TRACK_STORAGE_KEY) ?? '';
+    // A saved track the picker no longer offers counts as no choice, as the picker shows it.
+    const offered = trackSelect ? [...trackSelect.options].map((option) => option.value) : null;
+    if (offered && !offered.includes(track)) track = '';
   } catch {
     // Storage is blocked: every track is counted until the reader chooses one.
   }

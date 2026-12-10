@@ -120,12 +120,16 @@ export function mountRevision(root: HTMLElement): void {
     const scope = lesson() === '' ? '' : ' dans cette leçon';
     if (deck.length === 0) {
       text.textContent = "Aucune carte n'est encore publiée.";
-    } else if (q.nextDue) {
-      text.textContent = `Rien à réviser pour l'instant${scope}. Prochaine carte : ${dateTime.format(new Date(q.nextDue))}.`;
-    } else if (q.locked > 0 || q.waiting > 0) {
-      text.textContent = `Rien à réviser pour l'instant${scope}. De nouvelles cartes arriveront demain ou quand le niveau précédent sera maîtrisé.`;
     } else {
-      text.textContent = `Rien à réviser pour l'instant${scope}.`;
+      // Both reasons can hold at once: new cards held back, and a started card due later.
+      const fresh =
+        q.locked > 0 || q.waiting > 0
+          ? ' De nouvelles cartes arriveront demain ou quand le niveau précédent sera maîtrisé.'
+          : '';
+      const later = q.nextDue
+        ? ` Prochaine carte à revoir : ${dateTime.format(new Date(q.nextDue))}.`
+        : '';
+      text.textContent = `Rien à réviser pour l'instant${scope}.${fresh}${later}`;
     }
   }
 
