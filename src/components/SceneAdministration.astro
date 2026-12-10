@@ -1,9 +1,12 @@
 ---
 // Pictograms for the lessons on administration and dose calculation, drawn inside the <svg> of Scene.astro.
-// They hold no text.
+// They hold no text. Each is data: shapes drawn in both states, then those of each state.
 // Shapes carry the meaning: capsule = medicine, sheet with lines = a written document (a wavy
-// line is its signature), figure = a person, star = an error or an emergency, tick = checked,
-// eye = someone looks or reads, thick upright bar = a barrier.
+// line is its signature), bust = a person (a stethoscope for the prescriber, a badge for a nurse,
+// a notebook for the student, a round collar for the patient), star = an error or an emergency,
+// tick = checked, eye = someone looks or reads, thick upright bar = a barrier.
+import { arrow, box, ellipse, pill, r, shape, wall, type Picture, type Shape } from '../lib/scene-shapes';
+
 export const ADMINISTRATION_SCENES = [
   'barrier-last',
   'right-1',
@@ -46,543 +49,432 @@ interface Props {
 }
 
 const { name } = Astro.props;
-const capsule = 'M7 0h12a7 7 0 0 1 0 14h-12a7 7 0 0 1 0 -14z M13 0v14';
-const at = (x: number, y: number): string => `translate(${x} ${y})`;
-const r = (v: number): number => Math.round(v * 10) / 10;
 
-/** A straight arrow from one point to another. */
-function arrowTo(x1: number, y1: number, x2: number, y2: number): string {
-  const length = Math.hypot(x2 - x1, y2 - y1);
-  const ux = (x2 - x1) / length;
-  const uy = (y2 - y1) / length;
-  const bx = x2 - 9 * ux;
-  const by = y2 - 9 * uy;
-  return `M${x1} ${y1}L${x2} ${y2}M${r(bx - 6 * uy)} ${r(by + 6 * ux)}L${x2} ${y2}L${r(bx + 6 * uy)} ${r(by - 6 * ux)}`;
+type Role = 'patient' | 'nurse' | 'doctor' | 'student' | 'second';
+type Point = [number, number];
+
+const circle = (cx: number, cy: number, q: number): string => ellipse(cx, cy, q, q);
+const pills = (list: Point[]): Shape[] => list.flatMap(([x, y]) => pill(x, y));
+
+/** A person: head centred on (x, y), shoulders below. 30 wide, 54 high. */
+function person(x: number, y: number, role: Role): Shape[] {
+  const out = [
+    shape('skin', box(x - 4, y + 6, 8, 12)),
+    shape(`cloth ${role}`, `M${x - 15} ${y + 45}v-13q0 -15 15 -15q15 0 15 15v13z`),
+    role === 'patient'
+      ? shape('collar', `M${x - 6.5} ${y + 18.5}q6.5 7 13 0`)
+      : shape('skin', `M${x - 5.5} ${y + 17.8}L${x} ${y + 26}L${x + 5.5} ${y + 17.8}z`),
+    shape('skin', circle(x, y, 9)),
+    shape('hair', `M${x - 9.3} ${y + 1}a9.3 9.3 0 0 1 18.6 0q-3 -5.5 -9.3 -5.5t-9.3 5.5z`),
+  ];
+  if (role === 'nurse' || role === 'second') out.push(shape('paper', box(x + 4, y + 31, 7, 8, 1)));
+  if (role === 'student') out.push(shape('paper', box(x - 8, y + 30, 16, 11, 1)), shape('ink-line', `M${x} ${y + 30}v11`));
+  if (role === 'doctor') {
+    out.push(shape('steth', `M${x - 6} ${y + 20}q-2 14 5 15q7 1 7 -8`), shape('metal', circle(x + 6.4, y + 25.5, 3)));
+  }
+  return out;
 }
-/** A person: head centred on (x, y), shoulders below. 28 wide, 53 high. */
-const person = (x: number, y: number): string =>
-  `M${x - 9} ${y}a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM${x - 14} ${y + 44}v-14a14 14 0 0 1 28 0v14z`;
-/** A sheet of paper, 34 by 44, from its top left corner. */
-const sheet = (x: number, y: number): string => `M${x} ${y}h34v44h-34z`;
-const lines = (x: number, y: number): string => `M${x + 6} ${y + 10}h22M${x + 6} ${y + 19}h22M${x + 6} ${y + 28}h14`;
-const signature = (x: number, y: number): string => `M${x + 8} ${y + 39}q4 -7 8 0t8 0`;
-const tick = (x: number, y: number): string => `M${x} ${y}l5 6l10 -13`;
-const cross = (x: number, y: number): string => `M${x} ${y}l12 12m0 -12l-12 12`;
-const star = 'M0 -25l7 13l14 -3l-9 12l9 12l-14 -3l-7 13l-7 -13l-14 3l9 -12l-9 -12l14 3z';
-const eye = (x: number, y: number): string => `M${x - 12} ${y}q12 -11 24 0q-12 11 -24 0z`;
+
+/** A sheet of paper with a folded corner, 34 by 44, from its top left corner. */
+function sheet(x: number, y: number, mark: 'sign' | 'tick' | 'short' | 'none' = 'sign'): Shape[] {
+  const text = mark === 'short' ? `M${x + 6} ${y + 14}h16M${x + 6} ${y + 26}h10` : `M${x + 6} ${y + 12}h16M${x + 6} ${y + 20}h22M${x + 6} ${y + 28}h14`;
+  const out = [shape('paper', `M${x} ${y}h26l8 8v36h-34z`), shape('paper-fold', `M${x + 26} ${y}v8h8z`), shape('paper-line', text)];
+  if (mark === 'sign') out.push(shape('ink-line', `M${x + 8} ${y + 39}q4 -7 8 0t8 0`));
+  if (mark === 'tick') out.push(shape('ink-line', `M${x + 9} ${y + 36}l4 4.5l8 -9`));
+  return out;
+}
+
+const STAR: Point[] = [[0, -25], [7, -12], [21, -15], [12, -3], [21, 9], [7, 6], [0, 19], [-7, 6], [-21, 9], [-12, -3], [-21, -15], [-7, -12]];
+const starPath = (cx: number, cy: number, k: number): string => `M${STAR.map(([px, py]) => `${r(cx + px * k)} ${r(cy + (py + 3) * k)}`).join('L')}z`;
+/** An error or an emergency: a star whose top point is 25 above (x, y), as large as `k`. */
+const star = (x: number, y: number, k = 1): Shape[] => [shape('toxic', starPath(x, y - 3 * k, k)), shape('toxic-core', starPath(x, y - 3 * k, k * 0.4))];
+
+/** Someone looks or reads. */
+const eye = (x: number, y: number): Shape[] => [
+  shape('eye-white', `M${x - 13} ${y}q13 -12 26 0q-13 12 -26 0z`),
+  shape('iris', circle(x, y, 5)),
+  shape('pupil', circle(x, y, 2.3)),
+];
+
+/** Checked: a tick on a disc. */
+const ok = (x: number, y: number): Shape[] => [shape('ok', circle(x, y, 10)), shape('arrow', `M${x - 5.5} ${y + 0.5}l4 4.5l7 -9.5`)];
+
 /** A speech bubble, 64 by 30, with its tail under the left or the right end. */
-const bubble = (x: number, y: number, tailRight: boolean): string =>
-  `M${x + 8} ${y}h48a8 8 0 0 1 8 8v14a8 8 0 0 1 -8 8h-${tailRight ? 4 : 34}l-6 9l-2 -9h-${tailRight ? 36 : 6}a8 8 0 0 1 -8 -8v-14a8 8 0 0 1 8 -8z`;
-const pairs = (list: number[][]): [number, number][] => list.map((p) => [p[0] ?? 0, p[1] ?? 0]);
+const bubble = (x: number, y: number, tailRight: boolean): Shape[] => [
+  shape(
+    'paper',
+    `M${x + 8} ${y}h48a8 8 0 0 1 8 8v14a8 8 0 0 1 -8 8h-${tailRight ? 4 : 34}l-6 9l-2 -9h-${tailRight ? 36 : 6}a8 8 0 0 1 -8 -8v-14a8 8 0 0 1 8 -8z`,
+  ),
+  shape('paper-line', `M${x + 12} ${y + 10}h40M${x + 12} ${y + 20}h28`),
+];
+
+/** A syringe lying down: its barrel starts at x, is centred on y and is `length` long; `filled` is the part holding liquid. */
+function syringe(x: number, y: number, length: number, filled: number, onLine = false): Shape[] {
+  const stopper = x + r(filled * length);
+  const marks = Array.from({ length: Math.floor((length - 8) / 10) }, (_, i) => `M${x + 10 * (i + 1)} ${y - 11}v${i % 2 ? 7 : 4}`).join('');
+  return [
+    ...(onLine ? [] : [shape('needle', `M${x - 9} ${y}H${x - 36}`)]),
+    shape('metal', `M${x} ${y - 6}l-9 3v6l9 3z`),
+    shape('glass', box(x, y - 11, length, 22, 2)),
+    ...(filled > 0 ? [shape('fluid', box(x + 1.5, y - 9.5, stopper - x - 1.5, 19))] : []),
+    shape('metal', box(stopper + 6, y - 2.5, 70, 5)),
+    shape('rubber', box(stopper, y - 9.5, 6, 19, 1)),
+    shape('metal', box(x + length - 2, y - 16, 4, 32, 1)),
+    shape('metal', box(stopper + 76, y - 11, 4, 22, 1)),
+    shape('grad', marks),
+    shape('shine', `M${x + 5} ${y - 7.5}H${x + length - 8}`),
+  ];
+}
+
+/** A vial with its cap and a blank label, 30 by 50. */
+const vial = (x: number, y: number): Shape[] => [
+  shape('glass', box(x + 10, y + 6, 10, 8)),
+  shape('metal', box(x + 7, y, 16, 7, 2)),
+  shape('glass', box(x, y + 13, 30, 37, 4)),
+  shape('fluid', box(x + 1.5, y + 30, 27, 18.5, 3)),
+  shape('paper', box(x + 3, y + 20, 24, 18, 1.5)),
+  shape('paper-line', `M${x + 7} ${y + 26}h16M${x + 7} ${y + 32}h10`),
+];
+
+/** An open glass container holding liquid up to `level`. */
+const beaker = (x: number, y: number, w: number, h: number, level: number): Shape[] => [
+  shape('glass', `M${x - 4} ${y}h4v${h - 7}q0 7 7 7h${w - 14}q7 0 7 -7v${-(h - 7)}h4`),
+  shape('fluid', `M${x + 1.5} ${level}h${w - 3}v${y + h - level - 7}q0 5.5 -5.5 5.5h${-(w - 14)}q-5.5 0 -5.5 -5.5z`),
+  shape('shine', `M${x + 6} ${y + 6}v${h - 20}`),
+];
+
+/** A round tablet seen from above, and another medicine as a small square pack. */
+const tablet = (x: number, y: number): Shape[] => [shape('tablet', circle(x, y, 9)), shape('tablet-line', `M${x - 6} ${y}h12`)];
+const pack = (x: number, y: number): Shape => shape('substrate', box(x, y, 18, 18, 3));
+
+/** A carton of medicines, 40 by 26. */
+const carton = (x: number, y: number): Shape[] => [
+  shape('paper', box(x, y, 40, 26, 2)),
+  shape('carton-band', `M${x} ${y + 19}h40v5q0 2 -2 2h-36q-2 0 -2 -2z`),
+  ...pill(x + 7, y + 3),
+];
+
+const timeline = shape('arrow', 'M16 124H224m-8 -7l8 7l-8 7');
+const stripes = (from: number, to: number): Shape =>
+  shape('bar-stripe', Array.from({ length: Math.floor((to - from - 6) / 10) }, (_, i) => `M114 ${from + 12 + i * 10}l12 -7`).join(''));
+const bar = (y: number, h: number): Shape[] => [shape('target', box(113, y, 14, h, 3)), stripes(y, y + h)];
 
 const RIGHTS = ['right-1', 'right-2', 'right-3', 'right-4', 'right-5'];
-const right = RIGHTS.indexOf(name);
-const boxX = (i: number): number => 15 + i * 44;
-const timeline = 'M16 124H224m-8 -7l8 7l-8 7';
-const links = 'M68 40H166M52 82L92 116M186 68L150 114';
+const tileX = (i: number): number => 13 + i * 44;
+/** What each of the five tiles checks: the patient, the medicine, the dose, the route, the time. */
+function rightIcon(i: number): Shape[] {
+  const cx = tileX(i) + 19;
+  const cy = 87;
+  if (i === 0) return [shape('cloth patient', `M${cx - 11} ${cy + 13}v-4q0 -9 11 -9q11 0 11 9v4z`), shape('skin', circle(cx, cy - 6, 6))];
+  if (i === 1) return pill(cx - 13, cy - 7);
+  if (i === 2) {
+    return [shape('glass', `M${cx - 10} ${cy - 10}h20l-3 21h-14z`), shape('fluid', `M${cx - 8.2} ${cy + 1}h16.4l-1.3 9h-13.8z`)];
+  }
+  if (i === 3) {
+    return [shape('icon-line', `M${cx - 12} ${cy}h9l11 -9m-5 0h5v5M${cx - 3} ${cy}l11 9m-5 0h5v-5`)];
+  }
+  return [shape('paper', circle(cx, cy, 12)), shape('ink-line', `M${cx} ${cy - 7}V${cy}l5 3`)];
+}
+function rights(chosen: number): Picture {
+  const cx = tileX(chosen) + 19;
+  return {
+    base: [
+      ...RIGHTS.flatMap((_, i) => [shape(i === chosen ? 'tile-on' : 'tile', box(tileX(i), 68, 38, 38, 6)), ...rightIcon(i)]),
+      shape('arrow', `M${cx} 28v30m-6 -7l6 7l6 -7`),
+    ],
+    off: [],
+    on: ok(cx, 126),
+  };
+}
+
+const LINKS = 'M68 40H166M52 82L92 116M186 68L150 114';
+const STOMACH = 'M72 -2V22C72 52 52 84 20 92L-2 96V128L20 126C60 124 80 146 126 146C190 146 232 110 232 62C232 26 200 6 162 6C130 6 104 14 94 26V-2Z';
+const ACID: Point[] = [[112, 30], [172, 28], [208, 74], [186, 112], [112, 124], [66, 106]];
+const acid = (list: Point[]): Shape[] => list.map(([x, y]) => shape('ion', circle(x, y, 5)));
+const DROP = (y: number): Shape => shape('drop', `M120 ${y - 6}q4.5 5.5 4.5 8a4.5 4.5 0 0 1 -9 0q0 -2.5 4.5 -8z`);
+
+const PICTURES: Record<string, () => Picture> = {
+  'barrier-last': () => ({
+    base: [...star(40, 78), ...person(204, 52, 'patient')],
+    off: [...bar(12, 42), ...bar(98, 40), arrow(66, 76, 180, 76)],
+    on: [...bar(12, 126), arrow(66, 76, 103, 76)],
+  }),
+  'order-role': () => ({
+    base: [...person(120, 48, 'nurse'), ...person(206, 48, 'patient'), arrow(142, 76, 184, 76), ...pill(150, 50)],
+    off: [],
+    on: [...sheet(18, 50), arrow(60, 76, 98, 76)],
+  }),
+  'help-vs-act': () => ({
+    base: [],
+    off: [
+      shape('glass', 'M28 58h64l-8 52h-48z'),
+      ...pills([[40, 72], [54, 90]]),
+      shape('glass', ellipse(60, 58, 32, 4.5)),
+      arrow(104, 84, 160, 84),
+      ...person(196, 56, 'patient'),
+    ],
+    on: [
+      shape('case', box(14, 40, 104, 72, 8)),
+      ...[0, 1, 2].flatMap((i) => [0, 1].map((j) => shape('well', box(20 + i * 32, 46 + j * 32, 28, 28, 5)))),
+      ...pills([[21, 53], [53, 85], [85, 53]]),
+      shape('ceramic', 'M150 84h70q0 40 -35 40q-35 0 -35 -40z'),
+      shape('ceramic', box(170, 122, 30, 7, 2)),
+      shape('ceramic-in', ellipse(185, 84, 35, 7)),
+      ...([[172, 84], [181, 87], [190, 83], [198, 86], [185, 81]] as Point[]).map(([x, y]) => shape('powder', circle(x, y, 2.6))),
+      shape('pestle-edge', 'M210 24L191 80'),
+      shape('pestle', 'M210 24L191 80'),
+    ],
+  }),
+  student: () => ({
+    base: [],
+    off: [...person(120, 44, 'student'), ...ok(120, 116)],
+    on: [
+      ...person(88, 50, 'student'),
+      ...person(156, 50, 'second'),
+      shape('arrow', 'M88 108q34 24 68 0'),
+      ...eye(122, 34),
+    ],
+  }),
+  copy: () => ({
+    base: [],
+    off: [...sheet(103, 40), arrow(40, 62, 92, 62), arrow(200, 62, 148, 62), ...ok(120, 112)],
+    on: [...sheet(40, 46), arrow(86, 68, 136, 68), ...sheet(148, 46, 'short'), ...star(206, 70, 0.7)],
+  }),
+  verbal: () => ({
+    base: [...person(36, 70, 'doctor'), ...person(204, 70, 'nurse')],
+    off: [...bubble(54, 22, false), arrow(62, 96, 178, 96)],
+    on: [...bubble(122, 22, true), arrow(178, 84, 62, 84), ...sheet(103, 98)],
+  }),
+  'doc-after': () => ({
+    base: [timeline, ...star(120, 94)],
+    off: bubble(88, 18, false),
+    on: sheet(170, 68),
+  }),
+  'doc-before': () => ({
+    base: [timeline, ...star(120, 94), ...sheet(26, 68)],
+    off: [],
+    on: sheet(170, 68),
+  }),
+  'label-thrice': () => ({
+    base: [...[29, 105, 181].flatMap((x) => vial(x, 66)), arrow(66, 96, 96, 96), arrow(142, 96, 172, 96), ...eye(44, 40)],
+    off: [],
+    on: [...eye(120, 40), ...eye(196, 40)],
+  }),
+  blister: () => ({
+    base: [],
+    off: [
+      shape('foil', box(30, 32, 180, 86, 8)),
+      ...([[46, 46], [106, 46], [46, 84], [106, 84]] as Point[]).flatMap(([x, y]): Shape[] => [shape('glass', box(x - 6, y - 6, 38, 26, 13)), ...pill(x, y)]),
+      shape('paper', box(160, 40, 42, 70, 3)),
+      shape('paper-line', 'M168 54h26M168 68h26M168 82h26M168 96h14'),
+    ],
+    on: [shape('zone', box(22, 26, 196, 100, 12)), ...pills([[44, 44], [132, 38], [88, 76], [160, 96]])],
+  }),
+  'syringe-label': () => ({
+    base: syringe(60, 96, 90, 0.65),
+    off: [],
+    on: [shape('icon-line', 'M108 62V85'), shape('paper', box(72, 22, 72, 40, 3)), shape('paper-line', 'M82 35h52M82 48h32')],
+  }),
+  interrupted: () => ({
+    base: [],
+    off: [...syringe(60, 96, 90, 0.4), ...star(196, 40)],
+    on: [...syringe(60, 96, 90, 0), shape('arrow', 'M134 44a22 22 0 1 1 -22 -22m-9 -8l9 8l-9 8')],
+  }),
+  match: () => ({
+    base: [
+      ...person(44, 28, 'patient'),
+      ...sheet(176, 16),
+      ...pill(94, 122),
+      shape('paper', box(126, 116, 26, 24, 2)),
+      shape('paper-line', 'M131 124h16M131 132h10'),
+    ],
+    off: [shape('filter', LINKS)],
+    on: [shape('arrow', LINKS), ...ok(117, 22), ...ok(54, 108), ...ok(186, 100)],
+  }),
+  'two-ids': () => ({
+    base: person(84, 44, 'patient'),
+    off: [
+      shape('metal', 'M136 78v54M228 98v34'),
+      shape('paper', box(136, 106, 92, 14, 4)),
+      shape('paper', box(140, 96, 28, 11, 5)),
+      shape('paper', box(164, 34, 40, 34, 4)),
+      shape('bad-cross', 'M175 42l18 18m0 -18l-18 18'),
+    ],
+    on: [
+      shape('band', ellipse(84, 118, 17, 9)),
+      shape('paper', box(73, 105, 22, 9, 2)),
+      shape('paper-line', 'M78 109.5h12'),
+      ...[36, 80].flatMap((y) => [shape('paper', box(140, y, 44, 26, 3)), shape('paper-line', `M148 ${y + 9}h28M148 ${y + 17}h18`), ...ok(206, y + 13)]),
+    ],
+  }),
+  'record-time': () => ({
+    base: [timeline, ...pill(26, 98), shape('arrow', 'M39 118v12')],
+    off: [shape('filter', 'M62 88H164'), ...sheet(172, 66, 'tick')],
+    on: sheet(62, 66, 'tick'),
+  }),
+  monitor: () => ({
+    base: [timeline, ...pill(26, 98), shape('arrow', 'M39 118v12')],
+    off: [],
+    on: [86, 136, 186].flatMap((x) => [shape('arrow', `M${x} 112v18`), ...eye(x, 98)]),
+  }),
+  bypass: () => ({
+    base: [
+      ...sheet(14, 34),
+      shape('paper', box(94, 34, 48, 46, 4)),
+      shape('awning', 'M90 34h56l-5 -10h-46z'),
+      shape('pharma-cross', 'M113 44h10v8h8v10h-8v8h-10v-8h-8v-10h8z'),
+      ...person(206, 34, 'nurse'),
+    ],
+    off: [arrow(54, 58, 88, 58), arrow(148, 58, 184, 58), ...ok(142, 82), ...pill(152, 34)],
+    on: [shape('arrow', 'M40 88q80 70 152 6m-12 2l12 -2l-1 12'), ...pill(104, 126)],
+  }),
+  dilute: () => ({
+    base: [],
+    off: [...beaker(20, 44, 64, 62, 52), ...pills([[25, 58], [54, 58], [25, 80], [54, 80]])],
+    on: [...beaker(20, 44, 200, 62, 52), ...pills([[30, 58], [82, 80], [134, 58], [186, 80]])],
+  }),
+  margin: () => ({
+    base: [timeline],
+    off: [
+      shape('zone', box(60, 40, 130, 84)),
+      shape('target-line', 'M60 40V124'),
+      shape('ion', circle(60, 28, 9)),
+      shape('toxic', 'M190 40V124'),
+      ...star(190, 24, 0.6),
+    ],
+    on: [
+      shape('zone', box(104, 40, 30, 84)),
+      shape('target-line', 'M104 40V124'),
+      shape('ion', circle(104, 28, 9)),
+      shape('toxic', 'M134 40V124'),
+      ...star(134, 24, 0.6),
+    ],
+  }),
+  'double-check': () => ({
+    base: [...person(70, 22, 'nurse'), ...person(170, 22, 'second'), ...sheet(53, 84, 'none')],
+    off: [shape('filter', 'M150 44L98 86'), ...eye(120, 18)],
+    on: [...sheet(153, 84, 'none'), shape('arrow', 'M98 100h44'), ...ok(120, 124)],
+  }),
+  bins: () => ({
+    base: [20, 90, 160].flatMap((x) => [shape('zone', box(x, 36, 60, 76)), shape('metal', box(x - 3, 104, 66, 14, 3))]),
+    off: [
+      ...pill(26, 46),
+      ...tablet(62, 84),
+      pack(26, 76),
+      ...tablet(108, 56),
+      ...pill(110, 82),
+      pack(170, 48),
+      ...pill(182, 82),
+    ],
+    on: [...pills([[26, 54], [44, 80]]), ...tablet(108, 86), ...tablet(132, 86), pack(170, 76), pack(194, 76)],
+  }),
+  'hand-over': () => ({
+    base: [...person(40, 50, 'patient'), ...person(200, 50, 'nurse')],
+    off: carton(64, 72),
+    on: [arrow(64, 84, 128, 84), ...carton(136, 72)],
+  }),
+  'crush-lp': () => ({
+    base: [...wall(78, 104, [[44, 146], [150, 144]]), arrow(180, 36, 180, 122)],
+    off: [
+      shape('tablet', box(30, 18, 110, 44, 20)),
+      shape('tablet-line', box(36, 24, 98, 32, 14)),
+      ...pills([[44, 33], [74, 33], [104, 33], [196, 126]]),
+    ],
+    on: [
+      shape('tablet', 'M30 40Q30 20 50 20H62L54 40L64 60H50Q30 60 30 40z'),
+      shape('tablet', 'M74 16H98L90 36L100 58H78L68 38z'),
+      shape('tablet', 'M110 22H122Q142 22 142 42Q142 62 122 62H114L104 42z'),
+      ...pills([[16, 122], [58, 133], [100, 121], [138, 133], [200, 124]]),
+    ],
+  }),
+  'crush-coated': () => ({
+    base: [
+      shape('stomach-edge', STOMACH),
+      shape('stomach', STOMACH),
+      shape('gut-fold', 'M150 22q40 4 58 36M200 118q-30 18 -66 14M34 106q18 -6 34 -4'),
+      ...acid(ACID),
+    ],
+    off: [shape('tablet', box(102, 55, 66, 42, 21)), shape('coat-edge', box(100, 53, 70, 46, 23)), shape('coat', box(100, 53, 70, 46, 23)), ...pill(122, 69)],
+    on: [
+      shape('coat-edge broken', box(100, 53, 70, 46, 23)),
+      shape('coat broken', box(100, 53, 70, 46, 23)),
+      ...pill(122, 69),
+      ...acid([[108, 64], [162, 90]]),
+      shape('icon-line', 'M114 60l42 32m0 -32l-42 32'),
+    ],
+  }),
+  home: () => ({
+    base: [
+      shape('paper-line', 'M4 138H236'),
+      shape('chimney', box(116, 24, 13, 26)),
+      shape('house', 'M20 66L84 20L148 66V138H20Z'),
+      shape('roof', 'M10 70L84 17L158 70'),
+    ],
+    off: [...person(58, 90, 'patient'), ...person(110, 90, 'nurse')],
+    on: [...person(64, 90, 'patient'), ...pill(98, 118), ...person(206, 90, 'nurse'), shape('filter', 'M160 112H186')],
+  }),
+  'swallow-alt': () => ({
+    base: [],
+    off: [shape('tablet-side', 'M72 66v14a48 22 0 0 0 96 0v-14'), shape('tablet', ellipse(120, 66, 48, 22)), shape('tablet-line', 'M80 66h80')],
+    on: [
+      shape('glass', box(108, 26, 24, 14)),
+      shape('metal', box(103, 12, 34, 15, 3)),
+      shape('glass', 'M102 38h36l12 16v70q0 6 -6 6h-48q-6 0 -6 -6v-70z'),
+      shape('fluid', 'M91.5 66h57v57q0 5.5 -5.5 5.5h-46q-5.5 0 -5.5 -5.5z'),
+      shape('paper', box(94, 76, 52, 40, 3)),
+      ...pill(107, 83),
+      shape('paper-line', 'M104 106h32'),
+      shape('shine', 'M97 50v12'),
+    ],
+  }),
+  'drip-vs-pump': () => ({
+    base: [],
+    off: [
+      shape('glass', 'M82 -2V6q0 12 14 14h48q14 -2 14 -14V-2z'),
+      shape('fluid', 'M84 -2V5q0 11 12 13h48q12 -2 12 -13V-2z'),
+      shape('glass', box(115, 19, 10, 8)),
+      shape('tube-edge', 'M120 84V152'),
+      shape('tube', 'M120 84V152'),
+      shape('glass', box(104, 30, 32, 58, 8)),
+      shape('fluid', 'M105.5 68h29v12q0 6.5 -6.5 6.5h-16q-6.5 0 -6.5 -6.5z'),
+      shape('metal', box(101, 26, 38, 8, 2)),
+      shape('needle', 'M120 34v6'),
+      DROP(48),
+      DROP(61),
+      shape('paper', box(108, 106, 24, 24, 4)),
+      shape('metal', circle(124, 118, 6)),
+      shape('shine', 'M110 40v22'),
+    ],
+    on: [
+      shape('device', box(26, 82, 188, 52, 8)),
+      shape('metal', box(56, 72, 96, 11, 2)),
+      shape('tube-edge', 'M53 60H-2'),
+      shape('tube', 'M53 60H-2'),
+      ...syringe(62, 60, 80, 0.6, true),
+      shape('target', box(190, 40, 14, 44, 3)),
+      shape('screen', box(40, 92, 58, 30, 3)),
+      shape('screen-line', 'M48 102h30M48 112h18'),
+      ...[122, 144, 166].map((x) => shape('button', circle(x, 107, 6.5))),
+      arrow(238, 60, 210, 60),
+    ],
+  }),
+  'conc-double': () => ({
+    base: [...beaker(60, 20, 120, 110, 30), ...pills([[72, 42], [140, 64], [86, 100]])],
+    off: [],
+    on: pills([[132, 38], [74, 70], [138, 98]]),
+  }),
+};
+
+const chosen = RIGHTS.indexOf(name);
+const picture: Picture | undefined = chosen >= 0 ? rights(chosen) : PICTURES[name]?.();
 ---
 
 {
-  name === 'barrier-last' && (
+  picture && (
     <>
-      <path class="toxic" transform={at(40, 78)} d={star} />
-      <path class="protein" d={person(204, 52)} />
-      <g class="s-off">
-        <rect class="target" x="114" y="12" width="12" height="42" />
-        <rect class="target" x="114" y="98" width="12" height="40" />
-        <path class="arrow" d={arrowTo(66, 76, 180, 76)} />
-      </g>
-      <g class="s-on">
-        <rect class="target" x="114" y="12" width="12" height="126" />
-        <path class="arrow" d={arrowTo(66, 76, 104, 76)} />
-      </g>
-    </>
-  )
-}
-{
-  right >= 0 && (
-    <>
-      {RIGHTS.map((_, i) => <rect class={i === right ? 'target' : 'membrane'} x={boxX(i)} y="58" width="34" height="34" rx="4" />)}
-      <path class="arrow" d={`M${boxX(right) + 17} 26v22m-6 -7l6 7l6 -7`} />
-      <g class="s-on">
-        <path class="arrow" d={tick(boxX(right) + 9, 76)} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'order-role' && (
-    <>
-      <path class="substrate" d={person(120, 48)} />
-      <path class="protein" d={person(206, 48)} />
-      <path class="arrow" d={arrowTo(142, 76, 184, 76)} />
-      <path class="drug" transform={at(150, 50)} d={capsule} />
-      <g class="s-on">
-        <path class="membrane" d={sheet(18, 50)} />
-        <path class="arrow" d={`${lines(18, 50)}${signature(18, 50)}`} />
-        <path class="arrow" d={arrowTo(60, 76, 98, 76)} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'help-vs-act' && (
-    <>
-      <g class="s-off">
-        <path class="membrane" d="M28 58h64l-8 52h-48z" />
-        <path class="drug" transform={at(40, 70)} d={capsule} />
-        <path class="drug" transform={at(52, 90)} d={capsule} />
-        <path class="arrow" d={arrowTo(104, 84, 160, 84)} />
-        <path class="protein" d={person(196, 56)} />
-      </g>
-      <g class="s-on">
-        {[0, 1, 2].map((i) => [0, 1].map((j) => <rect class="membrane" x={18 + i * 32} y={44 + j * 32} width="32" height="32" />))}
-        <path class="drug" transform={at(21, 53)} d={capsule} />
-        <path class="drug" transform={at(53, 85)} d={capsule} />
-        <path class="drug" transform={at(85, 53)} d={capsule} />
-        <path class="membrane" d="M150 84h70q0 44 -35 44q-35 0 -35 -44z" />
-        <path class="arrow" d="M204 30L186 96" />
-        {pairs([[168, 100], [180, 110], [194, 104], [186, 118], [174, 114], [200, 114]]).map(([x, y]) => <circle class="drug" cx={x} cy={y} r="4" />)}
-      </g>
-    </>
-  )
-}
-{
-  name === 'student' && (
-    <>
-      <g class="s-off">
-        <path class="substrate" d={person(120, 50)} />
-        <path class="arrow" d={tick(112, 122)} />
-      </g>
-      <g class="s-on">
-        <path class="substrate" d={person(88, 50)} />
-        <path class="ion" d={person(156, 50)} />
-        <path class="arrow" d="M88 106q34 24 68 0" />
-        <path class="arrow" d={eye(124, 40)} />
-        <circle class="dark" cx="122" cy="40" r="3" />
-      </g>
-    </>
-  )
-}
-{
-  name === 'copy' && (
-    <>
-      <g class="s-off">
-        <path class="membrane" d={sheet(103, 46)} />
-        <path class="arrow" d={`${lines(103, 46)}${signature(103, 46)}`} />
-        <path class="arrow" d={arrowTo(40, 68, 92, 68)} />
-        <path class="arrow" d={arrowTo(200, 68, 148, 68)} />
-        <path class="arrow" d={tick(112, 112)} />
-      </g>
-      <g class="s-on">
-        <path class="membrane" d={sheet(40, 46)} />
-        <path class="arrow" d={`${lines(40, 46)}${signature(40, 46)}`} />
-        <path class="arrow" d={arrowTo(86, 68, 136, 68)} />
-        <path class="membrane" d={sheet(148, 46)} />
-        <path class="arrow" d="M154 56h22M154 74h14" />
-        <path class="toxic" transform="translate(204 68) scale(0.7)" d={star} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'verbal' && (
-    <>
-      <path class="ion" d={person(36, 70)} />
-      <path class="substrate" d={person(204, 70)} />
-      <g class="s-off">
-        <path class="membrane" d={bubble(54, 22, false)} />
-        <path class="arrow" d="M66 32h40M66 42h28" />
-        <path class="arrow" d={arrowTo(62, 96, 178, 96)} />
-      </g>
-      <g class="s-on">
-        <path class="membrane" d={bubble(122, 22, true)} />
-        <path class="arrow" d="M134 32h40M134 42h28" />
-        <path class="arrow" d={arrowTo(178, 84, 62, 84)} />
-        <path class="membrane" d={sheet(103, 98)} />
-        <path class="arrow" d={`${lines(103, 98)}${signature(103, 98)}`} />
-      </g>
-    </>
-  )
-}
-{
-  (name === 'doc-after' || name === 'doc-before') && (
-    <>
-      <path class="arrow" d={timeline} />
-      <path class="toxic" transform={at(120, 94)} d={star} />
-      {name === 'doc-before' && (
-        <>
-          <path class="membrane" d={sheet(26, 68)} />
-          <path class="arrow" d={`${lines(26, 68)}${signature(26, 68)}`} />
-        </>
-      )}
-      {name === 'doc-after' && (
-        <g class="s-off">
-          <path class="membrane" d={bubble(88, 18, false)} />
-          <path class="arrow" d="M100 28h40M100 38h28" />
-        </g>
-      )}
-      <g class="s-on">
-        <path class="membrane" d={sheet(170, 68)} />
-        <path class="arrow" d={`${lines(170, 68)}${signature(170, 68)}`} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'label-thrice' && (
-    <>
-      {[20, 96, 172].map((x) => (
-        <>
-          <path class="drug" transform={at(x, 84)} d={capsule} />
-          <rect class="substrate" x={x + 28} y="80" width="20" height="22" />
-        </>
-      ))}
-      <path class="arrow" d={arrowTo(72, 118, 92, 118)} />
-      <path class="arrow" d={arrowTo(148, 118, 168, 118)} />
-      <path class="arrow" d={eye(44, 50)} />
-      <circle class="dark" cx="44" cy="50" r="3" />
-      <g class="s-on">
-        <path class="arrow" d={`${eye(120, 50)}${eye(196, 50)}`} />
-        <circle class="dark" cx="120" cy="50" r="3" />
-        <circle class="dark" cx="196" cy="50" r="3" />
-      </g>
-    </>
-  )
-}
-{
-  name === 'blister' && (
-    <>
-      <g class="s-off">
-        <rect class="membrane" x="40" y="36" width="126" height="80" rx="8" />
-        {pairs([[52, 50], [108, 50], [52, 86], [108, 86]]).map(([x, y]) => <path class="drug" transform={at(x, y)} d={capsule} />)}
-        <rect class="substrate" x="166" y="36" width="36" height="80" />
-        <path class="arrow" d="M174 52h20M174 66h20M174 80h20M174 94h12" />
-      </g>
-      <g class="s-on">
-        {pairs([[40, 44], [130, 36], [84, 78], [160, 96], [36, 108]]).map(([x, y]) => <path class="drug" transform={at(x, y)} d={capsule} />)}
-      </g>
-    </>
-  )
-}
-{
-  (name === 'syringe-label' || name === 'interrupted') && (
-    <>
-      <rect class="membrane" x="60" y="76" width="100" height="24" />
-      <path class="arrow" d="M60 88h-30M160 88h30m0 -14v28" />
-      {name === 'syringe-label' && (
-        <>
-          <rect class="vessel" x="62" y="78" width="62" height="20" />
-          <g class="s-on">
-            <path class="arrow" d="M110 76v-12" />
-            <rect class="substrate" x="76" y="26" width="68" height="38" />
-            <path class="arrow" d="M86 38h48M86 50h30" />
-          </g>
-        </>
-      )}
-      {name === 'interrupted' && (
-        <>
-          <g class="s-off">
-            <rect class="vessel" x="62" y="78" width="40" height="20" />
-            <path class="toxic" transform={at(196, 40)} d={star} />
-          </g>
-          <g class="s-on">
-            <path class="arrow" d="M134 46a22 22 0 1 1 -22 -22m-9 -8l9 8l-9 8" />
-          </g>
-        </>
-      )}
-    </>
-  )
-}
-{
-  name === 'match' && (
-    <>
-      <path class="protein" d={person(44, 28)} />
-      <path class="membrane" d={sheet(176, 16)} />
-      <path class="arrow" d={`${lines(176, 16)}${signature(176, 16)}`} />
-      <path class="drug" transform={at(98, 122)} d={capsule} />
-      <rect class="substrate" x="126" y="118" width="20" height="22" />
-      <g class="s-off">
-        <path class="filter" d={links} />
-      </g>
-      <g class="s-on">
-        <path class="arrow" d={links} />
-        <path class="arrow" d={`${tick(108, 26)}${tick(46, 104)}${tick(176, 100)}`} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'two-ids' && (
-    <>
-      <path class="protein" d={person(84, 44)} />
-      <g class="s-off">
-        <rect class="membrane" x="150" y="54" width="44" height="34" />
-        <path class="arrow" d={cross(166, 65)} />
-      </g>
-      <g class="s-on">
-        <rect class="target" x="96" y="82" width="12" height="8" />
-        <circle class="ion" cx="158" cy="52" r="10" />
-        <circle class="ion" cx="158" cy="92" r="10" />
-        <path class="arrow" d={`${tick(180, 52)}${tick(180, 92)}`} />
-      </g>
-    </>
-  )
-}
-{
-  (name === 'record-time' || name === 'monitor') && (
-    <>
-      <path class="arrow" d={timeline} />
-      <path class="drug" transform={at(26, 98)} d={capsule} />
-      <path class="arrow" d="M39 118v12" />
-      {name === 'record-time' && (
-        <>
-          <g class="s-off">
-            <path class="filter" d="M62 88H164" />
-            <path class="membrane" d={sheet(172, 66)} />
-            <path class="arrow" d={`${lines(172, 66)}${tick(180, 100)}`} />
-          </g>
-          <g class="s-on">
-            <path class="membrane" d={sheet(62, 66)} />
-            <path class="arrow" d={`${lines(62, 66)}${tick(70, 100)}`} />
-          </g>
-        </>
-      )}
-      {name === 'monitor' && (
-        <g class="s-on">
-          {[86, 136, 186].map((x) => (
-            <>
-              <path class="arrow" d={`${eye(x, 96)}M${x} 118v12`} />
-              <circle class="dark" cx={x} cy="96" r="3" />
-            </>
-          ))}
-        </g>
-      )}
-    </>
-  )
-}
-{
-  name === 'bypass' && (
-    <>
-      <path class="membrane" d={sheet(14, 34)} />
-      <path class="arrow" d={`${lines(14, 34)}${signature(14, 34)}`} />
-      <rect class="target" x="98" y="36" width="40" height="40" rx="4" />
-      <path class="substrate" d={person(206, 34)} />
-      <g class="s-off">
-        <path class="arrow" d={`${arrowTo(54, 56, 90, 56)}${arrowTo(146, 56, 184, 56)}${tick(110, 58)}`} />
-        <path class="drug" transform={at(150, 30)} d={capsule} />
-      </g>
-      <g class="s-on">
-        <path class="arrow" d="M40 88q80 70 152 6m-12 2l12 -2l-1 12" />
-        <path class="drug" transform={at(104, 122)} d={capsule} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'dilute' && (
-    <>
-      <g class="s-off">
-        <rect class="vessel" x="20" y="50" width="64" height="48" />
-        {pairs([[24, 56], [54, 56], [24, 78], [54, 78]]).map(([x, y]) => <path class="drug" transform={at(x, y)} d={capsule} />)}
-      </g>
-      <g class="s-on">
-        <rect class="vessel" x="20" y="50" width="200" height="48" />
-        {pairs([[30, 56], [82, 78], [134, 56], [186, 78]]).map(([x, y]) => <path class="drug" transform={at(x, y)} d={capsule} />)}
-      </g>
-    </>
-  )
-}
-{
-  name === 'margin' && (
-    <>
-      <path class="arrow" d={timeline} />
-      <g class="s-off">
-        <rect class="membrane" x="60" y="40" width="130" height="84" />
-        <path class="target-line" d="M60 40V124" />
-        <circle class="ion" cx="60" cy="28" r="9" />
-        <path class="toxic" d="M190 40V124" />
-        <path class="toxic" transform="translate(190 24) scale(0.6)" d={star} />
-      </g>
-      <g class="s-on">
-        <rect class="membrane" x="104" y="40" width="30" height="84" />
-        <path class="target-line" d="M104 40V124" />
-        <circle class="ion" cx="104" cy="28" r="9" />
-        <path class="toxic" d="M134 40V124" />
-        <path class="toxic" transform="translate(134 24) scale(0.6)" d={star} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'double-check' && (
-    <>
-      <path class="substrate" d={person(70, 22)} />
-      <path class="ion" d={person(170, 22)} />
-      <path class="membrane" d={sheet(53, 82)} />
-      <path class="arrow" d={lines(53, 82)} />
-      <g class="s-off">
-        <path class="filter" d="M150 40L98 84" />
-        <path class="arrow" d={eye(132, 22)} />
-        <circle class="dark" cx="130" cy="23" r="3" />
-      </g>
-      <g class="s-on">
-        <path class="membrane" d={sheet(153, 82)} />
-        <path class="arrow" d={lines(153, 82)} />
-        <path class="arrow" d={`M98 104h44${tick(112, 136)}`} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'bins' && (
-    <>
-      {[20, 90, 160].map((x) => <path class="membrane" d={`M${x} 40v70h60v-70`} />)}
-      <g class="s-off">
-        <path class="drug" transform={at(26, 50)} d={capsule} />
-        <circle class="ion" cx="62" cy="88" r="9" />
-        <rect class="substrate" x="26" y="80" width="18" height="18" />
-        <circle class="ion" cx="108" cy="58" r="9" />
-        <path class="drug" transform={at(110, 86)} d={capsule} />
-        <rect class="substrate" x="170" y="52" width="18" height="18" />
-        <path class="drug" transform={at(182, 86)} d={capsule} />
-      </g>
-      <g class="s-on">
-        <path class="drug" transform={at(26, 60)} d={capsule} />
-        <path class="drug" transform={at(26, 86)} d={capsule} />
-        <circle class="ion" cx="108" cy="92" r="9" />
-        <circle class="ion" cx="132" cy="92" r="9" />
-        <rect class="substrate" x="170" y="84" width="18" height="18" />
-        <rect class="substrate" x="194" y="84" width="18" height="18" />
-      </g>
-    </>
-  )
-}
-{
-  name === 'hand-over' && (
-    <>
-      <path class="protein" d={person(40, 50)} />
-      <path class="substrate" d={person(200, 50)} />
-      <g class="s-off">
-        <rect class="target" x="60" y="70" width="40" height="26" />
-        <path class="drug" transform={at(67, 76)} d={capsule} />
-      </g>
-      <g class="s-on">
-        <path class="arrow" d={arrowTo(64, 84, 128, 84)} />
-        <rect class="target" x="138" y="70" width="40" height="26" />
-        <path class="drug" transform={at(145, 76)} d={capsule} />
-      </g>
-    </>
-  )
-}
-{
-  (name === 'crush-lp' || name === 'crush-coated') && (
-    <>
-      <rect class="membrane" x="-2" y="84" width="244" height="18" />
-      <rect class="vessel" x="-2" y="102" width="244" height="50" />
-    </>
-  )
-}
-{
-  name === 'crush-lp' && (
-    <>
-      <path class="arrow" d={arrowTo(180, 44, 180, 112)} />
-      <g class="s-off">
-        <rect class="cell" x="30" y="20" width="110" height="44" rx="20" />
-        <path class="drug" transform={at(44, 35)} d={capsule} />
-        <path class="drug" transform={at(74, 35)} d={capsule} />
-        <path class="drug" transform={at(104, 35)} d={capsule} />
-        <path class="drug" transform={at(196, 120)} d={capsule} />
-      </g>
-      <g class="s-on">
-        <path class="filter" d="M30 20l22 18l-10 20M96 16l-14 24l20 22M140 26l-18 30" />
-        {pairs([[20, 112], [60, 128], [100, 110], [136, 128], [200, 118]]).map(([x, y]) => <path class="drug" transform={at(x, y)} d={capsule} />)}
-      </g>
-    </>
-  )
-}
-{
-  name === 'crush-coated' && (
-    <>
-      {pairs([[24, 20], [60, 66], [160, 14], [210, 34], [196, 70], [150, 60]]).map(([x, y]) => <circle class="ion" cx={x} cy={y} r="5" />)}
-      <path class="drug" transform={at(94, 32)} d={capsule} />
-      <g class="s-off">
-        <rect class="filter" x="76" y="20" width="62" height="38" rx="18" />
-        <rect class="cell" fill-opacity="0" x="72" y="16" width="70" height="46" rx="22" />
-      </g>
-      <g class="s-on">
-        <circle class="ion" cx="90" cy="28" r="5" />
-        <circle class="ion" cx="124" cy="52" r="5" />
-        <path class="arrow" d="M88 24l38 30m0 -30l-38 30" />
-      </g>
-    </>
-  )
-}
-{
-  name === 'home' && (
-    <>
-      <path class="membrane" d="M14 66L84 18L154 66V138H14Z" />
-      <g class="s-off">
-        <path class="protein" d={person(58, 76)} />
-        <path class="substrate" d={person(110, 76)} />
-      </g>
-      <g class="s-on">
-        <path class="protein" d={person(64, 76)} />
-        <path class="drug" transform={at(96, 100)} d={capsule} />
-        <path class="substrate" d={person(206, 76)} />
-        <path class="filter" d="M160 96H186" />
-      </g>
-    </>
-  )
-}
-{
-  name === 'swallow-alt' && (
-    <>
-      <g class="s-off">
-        <rect class="cell" x="76" y="50" width="88" height="50" rx="24" />
-        <path class="filter" d="M120 50v50" />
-      </g>
-      <g class="s-on">
-        <path class="membrane" d="M100 22h40v16l12 16v74h-64v-74l12 -16z" />
-        <rect class="vessel" x="90" y="76" width="60" height="50" />
-        <path class="drug" transform={at(107, 94)} d={capsule} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'drip-vs-pump' && (
-    <>
-      <g class="s-off">
-        <path class="arrow" d="M120 8v16M120 104v38" />
-        <rect class="membrane" x="98" y="24" width="44" height="80" rx="10" />
-        <rect class="vessel" x="100" y="80" width="40" height="22" />
-        <circle class="substrate" cx="120" cy="40" r="5" />
-        <circle class="substrate" cx="120" cy="56" r="5" />
-        <circle class="substrate" cx="120" cy="72" r="5" />
-      </g>
-      <g class="s-on">
-        <rect class="membrane" x="50" y="62" width="100" height="24" />
-        <rect class="vessel" x="52" y="64" width="70" height="20" />
-        <path class="arrow" d="M50 74h-34M150 74h30m0 -14v28" />
-        <rect class="target" x="184" y="54" width="22" height="40" />
-        <path class="arrow" d={arrowTo(226, 118, 180, 118)} />
-      </g>
-    </>
-  )
-}
-{
-  name === 'conc-double' && (
-    <>
-      <rect class="vessel" x="60" y="30" width="120" height="92" />
-      <path class="drug" transform={at(72, 40)} d={capsule} />
-      <path class="drug" transform={at(140, 62)} d={capsule} />
-      <path class="drug" transform={at(86, 98)} d={capsule} />
-      <g class="s-on">
-        <path class="drug" transform={at(132, 36)} d={capsule} />
-        <path class="drug" transform={at(74, 68)} d={capsule} />
-        <path class="drug" transform={at(138, 96)} d={capsule} />
-      </g>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
     </>
   )
 }
