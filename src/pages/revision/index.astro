@@ -4,6 +4,7 @@ import TrackPicker from '../../components/TrackPicker.astro';
 import Base from '../../layouts/Base.astro';
 import { buildDeck } from '../../lib/deck';
 import { toInlineJson } from '../../lib/deck-json';
+import { FINAL_DAYS } from '../../lib/exam';
 import { NEW_PER_DAY } from '../../lib/queue';
 
 const deck = await buildDeck();
@@ -41,9 +42,49 @@ const answers = [
         <select id="mode" name="mode">
           <option value="guided">Parcours guidé ({NEW_PER_DAY} nouvelles cartes par jour)</option>
           <option value="free">Révision libre (tout est ouvert)</option>
+          <option value="exam">Je prépare un partiel</option>
         </select>
       </div>
     </div>
+
+    <section class="partiel" hidden>
+      <h2>Mon partiel</h2>
+      <p class="point" role="status"></p>
+      <details>
+        <summary>Leçons et date du partiel</summary>
+        <form>
+          <fieldset>
+            <legend>Leçons au programme de votre partiel</legend>
+            <ul class="cases">
+              {
+                lessons.map(([slug, title]) => (
+                  <li>
+                    <label>
+                      <input type="checkbox" name="lecons" value={slug} /> {title}
+                    </label>
+                  </li>
+                ))
+              }
+            </ul>
+          </fieldset>
+          <div class="picker">
+            <label for="date-partiel">Date du partiel</label>
+            <input type="date" id="date-partiel" name="date" />
+          </div>
+          <div class="choices">
+            <button type="submit">Enregistrer</button>
+            <button type="button" class="supprimer">Supprimer ce partiel</button>
+          </div>
+          <p class="message meta" role="status"></p>
+        </form>
+        <p class="meta">
+          Règle du calendrier : les cartes jamais vues sont réparties sur les jours qui restent,
+          sauf les {FINAL_DAYS} derniers, les fondamentaux d'abord. Pendant ces {FINAL_DAYS} derniers
+          jours, chaque carte déjà vue repasse une fois. Entre-temps, les cartes reviennent aux
+          intervalles habituels. Le partiel est enregistré sur cet appareil, à part de la progression.
+        </p>
+      </details>
+    </section>
 
     <dl class="readouts compteurs" aria-live="polite">
       <div><dt>À revoir</dt><dd data-count="due">0</dd></div>

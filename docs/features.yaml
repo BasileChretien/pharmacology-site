@@ -99,9 +99,13 @@ features:
     limits: "One device at a time until the optional account exists; moving between devices is by export and import."
 
   - id: exam-date-mode
-    says: "A student ticks the topics of their own exam and its date, and gets a revision schedule that peaks on that day."
+    says: "A student ticks the lessons of their own exam and gives its date. The review then holds those lessons: the cards never seen are spread over the days that remain, and in the last three days every card comes back once."
     stage: Réviser
-    status: planned
+    status: works
+    routes: ["/revision/"]
+    files: [src/lib/exam.ts, src/lib/exam-dom.ts, src/lib/revision-dom.ts]
+    tests: [tests/exam.test.ts, tests/exam-dom.test.ts]
+    limits: "One exam at a time, kept on the device and not in the progress export. The choice is by lesson, not by section of a lesson. The last review is not spread over the three days: every card is offered from the first of them. The three days and the spreading rule are untested with students. The wiring into the review page has no automated test."
 
   - id: shared-parcours
     says: "A class representative or a teacher saves a selection of lessons as a link for a whole year group."

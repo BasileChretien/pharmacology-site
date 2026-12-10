@@ -158,6 +158,11 @@ local programme. It lets the people who know it describe it.
 5. **Pilot faculties first:** curated parcours for Caen and for the reviewing
    colleagues' faculties, then growth through items 3 and 4.
 
+As built (item 2): the exam mode of `/revision/`. The choice is by lesson. Cards never
+seen are spread over the days that remain except the last three, fundamentals first; in
+the last three days every started card comes back once. These rules are in
+`src/lib/exam.ts`, to be tuned with real students.
+
 Questions are tagged by topic, difficulty and format, not by university. Past
 exam papers are not hosted: they belong to the faculties.
 

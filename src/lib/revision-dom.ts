@@ -1,6 +1,8 @@
 // Runs the revision page in the browser: shows one card at a time, records the
 // answer, saves progress on the device.
 import { PROGRESS_EVENT } from './due-notice-dom';
+import { buildExamQueue, daysUntil, planLabel, type ExamQueue } from './exam';
+import { mountExamPanel } from './exam-dom';
 import { cardCountLabel, formatDelay } from './format';
 import {
   clearProgress,
@@ -59,22 +61,60 @@ export function mountRevision(root: HTMLElement): void {
   let current: DeckCard | null = null;
   let revealed = false;
 
-  const mode = (): Mode => (modeSelect?.value === 'free' ? 'free' : 'guided');
+  const examBox = find('.partiel');
+  const dateOnly = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
+
+  /** What the mode menu says: the two modes of the queue, or the exam plan. */
+  const choice = (): Mode | 'exam' => {
+    const value = modeSelect?.value;
+    return value === 'free' || value === 'exam' ? value : 'guided';
+  };
+  const mode = (): Mode => (choice() === 'free' ? 'free' : 'guided');
   const track = (): string => trackSelect?.value ?? '';
   const lesson = (): string => lessonSelect?.value ?? '';
-  const queue = (): Queue =>
-    buildQueue(deck, progress, { track: track(), lesson: lesson(), mode: mode(), now: new Date() });
+  const exam = examBox ? mountExamPanel(examBox, localStorage, () => next()) : null;
+
+  /** The exam session when a plan is set and its day has not passed; otherwise the usual one. */
+  function queue(): Queue | ExamQueue {
+    const now = new Date();
+    const plan = choice() === 'exam' ? (exam?.current() ?? null) : null;
+    if (plan && daysUntil(plan, now) >= 0) {
+      return buildExamQueue(deck, progress, { track: track(), plan, now });
+    }
+    // The lesson menu is hidden in exam mode: it must not narrow the session unseen.
+    const only = choice() === 'exam' ? '' : lesson();
+    return buildQueue(deck, progress, { track: track(), lesson: only, mode: mode(), now });
+  }
+
+  /** Shows the exam form in its mode only, with the line that says where the plan stands. */
+  function showExam(q: Queue | ExamQueue): void {
+    const on = choice() === 'exam';
+    if (examBox) examBox.hidden = !on;
+    const lessonPicker = lessonSelect?.closest<HTMLElement>('.picker');
+    if (lessonPicker) lessonPicker.hidden = on;
+    const line = find('.partiel .point');
+    if (!on || !line) return;
+    const plan = exam?.current() ?? null;
+    if (plan === null) {
+      line.textContent = 'Cochez les leçons de votre partiel et donnez sa date.';
+    } else if ('daysLeft' in q) {
+      line.textContent = planLabel(q, plan.lessons.length);
+    } else {
+      const day = new Date(`${plan.date}T12:00:00`);
+      line.textContent = `Votre partiel du ${dateOnly.format(day)} est passé : le parcours guidé a repris. Donnez une nouvelle date ou supprimez ce partiel.`;
+    }
+  }
 
   function say(message: string): void {
     if (status) status.textContent = message;
   }
 
-  function showCounts(q: Queue): void {
+  function showCounts(q: Queue | ExamQueue): void {
     const set = (name: string, value: number): void => {
       const target = find(`[data-count="${name}"]`);
       if (target) target.textContent = String(value);
     };
-    set('due', q.due.length);
+    set('due', q.due.length + ('last' in q ? q.last.length : 0));
     set('fresh', q.fresh.length);
     set('locked', q.locked);
     set('waiting', q.waiting);
@@ -187,6 +227,7 @@ export function mountRevision(root: HTMLElement): void {
   function next(): void {
     const q = queue();
     showCounts(q);
+    showExam(q);
     showSummary();
     current = q.session[0] ?? null;
     if (current) showCard(current);
@@ -224,7 +265,8 @@ export function mountRevision(root: HTMLElement): void {
   });
 
   if (modeSelect) {
-    modeSelect.value = readSetting(MODE_KEY) === 'free' ? 'free' : 'guided';
+    const saved = readSetting(MODE_KEY);
+    modeSelect.value = saved === 'free' || saved === 'exam' ? saved : 'guided';
     modeSelect.addEventListener('change', () => {
       writeSetting(MODE_KEY, modeSelect.value);
       next();
@@ -239,6 +281,8 @@ export function mountRevision(root: HTMLElement): void {
     const asked = new URLSearchParams(window.location.search).get('lecon') ?? '';
     if ([...lessonSelect.options].some((option) => option.value === asked)) {
       lessonSelect.value = asked;
+      // The link asks for one lesson: the exam plan steps aside for this visit, and stays saved.
+      if (modeSelect?.value === 'exam') modeSelect.value = 'guided';
     }
     lessonSelect.addEventListener('change', next);
   }
