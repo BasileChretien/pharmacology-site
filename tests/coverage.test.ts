@@ -86,6 +86,7 @@ describe('wording', () => {
   it('gives a count and a sentence, singular and plural', () => {
     expect(tallyLabel({ covered: 5, total: 39 })).toBe('5 sur 39');
     expect(tallySentence({ covered: 0, total: 6 })).toBe("Aucune des 6 entrées n'a encore de leçon.");
+    expect(tallySentence({ covered: 0, total: 1 })).toBe("L'entrée n'a pas encore de leçon.");
     expect(tallySentence({ covered: 1, total: 6 })).toBe('1 entrée sur 6 a au moins une leçon.');
     expect(tallySentence({ covered: 5, total: 39 })).toBe('5 entrées sur 39 ont au moins une leçon.');
   });

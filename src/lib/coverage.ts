@@ -79,7 +79,11 @@ export function tallyLabel({ covered, total }: Tally): string {
 
 /** The sentence under a framework's heading. */
 export function tallySentence({ covered, total }: Tally): string {
-  if (covered === 0) return `Aucune des ${total} entrées n'a encore de leçon.`;
+  if (covered === 0) {
+    return total > 1
+      ? `Aucune des ${total} entrées n'a encore de leçon.`
+      : "L'entrée n'a pas encore de leçon.";
+  }
   const verb = covered > 1 ? 'ont' : 'a';
   return `${covered} ${covered > 1 ? 'entrées' : 'entrée'} sur ${total} ${verb} au moins une leçon.`;
 }
