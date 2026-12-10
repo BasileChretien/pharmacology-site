@@ -1,12 +1,11 @@
 // Spaced repetition for one card, on top of ts-fsrs (FSRS-7 model, MIT licence).
 // Progress is kept as plain JSON so that it can be stored and exported as is.
-import { DefaultScheduler, Rating as FsrsRating, State } from 'ts-fsrs';
+import { DefaultScheduler, Rating as FsrsRating } from 'ts-fsrs';
+
+export { isLearning, isMastered, MASTERY_DAYS } from './card-state';
 
 export type Rating = 'again' | 'hard' | 'good' | 'easy';
 export const RATINGS: readonly Rating[] = ['again', 'hard', 'good', 'easy'];
-
-/** A card counts as mastered once its review interval reaches this many days. */
-export const MASTERY_DAYS = 7;
 
 /** The scheduler's card, with dates as ISO strings, plus the day it was first shown. */
 export interface CardProgress {
@@ -79,12 +78,4 @@ export function review(progress: CardProgress, rating: Rating, now: Date): CardP
 export function previewDueDates(progress: CardProgress, now: Date): Record<Rating, string> {
   const due = (rating: Rating): string => review(progress, rating, now).dueAt;
   return { again: due('again'), hard: due('hard'), good: due('good'), easy: due('easy') };
-}
-
-export function isLearning(progress: CardProgress): boolean {
-  return progress.state === State.Learning || progress.state === State.Relearning;
-}
-
-export function isMastered(progress: CardProgress): boolean {
-  return progress.state === State.Review && progress.scheduledDays >= MASTERY_DAYS;
 }

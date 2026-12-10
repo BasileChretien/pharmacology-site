@@ -35,6 +35,8 @@ const { Content, headings } = await render(lesson.entry);
 const toc = [
   ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text })),
   ...(lesson.questions.length > 0 ? [{ id: 'entrainement', text: "S'entraîner" }] : []),
+  // Only the site page has review cards to offer; the SCORM package does not.
+  ...(Astro.slots.has('revision') ? [{ id: 'reviser', text: 'Réviser cette leçon' }] : []),
   { id: 'relecture', text: 'Relecture et sources' },
 ];
 const day = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
@@ -95,6 +97,8 @@ const checks = [
       </div>
 
       {lesson.questions.length > 0 && <Quiz questions={lesson.questions} sources={data.sources} />}
+
+      <slot name="revision" />
 
       <section class="prose relecture">
         <h2 id="relecture">Relecture et sources</h2>

@@ -1,5 +1,6 @@
 // Runs the revision page in the browser: shows one card at a time, records the
 // answer, saves progress on the device.
+import { PROGRESS_EVENT } from './due-notice-dom';
 import { cardCountLabel, formatDelay } from './format';
 import {
   clearProgress,
@@ -8,6 +9,7 @@ import {
   loadProgress,
   saveProgress,
 } from './progress-store';
+import { summarize, summarizeByLesson, summaryLabel } from './progress-summary';
 import { buildQueue, type DeckCard, type Mode, type Queue } from './queue';
 import { newProgress, previewDueDates, RATINGS, review, type Progress, type Rating } from './srs';
 
@@ -48,6 +50,7 @@ export function mountRevision(root: HTMLElement): void {
   const base = root.dataset.base ?? '/';
   const trackSelect = document.querySelector<HTMLSelectElement>('#filiere');
   const modeSelect = find<HTMLSelectElement>('[name="mode"]');
+  const lessonSelect = find<HTMLSelectElement>('[name="lecon"]');
   const cardBox = find('.carte');
   const emptyBox = find('.vide');
   const status = find('.etat');
@@ -57,8 +60,10 @@ export function mountRevision(root: HTMLElement): void {
   let revealed = false;
 
   const mode = (): Mode => (modeSelect?.value === 'free' ? 'free' : 'guided');
+  const track = (): string => trackSelect?.value ?? '';
+  const lesson = (): string => lessonSelect?.value ?? '';
   const queue = (): Queue =>
-    buildQueue(deck, progress, { track: trackSelect?.value ?? '', mode: mode(), now: new Date() });
+    buildQueue(deck, progress, { track: track(), lesson: lesson(), mode: mode(), now: new Date() });
 
   function say(message: string): void {
     if (status) status.textContent = message;
@@ -75,14 +80,50 @@ export function mountRevision(root: HTMLElement): void {
     set('waiting', q.waiting);
   }
 
+  function cell(text: string, tag: 'td' | 'th' = 'td'): HTMLTableCellElement {
+    const item = document.createElement(tag);
+    item.textContent = text;
+    return item;
+  }
+
+  /** The reader's standing: one sentence for the track, then one line per lesson. */
+  function showSummary(): void {
+    const now = new Date();
+    const total = find('.bilan .resume');
+    if (total) total.textContent = summaryLabel(summarize(deck, progress, track(), now));
+    find('.bilan tbody')?.replaceChildren(
+      ...summarizeByLesson(deck, progress, track(), now).map((line) => {
+        const row = document.createElement('tr');
+        const head = cell('', 'th');
+        head.scope = 'row';
+        const link = document.createElement('a');
+        link.href = `${base}revision/?lecon=${encodeURIComponent(line.lesson)}`;
+        link.textContent = line.lessonTitle;
+        head.append(link);
+        row.append(
+          head,
+          cell(`${line.started} sur ${line.total}`),
+          cell(String(line.mastered)),
+          cell(String(line.due)),
+        );
+        return row;
+      }),
+    );
+  }
+
   function showEmpty(q: Queue): void {
     if (cardBox) cardBox.hidden = true;
     if (!emptyBox) return;
     emptyBox.hidden = false;
     const text = emptyBox.querySelector('p');
     if (!text) return;
+    const scope = lesson() === '' ? '' : ' dans cette leçon';
     if (deck.length === 0) {
       text.textContent = "Aucune carte n'est encore publiée.";
+    } else if (scope !== '') {
+      text.textContent = q.nextDue
+        ? `Rien à réviser pour l'instant${scope}. Prochaine carte : ${dateTime.format(new Date(q.nextDue))}.`
+        : `Rien à réviser pour l'instant${scope}.`;
     } else if (q.nextDue) {
       text.textContent = `Rien à réviser pour l'instant. Prochaine carte : ${dateTime.format(new Date(q.nextDue))}.`;
     } else if (q.locked > 0 || q.waiting > 0) {
@@ -147,6 +188,7 @@ export function mountRevision(root: HTMLElement): void {
   function next(): void {
     const q = queue();
     showCounts(q);
+    showSummary();
     current = q.session[0] ?? null;
     if (current) showCard(current);
     else showEmpty(q);
@@ -162,6 +204,12 @@ export function mountRevision(root: HTMLElement): void {
         ? ''
         : "La progression n'a pas pu être enregistrée sur cet appareil.",
     );
+    changed();
+  }
+
+  /** After the saved progress changed: the menu's count follows, then the next card. */
+  function changed(): void {
+    document.dispatchEvent(new Event(PROGRESS_EVENT));
     next();
   }
 
@@ -187,6 +235,14 @@ export function mountRevision(root: HTMLElement): void {
     trackSelect.value = readSetting(TRACK_KEY);
     trackSelect.addEventListener('change', next);
   }
+  if (lessonSelect) {
+    // A lesson page links here with its own slug: the session then holds that lesson only.
+    const asked = new URLSearchParams(window.location.search).get('lecon') ?? '';
+    if ([...lessonSelect.options].some((option) => option.value === asked)) {
+      lessonSelect.value = asked;
+    }
+    lessonSelect.addEventListener('change', next);
+  }
 
   find('.exporter')?.addEventListener('click', () => {
     const blob = new Blob([exportProgress(progress, new Date())], { type: 'application/json' });
@@ -205,7 +261,7 @@ export function mountRevision(root: HTMLElement): void {
       progress = importProgress(await file.text());
       saveProgress(localStorage, progress);
       say(`Progression importée : ${cardCountLabel(Object.keys(progress).length)}.`);
-      next();
+      changed();
     } catch {
       say("Ce fichier n'est pas un export de progression de ce site.");
     }
@@ -217,7 +273,7 @@ export function mountRevision(root: HTMLElement): void {
     clearProgress(localStorage);
     progress = {};
     say('Progression effacée.');
-    next();
+    changed();
   });
 
   next();

@@ -1,5 +1,7 @@
 // Decides which cards a reader sees now: track, tiers, due dates and new cards.
-import { isLearning, isMastered, type Progress } from './srs';
+import { isLearning, isMastered } from './card-state';
+import { visibleTo } from './progress-summary';
+import type { Progress } from './srs';
 
 export interface DeckSource {
   title: string;
@@ -23,6 +25,8 @@ export type Mode = 'guided' | 'free';
 export interface QueueOptions {
   /** Track id, or '' for every track. */
   track: string;
+  /** Lesson slug, or '' (or nothing) for every lesson. */
+  lesson?: string;
   mode: Mode;
   now: Date;
 }
@@ -46,10 +50,6 @@ export const NEW_PER_DAY = 10;
 export const UNLOCK_FRACTION = 0.8;
 export const LEARN_AHEAD_MINUTES = 20;
 
-function visibleTo(card: DeckCard, track: string): boolean {
-  return track === '' || card.tracks.includes('all') || card.tracks.includes(track);
-}
-
 function sameLocalDay(a: Date, b: Date): boolean {
   return a.toDateString() === b.toDateString();
 }
@@ -70,9 +70,11 @@ function isUnlocked(card: DeckCard, lessonCards: readonly DeckCard[], progress: 
 export function buildQueue(
   deck: readonly DeckCard[],
   progress: Progress,
-  { track, mode, now }: QueueOptions,
+  { track, lesson = '', mode, now }: QueueOptions,
 ): Queue {
-  const cards = deck.filter((card) => visibleTo(card, track));
+  const cards = deck.filter(
+    (card) => visibleTo(card, track) && (lesson === '' || card.lesson === lesson),
+  );
   const started = cards.filter((card) => progress[card.id] !== undefined);
   const dueTime = (card: DeckCard): number => new Date(progress[card.id]!.dueAt).getTime();
   const horizon = (card: DeckCard): number =>

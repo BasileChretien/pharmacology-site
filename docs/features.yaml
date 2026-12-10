@@ -82,13 +82,13 @@ features:
     limits: "Nothing is saved between visits. The page wiring has no automated test. Inside a SCORM package these answers do not count in the reported score. A short-answer question takes words and short whole numbers: an answer holding a signed or decimal number, a range, a fraction or a number of four digits or more is refused when the lesson is read, and so is a calculation answer that is not a number alone."
 
   - id: spaced-repetition
-    says: "Review cards come back at growing intervals, in a guided path that opens levels as they are mastered or in free revision."
+    says: "Review cards come back at growing intervals, in a guided path that opens levels as they are mastered or in free revision, for every lesson or for one. Each lesson ends on its own cards and the reader's standing with them; the menu shows how many cards are due; the review page gives the standing lesson by lesson."
     stage: Réviser
     status: works
-    routes: ["/revision/"]
-    files: [src/lib/srs.ts, src/lib/queue.ts, src/lib/deck.ts, src/lib/revision-dom.ts]
-    tests: [tests/srs.test.ts, tests/queue.test.ts]
-    limits: "Uses the FSRS-7 default settings. Card text is plain (no formulas). The page wiring has no automated test."
+    routes: ["/revision/", "/lecons/[slug]/"]
+    files: [src/lib/srs.ts, src/lib/card-state.ts, src/lib/queue.ts, src/lib/deck.ts, src/lib/progress-summary.ts, src/lib/revision-dom.ts, src/lib/lesson-revision-dom.ts, src/lib/due-notice-dom.ts]
+    tests: [tests/srs.test.ts, tests/queue.test.ts, tests/progress-summary.test.ts, tests/revision-links-dom.test.ts]
+    limits: "Uses the FSRS-7 default settings. Card text is plain (no formulas). The wiring of the review page itself has no automated test. The menu's count reads the saved progress alone: it ignores the chosen track and still counts a card since removed from the site."
 
   - id: local-progress
     says: "Progress is kept in the reader's browser, and can be exported to a file, imported back or erased."
