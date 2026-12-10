@@ -15,6 +15,7 @@ export const PRESCRIBING_SCENES = [
   'rx-act-renew',
   'rx-act-adapt',
   'rx-refer',
+  'rx-refer-any',
   'rx-field-tooth',
   'rx-recipients',
   'rx-strictest',
@@ -406,16 +407,14 @@ function checklist(lastTwo: 'sometimes' | 'never'): Shape[] {
 }
 const clipboard = (): Shape[] => [rect('rx-board', 52, 6, 136, 140, 6), rect('rx-paper', 59, 14, 122, 126, 2), rect('rx-metal', 98, 1, 44, 13, 3), S('rx-detail', 'M108 8h24')];
 
-// A metal cupboard with a lock, its inside seen through the front: two shelves.
+// A metal cupboard with a handle, its inside seen through the front: two shelves.
 const cupboard = (): Shape[] => [
   rect('rx-metal', 28, 128, 14, 8, 1),
   rect('rx-metal', 198, 128, 14, 8, 1),
   rect('rx-metal', 22, 18, 196, 112, 6),
   rect('rx-recess', 32, 28, 148, 92, 3),
   S('rx-detail', 'M32 76h148'),
-  S('rx-coin', circle(199, 62, 8)),
-  S('rx-qr', `${circle(199, 60, 2.4)}M198 61h2v6h-2z`),
-  rect('rx-door', 195, 80, 8, 24, 3),
+  rect('rx-door', 195, 58, 8, 32, 3),
 ];
 const provision = (): Shape[] => [0, 1, 2, 3, 4].flatMap((i) => [...pill(35 + i * 29, 60), ...pill(35 + i * 29, 103)]);
 
@@ -450,6 +449,12 @@ const PICTURES: Record<string, Picture> = {
     base: bust(50, 36, 'doctor', 1.25),
     off: [...pill(24, 98), ...cross(70, 105)],
     on: [arrow(84, 58, 146, 58), ...bust(186, 36, 'specialist', 1.25), ...pill(160, 98), ...tick(206, 105)],
+  },
+  // The same, where the designated prescribers are not all specialists: no star.
+  'rx-refer-any': {
+    base: bust(50, 36, 'doctor', 1.25),
+    off: [...pill(24, 98), ...cross(70, 105)],
+    on: [arrow(84, 58, 146, 58), ...bust(186, 36, 'doctor', 1.25), ...pill(160, 98), ...tick(206, 105)],
   },
   'rx-field-tooth': {
     base: [rect('target', 12, 14, 116, 122, 8), ...tooth(50, 24), ...heart(182, 48)],
