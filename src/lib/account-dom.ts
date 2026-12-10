@@ -1,6 +1,7 @@
 // The optional account on the review page: sign in by e-mail, keep the progress of this
 // device and of the server in step, sign out, delete the account.
 import { isEmail, SocialError, type SocialErrorKind } from './social';
+import type { KeyValueStore } from './progress-store';
 import type { Progress } from './srs';
 import { mergeProgress, sameProgress, synchronize, type SyncApi } from './sync';
 
@@ -8,16 +9,26 @@ import { mergeProgress, sameProgress, synchronize, type SyncApi } from './sync';
 export interface AccountHooks {
   read: () => Progress;
   write: (progress: Progress) => void;
+  /** Asks the reader a yes-or-no question. */
+  ask: (question: string) => boolean;
+  /** Where the id of the account this device last synced with is kept. */
+  store: KeyValueStore;
 }
 
 export interface Account {
   /** The progress changed on this device: it is sent a little later. */
   changed: () => void;
-  /** Removes the progress kept on the server, if a student is signed in. */
-  erase: () => Promise<void>;
+  /**
+   * Removes the progress kept on the server, if a student is signed in. False when the
+   * server could not be reached: its copy is still there.
+   */
+  erase: () => Promise<boolean>;
   /** Syncs now; resolves when done, whatever the outcome. */
   syncNow: () => Promise<void>;
 }
+
+/** The account whose progress this device holds, so that two accounts are never mixed unasked. */
+export const LINKED_KEY = 'compte-synchronise';
 
 /** Answers come in bursts: one write a little after the last of them. */
 export const SEND_DELAY_MS = 4000;
@@ -72,6 +83,7 @@ export function mountAccount(
 
   function syncNow(): Promise<void> {
     clearTimeout(timer);
+    timer = undefined;
     if (me === null) return Promise.resolve();
     const user = me;
     running ??= syncOnce(user).finally(() => {
@@ -83,17 +95,56 @@ export function mountAccount(
   function schedule(): void {
     if (me === null) return;
     clearTimeout(timer);
-    timer = setTimeout(() => void syncNow(), SEND_DELAY_MS);
+    timer = setTimeout(() => {
+      timer = undefined;
+      void syncNow();
+    }, SEND_DELAY_MS);
+  }
+
+  function linked(): string | null {
+    try {
+      return hooks.store.getItem(LINKED_KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function link(user: string): void {
+    try {
+      hooks.store.setItem(LINKED_KEY, user);
+    } catch {
+      // Storage is blocked: the question comes again at the next sign-in.
+    }
+  }
+
+  /**
+   * A device is tied to an account only on the reader's yes, once. A session opened for
+   * the duels, a sign-in link sent by someone else or a second student on a shared device
+   * must not send one reader's cards to an account unasked.
+   */
+  function mayMerge(user: { id: string; email: string }): boolean {
+    if (linked() === user.id) return true;
+    return hooks.ask(
+      `Vous êtes connecté avec ${user.email}. Synchroniser la progression de cet appareil avec ce compte ? Les cartes de l'appareil et celles du compte seront réunies.`,
+    );
   }
 
   async function refresh(): Promise<void> {
     const user = await api.currentUser();
     const before = me;
-    me = user?.id ?? null;
     if (user === null) {
+      me = null;
       clearTimeout(timer);
       return show('connexion');
     }
+    if (before !== user.id && !mayMerge(user)) {
+      await api.signOut();
+      me = null;
+      show('connexion');
+      return say("Vous n'êtes pas connecté : rien n'a été envoyé ni reçu.");
+    }
+    me = user.id;
+    link(user.id);
     const address = find('.adresse');
     if (address) address.textContent = user.email;
     show('connecte');
@@ -181,12 +232,15 @@ export function mountAccount(
     changed: schedule,
     syncNow,
     erase: async () => {
-      if (me === null) return;
+      if (me === null) return true;
       clearTimeout(timer);
       try {
+        // A sync under way would write the cards back after the erasure: let it end first.
+        await running;
         await api.erase(me);
-      } catch (error) {
-        say(explain(error));
+        return true;
+      } catch {
+        return false;
       }
     },
   };

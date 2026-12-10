@@ -69,8 +69,10 @@ export class AuthClient {
     if (error) throw toError(error);
   }
 
+  /** Signs this device out; other devices stay signed in. */
   async signOut(): Promise<void> {
-    await this.supabase.auth.signOut();
+    const { error } = await this.supabase.auth.signOut({ scope: 'local' });
+    if (error) throw toError(error);
   }
 
   /** Removes the account and everything attached to it on the server. Cannot be undone. */
