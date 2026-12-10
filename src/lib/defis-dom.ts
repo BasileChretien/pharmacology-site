@@ -29,6 +29,8 @@ const ERRORS: Record<SocialErrorKind, string> = {
   bad_login_code: 'Ce code de connexion est faux ou a expiré. Demandez-en un nouveau.',
   too_many_attempts: 'Trop de codes inconnus saisis. Vérifiez le code avec votre ami, puis réessayez dans une heure.',
   too_many_requests: 'Trop de demandes en peu de temps. Réessayez dans quelques minutes.',
+  // The review page's own: the duels never meet it.
+  progress_too_large: "Le serveur a refusé l'enregistrement.",
   network: "Le serveur n'a pas répondu. Vérifiez votre connexion, puis réessayez.",
 };
 /** How often the list of duels is read again while the student looks at it. */

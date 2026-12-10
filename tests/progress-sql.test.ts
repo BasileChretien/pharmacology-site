@@ -39,6 +39,10 @@ const CARDS = JSON.stringify({ 'lecon/carte': { reps: 1 } });
 const save = (user: string, owner = user): Promise<unknown[]> =>
   as(user, () => rows('insert into progress (user_id, cards) values ($1, $2)', [owner, CARDS]));
 
+/** Makes the last write old enough for the next one: the server takes one a second. */
+const wait = (): Promise<void> =>
+  db.exec(`set session_replication_role = replica; update progress set updated_at = now() - interval '1 minute'; set session_replication_role = default;`).then(() => {});
+
 beforeAll(async () => {
   db = new PGlite();
   await db.exec(SUPABASE_STAND_IN);
@@ -82,17 +86,18 @@ describe('the progress of an account', () => {
 
   it('gets a new version and date from the server at each write', async () => {
     await save(ALICE);
-    await db.exec(`update progress set updated_at = '2000-01-01'`);
+    await wait();
     const written = await as(ALICE, () =>
-      rows<{ version: number }>(`update progress set cards = '{}' where version = 2 returning version`),
+      rows<{ version: number }>(`update progress set cards = '{}' where version = 1 returning version`),
     );
-    expect(written).toEqual([{ version: 3 }]);
+    expect(written).toEqual([{ version: 2 }]);
     const [row] = await rows<{ recent: boolean }>(`select updated_at > now() - interval '1 minute' as recent from progress`);
     expect(row?.recent).toBe(true);
   });
 
   it('refuses a write over a version the device has not read', async () => {
     await save(ALICE);
+    await wait();
     await as(ALICE, () => rows(`update progress set cards = '{"a/b": {}}' where version = 1`));
     const late = await as(ALICE, () =>
       rows(`update progress set cards = '{}' where version = 1 returning version`),
@@ -118,6 +123,28 @@ describe('the progress of an account', () => {
       as(ALICE, () => rows('insert into progress (user_id, cards) values ($1, $2)', [ALICE, cards]));
     await expect(insert('[1, 2]')).rejects.toThrow(/progress_cards_object/);
     await expect(insert(JSON.stringify({ a: 'x'.repeat(2_000_001) }))).rejects.toThrow(/progress_cards_size/);
+  });
+
+  it('holds a bounded number of cards under ids of bounded length', async () => {
+    const insert = (cards: string): Promise<unknown[]> =>
+      as(ALICE, () => rows('insert into progress (user_id, cards) values ($1, $2)', [ALICE, cards]));
+    const many = (count: number): string =>
+      JSON.stringify(Object.fromEntries(Array.from({ length: count }, (_, i) => [`c${i}`, 1])));
+    await expect(insert(many(20001))).rejects.toThrow(/progress_too_large/);
+    await expect(insert(JSON.stringify({ ['x'.repeat(201)]: 1 }))).rejects.toThrow(/progress_too_large/);
+    await insert(many(20000));
+    await wait();
+    await expect(
+      as(ALICE, () => rows('update progress set cards = $1', [many(20001)])),
+    ).rejects.toThrow(/progress_too_large/);
+  });
+
+  it('takes one rewrite a second from an account, and the next after that', async () => {
+    await save(ALICE);
+    await expect(as(ALICE, () => rows(`update progress set cards = '{}'`))).rejects.toThrow(/progress_too_fast/);
+    await wait();
+    const written = await as(ALICE, () => rows<{ version: number }>(`update progress set cards = '{}' returning version`));
+    expect(written).toEqual([{ version: 2 }]);
   });
 
   it('can be erased by its owner, and goes with the account', async () => {

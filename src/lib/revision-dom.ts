@@ -1,6 +1,6 @@
 // Runs the revision page in the browser: shows one card at a time, records the
 // answer, saves progress on the device.
-import { LINKED_KEY, type Account } from './account-dom';
+import { forgetLastAccount, LINKED_KEY, type Account } from './account-dom';
 import { PROGRESS_EVENT } from './due-notice-dom';
 import { buildExamQueue, daysUntil, planLabel, type ExamQueue } from './exam';
 import { mountExamPanel } from './exam-dom';
@@ -381,6 +381,7 @@ export function mountRevision(root: HTMLElement): void {
       }
       clearProgress(localStorage);
       progress = {};
+      forgetLastAccount(localStorage);
       say('Progression effacée.');
       changed();
     });

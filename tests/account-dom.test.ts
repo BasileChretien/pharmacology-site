@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // The optional account on the review page, with a server kept in memory.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { LAST_KEY, LINKED_KEY, mountAccount } from '../src/lib/account-dom';
+import { forgetLastAccount, LAST_KEY, LINKED_KEY, mountAccount } from '../src/lib/account-dom';
 import { SocialError } from '../src/lib/social';
 import { newProgress, review, type Progress } from '../src/lib/srs';
 import { DemoSyncClient } from '../src/lib/sync-demo';
@@ -200,10 +200,57 @@ describe('a shared device', () => {
     expect(localStorage.getItem(LAST_KEY)).toBe('demo-me');
   });
 
-  it('writes nothing on the device from a sync that ends after syncing was stopped', async () => {
+  it('ties at once a device that holds no card, whoever synced it before', async () => {
+    localStorage.setItem(LAST_KEY, 'someone-else');
+    const page = await mount({});
+    await page.signIn();
+    expect(page.syncing()).toBe(true);
+    expect(page.ask).not.toHaveBeenCalled();
+  });
+
+  it('forgets the last account once the device is erased, unless it still syncs', async () => {
+    localStorage.setItem(LAST_KEY, 'someone-else');
+    forgetLastAccount(localStorage);
+    expect(localStorage.getItem(LAST_KEY)).toBeNull();
+    localStorage.setItem(LAST_KEY, 'demo-me');
+    localStorage.setItem(LINKED_KEY, 'demo-me');
+    forgetLastAccount(localStorage);
+    expect(localStorage.getItem(LAST_KEY)).toBe('demo-me');
+  });
+
+  it('gives the mark to a device tied before the mark existed', async () => {
+    localStorage.setItem(LINKED_KEY, 'demo-me');
+    const page = await mount({ 'l/a': card(3) }, await signedIn());
+    await page.click('.arreter');
+    expect(localStorage.getItem(LAST_KEY)).toBe('demo-me');
+  });
+
+  it('leaves the device untied when the storage takes only one of the two marks', async () => {
+    document.body.innerHTML = SECTION;
+    const root = document.querySelector<HTMLElement>('.compte')!;
+    const kept = new Map<string, string>();
+    const store = {
+      getItem: (key: string) => kept.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        if (key === LAST_KEY) throw new Error('full');
+        kept.set(key, value);
+      },
+      removeItem: (key: string) => void kept.delete(key),
+    };
+    const hooks = { read: () => ({ 'l/a': card(3) }), write: () => {}, ask: () => true, store };
+    mountAccount(root, await signedIn(), hooks);
+    await settle();
+    root.querySelector<HTMLElement>('.activer')!.click();
+    await settle();
+    expect(kept.get(LINKED_KEY)).toBeUndefined();
+    expect(root.querySelector('.etat-compte')!.textContent).toContain('stockage');
+  });
+
+  it('writes nothing here and sends nothing from a sync that ends after syncing was stopped', async () => {
     const api = new DemoSyncClient();
     await api.push('demo-me', { 'l/b': card(5) }, null);
-    const page = await mount({}, api);
+    const page = await mount({ 'l/a': card(3) }, api);
+    const push = vi.spyOn(api, 'push');
     localStorage.setItem(LAST_KEY, 'someone-else');
     await page.signIn();
     let release = (): void => {};
@@ -217,6 +264,7 @@ describe('a shared device', () => {
     release();
     await settle();
     expect(page.write).not.toHaveBeenCalled();
+    expect(push).not.toHaveBeenCalled();
   });
 
   it('says so when the storage is blocked and syncing cannot be switched on', async () => {
@@ -281,6 +329,28 @@ describe('syncing', () => {
     await page.click('.synchroniser');
     expect(page.status()).toContain('sera envoyée à la prochaine synchronisation');
     expect(Object.keys(page.progress())).toEqual(['l/a']);
+  });
+
+  it('tries again a few seconds later when the server asks for a pause', async () => {
+    const page = await mount({});
+    await page.signIn();
+    vi.useFakeTimers();
+    const push = vi.spyOn(page.api, 'push').mockRejectedValueOnce(new SocialError('too_many_requests'));
+    page.write({ 'l/a': card(6) });
+    await page.account.syncNow();
+    expect(push).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(push).toHaveBeenCalledTimes(2);
+    expect(Object.keys((await page.api.pull())!.cards)).toEqual(['l/a']);
+  });
+
+  it('says that a progress too large for the account stays on the device', async () => {
+    const page = await mount({});
+    await page.signIn();
+    vi.spyOn(page.api, 'push').mockRejectedValue(new SocialError('progress_too_large'));
+    page.write({ 'l/a': card(6) });
+    await page.account.syncNow();
+    expect(page.status()).toContain('trop volumineuse');
   });
 
   it('stops on request, keeping the session, the device and the account as they are', async () => {
