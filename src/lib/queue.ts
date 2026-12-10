@@ -96,8 +96,9 @@ export function buildQueue(
           isUnlocked(card, cards.filter((c) => c.lesson === card.lesson), progress),
         );
 
-  const introducedToday = started.filter((card) =>
-    sameLocalDay(new Date(progress[card.id]!.introduced), now),
+  // The daily limit counts every card first shown today, whatever the track or lesson shown now.
+  const introducedToday = Object.values(progress).filter((p) =>
+    sameLocalDay(new Date(p.introduced), now),
   ).length;
   const allowance = mode === 'free' ? open.length : Math.max(0, NEW_PER_DAY - introducedToday);
   const fresh = open.slice(0, allowance);
