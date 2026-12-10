@@ -369,14 +369,14 @@ export function mountRevision(root: HTMLElement): void {
 
   find('.effacer')?.addEventListener('click', () => {
     const question = account
-      ? 'Effacer toute la progression enregistrée sur cet appareil et, si vous êtes connecté, sur votre compte ?'
+      ? 'Effacer toute la progression enregistrée sur cet appareil et, si cet appareil est synchronisé, sur votre compte ?'
       : 'Effacer toute la progression enregistrée sur cet appareil ?';
     if (!window.confirm(question)) return;
     // The server's copy goes first, or the next sync would bring the cards back.
     void (account?.erase() ?? Promise.resolve(true)).then((erased) => {
       if (!erased) {
         return say(
-          "Le serveur n'a pas répondu : rien n'a été effacé. Réessayez une fois la connexion revenue, ou déconnectez-vous d'abord pour n'effacer que cet appareil.",
+          "Le serveur n'a pas répondu : rien n'a été effacé. Réessayez une fois la connexion revenue, ou choisissez d'abord « Ne plus synchroniser cet appareil » pour n'effacer que lui.",
         );
       }
       clearProgress(localStorage);
@@ -394,7 +394,7 @@ export function mountRevision(root: HTMLElement): void {
     const fromLink = window.location.hash.includes('access_token') || params.has('code');
     const open = accountBox.querySelector('details');
     open?.addEventListener('toggle', () => void loadAccount(accountBox), { once: true });
-    // A session opened on the duels page alone loads nothing here: syncing is asked for.
+    // A session opened on the duels page alone loads nothing here: syncing is switched on by the reader.
     if (isLinked() || fromLink) void loadAccount(accountBox);
   }
 

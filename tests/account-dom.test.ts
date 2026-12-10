@@ -18,24 +18,35 @@ const SECTION = `<section class="compte">
       <button type="submit">Se connecter</button><button type="button" class="autre-adresse">Changer</button></form>
   </div>
   <div data-vue="connecte" hidden><strong class="adresse"></strong>
-    <button type="button" class="synchroniser">Synchroniser</button>
+    <div class="lier" hidden><button type="button" class="activer">Synchroniser cet appareil</button></div>
+    <div class="actif" hidden>
+      <button type="button" class="synchroniser">Synchroniser</button>
+      <button type="button" class="arreter">Ne plus synchroniser</button>
+    </div>
     <button type="button" class="deconnexion">Se déconnecter</button>
     <button type="button" class="supprimer-compte">Supprimer</button>
   </div>
 </section>`;
 
 const settle = async (): Promise<void> => {
-  for (let i = 0; i < 20; i += 1) await Promise.resolve();
+  for (let i = 0; i < 30; i += 1) await Promise.resolve();
 };
 
-async function mount(local: Progress = {}, api = new DemoSyncClient(), answer = true) {
+/** A server on which the student is already signed in, as after a visit to the duels. */
+async function signedIn(): Promise<DemoSyncClient> {
+  const api = new DemoSyncClient();
+  await api.confirmLoginCode('eleve@exemple.fr', '123456');
+  return api;
+}
+
+async function mount(local: Progress = {}, api = new DemoSyncClient()) {
   document.body.innerHTML = SECTION;
   const root = document.querySelector<HTMLElement>('.compte')!;
   let progress = local;
   const write = vi.fn((merged: Progress) => {
     progress = merged;
   });
-  const ask = vi.fn((_question: string) => answer);
+  const ask = vi.fn((_question: string) => true);
   const account = mountAccount(root, api, { read: () => progress, write, ask, store: localStorage }, () => now);
   await settle();
   const find = <T extends HTMLElement>(selector: string): T => root.querySelector<T>(selector)!;
@@ -49,6 +60,10 @@ async function mount(local: Progress = {}, api = new DemoSyncClient(), answer = 
     submit('form.code');
     await settle();
   };
+  const click = async (selector: string): Promise<void> => {
+    find(selector).click();
+    await settle();
+  };
   return {
     api,
     account,
@@ -57,8 +72,10 @@ async function mount(local: Progress = {}, api = new DemoSyncClient(), answer = 
     find,
     submit,
     signIn,
+    click,
     progress: () => progress,
     shown: () => [...root.querySelectorAll<HTMLElement>('[data-vue]')].filter((b) => !b.hidden).map((b) => b.dataset.vue),
+    syncing: () => !find('.actif').hidden && find('.lier').hidden,
     status: () => find('.etat-compte').textContent ?? '',
   };
 }
@@ -83,13 +100,18 @@ describe('signing in', () => {
     expect(spy).not.toHaveBeenCalled();
   });
 
-  it('signs in with the code, sends the progress of this device and says when', async () => {
+  it('signs in with the code, ties the device, sends its progress once and says when', async () => {
     const page = await mount({ 'l/a': card(3) });
+    const pull = vi.spyOn(page.api, 'pull');
     await page.signIn();
     expect(page.shown()).toEqual(['connecte']);
+    expect(page.syncing()).toBe(true);
     expect(page.find('.adresse').textContent).toBe('eleve@exemple.fr');
+    expect(localStorage.getItem(LINKED_KEY)).toBe('demo-me');
+    expect(pull).toHaveBeenCalledTimes(1);
     expect(Object.keys((await page.api.pull())!.cards)).toEqual(['l/a']);
     expect(page.status()).toBe('Progression synchronisée à 14:32.');
+    expect(page.ask).not.toHaveBeenCalled();
   });
 
   it('says so when the code is wrong, and stays signed out', async () => {
@@ -97,49 +119,58 @@ describe('signing in', () => {
     await page.signIn('000000');
     expect(page.status()).toContain('faux ou a expiré');
     expect(page.shown()).toEqual(['connexion']);
+    expect(localStorage.getItem(LINKED_KEY)).toBeNull();
   });
 });
 
-describe('progress made outside the account', () => {
-  it('is merged into the account only when the reader says yes, and the question names the account', async () => {
-    const page = await mount({ 'l/a': card(3) });
-    await page.signIn();
-    expect(page.ask).toHaveBeenCalledTimes(1);
-    expect(page.ask.mock.calls[0]?.[0]).toContain('eleve@exemple.fr');
-    expect(localStorage.getItem(LINKED_KEY)).toBe('demo-me');
-  });
-
-  it('signs out and sends nothing when the reader says no', async () => {
-    const api = new DemoSyncClient();
+describe('a session the reader did not open here', () => {
+  it('sends and receives nothing until the reader switches syncing on, and stays open', async () => {
+    const api = await signedIn();
     await api.push('demo-me', { 'l/b': card(5) }, null);
-    const page = await mount({ 'l/a': card(3) }, api, false);
-    await page.signIn();
-    expect(page.shown()).toEqual(['connexion']);
-    expect(await api.currentUser()).toBeNull();
-    expect(Object.keys((await api.pull())!.cards)).toEqual(['l/b']);
+    const pull = vi.spyOn(api, 'pull');
+    const push = vi.spyOn(api, 'push');
+    const page = await mount({ 'l/a': card(3) }, api);
+    page.account.changed();
+    await page.account.syncNow();
+    expect(page.shown()).toEqual(['connecte']);
+    expect(page.syncing()).toBe(false);
+    expect(pull).not.toHaveBeenCalled();
+    expect(push).not.toHaveBeenCalled();
+    expect(await api.currentUser()).not.toBeNull();
     expect(Object.keys(page.progress())).toEqual(['l/a']);
-    expect(page.status()).toContain("rien n'a été envoyé ni reçu");
   });
 
-  it('is not asked about again on a device already tied to this account', async () => {
-    localStorage.setItem(LINKED_KEY, 'demo-me');
-    const page = await mount({ 'l/a': card(3) });
-    await page.signIn();
+  it('merges both sides once the reader switches syncing on', async () => {
+    const api = await signedIn();
+    await api.push('demo-me', { 'l/b': card(5) }, null);
+    const page = await mount({ 'l/a': card(3) }, api);
+    await page.click('.activer');
+    expect(page.syncing()).toBe(true);
     expect(page.ask).not.toHaveBeenCalled();
+    expect(Object.keys(page.progress()).sort()).toEqual(['l/a', 'l/b']);
+    expect(Object.keys((await api.pull())!.cards).sort()).toEqual(['l/a', 'l/b']);
   });
 
-  it('is asked about even with no card yet, so that nothing is sent later unasked', async () => {
-    const page = await mount({}, new DemoSyncClient(), false);
-    await page.signIn();
-    expect(page.ask).toHaveBeenCalledTimes(1);
-    expect(localStorage.getItem(LINKED_KEY)).toBeNull();
-  });
-
-  it('is asked about again when another account signs in on the device', async () => {
+  it('does not tie a device another account used, even on a sign-in typed here', async () => {
     localStorage.setItem(LINKED_KEY, 'someone-else');
     const page = await mount({ 'l/a': card(3) });
     await page.signIn();
+    expect(page.syncing()).toBe(false);
+    expect(await page.api.pull()).toBeNull();
+  });
+
+  it('asks before merging the cards of a device another account used', async () => {
+    localStorage.setItem(LINKED_KEY, 'someone-else');
+    const page = await mount({ 'l/a': card(3) }, await signedIn());
+    page.ask.mockReturnValue(false);
+    await page.click('.activer');
     expect(page.ask).toHaveBeenCalledTimes(1);
+    expect(page.syncing()).toBe(false);
+    expect(await page.api.pull()).toBeNull();
+    page.ask.mockReturnValue(true);
+    await page.click('.activer');
+    expect(page.syncing()).toBe(true);
+    expect(Object.keys((await page.api.pull())!.cards)).toEqual(['l/a']);
   });
 });
 
@@ -183,10 +214,24 @@ describe('syncing', () => {
     const page = await mount({ 'l/a': card(3) });
     await page.signIn();
     vi.spyOn(page.api, 'pull').mockRejectedValue(new SocialError('network'));
-    page.find('.synchroniser').click();
-    await settle();
-    expect(page.status()).toContain("n'a pas répondu");
+    await page.click('.synchroniser');
+    expect(page.status()).toContain('sera envoyée à la prochaine synchronisation');
     expect(Object.keys(page.progress())).toEqual(['l/a']);
+  });
+
+  it('stops on request, keeping the session, the device and the account as they are', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    await page.click('.arreter');
+    const push = vi.spyOn(page.api, 'push');
+    page.write({ 'l/a': card(3), 'l/c': card(7) });
+    page.account.changed();
+    await page.account.syncNow();
+    expect(page.syncing()).toBe(false);
+    expect(localStorage.getItem(LINKED_KEY)).toBeNull();
+    expect(push).not.toHaveBeenCalled();
+    expect(await page.api.currentUser()).not.toBeNull();
+    expect(Object.keys((await page.api.pull())!.cards)).toEqual(['l/a']);
   });
 
   it('does nothing for a reader who is not signed in', async () => {
@@ -194,28 +239,16 @@ describe('syncing', () => {
     const pull = vi.spyOn(page.api, 'pull');
     page.account.changed();
     await page.account.syncNow();
-    await page.account.erase();
+    expect(await page.account.erase()).toBe(true);
     expect(pull).not.toHaveBeenCalled();
   });
 });
 
-describe('leaving', () => {
-  it('sends what is waiting, then signs out and keeps the progress here', async () => {
-    const page = await mount({});
-    await page.signIn();
-    page.write({ 'l/a': card(6) });
-    page.find('.deconnexion').click();
-    await settle();
-    expect(page.shown()).toEqual(['connexion']);
-    expect(await page.api.currentUser()).toBeNull();
-    expect(Object.keys(page.progress())).toEqual(['l/a']);
-    expect(page.status()).toContain('déconnecté');
-  });
-
+describe('erasing', () => {
   it('erases the copy of the server on request', async () => {
     const page = await mount({ 'l/a': card(3) });
     await page.signIn();
-    await page.account.erase();
+    expect(await page.account.erase()).toBe(true);
     expect(await page.api.pull()).toBeNull();
   });
 
@@ -226,20 +259,65 @@ describe('leaving', () => {
     expect(await page.account.erase()).toBe(false);
   });
 
+  it('leaves the account alone on a device that does not sync with it', async () => {
+    const api = await signedIn();
+    await api.push('demo-me', { 'l/b': card(5) }, null);
+    const page = await mount({ 'l/a': card(3) }, api);
+    expect(await page.account.erase()).toBe(true);
+    expect(Object.keys((await api.pull())!.cards)).toEqual(['l/b']);
+  });
+
+  it('sends nothing while the server erases, however long it takes', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    const erase = page.api.erase.bind(page.api);
+    vi.spyOn(page.api, 'erase').mockImplementation(async () => {
+      await new Promise((done) => setTimeout(done, 6000));
+      await erase();
+    });
+    const erased = page.account.erase();
+    page.account.changed();
+    void page.account.syncNow();
+    await vi.advanceTimersByTimeAsync(7000);
+    expect(await erased).toBe(true);
+    expect(await page.api.pull()).toBeNull();
+  });
+});
+
+describe('leaving', () => {
+  it('sends what is waiting, then signs out and keeps the progress here', async () => {
+    const page = await mount({});
+    await page.signIn();
+    page.write({ 'l/a': card(6) });
+    await page.click('.deconnexion');
+    expect(page.shown()).toEqual(['connexion']);
+    expect(await page.api.currentUser()).toBeNull();
+    expect(Object.keys(page.progress())).toEqual(['l/a']);
+    expect(page.status()).toContain('déconnecté');
+  });
+
+  it('says so when signing out fails, and stays signed in', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.spyOn(page.api, 'signOut').mockRejectedValue(new SocialError('network'));
+    await page.click('.deconnexion');
+    expect(page.status()).toContain("La déconnexion n'a pas abouti");
+    expect(page.shown()).toEqual(['connecte']);
+  });
+
   it('deletes the account only after the reader confirms', async () => {
     const page = await mount({ 'l/a': card(3) });
     await page.signIn();
     const remove = vi.spyOn(page.api, 'deleteAccount');
-    const ask = vi.fn().mockReturnValue(false);
-    window.confirm = ask;
-    page.find('.supprimer-compte').click();
-    await settle();
+    page.ask.mockReturnValue(false);
+    await page.click('.supprimer-compte');
     expect(remove).not.toHaveBeenCalled();
-    ask.mockReturnValue(true);
-    page.find('.supprimer-compte').click();
-    await settle();
+    page.ask.mockReturnValue(true);
+    await page.click('.supprimer-compte');
     expect(remove).toHaveBeenCalledTimes(1);
     expect(page.shown()).toEqual(['connexion']);
+    expect(localStorage.getItem(LINKED_KEY)).toBeNull();
     expect(Object.keys(page.progress())).toEqual(['l/a']);
   });
 });
