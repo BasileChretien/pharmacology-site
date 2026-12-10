@@ -183,6 +183,10 @@ exam papers are not hosted: they belong to the faculties.
 The site works fully without an account. The account only adds phone and laptop
 sync, with data export and account deletion in one click.
 
+As built: the account section of `/revision/` syncs the review progress (one row per
+account, merged card by card, the state reviewed last wins). It is the duels account.
+Not yet tried against a real Supabase project.
+
 Supabase pauses free projects after a week of low activity. Real use prevents
 this; if the site gets traction, the paid plan (25 USD a month) replaces any
 keep-alive job.

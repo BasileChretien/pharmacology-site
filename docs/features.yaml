@@ -152,9 +152,13 @@ features:
     limits: "Needs a Supabase project (docs/supabase-setup.md); without one the page says duels are not open. The access rules are tested in an embedded Postgres, not yet against the real service, and the page wiring has no automated test beyond the question player. If sending a finished duel fails, the student can send it again without replaying (offered only when the send itself failed, not when the list could not be read afterwards); if the first send did reach the server and only its answer was lost, sending again makes a second duel. Marks are computed in the browser, so a player can cheat. The opponent's device receives the challenger's marks before playing. A duel whose questions were later removed from the lesson cannot be played. A missed question does not feed the review queue: questions are not linked to cards. No timer, no leaderboard. The site sends no notification: the challenger is told the friend has not played yet and can send a ready-made message, and the friend's page shows a received duel at its top, reading the list again every minute."
 
   - id: account-sync
-    says: "An optional account keeps progress in step between phone and laptop, with export and deletion."
+    says: "An optional account keeps the review progress in step between phone and laptop: sign-in by e-mail code, the same account as the duels, with deletion in one click."
     stage: Réviser
-    status: planned
+    status: partial
+    routes: ["/revision/"]
+    files: [supabase/migrations/20261210000000_progress_sync.sql, src/lib/sync.ts, src/lib/sync-supabase.ts, src/lib/sync-demo.ts, src/lib/supabase-auth.ts, src/lib/account-dom.ts, src/lib/revision-dom.ts, docs/supabase-setup.md]
+    tests: [tests/sync.test.ts, tests/progress-sql.test.ts, tests/account-dom.test.ts]
+    limits: "Needs a Supabase project with the progress migration run (docs/supabase-setup.md); without one the review page shows no account. Never run against the real service: the access rules are tested in an embedded Postgres and the page with a pretend server. Syncing happens on the review page only, a few seconds after an answer; the lesson pages and the menu read the device's copy. For a card seen on two devices the state reviewed last wins, so an answer given on the other device in between is lost for the scheduler. The exam plan and the chosen track are not synced. The server bounds the size of the saved progress but does not check its content; the page checks what it reads back. Erasing the progress while signed in erases the server's copy; another device that still holds the cards sends them back at its next sync."
 
   - id: installable-app
     says: "The site installs on a phone's home screen like an application, with no store, and its lessons, review cards and questions stay readable without a connection."

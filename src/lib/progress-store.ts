@@ -42,11 +42,17 @@ function isCardProgress(value: unknown): value is CardProgress {
   );
 }
 
+/** The valid entries among cards that came from storage, a file or the server. */
+export function readCards(cards: unknown): Progress {
+  if (!isRecord(cards)) return {};
+  const valid = Object.entries(cards).filter(([, value]) => isCardProgress(value));
+  return Object.fromEntries(valid) as Progress;
+}
+
 /** Returns the valid card entries of a stored document, or null if it is not one. */
 function readDocument(data: unknown): Progress | null {
   if (!isRecord(data) || data.version !== VERSION || !isRecord(data.cards)) return null;
-  const valid = Object.entries(data.cards).filter(([, value]) => isCardProgress(value));
-  return Object.fromEntries(valid) as Progress;
+  return readCards(data.cards);
 }
 
 function parseJson(text: string): unknown {
