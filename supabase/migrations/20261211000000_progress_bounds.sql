@@ -1,6 +1,9 @@
--- Optional account, follow-up: bounds the saved progress beyond its size in bytes, and the
--- rate at which one account rewrites it. The page never comes near either limit: the deck
--- holds a few hundred cards and the page writes a few seconds after an answer.
+-- Optional account, follow-up: bounds the saved progress beyond its size in bytes. The
+-- page never comes near the limit: the deck holds a few hundred cards.
+--
+-- How often an account rewrites its row is not bounded here. A limit in the update trigger
+-- refused honest writes (two devices syncing at the same moment, an answer sent just
+-- before signing out) and was avoided by deleting the row and creating it again.
 
 -- At most this many cards, each under an id of bounded length.
 create function public.progress_bounds() returns trigger
@@ -20,17 +23,3 @@ create trigger progress_bounds before insert or update on public.progress
   for each row execute function public.progress_bounds();
 
 revoke execute on function public.progress_bounds() from public, anon, authenticated;
-
--- One rewrite a second for an account: a loop of writes is refused, and the page tries
--- again a few seconds later.
-create or replace function public.progress_stamp() returns trigger
-language plpgsql set search_path = '' as $$
-begin
-  if old.updated_at > now() - interval '1 second' then
-    raise exception 'progress_too_fast';
-  end if;
-  new.version := old.version + 1;
-  new.updated_at := now();
-  return new;
-end;
-$$;

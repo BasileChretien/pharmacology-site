@@ -14,7 +14,6 @@ const CHECK_REFUSED = '23514';
 
 /** The server's refusals of a write, each under its own name. */
 function writeError(failure: Failure): SocialError {
-  if (failure.message?.includes('progress_too_fast')) return new SocialError('too_many_requests');
   if (failure.code === CHECK_REFUSED || failure.message?.includes('progress_too_large')) {
     return new SocialError('progress_too_large');
   }

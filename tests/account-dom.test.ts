@@ -331,19 +331,6 @@ describe('syncing', () => {
     expect(Object.keys(page.progress())).toEqual(['l/a']);
   });
 
-  it('tries again a few seconds later when the server asks for a pause', async () => {
-    const page = await mount({});
-    await page.signIn();
-    vi.useFakeTimers();
-    const push = vi.spyOn(page.api, 'push').mockRejectedValueOnce(new SocialError('too_many_requests'));
-    page.write({ 'l/a': card(6) });
-    await page.account.syncNow();
-    expect(push).toHaveBeenCalledTimes(1);
-    await vi.advanceTimersByTimeAsync(5000);
-    expect(push).toHaveBeenCalledTimes(2);
-    expect(Object.keys((await page.api.pull())!.cards)).toEqual(['l/a']);
-  });
-
   it('says that a progress too large for the account stays on the device', async () => {
     const page = await mount({});
     await page.signIn();
