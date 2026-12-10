@@ -59,18 +59,18 @@ const pills = (list: Point[]): Shape[] => list.flatMap(([x, y]) => pill(x, y));
 /** A person: head centred on (x, y), shoulders below. 30 wide, 54 high. */
 function person(x: number, y: number, role: Role): Shape[] {
   const out = [
-    shape('skin', box(x - 4, y + 6, 8, 12)),
+    shape('ad-skin', box(x - 4, y + 6, 8, 12)),
     shape(`cloth ${role}`, `M${x - 15} ${y + 45}v-13q0 -15 15 -15q15 0 15 15v13z`),
     role === 'patient'
       ? shape('collar', `M${x - 6.5} ${y + 18.5}q6.5 7 13 0`)
-      : shape('skin', `M${x - 5.5} ${y + 17.8}L${x} ${y + 26}L${x + 5.5} ${y + 17.8}z`),
-    shape('skin', circle(x, y, 9)),
-    shape('hair', `M${x - 9.3} ${y + 1}a9.3 9.3 0 0 1 18.6 0q-3 -5.5 -9.3 -5.5t-9.3 5.5z`),
+      : shape('ad-skin', `M${x - 5.5} ${y + 17.8}L${x} ${y + 26}L${x + 5.5} ${y + 17.8}z`),
+    shape('ad-skin', circle(x, y, 9)),
+    shape('ad-hair', `M${x - 9.3} ${y + 1}a9.3 9.3 0 0 1 18.6 0q-3 -5.5 -9.3 -5.5t-9.3 5.5z`),
   ];
-  if (role === 'nurse' || role === 'second') out.push(shape('paper', box(x + 4, y + 31, 7, 8, 1)));
-  if (role === 'student') out.push(shape('paper', box(x - 8, y + 30, 16, 11, 1)), shape('ink-line', `M${x} ${y + 30}v11`));
+  if (role === 'nurse' || role === 'second') out.push(shape('ad-paper', box(x + 4, y + 31, 7, 8, 1)));
+  if (role === 'student') out.push(shape('ad-paper', box(x - 8, y + 30, 16, 11, 1)), shape('ad-ink-line', `M${x} ${y + 30}v11`));
   if (role === 'doctor') {
-    out.push(shape('steth', `M${x - 6} ${y + 20}q-2 14 5 15q7 1 7 -8`), shape('metal', circle(x + 6.4, y + 25.5, 3)));
+    out.push(shape('steth', `M${x - 6} ${y + 20}q-2 14 5 15q7 1 7 -8`), shape('ad-metal', circle(x + 6.4, y + 25.5, 3)));
   }
   return out;
 }
@@ -78,16 +78,16 @@ function person(x: number, y: number, role: Role): Shape[] {
 /** A sheet of paper with a folded corner, 34 by 44, from its top left corner. */
 function sheet(x: number, y: number, mark: 'sign' | 'tick' | 'short' | 'none' = 'sign'): Shape[] {
   const text = mark === 'short' ? `M${x + 6} ${y + 14}h16M${x + 6} ${y + 26}h10` : `M${x + 6} ${y + 12}h16M${x + 6} ${y + 20}h22M${x + 6} ${y + 28}h14`;
-  const out = [shape('paper', `M${x} ${y}h26l8 8v36h-34z`), shape('paper-fold', `M${x + 26} ${y}v8h8z`), shape('paper-line', text)];
-  if (mark === 'sign') out.push(shape('ink-line', `M${x + 8} ${y + 39}q4 -7 8 0t8 0`));
-  if (mark === 'tick') out.push(shape('ink-line', `M${x + 9} ${y + 36}l4 4.5l8 -9`));
+  const out = [shape('ad-paper', `M${x} ${y}h26l8 8v36h-34z`), shape('ad-paper-fold', `M${x + 26} ${y}v8h8z`), shape('ad-paper-line', text)];
+  if (mark === 'sign') out.push(shape('ad-ink-line', `M${x + 8} ${y + 39}q4 -7 8 0t8 0`));
+  if (mark === 'tick') out.push(shape('ad-ink-line', `M${x + 9} ${y + 36}l4 4.5l8 -9`));
   return out;
 }
 
 const STAR: Point[] = [[0, -25], [7, -12], [21, -15], [12, -3], [21, 9], [7, 6], [0, 19], [-7, 6], [-21, 9], [-12, -3], [-21, -15], [-7, -12]];
 const starPath = (cx: number, cy: number, k: number): string => `M${STAR.map(([px, py]) => `${r(cx + px * k)} ${r(cy + (py + 3) * k)}`).join('L')}z`;
 /** An error or an emergency: a star whose top point is 25 above (x, y), as large as `k`. */
-const star = (x: number, y: number, k = 1): Shape[] => [shape('toxic', starPath(x, y - 3 * k, k)), shape('toxic-core', starPath(x, y - 3 * k, k * 0.4))];
+const star = (x: number, y: number, k = 1): Shape[] => [shape('toxic', starPath(x, y - 3 * k, k)), shape('ad-toxic-core', starPath(x, y - 3 * k, k * 0.4))];
 
 /** Someone looks or reads. */
 const eye = (x: number, y: number): Shape[] => [
@@ -102,10 +102,10 @@ const ok = (x: number, y: number): Shape[] => [shape('ok', circle(x, y, 10)), sh
 /** A speech bubble, 64 by 30, with its tail under the left or the right end. */
 const bubble = (x: number, y: number, tailRight: boolean): Shape[] => [
   shape(
-    'paper',
+    'ad-paper',
     `M${x + 8} ${y}h48a8 8 0 0 1 8 8v14a8 8 0 0 1 -8 8h-${tailRight ? 4 : 34}l-6 9l-2 -9h-${tailRight ? 36 : 6}a8 8 0 0 1 -8 -8v-14a8 8 0 0 1 8 -8z`,
   ),
-  shape('paper-line', `M${x + 12} ${y + 10}h40M${x + 12} ${y + 20}h28`),
+  shape('ad-paper-line', `M${x + 12} ${y + 10}h40M${x + 12} ${y + 20}h28`),
 ];
 
 /** A syringe lying down: its barrel starts at x, is centred on y and is `length` long; `filled` is the part holding liquid. */
@@ -114,13 +114,13 @@ function syringe(x: number, y: number, length: number, filled: number, onLine = 
   const marks = Array.from({ length: Math.floor((length - 8) / 10) }, (_, i) => `M${x + 10 * (i + 1)} ${y - 11}v${i % 2 ? 7 : 4}`).join('');
   return [
     ...(onLine ? [] : [shape('needle', `M${x - 9} ${y}H${x - 36}`)]),
-    shape('metal', `M${x} ${y - 6}l-9 3v6l9 3z`),
-    shape('glass', box(x, y - 11, length, 22, 2)),
-    ...(filled > 0 ? [shape('fluid', box(x + 1.5, y - 9.5, stopper - x - 1.5, 19))] : []),
-    shape('metal', box(stopper + 6, y - 2.5, 70, 5)),
+    shape('ad-metal', `M${x} ${y - 6}l-9 3v6l9 3z`),
+    shape('ad-glass', box(x, y - 11, length, 22, 2)),
+    ...(filled > 0 ? [shape('ad-fluid', box(x + 1.5, y - 9.5, stopper - x - 1.5, 19))] : []),
+    shape('ad-metal', box(stopper + 6, y - 2.5, 70, 5)),
     shape('rubber', box(stopper, y - 9.5, 6, 19, 1)),
-    shape('metal', box(x + length - 2, y - 16, 4, 32, 1)),
-    shape('metal', box(stopper + 76, y - 11, 4, 22, 1)),
+    shape('ad-metal', box(x + length - 2, y - 16, 4, 32, 1)),
+    shape('ad-metal', box(stopper + 76, y - 11, 4, 22, 1)),
     shape('grad', marks),
     shape('shine', `M${x + 5} ${y - 7.5}H${x + length - 8}`),
   ];
@@ -128,18 +128,18 @@ function syringe(x: number, y: number, length: number, filled: number, onLine = 
 
 /** A vial with its cap and a blank label, 30 by 50. */
 const vial = (x: number, y: number): Shape[] => [
-  shape('glass', box(x + 10, y + 6, 10, 8)),
-  shape('metal', box(x + 7, y, 16, 7, 2)),
-  shape('glass', box(x, y + 13, 30, 37, 4)),
-  shape('fluid', box(x + 1.5, y + 30, 27, 18.5, 3)),
-  shape('paper', box(x + 3, y + 20, 24, 18, 1.5)),
-  shape('paper-line', `M${x + 7} ${y + 26}h16M${x + 7} ${y + 32}h10`),
+  shape('ad-glass', box(x + 10, y + 6, 10, 8)),
+  shape('ad-metal', box(x + 7, y, 16, 7, 2)),
+  shape('ad-glass', box(x, y + 13, 30, 37, 4)),
+  shape('ad-fluid', box(x + 1.5, y + 30, 27, 18.5, 3)),
+  shape('ad-paper', box(x + 3, y + 20, 24, 18, 1.5)),
+  shape('ad-paper-line', `M${x + 7} ${y + 26}h16M${x + 7} ${y + 32}h10`),
 ];
 
 /** An open glass container holding liquid up to `level`. */
 const beaker = (x: number, y: number, w: number, h: number, level: number): Shape[] => [
-  shape('glass', `M${x - 4} ${y}h4v${h - 7}q0 7 7 7h${w - 14}q7 0 7 -7v${-(h - 7)}h4`),
-  shape('fluid', `M${x + 1.5} ${level}h${w - 3}v${y + h - level - 7}q0 5.5 -5.5 5.5h${-(w - 14)}q-5.5 0 -5.5 -5.5z`),
+  shape('ad-glass', `M${x - 4} ${y}h4v${h - 7}q0 7 7 7h${w - 14}q7 0 7 -7v${-(h - 7)}h4`),
+  shape('ad-fluid', `M${x + 1.5} ${level}h${w - 3}v${y + h - level - 7}q0 5.5 -5.5 5.5h${-(w - 14)}q-5.5 0 -5.5 -5.5z`),
   shape('shine', `M${x + 6} ${y + 6}v${h - 20}`),
 ];
 
@@ -149,7 +149,7 @@ const pack = (x: number, y: number): Shape => shape('substrate', box(x, y, 18, 1
 
 /** A carton of medicines, 40 by 26. */
 const carton = (x: number, y: number): Shape[] => [
-  shape('paper', box(x, y, 40, 26, 2)),
+  shape('ad-paper', box(x, y, 40, 26, 2)),
   shape('carton-band', `M${x} ${y + 19}h40v5q0 2 -2 2h-36q-2 0 -2 -2z`),
   ...pill(x + 7, y + 3),
 ];
@@ -165,15 +165,15 @@ const tileX = (i: number): number => 13 + i * 44;
 function rightIcon(i: number): Shape[] {
   const cx = tileX(i) + 19;
   const cy = 87;
-  if (i === 0) return [shape('cloth patient', `M${cx - 11} ${cy + 13}v-4q0 -9 11 -9q11 0 11 9v4z`), shape('skin', circle(cx, cy - 6, 6))];
+  if (i === 0) return [shape('cloth patient', `M${cx - 11} ${cy + 13}v-4q0 -9 11 -9q11 0 11 9v4z`), shape('ad-skin', circle(cx, cy - 6, 6))];
   if (i === 1) return pill(cx - 13, cy - 7);
   if (i === 2) {
-    return [shape('glass', `M${cx - 10} ${cy - 10}h20l-3 21h-14z`), shape('fluid', `M${cx - 8.2} ${cy + 1}h16.4l-1.3 9h-13.8z`)];
+    return [shape('ad-glass', `M${cx - 10} ${cy - 10}h20l-3 21h-14z`), shape('ad-fluid', `M${cx - 8.2} ${cy + 1}h16.4l-1.3 9h-13.8z`)];
   }
   if (i === 3) {
     return [shape('icon-line', `M${cx - 12} ${cy}h9l11 -9m-5 0h5v5M${cx - 3} ${cy}l11 9m-5 0h5v-5`)];
   }
-  return [shape('paper', circle(cx, cy, 12)), shape('ink-line', `M${cx} ${cy - 7}V${cy}l5 3`)];
+  return [shape('ad-paper', circle(cx, cy, 12)), shape('ad-ink-line', `M${cx} ${cy - 7}V${cy}l5 3`)];
 }
 function rights(chosen: number): Picture {
   const cx = tileX(chosen) + 19;
@@ -207,9 +207,9 @@ const PICTURES: Record<string, () => Picture> = {
   'help-vs-act': () => ({
     base: [],
     off: [
-      shape('glass', 'M28 58h64l-8 52h-48z'),
+      shape('ad-glass', 'M28 58h64l-8 52h-48z'),
       ...pills([[40, 72], [54, 90]]),
-      shape('glass', ellipse(60, 58, 32, 4.5)),
+      shape('ad-glass', ellipse(60, 58, 32, 4.5)),
       arrow(104, 84, 160, 84),
       ...person(196, 56, 'patient'),
     ],
@@ -264,16 +264,16 @@ const PICTURES: Record<string, () => Picture> = {
     base: [],
     off: [
       shape('foil', box(30, 32, 180, 86, 8)),
-      ...([[46, 46], [106, 46], [46, 84], [106, 84]] as Point[]).flatMap(([x, y]): Shape[] => [shape('glass', box(x - 6, y - 6, 38, 26, 13)), ...pill(x, y)]),
-      shape('paper', box(160, 40, 42, 70, 3)),
-      shape('paper-line', 'M168 54h26M168 68h26M168 82h26M168 96h14'),
+      ...([[46, 46], [106, 46], [46, 84], [106, 84]] as Point[]).flatMap(([x, y]): Shape[] => [shape('ad-glass', box(x - 6, y - 6, 38, 26, 13)), ...pill(x, y)]),
+      shape('ad-paper', box(160, 40, 42, 70, 3)),
+      shape('ad-paper-line', 'M168 54h26M168 68h26M168 82h26M168 96h14'),
     ],
     on: [shape('zone', box(22, 26, 196, 100, 12)), ...pills([[44, 44], [132, 38], [88, 76], [160, 96]])],
   }),
   'syringe-label': () => ({
     base: syringe(60, 96, 90, 0.65),
     off: [],
-    on: [shape('icon-line', 'M108 62V85'), shape('paper', box(72, 22, 72, 40, 3)), shape('paper-line', 'M82 35h52M82 48h32')],
+    on: [shape('icon-line', 'M108 62V85'), shape('ad-paper', box(72, 22, 72, 40, 3)), shape('ad-paper-line', 'M82 35h52M82 48h32')],
   }),
   interrupted: () => ({
     base: [],
@@ -285,8 +285,8 @@ const PICTURES: Record<string, () => Picture> = {
       ...person(44, 28, 'patient'),
       ...sheet(176, 16),
       ...pill(94, 122),
-      shape('paper', box(126, 116, 26, 24, 2)),
-      shape('paper-line', 'M131 124h16M131 132h10'),
+      shape('ad-paper', box(126, 116, 26, 24, 2)),
+      shape('ad-paper-line', 'M131 124h16M131 132h10'),
     ],
     off: [shape('filter', LINKS)],
     on: [shape('arrow', LINKS), ...ok(117, 22), ...ok(54, 108), ...ok(186, 100)],
@@ -294,17 +294,17 @@ const PICTURES: Record<string, () => Picture> = {
   'two-ids': () => ({
     base: person(84, 44, 'patient'),
     off: [
-      shape('metal', 'M136 78v54M228 98v34'),
-      shape('paper', box(136, 106, 92, 14, 4)),
-      shape('paper', box(140, 96, 28, 11, 5)),
-      shape('paper', box(164, 34, 40, 34, 4)),
+      shape('ad-metal', 'M136 78v54M228 98v34'),
+      shape('ad-paper', box(136, 106, 92, 14, 4)),
+      shape('ad-paper', box(140, 96, 28, 11, 5)),
+      shape('ad-paper', box(164, 34, 40, 34, 4)),
       shape('bad-cross', 'M175 42l18 18m0 -18l-18 18'),
     ],
     on: [
       shape('band', ellipse(84, 118, 17, 9)),
-      shape('paper', box(73, 105, 22, 9, 2)),
-      shape('paper-line', 'M78 109.5h12'),
-      ...[36, 80].flatMap((y) => [shape('paper', box(140, y, 44, 26, 3)), shape('paper-line', `M148 ${y + 9}h28M148 ${y + 17}h18`), ...ok(206, y + 13)]),
+      shape('ad-paper', box(73, 105, 22, 9, 2)),
+      shape('ad-paper-line', 'M78 109.5h12'),
+      ...[36, 80].flatMap((y) => [shape('ad-paper', box(140, y, 44, 26, 3)), shape('ad-paper-line', `M148 ${y + 9}h28M148 ${y + 17}h18`), ...ok(206, y + 13)]),
     ],
   }),
   'record-time': () => ({
@@ -320,7 +320,7 @@ const PICTURES: Record<string, () => Picture> = {
   bypass: () => ({
     base: [
       ...sheet(14, 34),
-      shape('paper', box(94, 34, 48, 46, 4)),
+      shape('ad-paper', box(94, 34, 48, 46, 4)),
       shape('awning', 'M90 34h56l-5 -10h-46z'),
       shape('pharma-cross', 'M113 44h10v8h8v10h-8v8h-10v-8h-8v-10h8z'),
       ...person(206, 34, 'nurse'),
@@ -356,7 +356,7 @@ const PICTURES: Record<string, () => Picture> = {
     on: [...sheet(153, 84, 'none'), shape('arrow', 'M98 100h44'), ...ok(120, 124)],
   }),
   bins: () => ({
-    base: [20, 90, 160].flatMap((x) => [shape('zone', box(x, 36, 60, 76)), shape('metal', box(x - 3, 104, 66, 14, 3))]),
+    base: [20, 90, 160].flatMap((x) => [shape('zone', box(x, 36, 60, 76)), shape('ad-metal', box(x - 3, 104, 66, 14, 3))]),
     off: [
       ...pill(26, 46),
       ...tablet(62, 84),
@@ -405,10 +405,10 @@ const PICTURES: Record<string, () => Picture> = {
   }),
   home: () => ({
     base: [
-      shape('paper-line', 'M4 138H236'),
+      shape('ad-paper-line', 'M4 138H236'),
       shape('chimney', box(116, 24, 13, 26)),
       shape('house', 'M20 66L84 20L148 66V138H20Z'),
-      shape('roof', 'M10 70L84 17L158 70'),
+      shape('ad-roof', 'M10 70L84 17L158 70'),
     ],
     off: [...person(58, 90, 'patient'), ...person(110, 90, 'nurse')],
     on: [...person(64, 90, 'patient'), ...pill(98, 118), ...person(206, 90, 'nurse'), shape('filter', 'M160 112H186')],
@@ -417,42 +417,42 @@ const PICTURES: Record<string, () => Picture> = {
     base: [],
     off: [shape('tablet-side', 'M72 66v14a48 22 0 0 0 96 0v-14'), shape('tablet', ellipse(120, 66, 48, 22)), shape('tablet-line', 'M80 66h80')],
     on: [
-      shape('glass', box(108, 26, 24, 14)),
-      shape('metal', box(103, 12, 34, 15, 3)),
-      shape('glass', 'M102 38h36l12 16v70q0 6 -6 6h-48q-6 0 -6 -6v-70z'),
-      shape('fluid', 'M91.5 66h57v57q0 5.5 -5.5 5.5h-46q-5.5 0 -5.5 -5.5z'),
-      shape('paper', box(94, 76, 52, 40, 3)),
+      shape('ad-glass', box(108, 26, 24, 14)),
+      shape('ad-metal', box(103, 12, 34, 15, 3)),
+      shape('ad-glass', 'M102 38h36l12 16v70q0 6 -6 6h-48q-6 0 -6 -6v-70z'),
+      shape('ad-fluid', 'M91.5 66h57v57q0 5.5 -5.5 5.5h-46q-5.5 0 -5.5 -5.5z'),
+      shape('ad-paper', box(94, 76, 52, 40, 3)),
       ...pill(107, 83),
-      shape('paper-line', 'M104 106h32'),
+      shape('ad-paper-line', 'M104 106h32'),
       shape('shine', 'M97 50v12'),
     ],
   }),
   'drip-vs-pump': () => ({
     base: [],
     off: [
-      shape('glass', 'M82 -2V6q0 12 14 14h48q14 -2 14 -14V-2z'),
-      shape('fluid', 'M84 -2V5q0 11 12 13h48q12 -2 12 -13V-2z'),
-      shape('glass', box(115, 19, 10, 8)),
+      shape('ad-glass', 'M82 -2V6q0 12 14 14h48q14 -2 14 -14V-2z'),
+      shape('ad-fluid', 'M84 -2V5q0 11 12 13h48q12 -2 12 -13V-2z'),
+      shape('ad-glass', box(115, 19, 10, 8)),
       shape('tube-edge', 'M120 84V152'),
       shape('tube', 'M120 84V152'),
-      shape('glass', box(104, 30, 32, 58, 8)),
-      shape('fluid', 'M105.5 68h29v12q0 6.5 -6.5 6.5h-16q-6.5 0 -6.5 -6.5z'),
-      shape('metal', box(101, 26, 38, 8, 2)),
+      shape('ad-glass', box(104, 30, 32, 58, 8)),
+      shape('ad-fluid', 'M105.5 68h29v12q0 6.5 -6.5 6.5h-16q-6.5 0 -6.5 -6.5z'),
+      shape('ad-metal', box(101, 26, 38, 8, 2)),
       shape('needle', 'M120 34v6'),
       DROP(48),
       DROP(61),
-      shape('paper', box(108, 106, 24, 24, 4)),
-      shape('metal', circle(124, 118, 6)),
+      shape('ad-paper', box(108, 106, 24, 24, 4)),
+      shape('ad-metal', circle(124, 118, 6)),
       shape('shine', 'M110 40v22'),
     ],
     on: [
       shape('device', box(26, 82, 188, 52, 8)),
-      shape('metal', box(56, 72, 96, 11, 2)),
+      shape('ad-metal', box(56, 72, 96, 11, 2)),
       shape('tube-edge', 'M53 60H-2'),
       shape('tube', 'M53 60H-2'),
       ...syringe(62, 60, 80, 0.6, true),
       shape('target', box(190, 40, 14, 44, 3)),
-      shape('screen', box(40, 92, 58, 30, 3)),
+      shape('ad-screen', box(40, 92, 58, 30, 3)),
       shape('screen-line', 'M48 102h30M48 112h18'),
       ...[122, 144, 166].map((x) => shape('button', circle(x, 107, 6.5))),
       arrow(238, 60, 210, 60),

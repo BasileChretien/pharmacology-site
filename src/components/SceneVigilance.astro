@@ -84,7 +84,7 @@ const SPIKES = [
 ];
 const star = (cx: number, cy: number, s = 1): Shape[] => [
   shape('toxic', `M${SPIKES.map(([x, y]) => `${r(cx + x! * s)} ${r(cy + y! * s)}`).join('L')}z`),
-  shape('toxic-core', disc(cx, cy, r(4.5 * s))),
+  shape('vg-toxic-core', disc(cx, cy, r(4.5 * s))),
 ];
 
 const bustPath = (cx: number, cy: number, s: number): string =>
@@ -96,7 +96,7 @@ const hairPath = (cx: number, cy: number, s: number): string =>
 const person = (cx: number, cy: number, s = 1): Shape[] => [
   shape('bust', bustPath(cx, cy, s)),
   shape('head', headPath(cx, cy, s)),
-  shape('hair', hairPath(cx, cy, s)),
+  shape('vg-hair', hairPath(cx, cy, s)),
 ];
 /** The outline of a person who is missing from a record. */
 const ghost = (cx: number, cy: number, s = 1): Shape => shape('ghost', bustPath(cx, cy, s) + headPath(cx, cy, s));
@@ -111,9 +111,9 @@ function sheet(x: number, y: number, w: number, h: number, lines: [number, numbe
   const outline = (ox: number, oy: number): string => `M${ox} ${oy}h${w - 14}l14 14v${h - 14}h${-w}z`;
   return [
     shape('paper-shade', outline(x + 3, y + 3)),
-    shape('paper', outline(x, y)),
-    shape('paper-fold', `M${x + w - 14} ${y}v14h14z`),
-    ...lines.map(([lx, ly, length]) => shape('paper-line', `M${lx} ${ly}h${length}`)),
+    shape('vg-paper', outline(x, y)),
+    shape('vg-paper-fold', `M${x + w - 14} ${y}v14h14z`),
+    ...lines.map(([lx, ly, length]) => shape('vg-paper-line', `M${lx} ${ly}h${length}`)),
   ];
 }
 const TICK = 'l5 6l9 -11';
@@ -129,7 +129,7 @@ const page = (x: number, firstLine = 68): Shape[] =>
     PAGE_LINES.map((y) => [x + 12, y, y === 42 ? firstLine : 68]),
   );
 /** A line of the page picked out with a highlighter. */
-const highlight = (x: number): Shape[] => [shape('highlight', `M${x + 12} 78h68`), shape('ink-line', `M${x + 12} 78h68`)];
+const highlight = (x: number): Shape[] => [shape('highlight', `M${x + 12} 78h68`), shape('vg-ink-line', `M${x + 12} 78h68`)];
 
 // People on a grid of 8 by 4: who has the harmful effect in each state.
 const GRID: [number, number][] = range(32).map((k) => [29 + (k % 8) * 26, 30 + Math.floor(k / 8) * 30]);
@@ -160,7 +160,7 @@ const RING = range(6).map((k) => ({
 }));
 const pairs = (list: number[]): [number, number][] => list.flatMap((a, i) => list.slice(i + 1).map((b) => [a, b] as [number, number]));
 const prescription = (list: number[]): Shape[] => [
-  ...pairs(list).map(([a, b]) => shape('ink-line', `M${RING[a]!.x} ${RING[a]!.y}L${RING[b]!.x} ${RING[b]!.y}`)),
+  ...pairs(list).map(([a, b]) => shape('vg-ink-line', `M${RING[a]!.x} ${RING[a]!.y}L${RING[b]!.x} ${RING[b]!.y}`)),
   ...list.flatMap((k) => pillAt(RING[k]!.x, RING[k]!.y, 'on-paper')),
 ];
 
@@ -168,10 +168,10 @@ const prescription = (list: number[]): Shape[] => [
 const consequence = (size: number): Shape[] => [arrow(84, 75, 146, 75), ...star(192, 75, size)];
 // The antidote: a small glass vial with its cap and its liquid.
 const VIAL: Shape[] = [
-  shape('fluid', box(33, 106, 22, 22, 3)),
-  shape('glass', box(31, 90, 26, 40, 5)),
-  shape('glass', box(38, 82, 12, 8)),
-  shape('metal', box(35, 75, 18, 8, 2)),
+  shape('vg-fluid', box(33, 106, 22, 22, 3)),
+  shape('vg-glass', box(31, 90, 26, 40, 5)),
+  shape('vg-glass', box(38, 82, 12, 8)),
+  shape('vg-metal', box(35, 75, 18, 8, 2)),
   shape('shine', 'M36 96v26'),
 ];
 
@@ -183,9 +183,9 @@ function checklist(count: number, marked: number): Picture {
   return {
     base: [
       shape('board', box(6, 26, 228, 112, 8)),
-      shape('paper', box(13, 36, 214, 95, 3)),
-      shape('metal', box(96, 17, 48, 20, 5)),
-      shape('paper-line', range(count).map((k) => `M${boxX(k) + 2} 112h26`).join('')),
+      shape('vg-paper', box(13, 36, 214, 95, 3)),
+      shape('vg-metal', box(96, 17, 48, 20, 5)),
+      shape('vg-paper-line', range(count).map((k) => `M${boxX(k) + 2} 112h26`).join('')),
       ...range(count).map((k) => shape(k === marked ? 'check-on' : 'check', box(boxX(k), 64, 30, 30, 4))),
       ...(marked >= 0 ? [shape('pointer', `M${boxX(marked) + 15} 50l-7 -9h14z`)] : []),
       ...range(marked >= 0 ? 0 : last).map((k) => shape('tick', `M${boxX(k) + 6} 79${TICK}`)),
@@ -244,7 +244,7 @@ const RELEASED: [number, number][] = [
 
 // The skin seen in section: its surface, its hairs and the wavy line under the epidermis.
 const SKIN: Shape[] = [
-  shape('skin', 'M-2 92H242V152H-2z'),
+  shape('vg-skin', 'M-2 92H242V152H-2z'),
   shape('skin-line', 'M-2 110q10 -7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0'),
   shape('hair-line', 'M18 92l5 -20M90 92l5 -20M158 92l5 -20M222 92l5 -20'),
 ];
@@ -260,24 +260,24 @@ const pack = (x: number): Shape[] => [
   shape('pack-side', `M${x + 72} 54l10 -10v52l-10 10z`),
   shape('pack-top', `M${x} 54l10 -10h72l-10 10z`),
   shape('pack', box(x, 54, 72, 52)),
-  shape('paper-line', `M${x + 8} 88h40M${x + 8} 97h26`),
+  shape('vg-paper-line', `M${x + 8} 88h40M${x + 8} 97h26`),
 ];
 const band = (x: number): Shape => shape('pack-band', box(x, 62, 72, 14));
 
 // The centre that receives the report: a building with its door and its windows.
 const BUILDING: Shape[] = [
   shape('building', box(172, 72, 56, 46)),
-  shape('roof', box(167, 63, 66, 10, 2)),
+  shape('vg-roof', box(167, 63, 66, 10, 2)),
   shape('window', box(179, 81, 11, 10) + box(210, 81, 11, 10)),
   shape('door', box(194, 96, 12, 22)),
   shape('arrow', 'M162 118H238'),
 ];
 // The portal: a screen on its stand, with a form on it.
 const SCREEN: Shape[] = [
-  shape('metal', box(112, 56, 16, 8) + box(104, 63, 32, 5, 2)),
-  shape('metal', box(90, 14, 60, 42, 5)),
-  shape('screen', box(95, 19, 50, 32, 2)),
-  shape('paper-line', 'M101 28h38M101 36h26M101 44h32'),
+  shape('vg-metal', box(112, 56, 16, 8) + box(104, 63, 32, 5, 2)),
+  shape('vg-metal', box(90, 14, 60, 42, 5)),
+  shape('vg-screen', box(95, 19, 50, 32, 2)),
+  shape('vg-paper-line', 'M101 28h38M101 36h26M101 44h32'),
 ];
 
 const PICTURES: Record<string, () => Picture> = {
@@ -289,9 +289,9 @@ const PICTURES: Record<string, () => Picture> = {
   'severe-serious': () => ({
     base: [
       shape('gauge', box(44, 24, 36, 102, 6)),
-      shape('paper-line', 'M30 126h8M30 100.5h8M30 75h8M30 49.5h8M30 24h8'),
+      shape('vg-paper-line', 'M30 126h8M30 100.5h8M30 75h8M30 49.5h8M30 24h8'),
       ...sheet(132, 8, 92, 134),
-      shape('paper-line', range(5).map((k) => `M176 ${30 + k * 23}h34`).join('')),
+      shape('vg-paper-line', range(5).map((k) => `M176 ${30 + k * 23}h34`).join('')),
       ...range(5).map((k) => shape('check', box(146, 21 + k * 23, 18, 18, 3))),
     ],
     off: [shape('target', box(44, 38, 36, 88, 6))],
@@ -373,7 +373,7 @@ const PICTURES: Record<string, () => Picture> = {
     on: [
       ...pillAt(104, 43),
       ...pillAt(136, 44),
-      ...RELEASED.map(([x, y]) => shape('ion pop', disc(x, y, 5))),
+      ...RELEASED.map(([x, y], i) => shape(['ion pop', 'ion pop pop-2', 'ion pop pop-3'][i % 3], disc(x, y, 5))),
       shape('arrow', 'M80 94H60m7 -6l-7 6l7 6M160 94h20m-7 -6l7 6l-7 6'),
     ],
   }),
