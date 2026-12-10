@@ -52,7 +52,7 @@ An e-mail address (for sign-in only), a pseudonym as two numbers, a friend code,
 of friends, and for each duel: the lesson, the track, the ids of the questions and one
 right-or-wrong mark per question and per player, with the dates of creation and of answer,
 and the number of unknown friend codes typed in the current hour. No free text there. For a
-student who agrees, on the review page, to sync a device with their account: one row with, for each review card started, its id, its
+student who signs in on the review page or switches syncing on there: one row with, for each review card started, its id, its
 dates and its scheduling numbers. The server bounds the size of that row and does not check
 its content, which only its owner can read. `delete_account` removes all of it for the
 student who calls it.

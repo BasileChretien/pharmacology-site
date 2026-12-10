@@ -194,15 +194,26 @@ const answers = [
             </div>
           </form>
           <p class="meta">
-            C'est le même compte que pour les défis entre amis. À la première connexion sur un
-            appareil, la page demande votre accord avant de réunir sa progression avec celle du
-            compte.
+            C'est le même compte que pour les défis entre amis. En vous connectant ici, vous
+            réunissez la progression de cet appareil avec celle du compte.
           </p>
         </div>
         <div data-vue="connecte" hidden>
           <p>Connecté : <strong class="adresse"></strong></p>
-          <div class="choices">
+          <div class="lier" hidden>
+            <p>
+              Cet appareil n'est pas synchronisé avec ce compte. Si vous l'activez, ses cartes et
+              celles du compte sont réunies, puis gardées à jour des deux côtés.
+            </p>
+            <div class="choices">
+              <button type="button" class="activer">Synchroniser cet appareil</button>
+            </div>
+          </div>
+          <div class="actif choices" hidden>
             <button type="button" class="synchroniser">Synchroniser maintenant</button>
+            <button type="button" class="arreter">Ne plus synchroniser cet appareil</button>
+          </div>
+          <div class="choices">
             <button type="button" class="deconnexion">Se déconnecter</button>
             <button type="button" class="supprimer-compte">Supprimer mon compte</button>
           </div>

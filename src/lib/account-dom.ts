@@ -1,17 +1,17 @@
 // The optional account on the review page: sign in by e-mail, keep the progress of this
-// device and of the server in step, sign out, delete the account.
-import { isEmail, SocialError, type SocialErrorKind } from './social';
+// device and of the server in step, stop, sign out, delete the account.
 import type { KeyValueStore } from './progress-store';
+import { isEmail, SocialError, type SocialErrorKind } from './social';
 import type { Progress } from './srs';
 import { mergeProgress, sameProgress, synchronize, type SyncApi } from './sync';
 
-/** What the page lends: its progress, and a way to take a merged one. */
+/** What the page lends: its progress, a way to take a merged one, and its storage. */
 export interface AccountHooks {
   read: () => Progress;
   write: (progress: Progress) => void;
   /** Asks the reader a yes-or-no question. */
   ask: (question: string) => boolean;
-  /** Where the id of the account this device last synced with is kept. */
+  /** Where the id of the account this device syncs with is kept. */
   store: KeyValueStore;
 }
 
@@ -19,15 +19,19 @@ export interface Account {
   /** The progress changed on this device: it is sent a little later. */
   changed: () => void;
   /**
-   * Removes the progress kept on the server, if a student is signed in. False when the
-   * server could not be reached: its copy is still there.
+   * Removes the progress kept on the server, if this device syncs with an account. False
+   * when the server could not be reached: its copy is still there.
    */
   erase: () => Promise<boolean>;
   /** Syncs now; resolves when done, whatever the outcome. */
   syncNow: () => Promise<void>;
 }
 
-/** The account whose progress this device holds, so that two accounts are never mixed unasked. */
+/**
+ * The account this device syncs with. Being signed in is not enough: a session opened for
+ * the duels, a sign-in link sent by someone else or a second student on a shared device
+ * must not send one reader's cards to an account unasked.
+ */
 export const LINKED_KEY = 'compte-synchronise';
 
 /** Answers come in bursts: one write a little after the last of them. */
@@ -37,7 +41,8 @@ const ERRORS: Partial<Record<SocialErrorKind, string>> = {
   bad_login_code: 'Ce code de connexion est faux ou a expiré. Demandez-en un nouveau.',
   too_many_requests: 'Trop de demandes en peu de temps. Réessayez dans quelques minutes.',
 };
-const OFFLINE =
+const NO_ANSWER = "Le serveur n'a pas répondu. Vérifiez votre connexion, puis réessayez.";
+const SYNC_LATER =
   "Le serveur n'a pas répondu. Votre progression reste sur cet appareil et sera envoyée à la prochaine synchronisation.";
 const hour = new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short' });
 
@@ -55,15 +60,50 @@ export function mountAccount(
   let me: string | null = null;
   let running: Promise<void> | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  /** While the server's copy is being erased, nothing is sent. */
+  let erasing = false;
+  /** True between a sign-in typed on this page and the view that follows it. */
+  let signedInHere = false;
+  let queue: Promise<void> = Promise.resolve();
 
   const say = (text: string): void => {
     if (status) status.textContent = text;
   };
-  const explain = (error: unknown): string =>
-    (error instanceof SocialError ? ERRORS[error.kind] : undefined) ?? OFFLINE;
+  const explain = (error: unknown, fallback: string): string =>
+    (error instanceof SocialError ? ERRORS[error.kind] : undefined) ?? fallback;
+
+  function linked(): string | null {
+    try {
+      return hooks.store.getItem(LINKED_KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function setLinked(user: string | null): void {
+    try {
+      if (user === null) hooks.store.removeItem(LINKED_KEY);
+      else hooks.store.setItem(LINKED_KEY, user);
+    } catch {
+      // Storage is blocked: the device is not tied, and the page shows it.
+    }
+  }
+
+  /** True when a student is signed in and this device syncs with their account. */
+  const active = (): boolean => me !== null && linked() === me;
+
+  function stopTimer(): void {
+    clearTimeout(timer);
+    timer = undefined;
+  }
 
   function show(view: 'connexion' | 'connecte'): void {
     for (const box of root.querySelectorAll<HTMLElement>('[data-vue]')) box.hidden = box.dataset.vue !== view;
+    const on = active();
+    const tie = find('.lier');
+    const tied = find('.actif');
+    if (tie) tie.hidden = on;
+    if (tied) tied.hidden = !on;
   }
 
   async function syncOnce(user: string): Promise<void> {
@@ -77,15 +117,14 @@ export function mountAccount(
       if (!sameProgress(result, merged)) schedule();
       say(`Progression synchronisée à ${hour.format(now())}.`);
     } catch (error) {
-      say(explain(error));
+      say(explain(error, SYNC_LATER));
     }
   }
 
   function syncNow(): Promise<void> {
-    clearTimeout(timer);
-    timer = undefined;
-    if (me === null) return Promise.resolve();
-    const user = me;
+    stopTimer();
+    if (!active() || erasing) return Promise.resolve();
+    const user = me!;
     running ??= syncOnce(user).finally(() => {
       running = null;
     });
@@ -93,70 +132,45 @@ export function mountAccount(
   }
 
   function schedule(): void {
-    if (me === null) return;
-    clearTimeout(timer);
+    if (!active() || erasing) return;
+    stopTimer();
     timer = setTimeout(() => {
       timer = undefined;
       void syncNow();
     }, SEND_DELAY_MS);
   }
 
-  function linked(): string | null {
-    try {
-      return hooks.store.getItem(LINKED_KEY);
-    } catch {
-      return null;
-    }
-  }
-
-  function link(user: string): void {
-    try {
-      hooks.store.setItem(LINKED_KEY, user);
-    } catch {
-      // Storage is blocked: the question comes again at the next sign-in.
-    }
-  }
-
-  /**
-   * A device is tied to an account only on the reader's yes, once. A session opened for
-   * the duels, a sign-in link sent by someone else or a second student on a shared device
-   * must not send one reader's cards to an account unasked.
-   */
-  function mayMerge(user: { id: string; email: string }): boolean {
-    if (linked() === user.id) return true;
-    return hooks.ask(
-      `Vous êtes connecté avec ${user.email}. Synchroniser la progression de cet appareil avec ce compte ? Les cartes de l'appareil et celles du compte seront réunies.`,
-    );
-  }
-
-  async function refresh(): Promise<void> {
+  async function readSession(): Promise<void> {
     const user = await api.currentUser();
     const before = me;
+    me = user?.id ?? null;
+    const typedHere = signedInHere;
+    signedInHere = false;
     if (user === null) {
-      me = null;
-      clearTimeout(timer);
+      stopTimer();
       return show('connexion');
     }
-    if (before !== user.id && !mayMerge(user)) {
-      await api.signOut();
-      me = null;
-      show('connexion');
-      return say("Vous n'êtes pas connecté : rien n'a été envoyé ni reçu.");
-    }
-    me = user.id;
-    link(user.id);
+    // Signing in on this page, on a device no other account uses, is the reader's yes.
+    if (typedHere && linked() === null) setLinked(user.id);
     const address = find('.adresse');
     if (address) address.textContent = user.email;
+    const wasActive = before === me && !typedHere;
     show('connecte');
-    if (before !== me) await syncNow();
+    if (active() && !wasActive) await syncNow();
+  }
+
+  /** One read of the session at a time: sign-in announces itself twice. */
+  function refresh(): Promise<void> {
+    queue = queue.then(readSession, readSession);
+    return queue;
   }
 
   /** Runs one action of the reader; a failure becomes a sentence, never a silent stop. */
-  async function attempt(work: () => Promise<void>): Promise<void> {
+  async function attempt(work: () => Promise<void>, fallback = NO_ANSWER): Promise<void> {
     try {
       await work();
     } catch (error) {
-      say(explain(error));
+      say(explain(error, fallback));
     }
   }
 
@@ -181,7 +195,13 @@ export function mountAccount(
     event.preventDefault();
     const code = confirm.querySelector<HTMLInputElement>('input')?.value ?? '';
     void attempt(async () => {
-      await api.confirmLoginCode(emailInput?.value ?? '', code);
+      signedInHere = true;
+      try {
+        await api.confirmLoginCode(emailInput?.value ?? '', code);
+      } catch (error) {
+        signedInHere = false;
+        throw error;
+      }
       confirm.hidden = true;
       if (send) send.hidden = false;
       await refresh();
@@ -194,6 +214,27 @@ export function mountAccount(
     emailInput?.focus();
   });
 
+  find('.activer')?.addEventListener('click', () => {
+    if (me === null) return;
+    const other = linked() !== null && linked() !== me;
+    const sure =
+      !other ||
+      hooks.ask(
+        "Cet appareil était synchronisé avec un autre compte. Réunir ses cartes avec celles de ce compte ? Si elles ne sont pas les vôtres, répondez non, puis utilisez « Tout effacer ».",
+      );
+    if (!sure) return;
+    setLinked(me);
+    show('connecte');
+    void syncNow();
+  });
+
+  find('.arreter')?.addEventListener('click', () => {
+    stopTimer();
+    setLinked(null);
+    show('connecte');
+    say("Cet appareil n'est plus synchronisé. Sa progression et celle du compte sont conservées.");
+  });
+
   find('.synchroniser')?.addEventListener('click', () => void syncNow());
 
   find('.deconnexion')?.addEventListener('click', () => {
@@ -203,16 +244,19 @@ export function mountAccount(
       await api.signOut();
       await refresh();
       say('Vous êtes déconnecté. Votre progression reste sur cet appareil.');
-    });
+    }, "La déconnexion n'a pas abouti. Vérifiez votre connexion, puis réessayez.");
   });
 
   find('.supprimer-compte')?.addEventListener('click', () => {
-    const sure = window.confirm(
+    const sure = hooks.ask(
       'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. La progression de cet appareil est conservée.',
     );
     if (!sure) return;
     void attempt(async () => {
+      stopTimer();
+      await running;
       await api.deleteAccount();
+      setLinked(null);
       await refresh();
       say('Compte supprimé. Votre progression reste sur cet appareil.');
     });
@@ -232,15 +276,19 @@ export function mountAccount(
     changed: schedule,
     syncNow,
     erase: async () => {
-      if (me === null) return true;
-      clearTimeout(timer);
+      if (!active()) return true;
+      const user = me!;
+      // Nothing is sent from here on: a sync would write the cards back after the erasure.
+      erasing = true;
       try {
-        // A sync under way would write the cards back after the erasure: let it end first.
         await running;
-        await api.erase(me);
+        stopTimer();
+        await api.erase(user);
         return true;
       } catch {
         return false;
+      } finally {
+        erasing = false;
       }
     },
   };
