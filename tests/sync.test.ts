@@ -117,6 +117,13 @@ describe('synchronize', () => {
     expect(Object.keys(saved()!.cards).sort()).toEqual(['a', 'c']);
   });
 
+  it('reads but writes nothing once the reader stopped the sync', async () => {
+    const { api, calls } = server({ cards: { b: card(2, 4) }, version: 1 });
+    const merged = await synchronize(api, 'me', { a: card(1, 3) }, () => false);
+    expect(calls).toEqual({ pull: 1, push: 0 });
+    expect(Object.keys(merged).sort()).toEqual(['a', 'b']);
+  });
+
   it('gives up with an error when the server keeps changing', async () => {
     let version = 1;
     const { api, calls } = server({ cards: {}, version }, () => ({ cards: {}, version: (version += 1) }));

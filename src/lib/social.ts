@@ -190,6 +190,7 @@ export type SocialErrorKind =
   | 'bad_login_code'
   | 'too_many_requests'
   | 'too_many_attempts'
+  | 'progress_too_large'
   | 'network';
 
 export class SocialError extends Error {

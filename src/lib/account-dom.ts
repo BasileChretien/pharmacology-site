@@ -40,12 +40,26 @@ export const LINKED_KEY = 'compte-synchronise';
  */
 export const LAST_KEY = 'compte-dernier';
 
+/**
+ * For the page, once it erased the cards of the device: a device that holds nothing and
+ * syncs with no account belongs to no one.
+ */
+export function forgetLastAccount(store: KeyValueStore): void {
+  try {
+    if (store.getItem(LINKED_KEY) === null) store.removeItem(LAST_KEY);
+  } catch {
+    // Storage is blocked: there is no mark to remove.
+  }
+}
+
 /** Answers come in bursts: one write a little after the last of them. */
 export const SEND_DELAY_MS = 4000;
 
 const ERRORS: Partial<Record<SocialErrorKind, string>> = {
   bad_login_code: 'Ce code de connexion est faux ou a expiré. Demandez-en un nouveau.',
   too_many_requests: 'Trop de demandes en peu de temps. Réessayez dans quelques minutes.',
+  progress_too_large:
+    'Votre progression est trop volumineuse pour le compte : elle reste sur cet appareil. Exportez-la pour la conserver.',
 };
 const NO_ANSWER = "Le serveur n'a pas répondu. Vérifiez votre connexion, puis réessayez.";
 const SYNC_LATER =
@@ -89,15 +103,17 @@ export function mountAccount(
   function setLinked(user: string | null): void {
     try {
       if (user === null) return hooks.store.removeItem(LINKED_KEY);
-      hooks.store.setItem(LINKED_KEY, user);
+      // The mark first: a storage that refuses the second write leaves the device untied.
       hooks.store.setItem(LAST_KEY, user);
+      hooks.store.setItem(LINKED_KEY, user);
     } catch {
       // Storage is blocked: the device is not tied, and switchOn says so.
     }
   }
 
-  /** True when the cards of this device were last synced with another account. */
+  /** True when this device holds cards last synced with another account. */
   function usedByAnother(user: string): boolean {
+    if (Object.keys(hooks.read()).length === 0) return false;
     try {
       const last = hooks.store.getItem(LAST_KEY) ?? hooks.store.getItem(LINKED_KEY);
       return last !== null && last !== user;
@@ -133,7 +149,7 @@ export function mountAccount(
   async function syncOnce(user: string): Promise<void> {
     const sent = hooks.read();
     try {
-      const merged = await synchronize(api, user, sent);
+      const merged = await synchronize(api, user, sent, () => active() && me === user && !erasing);
       // Stopped or signed out meanwhile: what came back is not written on the device.
       if (!active() || me !== user) return;
       // Cards answered while the server was busy stay: they go out with the next sync.
@@ -143,6 +159,11 @@ export function mountAccount(
       if (!sameProgress(result, merged)) schedule();
       say(`Progression synchronisée à ${hour.format(now())}.`);
     } catch (error) {
+      // The server asked for a pause: what waits goes out a few seconds later.
+      if (error instanceof SocialError && error.kind === 'too_many_requests') {
+        say(SYNC_LATER);
+        return schedule();
+      }
       say(explain(error, SYNC_LATER));
     }
   }
@@ -245,7 +266,7 @@ export function mountAccount(
     const sure =
       !usedByAnother(me) ||
       hooks.ask(
-        "Cet appareil était synchronisé avec un autre compte. Réunir ses cartes avec celles de ce compte ? Si elles ne sont pas les vôtres, répondez non, puis utilisez « Tout effacer ».",
+        "Les cartes de cet appareil ont été synchronisées avec un autre compte, ou avec un compte supprimé depuis. Réunir ces cartes avec celles de ce compte ? Si elles ne sont pas les vôtres, répondez non, puis utilisez « Tout effacer ».",
       );
     if (!sure) return;
     switchOn(me);
@@ -295,6 +316,8 @@ export function mountAccount(
     if (document.visibilityState === 'hidden' && timer !== undefined) void syncNow();
   });
 
+  // A device tied before the mark existed gets it.
+  if (linked() !== null) setLinked(linked());
   void attempt(refresh);
 
   return {

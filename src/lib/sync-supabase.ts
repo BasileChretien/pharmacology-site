@@ -2,11 +2,24 @@
 // What comes back goes through readCards, which drops what does not look right.
 import { readCards } from './progress-store';
 import type { Progress } from './srs';
-import { AuthClient, check, toError } from './supabase-auth';
+import { SocialError } from './social';
+import { AuthClient, check, toError, type Failure } from './supabase-auth';
 import type { RemoteProgress, SyncApi } from './sync';
 
 /** Postgres: a row with this key already exists. */
 const ALREADY_THERE = '23505';
+
+/** Postgres: a check of the table refused the row (its size, its number of cards). */
+const CHECK_REFUSED = '23514';
+
+/** The server's refusals of a write, each under its own name. */
+function writeError(failure: Failure): SocialError {
+  if (failure.message?.includes('progress_too_fast')) return new SocialError('too_many_requests');
+  if (failure.code === CHECK_REFUSED || failure.message?.includes('progress_too_large')) {
+    return new SocialError('progress_too_large');
+  }
+  return toError(failure);
+}
 
 export class SyncClient extends AuthClient implements SyncApi {
   async pull(me: string): Promise<RemoteProgress | null> {
@@ -21,18 +34,17 @@ export class SyncClient extends AuthClient implements SyncApi {
     if (readVersion === null) {
       const { error } = await this.supabase.from('progress').insert({ user_id: me, cards });
       if (error?.code === ALREADY_THERE) return false;
-      if (error) throw toError(error);
+      if (error) throw writeError(error);
       return true;
     }
-    const written = check(
-      await this.supabase
-        .from('progress')
-        .update({ cards })
-        .eq('user_id', me)
-        .eq('version', readVersion)
-        .select('version'),
-    ) as unknown[] | null;
-    return (written?.length ?? 0) > 0;
+    const { data, error } = await this.supabase
+      .from('progress')
+      .update({ cards })
+      .eq('user_id', me)
+      .eq('version', readVersion)
+      .select('version');
+    if (error) throw writeError(error);
+    return ((data as unknown[] | null)?.length ?? 0) > 0;
   }
 
   async erase(me: string): Promise<void> {

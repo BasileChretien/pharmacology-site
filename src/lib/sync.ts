@@ -70,15 +70,21 @@ export function sameProgress(one: Progress, other: Progress): boolean {
 
 /**
  * Brings this device and the server to the same progress, and returns it. Nothing is
- * written when the server already holds it. Throws a SocialError when the server cannot
- * be reached or keeps changing.
+ * written when the server already holds it, or once `still` says the reader stopped the
+ * sync meanwhile. Throws a SocialError when the server cannot be reached or keeps changing.
  */
-export async function synchronize(api: SyncApi, me: string, local: Progress): Promise<Progress> {
+export async function synchronize(
+  api: SyncApi,
+  me: string,
+  local: Progress,
+  still: () => boolean = () => true,
+): Promise<Progress> {
   let merged = local;
   for (let attempt = 0; attempt < MAX_TRIES; attempt += 1) {
     const remote = await api.pull(me);
     merged = mergeProgress(merged, remote?.cards ?? {});
     if (remote ? sameProgress(merged, remote.cards) : Object.keys(merged).length === 0) return merged;
+    if (!still()) return merged;
     if (await api.push(me, merged, remote?.version ?? null)) return merged;
   }
   throw new SocialError('network');
