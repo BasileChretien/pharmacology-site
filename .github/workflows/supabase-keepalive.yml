@@ -1,7 +1,8 @@
 # Keeps the free Supabase projects from being paused for low activity.
 # Twice a day, scripts/supabase-keepalive.mjs makes a few API calls to each project, with the
-# public key the site already ships: no secret is needed. A failed run means a project did
-# not answer: it may be paused already (restore it from the dashboard) or its key changed.
+# public key the site already ships: no secret is needed. A failed run either names a
+# project that did not answer (paused already, to restore from the dashboard, or its key
+# changed) or a configuration error, in which case no project was called.
 #
 # Projects: the site's own (PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_KEY), and any other
 # listed in the repository variable SUPABASE_KEEPALIVE_PROJECTS, one per line:
@@ -28,7 +29,8 @@ concurrency:
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # A project that does not answer takes about 2 minutes before the run moves on.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
@@ -40,6 +42,6 @@ jobs:
       - name: Call each project
         run: node scripts/supabase-keepalive.mjs
         env:
-          SUPABASE_PROJECTS: |
-            ${{ vars.PUBLIC_SUPABASE_URL }} ${{ vars.PUBLIC_SUPABASE_KEY }}
-            ${{ vars.SUPABASE_KEEPALIVE_PROJECTS }}
+          PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_KEY: ${{ vars.PUBLIC_SUPABASE_KEY }}
+          SUPABASE_KEEPALIVE_PROJECTS: ${{ vars.SUPABASE_KEEPALIVE_PROJECTS }}

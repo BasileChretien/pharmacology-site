@@ -5,18 +5,25 @@
 // even when pg_graphql is off) and the storage bucket list. Only the public (publishable or
 // anon) key is used. Run by .github/workflows/supabase-keepalive.yml.
 //
-// Input: SUPABASE_PROJECTS, one project per line, "<project URL> <public key>"; blank lines
-// and lines starting with # are skipped.
+// Input, from the repository variables of the same names:
+// - PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_KEY: the site's own project;
+// - SUPABASE_KEEPALIVE_PROJECTS: other projects, one per line, "<project URL> <public key>";
+//   blank lines and lines starting with # are skipped.
 import { fileURLToPath } from 'node:url';
 
 const PROJECT_URL = /^https:\/\/([a-z0-9]{20})\.supabase\.co\/?$/;
-const DEFAULT_ATTEMPTS = 4;
-const DEFAULT_DELAY_MS = 20_000;
-const REQUEST_TIMEOUT_MS = 20_000;
+const SITE_SOURCE = 'PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_KEY';
+const EXTRA_SOURCE = 'SUPABASE_KEEPALIVE_PROJECTS';
+// Worst case for a project that does not answer: 3 attempts of 15 s with 15 s between them,
+// once, since a project stops at its first failed call. The workflow's timeout allows for it.
+const DEFAULT_ATTEMPTS = 3;
+const DEFAULT_DELAY_MS = 15_000;
+const REQUEST_TIMEOUT_MS = 15_000;
 const DETAIL_LENGTH = 200;
 
 /**
  * @typedef {{ ref: string, url: string, key: string }} Project
+ * @typedef {{ url?: string, key?: string, extra?: string }} Config
  * @typedef {{ name: string, url: string, init: RequestInit, accepts: (body: unknown) => boolean }} KeepAliveRequest
  * @typedef {{ name: string, ok: boolean, detail: string }} Result
  * @typedef {{
@@ -57,31 +64,57 @@ export function assertPublicKey(key) {
 }
 
 /**
- * @param {string} text the SUPABASE_PROJECTS value
- * @returns {Project[]} each project once, in the order given
+ * @param {string} address
+ * @param {string} key
+ * @param {string} where names the variable (and line) in error messages
+ * @returns {Project}
+ */
+function project(address, key, where) {
+  const match = PROJECT_URL.exec(address);
+  if (!match) throw new Error(`${where}: the address must be https://<project ref>.supabase.co`);
+  try {
+    assertPublicKey(key);
+  } catch (error) {
+    throw new Error(`${where} (${match[1]}): ${/** @type {Error} */ (error).message}`);
+  }
+  return { ref: match[1], url: `https://${match[1]}.supabase.co`, key };
+}
+
+/**
+ * @param {string} text a SUPABASE_KEEPALIVE_PROJECTS value
+ * @returns {Project[]} in the order given
  */
 export function parseProjects(text) {
-  /** @type {Map<string, Project>} */
-  const projects = new Map();
+  /** @type {Project[]} */
+  const projects = [];
   text.split(/\r?\n/).forEach((raw, index) => {
     const line = raw.trim();
     if (line === '' || line.startsWith('#')) return;
+    const where = `${EXTRA_SOURCE} line ${index + 1}`;
     const words = line.split(/\s+/);
     if (words.length !== 2) {
-      throw new Error(`line ${index + 1}: expected "<project URL> <public key>", got ${words.length} word(s)`);
+      throw new Error(`${where}: expected "<project URL> <public key>", got ${words.length} word(s)`);
     }
-    const [address, key] = words;
-    const match = PROJECT_URL.exec(address);
-    if (!match) throw new Error(`line ${index + 1}: the address must be https://<project ref>.supabase.co`);
-    try {
-      assertPublicKey(key);
-    } catch (error) {
-      throw new Error(`line ${index + 1} (${match[1]}): ${/** @type {Error} */ (error).message}`);
-    }
-    const ref = match[1];
-    if (!projects.has(ref)) projects.set(ref, { ref, url: `https://${ref}.supabase.co`, key });
+    projects.push(project(words[0], words[1], where));
   });
-  return [...projects.values()];
+  return projects;
+}
+
+/**
+ * @param {Config} config
+ * @returns {Project[]} the site's project, then the others, each once
+ */
+export function configuredProjects({ url = '', key = '', extra = '' }) {
+  /** @type {Project[]} */
+  const projects = [];
+  const siteUrl = url.trim();
+  const siteKey = key.trim();
+  if (siteUrl || siteKey) {
+    if (!siteUrl || !siteKey) throw new Error(`set both ${SITE_SOURCE}, or neither`);
+    projects.push(project(siteUrl, siteKey, SITE_SOURCE));
+  }
+  projects.push(...parseProjects(extra));
+  return projects.filter((item, index) => projects.findIndex((other) => other.ref === item.ref) === index);
 }
 
 /** @param {unknown} body */
@@ -128,6 +161,15 @@ const isTransient = (status) => status === 408 || status === 429 || status >= 50
 /** @param {string} text */
 const shorten = (text) => text.replace(/\s+/g, ' ').trim().slice(0, DETAIL_LENGTH);
 
+/** @param {string} text */
+function parseJson(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * @param {KeepAliveRequest} request
  * @param {Required<Pick<Options, 'fetch' | 'sleep' | 'attempts' | 'delayMs'>>} options
@@ -137,27 +179,24 @@ async function send(request, { fetch, sleep, attempts, delayMs }) {
   let detail = '';
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     if (attempt > 1) await sleep(delayMs);
-    let response;
+    let status;
+    let text;
     try {
-      response = await fetch(request.url, { ...request.init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+      const response = await fetch(request.url, { ...request.init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+      status = response.status;
+      text = await response.text();
     } catch (error) {
-      detail = `no answer (${/** @type {Error} */ (error).message})`;
+      // No answer, or one cut off while its body was read: both are worth another attempt.
+      detail = `${status ? `HTTP ${status}, then ` : ''}no complete answer (${/** @type {Error} */ (error).message})`;
       continue;
     }
-    const text = await response.text();
-    if (response.ok) {
-      let body;
-      try {
-        body = JSON.parse(text);
-      } catch {
-        body = undefined;
-      }
-      if (request.accepts(body)) return { name: request.name, ok: true, detail: `HTTP ${response.status}` };
-      detail = `HTTP ${response.status} with an unexpected answer: ${shorten(text)}`;
+    if (status >= 200 && status < 300) {
+      if (request.accepts(parseJson(text))) return { name: request.name, ok: true, detail: `HTTP ${status}` };
+      detail = `HTTP ${status} with an unexpected answer: ${shorten(text)}`;
       continue;
     }
-    detail = `HTTP ${response.status}: ${shorten(text)}`;
-    if (!isTransient(response.status)) break;
+    detail = `HTTP ${status}: ${shorten(text)}`;
+    if (!isTransient(status)) break;
   }
   return { name: request.name, ok: false, detail };
 }
@@ -165,7 +204,7 @@ async function send(request, { fetch, sleep, attempts, delayMs }) {
 /**
  * @param {Project} project
  * @param {Options} [options]
- * @returns {Promise<Result[]>} one result per call, in order
+ * @returns {Promise<Result[]>} one result per call made, in order; the calls stop at the first failure
  */
 export async function pingProject(project, options = {}) {
   const settings = {
@@ -176,38 +215,42 @@ export async function pingProject(project, options = {}) {
   };
   /** @type {Result[]} */
   const results = [];
-  for (const request of keepAliveRequests(project)) results.push(await send(request, settings));
+  for (const request of keepAliveRequests(project)) {
+    const result = await send(request, settings);
+    results.push(result);
+    if (!result.ok) break;
+  }
   return results;
 }
 
 /**
- * @param {string} text the SUPABASE_PROJECTS value
+ * @param {Config} config
  * @param {Options} [options]
  * @returns {Promise<number>} the exit code: 0 when every call of every project was answered
  */
-export async function runKeepAlive(text, options = {}) {
+export async function runKeepAlive(config, options = {}) {
   const log = options.log ?? console.log;
   let projects;
   try {
-    projects = parseProjects(text);
+    projects = configuredProjects(config);
   } catch (error) {
-    log(`::error::SUPABASE_PROJECTS: ${/** @type {Error} */ (error).message}`);
+    log(`::error::Configuration error, no project was called. ${/** @type {Error} */ (error).message}`);
     return 1;
   }
   if (projects.length === 0) {
-    log('::error::No Supabase project to keep awake: set the repository variables PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_KEY.');
+    log(`::error::No Supabase project to keep awake: set the repository variables ${SITE_SOURCE}.`);
     return 1;
   }
   let failed = false;
-  for (const project of projects) {
-    const results = await pingProject(project, options);
-    for (const result of results) log(`${project.ref}  ${result.ok ? 'ok    ' : 'FAILED'}  ${result.name}: ${result.detail}`);
-    const failures = results.filter((result) => !result.ok);
-    if (failures.length > 0) {
+  for (const item of projects) {
+    const results = await pingProject(item, options);
+    for (const result of results) log(`${item.ref}  ${result.ok ? 'ok    ' : 'FAILED'}  ${result.name}: ${result.detail}`);
+    const failure = results.find((result) => !result.ok);
+    if (failure) {
       failed = true;
       log(
-        `::error::Supabase project ${project.ref} did not answer ${failures.map((result) => result.name).join(', ')}. ` +
-          `If it is paused, restore it at https://supabase.com/dashboard/project/${project.ref}; ` +
+        `::error::Supabase project ${item.ref} did not answer the ${failure.name} call. ` +
+          `If it is paused, restore it at https://supabase.com/dashboard/project/${item.ref}; ` +
           'if its key changed, update the repository variable.',
       );
     }
@@ -216,5 +259,9 @@ export async function runKeepAlive(text, options = {}) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  process.exitCode = await runKeepAlive(process.env.SUPABASE_PROJECTS ?? '');
+  process.exitCode = await runKeepAlive({
+    url: process.env.PUBLIC_SUPABASE_URL,
+    key: process.env.PUBLIC_SUPABASE_KEY,
+    extra: process.env.SUPABASE_KEEPALIVE_PROJECTS,
+  });
 }

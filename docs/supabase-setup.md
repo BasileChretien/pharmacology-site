@@ -14,8 +14,8 @@ shows no account. Everything below is done once, by the owner of the project.
 - Against the pause, the workflow `.github/workflows/supabase-keepalive.yml` calls the project
   twice a day with its public key (step 4). It keeps any other free project of yours awake as
   well: add a line `<project URL> <publishable key>` to the repository variable
-  `SUPABASE_KEEPALIVE_PROJECTS`. A failed run is e-mailed by GitHub; it means a project did
-  not answer. GitHub turns off the schedule of a public repository after 60 days without
+  `SUPABASE_KEEPALIVE_PROJECTS`. GitHub e-mails a failed run: it names either a project that
+  did not answer or a configuration error (then no project was called). GitHub turns off the schedule of a public repository after 60 days without
   activity: a push, or `gh workflow enable supabase-keepalive.yml`, turns it back on.
 
 ## 2. Create the tables
