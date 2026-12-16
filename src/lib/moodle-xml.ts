@@ -3,6 +3,7 @@
 // grade steps and the tolerance element are not described there; they follow Moodle's
 // own exports and have not been tested against a live Moodle yet.
 import type { Question } from './schemas';
+import { writtenForms } from './short-answer';
 
 export interface ExportSource {
   id: string;
@@ -105,7 +106,7 @@ ${choiceAnswers(question)}`;
       return numericalAnswer(question);
     case 'qroc':
       return `    <usecase>0</usecase>
-${answer('100', question.answer ?? '')}`;
+${writtenForms(question.answer ?? '').map((text) => answer('100', text)).join('\n')}`;
   }
 }
 
