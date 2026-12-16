@@ -90,13 +90,17 @@ function betweenDigits(separator: string): string {
   return ' ';
 }
 
+/** "l'antithrombine" and "antithrombine" are one answer. */
+const LEADING_ARTICLE = /^\s*(?:l\s*['’]\s*|(?:le|la|les|un|une|des)\s+)/i;
+
 /**
- * What two short answers are compared on: letters and digits only, so that "α1-bloquant",
- * "alpha1 bloquant" and "alpha-1 bloquant" are one answer. Between two digits the separator
- * is kept, by kind: "1,5", "1-5", "1 5" and "15" are four different answers.
+ * What two short answers are compared on, after a leading article is dropped: letters and
+ * digits only, so that "α1-bloquant", "alpha1 bloquant" and "alpha-1 bloquant" are one
+ * answer. Between two digits the separator is kept, by kind: "1,5", "1-5", "1 5" and "15"
+ * are four different answers.
  */
 function comparable(text: string): string {
-  return fold(text).replace(SEPARATORS, (separator: string, offset: number, whole: string) => {
+  return fold(text.replace(LEADING_ARTICLE, '')).replace(SEPARATORS, (separator: string, offset: number, whole: string) => {
     const before = whole[offset - 1] ?? '';
     const after = whole[offset + separator.length] ?? '';
     return DIGIT.test(before) && DIGIT.test(after) ? betweenDigits(separator) : '';
