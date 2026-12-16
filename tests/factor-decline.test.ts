@@ -35,6 +35,9 @@ describe('clotting factors once the liver stops making them', () => {
 
   it('changes its description on the way', () => {
     expect(at(6).description).toContain(words.describe.early);
+    // At 18 hours the slow factors have lost up to a quarter: not "hardly changed".
+    expect(at(18).description).toContain(words.describe.early);
+    expect(words.describe.early).not.toContain('à peine');
     expect(at(120).description).toContain(words.describe.late);
     expect(at(120).texts.outFast).toBe(words.underOne);
   });

@@ -266,11 +266,11 @@ export const fr = {
     },
     formula: ['\\text{reste} = 100 \\times \\left(\\frac{1}{2}\\right)^{t / t_{1/2}}'],
     formulaNote:
-      "Simplification : la production des facteurs actifs s'arrête entièrement au temps 0. En réalité, un antivitamine K la freine sans la supprimer, et il lui faut lui-même du temps pour agir.",
+      "Simplification : la production des facteurs actifs s'arrête entièrement au temps 0. En réalité, une antivitamine K la freine sans la supprimer, et il lui faut à elle aussi du temps pour agir.",
     describe: {
       main: 'À {t} h, il reste {fast} du facteur VII et de la protéine C, et {slow} des facteurs X et II.',
       start: 'Tous les facteurs sont encore là.',
-      early: 'Le facteur VII baisse déjà nettement ; les facteurs X et II ont à peine changé.',
+      early: 'Le facteur VII baisse déjà nettement ; les facteurs X et II baissent beaucoup plus lentement.',
       gap: "L'écart est grand : le facteur le plus rapide a presque disparu, alors que plus de la moitié des facteurs X ou II peut encore circuler.",
       late: 'Les facteurs lents ont baissé à leur tour : ils sont à la moitié du départ ou au-dessous.',
     },

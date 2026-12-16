@@ -125,6 +125,20 @@ describe('grade: short text', () => {
     expect(grade(qroc, { text: 'clairance' })).toBe(false);
   });
 
+  it('ignores an article at the start of a short answer, on either side', () => {
+    const bare = q({ ...base, id: 'n', type: 'qroc', answer: 'antithrombine' });
+    for (const text of ['antithrombine', "l'antithrombine", 'L’antithrombine', "L' antithrombine"]) {
+      expect(grade(bare, { text })).toBe(true);
+    }
+    const withArticle = q({ ...base, id: 'o', type: 'qroc', answer: 'Le facteur VII' });
+    expect(grade(withArticle, { text: 'facteur VII' })).toBe(true);
+    expect(grade(withArticle, { text: 'facteur VIII' })).toBe(false);
+    // A word that only begins like an article keeps its letters, and an article is no answer.
+    const word = q({ ...base, id: 'p', type: 'qroc', answer: 'lactate' });
+    expect(grade(word, { text: 'ctate' })).toBe(false);
+    expect(grade(bare, { text: "l'" })).toBe(false);
+  });
+
   it('takes a Greek letter and its name, joined or not, as the same answer', () => {
     const alpha = q({ ...base, id: 'f', type: 'qroc', answer: 'α1-bloquant' });
     expect(grade(alpha, { text: 'alpha-1 bloquant' })).toBe(true);
