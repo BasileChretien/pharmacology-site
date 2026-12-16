@@ -1,0 +1,579 @@
+---
+title: "Les anticoagulants oraux directs"
+summary: "Apixaban, rivaroxaban, dabigatran : pourquoi on ne suit pas l'INR, et pourquoi le rein, l'oubli et la dose comptent tant."
+level: cycle-2
+tracks: [all]
+curriculum: ["med-r2c:330", "med-r2c:226", "med-r2c:325", "med-r2c:sdd-248", "med-r2c:sdd-264", "pha-internat:16", pha-a-patho, pha-a-suivi, ide-b1, mai-rx-femmes, odo-a-risque, kine-ue18, podo-116]
+review:
+  status: drafted
+sources:
+  - id: ema-eliquis
+    title: "Eliquis (apixaban) : informations sur le produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/eliquis-epar-product-information_fr.pdf"
+    accessed: 2026-12-16
+  - id: ema-xarelto
+    title: "Xarelto (rivaroxaban) : informations sur le produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/xarelto-epar-product-information_fr.pdf"
+    accessed: 2026-12-16
+  - id: ema-pradaxa
+    title: "Pradaxa (dabigatran étexilate) : informations sur le produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/pradaxa-epar-product-information_fr.pdf"
+    accessed: 2026-12-16
+  - id: ema-lixiana
+    title: "Lixiana (edoxaban) : informations sur le produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/lixiana-epar-product-information_fr.pdf"
+    accessed: 2026-12-16
+  - id: ema-praxbind
+    title: "Praxbind (idarucizumab) : informations sur le produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/praxbind-epar-product-information_fr.pdf"
+    accessed: 2026-12-16
+  - id: sfmu-2024
+    title: "Recommandations sur la gestion de l'anticoagulation dans un contexte d'urgence. Ann Fr Med Urgence 2024;14:161-199"
+    publisher: "SFMU, SFAR, GIHP et SFHT"
+    url: "https://www.sfmu.org/upload/consensus/RFE2024_Anticoagulation_contexte_urgence.pdf"
+    accessed: 2026-12-16
+  - id: has-eias-2026
+    title: "Évènements indésirables liés aux anticoagulants. Retour d'expérience des médecins et des équipes accrédités, août 2026"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2026-08/dir1/synthese_eias_anticoagulants.pdf"
+    accessed: 2026-12-16
+  - id: rcp-coumadine
+    title: "Coumadine (warfarine) : résumé des caractéristiques du produit, version du 1er décembre 2022"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/63245753/extrait"
+    accessed: 2026-12-16
+  - id: has-avk-2008
+    title: "Prise en charge des surdosages en antivitamines K, des situations à risque hémorragique et des accidents hémorragiques chez les patients traités par antivitamines K en ville et en milieu hospitalier, avril 2008"
+    publisher: "GEHT et Haute Autorité de santé"
+    url: "https://has-sante.fr/upload/docs/application/pdf/2008-09/surdosage_en_avk_situations_a_risque_et_accidents_hemorragiques_-_recommandations_v2.pdf"
+    accessed: 2026-12-16
+  - id: sfco-2015
+    title: "Gestion péri-opératoire des patients traités par antithrombotiques en chirurgie orale, juillet 2015 (copie ; édition officielle non comparée)"
+    publisher: "Société française de chirurgie orale"
+    url: "https://res-3.cloudinary.com/eugenol/image/upload/recommandations2015_bowhek.pdf"
+    accessed: 2026-12-16
+updated: 2026-12-16
+---
+
+Les **anticoagulants oraux directs** (AOD) se prennent par la bouche, comme les antivitamines K,
+mais ils agissent en quelques heures, à une dose qui ne s'ajuste pas sur un INR. Cette simplicité a
+un revers : aucun examen de routine ne signale une dose trop forte, et la protection baisse vite
+après un oubli.
+
+## Comment agissent les AOD
+
+### Une seule cible, sans intermédiaire
+
+Les héparines ont besoin de l'antithrombine ; les antivitamines K agissent sur le foie. Les AOD, eux,
+se fixent **directement** sur un facteur activé de la coagulation :
+
+- l'**apixaban** et le **rivaroxaban** bloquent le **facteur Xa** [[1]](#source-ema-eliquis) [[2]](#source-ema-xarelto) ;
+- le **dabigatran** bloque la **thrombine**, aussi appelée facteur IIa [[3]](#source-ema-pradaxa).
+
+Le nom aide à s'en souvenir : api**xa**ban et rivaro**xa**ban contiennent « Xa ».
+
+Ils atteignent aussi le facteur **déjà lié au caillot** : l'apixaban bloque le facteur Xa libre et
+lié [[1]](#source-ema-eliquis), le dabigatran la thrombine libre et liée à la fibrine [[3]](#source-ema-pradaxa).
+
+<Explorer
+  title="Où chaque AOD agit"
+  task="Repérez le facteur bloqué : le rond (Xa) ou la forme à six côtés (thrombine)."
+  items={[
+    {
+      label: "Apixaban et rivaroxaban",
+      scene: "hem-direct-xa",
+      states: ["Sans médicament", "Avec l'AOD"],
+      text: "Le facteur Xa, à gauche, sert à fabriquer la thrombine, à droite.",
+      off: "Le facteur Xa est actif : la thrombine se forme.",
+      on: "Le médicament occupe le facteur Xa, sans antithrombine : il se forme moins de thrombine. La thrombine elle-même n'est pas bloquée.",
+    },
+    {
+      label: "Dabigatran",
+      scene: "hem-direct-iia",
+      states: ["Sans médicament", "Avec l'AOD"],
+      text: "Même lecture.",
+      off: "La thrombine est active : elle transforme le fibrinogène en fibrine.",
+      on: "Le médicament occupe la thrombine, sans antithrombine. Le facteur Xa n'est pas bloqué.",
+    },
+  ]}
+/>
+
+### Ce que le corps en fait
+
+| | Apixaban | Rivaroxaban | Dabigatran |
+| --- | --- | --- | --- |
+| Spécialité | Eliquis | Xarelto | Pradaxa |
+| Pic de concentration | 3 à 4 h [[1]](#source-ema-eliquis) | 2 à 4 h [[2]](#source-ema-xarelto) | 0,5 à 2 h [[3]](#source-ema-pradaxa) |
+| Biodisponibilité | Environ 50 % [[1]](#source-ema-eliquis) | 66 % à jeun pour 20 mg, bien plus au repas [[2]](#source-ema-xarelto) | Environ 6,5 % [[3]](#source-ema-pradaxa) |
+| Élimination par le rein | Environ 27 % de la clairance totale [[1]](#source-ema-eliquis) | Un tiers de la dose, sous forme inchangée [[2]](#source-ema-xarelto) | Environ **85 %** [[3]](#source-ema-pradaxa) |
+| Demi-vie | Environ 12 h [[1]](#source-ema-eliquis) | 5 à 13 h, plus longue chez la personne âgée [[2]](#source-ema-xarelto) | Environ 13 h, plus longue si le rein faiblit [[3]](#source-ema-pradaxa) |
+| Avec le repas ? | Indifférent [[1]](#source-ema-eliquis) | **Oui**, pour 15 et 20 mg [[2]](#source-ema-xarelto) | Indifférent : le pic est retardé, la quantité absorbée ne change pas [[3]](#source-ema-pradaxa) |
+
+Trois gestes en découlent :
+
+- le **rivaroxaban 15 ou 20 mg se prend au cours d'un repas** : à jeun, une part de la dose n'est pas
+  absorbée [[2]](#source-ema-xarelto) ;
+- la **gélule de dabigatran ne s'ouvre pas** : sans son enveloppe, la biodisponibilité peut augmenter
+  de 75 % après une dose, et le risque de saignement avec elle [[3]](#source-ema-pradaxa) ;
+- le **comprimé de rivaroxaban peut être écrasé**, dans de l'eau ou de la compote de pommes ; pour 15
+  et 20 mg, le patient mange juste après [[2]](#source-ema-xarelto).
+
+<Verif
+  question="Un patient qui avale mal demande s'il peut ouvrir sa gélule de dabigatran dans une compote. Que répondre ?"
+  options={["Oui : la gélule ne sert qu'à masquer le goût", "Oui, s'il la prend pendant un repas", "Non : la quantité absorbée augmenterait, et le risque de saignement aussi"]}
+  correct={2}
+  explication="La gélule participe à la maîtrise de l'absorption. Ouverte, elle peut faire augmenter la biodisponibilité de 75 %. Il faut rappeler le prescripteur : un autre produit, comme le rivaroxaban, peut être écrasé."
+/>
+
+## La bonne dose
+
+### Elle change avec la maladie, puis avec le temps
+
+Les doses ci-dessous sont celles des résumés des caractéristiques du produit, chez l'adulte
+[[1]](#source-ema-eliquis) [[2]](#source-ema-xarelto) [[3]](#source-ema-pradaxa). Elles servent à comprendre une ordonnance, pas à la
+rédiger.
+
+Une fibrillation auriculaire s'appelle aussi fibrillation atriale. Les AOD sont prévus pour la forme
+**non valvulaire** : ils n'ont pas leur place avec une valve mécanique, ni, faute d'étude, avec un
+rétrécissement mitral modéré à sévère [[3]](#source-ema-pradaxa) [[4]](#source-ema-lixiana). Une phlébite est une
+**thrombose veineuse profonde** (TVP) ; l'embolie pulmonaire s'abrège EP.
+
+| | Fibrillation auriculaire non valvulaire | Phlébite ou embolie pulmonaire |
+| --- | --- | --- |
+| Apixaban | 5 mg 2 fois par jour | **10 mg 2 fois par jour pendant 7 jours**, puis 5 mg 2 fois par jour |
+| Rivaroxaban | 20 mg 1 fois par jour | **15 mg 2 fois par jour pendant 21 jours**, puis 20 mg 1 fois par jour |
+| Dabigatran | 150 mg 2 fois par jour | 150 mg 2 fois par jour, **après au moins 5 jours d'anticoagulant injectable** |
+
+Le traitement d'une thrombose dure au moins 3 mois quand sa cause est passagère, comme une opération
+[[1]](#source-ema-eliquis) [[2]](#source-ema-xarelto) [[3]](#source-ema-pradaxa). Après 6 mois, l'apixaban et le rivaroxaban peuvent être poursuivis à
+dose plus faible pour prévenir une récidive : 2,5 mg 2 fois par jour et, le plus souvent, 10 mg
+1 fois par jour [[1]](#source-ema-eliquis) [[2]](#source-ema-xarelto).
+
+Les trois AOD servent aussi à **prévenir** une thrombose après la pose d'une prothèse de hanche ou de
+genou, à dose plus faible et pour une durée limitée : l'apixaban, par exemple, se prend 32 à 38 jours
+après une hanche et 10 à 14 jours après un genou [[1]](#source-ema-eliquis) [[2]](#source-ema-xarelto) [[3]](#source-ema-pradaxa).
+
+Le piège est le **changement de dose** : au 8e jour pour l'apixaban, au 22e pour le rivaroxaban. Un
+patient resté à la dose de départ est surdosé.
+
+<Explorer
+  title="Le traitement d'une phlébite par rivaroxaban"
+  task="Suivez la dose au fil du temps."
+  variant="scale"
+  items={[
+    { tick: "J1-J21", label: "Trois premières semaines", text: "15 mg 2 fois par jour, soit 30 mg par jour, au cours des repas." },
+    { tick: "J22", label: "Le changement", text: "20 mg 1 fois par jour. Deux erreurs à guetter : continuer 2 prises par jour, ou ne pas avoir la nouvelle ordonnance." },
+    { tick: "6 mois", label: "Après 6 mois", text: "Si une prévention prolongée est décidée, la dose est de 10 mg 1 fois par jour, ou de 20 mg si le risque de récidive est jugé élevé." },
+  ]}
+/>
+
+### Elle change avec le patient
+
+Dans la fibrillation auriculaire [[1]](#source-ema-eliquis) [[2]](#source-ema-xarelto) [[3]](#source-ema-pradaxa) :
+
+- **apixaban** : 2,5 mg 2 fois par jour si au moins **deux** de ces critères sont présents : âge d'au
+  moins 80 ans, poids de 60 kg ou moins, créatinine d'au moins 133 µmol/L ; ou si la clairance de la
+  créatinine est de 15 à 29 mL/min ;
+- **rivaroxaban** : 15 mg 1 fois par jour si la clairance est de 15 à 49 mL/min ;
+- **dabigatran** : 110 mg 2 fois par jour à partir de 80 ans, ou avec le vérapamil. Cette réduction
+  vaut aussi pour la thrombose. Entre 75 et 80 ans, ou avec une clairance de 30 à 50 mL/min, la dose
+  se choisit patient par patient [[3]](#source-ema-pradaxa).
+
+### Le rein, à vérifier avant et pendant
+
+La clairance de la créatinine se calcule avant le traitement, puis se surveille. On utilise la
+formule de Cockcroft et Gault : (140 − âge) × poids × k ÷ créatininémie, avec k = 1,23 chez l'homme
+et 1,04 chez la femme, la créatininémie étant en µmol/L (voir
+[Variabilité de la réponse](../variabilite-reponse/)). Pour le dabigatran,
+le contrôle a lieu **au moins une fois par an** après 75 ans ou en cas d'insuffisance rénale, et à
+chaque situation qui menace le rein, comme une déshydratation [[3]](#source-ema-pradaxa).
+
+| Clairance de la créatinine | Apixaban | Rivaroxaban | Dabigatran |
+| --- | --- | --- | --- |
+| 30 à 49 mL/min | Possible | Possible ; 15 mg par jour dans la fibrillation | Possible ; dose à choisir selon le patient |
+| 15 à 29 mL/min | Possible, avec précaution | Possible, avec prudence | **Contre-indiqué** sous 30 |
+| Moins de 15 mL/min | Non recommandé | Non recommandé | **Contre-indiqué** |
+
+<Explorer
+  title="Le dabigatran et le rein"
+  task="Suivez la demi-vie quand la fonction rénale baisse."
+  variant="scale"
+  items={[
+    { tick: "> 80", label: "Plus de 80 mL/min", text: "La demi-vie est d'environ 13 heures." },
+    { tick: "50-80", label: "De 50 à 80 mL/min", text: "Environ 15 heures." },
+    { tick: "30-50", label: "De 30 à 50 mL/min", text: "Environ 18 heures." },
+    { tick: "< 30", label: "30 mL/min ou moins", text: "Environ 27 heures, le double de la normale : le médicament s'accumule. Il est contre-indiqué au-dessous de 30 mL/min." },
+  ]}
+/>
+
+<Verif
+  question="Une femme de 84 ans pèse 55 kg ; sa créatinine est à 90 µmol/L et sa clairance à 35 mL/min. Elle commence l'apixaban pour une fibrillation auriculaire non valvulaire. Quelle dose prévoit le résumé des caractéristiques du produit ?"
+  options={["5 mg 2 fois par jour : sa créatinine est inférieure à 133 µmol/L", "2,5 mg 2 fois par jour : deux critères sont présents, l'âge et le poids", "Aucune : l'apixaban est contre-indiqué à 35 mL/min"]}
+  correct={1}
+  explication="Il suffit de deux critères sur trois. Elle a au moins 80 ans et pèse 60 kg ou moins ; la créatinine n'est pas nécessaire."
+/>
+
+## Pas d'INR, mais une surveillance
+
+Les AOD ne demandent pas de suivi régulier de la coagulation. Surtout, **l'INR ne mesure pas leur
+effet** : le rivaroxaban peut le fausser, et un INR normal ne veut pas dire que le patient n'est pas
+anticoagulé [[2]](#source-ema-xarelto) [[6]](#source-sfmu-2024).
+
+En urgence, on mesure la **concentration du médicament** dans le sang, avec un dosage propre à chaque
+AOD [[6]](#source-sfmu-2024).
+
+Ce que l'on suit au quotidien : la **prise** régulière, le **rein**, les **saignements**, une
+**anémie**, et les **médicaments associés**.
+
+<Explorer
+  title="Trois familles, trois surveillances"
+  task="Associez chaque famille à son examen."
+  items={[
+    { label: "Héparine non fractionnée", text: "Activité anti-Xa ou TCA, et les plaquettes." },
+    { label: "Antivitamines K", text: "INR, au moins une fois par mois quand il est stable." },
+    { label: "AOD", text: "Aucun test de coagulation de routine. La fonction rénale, l'observance et les signes de saignement. En urgence, la concentration du médicament." },
+  ]}
+/>
+
+## L'oubli d'une dose
+
+La demi-vie courte a une conséquence : **après un oubli, la protection baisse vite**. Deux règles
+valent presque partout : prendre la dose oubliée si la suivante n'est pas trop proche, et ne pas
+prendre deux doses à la fois. Deux exceptions, prévues par les RCP : l'apixaban du **matin**, qui peut
+se prendre avec celui du soir, et le rivaroxaban à 2 prises par jour, car le patient doit atteindre
+30 mg dans la journée.
+
+| Médicament | Que faire |
+| --- | --- |
+| Apixaban | Un oubli du matin se prend dès que possible, au besoin avec la dose du soir. Un oubli du soir se prend le soir même seulement : pas de double dose le lendemain matin [[1]](#source-ema-eliquis) |
+| Rivaroxaban, 1 fois par jour | Prendre le jour même, puis reprendre normalement le lendemain [[2]](#source-ema-xarelto) |
+| Rivaroxaban, 15 mg 2 fois par jour | Prendre tout de suite pour atteindre 30 mg dans la journée ; **deux comprimés de 15 mg peuvent être pris ensemble** [[2]](#source-ema-xarelto) |
+| Dabigatran | Prendre jusqu'à **6 heures avant** la dose suivante ; au-delà, sauter [[3]](#source-ema-pradaxa) |
+
+**Exemple.** Un patient fictif prend l'apixaban à 8 h et à 20 h. Il oublie la prise de 20 h et s'en
+aperçoit à 23 h : il la prend aussitôt. S'il ne s'en aperçoit que le lendemain à 8 h, il prend
+seulement la dose du matin.
+
+<HalfLife
+  title="Ce qui reste après la dernière prise"
+  task="Réglez la clairance et le volume pour obtenir une demi-vie proche de 12 heures, celle de l'apixaban. Que reste-t-il après 12 heures, puis après 24 heures sans prise ?"
+/>
+
+<Verif
+  question="Un patient prend le dabigatran à 8 h et à 20 h. À 16 h, il s'aperçoit qu'il a oublié la dose du matin. Que faire ?"
+  options={["La prendre tout de suite", "Prendre deux gélules à 20 h", "Sauter la dose : il reste moins de 6 heures avant la suivante"]}
+  correct={2}
+  explication="De 16 h à 20 h, il reste 4 heures. La limite était 14 h. On ne double pas la dose du soir."
+/>
+
+## Les interactions
+
+Deux portes règlent la quantité absorbée et éliminée : la **glycoprotéine P** (P-gp), une pompe de la
+paroi de l'intestin, et le **CYP3A4**, une enzyme. L'apixaban et le rivaroxaban dépendent des deux
+[[1]](#source-ema-eliquis) [[2]](#source-ema-xarelto) ; le dabigatran dépend de la P-gp [[3]](#source-ema-pradaxa).
+
+| | Apixaban et rivaroxaban | Dabigatran |
+| --- | --- | --- |
+| **Concentration trop haute** | Kétoconazole, itraconazole, voriconazole, posaconazole, ritonavir : non recommandés ; dronédarone : à éviter avec le rivaroxaban | Kétoconazole, itraconazole, ciclosporine, dronédarone, glécaprévir/pibrentasvir : **contre-indiqués** ; ritonavir : non recommandé ; posaconazole : prudence ; vérapamil : dose réduite |
+| **Concentration trop basse** | Rifampicine, carbamazépine, phénytoïne, phénobarbital, millepertuis | Rifampicine, carbamazépine, phénytoïne, millepertuis : à éviter |
+| **Saignement par addition des effets** | Anti-inflammatoires non stéroïdiens (AINS), aspirine, antidépresseurs ISRS. Le naproxène élève aussi la concentration de l'apixaban | Les mêmes |
+
+La rifampicine fait baisser l'exposition à l'apixaban d'environ **54 %** [[1]](#source-ema-eliquis) : aucun INR
+ne donnera l'alerte. La conduite avec un **inducteur puissant** dépend du produit :
+
+| | Conduite avec un inducteur puissant |
+| --- | --- |
+| Apixaban, traitement d'une TVP ou d'une EP | **Ne doit pas être utilisé** [[1]](#source-ema-eliquis) |
+| Apixaban, fibrillation ou prévention | Précaution. Dans une étude, il était moins efficace **et** les saignements étaient plus fréquents [[1]](#source-ema-eliquis) |
+| Rivaroxaban | À éviter, sauf surveillance étroite des signes de thrombose [[2]](#source-ema-xarelto) |
+| Dabigatran | À éviter [[3]](#source-ema-pradaxa) |
+
+Un **second anticoagulant** est contre-indiqué, sauf cas particulier comme un
+changement de traitement [[1]](#source-ema-eliquis) [[2]](#source-ema-xarelto) [[3]](#source-ema-pradaxa).
+
+<Explorer
+  title="La concentration d'un AOD avec un autre médicament"
+  task="Prévoyez le sens, puis le risque."
+  items={[
+    {
+      label: "Un inhibiteur puissant",
+      scene: "level-higher",
+      states: ["AOD seul", "Avec l'itraconazole"],
+      text: "La barre représente la concentration de l'AOD ; le cadre en tirets rappelle la valeur de départ. Les hauteurs sont arbitraires.",
+      off: "La concentration est celle attendue.",
+      on: "Le CYP3A4 et la P-gp sont freinés : la concentration monte, et le risque de saignement aussi.",
+    },
+    {
+      label: "Un inducteur puissant",
+      scene: "level-lower",
+      states: ["AOD seul", "Avec la rifampicine"],
+      text: "Même lecture.",
+      off: "La concentration est celle attendue.",
+      on: "L'organisme élimine davantage et absorbe moins : la concentration baisse, et le risque de thrombose augmente.",
+    },
+  ]}
+/>
+
+## Les patients qui ne doivent pas en recevoir
+
+- **Saignement actif** important, ou lésion qui expose à un saignement majeur, comme un ulcère récent :
+  contre-indiqué pour les trois [[1]](#source-ema-eliquis) [[2]](#source-ema-xarelto) [[3]](#source-ema-pradaxa).
+- **Prothèse valvulaire cardiaque** : contre-indiqué avec le dabigatran, non recommandé avec les deux
+  autres [[3]](#source-ema-pradaxa) [[1]](#source-ema-eliquis) [[2]](#source-ema-xarelto). L'antivitamine K garde cette place.
+- **Syndrome des antiphospholipides** avec antécédent de thrombose : non recommandé, car les
+  thromboses pourraient être plus fréquentes que sous antivitamine K [[1]](#source-ema-eliquis).
+- **Grossesse** : le rivaroxaban est contre-indiqué ; l'apixaban et le dabigatran sont à éviter
+  [[2]](#source-ema-xarelto) [[1]](#source-ema-eliquis) [[3]](#source-ema-pradaxa).
+- **Allaitement** : le rivaroxaban est contre-indiqué ; sous dabigatran, l'allaitement doit être
+  interrompu ; sous apixaban, il faut choisir entre l'allaitement et le traitement
+  [[2]](#source-ema-xarelto) [[3]](#source-ema-pradaxa) [[1]](#source-ema-eliquis).
+- **Maladie du foie avec trouble de la coagulation** : contre-indiqué pour l'apixaban et le
+  rivaroxaban [[1]](#source-ema-eliquis) [[2]](#source-ema-xarelto). Le dabigatran est contre-indiqué quand la maladie du foie
+  peut avoir un effet sur la survie [[3]](#source-ema-pradaxa).
+
+<Explorer
+  title="AOD, antivitamine K ou héparine ?"
+  task="Pour chaque patient, cherchez ce qui écarte l'AOD."
+  items={[
+    { label: "Valve mécanique", text: "Les AOD sont écartés. Le traitement repose sur une antivitamine K." },
+    { label: "Grossesse", text: "Les AOD sont à éviter ou contre-indiqués. Les antivitamines K sont contre-indiquées elles aussi, sauf exception : voir la leçon sur les héparines." },
+    { label: "Clairance à 20 mL/min", text: "Le dabigatran est contre-indiqué. L'apixaban et le rivaroxaban restent possibles avec prudence." },
+    { label: "Antiphospholipides et thrombose", text: "Les AOD ne sont pas recommandés : une antivitamine K est préférée." },
+  ]}
+/>
+
+## Changer d'anticoagulant, opérer, réagir à un saignement
+
+### Changer sans trou ni doublon
+
+| De | Vers | Règle |
+| --- | --- | --- |
+| Antivitamine K | Apixaban ou dabigatran | Arrêter l'antivitamine K, commencer quand l'**INR est inférieur à 2** [[1]](#source-ema-eliquis) [[3]](#source-ema-pradaxa) |
+| Antivitamine K | Rivaroxaban | INR de **3 ou moins** (fibrillation) ; **2,5 ou moins** (thrombose) [[2]](#source-ema-xarelto) |
+| Apixaban | Antivitamine K | **Prendre les deux** au moins 2 jours, puis mesurer l'INR avant la prise suivante ; continuer jusqu'à un INR d'au moins 2 [[1]](#source-ema-eliquis) |
+| Rivaroxaban | Antivitamine K | **Prendre les deux** jusqu'à un INR d'au moins 2, mesuré au moins 24 h après la dernière prise de rivaroxaban [[2]](#source-ema-xarelto) |
+| Dabigatran | Antivitamine K | Commencer l'antivitamine K 3 jours avant l'arrêt si la clairance est d'au moins 50 mL/min, 2 jours si elle est de 30 à 50 [[3]](#source-ema-pradaxa) |
+| Héparine de bas poids moléculaire | AOD | Commencer l'AOD à l'heure prévue de l'injection suivante (apixaban [[1]](#source-ema-eliquis)) ou 0 à 2 heures avant (rivaroxaban, dabigatran [[2]](#source-ema-xarelto) [[3]](#source-ema-pradaxa)), **et ne plus injecter** |
+| AOD | Héparine | Injecter à l'heure de la prise suivante d'AOD, **et ne plus prendre l'AOD** [[1]](#source-ema-eliquis) [[2]](#source-ema-xarelto) ; 12 heures après la dernière prise de dabigatran [[3]](#source-ema-pradaxa) |
+
+Pourquoi prendre les deux quand on passe à l'antivitamine K ? Celle-ci met plusieurs jours à agir.
+Avec une héparine, l'effet est rapide : il ne faut pas de chevauchement.
+
+La Haute Autorité de santé a analysé 363 événements graves liés aux anticoagulants. Une des
+situations décrites est la **double anticoagulation** d'un patient qui recevait à la fois de
+l'énoxaparine et de l'apixaban [[7]](#source-has-eias-2026).
+
+### Avant une opération
+
+L'arrêt dépend du geste et, pour le dabigatran, du rein :
+
+- **apixaban** : au moins 24 heures avant un geste à faible risque, 48 heures si le risque est modéré
+  ou élevé [[1]](#source-ema-eliquis) ;
+- **rivaroxaban** : au moins 24 heures avant, si possible [[2]](#source-ema-xarelto) ;
+- **dabigatran** : de 24 heures à **4 jours**, selon la clairance et le risque [[3]](#source-ema-pradaxa).
+
+La reprise doit être **écrite** : qui la décide, quel jour, à quelle dose. Dans un cas rapporté par la
+Haute Autorité de santé, le rivaroxaban a été repris trop tôt après une consigne seulement orale
+[[7]](#source-has-eias-2026).
+
+### Devant un saignement grave
+
+Un saignement est **grave** s'il met la vie ou une fonction en danger, s'il touche un lieu critique
+comme le crâne, ou s'il ne cède pas aux moyens habituels. On arrête l'AOD, puis :
+
+| Médicament | Traitement [[6]](#source-sfmu-2024) |
+| --- | --- |
+| Dabigatran | **Idarucizumab**, 5 g par voie intraveineuse. C'est un fragment d'anticorps qui capte le dabigatran [[5]](#source-ema-praxbind) |
+| Apixaban, rivaroxaban | **Concentré de complexe prothrombinique**, 25 à 50 UI/kg ; les experts suggèrent 50 UI/kg sans délai si le saignement est dans le crâne ou si le patient est en état de choc |
+
+On agit si la concentration dépasse 50 ng/mL, ou 30 ng/mL pour une hémorragie dans le crâne, ou si
+le dosage n'est pas disponible rapidement [[6]](#source-sfmu-2024).
+
+Après l'idarucizumab, la concentration de dabigatran peut **remonter** : si elle dépassait
+200 ng/mL, on la contrôle 12 à 24 heures plus tard. L'andexanet alfa, antidote des anti-Xa, n'était
+pas disponible en France en 2023 [[6]](#source-sfmu-2024).
+
+Pour un saignement **non grave**, on n'utilise ni l'un ni l'autre : on traite le saignement et on
+vérifie la dose, le rein et les médicaments associés [[6]](#source-sfmu-2024).
+
+<Explorer
+  title="Neutraliser un AOD"
+  task="Comparez les deux stratégies."
+  items={[
+    {
+      label: "Idarucizumab",
+      scene: "hem-reversal",
+      states: ["Sous dabigatran", "Après l'idarucizumab"],
+      text: "La coupe représente l'antidote.",
+      off: "Le dabigatran occupe la thrombine.",
+      on: "L'antidote capte le dabigatran : la thrombine est libre. Il n'agit sur aucun autre anticoagulant.",
+    },
+    { label: "Concentré prothrombinique", text: "Il n'enlève pas le médicament : il apporte des facteurs de coagulation en quantité pour compenser le blocage. Il s'emploie pour l'apixaban et le rivaroxaban." },
+  ]}
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine" titre="Médecine · prescrire un AOD">
+
+**Cas.** Un homme fictif de 79 ans, 72 kg, créatinine à 110 µmol/L, a une fibrillation auriculaire non
+valvulaire. Il prend de la carbamazépine pour une épilepsie.
+
+1. **Le rein** : calculez la clairance selon Cockcroft et Gault, la formule que demande le RCP du dabigatran [[3]](#source-ema-pradaxa).
+   Ici (140 − 79) × 72 × 1,23 / 110, soit environ 49 mL/min.
+2. **Les interactions** : la carbamazépine peut abaisser la concentration des AOD, et aucun INR
+   ne le montrera. Le dabigatran
+   et le rivaroxaban sont à éviter [[3]](#source-ema-pradaxa) [[2]](#source-ema-xarelto). L'apixaban, dans la fibrillation,
+   demande de la précaution [[1]](#source-ema-eliquis). Avec une antivitamine K, l'interaction existe aussi,
+   mais l'INR permet d'ajuster la dose [[8]](#source-rcp-coumadine) : c'est un argument pour elle ici. Autre
+   piste, à voir avec le neurologue : un antiépileptique qui n'est pas inducteur.
+3. **La dose** : elle se choisit selon les critères du produit, pas « par prudence ». Si
+   l'apixaban est malgré tout choisi, aucun des trois critères n'est rempli : la dose reste entière.
+   L'augmenter pour compenser la carbamazépine n'est pas prévu par le RCP, le résumé des
+   caractéristiques du produit.
+4. **L'information** : ne jamais arrêter seul, que faire en cas d'oubli, quels signes doivent
+   alerter.
+
+<Explorer
+  title="Avant de signer l'ordonnance"
+  task="Quatre vérifications."
+  items={[
+    { label: "L'indication", text: "Fibrillation non valvulaire ou thrombose : la dose de départ n'est pas la même." },
+    { label: "Le rein", text: "Une clairance récente, calculée avec l'âge, le poids et la créatinine du patient." },
+    { label: "Les médicaments", text: "Inhibiteurs, inducteurs, antiagrégants, AINS, autre anticoagulant." },
+    { label: "Les dates", text: "Le jour du changement de dose et la date de réévaluation figurent sur l'ordonnance." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="pharmacie" titre="Pharmacie · dispenser un AOD">
+
+- Vérifiez l'**indication** : elle seule permet de juger la dose.
+- **Thrombose récente** : repérez la date du changement de dose, J8 pour l'apixaban, J22 pour le
+  rivaroxaban, et notez-la avec le patient.
+- Demandez l'**âge, le poids et la dernière clairance**, et cherchez une interaction, y compris parmi
+  les produits sans ordonnance : millepertuis, ibuprofène, aspirine.
+- Cherchez un **doublon** : reste-t-il des seringues d'héparine ou une antivitamine K à la maison ?
+- Conseils de prise : rivaroxaban 15 et 20 mg **au repas** ; dabigatran en gélule **entière**.
+- Un **renouvellement en retard** est un signe d'oublis : la protection disparaît vite.
+
+<Explorer
+  title="L'ordonnance vous étonne"
+  task="Quel problème voyez-vous ?"
+  items={[
+    { label: "Apixaban 10 mg 2 fois par jour, depuis 3 semaines", text: "La dose de départ ne dure que 7 jours. Appeler le prescripteur : le patient est probablement surdosé." },
+    { label: "Dabigatran et itraconazole", text: "L'association est contre-indiquée : la concentration du dabigatran monte." },
+    { label: "Rivaroxaban 20 mg, pris au coucher sans manger", text: "À jeun, l'absorption baisse. Proposer la prise pendant un repas, à heure fixe." },
+    { label: "Apixaban et énoxaparine le même jour", text: "Double anticoagulation : vérifier s'il s'agit d'un relais, et lequel des deux doit s'arrêter." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Sciences infirmières · administrer et surveiller">
+
+- Avant de donner un AOD, cherchez une **héparine** prescrite en même temps : c'est une des erreurs
+  décrites par la Haute Autorité de santé [[7]](#source-has-eias-2026).
+- Donnez le rivaroxaban 15 ou 20 mg **avec le repas** ; n'ouvrez pas la gélule de dabigatran
+  [[2]](#source-ema-xarelto) [[3]](#source-ema-pradaxa).
+- Surveillez : saignement, selles noires, hématome, pâleur, essoufflement, chute de tension.
+- Alertez en cas de **vomissements, diarrhée ou déshydratation** : le rein peut faiblir, et le
+  médicament s'accumuler.
+- Après une opération, ne reprenez pas l'AOD sur une consigne orale : demandez une **prescription
+  écrite**, avec la date, l'heure et la dose.
+
+<Explorer
+  title="Retour de bloc : l'AOD est-il repris ?"
+  task="Que faut-il trouver dans le dossier ?"
+  items={[
+    { label: "Une date", text: "Le jour et l'heure de la reprise sont écrits." },
+    { label: "Une dose", text: "Elle peut différer de celle du domicile." },
+    { label: "Un seul anticoagulant", text: "Si une héparine est en cours, son arrêt est prescrit en même temps que la reprise de l'AOD." },
+    { label: "Un patient qui ne saigne pas", text: "Pansement, drain, tension et hémoglobine sont vérifiés avant la première prise." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · contraception, grossesse, allaitement">
+
+- Une femme en âge de procréer doit **éviter une grossesse** sous rivaroxaban et sous dabigatran
+  [[2]](#source-ema-xarelto) [[3]](#source-ema-pradaxa). Parlez de contraception et de projet de grossesse avant la conception.
+- Sous apixaban, la grossesse est également à éviter [[1]](#source-ema-eliquis).
+- Une grossesse découverte sous AOD demande un **avis médical rapide** pour changer de traitement ; la
+  patiente ne l'arrête pas seule, car la thrombose reste un danger. Le relais habituel est décrit dans
+  [Les héparines et le fondaparinux](../heparines/).
+- **Allaitement** : aucun des trois ne convient. Les différences de formulation entre les trois
+  produits ne doivent pas faire croire que l'un d'eux est sûr : les données humaines manquent
+  [[1]](#source-ema-eliquis) [[2]](#source-ema-xarelto) [[3]](#source-ema-pradaxa).
+- Des **règles plus abondantes** peuvent apparaître sous anticoagulant : posez la question, et cherchez
+  une anémie.
+
+<Explorer
+  title="Avec quel anticoagulant peut-on allaiter ?"
+  task="Comparez les familles."
+  items={[
+    { label: "AOD", text: "Rivaroxaban : contre-indiqué. Dabigatran : allaitement à interrompre. Apixaban : choisir entre l'allaitement et le traitement." },
+    { label: "Antivitamines K", text: "Possible avec la warfarine et l'acénocoumarol, contre-indiqué avec la fluindione." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · extraire sous AOD">
+
+D'après les recommandations de chirurgie orale de 2015 [[10]](#source-sfco-2015) :
+
+1. **Faible risque hémorragique**, comme une avulsion simple, plusieurs dans un même quadrant ou un
+   implant unitaire : l'AOD est **poursuivi**, avec une hémostase locale.
+2. **Risque élevé**, comme des avulsions dans plusieurs quadrants ou une dent incluse : l'avis du
+   prescripteur est indispensable. Si le risque de thrombose est faible, **le médecin** peut arrêter
+   l'AOD la veille et le reprendre le lendemain. S'il est élevé, un relais par héparine à l'hôpital
+   est possible, mais reste exceptionnel.
+3. **Aucun examen de sang** ne prédit le saignement : un INR n'aide pas.
+4. **Clarithromycine** : à éviter selon ces recommandations. Le RCP du rivaroxaban, plus récent, juge
+   l'interaction sans conséquence chez la plupart des patients, mais peut-être pas chez ceux à haut
+   risque [[2]](#source-ema-xarelto).
+5. **Douleur** : pas d'AINS ni d'aspirine, qui augmentent le risque de saignement [[1]](#source-ema-eliquis).
+
+<Explorer
+  title="AVK ou AOD : ce qui change au fauteuil"
+  task="Comparez."
+  items={[
+    { label: "Sous antivitamine K", text: "Un INR dans les 24 heures, 72 au plus, inférieur à 4." },
+    { label: "Sous AOD", text: "Pas d'examen. L'interrogatoire porte sur la molécule, la dose, l'heure de la dernière prise et le rein." },
+    { label: "Dans les deux cas", text: "Le traitement continue pour un acte à faible risque, l'hémostase est locale, et le patient n'arrête rien de lui-même." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Rééducation · reconnaître et orienter">
+
+- Le patient sous AOD n'a **pas de carnet d'INR** : demandez s'il prend un anticoagulant, et lequel.
+- Un **hématome** qui grossit, une douleur ou un gonflement après une chute demandent un avis médical
+  immédiat. Après un **choc à la tête**, même sans signe, le patient est adressé à l'hôpital : la
+  règle est écrite pour les antivitamines K [[9]](#source-has-avk-2008), et la prudence est la même ici.
+- À l'inverse, un mollet gonflé et douloureux ou un essoufflement brutal chez un patient qui **oublie
+  ses prises** doit faire craindre une thrombose : le traitement ne protège que s'il
+  est pris [[1]](#source-ema-eliquis).
+- En pédicurie, prévoyez la compression après un geste qui saigne, et ne demandez pas au patient
+  d'arrêter son traitement : seul le médecin le décide.
+
+<Explorer
+  title="Saignement ou thrombose ?"
+  task="Le même patient peut présenter les deux risques."
+  items={[
+    { label: "Un hématome qui s'étend", text: "Penser au saignement : avis médical rapide." },
+    { label: "Un mollet rouge et gonflé après des oublis", text: "Penser à la phlébite : arrêter la séance, avis médical en urgence." },
+    { label: "Un choc à la tête", text: "Adresser aux urgences, même si le patient se sent bien." },
+  ]}
+/>
+
+</Bloc>

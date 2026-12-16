@@ -1,0 +1,169 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-thrombine
+    type: qru
+    tracks: [all]
+    stem: "Quel anticoagulant oral bloque directement la thrombine ?"
+    options:
+      - { text: "L'apixaban" }
+      - { text: "Le dabigatran", correct: true }
+      - { text: "Le rivaroxaban" }
+      - { text: "La warfarine" }
+    explanation: "L'apixaban et le rivaroxaban bloquent le facteur Xa. La warfarine agit dans le foie."
+    sources: [ema-pradaxa, ema-eliquis, ema-xarelto, rcp-coumadine]
+
+  - id: q-surveillance
+    type: qrm
+    tracks: [all]
+    stem: "Que faut-il suivre chez un patient sous AOD ?"
+    options:
+      - { text: "La fonction rénale", correct: true }
+      - { text: "Les signes de saignement", correct: true }
+      - { text: "L'INR chaque mois" }
+      - { text: "Les médicaments associés", correct: true }
+    explanation: "L'INR ne mesure pas l'effet d'un AOD. Le rein, les saignements et les interactions comptent."
+    sources: [ema-pradaxa, ema-xarelto, sfmu-2024]
+
+  - id: q-repas
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi prendre le rivaroxaban 20 mg pendant un repas ?"
+    options:
+      - { text: "Il est mieux absorbé", correct: true }
+      - { text: "Il est moins absorbé, donc plus sûr" }
+      - { text: "Il protège l'estomac" }
+      - { text: "Le repas ralentit son élimination" }
+    explanation: "À jeun, la biodisponibilité du comprimé de 20 mg est de 66 % : une part de la dose est perdue."
+    sources: [ema-xarelto]
+
+  - id: q-dose-reduite
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un homme de 82 ans, 78 kg, créatinine à 95 µmol/L, clairance à 58 mL/min, commence l'apixaban pour une fibrillation auriculaire non valvulaire. Quelle dose prévoit le résumé des caractéristiques du produit ?"
+    options:
+      - { text: "2,5 mg 2 fois par jour" }
+      - { text: "10 mg 2 fois par jour" }
+      - { text: "5 mg 1 fois par jour" }
+      - { text: "5 mg 2 fois par jour", correct: true }
+    explanation: "Un seul critère est présent, l'âge. Il en faut deux pour réduire la dose."
+    sources: [ema-eliquis]
+
+  - id: q-jour-22
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient commence le rivaroxaban pour une embolie pulmonaire, à 15 mg 2 fois par jour pendant 21 jours. Combien de comprimés de 15 mg faut-il pour cette phase ?"
+    answer: "42"
+    explanation: "2 × 21 = 42 comprimés. Au 22e jour, la dose passe à 20 mg 1 fois par jour."
+    sources: [ema-xarelto]
+
+  - id: q-rein-dabigatran
+    type: qru
+    tracks: [all]
+    stem: "La clairance d'une patiente sous dabigatran est tombée à 25 mL/min. Que conclure ?"
+    options:
+      - { text: "Le traitement continue : le foie prend le relais du rein" }
+      - { text: "Le dabigatran est contre-indiqué : il faut appeler le médecin sans attendre", correct: true }
+      - { text: "Il faut augmenter la dose" }
+      - { text: "Il faut contrôler l'INR chaque semaine" }
+    explanation: "Le dabigatran s'élimine à 85 % par le rein. Sa demi-vie double environ à cette clairance, et il est contre-indiqué au-dessous de 30 mL/min."
+    sources: [ema-pradaxa]
+
+  - id: q-interaction
+    type: qrm
+    tracks: [all]
+    stem: "Quels médicaments exposent à une thrombose en abaissant la concentration d'un AOD ?"
+    options:
+      - { text: "L'itraconazole" }
+      - { text: "La rifampicine", correct: true }
+      - { text: "Le millepertuis", correct: true }
+      - { text: "La carbamazépine", correct: true }
+    explanation: "La rifampicine, le millepertuis et la carbamazépine sont des inducteurs. L'itraconazole est un inhibiteur : il augmente la concentration et le risque de saignement."
+    sources: [ema-eliquis, ema-pradaxa]
+
+  - id: q-antidote
+    type: qroc
+    tracks: [all]
+    stem: "Quel médicament capte le dabigatran en cas d'hémorragie grave ?"
+    answer: "L'idarucizumab"
+    explanation: "C'est un fragment d'anticorps propre au dabigatran. Il ne neutralise pas les autres anticoagulants."
+    sources: [ema-praxbind, sfmu-2024]
+
+  - id: q-relais-hbpm
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient sous énoxaparine, dont l'injection suivante est prévue à 20 h, passe au rivaroxaban. Comment faire ?"
+    options:
+      - { text: "Donner les deux pendant 5 jours" }
+      - { text: "Donner le rivaroxaban entre 18 h et 20 h, et ne plus injecter l'énoxaparine", correct: true }
+      - { text: "Injecter à 20 h et donner le comprimé à 22 h" }
+      - { text: "Attendre 48 heures sans traitement" }
+    explanation: "Le rivaroxaban se commence 0 à 2 heures avant l'heure prévue de l'injection suivante. Son effet est rapide : aucun chevauchement n'est nécessaire."
+    sources: [ema-xarelto]
+
+  - id: q-grossesse
+    type: qru
+    tracks: [maieutique]
+    stem: "Une femme qui allaite doit recevoir un anticoagulant. Que dit le résumé des caractéristiques du produit du rivaroxaban ?"
+    options:
+      - { text: "Il est possible si l'enfant reçoit de la vitamine K1" }
+      - { text: "Il est autorisé à demi-dose" }
+      - { text: "Il est contre-indiqué pendant l'allaitement", correct: true }
+    explanation: "Chez l'animal, il passe dans le lait, et les données manquent chez la femme."
+    sources: [ema-xarelto]
+
+  - id: q-dentaire
+    type: qru
+    tracks: [odontologie]
+    stem: "Avant une avulsion simple chez un patient sous apixaban, quel examen de sang prédit le saignement ?"
+    options:
+      - { text: "Aucun", correct: true }
+      - { text: "L'INR" }
+      - { text: "Le TCA" }
+      - { text: "La numération des plaquettes" }
+    explanation: "Les recommandations de 2015 indiquent qu'aucun examen ne prédit le risque hémorragique lié à un AOD. Le traitement est poursuivi, avec une hémostase locale."
+    sources: [sfco-2015]
+
+  - id: q-cockcroft
+    type: calcul
+    tracks: [medecine,pharmacie]
+    stem: "Une femme fictive de 80 ans pèse 60 kg ; sa créatinine est à 96 µmol/L. Calculez sa clairance selon Cockcroft et Gault, en mL/min (k = 1,04)."
+    answer: "39"
+    explanation: "(140 − 80) × 60 × 1,04 ÷ 96 = 39 mL/min. Pour le dabigatran, cette valeur demande une dose choisie selon le patient."
+    sources: [ema-pradaxa]
+
+  - id: q-inducteur-ep
+    type: qru
+    tracks: [medecine,pharmacie]
+    stem: "Un patient traité par rifampicine fait une embolie pulmonaire. Que dit le résumé des caractéristiques du produit de l'apixaban ?"
+    options:
+      - { text: "L'utiliser à dose double" }
+      - { text: "L'utiliser avec un INR chaque semaine" }
+      - { text: "L'utiliser sans changement" }
+      - { text: "Ne pas l'utiliser", correct: true }
+    explanation: "Un inducteur puissant réduit l'exposition d'environ la moitié : l'efficacité peut être compromise. Pour traiter une thrombose ou une embolie, l'apixaban ne doit pas être utilisé."
+    sources: [ema-eliquis]
+
+  - id: q-ecraser
+    type: qru
+    tracks: [infirmier]
+    stem: "Un patient ne peut pas avaler son comprimé de rivaroxaban 20 mg entier. Que faire ?"
+    options:
+      - { text: "Sauter la prise" }
+      - { text: "L'écraser dans de la compote de pommes, puis lui donner son repas", correct: true }
+      - { text: "L'écraser et le donner à jeun" }
+      - { text: "Le remplacer par deux comprimés de 10 mg à jeun" }
+    explanation: "Le comprimé peut être écrasé dans de l'eau ou de la compote de pommes. À 15 et 20 mg, un aliment doit suivre aussitôt."
+    sources: [ema-xarelto]
+
+  - id: q-oublis-mollet
+    type: qru
+    tracks: [reeducation]
+    stem: "Un patient sous apixaban après une phlébite dit oublier souvent ses prises. Son mollet est de nouveau gonflé et douloureux. Que craindre d'abord ?"
+    options:
+      - { text: "Un surdosage" }
+      - { text: "Une allergie" }
+      - { text: "Une nouvelle thrombose", correct: true }
+      - { text: "Une interaction avec l'alimentation" }
+    explanation: "La protection baisse vite après un oubli : la demi-vie de l'apixaban est d'environ 12 heures. Il faut un avis médical en urgence."
+    sources: [ema-eliquis]

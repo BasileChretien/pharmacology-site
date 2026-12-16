@@ -275,6 +275,8 @@ Source rules:
 **Milestone 3, one flagship per track**
 - Anticoagulants across tracks: medicine item 330 and SDD 248, pharmacy
   dispensing and follow-up, nursing UE B.1 and surveillance, dental bleeding risk.
+  Drafted as four lessons: haemostasis and the three families, heparins, vitamin K antagonists,
+  direct oral anticoagulants.
 - Nursing dose-calculation trainer.
 - Nurse and midwife prescribing lists as lessons.
 

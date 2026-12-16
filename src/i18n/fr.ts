@@ -248,6 +248,33 @@ export const fr = {
       beyond: 'Les cinq demi-vies dépassent les {duration} h du graphique.',
     },
   },
+  factorDecline: {
+    xAxis: "Temps depuis l'arrêt de la production (h)",
+    yAxis: 'Facteur restant, en % du départ',
+    percent: '{value} %',
+    underOne: 'moins de 1 %',
+    range: 'de {low} à {high} %',
+    controls: { t: 'Moment observé' },
+    readouts: {
+      outFast: 'Facteur VII et protéine C',
+      outSlow: 'Facteurs X et II',
+    },
+    legend: {
+      fast: 'Trait plein : facteur VII et protéine C (demi-vie de 6 h)',
+      slow: 'Bande entre deux tirets : facteurs X et II (demi-vie de 2 à 3 jours)',
+      mark: 'Repères : valeurs au moment observé',
+    },
+    formula: ['\\text{reste} = 100 \\times \\left(\\frac{1}{2}\\right)^{t / t_{1/2}}'],
+    formulaNote:
+      "Simplification : la production des facteurs actifs s'arrête entièrement au temps 0. En réalité, un antivitamine K la freine sans la supprimer, et il lui faut lui-même du temps pour agir.",
+    describe: {
+      main: 'À {t} h, il reste {fast} du facteur VII et de la protéine C, et {slow} des facteurs X et II.',
+      start: 'Tous les facteurs sont encore là.',
+      early: 'Le facteur VII baisse déjà nettement ; les facteurs X et II ont à peine changé.',
+      gap: "L'écart est grand : le facteur le plus rapide a presque disparu, alors que plus de la moitié des facteurs X ou II peut encore circuler.",
+      late: 'Les facteurs lents ont baissé à leur tour : ils sont à la moitié du départ ou au-dessous.',
+    },
+  },
   interaction: {
     xAxis: 'Temps (jours)',
     activityAxis: "Activité de l'enzyme (% du niveau de base)",

@@ -1,0 +1,163 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-intermediaire
+    type: qroc
+    tracks: [all]
+    stem: "Sur quelle protéine du sang l'héparine se fixe-t-elle pour agir ?"
+    answer: "L'antithrombine"
+    explanation: "L'héparine multiplie par environ 1 000 l'action de l'antithrombine. Sans elle, l'héparine agit peu."
+    sources: [rcp-hnf]
+
+  - id: q-rein
+    type: qrm
+    tracks: [all]
+    stem: "Quels produits s'accumulent en cas d'insuffisance rénale ?"
+    options:
+      - { text: "L'héparine non fractionnée aux doses usuelles" }
+      - { text: "L'énoxaparine", correct: true }
+      - { text: "Le fondaparinux", correct: true }
+    explanation: "L'énoxaparine sort en partie par le rein, le fondaparinux uniquement. Aux doses usuelles, le rein n'intervient pas dans l'élimination de l'HNF."
+    sources: [rcp-lovenox, sfmu-2024, rcp-hnf]
+
+  - id: q-debit
+    type: calcul
+    tracks: [all]
+    stem: "Un patient fictif de 80 kg reçoit une perfusion d'HNF à 20 UI/kg/h. La seringue contient 500 UI/mL. Quel est le débit, en mL/h ?"
+    answer: "3,2"
+    explanation: "20 × 80 = 1 600 UI/h, puis 1 600 ÷ 500 = 3,2 mL/h."
+    sources: [rcp-hnf]
+
+  - id: q-dose-enox
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif de 75 kg, à la fonction rénale normale, est traité par énoxaparine à 100 UI/kg, 2 fois par jour. Combien d'UI contient chaque injection ?"
+    answer: "7500"
+    explanation: "100 × 75 = 7 500 UI par injection, deux fois par jour. C'est le schéma curatif du résumé des caractéristiques du produit."
+    sources: [rcp-lovenox]
+
+  - id: q-tca
+    type: qru
+    tracks: [all]
+    stem: "Quel examen mesurer si l'on veut contrôler l'effet d'une HBPM ?"
+    options:
+      - { text: "Le TCA" }
+      - { text: "L'activité anti-Xa", correct: true }
+      - { text: "L'INR" }
+      - { text: "Le fibrinogène" }
+    explanation: "Les variations du TCA ne suivent pas l'effet d'une HBPM. L'INR suit les antivitamines K."
+    sources: [rcp-lovenox]
+
+  - id: q-prelevement
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une héparine calcique est injectée sous la peau à 8 h et à 20 h. Quand prélever le sang ?"
+    options:
+      - { text: "À 8 h 30" }
+      - { text: "À 19 h 45" }
+      - { text: "À 14 h", correct: true }
+      - { text: "À n'importe quelle heure" }
+    explanation: "Avec deux injections par jour, le prélèvement se fait exactement entre les deux, soit 6 heures après la première."
+    sources: [rcp-calciparine]
+
+  - id: q-tih-signes
+    type: qrm
+    tracks: [all]
+    stem: "Au 10e jour d'héparine, quels éléments doivent faire penser à une thrombopénie induite par l'héparine ?"
+    options:
+      - { text: "Des plaquettes passées de 300 à 270 G/L, sans autre signe" }
+      - { text: "Des plaquettes passées de 300 à 150 G/L", correct: true }
+      - { text: "Une phlébite apparue sous traitement", correct: true }
+      - { text: "Une plaque douloureuse au point d'injection", correct: true }
+    explanation: "Une baisse de 30 à 50 % suffit, même au-dessus de 100 G/L. Une thrombose ou une lésion douloureuse au point d'injection sous héparine sont aussi des signes d'alerte."
+    sources: [rcp-hnf, rcp-lovenox]
+
+  - id: q-tih-conduite
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Une TIH est fortement suspectée. Par quoi remplacer l'héparine ?"
+    options:
+      - { text: "Un anticoagulant non héparinique, sur avis spécialisé", correct: true }
+      - { text: "Une HBPM" }
+      - { text: "Une antivitamine K seule, tout de suite" }
+      - { text: "Aucun produit tant que les plaquettes sont basses" }
+    explanation: "La TIH provoque des thromboses : il faut anticoaguler, sans héparine. Une antivitamine K donnée avant la normalisation des plaquettes peut aggraver la thrombose."
+    sources: [rcp-hnf]
+
+  - id: q-protamine
+    type: qru
+    tracks: [all]
+    stem: "Chez quel patient la protamine n'aura-t-elle aucun effet ?"
+    options:
+      - { text: "Celui qui reçoit de l'HNF" }
+      - { text: "Celui qui reçoit du fondaparinux", correct: true }
+      - { text: "Celui qui a reçu de l'énoxaparine il y a 2 heures" }
+    explanation: "La protamine neutralise l'HNF, et l'énoxaparine en partie. Elle est sans effet sur le fondaparinux."
+    sources: [sfmu-2024, rcp-hnf, rcp-lovenox]
+
+  - id: q-bulle
+    type: qru
+    tracks: [infirmier]
+    stem: "Vous allez injecter toute une seringue préremplie d'énoxaparine. Que faire de la bulle d'air ?"
+    options:
+      - { text: "La chasser avant l'injection" }
+      - { text: "La chasser, puis compléter avec une autre seringue" }
+      - { text: "La laisser", correct: true }
+    explanation: "Chasser la bulle ferait perdre une partie du médicament."
+    sources: [rcp-lovenox]
+
+  - id: q-peridurale
+    type: qru
+    tracks: [maieutique, medecine]
+    stem: "Une patiente à la fonction rénale normale a reçu une dose préventive d'énoxaparine à 6 h. À partir de quelle heure une péridurale est-elle possible, au regard de ce délai ?"
+    options:
+      - { text: "10 h" }
+      - { text: "18 h", correct: true }
+      - { text: "12 h" }
+      - { text: "6 h le lendemain" }
+    explanation: "Il faut au moins 12 heures après une dose préventive, 24 heures après une dose curative."
+    sources: [rcp-lovenox]
+
+  - id: q-protamine-dose
+    type: calcul
+    tracks: [medecine,pharmacie,infirmier]
+    stem: "Un patient fictif reçoit une perfusion d'HNF à 1 200 UI/h depuis deux jours. Pour une neutralisation complète, on compte 1 mg de protamine pour 100 UI reçues dans les 2 dernières heures. Combien de mg ?"
+    answer: "24"
+    explanation: "2 × 1 200 = 2 400 UI, puis 2 400 ÷ 100 = 24 mg. Les heures plus anciennes ne comptent pas : la demi-vie de l'HNF est courte."
+    sources: [sfmu-2024, rcp-hnf]
+
+  - id: q-enox-rein
+    type: qru
+    tracks: [medecine,pharmacie]
+    stem: "Un patient sous énoxaparine à dose curative a une clairance de la créatinine à 25 mL/min. Que prévoit le résumé des caractéristiques du produit ?"
+    options:
+      - { text: "Garder la même dose et contrôler l'INR" }
+      - { text: "Réduire la dose", correct: true }
+      - { text: "Remplacer par le fondaparinux à la même dose" }
+      - { text: "Doubler l'intervalle et augmenter chaque dose" }
+    explanation: "Entre 15 et 30 mL/min, la dose d'énoxaparine est réduite, car elle s'accumule. Le fondaparinux est contre-indiqué au-dessous de 30 mL/min."
+    sources: [rcp-lovenox, sfmu-2024]
+
+  - id: q-hep-dentaire
+    type: qru
+    tracks: [odontologie]
+    stem: "Un patient sous énoxaparine à dose curative doit avoir des avulsions dans trois quadrants. Que faire ?"
+    options:
+      - { text: "Extraire aujourd'hui, sans prévenir personne" }
+      - { text: "Dire au patient de sauter ses injections pendant une semaine" }
+      - { text: "Contacter le prescripteur, qui peut arrêter l'énoxaparine 24 heures avant", correct: true }
+      - { text: "Doser le TCA pour décider" }
+    explanation: "L'acte est à risque élevé : l'arrêt, s'il est décidé, l'est par le prescripteur, 24 heures avant pour une HBPM. Aucun dosage n'est nécessaire avant l'intervention."
+    sources: [sfco-2015]
+
+  - id: q-hep-mollet
+    type: qru
+    tracks: [reeducation]
+    stem: "Au 9e jour d'héparine après une prothèse de genou, un patient a un mollet nouvellement gonflé et douloureux. Quelle est la bonne lecture ?"
+    options:
+      - { text: "L'héparine exclut une phlébite : poursuivre la séance" }
+      - { text: "C'est une suite normale de l'opération" }
+      - { text: "Une phlébite est possible, et même une thrombopénie induite par l'héparine : avis médical en urgence", correct: true }
+      - { text: "C'est un signe de surdosage en héparine" }
+    explanation: "Une thrombose qui apparaît sous héparine fait penser à une TIH, en général entre le 5e et le 21e jour. Il faut arrêter la séance et appeler le médecin."
+    sources: [rcp-hnf, sfar-tih-2003]

@@ -1,0 +1,614 @@
+---
+title: "Les antivitamines K"
+summary: "Pourquoi leur effet met des jours à s'installer, comment l'INR règle la dose, et que faire quand il est trop haut."
+level: cycle-2
+tracks: [all]
+curriculum: ["med-r2c:330", "med-r2c:226", "med-r2c:325", "med-r2c:sdd-248", "pha-internat:16", pha-a-patho, pha-a-etp, pha-a-suivi, ide-b1, ide-prescription, odo-a-risque, kine-ue18, podo-116]
+review:
+  status: drafted
+sources:
+  - id: rcp-coumadine
+    title: "Coumadine (warfarine) : résumé des caractéristiques du produit, version du 1er décembre 2022"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/63245753/extrait"
+    accessed: 2026-12-16
+  - id: rcp-sintrom
+    title: "Sintrom (acénocoumarol) : résumé des caractéristiques du produit, version du 20 juin 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61510352/extrait"
+    accessed: 2026-12-16
+  - id: rcp-previscan
+    title: "Préviscan (fluindione) : résumé des caractéristiques du produit, version du 1er décembre 2022"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68133651/extrait"
+    accessed: 2026-12-16
+  - id: carnet-avk
+    title: "Carnet d'information et de suivi du traitement par antivitamine K, juin 2023"
+    publisher: "ANSM, Fédération française de cardiologie, Cespharm"
+    url: "https://www.cespharm.fr/content/download/45785/file/carnet-avk-carnet-d-information-et-de-suivi-du-traitement.pdf?version=28"
+    accessed: 2026-12-16
+  - id: revue-aarts-2026
+    title: "Aarts A, ten Cate H, ten Cate-Hoek AJ et al. Anticoagulants beyond coagulation: a narrative review of cardiovascular effects. Cardiovasc Res 2026;122:562 (CC BY)"
+    publisher: "Oxford University Press, texte intégral sur PubMed Central (PMC13020544)"
+    url: "https://doi.org/10.1093/cvr/cvag043"
+    accessed: 2026-12-16
+  - id: sfmu-2024
+    title: "Recommandations sur la gestion de l'anticoagulation dans un contexte d'urgence. Ann Fr Med Urgence 2024;14:161-199"
+    publisher: "SFMU, SFAR, GIHP et SFHT"
+    url: "https://www.sfmu.org/upload/consensus/RFE2024_Anticoagulation_contexte_urgence.pdf"
+    accessed: 2026-12-16
+  - id: has-avk-2008
+    title: "Prise en charge des surdosages en antivitamines K, des situations à risque hémorragique et des accidents hémorragiques chez les patients traités par antivitamines K en ville et en milieu hospitalier, avril 2008"
+    publisher: "GEHT et Haute Autorité de santé"
+    url: "https://has-sante.fr/upload/docs/application/pdf/2008-09/surdosage_en_avk_situations_a_risque_et_accidents_hemorragiques_-_recommandations_v2.pdf"
+    accessed: 2026-12-16
+  - id: sfco-2015
+    title: "Gestion péri-opératoire des patients traités par antithrombotiques en chirurgie orale, juillet 2015 (copie ; édition officielle non comparée)"
+    publisher: "Société française de chirurgie orale"
+    url: "https://res-3.cloudinary.com/eugenol/image/upload/recommandations2015_bowhek.pdf"
+    accessed: 2026-12-16
+  - id: ide-arrete-2026
+    title: "Arrêté du 26 juin 2026 fixant la liste des produits de santé et examens complémentaires que les infirmiers diplômés d'État sont autorisés à prescrire ou à renouveler (NOR SFHH2617311A)"
+    publisher: "Journal officiel du 27 juin 2026, copie de la Fédération hospitalière de France"
+    url: "https://www.fhf.fr/sites/default/files/2026-06/Arr%C3%AAt%C3%A9%20du%2026%20juin%202026%20-%20liste%20des%20produits%20de%20sant%C3%A9%20et%20examens%20compl%C3%A9mentaires.pdf"
+    accessed: 2026-12-09
+updated: 2026-12-16
+---
+
+Les **antivitamines K** (AVK) sont des anticoagulants que l'on prend par la bouche. Trois traits
+les résument : leur effet met plusieurs jours à s'installer, la bonne dose diffère beaucoup d'une
+personne à l'autre, et de très nombreux médicaments les dérèglent. Un examen de sang, l'**INR**,
+permet de vivre avec ces trois contraintes.
+
+## Comment agissent les AVK
+
+### Des facteurs incomplets
+
+Le foie fabrique les facteurs de la coagulation. Pour quatre d'entre eux, **II, VII, IX et X**,
+une dernière étape exige la **vitamine K** : une enzyme, une **carboxylase**, transforme certains
+de leurs acides glutamiques en acides gamma-carboxyglutamiques [[1]](#source-rcp-coumadine). Sans ces groupes,
+ils ne peuvent pas se fixer sur les membranes, par exemple celle des plaquettes, où la coagulation
+se déroule [[2]](#source-rcp-sintrom). Le facteur II s'appelle aussi la **prothrombine**. Deux freins naturels de la
+coagulation, les **protéines C et S**, passent par la même étape [[1]](#source-rcp-coumadine).
+
+À chaque utilisation, la vitamine K doit être remise dans sa forme active, dite réduite. Dans les cellules du foie, les
+AVK bloquent l'enzyme de ce recyclage, la **VKORC1** [[5]](#source-revue-aarts-2026) : la vitamine K active
+manque, et le foie ne produit plus assez de formes actives de ces facteurs [[1]](#source-rcp-coumadine).
+
+<Explorer
+  title="Une cellule du foie, avec et sans AVK"
+  task="Regardez les facteurs qui sortent de la cellule."
+  items={[
+    {
+      label: "La production des facteurs",
+      scene: "hem-liver",
+      states: ["Sans AVK", "Avec un AVK"],
+      text: "À gauche, une cellule du foie ; à droite, les facteurs libérés dans le sang. Le petit rond accroché à un facteur est le groupe ajouté grâce à la vitamine K.",
+      off: "Les facteurs sortent complets : ils peuvent participer à la coagulation.",
+      on: "La plupart sortent incomplets, en tirets : ils circulent mais ne peuvent pas agir. Un facteur complet se forme encore, car l'effet est partiel.",
+    },
+  ]}
+/>
+
+### Pourquoi l'effet attend
+
+Un AVK ne touche pas les facteurs **déjà présents** dans le sang. L'effet n'apparaît qu'à mesure
+qu'ils disparaissent, chacun avec sa demi-vie [[1]](#source-rcp-coumadine) :
+
+- 6 heures pour le **facteur VII** et la **protéine C** ;
+- 2 à 3 jours pour les **facteurs X et II**.
+
+<FactorDecline
+  title="Ce qui reste des facteurs quand le foie n'en produit plus d'actifs"
+  task="Avancez jusqu'à 24 heures et comparez le facteur VII aux facteurs X et II. Puis cherchez le moment où les facteurs lents passent sous la moitié."
+/>
+
+Trois conséquences pratiques :
+
+1. **Les AVK ne sont pas un traitement d'urgence.** La baisse de la prothrombine (facteur II)
+   demande 36 à 72 heures, et l'équilibre plusieurs jours [[1]](#source-rcp-coumadine).
+2. **Une thrombose récente exige une héparine en même temps**, à dose inchangée, pendant au moins
+   5 jours et jusqu'à ce que l'INR soit dans la cible 2 jours de suite [[1]](#source-rcp-coumadine). Ce
+   relais n'est en revanche **pas indiqué** quand on commence un AVK pour une fibrillation
+   auriculaire non valvulaire stable, en ville [[1]](#source-rcp-coumadine).
+3. **La protéine C, un frein, disparaît parmi les premiers.** En cas de déficit congénital en
+   protéine C ou S, le début du traitement expose à une **nécrose de la peau**, rare mais grave,
+   souvent après de fortes doses initiales. Dans ce cas, la dose s'augmente peu à peu, sous
+   héparine. Pour tous les patients, la **dose de charge est à éviter** [[1]](#source-rcp-coumadine).
+
+À l'arrêt, l'effet persiste environ **4 jours** avec la warfarine [[1]](#source-rcp-coumadine) : il faut que le
+médicament parte, puis que le foie refasse des facteurs.
+
+<Verif
+  question="Un patient commence un AVK pour une embolie pulmonaire. Au 2e jour, son INR est déjà à 2,1. Peut-on arrêter l'héparine ?"
+  options={["Oui : l'INR est dans la cible", "Oui : l'AVK a atteint son plein effet", "Non : il faut au moins 5 jours d'héparine et un INR dans la cible 2 jours de suite"]}
+  correct={2}
+  explication="Au début, l'INR monte surtout parce que le facteur VII, le plus rapide, a baissé. Les facteurs X et II circulent encore : l'héparine se poursuit au moins 5 jours. Un INR aussi haut, aussi tôt, annonce aussi un surdosage à venir."
+/>
+
+## Trois molécules
+
+| | Warfarine | Acénocoumarol | Fluindione |
+| --- | --- | --- | --- |
+| Spécialité | Coumadine | Sintrom, Mini-Sintrom | Préviscan |
+| Demi-vie | 35 à 45 h [[1]](#source-rcp-coumadine) | 8 à 11 h [[2]](#source-rcp-sintrom) | Environ 31 h [[3]](#source-rcp-previscan) |
+| À retenir | Deux dosages de couleur différente, risque de confusion [[1]](#source-rcp-coumadine) | L'effet cesse plus vite à l'arrêt, en 2 à 4 jours [[2]](#source-rcp-sintrom) | **Ne doit pas servir à commencer un traitement** [[3]](#source-rcp-previscan) |
+
+La fluindione expose à des réactions **immuno-allergiques** (rein, foie, sang, peau), surtout dans
+les 6 premiers mois [[3]](#source-rcp-previscan). Elle ne se prescrit donc plus en début de traitement ; les
+patients qui la prennent depuis longtemps peuvent la poursuivre.
+
+La warfarine est liée à 97 % à l'**albumine** : seule la part libre agit. Des cytochromes P450, surtout le **CYP2C9**, la
+dégradent [[1]](#source-rcp-coumadine). Un médicament qui freine ou accélère ces enzymes change donc l'INR :
+c'est l'objet de la section sur les interactions.
+
+<Explorer
+  title="Le temps de quitter le corps"
+  task="Comparez les trois demi-vies, de la plus courte à la plus longue."
+  variant="scale"
+  items={[
+    { tick: "8-11 h", label: "Acénocoumarol", text: "La concentration baisse vite après l'arrêt." },
+    { tick: "31 h", label: "Fluindione", text: "La concentration baisse de moitié en un peu plus d'un jour." },
+    { tick: "35-45 h", label: "Warfarine", text: "La concentration met près de deux jours à baisser de moitié. L'effet, lui, dépend aussi du temps que met le foie à refaire des facteurs." },
+  ]}
+/>
+
+## L'INR, la boussole du traitement
+
+### Ce que dit le chiffre
+
+L'**INR** (*International Normalized Ratio*) exprime un temps de coagulation, le temps de Quick,
+d'une façon qui réduit les écarts d'un laboratoire à l'autre. **Sans AVK, il est inférieur à
+1,2 ; plus il est haut, plus le sang met de temps à coaguler** [[1]](#source-rcp-coumadine).
+
+La cible dépend de la maladie [[1]](#source-rcp-coumadine) :
+
+- **2,5, entre 2 et 3**, dans la majorité des situations : fibrillation auriculaire, thrombose
+  veineuse profonde, embolie pulmonaire ;
+- **de 2,5 à 4** pour les valves cardiaques mécaniques, selon le type de valve et les facteurs de
+  risque du patient.
+
+Elle ne change pas avec l'âge [[1]](#source-rcp-coumadine).
+
+<Explorer
+  title="Lire un INR quand la cible est de 2,5"
+  task="Parcourez l'échelle."
+  variant="scale"
+  items={[
+    { tick: "< 1,2", label: "Sans traitement", text: "C'est la valeur d'une personne qui ne prend pas d'AVK." },
+    { tick: "1,2 à 2", label: "Trop bas", text: "L'anticoagulation est insuffisante : le risque est la thrombose." },
+    { tick: "2 à 3", label: "Dans la cible", text: "C'est la zone recherchée. Elle réduit le risque de saignement sans le supprimer." },
+    { tick: "3 à 5", label: "Trop haut", text: "L'anticoagulation est excessive. Au-dessus de 4, la plupart des patients n'y gagnent rien." },
+    { tick: "> 5", label: "Dangereux", text: "Le risque de saignement est présent quelle que soit la maladie traitée. La conduite est détaillée plus bas." },
+  ]}
+/>
+
+### Trouver la dose, puis la garder
+
+La dose est strictement **individuelle** : l'âge, le poids, le foie, l'alimentation, les autres
+médicaments et des facteurs génétiques la font varier [[1]](#source-rcp-coumadine). Pour la warfarine, on commence d'habitude par 5 mg par
+jour, et moins en cas de poids inférieur à 50 kg, d'âge élevé ou d'insuffisance hépatique. Le
+sujet âgé s'équilibre en général avec la moitié aux trois quarts de la dose d'un sujet jeune
+[[1]](#source-rcp-coumadine).
+
+Le calendrier des contrôles [[1]](#source-rcp-coumadine) :
+
+| Moment | Contrôle |
+| --- | --- |
+| Avant de commencer | Un INR, pour dépister un trouble de la coagulation |
+| Après la **3e prise** (matin du 4e jour) | Un INR **supérieur à 2** annonce un surdosage, car l'effet va encore augmenter : la dose doit être réduite |
+| 3 à 6 jours plus tard | Deuxième INR |
+| Ensuite | 1 à 2 fois par semaine jusqu'à stabilité |
+| Traitement équilibré | Au moins **une fois par mois** |
+| Après un changement de dose | Au bout de 3 jours, puis jusqu'à stabilité |
+| Après tout changement d'un autre médicament | Au bout de 3 à 4 jours |
+
+L'AVK se prend en une fois, de préférence **le soir**, et l'INR se prélève le matin : si le résultat
+l'exige, la dose peut être modifiée le jour même [[4]](#source-carnet-avk).
+
+**En cas d'oubli**, la dose peut être prise dans les **8 heures**. Au-delà, on la saute, et on ne
+double jamais la suivante [[1]](#source-rcp-coumadine) [[4]](#source-carnet-avk).
+
+<Verif
+  question="Un patient prend sa warfarine à 20 h. Il se rend compte le lendemain à 7 h qu'il l'a oubliée. Que lui dire ?"
+  options={["La prendre tout de suite", "Sauter cette dose, prendre la suivante à 20 h, et noter l'oubli", "Prendre deux doses à 20 h"]}
+  correct={1}
+  explication="Le délai de 8 heures est dépassé depuis 4 h du matin. On ne rattrape pas la dose et on ne double pas. L'oubli se note dans le carnet, car il aide à comprendre l'INR suivant."
+/>
+
+## Ce qui dérègle l'INR
+
+### Les médicaments
+
+Deux mécanismes s'ajoutent :
+
+- **l'INR change**, parce que l'autre médicament freine ou accélère la dégradation de l'AVK, ou
+  change la production des facteurs ;
+- **le risque de saignement augmente sans que l'INR bouge**, parce que l'autre médicament agit sur
+  les plaquettes ou blesse l'estomac.
+
+| Effet | Exemples [[1]](#source-rcp-coumadine) | Conduite |
+| --- | --- | --- |
+| INR qui monte, au point d'interdire l'association | **Miconazole**, y compris en gel buccal | Contre-indiqué |
+| INR qui monte | Amiodarone, fluconazole, fluoroquinolones, macrolides, cyclines, certaines céphalosporines, métronidazole, sulfaméthoxazole, statines, hormones thyroïdiennes, tramadol, **paracétamol à 4 g par jour pendant au moins 4 jours** | Contrôler l'INR plus souvent |
+| INR qui baisse, au point d'interdire l'association | **Millepertuis** | Contre-indiqué |
+| INR qui baisse | Rifampicine, carbamazépine, phénobarbital, azathioprine, bosentan | Contrôler l'INR plus souvent |
+| Saignement, sans passer par l'INR | **Aspirine** anti-inflammatoire (plus de 1 g par prise ou 3 g par jour) ; ou à dose antalgique après un ulcère | Contre-indiquée |
+| Saignement, sans passer par l'INR | Aspirine à dose antalgique, sans ulcère ; ou à faible dose, après un ulcère | Déconseillée |
+| Saignement, sans passer par l'INR | Aspirine à faible dose (75 à 100 mg) pour une maladie des artères | À décider patient par patient, selon le risque de thrombose et de saignement |
+| Saignement, sans passer par l'INR | Autres anti-inflammatoires non stéroïdiens (AINS) | Déconseillés ; la phénylbutazone est contre-indiquée |
+
+Un **inducteur** augmente la quantité d'enzyme : l'AVK est dégradé plus vite et l'INR baisse. Un
+**inhibiteur** freine l'enzyme : l'AVK s'accumule et l'INR monte.
+
+Le millepertuis est un inducteur. Si un patient sous AVK en prend déjà, il doit l'arrêter, mais pas
+d'un coup ni seul : l'INR se contrôle **avant, puis après** l'arrêt [[1]](#source-rcp-coumadine). Quand
+l'inducteur disparaît, l'enzyme ralentit et l'INR peut monter.
+
+<Interaction
+  title="Un inducteur ou un inhibiteur ajouté à un traitement stable"
+  task="Le médicament étudié pourrait être un AVK. Ajoutez l'inducteur : que devient sa concentration pendant le traitement, puis après l'arrêt de l'inducteur ?"
+/>
+
+### L'alimentation et les maladies
+
+La vitamine K des aliments s'oppose à l'effet des AVK. Brocolis, épinards, choux ou salade frisée
+en contiennent beaucoup : ils ne sont **pas interdits**, mais se mangent de façon **régulière et
+sans excès** [[4]](#source-carnet-avk).
+
+Une infection aiguë, un mauvais état nutritionnel ou une insuffisance hépatique dérèglent aussi
+l'équilibre [[1]](#source-rcp-coumadine). Devant un INR anormal, cherchez d'abord ce qui a changé.
+
+<Explorer
+  title="Qu'est-ce qui a fait bouger l'INR ?"
+  task="Pour chaque changement, prévoyez le sens avant de basculer."
+  items={[
+    {
+      label: "Plus de vitamine K",
+      scene: "level-lower",
+      states: ["Alimentation habituelle", "Beaucoup plus de choux et d'épinards"],
+      text: "La barre représente l'INR ; le cadre en tirets rappelle la valeur de départ. Les hauteurs sont arbitraires.",
+      off: "Les apports sont réguliers, l'INR est stable.",
+      on: "L'apport de vitamine K s'oppose à l'AVK : l'INR baisse, et le risque de thrombose augmente.",
+    },
+    {
+      label: "Millepertuis",
+      scene: "level-lower",
+      states: ["AVK seul", "Avec le millepertuis"],
+      text: "Même lecture.",
+      off: "L'INR est stable.",
+      on: "Le millepertuis accélère la dégradation de l'AVK : l'INR baisse, parfois jusqu'à annuler l'effet.",
+    },
+    {
+      label: "Miconazole",
+      scene: "level-higher",
+      states: ["AVK seul", "Avec le gel buccal"],
+      text: "Même lecture.",
+      off: "L'INR est stable.",
+      on: "Même en gel dans la bouche, le miconazole peut provoquer des hémorragies imprévisibles : l'association est contre-indiquée.",
+    },
+    {
+      label: "Paracétamol à dose maximale",
+      scene: "level-higher",
+      states: ["AVK seul", "4 g par jour, 4 jours ou plus"],
+      text: "Même lecture.",
+      off: "L'INR est stable.",
+      on: "L'effet de l'AVK peut augmenter : il faut contrôler l'INR plus souvent.",
+    },
+  ]}
+/>
+
+## Quand l'INR est trop haut
+
+### Sans saignement
+
+Les recommandations de 2024 précisent la conduite selon l'INR mesuré et la cible du patient
+[[6]](#source-sfmu-2024). Une valeur de 6 ou de 10 se lit dans la ligne du dessous.
+
+| INR mesuré | Cible de 2,5 | Cible de 3 ou plus |
+| --- | --- | --- |
+| 4 à 6 | Sauter **une prise** ; contrôle à 48-72 h | Ne pas sauter de prise ; adapter la dose ; contrôle à 48-72 h |
+| 6 à 10 | Sauter une prise + **2 mg** de vitamine K par la bouche ; contrôle toutes les 24 à 48 h | Sauter une prise ; contrôle toutes les 24 h |
+| Plus de 10 | **Arrêter** l'AVK + **5 mg** de vitamine K par la bouche ; contrôle toutes les 24 h | Arrêter l'AVK + 2 mg de vitamine K par la bouche ; contrôle toutes les 24 h |
+
+Au-dessous de 4, avec une cible de 2,5, on ne saute pas de prise et on ne donne pas de vitamine K
+[[1]](#source-rcp-coumadine). Dans tous les cas, on adapte la dose, on surveille le patient et on cherche la
+**cause**.
+
+Vous rencontrerez un autre tableau, celui de la Haute Autorité de santé de 2008, que le RCP de la
+warfarine reprend [[7]](#source-has-avk-2008) [[1]](#source-rcp-coumadine). Il diffère sur trois points :
+
+- INR de 6 à 10, cible 2,5 : il **arrête** le traitement et donne 1 à 2 mg de vitamine K ;
+- l'INR se contrôle dès **le lendemain** dans tous les cas ;
+- cible de 3 ou plus : un **avis spécialisé** est demandé à partir de 6, et sans délai au-dessus
+  de 10, car corriger trop vite expose une valve mécanique à la thrombose.
+
+Le principe est le même partout : plus l'INR est haut, plus on agit, et la vitamine K se donne à
+**petite dose**, par la bouche. En cas de **cholestase**, elle est mal absorbée : il faut la voie
+veineuse [[6]](#source-sfmu-2024).
+
+Pourquoi si peu de vitamine K ? Une forte dose peut rendre le patient **résistant** à l'AVK
+pendant un temps : il faut alors passer par une héparine [[1]](#source-rcp-coumadine).
+
+### Avec un saignement non grave
+
+Par exemple un saignement de nez qui s'arrête en comprimant. Quatre gestes
+[[6]](#source-sfmu-2024) [[7]](#source-has-avk-2008) :
+
+1. traiter le saignement par les moyens habituels ;
+2. mesurer l'INR en urgence ;
+3. s'il est trop haut, le corriger comme sans saignement, par la **vitamine K seule** ;
+4. chercher la cause, et réévaluer. Un saignement qui ne s'arrête pas devient un saignement grave.
+
+### Avec un saignement grave
+
+Un saignement est grave, notamment, s'il ne cède pas aux moyens habituels, s'il provoque un état
+de choc, s'il exige une transfusion ou un geste urgent, ou s'il touche un organe où il menace la
+vie ou une fonction, comme le cerveau [[7]](#source-has-avk-2008).
+
+On arrête l'AVK et on associe deux produits qui se complètent [[6]](#source-sfmu-2024) :
+
+- le **concentré de complexe prothrombinique** (CCP), un médicament tiré du plasma qui apporte les
+  facteurs manquants : son effet est rapide, mais ne dure que quelques heures ;
+- la **vitamine K**, 10 mg, qui permet au foie d'en refabriquer : son effet est plus lent, mais il
+  dure.
+
+La dose de CCP dépend de l'INR, ou vaut 25 UI/kg si l'INR n'est pas disponible rapidement : 1 750 UI
+pour un patient fictif de 70 kg. Le but
+est un INR inférieur à 1,5, et à 1,2 pour une hémorragie dans le crâne. L'INR se contrôle
+dans les 30 minutes, puis à 6-8 heures et à 24 heures [[6]](#source-sfmu-2024). Si l'hémorragie est dans le
+crâne ou s'il y a un choc, on n'attend pas le résultat pour traiter [[6]](#source-sfmu-2024).
+
+Après un **traumatisme crânien** sous AVK, la Haute Autorité de santé recommande une
+hospitalisation d'au moins 24 heures et un scanner cérébral : tout de suite en cas de signe
+neurologique, dans les 4 à 6 heures sinon [[7]](#source-has-avk-2008).
+
+<Explorer
+  title="Deux antidotes, deux vitesses"
+  task="Comparez ce que chacun change."
+  items={[
+    { label: "CCP", text: "Il apporte des facteurs déjà complets, par la veine. L'INR se contrôle 30 minutes après : l'effet est attendu tout de suite. Les facteurs apportés disparaissent ensuite avec leur demi-vie." },
+    {
+      label: "Vitamine K",
+      scene: "hem-liver",
+      states: ["Après la vitamine K", "Sous AVK, avant"],
+      text: "Une cellule du foie et les facteurs qu'elle libère.",
+      off: "La vitamine K est de nouveau disponible : le foie refait des facteurs complets. Cela prend des heures, mais l'effet dure.",
+      on: "Sous AVK, la plupart des facteurs sortent incomplets.",
+    },
+  ]}
+/>
+
+<Verif
+  question="Un patient sous AVK, cible 2,5, a un INR à 7 sans aucun saignement. Que prévoient les recommandations de 2024 ?"
+  options={["Injecter un concentré de complexe prothrombinique", "Donner 10 mg de vitamine K", "Sauter une prise et donner 2 mg de vitamine K par la bouche"]}
+  correct={2}
+  explication="Entre 6 et 10, on saute une prise et on donne 2 mg de vitamine K par la bouche. Le CCP et les 10 mg de vitamine K concernent les hémorragies graves."
+/>
+
+## Grossesse, allaitement, et autres limites
+
+Les AVK traversent le placenta. Ils exposent à des **malformations** dans environ 4 à 7 % des
+grossesses exposées, le plus souvent entre 6 et 9 semaines d'aménorrhée (SA) : nez
+peu développé, anomalies des os. Après 9 SA, des atteintes du cerveau surviennent dans 1 à 2 % des
+expositions. À partir de 36 SA, un traitement poursuivi est remplacé par l'héparine. Ils sont **contre-indiqués pendant la grossesse**, sauf chez
+certaines femmes porteuses d'une valve mécanique à haut risque de thrombose
+[[1]](#source-rcp-coumadine).
+
+La contraception doit continuer après l'arrêt, le temps que le médicament soit éliminé
+[[4]](#source-carnet-avk) :
+
+| Médicament arrêté | Durée de la contraception après l'arrêt |
+| --- | --- |
+| Acénocoumarol | 3 jours |
+| Fluindione | 7 jours |
+| Warfarine | 10 jours |
+
+L'**allaitement** est possible avec la warfarine et l'acénocoumarol, mais contre-indiqué avec la
+fluindione [[4]](#source-carnet-avk).
+
+### Avant une opération
+
+Certains actes qui saignent peu se font **sans arrêter** l'AVK, avec un INR entre 2 et 3. Sinon, la
+warfarine s'arrête **4 à 5 jours** avant, et l'on opère quand l'INR est inférieur à 1,5. Si le risque
+de thrombose est élevé, comme avec une valve mécanique, une héparine à dose curative prend le relais
+avant et après [[1]](#source-rcp-coumadine).
+
+### Autres limites
+
+Les AVK sont contre-indiqués en cas d'insuffisance hépatique sévère, et la warfarine est en général
+déconseillée au-dessous de 20 mL/min de clairance de la créatinine. Les
+injections **intramusculaires** sont à éviter, car elles provoquent des hématomes
+[[1]](#source-rcp-coumadine).
+
+<Explorer
+  title="L'exposition du fœtus à un AVK"
+  task="Parcourez la grossesse."
+  variant="scale"
+  items={[
+    { tick: "6-9 SA", label: "De 6 à 9 semaines d'aménorrhée", text: "C'est la période où l'exposition provoque le plus souvent le syndrome malformatif : nez et os en particulier." },
+    { tick: "> 9 SA", label: "Après 9 semaines", text: "Des atteintes du cerveau et des yeux surviennent dans 1 à 2 % des expositions." },
+    { tick: "36 SA", label: "À partir de 36 semaines", text: "Si l'AVK a été poursuivi pour une valve mécanique, le passage à l'héparine s'impose." },
+  ]}
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine" titre="Médecine · prescrire et réagir">
+
+Avant de prescrire, évaluez les **fonctions cognitives** et l'entourage du patient : le traitement
+demande une prise régulière, des prises de sang et de la vigilance [[1]](#source-rcp-coumadine). Le risque de
+saignement est le plus fort pendant les **premiers mois** [[1]](#source-rcp-coumadine).
+
+**Cas.** Une femme fictive de 78 ans, sous warfarine pour une fibrillation auriculaire, reçoit un
+antibiotique de la famille des fluoroquinolones. Son INR, stable à 2,6, passe à 6,8 cinq jours
+plus tard ; elle ne saigne pas.
+
+1. Causes possibles : l'antibiotique et l'infection elle-même, difficiles à séparer
+   [[1]](#source-rcp-coumadine).
+2. Conduite : sauter une prise et donner 2 mg de vitamine K par la bouche, puis contrôler l'INR
+   toutes les 24 à 48 heures [[6]](#source-sfmu-2024).
+3. Lieu : le domicile est possible si elle comprend la consigne ou n'est pas seule, si le contrôle
+   peut être fait, et sans risque hémorragique majoré, comme une hémorragie récente
+   [[6]](#source-sfmu-2024).
+4. Ce qui aurait évité l'accident : un INR 3 à 4 jours après le début de l'antibiotique
+   [[1]](#source-rcp-coumadine).
+
+Le concentré de complexe prothrombinique n'a pas sa place ici : les
+experts le déconseillent en l'absence de symptôme [[6]](#source-sfmu-2024).
+
+<Explorer
+  title="Le domicile ou l'hôpital ?"
+  task="Passez d'une condition à l'autre."
+  items={[
+    { label: "Comprendre", text: "La patiente comprend la consigne, ou un proche est présent à domicile." },
+    { label: "Chercher la cause", text: "L'interaction, une erreur de prise ou une insuffisance rénale doivent être recherchées." },
+    { label: "Contrôler", text: "L'INR et le suivi clinique doivent pouvoir être faits en ville." },
+    { label: "Écarter un risque majoré", text: "Plaquettes sous 50 G/L, autre antithrombotique (sauf aspirine seule), hémorragie ou accident vasculaire cérébral de moins d'un mois, lésion prête à saigner." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="pharmacie" titre="Pharmacie · dispenser et suivre">
+
+À chaque délivrance :
+
+- vérifiez la **date et la valeur du dernier INR** ; un traitement équilibré demande un INR au moins
+  une fois par mois [[1]](#source-rcp-coumadine) ;
+- relisez l'ordonnance et les achats sans ordonnance : aspirine, ibuprofène, **miconazole** en gel,
+  **millepertuis**. Pour une douleur, le paracétamol est préféré ; à 4 g par jour pendant 4 jours ou
+  plus, l'INR doit être surveillé. Le **tramadol** peut aussi le faire monter [[1]](#source-rcp-coumadine) ;
+- rappelez la prise du soir, la règle des 8 heures et l'absence de dose double ;
+- remettez le **carnet de suivi**, et montrez où noter l'INR et les oublis [[4]](#source-carnet-avk) ;
+- avec la Coumadine, montrez le comprimé : ses deux dosages se distinguent par la couleur, et
+  peuvent être confondus [[1]](#source-rcp-coumadine).
+
+Une nouvelle prescription de **fluindione** chez un patient qui n'en prenait pas doit conduire à
+appeler le prescripteur : le résumé des caractéristiques du produit l'exclut en début de
+traitement [[3]](#source-rcp-previscan).
+
+<Explorer
+  title="Au comptoir : quatre demandes d'un patient sous AVK"
+  task="Que répondre ?"
+  items={[
+    { label: "Un gel pour une mycose de la bouche", text: "Pas de miconazole : même en gel buccal, l'association est contre-indiquée. Orienter vers le prescripteur." },
+    { label: "Une tisane de millepertuis", text: "Contre-indiqué : l'effet de l'AVK peut disparaître. S'il en prend déjà, ne pas l'arrêter sans contrôle de l'INR avant et après." },
+    { label: "De l'ibuprofène pour le dos", text: "Déconseillé : il agresse l'estomac et augmente le risque de saignement. Proposer du paracétamol à dose adaptée." },
+    { label: "Un oubli d'hier soir", text: "Au-delà de 8 heures, sauter la dose, ne pas doubler, et noter l'oubli dans le carnet." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Sciences infirmières · l'INR au quotidien">
+
+- L'arrêté du 26 juin 2026 autorise l'infirmier à **renouveler une fois** le dosage de l'INR chez
+  un patient sous AVK. Si l'INR est déséquilibré, il peut le renouveler pendant quelques jours
+  [[9]](#source-ide-arrete-2026).
+- Prélevez le **matin** : il n'est pas nécessaire d'être à jeun. Le résultat se récupère le jour
+  même, se note dans le carnet et se transmet au médecin [[4]](#source-carnet-avk).
+- Transmettez avec le chiffre : la cible, la dose prise, les oublis, tout nouveau médicament et tout
+  saignement. C'est le médecin qui change la dose.
+- Après un **choc à la tête**, même sans signe, le patient doit être adressé à l'hôpital
+  [[7]](#source-has-avk-2008).
+- N'injectez pas dans le **muscle** : un hématome est à craindre [[1]](#source-rcp-coumadine).
+- Apprenez au patient les **7 règles d'or** du carnet : respecter la dose et l'heure, faire les INR,
+  signaler le traitement, réagir au saignement, tenir le carnet, manger de façon équilibrée, et
+  demander un avis avant tout nouveau médicament ou geste [[4]](#source-carnet-avk).
+
+<Explorer
+  title="Un INR arrive à 16 h"
+  task="Dans quel ordre agir ?"
+  items={[
+    { label: "Comparer", text: "L'INR se lit avec la cible du patient : 3,2 est trop haut pour une cible de 2 à 3, et normal pour certaines valves mécaniques." },
+    { label: "Chercher", text: "Saigne-t-il ? A-t-il oublié une dose, pris un nouveau médicament, été malade ?" },
+    { label: "Transmettre", text: "Le médecin doit être prévenu si l'INR sort de la cible, avant la prise du soir si possible." },
+    { label: "Noter", text: "Le résultat, la dose et l'incident vont dans le carnet." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · avant, pendant et après la grossesse">
+
+- Demandez à toute femme en âge de procréer sous AVK si elle a une **contraception efficace**, et si
+  elle pense à une grossesse : le traitement doit être changé **avant** la conception
+  [[1]](#source-rcp-coumadine) [[4]](#source-carnet-avk).
+- Une grossesse découverte sous AVK est une urgence de consultation, mais la patiente **n'arrête pas
+  seule** son traitement [[4]](#source-carnet-avk). Un diagnostic prénatal spécialisé est organisé
+  [[1]](#source-rcp-coumadine).
+- Si l'AVK est poursuivi pour une valve mécanique, le passage à l'**héparine** s'impose à partir de
+  36 semaines d'aménorrhée [[1]](#source-rcp-coumadine).
+- Enfant allaité : sous warfarine ou acénocoumarol, l'allaitement est possible. S'il est exclusif, un
+  apport de **vitamine K1** aux doses usuelles est recommandé [[1]](#source-rcp-coumadine) [[2]](#source-rcp-sintrom).
+
+<Explorer
+  title="Contraception et allaitement selon l'AVK"
+  task="Comparez les trois molécules."
+  items={[
+    { label: "Acénocoumarol", text: "Contraception jusqu'à 3 jours après l'arrêt. Allaitement possible." },
+    { label: "Fluindione", text: "Contraception jusqu'à 7 jours après l'arrêt. Allaitement contre-indiqué." },
+    { label: "Warfarine", text: "Contraception jusqu'à 10 jours après l'arrêt. Allaitement possible." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · extraire sous AVK">
+
+D'après les recommandations de chirurgie orale de 2015 [[8]](#source-sfco-2015) :
+
+1. **Acte à faible risque**, comme une avulsion simple ou plusieurs dans un même quadrant : l'AVK est
+   **poursuivi**. L'INR se contrôle dans les 24 heures qui précèdent, ou 72 heures au plus. Il doit
+   être **stable et inférieur à 4** ; sinon, l'acte est reporté et le prescripteur prévenu. Le RCP de
+   la warfarine est plus strict : il parle d'un INR entre 2 et 3 [[1]](#source-rcp-coumadine).
+2. **Acte à risque élevé**, comme des avulsions dans plusieurs quadrants ou une dent incluse : l'avis
+   du médecin prescripteur est indispensable.
+3. **Hémostase locale** dans tous les cas ; l'acide tranexamique fait partie des moyens locaux.
+4. **Anesthésie** : le bloc du nerf alvéolaire inférieur est déconseillé, et le bloc des deux côtés
+   contre-indiqué.
+5. **Douleur** : paracétamol. Ces recommandations contre-indiquent l'aspirine et tous les AINS ; le RCP
+   de la warfarine emploie « déconseillé » pour la plupart des AINS. En pratique, on n'en donne pas.
+6. **Antibiotique** : des hausses de l'INR ont été décrites avec l'amoxicilline, la clindamycine,
+   le métronidazole et les macrolides, sauf la spiramycine. Un INR est recommandé dans les jours qui suivent. Une dose unique
+   préventive n'est pas concernée.
+
+Et jamais de **miconazole** en gel buccal : l'association est contre-indiquée [[1]](#source-rcp-coumadine).
+
+<Explorer
+  title="Le patient s'assoit, que vérifier ?"
+  task="Suivez les vérifications dans l'ordre."
+  items={[
+    { label: "L'INR", text: "Il date de 24 heures, 72 heures au plus ; il est stable et inférieur à 4 : l'acte à faible risque est possible. À 4 ou plus, on reporte et on prévient le prescripteur." },
+    { label: "L'acte", text: "Faible risque : l'AVK continue. Risque élevé : l'avis du prescripteur est indispensable." },
+    { label: "L'hémostase", text: "Les moyens locaux sont prêts avant de commencer." },
+    { label: "L'ordonnance", text: "Paracétamol pour la douleur. Si un antibiotique est prescrit, un contrôle de l'INR dans les jours suivants." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Rééducation · le patient sous AVK">
+
+- Demandez le **carnet de suivi** : il donne le dernier INR et la cible [[4]](#source-carnet-avk). Un INR au-dessus
+  de la cible expose au saignement.
+- **Kinésithérapie** : une chute expose à une hémorragie. Après un choc à la tête, même sans signe, le
+  patient doit être adressé à l'hôpital : un scanner est recommandé [[7]](#source-has-avk-2008).
+- **Pédicurie** : le carnet demande au patient l'avis de son médecin avant les soins
+  [[4]](#source-carnet-avk). En cas de mycose, pas de conseil de **miconazole** sans avis : sous forme
+  avalée ou en gel buccal, l'association est contre-indiquée [[1]](#source-rcp-coumadine). L'éconazole, quelle
+  que soit la voie, peut faire monter l'INR [[1]](#source-rcp-coumadine).
+- Ne conseillez ni aspirine ni AINS pour une douleur [[4]](#source-carnet-avk).
+
+<Explorer
+  title="Que faire devant ces situations ?"
+  task="Décidez avant de lire."
+  items={[
+    { label: "Il est tombé sur la tête hier", text: "Il doit être adressé à l'hôpital, même sans symptôme : surveillance d'au moins 24 heures et scanner sont recommandés." },
+    { label: "Son dernier INR date de trois mois", text: "Le contrôle se fait au moins une fois par mois : il doit joindre son médecin." },
+    { label: "Il a un hématome après un faux mouvement", text: "C'est un saignement : il doit voir rapidement un médecin, et un INR sera fait. S'il est profond, dans un muscle, tendu et très douloureux, c'est une hémorragie grave : appelez les urgences." },
+  ]}
+/>
+
+</Bloc>
