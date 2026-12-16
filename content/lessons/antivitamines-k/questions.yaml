@@ -1,0 +1,165 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-facteurs
+    type: qrm
+    tracks: [all]
+    stem: "Quelles protéines dépendent de la vitamine K ?"
+    options:
+      - { text: "L'antithrombine" }
+      - { text: "Le facteur II", correct: true }
+      - { text: "Le facteur VII", correct: true }
+      - { text: "La protéine C", correct: true }
+    explanation: "Les facteurs II, VII, IX et X et les protéines C et S dépendent de la vitamine K. L'antithrombine est le levier des héparines."
+    sources: [rcp-coumadine]
+
+  - id: q-premier
+    type: qroc
+    tracks: [all]
+    stem: "Parmi les facteurs II, VII, IX et X, lequel baisse le premier sous AVK ?"
+    answer: "Le facteur VII"
+    explanation: "Sa demi-vie est de 6 heures, contre 2 à 3 jours pour les facteurs X et II."
+    sources: [rcp-coumadine]
+
+  - id: q-urgence
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi un AVK seul ne suffit-il pas pour traiter une embolie pulmonaire le premier jour ?"
+    options:
+      - { text: "Il n'est pas absorbé par l'intestin" }
+      - { text: "Les facteurs déjà présents circulent encore", correct: true }
+      - { text: "Il dissout le caillot trop lentement" }
+      - { text: "Il n'agit qu'en présence d'héparine" }
+    explanation: "L'AVK bloque la fabrication de nouveaux facteurs actifs. Les anciens disparaissent en plusieurs jours : une héparine couvre cette période."
+    sources: [rcp-coumadine]
+
+  - id: q-inr-bas
+    type: qru
+    tracks: [all]
+    stem: "Un patient a une cible d'INR de 2 à 3. Son INR est à 1,4. Quel est le risque principal ?"
+    options:
+      - { text: "L'hémorragie" }
+      - { text: "La nécrose de la peau" }
+      - { text: "La thrombose", correct: true }
+      - { text: "Aucun" }
+    explanation: "Au-dessous de 2, l'anticoagulation est insuffisante."
+    sources: [rcp-coumadine]
+
+  - id: q-troisieme-prise
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Après la 3e prise de warfarine, l'INR est déjà à 2,4. Que cela annonce-t-il ?"
+    options:
+      - { text: "Un surdosage à l'équilibre : il faut réduire la dose", correct: true }
+      - { text: "Un équilibre atteint : il faut garder la dose" }
+      - { text: "Une résistance à la warfarine" }
+      - { text: "Une erreur de laboratoire" }
+    explanation: "Un INR supérieur à 2 dès ce premier contrôle annonce un surdosage, car l'effet va encore augmenter."
+    sources: [rcp-coumadine]
+
+  - id: q-oubli
+    type: qru
+    tracks: [all]
+    stem: "Un patient prend son AVK à 19 h. À 23 h, il s'aperçoit de son oubli. Que faire ?"
+    options:
+      - { text: "Sauter la dose" }
+      - { text: "Prendre une double dose demain" }
+      - { text: "Prendre la moitié de la dose" }
+      - { text: "Le prendre tout de suite", correct: true }
+    explanation: "Il n'est en retard que de 4 heures : la dose peut être prise dans les 8 heures. L'oubli se note dans le carnet."
+    sources: [rcp-coumadine, carnet-avk]
+
+  - id: q-interactions
+    type: qrm
+    tracks: [all]
+    stem: "Quels produits peuvent faire monter l'INR d'un patient sous AVK ?"
+    options:
+      - { text: "Le miconazole en gel buccal", correct: true }
+      - { text: "L'amiodarone", correct: true }
+      - { text: "Le millepertuis" }
+      - { text: "Le paracétamol à 4 g par jour pendant 5 jours", correct: true }
+    explanation: "Le millepertuis fait l'inverse : il accélère la dégradation de l'AVK et fait baisser l'INR."
+    sources: [rcp-coumadine]
+
+  - id: q-surdosage
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Cible 2,5 ; INR à 5 ; aucun saignement. Que prévoient les recommandations de 2024 ?"
+    options:
+      - { text: "Donner 10 mg de vitamine K" }
+      - { text: "Injecter un concentré de complexe prothrombinique" }
+      - { text: "Sauter une prise et contrôler l'INR à 48-72 heures", correct: true }
+      - { text: "Ne rien changer" }
+    explanation: "Entre 4 et 6, on saute une prise, sans vitamine K, et on adapte la dose. On cherche la cause."
+    sources: [sfmu-2024]
+
+  - id: q-hemorragie
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient sous warfarine a une hémorragie dans le crâne. Que fait-on ?"
+    options:
+      - { text: "Arrêter la warfarine", correct: true }
+      - { text: "Attendre le résultat de l'INR pour traiter" }
+      - { text: "Donner un concentré de complexe prothrombinique", correct: true }
+      - { text: "Donner 10 mg de vitamine K", correct: true }
+    explanation: "Les deux traitements se complètent. Dans une hémorragie intracrânienne, on n'attend pas l'INR ; il est contrôlé dans les 30 minutes qui suivent."
+    sources: [sfmu-2024]
+
+  - id: q-allaitement
+    type: qru
+    tracks: [maieutique, pharmacie]
+    stem: "Avec quel AVK l'allaitement est-il contre-indiqué ?"
+    options:
+      - { text: "La warfarine" }
+      - { text: "L'acénocoumarol" }
+      - { text: "La fluindione", correct: true }
+    explanation: "L'allaitement est possible avec la warfarine et l'acénocoumarol, mais pas avec la fluindione."
+    sources: [carnet-avk]
+
+  - id: q-dentaire
+    type: qru
+    tracks: [odontologie]
+    stem: "Un patient sous AVK, à l'INR habituellement stable, vient pour une avulsion simple. Son INR d'hier est à 2,7. Que faire ?"
+    options:
+      - { text: "Extraire sans arrêter l'AVK, avec une hémostase locale", correct: true }
+      - { text: "Arrêter l'AVK deux jours, puis extraire" }
+      - { text: "Donner de la vitamine K avant l'extraction" }
+      - { text: "Remplacer l'AVK par une héparine pendant 5 jours" }
+    explanation: "L'INR date de moins de 24 heures et il est inférieur à 4 : les recommandations de 2015 demandent de poursuivre le traitement."
+    sources: [sfco-2015]
+
+  - id: q-dentaire-haut
+    type: qru
+    tracks: [odontologie]
+    stem: "Un patient sous AVK vient pour une avulsion simple. Son INR du matin est à 4,6, et il ne saigne pas. Que faire ?"
+    options:
+      - { text: "Extraire, avec une hémostase locale renforcée" }
+      - { text: "Lui dire d'arrêter l'AVK et de revenir dans une semaine" }
+      - { text: "Reporter l'acte et prévenir le prescripteur", correct: true }
+      - { text: "Lui donner de la vitamine K au cabinet" }
+    explanation: "L'acte demande un INR stable et inférieur à 4. Au-delà, on reporte et on informe le prescripteur, qui corrige le surdosage."
+    sources: [sfco-2015]
+
+  - id: q-avk-hematome
+    type: qru
+    tracks: [reeducation]
+    stem: "Un patient sous AVK a une cuisse très douloureuse et tendue depuis un faux mouvement, avec un gonflement qui augmente. Que faire ?"
+    options:
+      - { text: "Appliquer du froid et revoir le patient demain" }
+      - { text: "Contrôler l'INR la semaine suivante" }
+      - { text: "Appeler les urgences : un hématome musculaire profond est une hémorragie grave", correct: true }
+      - { text: "Masser pour disperser l'hématome" }
+    explanation: "L'hématome musculaire profond et le syndrome de loge figurent parmi les hémorragies graves sous AVK."
+    sources: [has-avk-2008]
+
+  - id: q-epistaxis
+    type: qru
+    tracks: [medecine,pharmacie,infirmier]
+    stem: "Un patient sous AVK, cible 2,5, saigne du nez ; le saignement cesse après compression. Son INR est à 7. Quel traitement du surdosage ?"
+    options:
+      - { text: "Un concentré de complexe prothrombinique" }
+      - { text: "La vitamine K seule, à petite dose, par la bouche", correct: true }
+      - { text: "Aucun, puisque le saignement a cessé" }
+      - { text: "Une transfusion" }
+    explanation: "Le saignement n'est pas grave : on corrige le surdosage par la vitamine K, sans concentré de complexe prothrombinique, et on cherche la cause."
+    sources: [sfmu-2024, has-avk-2008]

@@ -1,0 +1,141 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-fibrine
+    type: qru
+    tracks: [all]
+    stem: "Quel facteur transforme le fibrinogène en fibrine ?"
+    options:
+      - { text: "Le facteur Xa" }
+      - { text: "La thrombine (facteur IIa)", correct: true }
+      - { text: "L'antithrombine" }
+      - { text: "La plasmine" }
+    explanation: "La thrombine produit la fibrine. Le facteur Xa permet la formation de la thrombine, l'antithrombine freine les deux, et la plasmine dissout la fibrine."
+    sources: [ema-pradaxa, ema-xarelto, rcp-heparine]
+
+  - id: q-signaux
+    type: qrm
+    tracks: [all]
+    stem: "Parmi ces éléments, lesquels activent les plaquettes ?"
+    options:
+      - { text: "Le collagène mis à nu", correct: true }
+      - { text: "L'ADP", correct: true }
+      - { text: "L'antithrombine" }
+      - { text: "Le thromboxane A2", correct: true }
+    explanation: "Le collagène, l'ADP, le thromboxane A2 et la thrombine activent les plaquettes. L'antithrombine est un frein de la coagulation."
+    sources: [revue-plaquettes, rcp-heparine]
+
+  - id: q-familles
+    type: qru
+    tracks: [all]
+    stem: "Un caillot bouche déjà une artère du cerveau. Quelle famille a pour action de le dissoudre ?"
+    options:
+      - { text: "Les thrombolytiques", correct: true }
+      - { text: "Les antiagrégants plaquettaires" }
+      - { text: "Les héparines" }
+      - { text: "Les antivitamines K" }
+    explanation: "Les thrombolytiques, comme l'altéplase, font naître la plasmine, qui dissout la fibrine. Les autres familles empêchent un caillot de se former ou de grandir."
+    sources: [rcp-actilyse]
+
+  - id: q-aspirine-arret
+    type: qru
+    tracks: [all]
+    stem: "Un patient arrête l'aspirine à faible dose. Quand ses plaquettes retrouvent-elles leur fonction ?"
+    options:
+      - { text: "Dès que l'aspirine a quitté le sang" }
+      - { text: "Dans les six heures" }
+      - { text: "Après une prise de vitamine K" }
+      - { text: "Peu à peu, à mesure que des plaquettes neuves remplacent les anciennes", correct: true }
+    explanation: "L'aspirine bloque durablement la cyclo-oxygénase de chaque plaquette rencontrée. Seules les plaquettes neuves ont une enzyme active."
+    sources: [rcp-kardegic]
+
+  - id: q-p2y12
+    type: qroc
+    tracks: [all]
+    stem: "Quel récepteur de la plaquette le métabolite actif du clopidogrel bloque-t-il ?"
+    answer: "P2Y12"
+    explanation: "Il occupe ce récepteur de façon irréversible : l'ADP ne s'y fixe plus."
+    sources: [ema-plavix]
+
+  - id: q-associer
+    type: qrm
+    tracks: [all]
+    stem: "Quels anticoagulants agissent sans passer par l'antithrombine ?"
+    options:
+      - { text: "L'apixaban", correct: true }
+      - { text: "Le dabigatran", correct: true }
+      - { text: "L'héparine non fractionnée" }
+      - { text: "La warfarine", correct: true }
+    explanation: "L'apixaban se fixe sur le facteur Xa, le dabigatran sur la thrombine, et la warfarine agit dans le foie. L'héparine a besoin de l'antithrombine."
+    sources: [ema-xarelto, ema-pradaxa, rcp-coumadine, rcp-heparine]
+
+  - id: q-saignement
+    type: qrm
+    tracks: [all]
+    stem: "Quels signes doivent faire évoquer un saignement interne chez un patient sous anticoagulant ?"
+    options:
+      - { text: "Une toux sèche isolée" }
+      - { text: "Une pâleur inhabituelle", correct: true }
+      - { text: "Un essoufflement anormal", correct: true }
+      - { text: "Un mal de tête qui résiste au traitement", correct: true }
+    explanation: "Le carnet des patients cite la fatigue, l'essoufflement, la pâleur, le mal de tête qui résiste au traitement et le malaise inexpliqué."
+    sources: [carnet-avk]
+
+  - id: q-valve
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Quel anticoagulant oral est contre-indiqué chez un porteur de prothèse valvulaire mécanique qui a besoin d'une anticoagulation ?"
+    options:
+      - { text: "La warfarine" }
+      - { text: "Le dabigatran", correct: true }
+      - { text: "L'acénocoumarol" }
+      - { text: "Aucun" }
+    explanation: "Le dabigatran est contre-indiqué. Les antivitamines K, warfarine et acénocoumarol, sont le traitement de cette situation."
+    sources: [ema-pradaxa, rcp-coumadine]
+
+  - id: q-relais
+    type: qru
+    tracks: [infirmier]
+    stem: "Un patient opéré reçoit une héparine en relais. Le chirurgien lui dit de reprendre son anticoagulant oral ce soir. Quel est le premier réflexe ?"
+    options:
+      - { text: "Donner les deux pour mieux protéger le patient" }
+      - { text: "Arrêter les deux jusqu'au lendemain" }
+      - { text: "Vérifier si l'héparine doit être arrêtée, et demander une consigne écrite", correct: true }
+      - { text: "Donner la moitié de chaque dose" }
+    explanation: "Deux anticoagulants ensemble exposent à l'hémorragie. Dans un cas analysé par la Haute Autorité de santé, un patient a été réhospitalisé pour un hématome après une telle association."
+    sources: [has-eias-2026]
+
+  - id: q-aspirine-grossesse
+    type: qru
+    tracks: [maieutique]
+    stem: "Une femme enceinte de 30 semaines d'aménorrhée demande si elle peut prendre 500 mg d'aspirine pour un mal de tête. Que répondre ?"
+    options:
+      - { text: "Oui, une prise unique est sans risque" }
+      - { text: "Oui, si elle a déjà pris de l'aspirine à faible dose" }
+      - { text: "Non : à cette dose, l'aspirine est contre-indiquée à ce terme", correct: true }
+      - { text: "Non : l'aspirine est interdite à toute dose pendant toute la grossesse" }
+    explanation: "Au-dessus de 100 mg par jour, l'aspirine est contre-indiquée à partir de 24 semaines d'aménorrhée, même en une prise. À faible dose, un usage obstétrical restreint et surveillé existe."
+    sources: [rcp-kardegic]
+
+  - id: q-dentaire-aap
+    type: qru
+    tracks: [odontologie]
+    stem: "Un patient prend de l'aspirine à faible dose, seule. Il faut extraire une dent incluse, un acte à risque hémorragique élevé. Que prévoient les recommandations de 2015 ?"
+    options:
+      - { text: "Arrêter l'aspirine 10 jours avant" }
+      - { text: "Poursuivre l'aspirine et assurer l'hémostase locale", correct: true }
+      - { text: "Remplacer l'aspirine par une héparine" }
+      - { text: "Demander un bilan des plaquettes pour prédire le saignement" }
+    explanation: "Un antiagrégant seul est poursuivi quel que soit le risque hémorragique. Aucun examen ne prédit le saignement lié à un antiagrégant."
+    sources: [sfco-2015]
+
+  - id: q-signe-seance
+    type: qru
+    tracks: [reeducation]
+    stem: "En séance, un patient sous anticoagulant est pâle, essoufflé et se dit très fatigué depuis deux jours. Que faire ?"
+    options:
+      - { text: "Alléger la séance et en reparler la semaine suivante" }
+      - { text: "Lui dire d'arrêter son anticoagulant" }
+      - { text: "Penser à un saignement interne et le faire voir rapidement par un médecin", correct: true }
+      - { text: "Lui conseiller du repos et une alimentation riche en fer" }
+    explanation: "Fatigue, essoufflement et pâleur inhabituels peuvent révéler un saignement interne. Le patient contacte un médecin, sans arrêter seul son traitement."
+    sources: [carnet-avk]

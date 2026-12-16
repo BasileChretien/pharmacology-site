@@ -27,6 +27,8 @@ browser, at each change. Without JavaScript the reader keeps the picture and its
   zones (bound and free; plasma and tissues, with the volume of distribution).
 - `<Decline title="…" task="…" />`: concentration falling after an intravenous dose, with one
   or two compartments.
+- `<FactorDecline title="…" task="…" />`: how fast each clotting factor falls when the liver stops
+  making active ones, with a slider on the time elapsed.
 - `<Clearance title="…" task="…" />`: clearance as an area (width = clearance, height =
   concentration, area = amount eliminated per hour).
 - `<HalfLife title="…" task="…" />`: what remains over time, from clearance and volume of
@@ -49,7 +51,7 @@ browser, at each change. Without JavaScript the reader keeps the picture and its
   part the calculation gives: volume to draw, dose by weight, percent, dilution, flow in mL/h,
   drops per minute, and mg/h to mL/h. Each mode starts on a worked example of the lesson.
 - `<Explorer title="…" task="…" items={[…]} />`: things to look at one by one. An item with a
-  `scene` (the names are listed in `Scene.astro`, `SceneAutonomic.astro`, `SceneAbsorption.astro`, `SceneVariability.astro`, `SceneCourse.astro`, `SceneVigilance.astro`, `ScenePrescribing.astro`, `SceneDispensing.astro` and `SceneAdministration.astro`) shows a pictogram with a switch between its
+  `scene` (the names are listed in `Scene.astro`, `SceneAutonomic.astro`, `SceneAbsorption.astro`, `SceneVariability.astro`, `SceneCourse.astro`, `SceneVigilance.astro`, `ScenePrescribing.astro`, `SceneDispensing.astro`, `SceneAdministration.astro` and `SceneHemostasis.astro`) shows a pictogram with a switch between its
   two states, and needs `off` and `on` sentences; `states` names the two states when they are
   not "without the drug" and "with the drug". `variant="scale"` lays the items along
   a scale, each with a `tick`. It works with CSS alone, up to eight items. With a single item

@@ -1,0 +1,665 @@
+---
+title: "Les héparines et le fondaparinux"
+summary: "Comment agissent les héparines, pourquoi leur surveillance diffère, et comment reconnaître la thrombopénie induite par l'héparine."
+level: cycle-2
+tracks: [all]
+curriculum: ["med-r2c:330", "med-r2c:226", "med-r2c:325", "med-r2c:sdd-248", "med-r2c:sdd-264", "pha-internat:16", pha-a-patho, pha-a-suivi, ide-b1, ide-b3, ipa-rx-urgences, odo-a-risque, kine-ue18, podo-116]
+review:
+  status: drafted
+sources:
+  - id: rcp-hnf
+    title: "Héparine sodique Panpharma 5 000 UI/mL : résumé des caractéristiques du produit, version du 7 septembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64395923/extrait"
+    accessed: 2026-12-16
+  - id: rcp-calciparine
+    title: "Calciparine sous-cutanée (héparine calcique) : résumé des caractéristiques du produit, version du 4 août 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62187140/extrait"
+    accessed: 2026-12-16
+  - id: rcp-lovenox
+    title: "Lovenox 4 000 UI/0,4 mL (énoxaparine) : résumé des caractéristiques du produit, version du 4 août 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67464342/extrait"
+    accessed: 2026-12-16
+  - id: rcp-innohep
+    title: "Innohep 10 000 UI (tinzaparine) : résumé des caractéristiques du produit, version du 20 novembre 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67167017/extrait"
+    accessed: 2026-12-16
+  - id: rcp-protamine
+    title: "Protamine (sulfate de) : résumé des caractéristiques du produit, version du 22 avril 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60037327/extrait"
+    accessed: 2026-12-16
+  - id: sfmu-2024
+    title: "Recommandations sur la gestion de l'anticoagulation dans un contexte d'urgence. Ann Fr Med Urgence 2024;14:161-199"
+    publisher: "SFMU, SFAR, GIHP et SFHT"
+    url: "https://www.sfmu.org/upload/consensus/RFE2024_Anticoagulation_contexte_urgence.pdf"
+    accessed: 2026-12-16
+  - id: has-flash-2023
+    title: "Flash sécurité patient. Surveillance biologique des anticoagulants (héparines et antivitamines K) : une prise de sang pour éviter une perte de sang, 12 octobre 2023"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/jcms/p_3466363/fr/flash-securite-patient-surveillance-biologique-des-anticoagulants-heparines-et-antivitamines-k-une-prise-de-sang-pour-eviter-une-perte-de-sang"
+    accessed: 2026-12-16
+  - id: revue-aarts-2026
+    title: "Aarts A, ten Cate H, ten Cate-Hoek AJ et al. Anticoagulants beyond coagulation: a narrative review of cardiovascular effects. Cardiovasc Res 2026;122:562 (CC BY)"
+    publisher: "Oxford University Press, texte intégral sur PubMed Central (PMC13020544)"
+    url: "https://doi.org/10.1093/cvr/cvag043"
+    accessed: 2026-12-16
+  - id: sfar-tih-2003
+    title: "Thrombopénie induite par l'héparine. Conférence d'experts 2002, texte court. Ann Fr Anesth Réanim 2003;22:150-159"
+    publisher: "Société française d'anesthésie et de réanimation"
+    url: "https://doi.org/10.1016/S0750-7658(02)00853-5"
+    accessed: 2026-12-16
+  - id: has-eias-2026
+    title: "Évènements indésirables liés aux anticoagulants. Retour d'expérience des médecins et des équipes accrédités, août 2026"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2026-08/dir1/synthese_eias_anticoagulants.pdf"
+    accessed: 2026-12-16
+  - id: sfco-2015
+    title: "Gestion péri-opératoire des patients traités par antithrombotiques en chirurgie orale, juillet 2015 (copie ; édition officielle non comparée)"
+    publisher: "Société française de chirurgie orale"
+    url: "https://res-3.cloudinary.com/eugenol/image/upload/recommandations2015_bowhek.pdf"
+    accessed: 2026-12-16
+  - id: ipa-arrete-2025
+    title: "Arrêté du 25 avril 2025 modifiant l'arrêté du 18 juillet 2018 fixant les listes permettant l'exercice infirmier en pratique avancée (NOR TSSH2512327A, version initiale)"
+    publisher: "Journal officiel du 30 avril 2025, Légifrance"
+    url: "https://www.legifrance.gouv.fr/eli/arrete/2025/4/25/TSSH2512327A/jo/texte"
+    accessed: 2026-12-09
+updated: 2026-12-16
+---
+
+Les héparines sont les anticoagulants injectables : elles agissent en quelques
+minutes à quelques heures, et non en quelques jours, et on les trouve partout à l'hôpital. Elles
+demandent de l'attention : dans les accidents déclarés à la Haute Autorité de santé, presque tous
+en chirurgie programmée, 57 % des erreurs de médicament portaient sur une héparine, souvent
+avec une dose trop élevée juste après une opération [[10]](#source-has-eias-2026). Cette leçon suppose
+connues la cascade de la coagulation et l'antithrombine, vues dans
+[Hémostase et médicaments antithrombotiques](../hemostase-antithrombotiques/).
+
+## Un même levier : l'antithrombine
+
+L'**antithrombine** est un frein naturel : cette protéine du sang inhibe la thrombine, le
+facteur Xa et les autres facteurs activés. L'héparine se fixe sur elle et multiplie cette
+inhibition par environ 1 000 [[1]](#source-rcp-hnf). Son effet dépend donc de la quantité
+d'**antithrombine** disponible.
+
+Trois produits utilisent ce levier. Ce sont des chaînes de sucres, et leur **longueur** décide de
+leur cible [[8]](#source-revue-aarts-2026) :
+
+- pour bloquer le **facteur Xa**, il suffit que la chaîne se fixe sur l'antithrombine ;
+- pour bloquer la **thrombine**, la chaîne doit tenir à la fois l'antithrombine et la thrombine : il
+  lui faut au moins 18 sucres. Beaucoup de chaînes d'une héparine de **bas poids moléculaire** sont
+  trop courtes.
+
+| | Héparine non fractionnée (HNF) | Héparine de bas poids moléculaire (HBPM) | Fondaparinux |
+| --- | --- | --- | --- |
+| Exemples | Héparine sodique, héparine calcique | Énoxaparine, tinzaparine | Fondaparinux |
+| Nature | Longues chaînes de sucres | Chaînes plus courtes | Molécule de synthèse [[6]](#source-sfmu-2024) |
+| Cible | Thrombine et facteur Xa, entre autres [[1]](#source-rcp-hnf) | Surtout le facteur Xa : pour l'énoxaparine, 3,6 fois plus que la thrombine [[3]](#source-rcp-lovenox) | Facteur Xa seul [[6]](#source-sfmu-2024) |
+
+<Explorer
+  title="La même antithrombine, trois résultats"
+  task="Comparez ce que devient la thrombine, à droite, avec chacun des trois produits."
+  items={[
+    {
+      label: "HNF",
+      scene: "hem-at-both",
+      states: ["Sans médicament", "Avec l'HNF"],
+      text: "À gauche, le facteur Xa ; à droite, la thrombine, à six côtés. La flèche indique un facteur qui travaille, la barre un facteur bloqué. Les petits carrés sont l'antithrombine, les perles la chaîne d'héparine.",
+      off: "L'antithrombine circule. Sans héparine, son action est environ mille fois plus faible.",
+      on: "L'héparine liée à l'antithrombine permet de bloquer les deux facteurs.",
+    },
+    {
+      label: "HBPM",
+      scene: "hem-at-mostly-xa",
+      states: ["Sans médicament", "Avec une HBPM"],
+      text: "Le même dessin, avec une chaîne plus courte.",
+      off: "L'antithrombine circule, et les deux facteurs travaillent.",
+      on: "Le facteur Xa est bloqué. Le dessin simplifie : une HBPM freine aussi la thrombine, mais moins.",
+    },
+    {
+      label: "Fondaparinux",
+      scene: "hem-at-xa",
+      states: ["Sans médicament", "Avec le fondaparinux"],
+      text: "Le même dessin, avec une molécule très courte.",
+      off: "L'antithrombine circule, et les deux facteurs travaillent.",
+      on: "Seul le facteur Xa est bloqué. Il se forme moins de thrombine, mais celle qui existe continue de travailler.",
+    },
+  ]}
+/>
+
+<Verif
+  question="Un patient a un déficit congénital en antithrombine. Que peut-il se passer sous héparine ?"
+  options={["L'héparine agit plus que prévu", "Rien de particulier : l'héparine agit directement sur la thrombine", "L'héparine agit moins que prévu"]}
+  correct={2}
+  explication="L'héparine agit par l'intermédiaire de l'antithrombine. Une activité de l'antithrombine inférieure à 60 % est la principale cause de résistance à l'héparine."
+/>
+
+## Quel produit pour quel patient
+
+| Produit | Ses usages dans le RCP | Ce qui pousse à le choisir, ou à l'éviter |
+| --- | --- | --- |
+| **HNF** | Traitement des thromboses veineuses et de l'embolie pulmonaire, de l'infarctus et de l'angor instable ; prévention de certaines thromboses artérielles ; circuits de circulation extracorporelle [[1]](#source-rcp-hnf) | Réglable, effet court, antidote efficace, possible quand le rein est défaillant ; mais contrôles au moins quotidiens |
+| **HBPM** (énoxaparine) | Prévention des thromboses veineuses en chirurgie et en médecine, traitement de la thrombose veineuse et de l'embolie pulmonaire, syndrome coronaire aigu [[3]](#source-rcp-lovenox) | Une ou deux injections par jour, dose prévisible ; à réduire ou à éviter selon la clairance |
+| **Fondaparinux** | Dose curative décrite dans les recommandations d'urgence [[6]](#source-sfmu-2024) | Une injection par jour ; ni antidote, ni usage au-dessous de 30 mL/min |
+
+<Verif
+  question="Un patient fictif a une embolie pulmonaire, une clairance à 12 mL/min et pourrait être opéré en urgence dans la journée. Quel produit convient le mieux ?"
+  options={["L'énoxaparine", "L'HNF en perfusion continue", "Le fondaparinux"]}
+  correct={1}
+  explication="Aux doses usuelles, le rein n'intervient pas dans l'élimination de l'HNF, son effet cesse vite à l'arrêt et la protamine la neutralise. L'énoxaparine n'est pas recommandée au-dessous de 15 mL/min, et le fondaparinux est contre-indiqué au-dessous de 30."
+/>
+
+## L'héparine non fractionnée
+
+### Une action immédiate, une demi-vie courte
+
+**Dans la veine**, l'HNF agit dès l'injection. Sa demi-vie est de 60 à 120 minutes et s'allonge avec
+la dose [[1]](#source-rcp-hnf). D'où son usage à dose curative : une **perfusion continue** par seringue
+électrique, que l'on peut régler, et dont l'effet cesse vite à l'arrêt.
+
+**Sous la peau**, l'héparine calcique agit plus lentement : l'effet apparaît en 30 à 60 minutes,
+devient maximal après 2 heures environ et dure 8 à 14 heures ; la demi-vie apparente est d'environ
+4 heures [[2]](#source-rcp-calciparine).
+
+Aux doses usuelles, le rein n'intervient pas dans son élimination [[1]](#source-rcp-hnf). C'est une
+différence majeure avec les HBPM. Le risque de saignement reste tout de même plus élevé chez un
+patient insuffisant rénal [[1]](#source-rcp-hnf).
+
+<Explorer
+  title="Le rein et l'élimination"
+  task="Comparez l'exposition au médicament quand le rein fonctionne mal."
+  items={[
+    {
+      label: "HNF, dose usuelle",
+      text: "Aux doses usuelles, le rein n'intervient pas dans son élimination : c'est ce qui la distingue des deux autres.",
+    },
+    {
+      label: "Énoxaparine",
+      scene: "level-higher",
+      states: ["Rein normal", "Insuffisance rénale"],
+      text: "La barre représente l'exposition au médicament ; le cadre en tirets rappelle la référence. Les hauteurs sont arbitraires.",
+      off: "Avec un rein normal : la référence.",
+      on: "L'exposition augmente, et le risque de saignement avec elle.",
+    },
+    {
+      label: "Fondaparinux",
+      scene: "level-higher",
+      states: ["Rein normal", "Insuffisance rénale"],
+      text: "Même lecture. Le fondaparinux s'élimine uniquement par le rein.",
+      off: "Avec un rein normal : la référence.",
+      on: "Le médicament s'accumule : il est contre-indiqué quand le débit de filtration est inférieur à 30 mL/min.",
+    },
+  ]}
+/>
+
+### La dose se calcule, puis se règle
+
+Les flacons n'ont pas tous la même concentration : 5 000 UI/mL pour l'héparine sodique étudiée
+ici, 25 000 UI/mL pour une héparine calcique [[1]](#source-rcp-hnf) [[2]](#source-rcp-calciparine). La prescription
+s'écrit donc en **unités internationales** (UI), jamais en millilitres [[1]](#source-rcp-hnf).
+
+Le schéma de départ du résumé des caractéristiques du produit (RCP), à dose curative et hors
+coagulopathie [[1]](#source-rcp-hnf) :
+
+1. un **bolus** facultatif de 50 UI/kg, injecté directement dans la veine ;
+2. une perfusion de **20 UI/kg/h** ;
+3. un premier contrôle **6 heures** après le début, puis 4 à 6 heures après chaque changement de
+   dose, et au moins une fois par jour.
+
+**Exemple.** Un patient fictif pèse 70 kg. Le flacon à 5 000 UI/mL a été dilué dix fois : la
+seringue contient 500 UI/mL.
+
+- Bolus : 50 × 70 = 3 500 UI.
+- Perfusion : 20 × 70 = 1 400 UI/h.
+- Débit : 1 400 ÷ 500 = 2,8 mL/h.
+
+<DoseCalc
+  mode="rate"
+  title="D'une dose par heure à un réglage de la pompe"
+  task="Le calcul est le même avec des mg ou des UI. Doublez la concentration : que devient le débit ?"
+/>
+
+### Deux tests, et une heure à respecter
+
+| Test | Ce qu'il mesure | Cible à dose curative |
+| --- | --- | --- |
+| **TCA**, temps de céphaline activée | Un temps de coagulation, allongé par l'HNF | 1,5 à 3 fois le témoin, selon le réactif du laboratoire [[1]](#source-rcp-hnf) |
+| **Activité anti-Xa** (héparinémie) | L'effet de l'héparine elle-même | 0,2 à 0,6 UI/mL selon le RCP [[1]](#source-rcp-hnf) |
+
+Le « témoin » est le temps d'un sang sans héparine. Les recommandations d'urgence de 2024 retiennent
+plutôt 0,3 à 0,7 UI/mL pour l'activité anti-Xa
+[[6]](#source-sfmu-2024) : suivez la cible de votre laboratoire et de votre service. L'activité anti-Xa est
+préférée si le TCA est déjà anormal sans héparine, en réanimation, ou en cas d'inflammation
+marquée [[1]](#source-rcp-hnf).
+
+Avec l'héparine calcique **sous-cutanée**, le sang se prélève exactement **entre deux
+injections** : 6 heures après la première s'il y en a deux par jour, 4 heures s'il y en a trois
+[[2]](#source-rcp-calciparine). Dans un accident analysé par la Haute Autorité de santé, le TCA avait été
+prélevé 30 minutes après l'injection. Le résultat n'était pas fiable et n'a pas donné l'alerte ; le patient était
+surdosé et a dû être transfusé [[7]](#source-has-flash-2023).
+
+<Explorer
+  title="L'heure du prélèvement change le résultat"
+  task="Comparez les deux moments après une injection sous-cutanée d'héparine calcique."
+  items={[
+    {
+      label: "Héparine sous-cutanée",
+      scene: "dose-curve",
+      states: ["Trop tôt", "Entre deux injections"],
+      text: "La courbe montre l'effet après une injection sous la peau ; le point, le moment du prélèvement. Son allure est arbitraire.",
+      off: "Prélevé juste après l'injection, alors que le médicament passe encore dans le sang, le résultat n'est pas interprétable.",
+      on: "Prélevé à mi-chemin entre deux injections, le résultat se compare à la cible et permet de régler la dose.",
+    },
+  ]}
+/>
+
+<Verif
+  question="Une perfusion d'HNF a été réglée à 8 h sur un nouveau débit. À quelle heure prélever le contrôle ?"
+  options={["À 8 h 30", "Le lendemain à 8 h", "Entre 12 h et 14 h"]}
+  correct={2}
+  explication="Le contrôle se fait 4 à 6 heures après chaque modification de la dose, soit entre 12 h et 14 h."
+/>
+
+### La résistance à l'héparine
+
+Certains patients ont besoin de doses anormalement élevées. Deux mécanismes dominent
+[[1]](#source-rcp-hnf) : une activité de l'antithrombine inférieure à 60 %, ou une héparine retenue par les
+protéines du sang, comme dans une inflammation. Le danger est de monter les doses en se fiant au
+seul TCA : dans ce cas, l'ajustement se fait sur l'activité anti-Xa. La résistance peut céder
+brusquement, et l'effet devient alors excessif [[1]](#source-rcp-hnf).
+
+## Les héparines de bas poids moléculaire
+
+### Ce que change une chaîne plus courte
+
+L'énoxaparine sert d'exemple [[3]](#source-rcp-lovenox) :
+
+- injectée sous la peau, elle est absorbée à près de **100 %** ;
+- son effet varie peu d'une personne à l'autre, et chez une même personne ;
+- le pic d'activité anti-Xa survient 3 à 5 heures après l'injection ;
+- la demi-vie est d'environ 5 heures après une dose, 7 heures après des doses répétées : une ou
+  deux injections par jour suffisent ;
+- le **rein** élimine 40 % de la dose, dont une petite part encore active (10 %).
+
+Le **TCA ne permet pas** de suivre une HBPM [[3]](#source-rcp-lovenox). Si un contrôle est utile, par
+exemple en cas d'insuffisance rénale, on mesure l'activité anti-Xa.
+
+Les HBPM **ne sont pas interchangeables** unité pour unité [[3]](#source-rcp-lovenox) : on ne remplace pas
+l'une par l'autre à nombre d'unités égal.
+
+### Dose préventive, dose curative
+
+La confusion entre les deux est une erreur grave. Pour l'énoxaparine [[3]](#source-rcp-lovenox) :
+
+| But | Dose du RCP | Clairance de la créatinine de 15 à 30 mL/min |
+| --- | --- | --- |
+| **Prévenir** une thrombose veineuse, risque modéré en chirurgie | 2 000 UI, 1 fois par jour | 2 000 UI, 1 fois par jour |
+| **Prévenir** une thrombose veineuse, risque élevé en chirurgie ou maladie aiguë | 4 000 UI, 1 fois par jour | 2 000 UI, 1 fois par jour |
+| **Traiter** une thrombose veineuse profonde ou une embolie pulmonaire | 100 UI/kg, 2 fois par jour, ou 150 UI/kg, 1 fois par jour | 100 UI/kg, 1 fois par jour |
+
+Une unité de mesure utile : 4 000 UI d'énoxaparine valent 40 mg [[3]](#source-rcp-lovenox).
+
+La dose préventive est fixe ; la dose curative se calcule avec le **poids**. Le schéma à une injection par
+jour est réservé aux patients sans complication et à faible risque de récidive. Deux injections
+sont prévues pour les autres : obésité, embolie pulmonaire symptomatique, cancer, récidive,
+thrombose d'une veine iliaque [[3]](#source-rcp-lovenox).
+
+**Exemple.** Un patient fictif de 60 kg a une thrombose veineuse profonde. À 100 UI/kg, chaque
+injection vaut 6 000 UI, deux fois par jour. Si sa clairance est de 25 mL/min, il reçoit la même
+injection **une seule fois** par jour.
+
+<Explorer
+  title="L'énoxaparine et la clairance de la créatinine"
+  task="Parcourez l'échelle, de la clairance la plus haute à la plus basse."
+  variant="scale"
+  items={[
+    { tick: "> 30", label: "30 mL/min et plus", text: "Aucun ajustement recommandé entre 30 et 80 mL/min. La surveillance clinique reste nécessaire." },
+    { tick: "15-30", label: "De 15 à 30 mL/min", text: "Dose réduite, en préventif comme en curatif. Une mesure de l'activité anti-Xa peut être envisagée." },
+    { tick: "< 15", label: "Moins de 15 mL/min", text: "Non recommandée, sauf pour empêcher la coagulation dans le circuit d'une hémodialyse." },
+  ]}
+/>
+
+Ces seuils ne valent pas pour toutes les HBPM : la tinzaparine n'est pas recommandée au-dessous
+de 30 mL/min, même si le RCP ne décrit pas d'accumulation au-dessus de 20 mL/min
+[[4]](#source-rcp-innohep). La clairance s'estime par la formule de Cockcroft et Gault, détaillée dans
+[Variabilité de la réponse](../variabilite-reponse/) : (140 − âge) × poids × k ÷ créatininémie, avec k =
+1,23 chez l'homme et 1,04 chez la femme, la créatininémie étant en µmol/L.
+
+<CreatinineClearance
+  title="Estimer la clairance avant une HBPM"
+  task="Gardez la même créatininémie et augmentez l'âge, puis baissez le poids : que devient la clairance ?"
+/>
+
+D'autres situations demandent une surveillance clinique étroite [[3]](#source-rcp-lovenox) :
+
+- **un faible poids** (moins de 45 kg chez la femme, 57 kg chez l'homme) : la dose préventive
+  fixe expose davantage ;
+- **un âge de 80 ans et plus**, à dose curative ;
+- **une obésité** : la bonne dose préventive n'est pas établie.
+
+<Verif
+  question="Un patient reçoit de l'énoxaparine à dose curative. Le TCA est normal. Que conclure ?"
+  options={["Rien : le TCA ne permet pas de suivre une HBPM", "La dose est insuffisante", "Le patient ne risque pas de saigner"]}
+  correct={0}
+  explication="Les variations du TCA ne suivent pas l'effet de l'énoxaparine. Si un contrôle est nécessaire, on mesure l'activité anti-Xa."
+/>
+
+## Le fondaparinux
+
+Le **fondaparinux** est entièrement synthétique. Il n'inhibe que le facteur Xa, à l'aide de
+l'antithrombine. Trois points le distinguent [[6]](#source-sfmu-2024) :
+
+- sa demi-vie est longue, **17 heures** : une injection par jour ;
+- il s'élimine uniquement par le rein : il peut s'accumuler au-dessous de 50 mL/min, et il est
+  **contre-indiqué au-dessous de 30 mL/min** ;
+- il n'a **pas d'antidote**, et la protamine est sans effet sur lui.
+
+La dose curative dépend de trois tranches de poids : 5 mg au-dessous de 50 kg, 7,5 mg de 50 à
+100 kg, 10 mg au-dessus de 100 kg, une fois par jour [[6]](#source-sfmu-2024).
+
+<HalfLife
+  title="Pourquoi une demi-vie longue inquiète quand le patient saigne"
+  task="Baissez la clairance pour obtenir une demi-vie proche de 17 heures, puis lisez le temps de cinq demi-vies."
+/>
+
+## La thrombopénie induite par l'héparine
+
+### Un paradoxe : peu de plaquettes, et des caillots
+
+Une **thrombopénie** est une baisse du nombre de plaquettes. D'ordinaire, elle fait saigner. La
+**thrombopénie induite par l'héparine** (TIH), dite de type II, fait l'inverse : c'est une
+réaction **immunologique**, qui peut provoquer des thromboses [[1]](#source-rcp-hnf).
+
+Le mécanisme explique le paradoxe. Le corps fabrique des **anticorps** contre une protéine des
+plaquettes, le facteur 4 plaquettaire, modifiée par l'héparine. Ces anticorps activent fortement
+les plaquettes et la coagulation : des caillots se forment, et les plaquettes, consommées et
+retirées du sang, deviennent rares [[9]](#source-sfar-tih-2003). Elle est plus
+fréquente avec l'HNF qu'avec les HBPM [[1]](#source-rcp-hnf).
+
+Quand y penser [[1]](#source-rcp-hnf) [[3]](#source-rcp-lovenox) :
+
+- les plaquettes tombent sous **100 G/L**, **ou** baissent de **30 à 50 %** par rapport au chiffre
+  de départ : l'un des deux suffit ;
+- entre le **5e et le 21e jour**, avec un pic vers le 10e ; plus tôt si le patient a déjà reçu de
+  l'héparine ;
+- **une thrombose apparaît ou s'aggrave sous héparine** : numération des plaquettes en urgence ;
+- une lésion douloureuse apparaît au point d'injection.
+
+Il ne faut pas la confondre avec la thrombopénie de **type I**, bénigne : elle est modérée (plus
+de 100 G/L), précoce (avant le 5e jour), et n'impose pas d'arrêter le traitement [[1]](#source-rcp-hnf).
+
+<Explorer
+  title="La TIH dans un vaisseau"
+  task="Passez d'un état à l'autre : où sont passées les plaquettes ?"
+  items={[
+    {
+      label: "Les plaquettes",
+      scene: "hem-hit",
+      states: ["Avant l'héparine", "Pendant une TIH"],
+      text: "Un vaisseau vu en long. Les ovales clairs sont les plaquettes, les lignes la fibrine, la gélule l'héparine.",
+      off: "Les plaquettes circulent, nombreuses et séparées.",
+      on: "Il reste peu de plaquettes libres, et un caillot s'est formé : la numération baisse et le patient fait une thrombose.",
+    },
+  ]}
+/>
+
+### Surveiller, puis agir vite
+
+**Avec l'HNF**, la numération des plaquettes se fait avant le traitement, puis deux fois par
+semaine pendant 21 jours, puis une fois par semaine si le traitement continue, quelle que soit
+la dose [[1]](#source-rcp-hnf). **Avec l'énoxaparine**, elle se fait avant le traitement, puis régulièrement
+[[3]](#source-rcp-lovenox).
+
+Devant une baisse de 30 à 50 % [[1]](#source-rcp-hnf) :
+
+1. contrôler tout de suite la numération ;
+2. si la baisse est confirmée, **arrêter l'héparine sans attendre les tests** qui cherchent
+   les anticorps : continuer expose
+   à un risque majeur de thrombose ;
+3. demander un avis spécialisé en urgence ;
+4. si l'anticoagulation reste indispensable, passer à un anticoagulant d'une **autre classe**, par
+   exemple le danaparoïde ;
+5. ne commencer une antivitamine K qu'une fois les plaquettes **revenues à la normale** : plus
+   tôt, elle peut aggraver la thrombose, jusqu'à la gangrène d'un membre [[9]](#source-sfar-tih-2003).
+
+Un antécédent de TIH compte pour la suite : l'HNF est contre-indiquée [[1]](#source-rcp-hnf). L'énoxaparine
+l'est dans les 100 jours qui suivent, ou tant que des anticorps circulent, ce qui peut durer des
+années ; au-delà, elle demande une extrême prudence [[3]](#source-rcp-lovenox).
+
+<Verif
+  question="Au 9e jour d'héparine, les plaquettes passent de 260 à 140 G/L, baisse confirmée. Que faire ?"
+  options={["Continuer, car le chiffre reste au-dessus de 100 G/L", "Arrêter l'héparine et passer à un anticoagulant non héparinique, sur avis spécialisé", "Passer à une héparine de bas poids moléculaire"]}
+  correct={1}
+  explication="La baisse est de 46 % : elle suffit à donner l'alerte, même au-dessus de 100 G/L, et la date est typique. Une HBPM peut aussi provoquer une TIH : elle ne convient pas."
+/>
+
+## Autres risques et précautions
+
+- **Saignement** : c'est le risque principal. L'aspirine à dose antalgique et les
+  anti-inflammatoires non stéroïdiens (AINS) sont déconseillés [[1]](#source-rcp-hnf) [[3]](#source-rcp-lovenox).
+- **Hyperkaliémie** : les héparines freinent la sécrétion d'aldostérone, ce qui peut élever le
+  potassium, surtout en cas de diabète, d'insuffisance rénale ou de médicament qui l'élève aussi
+  [[1]](#source-rcp-hnf) [[3]](#source-rcp-lovenox).
+- **Voie intramusculaire** : l'héparine ne s'injecte pas dans le muscle [[1]](#source-rcp-hnf).
+- **Anesthésie péridurale, rachianesthésie** : un hématome autour de la moelle peut laisser une
+  paralysie. Elles sont contre-indiquées sous HNF à dose curative
+  [[1]](#source-rcp-hnf) [[2]](#source-rcp-calciparine). La **ponction lombaire** se discute et se reporte chaque fois que
+  possible [[1]](#source-rcp-hnf). Pour l'énoxaparine, il
+  faut au moins 12 heures après une dose préventive et 24 heures après une dose curative, des délais que l'on envisage de
+  doubler si la clairance est de 15 à 30 mL/min. La dose suivante attend au moins
+  4 heures [[3]](#source-rcp-lovenox).
+
+<Explorer
+  title="Délai minimal entre l'énoxaparine et une péridurale"
+  task="Parcourez les situations, du délai le plus court au plus long."
+  variant="scale"
+  items={[
+    { tick: "12 h", label: "Après une dose préventive", text: "Au moins 12 heures entre la dernière injection et la pose ou le retrait du cathéter." },
+    { tick: "24 h", label: "Après une dose curative", text: "Au moins 24 heures. Même délai après une dose préventive si la clairance est de 15 à 30 mL/min." },
+    { tick: "48 h", label: "Dose curative et rein défaillant", text: "Envisager au moins 48 heures si la clairance est de 15 à 30 mL/min." },
+  ]}
+/>
+
+## L'antidote : la protamine
+
+La **protamine** se combine à l'héparine en un complexe inactif [[5]](#source-rcp-protamine). Son efficacité
+dépend du produit :
+
+| Produit | Effet de la protamine |
+| --- | --- |
+| HNF | Neutralisation complète : 1 mg pour 100 UI. Sous perfusion continue, on compte les UI reçues dans les 2 à 3 dernières heures [[6]](#source-sfmu-2024) |
+| HBPM | Neutralisation **partielle** : au mieux 60 % environ de l'activité anti-Xa de l'énoxaparine [[3]](#source-rcp-lovenox) |
+| Fondaparinux | Aucun effet [[6]](#source-sfmu-2024) |
+
+Pour l'énoxaparine, 1 mg de protamine répond à 100 UI injectées depuis moins de 8 heures, et
+0,5 mg à 100 UI injectées depuis plus de 8 heures. Après 12 heures, elle n'est plus nécessaire
+[[3]](#source-rcp-lovenox). On ne dépasse pas 50 mg par administration [[5]](#source-rcp-protamine).
+
+Les sources ne concordent pas. Les recommandations d'urgence de 2024 proposent 0,5 mg pour 100 UI
+d'énoxaparine dès les 8 premières heures, une protamine non systématique ensuite, et ne fixent pas
+de dose maximale [[6]](#source-sfmu-2024). Retenez le principe, et suivez le protocole de votre service.
+
+La protamine disparaît plus vite que l'héparine (demi-vie de 7 minutes) : l'effet anticoagulant
+peut revenir, c'est l'**effet rebond** [[6]](#source-sfmu-2024).
+
+Elle s'injecte **lentement**, en 10 minutes environ, avec de quoi réanimer à portée de main : des
+réactions allergiques mortelles ont été rapportées. Les personnes les plus exposées sont celles
+qui ont déjà reçu de la protamine, y compris dans une **insuline NPH**, celles qui sont allergiques
+au **poisson**, et les hommes vasectomisés ou stériles [[5]](#source-rcp-protamine).
+
+<Explorer
+  title="Ce que la protamine neutralise"
+  task="Comparez l'HNF et l'énoxaparine après l'injection de protamine."
+  items={[
+    {
+      label: "HNF",
+      scene: "hem-reversal",
+      states: ["Sous HNF", "Après la protamine"],
+      text: "La thrombine, à six côtés. Pour simplifier, l'héparine est dessinée comme une gélule dans le site, sans l'antithrombine ; la coupe est la protamine.",
+      off: "Sous héparine, la thrombine est bloquée.",
+      on: "La protamine retient l'héparine : la thrombine travaille de nouveau.",
+    },
+    {
+      label: "Énoxaparine",
+      scene: "hem-reversal-part",
+      states: ["Sous énoxaparine", "Après la protamine"],
+      text: "À gauche, le facteur Xa ; à droite, la thrombine. Les petits carrés sont l'antithrombine, les perles l'énoxaparine.",
+      off: "Les deux facteurs sont freinés.",
+      on: "La thrombine est libérée. Le facteur Xa reste en partie bloqué : la protamine ne neutralise au mieux que 60 % environ de l'activité anti-Xa.",
+    },
+  ]}
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · choisir, doser, relayer">
+
+| Situation | Conséquence |
+| --- | --- |
+| Clairance de 15 à 30 mL/min | Énoxaparine à dose réduite [[3]](#source-rcp-lovenox) ; fondaparinux contre-indiqué [[6]](#source-sfmu-2024) |
+| Clairance inférieure à 15 mL/min | Énoxaparine non recommandée [[3]](#source-rcp-lovenox), fondaparinux contre-indiqué [[6]](#source-sfmu-2024). Le rein n'intervient pas dans l'élimination de l'HNF aux doses usuelles [[1]](#source-rcp-hnf) |
+| Hémorragie grave sous fondaparinux | Pas d'antidote ; si une réversion est décidée, les experts suggèrent un concentré de complexe prothrombinique ou du facteur VII activé [[6]](#source-sfmu-2024) |
+| Antécédent de TIH | Pas d'HNF [[1]](#source-rcp-hnf) ; voir plus haut pour l'énoxaparine |
+| Cancer actif et thrombose veineuse | Énoxaparine 100 UI/kg 2 fois par jour pendant 5 à 10 jours, puis 150 UI/kg 1 fois par jour jusqu'à 6 mois, à réévaluer ensuite [[3]](#source-rcp-lovenox) |
+| Relais par une antivitamine K | La commencer entre le 1er et le 3e jour ; arrêter l'héparine quand l'INR est dans la cible 2 jours de suite [[1]](#source-rcp-hnf) |
+| Relais par un anticoagulant oral direct | Arrêter l'énoxaparine et donner l'anticoagulant oral 0 à 2 heures avant l'heure prévue de l'injection suivante [[3]](#source-rcp-lovenox) |
+
+Devant une hémorragie intracrânienne ou un choc hémorragique sous héparine à dose curative,
+arrêter le traitement et l'antagoniser en urgence par la protamine est probablement recommandé.
+Les experts suggèrent de ne pas la donner si l'activité anti-Xa est inférieure à 0,2 UI/mL
+[[6]](#source-sfmu-2024).
+
+À la prescription, la Haute Autorité de santé demande de vérifier qu'aucun autre anticoagulant
+n'est prescrit, de respecter les doses préventives et curatives, et d'écrire les dates de début
+et de fin [[10]](#source-has-eias-2026).
+
+<DoseCalc
+  mode="weight"
+  title="Une dose selon le poids"
+  task="Le calcul est celui d'une HBPM à dose curative, avec d'autres unités et un médicament fictif. Changez le poids : que devient la dose ?"
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Sciences infirmières · injecter et surveiller">
+
+**L'injection sous-cutanée d'énoxaparine** [[3]](#source-rcp-lovenox) :
+
+1. installez le patient allongé de préférence ;
+2. choisissez la ceinture abdominale, sur le côté, et changez de côté à chaque fois ;
+3. avec une seringue préremplie à dose complète, **ne chassez pas la bulle d'air** : vous
+   perdriez du médicament. Si la dose est ajustée au poids, chassez l'excédent en tenant la seringue
+   vers le bas, pour garder la bulle ;
+4. pincez un pli de peau, enfoncez l'aiguille **verticalement** sur toute sa longueur ;
+5. gardez le pli pendant toute l'injection ;
+6. **ne frottez pas** ensuite.
+
+**La surveillance** :
+
+- les plaquettes, aux dates prescrites, en comparant chaque résultat au premier : une baisse de
+  30 % compte même si le chiffre paraît normal [[1]](#source-rcp-hnf) ;
+- l'heure exacte des prélèvements, notée avec l'heure de l'injection [[7]](#source-has-flash-2023) ;
+- les saignements et les points d'injection : une lésion **douloureuse** doit faire penser à une TIH
+  [[3]](#source-rcp-lovenox) ;
+- toute thrombose nouvelle sous héparine, à signaler aussitôt ;
+- le nom et le **numéro de lot** d'une HBPM, notés dans le dossier [[3]](#source-rcp-lovenox).
+
+L'infirmier en pratique avancée de la mention urgences peut prescrire un anticoagulant à dose
+préventive quand un dispositif d'immobilisation est posé [[12]](#source-ipa-arrete-2025).
+
+<Explorer
+  title="Les gestes de l'injection sous-cutanée"
+  task="Suivez les étapes et leur raison."
+  items={[
+    { label: "Garder la bulle", text: "Avec une seringue préremplie à dose complète, chasser la bulle ferait perdre une partie de la dose." },
+    { label: "Piquer verticalement", text: "L'aiguille entre sur toute sa longueur dans un pli tenu entre le pouce et l'index : l'injection doit être profonde, sous la peau." },
+    { label: "Garder le pli", text: "Le pli se relâche seulement quand l'injection est finie." },
+    { label: "Ne pas frotter", text: "Frotter favorise les ecchymoses." },
+    { label: "Changer de côté", text: "L'injection suivante se fait de l'autre côté de l'abdomen." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · héparines, grossesse et accouchement">
+
+- L'**HNF** ne traverse pas le placenta. Elle demande de la prudence autour de l'accouchement, à
+  cause du risque de saignement de l'utérus et du placenta [[1]](#source-rcp-hnf).
+- Pour l'**énoxaparine**, aucune donnée ne montre de passage aux 2e et 3e trimestres, et
+  l'information manque pour le premier. Elle ne s'emploie que si le médecin en a clairement établi
+  la nécessité [[3]](#source-rcp-lovenox).
+- **Péridurale** : notez l'heure et la dose de la dernière injection. Une dose préventive impose au
+  moins 12 heures, une dose curative 24 heures [[3]](#source-rcp-lovenox).
+- **Allaitement** : il est possible sous HNF, qui ne passe pas dans le lait [[1]](#source-rcp-hnf). L'énoxaparine
+  peut aussi être utilisée, car elle est peu absorbée par la bouche
+  [[3]](#source-rcp-lovenox).
+- Une résistance à l'HNF peut se rencontrer pendant la grossesse et après l'accouchement
+  [[1]](#source-rcp-hnf).
+- Une héparine qui contient de l'**alcool benzylique**, comme celle étudiée ici, est contre-indiquée
+  chez le prématuré et le nouveau-né [[1]](#source-rcp-hnf).
+
+<Explorer
+  title="Une patiente sous énoxaparine demande une péridurale"
+  task="Lisez les trois questions à poser."
+  items={[
+    { label: "Quelle heure ?", text: "L'heure de la dernière injection fixe le délai. Elle doit être notée dans le dossier." },
+    { label: "Quelle dose ?", text: "Préventive : au moins 12 heures. Curative : au moins 24 heures." },
+    { label: "Et le rein ?", text: "Si la clairance de la créatinine est de 15 à 30 mL/min, il faut envisager de doubler ces délais." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · un patient sous héparine">
+
+Les recommandations de chirurgie orale de 2015 distinguent [[11]](#source-sfco-2015) :
+
+- **acte à faible risque hémorragique**, comme une avulsion simple ou plusieurs dans un même
+  quadrant : l'héparine est poursuivie,
+  avec une hémostase locale ;
+- **acte à haut risque hémorragique**, comme des avulsions dans plusieurs quadrants ou une dent
+  incluse : le médecin prescripteur peut arrêter l'héparine avant
+  l'acte, 6 à 8 heures pour une HNF et 24 heures pour une HBPM.
+
+Pour un patient traité, le bloc du nerf alvéolaire inférieur est déconseillé, et le bloc des deux
+côtés est contre-indiqué : un hématome dans la gorge pourrait gêner la respiration [[11]](#source-sfco-2015).
+Pour la douleur, évitez les AINS et l'aspirine [[3]](#source-rcp-lovenox).
+
+<Explorer
+  title="Avant l'acte : quelle héparine, quel délai ?"
+  task="Comparez les deux délais d'un acte à haut risque, décidés par le médecin prescripteur."
+  variant="scale"
+  items={[
+    { tick: "0 h", label: "Acte à faible risque", text: "Pas d'arrêt : l'héparine est poursuivie." },
+    { tick: "6-8 h", label: "HNF, acte à haut risque", text: "L'HNF a une demi-vie courte : arrêt 6 à 8 heures avant." },
+    { tick: "24 h", label: "HBPM, acte à haut risque", text: "L'HBPM agit plus longtemps : arrêt 24 heures avant." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Rééducation · un patient opéré sous héparine">
+
+- Après une chirurgie orthopédique majeure, le traitement préventif par énoxaparine peut durer
+  jusqu'à **5 semaines** [[3]](#source-rcp-lovenox) : beaucoup de vos patients sont concernés.
+- Une thrombose peut survenir **malgré** l'héparine, et peut être le signe d'une TIH. Un mollet
+  douloureux et gonflé ou un essoufflement nouveau se signalent aussitôt au médecin.
+- Les « bleus » sur l'abdomen viennent souvent des injections ; une plaque **douloureuse** au point
+  d'injection doit être signalée [[3]](#source-rcp-lovenox).
+- Les personnes très minces et les personnes âgées sous dose curative saignent plus facilement
+  [[3]](#source-rcp-lovenox).
+
+<Explorer
+  title="Au 10e jour d'une prothèse de hanche"
+  task="Que signaler, et pourquoi ?"
+  items={[
+    { label: "Jambe gonflée", text: "Une thrombose peut survenir sous héparine. C'est aussi un signe possible de TIH, plus fréquente autour du 10e jour." },
+    { label: "Essoufflement", text: "Il peut s'agir d'une embolie pulmonaire ou d'un saignement caché : c'est une urgence." },
+    { label: "Plaque douloureuse", text: "Au point d'injection, elle doit faire contrôler les plaquettes." },
+  ]}
+/>
+
+</Bloc>

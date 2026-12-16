@@ -1,0 +1,178 @@
+---
+// Pictograms of haemostasis and of the drugs that act on it, drawn inside the <svg> of Scene.astro.
+// They hold no text. Two clotting factors stand side by side, each with a site open upwards:
+// factor Xa is round (left), thrombin has six sides (right). An arrow under a factor says it
+// works; a short bar says it is blocked.
+// Every shape is a path built here, so the markup below holds one element.
+export const HEMOSTASIS_SCENES = [
+  'hem-breach',
+  'hem-mesh',
+  'hem-platelets',
+  'hem-fibrin',
+  'hem-lysis',
+  'hem-hit',
+  'hem-liver',
+  'hem-at-both',
+  'hem-at-mostly-xa',
+  'hem-at-xa',
+  'hem-direct-xa',
+  'hem-direct-iia',
+  'hem-reversal',
+  'hem-reversal-part',
+] as const;
+export type HemostasisSceneName = (typeof HEMOSTASIS_SCENES)[number];
+
+import { arrow, box, ellipse, pill, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+
+type Point = [number, number];
+const LEFT = 66;
+const RIGHT = 174;
+
+/** Factor Xa: a round protein with a site open upwards. */
+const roundFactor = (x: number): Shape =>
+  shape('target', `M${x - 15} 62v12q0 4 4 4h22q4 0 4 -4v-12A30 30 0 1 1 ${x - 15} 62z`);
+/** Thrombin: the same site in a six-sided protein. */
+const sidedFactor = (x: number): Shape =>
+  shape('target', `M${x - 15} 60v14q0 4 4 4h22q4 0 4 -4v-14h5l14 28l-14 28h-40l-14 -28l14 -28z`);
+const works = (x: number): Shape => arrow(x, 122, x, 146);
+const blocked = (x: number): Shape => shape('arrow', `M${x} 122v10m-11 0h22`);
+
+/** Antithrombin in the site of a factor, with the chain of sugars of a heparin on it. */
+function antithrombin(x: number, y: number, beads: number): Shape[] {
+  const chain = Array.from({ length: beads }, (_, i) => ellipse(x - (beads - 1) * 4.5 + i * 9, y - 17 - (i % 2) * 3, 4.6, 4.6));
+  return [shape('hem-at', box(x - 12, y - 11, 24, 24, 8)), ...(beads > 0 ? [shape('drug', chain.join(''))] : [])];
+}
+
+const FACTORS: Shape[] = [roundFactor(LEFT), sidedFactor(RIGHT)];
+const ACTIVE: Shape[] = [works(LEFT), works(RIGHT)];
+const FREE_AT: Shape[] = [...antithrombin(104, 30, 0), ...antithrombin(138, 22, 0)];
+
+/** A heparin: antithrombin holds factor Xa, and thrombin too when the second argument says so. */
+const heparin = (beads: number, both: boolean): Picture => ({
+  base: FACTORS,
+  off: [...FREE_AT, ...ACTIVE],
+  on: [
+    ...antithrombin(LEFT, 62, beads),
+    blocked(LEFT),
+    ...(both ? [...antithrombin(RIGHT, 62, beads), blocked(RIGHT)] : [works(RIGHT)]),
+  ],
+});
+
+// A vessel seen along its length. Its lower wall may be open, over the tissue.
+const WALL = 112;
+const vessel = (open: boolean): Shape[] => [
+  shape('stroma', `M-2 ${WALL}H242V152H-2z`),
+  shape('plasma', `M-2 18H242V${WALL}H-2z`),
+  shape('vessel-wall', `M-2 18H242${open ? `M-2 ${WALL}H84M156 ${WALL}H242` : `M-2 ${WALL}H242`}`),
+];
+const cells = (list: Point[]): Shape[] => list.flatMap(([x, y]) => redCell(x, y));
+const platelets = (list: Point[]): Shape => shape('hem-platelet', list.map(([x, y]) => ellipse(x, y, 7.5, 5)).join(''));
+const LAYER: Point[] = [[92, 110], [108, 112], [124, 112], [140, 111], [153, 109]];
+const PILE: Point[] = [[99, 101], [115, 102], [131, 102], [147, 100], [107, 92], [123, 92], [139, 91], [116, 82], [131, 82]];
+const NET = 'M80 106q20 -34 46 -34t42 34M84 112q22 -22 40 -18t40 16M92 88q18 22 66 16M104 76q6 30 46 38M140 76q-14 34 -50 34M82 98q40 -8 84 4';
+const SCARCE_NET = 'M84 112q22 -22 40 -18t40 16';
+const FLOW: Point[] = [[22, 40], [48, 72], [26, 98], [196, 38], [218, 70], [194, 96]];
+
+const CLOT: Point[] = [[104, 34], [122, 30], [140, 36], [98, 50], [116, 48], [134, 52], [148, 50], [102, 66], [120, 66], [138, 68], [98, 82], [116, 84], [134, 84], [148, 80], [106, 98], [124, 100], [140, 98]];
+const CLOT_NET = 'M88 22q40 24 66 4M86 38q44 26 72 8M86 58q40 22 74 6M86 78q44 20 72 4M88 108q36 -22 66 -2M96 20q-12 46 2 92M120 20q14 46 -4 92M146 20q14 44 0 92';
+
+/** A factor made by the liver: whole once it carries its small group. */
+const madeFactor = ([x, y]: Point, whole: boolean): Shape[] => [
+  shape(whole ? 'target' : 'hem-unfinished', ellipse(x, y, 11, 11)),
+  ...(whole ? [shape('ion', ellipse(x + 11, y + 9, 5, 5))] : []),
+];
+const MADE: Point[] = [[176, 40], [212, 62], [178, 88], [214, 110]];
+
+// Reversal: a protein holds the drug away from the factor.
+const CENTRE = 78;
+const holder = (x: number, y: number): Shape => shape('hem-at', `M${x - 22} ${y - 6}q0 26 22 26t22 -26h-7q0 13 -15 13t-15 -13z`);
+
+const PICTURES: Record<string, Picture> = {
+  'hem-breach': {
+    base: [],
+    off: [...vessel(false), ...cells(FLOW), platelets([[74, 46], [116, 66], [160, 50], [100, 88], [146, 84]])],
+    on: [...vessel(true), ...cells(FLOW), platelets([...LAYER, ...PILE, [80, 50], [122, 60], [160, 52]])],
+  },
+  'hem-mesh': {
+    base: [...vessel(true), ...cells(FLOW), platelets([...LAYER, ...PILE])],
+    off: [],
+    on: [shape('hem-thread', NET)],
+  },
+  'hem-platelets': {
+    base: [...vessel(true), ...cells(FLOW)],
+    off: [platelets([...LAYER, ...PILE])],
+    on: [platelets([...LAYER, [70, 46], [104, 62], [148, 44], [170, 76]]), ...pill(108, 30), ...pill(70, 78)],
+  },
+  'hem-fibrin': {
+    base: [...vessel(true), ...cells(FLOW), platelets([...LAYER, ...PILE])],
+    off: [shape('hem-thread', NET)],
+    on: [shape('hem-thread', SCARCE_NET), ...pill(64, 34), ...pill(150, 50)],
+  },
+  'hem-lysis': {
+    base: vessel(false),
+    off: [...cells([[20, 40], [46, 66], [24, 92]]), platelets(CLOT), shape('hem-thread', CLOT_NET)],
+    on: [
+      ...cells([[20, 40], [46, 70], [24, 96], [112, 64], [158, 88], [202, 44], [222, 82]]),
+      platelets([[92, 36], [140, 98], [176, 60], [212, 100]]),
+      shape('hem-thread', 'M84 92q8 -8 16 0M150 34q8 8 18 2M196 72q8 -8 16 -2'),
+      ...pill(64, 46),
+      ...pill(118, 78),
+    ],
+  },
+  'hem-hit': {
+    base: vessel(false),
+    off: [...cells(FLOW), platelets([[46, 34], [74, 52], [104, 34], [132, 60], [162, 36], [184, 64], [70, 90], [108, 84], [146, 96], [170, 92], [214, 46], [50, 102]])],
+    on: [
+      ...cells(FLOW.slice(0, 3)),
+      platelets([...CLOT.slice(8), [58, 48], [206, 60]]),
+      shape('hem-thread', 'M84 84q36 -26 70 2M88 108q36 -22 66 -2M96 62q-10 26 2 48M120 58q14 26 -4 52M146 62q12 24 0 48'),
+      ...pill(46, 24),
+    ],
+  },
+  'hem-liver': {
+    base: [shape('hem-liver-cell', box(14, 22, 112, 106, 20)), shape('cell-nucleus', ellipse(48, 98, 13, 11)), arrow(130, 75, 158, 75)],
+    off: [...MADE.flatMap((p) => madeFactor(p, true)), ...madeFactor([84, 62], true)],
+    on: [...MADE.flatMap((p, i) => madeFactor(p, i === 1)), ...madeFactor([84, 62], false), ...pill(32, 42)],
+  },
+  'hem-at-both': heparin(7, true),
+  'hem-at-mostly-xa': heparin(4, false),
+  'hem-at-xa': heparin(2, false),
+  'hem-direct-xa': {
+    base: FACTORS,
+    off: ACTIVE,
+    on: [...pill(LEFT - 13, 62), blocked(LEFT), works(RIGHT)],
+  },
+  'hem-direct-iia': {
+    base: FACTORS,
+    off: ACTIVE,
+    on: [...pill(RIGHT - 13, 62), works(LEFT), blocked(RIGHT)],
+  },
+  'hem-reversal': {
+    base: [sidedFactor(CENTRE)],
+    off: [...pill(CENTRE - 13, 62), blocked(CENTRE)],
+    on: [works(CENTRE), ...pill(167, 48), holder(180, 54)],
+  },
+  'hem-reversal-part': {
+    base: FACTORS,
+    off: [...antithrombin(LEFT, 62, 4), ...antithrombin(RIGHT, 62, 4), blocked(LEFT), blocked(RIGHT)],
+    on: [...antithrombin(LEFT, 62, 4), blocked(LEFT), works(RIGHT), ...antithrombin(RIGHT, 32, 0), shape('drug', [0, 1, 2, 3].map((i) => ellipse(110 + i * 9, 18 + (i % 2) * 3, 4.6, 4.6)).join('')), holder(124, 24)],
+  },
+};
+const picture = PICTURES[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}
