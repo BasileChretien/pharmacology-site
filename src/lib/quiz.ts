@@ -1,5 +1,6 @@
 // Grading of practice questions. Runs in the browser, and in tests without one.
 import type { Question } from './schemas';
+import { arabicNumerals, dropArticle } from './short-answer';
 
 /** What the reader gave: ticked options for choices, typed text otherwise. */
 export interface Response {
@@ -90,17 +91,14 @@ function betweenDigits(separator: string): string {
   return ' ';
 }
 
-/** "l'antithrombine" and "antithrombine" are one answer. */
-const LEADING_ARTICLE = /^\s*(?:l\s*['’]\s*|(?:le|la|les|un|une|des)\s+)/i;
-
 /**
- * What two short answers are compared on, after a leading article is dropped: letters and
+ * What two short answers are compared on, once a leading article is dropped: letters and
  * digits only, so that "α1-bloquant", "alpha1 bloquant" and "alpha-1 bloquant" are one
  * answer. Between two digits the separator is kept, by kind: "1,5", "1-5", "1 5" and "15"
  * are four different answers.
  */
 function comparable(text: string): string {
-  return fold(text.replace(LEADING_ARTICLE, '')).replace(SEPARATORS, (separator: string, offset: number, whole: string) => {
+  return fold(dropArticle(text)).replace(SEPARATORS, (separator: string, offset: number, whole: string) => {
     const before = whole[offset - 1] ?? '';
     const after = whole[offset + separator.length] ?? '';
     return DIGIT.test(before) && DIGIT.test(after) ? betweenDigits(separator) : '';
@@ -129,6 +127,15 @@ function choiceMatches(question: Question, selected: readonly number[]): boolean
   return chosen.size === correct.length && correct.every((index) => chosen.has(index));
 }
 
+/** As written, or with every number in Arabic numerals: "facteur VII" and "facteur 7". */
+function textMatches(expected: string, given: string): boolean {
+  if (comparable(given) === '') return false;
+  return (
+    comparable(given) === comparable(expected) ||
+    comparable(arabicNumerals(given)) === comparable(arabicNumerals(expected))
+  );
+}
+
 export function grade(question: Question, response: Response): boolean {
   switch (question.type) {
     case 'qru':
@@ -137,10 +144,7 @@ export function grade(question: Question, response: Response): boolean {
     case 'calcul':
       return numberMatches(question.answer ?? '', response.text ?? '');
     case 'qroc':
-      return (
-        comparable(response.text ?? '') !== '' &&
-        comparable(response.text ?? '') === comparable(question.answer ?? '')
-      );
+      return textMatches(question.answer ?? '', response.text ?? '');
   }
 }
 

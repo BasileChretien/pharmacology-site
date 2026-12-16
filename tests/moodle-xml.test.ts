@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { toMoodleXml, type ExportLesson } from '../src/lib/moodle-xml';
+import { grade } from '../src/lib/quiz';
 import { questionSchema, type Question } from '../src/lib/schemas';
 
 const lesson: ExportLesson = {
@@ -158,6 +159,27 @@ describe('toMoodleXml: numerical and short answer', () => {
     expect(text).toContain('<question type="shortanswer">');
     expect(text).toContain('<usecase>0</usecase>');
     expect(text).toContain('<text>volume de distribution</text>');
+  });
+
+  it('accepts the article before a short answer, as the site does', () => {
+    const answers = (expected: string): string[] => {
+      const out = toMoodleXml(lesson, [q({ ...qroc, answer: expected })]);
+      expect(out).not.toMatch(/<answer fraction="(?!100")/);
+      return [...out.matchAll(/<answer fraction="100"[^>]*>\s*<text>([^<]*)<\/text>/g)].map((m) => m[1]!);
+    };
+    const elided = answers('antithrombine');
+    expect(elided[0]).toBe('antithrombine');
+    expect(elided).toEqual(expect.arrayContaining(["l'antithrombine", 'l’antithrombine', "d'antithrombine"]));
+    expect(elided).not.toContain('le antithrombine');
+    const factor = answers('facteur VII');
+    expect(factor[0]).toBe('facteur VII');
+    expect(factor).toEqual(expect.arrayContaining(['le facteur VII', 'facteur 7', 'du facteur 7']));
+    expect(factor).not.toContain("l'facteur VII");
+    expect(new Set(factor).size).toBe(factor.length);
+    // Nothing the export accepts is refused on the site.
+    for (const [expected, forms] of [['antithrombine', elided], ['facteur VII', factor]] as const) {
+      for (const text of forms) expect(grade(q({ ...qroc, answer: expected }), { text })).toBe(true);
+    }
   });
 });
 

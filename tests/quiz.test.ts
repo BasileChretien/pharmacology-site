@@ -139,6 +139,39 @@ describe('grade: short text', () => {
     expect(grade(bare, { text: "l'" })).toBe(false);
   });
 
+  it('ignores the article whatever its form or its apostrophe', () => {
+    const bare = q({ ...base, id: 'r', type: 'qroc', answer: 'antithrombine' });
+    for (const code of [0x27, 0x2019, 0x2018, 0x2bc, 0xb4, 0x60, 0x2032]) {
+      const mark = String.fromCharCode(code);
+      for (const start of ['l', 'd', 'de l']) expect(grade(bare, { text: `${start}${mark}antithrombine` })).toBe(true);
+    }
+    const charge = q({ ...base, id: 's', type: 'qroc', answer: 'dose de charge' });
+    for (const text of ['la dose de charge', 'de la dose de charge', 'une dose de charge']) {
+      expect(grade(charge, { text })).toBe(true);
+    }
+    const factor = q({ ...base, id: 't', type: 'qroc', answer: 'facteur X' });
+    expect(grade(factor, { text: 'du facteur X' })).toBe(true);
+    // Only the start of the answer is an article: "dose charge" is another answer.
+    expect(grade(charge, { text: 'dose charge' })).toBe(false);
+    const word = q({ ...base, id: 'u', type: 'qroc', answer: 'dureté' });
+    expect(grade(word, { text: 'reté' })).toBe(false);
+  });
+
+  it('reads a Roman numeral and its Arabic form as one number', () => {
+    const factor = q({ ...base, id: 'v', type: 'qroc', answer: 'facteur VII' });
+    for (const text of ['facteur 7', 'Facteur vii', 'le facteur 7', 'facteurVII']) {
+      expect(grade(factor, { text })).toBe(true);
+    }
+    for (const text of ['facteur 8', 'facteur VIII', 'facteur 2', 'facteur 77']) {
+      expect(grade(factor, { text })).toBe(false);
+    }
+    const type2 = q({ ...base, id: 'w', type: 'qroc', answer: 'diabète de type 2' });
+    expect(grade(type2, { text: 'diabète de type II' })).toBe(true);
+    // Letters of a name are not numbers.
+    const vitamin = q({ ...base, id: 'x', type: 'qroc', answer: 'vitamine C' });
+    expect(grade(vitamin, { text: 'vitamine 100' })).toBe(false);
+  });
+
   it('takes a Greek letter and its name, joined or not, as the same answer', () => {
     const alpha = q({ ...base, id: 'f', type: 'qroc', answer: 'α1-bloquant' });
     expect(grade(alpha, { text: 'alpha-1 bloquant' })).toBe(true);
