@@ -1,0 +1,45 @@
+# Keeps the free Supabase projects from being paused for low activity.
+# Twice a day, scripts/supabase-keepalive.mjs makes a few API calls to each project, with the
+# public key the site already ships: no secret is needed. A failed run means a project did
+# not answer: it may be paused already (restore it from the dashboard) or its key changed.
+#
+# Projects: the site's own (PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_KEY), and any other
+# listed in the repository variable SUPABASE_KEEPALIVE_PROJECTS, one per line:
+# "<project URL> <publishable key>".
+#
+# GitHub turns off the schedules of a public repository after 60 days without activity. A
+# push turns this one back on, or: gh workflow enable supabase-keepalive.yml
+name: Keep Supabase awake
+
+on:
+  schedule:
+    # Off the hour: GitHub delays, and sometimes drops, scheduled runs when load peaks there.
+    - cron: '23 5 * * *'
+    - cron: '41 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts/supabase-keepalive.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Call each project
+        run: node scripts/supabase-keepalive.mjs
+        env:
+          SUPABASE_PROJECTS: |
+            ${{ vars.PUBLIC_SUPABASE_URL }} ${{ vars.PUBLIC_SUPABASE_KEY }}
+            ${{ vars.SUPABASE_KEEPALIVE_PROJECTS }}
