@@ -14,6 +14,9 @@ Static site built with Astro 7. Site text is in French; code, comments and docs 
 - Deployment: `.github/workflows/deploy.yml` publishes the review build to GitHub Pages on
   every push to `main`, as a preview (Basile's decision, 2026-12-05). The public launch must
   switch that workflow to `npm run build`.
+- `.github/workflows/supabase-keepalive.yml` calls the Supabase projects twice a day so the
+  Free plan does not pause them. It reads `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_KEY` and
+  `SUPABASE_KEEPALIVE_PROJECTS` (other projects): renaming these breaks it.
 - `npm run features`: redraw `docs/features.svg` from `docs/features.yaml`
 
 ## Layout

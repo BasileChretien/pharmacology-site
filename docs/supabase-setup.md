@@ -11,6 +11,12 @@ shows no account. Everything below is done once, by the owner of the project.
   e-mail comes first), and the built-in e-mail sender is for testing only (a few messages
   an hour). Before students use the page, set a custom SMTP provider under
   Authentication > Emails.
+- Against the pause, the workflow `.github/workflows/supabase-keepalive.yml` calls the project
+  twice a day with its public key (step 4). It keeps any other free project of yours awake as
+  well: add a line `<project URL> <publishable key>` to the repository variable
+  `SUPABASE_KEEPALIVE_PROJECTS`. A failed run is e-mailed by GitHub; it means a project did
+  not answer. GitHub turns off the schedule of a public repository after 60 days without
+  activity: a push, or `gh workflow enable supabase-keepalive.yml`, turns it back on.
 
 ## 2. Create the tables
 
