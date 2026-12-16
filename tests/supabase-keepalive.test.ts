@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   assertPublicKey,
+  configuredProjects,
   keepAliveRequests,
   parseProjects,
   pingProject,
@@ -41,15 +42,14 @@ describe('parseProjects', () => {
     expect(parseProjects(text)).toEqual([{ ref: REF, url: URL_A, key: PUBLISHABLE }]);
   });
 
-  it('drops a trailing slash and keeps each project once', () => {
-    const text = `${URL_A}/ ${PUBLISHABLE}\n${URL_A} ${PUBLISHABLE}`;
-    expect(parseProjects(text)).toEqual([{ ref: REF, url: URL_A, key: PUBLISHABLE }]);
+  it('drops a trailing slash', () => {
+    expect(parseProjects(`${URL_A}/ ${PUBLISHABLE}`)).toEqual([{ ref: REF, url: URL_A, key: PUBLISHABLE }]);
   });
 
   it('refuses a line without a key, with an address that is not a Supabase project, or with extra words', () => {
-    expect(() => parseProjects(URL_A)).toThrow(/line 1/);
+    expect(() => parseProjects(URL_A)).toThrow(/SUPABASE_KEEPALIVE_PROJECTS line 1/);
     expect(() => parseProjects(`https://example.com ${PUBLISHABLE}`)).toThrow(/supabase\.co/);
-    expect(() => parseProjects(`${URL_A} ${PUBLISHABLE} extra`)).toThrow(/line 1/);
+    expect(() => parseProjects(`# comment\n${URL_A} ${PUBLISHABLE} extra`)).toThrow(/SUPABASE_KEEPALIVE_PROJECTS line 2/);
   });
 
   it('never repeats the key in an error', () => {
@@ -60,6 +60,30 @@ describe('parseProjects', () => {
 
   it('returns nothing when nothing is configured', () => {
     expect(parseProjects('  \n \n')).toEqual([]);
+  });
+});
+
+describe('configuredProjects', () => {
+  const OTHER = 'zyxwvutsrqponmlkjihg';
+  const URL_B = `https://${OTHER}.supabase.co`;
+
+  it('puts the site project first, then the others, each once', () => {
+    const extra = `${URL_B} ${PUBLISHABLE}\n${URL_A} ${PUBLISHABLE}`;
+    expect(configuredProjects({ url: URL_A, key: PUBLISHABLE, extra }).map((item) => item.ref)).toEqual([REF, OTHER]);
+  });
+
+  it('works with the other projects alone, or with nothing', () => {
+    expect(configuredProjects({ extra: `${URL_B} ${PUBLISHABLE}` }).map((item) => item.ref)).toEqual([OTHER]);
+    expect(configuredProjects({ url: ' ', key: '', extra: '\n' })).toEqual([]);
+  });
+
+  it('names the site variables when only one of them is set, or when one is wrong', () => {
+    expect(() => configuredProjects({ url: URL_A })).toThrow(/PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_KEY/);
+    expect(() => configuredProjects({ url: URL_A, key: 'sb_secret_x' })).toThrow(/PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_KEY.*secret/);
+  });
+
+  it('counts the lines of the other projects from their own variable', () => {
+    expect(() => configuredProjects({ url: URL_A, key: PUBLISHABLE, extra: URL_B })).toThrow(/SUPABASE_KEEPALIVE_PROJECTS line 1/);
   });
 });
 
@@ -132,8 +156,9 @@ describe('pingProject', () => {
       return response(540, 'project paused');
     };
     const results = await pingProject(project, { fetch: down, sleep: noSleep, attempts: 3 });
-    expect(results.every((result) => !result.ok)).toBe(true);
-    expect(count).toBe(9);
+    expect(results).toHaveLength(1);
+    expect(results[0].ok).toBe(false);
+    expect(count).toBe(3);
     expect(results[0].detail).toMatch(/HTTP 540/);
   });
 
@@ -144,7 +169,7 @@ describe('pingProject', () => {
       return response(401, { message: 'Invalid API key' });
     };
     const results = await pingProject(project, { fetch: refused, sleep: noSleep });
-    expect(count).toBe(3);
+    expect(count).toBe(1);
     expect(results[0]).toMatchObject({ ok: false });
     expect(results[0].detail).toMatch(/HTTP 401/);
   });
@@ -161,6 +186,25 @@ describe('pingProject', () => {
     expect(results.every((result) => result.ok)).toBe(true);
   });
 
+  it('retries an answer cut off while its body is read', async () => {
+    let count = 0;
+    const healthy = healthyFetch();
+    const cut = async (url: string | URL | Request, init?: RequestInit) => {
+      count += 1;
+      if (count === 1) return { status: 200, ok: true, text: () => Promise.reject(new TypeError('terminated')) } as unknown as Response;
+      return healthy(url, init);
+    };
+    const results = await pingProject(project, { fetch: cut, sleep: noSleep });
+    expect(results.every((result) => result.ok)).toBe(true);
+  });
+
+  it('reports an answer that is always cut off, without throwing', async () => {
+    const cut = async () => ({ status: 200, ok: true, text: () => Promise.reject(new TypeError('terminated')) }) as unknown as Response;
+    const results = await pingProject(project, { fetch: cut, sleep: noSleep });
+    expect(results[0]).toMatchObject({ ok: false });
+    expect(results[0].detail).toMatch(/HTTP 200, then no complete answer \(terminated\)/);
+  });
+
   it('fails an answer of the wrong shape', async () => {
     const odd = async () => response(200, 'not json');
     const results = await pingProject(project, { fetch: odd, sleep: noSleep, attempts: 1 });
@@ -171,7 +215,7 @@ describe('pingProject', () => {
 describe('runKeepAlive', () => {
   it('succeeds when every project answers, and names each one', async () => {
     const lines: string[] = [];
-    const code = await runKeepAlive(`${URL_A} ${PUBLISHABLE}`, {
+    const code = await runKeepAlive({ url: URL_A, key: PUBLISHABLE }, {
       fetch: healthyFetch(),
       sleep: noSleep,
       log: (line: string) => lines.push(line),
@@ -183,7 +227,7 @@ describe('runKeepAlive', () => {
 
   it('fails, and points to the dashboard, when a project does not answer', async () => {
     const lines: string[] = [];
-    const code = await runKeepAlive(`${URL_A} ${PUBLISHABLE}`, {
+    const code = await runKeepAlive({ url: URL_A, key: PUBLISHABLE }, {
       fetch: async () => response(540, 'project paused'),
       sleep: noSleep,
       attempts: 1,
@@ -196,7 +240,7 @@ describe('runKeepAlive', () => {
 
   it('fails when no project is configured', async () => {
     const lines: string[] = [];
-    const code = await runKeepAlive(' \n', { fetch: healthyFetch(), sleep: noSleep, log: (line: string) => lines.push(line) });
+    const code = await runKeepAlive({ url: '', key: '', extra: ' \n' }, { fetch: healthyFetch(), sleep: noSleep, log: (line: string) => lines.push(line) });
     expect(code).toBe(1);
     expect(lines.join('\n')).toMatch(/no Supabase project/i);
   });
@@ -204,13 +248,14 @@ describe('runKeepAlive', () => {
   it('fails on a configuration error without calling anything', async () => {
     const calls: { url: string; init: RequestInit }[] = [];
     const lines: string[] = [];
-    const code = await runKeepAlive(`${URL_A} sb_secret_example123`, {
+    const code = await runKeepAlive({ url: URL_A, key: 'sb_secret_example123' }, {
       fetch: healthyFetch(calls),
       sleep: noSleep,
       log: (line: string) => lines.push(line),
     });
     expect(code).toBe(1);
     expect(calls).toHaveLength(0);
+    expect(lines.join('\n')).toContain('no project was called');
     expect(lines.join('\n')).not.toContain('sb_secret_example123');
   });
 });
