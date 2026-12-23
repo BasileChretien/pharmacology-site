@@ -1,0 +1,210 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: cast-conclusion
+    type: qru
+    tracks: [all]
+    stem: "Dans l'essai CAST, les médicaments supprimaient les battements en trop, mais les morts étaient plus nombreuses que sous placebo. Quelle leçon en tirer ?"
+    options:
+      - { text: "Il faut supprimer encore plus de battements pour réduire les morts" }
+      - { text: "Améliorer une mesure intermédiaire ne prouve pas un bénéfice pour le malade", correct: true }
+      - { text: "Le placebo a réduit le nombre de morts" }
+      - { text: "Un critère de laboratoire est plus fiable que le nombre de morts" }
+    explanation: "Les battements en trop étaient un critère de substitution. Le critère qui compte, la mort, allait dans l'autre sens."
+    sources: [cast-1991, surrogate-2022]
+
+  - id: cast-risque
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Dans l'essai CAST, 63 des 755 malades traités sont morts, contre 26 des 743 malades sous placebo. Par combien le risque de mourir était-il multiplié avec le médicament ? (une décimale)"
+    answer: "2,4"
+    explanation: "63 / 755 = 8,3 % ; 26 / 743 = 3,5 %. Le rapport des deux risques vaut environ 2,4."
+    sources: [cast-1991]
+
+  - id: random-role
+    type: qru
+    tracks: [all]
+    stem: "Quel est le rôle propre du tirage au sort ?"
+    options:
+      - { text: "Empêcher le malade de savoir ce qu'il reçoit" }
+      - { text: "Répartir au hasard les facteurs connus et inconnus entre les groupes", correct: true }
+      - { text: "Garantir que les malades ressemblent à ceux de la vraie vie" }
+      - { text: "Diminuer le nombre de malades nécessaires" }
+    explanation: "L'aveugle cache le traitement. Le tirage au sort rend les groupes comparables. La ressemblance avec la vraie vie dépend des critères d'entrée."
+    sources: [randomisation-2024]
+
+  - id: faux-tirage
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quelles méthodes d'attribution sont prévisibles, et donc à éviter ?"
+    options:
+      - { text: "La date de naissance paire ou impaire", correct: true }
+      - { text: "Le jour de la semaine", correct: true }
+      - { text: "Une liste au hasard gérée par un centre extérieur" }
+      - { text: "Des enveloppes opaques numérotées, préparées par une personne extérieure" }
+    explanation: "Date de naissance et jour de la semaine se connaissent d'avance : on peut choisir qui inclure. Le centre extérieur et les enveloppes opaques gardent l'attribution secrète."
+    sources: [randomisation-2024]
+
+  - id: secrete-aveugle-q
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un médecin découvre, avant d'inclure un malade, que le prochain traitement sera le placebo. Il attend et propose l'essai à un autre malade. Quelle protection a manqué ?"
+    options:
+      - { text: "Le double placebo" }
+      - { text: "Le critère principal unique" }
+      - { text: "L'assignation secrète", correct: true }
+      - { text: "La stratification" }
+    explanation: "L'attribution était connue avant l'inclusion. Cela crée un biais de sélection. L'aveugle, lui, protège après l'inclusion."
+    sources: [randomisation-2024]
+
+  - id: double-dummy-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On compare un comprimé à une injection, en double aveugle. Comment faire ?"
+    options:
+      - { text: "Donner le comprimé le matin et l'injection le soir" }
+      - { text: "Donner à chacun un comprimé et une injection, dont un seul est actif", correct: true }
+      - { text: "Prévenir seulement l'infirmier" }
+      - { text: "Faire deux essais séparés contre placebo" }
+    explanation: "C'est le double placebo (double dummy). Personne ne peut deviner, puisque tous reçoivent les deux formes."
+    sources: [ich-e9]
+
+  - id: placebo-refus
+    type: qru
+    tracks: [all]
+    stem: "Dans laquelle de ces situations un groupe sous placebo seul est-il en général inacceptable ?"
+    options:
+      - { text: "Un rhume banal, essai de cinq jours" }
+      - { text: "Une maladie sans traitement efficace connu" }
+      - { text: "Une infection mortelle pour laquelle un traitement efficace existe", correct: true }
+      - { text: "Une insomnie passagère, essai de deux nuits" }
+    explanation: "Quand un traitement disponible évite la mort ou un dommage irréversible, le placebo seul n'est en général pas acceptable."
+    sources: [ich-e10]
+
+  - id: croise-choix
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Pour laquelle de ces maladies un essai croisé convient-il ?"
+    options:
+      - { text: "Une appendicite aiguë" }
+      - { text: "Une migraine chronique, aux crises régulières", correct: true }
+      - { text: "Une pneumonie" }
+      - { text: "Un infarctus à la phase aiguë" }
+    explanation: "Il faut une maladie durable et stable : le malade doit revenir au même point avant la seconde période. Une maladie qui guérit ou s'aggrave vite ne convient pas."
+    sources: [plans-essais-2024]
+
+  - id: substitution-trouver
+    type: qrm
+    tracks: [all]
+    stem: "Parmi ces critères, lesquels sont des critères de substitution ?"
+    options:
+      - { text: "Le cholestérol dans le sang", correct: true }
+      - { text: "La survie" }
+      - { text: "La taille d'une tumeur au scanner", correct: true }
+      - { text: "La qualité de vie" }
+    explanation: "Un critère clinique dit comment la personne se sent, ce qu'elle peut faire, ou si elle survit. Les autres sont des intermédiaires."
+    sources: [surrogate-2022]
+
+  - id: composite-lire
+    type: qru
+    tracks: [all]
+    stem: "Deux groupes de 1 000 malades (chiffres inventés). Le traitement réduit le critère « mort ou douleur dans la poitrine ». Dans le détail, traitement contre placebo : morts, 40 contre 41 ; douleurs, 60 contre 110. Quelle conclusion est juste ?"
+    options:
+      - { text: "Le traitement réduit nettement la mortalité" }
+      - { text: "Le traitement est inutile" }
+      - { text: "La baisse vient des douleurs ; rien ne montre un effet sur les morts", correct: true }
+      - { text: "Le critère composite est interdit dans un essai" }
+    explanation: "Il faut regarder chaque événement. L'effet se concentre ici sur le moins grave, ce qui est fréquent avec un critère composite."
+    sources: [composite-2010]
+
+  - id: noninf-conclure
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un essai de non-infériorité a une marge de 5 points de perte d'efficacité. L'intervalle de confiance de la différence va d'une perte de 7 points à un gain de 1 point. Que conclure ?"
+    options:
+      - { text: "Le nouveau traitement est non inférieur" }
+      - { text: "Le nouveau traitement est supérieur" }
+      - { text: "La non-infériorité n'est pas montrée : une perte de plus de 5 points reste possible", correct: true }
+      - { text: "Les deux traitements sont équivalents" }
+    explanation: "Tout l'intervalle doit rester du bon côté de la marge. Ici il va jusqu'à 7 points de perte, au-delà des 5 acceptés."
+    sources: [ich-e9, noninf-2017]
+
+  - id: alpha-valeur
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Comment s'appelle le risque de conclure à un effet qui n'existe pas ? Répondez par la lettre grecque, en toutes lettres."
+    answer: "alpha"
+    explanation: "C'est le risque de première espèce, fixé en général à 5 % au plus. Le risque bêta est celui de manquer un effet réel."
+    sources: [ich-e9]
+
+  - id: evaluateur-aveugle
+    type: qru
+    tracks: [reeducation, odontologie, maieutique, infirmier]
+    stem: "Vous comparez deux techniques manuelles. Le malade et le praticien les connaissent. Quelle est la meilleure protection de la mesure ?"
+    options:
+      - { text: "Demander au praticien de noter le résultat tout de suite" }
+      - { text: "Faire mesurer le résultat par une personne qui ignore la technique utilisée", correct: true }
+      - { text: "Abandonner le tirage au sort" }
+      - { text: "Ne garder que les malades satisfaits" }
+    explanation: "Le double aveugle est impossible, mais l'évaluateur peut rester en aveugle. Le tirage au sort reste utile."
+    sources: [randomisation-2024]
+
+  - id: cas-publicite
+    type: qrm
+    tracks: [all]
+    stem: "Une publicité dit : « Essai randomisé en double aveugle. Notre médicament baisse le marqueur X de 40 % contre placebo, chez des adultes de 30 à 50 ans sans autre maladie. » Un traitement de référence existe déjà. Quelles critiques sont justes ?"
+    options:
+      - { text: "Le marqueur X n'est pas forcément un bénéfice pour le malade", correct: true }
+      - { text: "On ne sait pas si c'est mieux que le traitement de référence", correct: true }
+      - { text: "Le double aveugle fausse le résultat" }
+      - { text: "Ces malades peuvent être très différents des patients âgés et polypathologiques", correct: true }
+    explanation: "La méthode est bonne sur le tirage au sort et l'aveugle. Mais le critère, le comparateur et la population laissent trois questions ouvertes."
+    sources: [surrogate-2022, ich-e9, plans-essais-2024]
+
+  - id: perdus-itt
+    type: qru
+    tracks: [all]
+    stem: "Dans un essai, 30 malades arrêtent le comprimé à cause de nausées. Que faut-il faire de ces malades ?"
+    options:
+      - { text: "Les retirer de l'analyse, puisqu'ils n'ont pas pris le traitement" }
+      - { text: "Les remplacer par 30 nouveaux malades mieux portants" }
+      - { text: "Les compter dans le groupe placebo" }
+      - { text: "Continuer à les suivre et les analyser dans leur groupe de départ", correct: true }
+    explanation: "C'est l'intention de traiter. Retirer ceux qui supportent mal le traitement rend le résultat trop beau, et les groupes ne sont plus ceux du tirage au sort."
+    sources: [itt-2016]
+
+  - id: superiorite-negative
+    type: qru
+    tracks: [all]
+    stem: "Un petit essai de supériorité compare deux antalgiques et ne trouve pas de différence significative. Les auteurs concluent : « les deux se valent ». Que répondre ?"
+    options:
+      - { text: "C'est exact : pas de différence veut dire équivalents" }
+      - { text: "Ce n'est pas démontré : l'essai a pu manquer de malades, et aucune marge n'était fixée", correct: true }
+      - { text: "C'est faux : le plus ancien est forcément meilleur" }
+      - { text: "C'est exact si l'essai était en double aveugle" }
+    explanation: "Ne pas voir une différence n'est pas prouver qu'il n'y en a pas. Une équivalence demande des marges fixées avant."
+    sources: [ich-e9]
+
+  - id: resume-lire
+    type: qrm
+    tracks: [all]
+    stem: "Résumé d'un essai inventé : « 240 adultes avec une migraine ont été tirés au sort par des enveloppes opaques numérotées. Le comprimé A a été comparé au comprimé B, de couleur différente. Critère principal : douleur après deux heures, notée par le patient. » Quelles remarques sont justes ?"
+    options:
+      - { text: "L'assignation secrète est prévue", correct: true }
+      - { text: "Le patient peut deviner son traitement, et sa note de douleur peut s'en ressentir", correct: true }
+      - { text: "Il n'y a pas de groupe témoin" }
+      - { text: "Le critère principal est un critère de substitution" }
+    explanation: "Les enveloppes protègent l'entrée dans l'essai. Mais la couleur casse l'aveugle, et la douleur est notée par le patient. B sert de témoin, et la douleur est un critère clinique."
+    sources: [randomisation-2024, ich-e9, surrogate-2022]
+
+  - id: plus-de-malades
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Même alpha, même puissance, même risque dans le groupe témoin. Pourquoi un essai demande-t-il 3 200 malades par groupe et un autre 430 ?"
+    options:
+      - { text: "Le premier cherche une différence plus petite", correct: true }
+      - { text: "Le premier est en double aveugle" }
+      - { text: "Le premier utilise un placebo" }
+      - { text: "Le premier accepte un risque bêta plus grand" }
+    explanation: "Une petite différence se distingue mal du hasard : il faut plus de malades. Accepter un risque bêta plus grand en demanderait moins."
+    sources: [ich-e9]

@@ -1,0 +1,619 @@
+---
+title: "Les résultats d'un essai : risques, NST, intervalle de confiance, P"
+summary: "« Réduit le risque de 50 % » peut vouloir dire beaucoup, ou presque rien. Calculer les réductions absolue et relative, le nombre de sujets à traiter, et lire un intervalle de confiance sans se tromper."
+level: cycle-2
+tracks: [all]
+curriculum: [med-r2c:323, pha-g-cycle]
+review:
+  status: drafted
+sources:
+  - id: arr-2016
+    title: "Common pitfalls in statistical analysis: Absolute risk reduction, relative risk reduction, and number needed to treat (Ranganathan et coll.)"
+    publisher: "Perspect Clin Res, 2016 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4763519/"
+    accessed: 2026-12-23
+  - id: or-2021
+    title: "Foundational Statistical Principles in Medical Research: A Tutorial on Odds Ratios, Relative Risk, Absolute Risk, and Number Needed to Treat (Monaghan et coll.)"
+    publisher: "Int J Environ Res Public Health, 2021 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8198228/"
+    accessed: 2026-12-23
+  - id: nnt-2017
+    title: "Number needed to treat (NNT) in clinical literature: an appraisal (Mendes et coll.)"
+    publisher: "BMC Med, 2017 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5455127/"
+    accessed: 2026-12-23
+  - id: pvalue-2016
+    title: "Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations (Greenland et coll.)"
+    publisher: "Eur J Epidemiol, 2016 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/"
+    accessed: 2026-12-23
+  - id: ic-2015
+    title: "Common pitfalls in statistical analysis: P values, statistical significance and confidence intervals (Ranganathan et coll.)"
+    publisher: "Perspect Clin Res, 2015 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4394578/"
+    accessed: 2026-12-23
+  - id: clinsig-2021
+    title: "Statistical significance or clinical significance? A researcher's dilemma for appropriate interpretation of research results (Sharma et coll.)"
+    publisher: "Saudi J Anaesth, 2021 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8477766/"
+    accessed: 2026-12-23
+  - id: itt-2016
+    title: "Common pitfalls in statistical analysis: Intention-to-treat versus per-protocol analysis (Ranganathan et coll.)"
+    publisher: "Perspect Clin Res, 2016 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4936074/"
+    accessed: 2026-12-23
+  - id: subgroup-2021
+    title: "Reporting and interpretation of subgroup analyses in heart failure randomized controlled trials (Khan et coll.)"
+    publisher: "ESC Heart Fail, 2021 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7835611/"
+    accessed: 2026-12-23
+  - id: survie-2021
+    title: "Survival analysis: A primer for the clinician scientists (Rai et coll.)"
+    publisher: "Indian J Gastroenterol, 2021 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8743691/"
+    accessed: 2026-12-23
+  - id: cox-2003
+    title: "Survival analysis part II: multivariate data analysis--an introduction to concepts and methods (Bradburn et coll.)"
+    publisher: "Br J Cancer, 2003 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2394368/"
+    accessed: 2026-12-23
+  - id: ich-e9
+    title: "ICH E9 : principes statistiques des essais cliniques"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e-9-statistical-principles-clinical-trials-step-5_en.pdf"
+    accessed: 2026-12-23
+  - id: cast-1991
+    title: "Mortality and morbidity in patients receiving encainide, flecainide, or placebo : the Cardiac Arrhythmia Suppression Trial, 1991 (résumé)"
+    publisher: "New England Journal of Medicine"
+    url: "https://doi.org/10.1056/NEJM199103213241201"
+    accessed: 2026-12-23
+  - id: consort-2025
+    title: "CONSORT 2025 statement: Updated guideline for reporting randomised trials (Hopewell et coll.)"
+    publisher: "PLoS Med, 2025 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11996237/"
+    accessed: 2026-12-23
+updated: 2026-12-24
+---
+
+M. Karim Belaïd (personnage fictif), 61 ans, vous tend un article découpé dans un journal :
+
+« Regardez : ce médicament **réduit de moitié** le risque d'attaque cérébrale (AVC, accident vasculaire
+cérébral) ! Mon médecin ne m'en a
+même pas parlé. »
+
+Vous retrouvez l'essai (inventé, lui aussi). 10 000 personnes comme M. Belaïd, suivies 5 ans. Attaques
+cérébrales : **2 %** sous placebo, **1 %** sous médicament.
+
+« Réduit de moitié » est donc **exact**. Et pourtant, le médecin a raison d'hésiter. À la fin de cette
+leçon, vous saurez dire pourquoi, en une phrase et sans formule.
+
+Avant de lire des chiffres, il faut que l'essai soit bien construit : voyez
+[les essais cliniques](../essais-cliniques/).
+
+## Du tableau aux risques
+
+Tout part d'un tableau à quatre cases. Voici un essai inventé, avec 200 malades par groupe, suivis
+**2 ans** :
+
+| | Événement | Pas d'événement | Total |
+| --- | --- | --- | --- |
+| **Traitement** | 30 | 170 | 200 |
+| **Témoin** | 40 | 160 | 200 |
+
+Exemple fictif.
+
+Le **risque** est la part des personnes qui ont l'événement :
+
+- risque avec le traitement : 30 / 200 = 0,15 = **15 %** ;
+- risque du groupe témoin, ou **risque de base** : 40 / 200 = 0,20 = **20 %**.
+
+De ces deux nombres sort tout le reste [[1]](#source-arr-2016) [[2]](#source-or-2021) :
+
+| Mesure | Calcul | Ici | En mots |
+| --- | --- | --- | --- |
+| **Risque relatif** (RR) | risque traité / risque témoin | 0,15 / 0,20 = **0,75** | Le risque est multiplié par 0,75 |
+| **Réduction relative du risque** (RRR) | 1 − RR | **25 %** | Un quart du risque de base disparaît |
+| **Réduction absolue du risque** (RRA) | risque témoin − risque traité | 0,20 − 0,15 = 0,05 = **5 points** | 5 personnes sur 100 évitent l'événement |
+| **Nombre de sujets à traiter** (NST, *NNT*) | 1 / RRA | 1 / 0,05 = **20** | 20 personnes à traiter **pendant 2 ans** pour un événement évité |
+
+D'après [[1]](#source-arr-2016) [[2]](#source-or-2021).
+
+Un RR de **1** veut dire : aucune différence. Moins de 1 : risque plus **bas** avec le traitement. Plus
+de 1 : risque plus **élevé** [[2]](#source-or-2021).
+
+On dit « 5 **points** » et non « 5 % » pour la réduction absolue : cela évite la confusion avec la
+réduction relative.
+
+## Relatif ou absolu : le piège des pourcentages
+
+Une réduction relative de 50 % peut correspondre à deux situations très différentes [[1]](#source-arr-2016) :
+
+- de **80 % à 40 %** : 40 personnes sur 100 évitent l'événement. C'est énorme ;
+- de **2 % à 1 %** : une seule sur 100. C'est souvent peu, mais tout dépend de l'événement : une mort
+  évitée pèse plus qu'un rhume évité.
+
+Le même « moins 50 % », et un effet 40 fois plus petit. Avec la réduction relative **seule**, on ne
+peut pas savoir dans quel cas on se trouve [[1]](#source-arr-2016).
+
+<RiskGrid
+  title="La même réduction relative, des effets très différents"
+  task="Laissez la réduction relative à 50 % et baissez le risque sans traitement de 40 à 4 pour 100. Que devient le NST ?"
+/>
+
+Quand la réduction relative est la même, on trouve vite le NST de chaque personne à partir de son risque
+de base. Avec une réduction relative de 25 % :
+
+| Risque de base | RRA | NST |
+| --- | --- | --- |
+| 40 % | 40 × 0,25 = 10 points | 1 / 0,10 = **10** |
+| 20 % | 5 points | **20** |
+| 4 % | 1 point | **100** |
+
+Exemple fictif ; le calcul suit [[1]](#source-arr-2016).
+
+Les médecins eux-mêmes **surestiment** un traitement quand on ne leur donne que le chiffre relatif
+[[1]](#source-arr-2016). C'est pourquoi les règles de publication (CONSORT) demandent les deux, quand on compte des
+événements : l'absolu **et** le relatif [[1]](#source-arr-2016) [[13]](#source-consort-2025).
+
+<Verif
+  question="Un traitement fait passer le risque de 8 % à 6 %. Quelle est la réduction absolue ?"
+  options={["25 %", "2 points", "75 %"]}
+  correct={1}
+  explication="8 − 6 = 2 points. La réduction relative, elle, est de 2 / 8 = 25 %. Les deux sont vraies ; elles ne disent pas la même chose."
+/>
+
+## Le nombre de sujets à traiter
+
+Le NST dit **combien de personnes** il faut traiter, **pendant combien de temps**, pour qu'une de
+plus évite l'événement [[3]](#source-nnt-2017). Plus il est petit, plus le traitement est efficace dans cette
+situation.
+
+Trois règles pour ne pas le trahir :
+
+1. **Toujours une durée.** « NST de 20 » ne veut rien dire ; « NST de 20 **sur 5 ans** », oui
+   [[3]](#source-nnt-2017).
+2. **Toujours un comparateur.** Il vaut pour **ce** traitement contre **ce** témoin, chez **ces**
+   malades. Il dépend du risque de base [[3]](#source-nnt-2017).
+3. **On arrondit vers le haut**, par habitude : 6,25 personnes devient 7. On ne traite pas un quart de
+   personne.
+
+### Le nombre de sujets pour nuire
+
+Le même calcul marche pour un effet indésirable. On l'appelle le **nombre de sujets pour nuire**
+(*NNH*, ou NNTH) [[3]](#source-nnt-2017) : combien de personnes traiter pour causer **un** cas de plus.
+
+Exemple réel, l'[essai CAST](../essais-cliniques/) : l'encaïnide ou le flécaïnide, après un infarctus.
+Suivi moyen : dix mois. 63 morts sur 755 malades traités, 26 sur 743 sous placebo [[12]](#source-cast-1991). On
+calcule l'**augmentation absolue** du risque :
+
+$$
+\frac{63}{755} - \frac{26}{743} \approx 0{,}083 - 0{,}035 = 0{,}048
+\qquad
+\frac{1}{0{,}048} \approx 21
+$$
+
+En dix mois, le médicament causait donc environ **une mort de plus pour 21 malades traités**.
+
+**Comparer NST et NNH**, c'est déjà peser bénéfice et risque. Mais il faut comparer la **gravité** : un
+infarctus évité ne vaut pas une bouche sèche.
+
+<Verif
+  question="Le NST d'un traitement est de 50 sur 2 ans. Que se passe-t-il pour les 49 autres ?"
+  options={["Ils ont tous un effet indésirable", "Le traitement ne change rien pour eux, sur cet événement", "Ils ont l'événement"]}
+  correct={1}
+  explication="La plupart n'auraient pas eu l'événement de toute façon, et quelques-uns l'ont malgré le traitement. Aucun moyen de savoir d'avance qui est le « un »."
+/>
+
+## Risque relatif ou odds ratio ?
+
+L'*odds*, ou **cote**, est une autre façon de compter : événements divisés par **non-événements**.
+L'**odds ratio** (OR, rapport de cotes) est le rapport de deux cotes [[2]](#source-or-2021).
+
+Dans notre tableau : (30 / 170) divisé par (40 / 160) = 0,176 / 0,25 ≈ **0,71**. Le RR, lui, valait
+0,75. L'OR est **plus loin de 1** que le RR (sauf si les deux valent 1). Pourquoi ? On divise par les
+non-événements, qui sont toujours moins nombreux que le total.
+
+- Événement **fréquent** : l'OR fait paraître l'effet plus grand.
+- Événement **rare** : ils sont presque égaux. Avec 3 événements sur 200 contre 4 sur 200, le RR vaut
+  0,75 et l'OR aussi, à moins d'un centième près.
+
+| Étude | Mesure utilisée |
+| --- | --- |
+| Essai, étude de cohorte | **RR** (l'OR est possible) |
+| Étude **cas-témoins** | **OR** seulement : on a choisi le nombre de malades, donc on ne connaît pas le risque réel |
+
+D'après [[2]](#source-or-2021). Ces types d'études sont présentés dans [la lecture critique](../lecture-critique/).
+
+## L'intervalle de confiance : la zone des valeurs plausibles
+
+Un essai donne **un** résultat. Un autre essai identique en donnerait un autre, à cause du hasard.
+L'**intervalle de confiance à 95 %** (IC 95 %) montre l'éventail des effets **compatibles avec les
+données**, si l'essai a été bien mené [[4]](#source-pvalue-2016).
+
+D'où vient le « 95 % » ? Si l'on refaisait l'essai un très grand nombre de fois, environ 95 intervalles
+sur 100 contiendraient le vrai effet [[4]](#source-pvalue-2016). Ce chiffre parle donc de la **méthode**. Dire
+« il y a 95 % de chances que le vrai effet soit dans *cet* intervalle » est une erreur classique
+[[4]](#source-pvalue-2016).
+
+Il dit deux choses à la fois :
+
+- **La différence est-elle significative ?** L'intervalle contient-il la valeur « aucune différence » ? C'est **0** pour
+  une différence, et **1** pour un RR, un OR ou un HR.
+- **De quelle taille ?** Regardez les **deux bouts** : le plus petit effet plausible et le plus grand.
+
+Plus l'essai est grand, plus l'intervalle est **étroit**, donc précis.
+
+<TrialInterval
+  title="Un même effet observé, des essais de tailles différentes"
+  task="Gardez 10 points de baisse et augmentez le nombre de personnes. Puis essayez 2 points avec 5 000 personnes."
+/>
+
+### Un exemple réel
+
+Des enfants ont une bronchiolite. On compare la dexaméthasone, un corticoïde, à un placebo.
+Hospitalisations : 39,7 % contre 41,0 %, soit −1,3 point, **IC 95 % de −9,2 à +6,5** [[5]](#source-ic-2015).
+
+L'intervalle contient 0 : la différence n'est pas significative. Mais lisez les bouts : le traitement
+pourrait éviter 9 hospitalisations sur 100, ou en **ajouter** 6. On ne peut pas dire « il ne fait
+rien ». On dit : « cet essai **ne permet pas de conclure** ».
+
+Deux résultats « non significatifs » peuvent dire des choses très différentes. Exemples inventés, en
+points de différence :
+
+| Intervalle | Lecture |
+| --- | --- |
+| de −15 à +12 : **large** | On ne sait presque rien. Un grand bénéfice et un grand danger restent possibles |
+| de −1 à +1 : **étroit** | Un effet important, dans un sens ou dans l'autre, est peu compatible avec les données |
+
+Exemple fictif ; la lecture suit [[4]](#source-pvalue-2016).
+
+<Verif
+  question="Un RR de 0,80, IC 95 % de 0,62 à 1,03. Que dire ?"
+  options={["Le traitement réduit le risque de 20 %, c'est prouvé", "Le traitement n'a aucun effet, c'est prouvé", "La différence n'est pas significative : l'intervalle contient 1, et l'essai ne permet pas de conclure"]}
+  correct={2}
+  explication="Pour un rapport, « aucune différence » vaut 1. L'intervalle va d'une baisse de 38 % à une hausse de 3 % : un effet utile reste possible, une absence d'effet aussi."
+/>
+
+## La valeur de P : ce qu'elle dit, et ne dit pas
+
+On part d'une supposition : « le traitement ne fait rien ». C'est l'**hypothèse nulle**, ou H0.
+L'hypothèse contraire, H1, dit : « il y a une différence ».
+
+**P** est la probabilité d'obtenir une différence **au moins aussi grande** que celle observée, **si le
+traitement ne faisait rien** (et si l'essai a été correctement mené) [[4]](#source-pvalue-2016).
+
+Par habitude, on parle de résultat « **statistiquement significatif** » quand P est inférieur à
+**0,05** [[11]](#source-ich-e9). Ce seuil est le risque **alpha**, choisi avant l'essai. P, lui, se calcule après.
+
+P est petit ? Les données seraient **surprenantes** si le traitement ne faisait rien. C'est tout.
+
+| On entend souvent… | Pourquoi c'est faux |
+| --- | --- |
+| « P = 0,03 : il y a 3 % de chances que ce soit dû au hasard » | P est calculé **en supposant** que seul le hasard joue. Il ne peut pas dire si c'est le cas |
+| « P = 0,03 : l'effet a 97 % de chances d'être vrai » | P n'est pas la probabilité d'une hypothèse |
+| « P = 0,20 : le traitement ne marche pas » | L'essai est peut-être trop petit. Regardez l'intervalle |
+| « P = 0,001 : l'effet est très grand » | Un effet minuscule donne un très petit P si l'essai est énorme |
+
+D'après [[4]](#source-pvalue-2016).
+
+La première erreur est très répandue. À l'examen, utilisez la définition ci-dessus.
+
+### Significatif ne veut pas dire important
+
+La **significativité statistique** dit : ces données seraient surprenantes si le traitement ne faisait
+rien. La **pertinence clinique** dit : cette différence **change quelque chose** pour les malades
+[[6]](#source-clinsig-2021). Avec 5 000 personnes
+par groupe, le schéma ci-dessus rend « significative » une baisse de 2 points. Reste à savoir si elle
+vaut le traitement, son prix et ses effets indésirables.
+
+<Verif
+  question="Un essai de 30 000 personnes montre qu'un médicament baisse la tension de 0,8 mmHg de plus que le placebo, P = 0,001. Quelle lecture est juste ?"
+  options={["Différence significative, mais trop petite pour compter à elle seule", "Effet très important, car P est très petit", "Effet dû au hasard"]}
+  correct={0}
+  explication="Un très grand essai détecte un effet minuscule. P ne mesure pas la taille de l'effet : il faut lire le chiffre lui-même et son intervalle."
+/>
+
+## Les deux façons de se tromper
+
+| | En réalité, pas d'effet | En réalité, un effet |
+| --- | --- | --- |
+| **L'essai conclut à un effet** | Erreur **alpha** (faux positif) | Bonne conclusion |
+| **L'essai ne conclut pas** | Bonne conclusion | Erreur **bêta** (faux négatif) |
+
+D'après [[11]](#source-ich-e9). Alpha est fixé en général à 5 % au plus ; bêta, à 10 ou 20 % [[11]](#source-ich-e9).
+
+La **puissance** est 100 % moins bêta, donc en général 80 à 90 %. C'est la chance de voir un effet, s'il
+existe et s'il a la taille prévue. Un essai trop petit manque de puissance : il risque de passer à côté.
+
+### Plus on cherche, plus on trouve par hasard
+
+Quand il n'y a **aucun effet**, un test sur vingt est quand même « positif », par hasard. Faites donc
+**20 tests** sans aucun effet réel. La probabilité d'en avoir **au moins un** de positif est :
+
+$$
+1 - 0{,}95^{20} \approx 0{,}64
+$$
+
+Près de **deux chances sur trois**. (Ce calcul suppose des tests indépendants.)
+
+<Explorer
+  title="Vingt questions à la fois"
+  task="Passez d'une seule analyse à vingt. Aucun effet n'existe vraiment."
+  items={[
+    {
+      label: "Tester sans effet réel",
+      scene: "many-tests",
+      states: ["Une analyse", "Vingt analyses"],
+      text: "Chaque disque est une analyse statistique faite dans l'essai.",
+      off: "Une analyse : le plus souvent, elle ne montre rien, et c'est juste.",
+      on: "Vingt analyses : l'une d'elles, d'une autre couleur, est « positive » par hasard. C'est celle qu'on risque de publier.",
+    },
+  ]}
+/>
+
+C'est pourquoi un essai a **un** critère principal, choisi avant.
+
+### Les sous-groupes
+
+« Le traitement ne marche pas dans l'ensemble, mais il marche chez les femmes de plus de 65 ans. »
+Méfiance. Les analyses en sous-groupes donnent des **faux positifs** (on a multiplié les tests) et des
+**faux négatifs** (chaque sous-groupe est petit) [[8]](#source-subgroup-2021). Beaucoup ont été démenties ensuite
+[[8]](#source-subgroup-2021).
+
+Un sous-groupe mérite l'attention si [[8]](#source-subgroup-2021) :
+
+- il était **prévu avant** l'essai, avec le sens attendu de la différence ;
+- il est défini par une caractéristique **présente au départ** ;
+- un **test d'interaction** est positif : il compare directement l'effet dans les deux sous-groupes.
+
+« Significatif chez les hommes, non significatif chez les femmes » **ne prouve pas** une différence
+entre les deux. Exemple inventé :
+
+| Sous-groupe | RR | IC 95 % | Lecture trop rapide |
+| --- | --- | --- | --- |
+| Hommes | 0,70 | 0,52 à 0,94 | « Ça marche » |
+| Femmes | 0,80 | 0,60 à 1,07 | « Ça ne marche pas » |
+
+Exemple fictif. Les deux intervalles se recouvrent presque entièrement, et le test d'interaction donne
+P ≈ 0,5. Rien ne montre que l'effet soit différent chez les femmes. La règle suit
+[[8]](#source-subgroup-2021).
+
+## Qui analyse-t-on ? Intention de traiter et per protocole
+
+Dans tout essai, des gens arrêtent leur traitement, changent de groupe ou disparaissent. Que faire
+d'eux ?
+
+- **Intention de traiter** (ITT) : on analyse **tous** les participants, dans le groupe où le **tirage
+  au sort** les a mis, même s'ils n'ont pas pris le traitement [[7]](#source-itt-2016).
+- **Per protocole** (PP) : on ne garde que ceux qui ont suivi les règles [[7]](#source-itt-2016).
+
+<Explorer
+  title="Garder tout le monde, ou trier ?"
+  task="Passez d'une analyse à l'autre."
+  items={[
+    {
+      label: "Un groupe après le tirage au sort",
+      scene: "all-kept",
+      states: ["Per protocole", "Intention de traiter"],
+      text: "Le cadre contient toutes les personnes tirées au sort dans ce groupe.",
+      off: "Per protocole : on retire, d'une croix, celles qui n'ont pas suivi les règles. Le groupe n'est plus celui du tirage au sort.",
+      on: "Intention de traiter : on garde tout le monde. Le groupe reste comparable à l'autre.",
+    },
+  ]}
+/>
+
+L'ITT est la **référence**, pour trois raisons [[7]](#source-itt-2016) :
+
+1. elle garde les groupes **comparables** ;
+2. elle évite d'écarter ceux qui vont mal ;
+3. elle ressemble à la **vraie vie**, où tout le monde ne prend pas son traitement.
+
+Le PP montre l'effet chez ceux qui ont bien suivi le traitement, et tend à l'**exagérer**
+[[7]](#source-itt-2016).
+
+Exemple réel : donner tôt des aliments allergisants aux nourrissons évite-t-il l'allergie ?
+[[7]](#source-itt-2016)
+
+| Analyse | Introduction précoce | Introduction habituelle |
+| --- | --- | --- |
+| **ITT** | 5,6 % d'allergies | 7,1 % : pas de différence significative |
+| **PP** | 2,4 % | 7,3 % : différence nette |
+
+D'après [[7]](#source-itt-2016). Qui a suivi le programme jusqu'au bout ? Peut-être les familles dont l'enfant
+supportait déjà bien ces aliments. Le PP ne peut pas trancher.
+
+**Exception** : un essai de **non-infériorité** veut montrer que le nouveau traitement n'est pas moins
+bon que l'ancien, au-delà d'une **marge** fixée avant : voyez
+[les essais cliniques](../essais-cliniques/). Ici, l'ITT peut faire croire que deux traitements se
+valent, car les abandons gomment les différences [[11]](#source-ich-e9). On regarde alors les **deux** analyses.
+
+## Les courbes de survie
+
+Parfois, la question n'est pas « combien ? » mais « **quand ?** » : décès, rechute, guérison. On suit
+chaque personne jusqu'à l'événement.
+
+La courbe de **Kaplan-Meier** part de 100 % et descend d'une marche à chaque événement. Si une personne
+part avant la fin, ou n'a pas encore eu l'événement, elle est **censurée** : elle compte jusqu'à sa
+dernière visite [[9]](#source-survie-2021).
+
+Exemple inventé, cinq personnes :
+
+| Mois | Que se passe-t-il ? | Encore suivies juste avant | Part sans événement |
+| --- | --- | --- | --- |
+| 2 | 1 rechute | 5 | 100 % × 4/5 = **80 %** |
+| 4 | 1 départ : **censurée** | 4 | 80 % (pas de marche) |
+| 6 | 1 rechute | 3 | 80 % × 2/3 ≈ **53 %** |
+| 9 | 1 rechute | 2 | 53 % × 1/2 ≈ **27 %** |
+
+Exemple fictif ; la méthode suit [[9]](#source-survie-2021). La personne partie au mois 4 a compté jusque-là, puis
+elle sort du calcul. La **médiane** est de 9 mois : c'est le premier moment où la courbe passe sous
+50 %.
+
+<Explorer
+  title="Deux courbes de survie"
+  task="Le trait plein : le groupe traité. Les tirets : le groupe témoin."
+  items={[
+    {
+      label: "Personnes sans événement, au fil du temps",
+      scene: "curve-survive",
+      states: ["Même évolution", "Écart"],
+      text: "Chaque marche vers le bas correspond à un ou plusieurs événements.",
+      off: "Même évolution : les deux courbes se suivent. Aucun bénéfice visible.",
+      on: "Écart : la courbe du groupe traité reste plus haute. Moins d'événements, ou plus tard.",
+    },
+  ]}
+/>
+
+Trois choses à lire :
+
+- la **médiane** : le moment où la moitié des personnes a eu l'événement. Si la courbe ne descend pas
+  sous 50 %, on écrit « médiane **non atteinte** » : c'est plutôt une bonne nouvelle ;
+- le **hazard ratio** (HR, rapport des risques instantanés) : à chaque instant, le risque dans un
+  groupe divisé par le risque dans l'autre. Moins de 1 : risque plus bas [[10]](#source-cox-2003). Ce n'est pas un
+  risque **total** sur toute la durée : un HR de 0,70 ne donne ni la RRA, ni le NST ;
+- le nombre de personnes **encore suivies** sous la courbe : à droite, il en reste peu, et la courbe
+  devient fragile.
+
+Le HR suppose que ce rapport reste à peu près **le même** du début à la fin [[10]](#source-cox-2003). Si les courbes
+se croisent, un seul HR résume **mal** ce qui se passe : il faut regarder les courbes.
+
+<Verif
+  question="Dans un essai de cancer : HR de décès 0,70, IC 95 % de 0,55 à 0,89. Quelle phrase est juste ?"
+  options={["30 % des malades sont guéris", "À chaque instant, le risque de décès est réduit d'environ 30 % ; la différence est significative", "Les malades vivent 30 % plus longtemps"]}
+  correct={1}
+  explication="Un HR est un rapport de risques instantanés. L'intervalle ne contient pas 1. Pour savoir combien de temps on gagne, il faut lire les médianes ou les courbes."
+/>
+
+## Expliquer un chiffre à un patient
+
+Les nombres parlent souvent mieux avec des **personnes** qu'avec des pourcentages, et avec la valeur
+**absolue** qu'avec la relative [[1]](#source-arr-2016) [[3]](#source-nnt-2017) :
+
+- « Sur **100 personnes** comme vous, suivies 5 ans, 2 font une attaque sans traitement, et 1 avec. »
+- Gardez le **même total** (100, ou 1 000) pour toutes les phrases.
+- Dites aussi ce qui **ne change pas** : « pour les 99 autres, il ne change rien sur ce point ».
+- Donnez l'effet indésirable **de la même façon**.
+
+Un dessin de 100 silhouettes, comme le schéma plus haut, peut aider. La suite est dans
+[la décision thérapeutique](../decision-therapeutique/).
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
+
+- Réflexe à l'examen : tableau à quatre cases, deux risques, puis **RR, RRR, RRA, NST**, avec la durée.
+- Ordre de lecture : **estimation**, **intervalle**, puis seulement P. L'intervalle contient toute
+  l'information utile [[4]](#source-pvalue-2016).
+- « Non significatif » se commente avec l'intervalle : un effet utile reste-t-il possible ?
+- Vérifiez que l'analyse principale est en **intention de traiter** [[7]](#source-itt-2016).
+- Un NST ne se transporte pas : chez une personne à plus **faible risque de base**, il augmente
+  [[1]](#source-arr-2016).
+
+<Explorer
+  title="Trois situations"
+  items={[
+    { label: "RRR de 33 %, risque de base 3 % sur 10 ans", text: "RRA : 1 point. NST : 100 sur 10 ans. Dites-le ainsi au patient." },
+    { label: "« Significatif dans le sous-groupe des diabétiques »", text: "Était-ce prévu avant ? Y a-t-il un test d'interaction ? Sinon, c'est une piste, pas une preuve." },
+    { label: "20 % de perdus de vue", text: "Demandez-vous où ils sont passés. S'ils sont partis parce qu'ils allaient mal, le résultat est trop beau." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers">
+
+- Un patient lit « −50 % » dans la presse : demandez avec lui « **de combien à combien ?** ».
+- Dans un essai, un participant qui arrête son traitement reste **suivi** : ses visites comptent encore
+  pour l'analyse en intention de traiter [[7]](#source-itt-2016).
+- Notez les arrêts **et leur raison** : un trou dans les données peut fausser le résultat.
+- « Significatif » n'est pas synonyme d'« important » [[6]](#source-clinsig-2021).
+
+<Explorer
+  title="Deux situations"
+  items={[
+    { label: "« Il a arrêté les comprimés, je ne l'appelle plus ? »", text: "Si, sauf s'il refuse le suivi. Ses données comptent dans son groupe de départ." },
+    { label: "Un pansement « réduit les infections de 60 % »", text: "Demandez de combien à combien. De 5 % à 2 %, il faut en traiter 34 pour éviter une infection." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique">
+
+- En maternité, beaucoup de risques graves sont **très faibles** au départ. Un risque « doublé » peut
+  rester minuscule : de 1 à 2 pour 10 000, c'est **un cas de plus pour 10 000**.
+- Donnez toujours les **deux** nombres à une femme inquiétée par un titre de journal.
+- Quand un événement est rare, un petit essai sans aucun cas ne rassure pas : voyez la
+  [règle de trois](../vie-medicament/).
+
+<Explorer
+  title="Deux situations"
+  items={[
+    { label: "« Ce médicament double le risque de malformation ! »", text: "De combien à combien ? De 1 à 2 pour 10 000 : un enfant de plus sur 10 000. L'information reste vraie, et change de poids." },
+    { label: "« L'étude ne montre pas de différence, donc aucun risque. »", text: "Regardez l'intervalle. S'il va jusqu'à un risque triplé, l'étude ne rassure pas." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie">
+
+- « 24 % de caries en moins » (chiffre inventé) : combien de caries en moins, **par enfant et par an** ?
+  Si les enfants ont en moyenne 0,50 nouvelle carie par an sans le produit et 0,38 avec, la différence
+  de moyennes est de **0,12 carie par an**. On ne parle pas ici de NST.
+- Plusieurs dents d'une même bouche ne sont **pas indépendantes**. Compter 300 dents chez 15 patients
+  comme 300 personnes rend l'intervalle faussement étroit.
+- Pour un antibiotique préventif, posez NST et NNH côte à côte : une infection évitée, et combien
+  d'allergies ou de diarrhées ?
+
+<Explorer
+  title="Une situation"
+  items={[
+    { label: "Infections après extraction : 4 % sans antibiotique, 2 % avec (chiffres inventés)", text: "RRA 2 points, NST 50. Cinquante personnes prennent l'antibiotique pour en protéger une." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie, ergothérapie, orthophonie, podologie">
+
+- Vos essais mesurent souvent des **scores** : douleur sur 10, distance de marche. On lit une
+  **différence de moyennes** et son intervalle ; « aucune différence » vaut 0.
+- Demandez la **plus petite différence qui compte** pour le patient (en anglais *minimal clinically
+  important difference*, MCID). Une douleur qui baisse de 0,3 sur
+  10 peut être significative, et ne rien changer [[6]](#source-clinsig-2021).
+- Les patients qui abandonnent les exercices restent dans l'analyse [[7]](#source-itt-2016). Sinon, on ne garde que
+  les plus motivés.
+
+<Explorer
+  title="Deux situations"
+  items={[
+    { label: "Marche : +12 mètres, IC 95 % de −5 à +29", text: "L'intervalle contient 0 : on ne peut pas conclure. Un gain de 29 mètres reste possible, une perte de 5 aussi." },
+    { label: "« Les patients assidus ont progressé deux fois plus »", text: "C'est une lecture per protocole. Les assidus étaient peut-être déjà en meilleure forme." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- **RRA** = risque témoin − risque traité. **RRR** = RRA / risque témoin. **NST** = 1 / RRA, arrondi vers
+  le haut, toujours avec une **durée**.
+- La réduction **relative** seule ne dit pas si l'effet compte : il faut le **risque de base**.
+- **IC 95 %** : les effets compatibles avec les données. Contient 0 (différence) ou 1 (rapport) ? Pas
+  significatif : la différence n'est pas démontrée. Ce n'est **pas** la preuve d'« aucun effet ».
+- **NNH** : le même calcul pour un effet indésirable. **Puissance** : la chance de voir un effet qui
+  existe.
+- **P** : probabilité d'une différence au moins aussi grande **si le traitement ne faisait rien**. Ni la
+  taille de l'effet, ni la probabilité que ce soit le hasard.
+- Statistiquement significatif **≠** cliniquement important.
+- **ITT** : tous, dans leur groupe de tirage au sort. C'est la référence. En non-infériorité, on regarde
+  aussi le per protocole.
+- Sous-groupe : prévu avant, et test d'**interaction**.
+- **OR** pour une étude cas-témoins ; **HR** pour une courbe de survie.
+
+**Et M. Belaïd ?** Risque de 2 % à 1 % : réduction relative de 50 %, réduction absolue de **1 point**,
+NST de **100** sur 5 ans. Vous lui dites : « Sur 100 personnes comme vous qui prennent ce comprimé tous
+les jours pendant 5 ans, une évite l'attaque. Une autre en fait une quand même. Pour les 98 autres, il ne change
+rien sur ce point, et il peut avoir des effets indésirables. » Il réfléchit : « Alors parlons-en avec
+mon médecin. » C'est exactement la bonne conclusion.

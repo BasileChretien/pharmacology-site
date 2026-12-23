@@ -1,0 +1,84 @@
+---
+// The difference found by a fictitious trial, with its 95 % confidence interval.
+// In MDX: <TrialInterval title="..." task="..." />
+import '../styles/diagrams.css';
+import { strings } from '../i18n';
+import { numberFormatter } from '../lib/diagram';
+import {
+  DIFFERENCE_TICKS,
+  differencePosition,
+  INTERVAL_CONTROLS,
+  INTERVAL_DEFAULTS,
+  INTERVAL_FRAME as FRAME,
+  intervalView,
+  RELEVANCE,
+} from '../lib/trial';
+import DiagramControls from './DiagramControls.astro';
+import DiagramFormula from './DiagramFormula.astro';
+
+interface Props {
+  title: string;
+  task?: string;
+}
+
+const { title, task } = Astro.props;
+const t = strings.trialInterval;
+const view = intervalView(INTERVAL_DEFAULTS, strings);
+const uid = `ti-${Math.random().toString(36).slice(2, 8)}`;
+const n = numberFormatter(strings.locale);
+const bottom = FRAME.height - FRAME.bottom;
+---
+
+<section class="diagram" data-diagram="trial-interval">
+  <p class="bloc-label">{strings.diagram.label} · {strings.diagram.fictitious}</p>
+  <p class="diagram-title" id={`${uid}-title`}>{title}</p>
+  {task && <p class="task">{task}</p>}
+
+  <figure>
+    <svg
+      viewBox={`0 0 ${FRAME.width} ${FRAME.height}`}
+      role="img"
+      aria-labelledby={`${uid}-title`}
+      aria-describedby={`${uid}-state`}
+    >
+      <g class="grid">
+        {DIFFERENCE_TICKS.map((v) => <line x1={differencePosition(v)} x2={differencePosition(v)} y1={FRAME.top} y2={bottom} />)}
+      </g>
+      <g class="ticks" aria-hidden="true">
+        {DIFFERENCE_TICKS.map((v) => <text x={differencePosition(v)} y={bottom + 20} text-anchor="middle">{n(v)}</text>)}
+      </g>
+      <line class="reference" x1={differencePosition(0)} x2={differencePosition(0)} y1={FRAME.top} y2={bottom} />
+      <line class="guide strong" x1={differencePosition(RELEVANCE)} x2={differencePosition(RELEVANCE)} y1={FRAME.top} y2={bottom} />
+      <path class="curve" fill="none" data-path="interval" d={view.paths.interval}></path>
+      <circle class="mark" r="6.5" data-attrs="point" {...view.attrs.point} />
+    </svg>
+    <p class="axis-title x">{t.xAxis}</p>
+  </figure>
+
+  <ul class="legend" aria-label={strings.diagram.legend}>
+    <li><span class="swatch dot" aria-hidden="true"></span>{t.legend.point}</li>
+    <li><span class="swatch solid" aria-hidden="true"></span>{t.legend.interval}</li>
+    <li><span class="swatch dashed" aria-hidden="true"></span>{t.legend.none}</li>
+    <li><span class="swatch dotted" aria-hidden="true"></span>{t.legend.relevance}</li>
+  </ul>
+
+  <dl class="readouts">
+    <div><dt>{t.readouts.outEffect}</dt><dd data-text="outEffect">{view.texts.outEffect}</dd></div>
+    <div><dt>{t.readouts.outInterval}</dt><dd data-text="outInterval">{view.texts.outInterval}</dd></div>
+  </dl>
+
+  <p class="state" id={`${uid}-state`} data-description aria-live="polite">{view.description}</p>
+
+  <DiagramControls uid={uid} controls={INTERVAL_CONTROLS} state={INTERVAL_DEFAULTS} view={view} labels={t.controls} />
+  <DiagramFormula tex={t.formula} note={t.formulaNote} />
+</section>
+
+<script>
+  import { strings } from '../i18n';
+  import { mountDiagram } from '../lib/diagram-dom';
+  import { INTERVAL_CONTROLS, INTERVAL_DEFAULTS, intervalView } from '../lib/trial';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-diagram="trial-interval"]')) {
+    mountDiagram(root, INTERVAL_CONTROLS, INTERVAL_DEFAULTS, (state) => intervalView(state, strings));
+  }
+</script>

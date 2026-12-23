@@ -1,0 +1,263 @@
+---
+// Pictograms of the lessons on evidence (life of a medicine, trials, critical appraisal,
+// decision, complementary medicine, non-drug treatments), drawn inside the <svg> of
+// Scene.astro. They hold no text. Every shape is a path built here.
+export const EVIDENCE_SCENES = [
+  'dev-funnel',
+  'dose-volunteers',
+  'trial-size',
+  'rare-catch',
+  'scale-weigh',
+  'coin-split',
+  'sealed-list',
+  'same-look',
+  'control-group',
+  'cross-over',
+  'margin-line',
+  'surrogate-gap',
+  'curve-survive',
+  'many-tests',
+  'all-kept',
+  'mixed-outcome',
+  'hidden-cause',
+  'late-start',
+  'forest-sum',
+  'funnel-gap',
+  'proof-stairs',
+  'look-direction',
+  'shared-table',
+  'three-circles',
+  'label-frame',
+  'beside-instead',
+  'effect-layers',
+  'dilute-none',
+  'plant-mix',
+  'move-week',
+  'device-stairs',
+  'look-away',
+] as const;
+export type EvidenceSceneName = (typeof EVIDENCE_SCENES)[number];
+
+import { arrow, box, ellipse, pill, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+type Point = [number, number];
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const cross = (x: number, y: number, k = 8): Shape => shape('pain-stop', `M${x - k} ${y - k}L${x + k} ${y + k}M${x + k} ${y - k}L${x - k} ${y + k}`);
+const tick = (x: number, y: number): Shape => shape('crs-curve', `M${x - 9} ${y}l7 8l13 -16`);
+const dots = (list: Point[], c = 'drug', radius = 5): Shape[] => list.map(([x, y]) => shape(c, disc(x, y, radius)));
+
+/** A person from the front; (x, y) is the centre of the head, k the size (1 = 60 high). */
+const person = (x: number, y: number, c = 'pain-skin', k = 0.4): Shape[] => [
+  shape(c, `M${x - 18 * k} ${y + 46 * k}Q${x - 18 * k} ${y + 15 * k} ${x} ${y + 15 * k}Q${x + 18 * k} ${y + 15 * k} ${x + 18 * k} ${y + 46 * k}Z`),
+  shape(c, disc(x, y, 11 * k)),
+];
+const crowd = (x: number, y: number, columns: number, rows: number, marked: number[] = [], gap = 18, c = 'pain-skin'): Shape[] =>
+  Array.from({ length: columns * rows }, (_, i) => person(x + (i % columns) * gap, y + Math.floor(i / columns) * 28, marked.includes(i) ? 'birth-blood' : c)).flat();
+const AXES = shape('crs-axis', 'M22 10V130H230');
+const FLOOR = shape('crs-axis', 'M10 130H230');
+const bar = (x: number, top: number, w: number, c: string, bottom = 130): Shape => shape(c, box(x, top, w, bottom - top));
+const interval = (x1: number, x2: number, y: number): Shape[] => [shape('crs-curve', `M${x1} ${y}H${x2}M${x1} ${y - 6}V${y + 6}M${x2} ${y - 6}V${y + 6}`), shape('target', disc((x1 + x2) / 2, y, 5))];
+const paper = (x: number, y: number, w: number, h: number): Shape => shape('ad-paper', box(x, y, w, h, 4));
+const lines = (x: number, y: number, w: number, count: number): Shape => shape('ad-paper-line', Array.from({ length: count }, (_, i) => `M${x} ${y + i * 12}H${x + w}`).join(''));
+
+// ---------------------------------------------------------------- A pair of scales, tilted to one side
+function scales(leftDown: boolean): Shape[] {
+  const [a, b] = leftDown ? [58, 34] : [34, 58];
+  const pan = (x: number, y: number): Shape[] => [
+    shape('crs-axis', `M${x} ${y}L${x - 26} ${y + 34}M${x} ${y}L${x + 26} ${y + 34}`),
+    shape('organ', `M${x - 32} ${y + 34}H${x + 32}Q${x + 26} ${y + 52} ${x} ${y + 52}Q${x - 26} ${y + 52} ${x - 32} ${y + 34}Z`),
+  ];
+  return [shape('crs-axis', `M56 ${a}L184 ${b}M120 46V136M92 138H148`), ...pan(56, a), ...pan(184, b)];
+}
+const weights = (leftDown: boolean): Shape[] => {
+  const [a, b] = leftDown ? [58, 34] : [34, 58];
+  return [shape('pain-star', disc(leftDown ? 46 : 56, a + 25, 9)), ...(leftDown ? [shape('pain-star', disc(68, a + 25, 9))] : []), shape('birth-blood', disc(leftDown ? 184 : 174, b + 25, 9)), ...(leftDown ? [] : [shape('birth-blood', disc(196, b + 25, 9))])];
+};
+
+// ---------------------------------------------------------------- Points of a funnel plot: small studies are low and spread
+const FUNNEL: Point[] = [[120, 26], [112, 44], [130, 46], [104, 64], [138, 66], [122, 70], [92, 88], [150, 86], [114, 92], [78, 110], [100, 112], [142, 110], [164, 112]];
+const FUNNEL_LEFT: Point[] = [[92, 88], [78, 110], [100, 112]];
+const has = (list: Point[], p: Point): boolean => list.some(([x, y]) => x === p[0] && y === p[1]);
+const stairs = (count: number): Shape[] => Array.from({ length: count }, (_, i) => shape('organ', box(18 + i * 52, 116 - i * 24, 48, 20 + i * 24, 3)));
+const WEEK = [22, 52, 82, 112, 142, 172, 202];
+
+const PICTURES: Record<EvidenceSceneName, Picture> = {
+  'dev-funnel': {
+    base: [shape('ad-glass', 'M24 44H216L142 104V146H98V104Z')],
+    off: dots([[36, 12], [58, 26], [78, 10], [100, 24], [122, 10], [144, 26], [166, 12], [188, 26], [208, 12], [70, 58], [96, 68], [122, 58], [148, 68], [172, 58]]),
+    on: [...dots([[70, 58], [96, 68], [148, 68], [172, 58], [110, 86]], 'crs-dash', 5), ...pill(107, 122)],
+  },
+  'dose-volunteers': {
+    base: [AXES],
+    off: [bar(40, 116, 30, 'drug'), ...person(55, 88)],
+    on: [116, 100, 80, 56].flatMap((top, i) => [bar(40 + i * 48, top, 30, 'drug'), ...person(55 + i * 48, top - 28)]),
+  },
+  'trial-size': {
+    base: [],
+    off: [...crowd(84, 50, 5, 2), ...pill(107, 12)],
+    on: [...crowd(12, 40, 13, 4), ...pill(107, 8)],
+  },
+  'rare-catch': {
+    base: [],
+    off: crowd(84, 50, 5, 2),
+    on: [...crowd(12, 22, 13, 4, [33]), shape('crs-curve', disc(138, 84, 18))],
+  },
+  'scale-weigh': { base: [], off: [...scales(false), ...weights(false)], on: [...scales(true), ...weights(true)] },
+  'coin-split': {
+    base: [shape('crs-dash', 'M120 8V142')],
+    off: [...crowd(24, 40, 5, 3), ...crowd(140, 40, 5, 3, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])],
+    on: [...crowd(24, 40, 5, 3, [1, 5, 8, 11, 14]), ...crowd(140, 40, 5, 3, [0, 4, 7, 10, 13])],
+  },
+  'sealed-list': {
+    base: person(38, 52, 'inf-white', 1),
+    off: [paper(96, 22, 118, 106), lines(130, 42, 70, 6), ...dots([[112, 42], [112, 66], [112, 78]], 'drug', 5), ...dots([[112, 54], [112, 90], [112, 102]], 'target', 5), shape('crs-dash', 'M52 52L92 42M52 54L92 96')],
+    on: [paper(96, 36, 118, 80), shape('ad-paper-line', 'M96 38L155 82L214 38'), shape('birth-blood', disc(155, 82, 11))],
+  },
+  'same-look': {
+    base: [...person(48, 78, 'pain-skin', 0.9), ...person(192, 78, 'inf-white', 0.9)],
+    off: [...pill(84, 34), shape('substrate', box(138, 30, 22, 22, 4)), shape('crs-dash', 'M60 72L88 54M180 72L152 58')],
+    on: [paper(76, 24, 36, 34), paper(128, 24, 36, 34), ...pill(81, 34), ...pill(133, 34)],
+  },
+  'control-group': {
+    base: [AXES],
+    off: [bar(40, 36, 30, 'target'), bar(76, 80, 30, 'drug'), arrow(60, 20, 90, 64)],
+    on: [bar(40, 36, 30, 'target'), bar(76, 80, 30, 'drug'), bar(144, 36, 30, 'target'), bar(180, 74, 30, 'organ'), shape('crs-dash', 'M80 80H226')],
+  },
+  'cross-over': {
+    base: [...person(24, 28, 'pain-skin', 0.6), ...person(24, 94, 'pain-skin', 0.6)],
+    off: [arrow(48, 40, 226, 40), arrow(48, 106, 226, 106), ...pill(122, 16), shape('substrate', box(126, 80, 18, 18, 3))],
+    on: [arrow(48, 40, 108, 40), arrow(150, 40, 226, 40), arrow(48, 106, 108, 106), arrow(150, 106, 226, 106), ...pill(62, 16), shape('substrate', box(180, 14, 18, 18, 3)), shape('substrate', box(66, 80, 18, 18, 3)), ...pill(176, 82), shape('crs-dash', 'M129 8V142')],
+  },
+  'margin-line': {
+    base: [shape('crs-axis', 'M14 130H226M150 12V130'), shape('crs-dash', 'M76 12V130')],
+    off: [...interval(48, 172, 70), shape('birth-blood', box(48, 76, 28, 6))],
+    on: [...interval(96, 176, 70), tick(200, 44)],
+  },
+  'surrogate-gap': {
+    base: [],
+    off: [AXES, shape('crs-curve', 'M30 34Q90 40 130 84T226 112'), arrow(180, 40, 180, 84)],
+    on: [
+      shape('crs-dash', 'M120 10V140'),
+      ...[0, 1].flatMap((side) => [0, 1, 2, 3, 4, 5].flatMap((i) =>
+        person(28 + side * 124 + (i % 3) * 30, 28 + Math.floor(i / 3) * 62, i === 1 + side || i === 3 + side ? 'birth-blood' : 'pain-skin', 0.8))),
+    ],
+  },
+  'curve-survive': {
+    base: [AXES],
+    off: [shape('crs-curve', 'M24 18H56V36H92V56H128V74H164V92H226'), shape('crs-dash', 'M24 20H52V38H90V60H126V78H168V94H226')],
+    on: [shape('crs-curve', 'M24 18H66V28H110V40H154V50H226'), shape('crs-dash', 'M24 20H46V44H76V70H108V92H146V108H226')],
+  },
+  'many-tests': {
+    base: [],
+    off: [shape('organ', disc(120, 72, 22))],
+    on: Array.from({ length: 20 }, (_, i) => shape(i === 12 ? 'pain-star' : 'organ', disc(30 + (i % 5) * 45, 22 + Math.floor(i / 5) * 35, 13))),
+  },
+  'all-kept': {
+    base: [shape('crs-axis', box(8, 12, 224, 126, 10))],
+    off: [...crowd(26, 34, 11, 3), ...[3, 7, 14, 20, 27].map((i) => cross(26 + (i % 11) * 18, 40 + Math.floor(i / 11) * 28, 9))],
+    on: [...crowd(26, 34, 11, 3), tick(204, 122)],
+  },
+  'mixed-outcome': {
+    base: [AXES],
+    off: [bar(56, 30, 44, 'organ'), bar(146, 82, 44, 'organ')],
+    on: [bar(56, 100, 44, 'birth-blood'), bar(56, 30, 44, 'pain-star', 98), bar(146, 102, 44, 'birth-blood'), bar(146, 82, 44, 'pain-star', 100)],
+  },
+  'hidden-cause': {
+    base: [shape('target', disc(44, 108, 20)), shape('birth-blood', disc(196, 108, 20))],
+    off: [arrow(68, 108, 172, 108)],
+    on: [shape('crs-dash', 'M68 108H172'), cross(120, 108), shape('organ', disc(120, 28, 20)), arrow(104, 44, 60, 90), arrow(136, 44, 180, 90)],
+  },
+  'late-start': {
+    base: [shape('crs-axis', 'M20 12V138'), ...person(38, 28, 'pain-skin', 0.5), ...person(38, 96, 'pain-skin', 0.5)],
+    off: [shape('crs-dash', 'M60 40H130'), ...pill(132, 32), arrow(162, 40, 228, 40), arrow(60, 108, 228, 108)],
+    on: [shape('crs-dash', 'M132 12V138'), ...pill(140, 32), arrow(170, 40, 228, 40), arrow(140, 108, 228, 108), cross(94, 40), cross(94, 108)],
+  },
+  'forest-sum': {
+    base: [shape('crs-dash', 'M132 8V126')],
+    off: [...interval(50, 150, 22), ...interval(76, 176, 46), ...interval(40, 120, 70), ...interval(70, 142, 94)],
+    on: [...interval(50, 150, 22), ...interval(76, 176, 46), ...interval(40, 120, 70), ...interval(70, 142, 94), shape('drug', 'M82 124L102 113L122 124L102 135Z')],
+  },
+  'funnel-gap': {
+    base: [shape('crs-axis', 'M22 130H218'), shape('crs-dash', 'M120 12L56 128M120 12L184 128')],
+    off: dots(FUNNEL, 'target'),
+    on: [...dots(FUNNEL.filter((p) => !has(FUNNEL_LEFT, p)), 'target'), ...dots(FUNNEL_LEFT, 'crs-dash')],
+  },
+  'proof-stairs': {
+    base: stairs(4),
+    off: [paper(28, 78, 26, 34), lines(33, 86, 16, 3)],
+    on: [paper(184, 4, 26, 34), lines(189, 12, 16, 3), arrow(44, 96, 164, 28)],
+  },
+  'look-direction': {
+    base: [...pill(28, 66), shape('birth-blood', disc(202, 73, 16))],
+    off: [arrow(66, 73, 178, 73), ...person(120, 24, 'inf-white', 0.6)],
+    on: [arrow(178, 73, 66, 73), ...person(120, 24, 'inf-white', 0.6)],
+  },
+  'shared-table': {
+    base: [...person(40, 54, 'inf-white', 1), ...person(200, 54, 'pain-skin', 1)],
+    off: [...pill(107, 60), arrow(70, 67, 102, 67), arrow(138, 67, 170, 67)],
+    on: [paper(82, 20, 76, 100), ...pill(92, 32), shape('substrate', box(96, 60, 18, 18, 3)), shape('crs-dash', disc(105, 100, 8)), lines(126, 39, 24, 1), lines(126, 69, 24, 1), lines(126, 100, 24, 1), arrow(66, 44, 80, 44), arrow(174, 44, 160, 44)],
+  },
+  'three-circles': {
+    base: [],
+    off: [shape('crs-curve', disc(120, 72, 40))],
+    on: [shape('crs-curve', disc(94, 56, 40)), shape('crs-axis', disc(146, 56, 40)), shape('crs-dash', disc(120, 98, 40)), shape('pain-star', disc(120, 70, 11))],
+  },
+  'label-frame': {
+    base: [shape('crs-curve', box(24, 26, 120, 98, 8))],
+    off: [...pill(70, 50), ...person(84, 82, 'pain-skin', 0.7)],
+    on: [...pill(178, 50), ...person(191, 82, 'pain-skin', 0.7), shape('crs-dash', box(160, 26, 64, 98, 8))],
+  },
+  'beside-instead': {
+    base: [...person(46, 52, 'pain-skin', 1.1), shape('gall', 'M168 104Q158 66 194 48Q214 84 168 104Z')],
+    off: [...pill(120, 68), tick(136, 48)],
+    on: [shape('crs-dash', box(118, 66, 30, 18, 8)), cross(133, 75, 12)],
+  },
+  'effect-layers': {
+    base: [AXES],
+    off: [bar(62, 92, 44, 'organ'), bar(62, 66, 44, 'pain-star', 90), bar(148, 92, 44, 'organ'), bar(148, 66, 44, 'pain-star', 90), shape('crs-dash', 'M62 66H214')],
+    on: [bar(62, 92, 44, 'organ'), bar(62, 66, 44, 'pain-star', 90), bar(148, 92, 44, 'organ'), bar(148, 66, 44, 'pain-star', 90), bar(148, 26, 44, 'drug', 65), shape('crs-dash', 'M62 66H214')],
+  },
+  'dilute-none': {
+    base: [14, 72, 130, 188].flatMap((x) => [shape('birth-liquid', box(x, 58, 38, 78, 6)), shape('crs-axis', `M${x} 30V130Q${x} 138 ${x + 8} 138H${x + 30}Q${x + 38} 138 ${x + 38} 130V30`)]),
+    off: dots([[24, 72], [40, 80], [28, 94], [42, 104], [24, 116], [40, 124], [33, 66], [32, 108]]),
+    on: [...dots([[24, 72], [40, 80], [28, 94], [42, 104], [24, 116], [40, 124], [33, 66], [32, 108], [84, 84], [98, 114], [148, 98]]), arrow(40, 18, 200, 18)],
+  },
+  'plant-mix': {
+    base: [],
+    off: [paper(70, 20, 100, 110), ...pill(107, 68)],
+    on: [shape('gall', 'M52 138Q20 60 120 12Q220 60 188 138Q120 156 52 138Z'), ...dots([[92, 66], [150, 58], [122, 116]], 'target', 7), ...dots([[120, 46], [84, 100], [158, 104]], 'pain-star', 6), ...dots([[122, 82], [104, 128], [146, 126]], 'birth-blood', 5), ...pill(150, 76)],
+  },
+  'move-week': {
+    base: [FLOOR],
+    off: WEEK.map((x) => bar(x - 9, 122, 18, 'organ')),
+    on: [...WEEK.map((x) => bar(x - 9, 122, 18, 'organ')), ...[0, 1, 2, 4, 5].map((i) => bar(WEEK[i]! - 9, 62, 18, 'target', 120)), ...[2, 5].map((i) => shape('pain-star', disc(WEEK[i]!, 44, 9)))],
+  },
+  'device-stairs': {
+    base: stairs(4),
+    off: [shape('crs-curve', 'M34 108L46 58M50 108L54 62M40 80H56')],
+    on: [shape('crs-curve', 'M34 108L46 58M50 108L54 62M40 80H56'), shape('birth-blood', 'M196 38Q176 22 184 10Q192 4 196 14Q200 4 208 10Q216 22 196 38Z'), arrow(70, 84, 160, 30)],
+  },
+  'look-away': {
+    base: [...person(96, 46, 'pain-skin', 1.3), shape('crs-curve', 'M10 100H52M52 94V106M52 100H72')],
+    off: [shape('pain-flame', disc(76, 100, 9)), shape('crs-dash', 'M84 48L48 88')],
+    on: [shape('target', disc(196, 36, 20)), shape('crs-axis', 'M196 56Q188 80 198 102'), shape('crs-dash', 'M112 46L174 38')],
+  },
+};
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}

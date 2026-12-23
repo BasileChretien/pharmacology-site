@@ -1,0 +1,178 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: mot-juste
+    type: qru
+    tracks: [all]
+    stem: "M. Haddad (personnage fictif) a remplacé son antihypertenseur par des gélules d'ail. Quel mot décrit cet usage ?"
+    options:
+      - { text: "Complémentaire" }
+      - { text: "Alternatif", correct: true }
+      - { text: "Intégratif" }
+      - { text: "Préventif" }
+    explanation: "Le traitement a disparu : l'ail est pris à sa place. S'il avait gardé son médicament, on dirait complémentaire."
+    sources: [cam-2022]
+
+  - id: johnson-lire
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Dans l'étude sur les cancers curables, le hazard ratio de décès passe de 2,08 à 1,39 (IC de 0,83 à 2,33) quand on tient compte des refus de traitement. Que suggère ce changement ?"
+    options:
+      - { text: "Les produits utilisés étaient toxiques" }
+      - { text: "La surmortalité s'explique en bonne partie par les traitements refusés", correct: true }
+      - { text: "La médecine complémentaire est sans aucun risque" }
+      - { text: "La surmortalité s'explique par l'âge des patients" }
+    explanation: "Après prise en compte des refus, l'écart n'est plus significatif. Le danger vient surtout de ce qui n'a pas été fait."
+    sources: [johnson-2018]
+
+  - id: placebo-qrm
+    type: qrm
+    tracks: [all]
+    stem: "Quelles phrases sur l'effet placebo sont justes ?"
+    options:
+      - { text: "Il s'ajoute à l'effet d'un médicament actif", correct: true }
+      - { text: "Il dépend de ce que la personne attend du traitement", correct: true }
+      - { text: "Il prouve que la douleur était imaginaire" }
+      - { text: "Il disparaît quand on prend un vrai médicament" }
+    explanation: "L'effet est réel et porte surtout sur des symptômes comme la douleur. Il ne remplace pas un traitement de la cause."
+    sources: [placebo-2024]
+
+  - id: nocebo-q
+    type: qru
+    tracks: [all]
+    stem: "On informe un groupe d'un effet indésirable possible ; 44 % le signalent. Dans un autre groupe, non informé, 15 % le signalent, avec le même médicament. Quelle explication est la plus probable ?"
+    options:
+      - { text: "Le médicament agit différemment selon les groupes" }
+      - { text: "Un effet nocebo : l'attente d'un effet favorise son apparition", correct: true }
+      - { text: "Le premier groupe était plus malade au départ" }
+      - { text: "La dose était plus forte" }
+    explanation: "L'attente négative augmente les signalements. Il faut tout de même informer, avec des mots équilibrés."
+    sources: [placebo-2024]
+
+  - id: homeo-q
+    type: qru
+    tracks: [all]
+    stem: "Une méta-analyse de 54 essais d'homéopathie trouve un petit effet. Avec les 3 essais fiables, il n'est plus significatif, et des études négatives manquent. Quelle conclusion retenir ?"
+    options:
+      - { text: "L'homéopathie est efficace, car 54 essais comptent plus que 3" }
+      - { text: "Un effet supérieur au placebo n'est pas démontré", correct: true }
+      - { text: "L'homéopathie est dangereuse en elle-même" }
+      - { text: "Il faut augmenter les doses" }
+    explanation: "Le petit effet vient des essais les moins fiables et peut refléter leurs biais. Le nombre d'essais ne remplace pas leur qualité."
+    sources: [homeo-2017]
+
+  - id: ch-calc
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Un tube contient au départ 6 × 10 puissance 20 molécules. Combien en reste-t-il, en moyenne, dans le même volume après 10 CH ? (nombre entier)"
+    answer: "6"
+    explanation: "10 CH = 100 puissance 10 = 10 puissance 20. 6 × 10 puissance 20 divisé par 10 puissance 20 = 6 molécules. Deux dilutions de plus, et il n'en reste très probablement aucune."
+    sources: [homeo-2017]
+
+  - id: acup-q
+    type: qru
+    tracks: [medecine, pharmacie, reeducation]
+    stem: "Dans la douleur chronique, l'acupuncture fait nettement mieux que l'absence de traitement, et un peu mieux qu'une fausse acupuncture. Qu'en déduire ?"
+    options:
+      - { text: "Elle n'a aucun effet" }
+      - { text: "Une partie de son effet vient du contexte, une partie plus petite des aiguilles elles-mêmes", correct: true }
+      - { text: "Elle guérit la cause de la douleur" }
+      - { text: "La fausse acupuncture est dangereuse" }
+    explanation: "L'écart avec la fausse acupuncture mesure l'effet propre. Il existe, mais il est modeste."
+    sources: [acup-2018]
+
+  - id: millep-greffe
+    type: qru
+    tracks: [all]
+    stem: "Mme Colin (personnage fictif), greffée du rein, stable depuis 6 ans sous ciclosporine, prend depuis trois semaines des gélules de millepertuis. Que craindre ?"
+    options:
+      - { text: "Un surdosage de ciclosporine" }
+      - { text: "Un taux de ciclosporine trop bas et un rejet", correct: true }
+      - { text: "Aucune interaction, car c'est une plante" }
+      - { text: "Une toxicité de la ciclosporine pour le rein" }
+    explanation: "Le millepertuis accélère l'élimination de la ciclosporine. Le centre de greffe doit être appelé le jour même : c'est lui qui organise l'arrêt et les dosages."
+    sources: [sjw-2020]
+
+  - id: millep-contra
+    type: qrm
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Une patiente sous contraception orale prend du millepertuis depuis un mois. Que lui dire ?"
+    options:
+      - { text: "La contraception peut être moins efficace", correct: true }
+      - { text: "Utiliser un préservatif et en parler rapidement à un professionnel", correct: true }
+      - { text: "Doubler la dose de sa contraception" }
+      - { text: "Continuer les deux, car les plantes agissent trop faiblement" }
+    explanation: "Doubler la dose de soi-même n'est pas une solution validée. On cherche aussi pourquoi elle prend cette plante : une déprime mérite un vrai soin."
+    sources: [sjw-2020]
+
+  - id: foie-q
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Un homme de 39 ans a les yeux jaunes et une grande fatigue. Il dit ne prendre « aucun médicament ». Quelle question ajouter ?"
+    options:
+      - { text: "« Êtes-vous stressé ? »" }
+      - { text: "« Prenez-vous des plantes, des compléments ou des produits pour maigrir ? »", correct: true }
+      - { text: "« Avez-vous changé de travail ? »" }
+      - { text: "« Dormez-vous bien ? »" }
+    explanation: "Beaucoup de personnes ne comptent pas ces produits comme des médicaments. La revue recense 79 plantes ou produits en cause."
+    sources: [hili-2021]
+
+  - id: derive-q
+    type: qrm
+    tracks: [all]
+    stem: "Quels signes font penser à une dérive sectaire en santé ?"
+    options:
+      - { text: "Le patient arrête un traitement utile à la demande d'un praticien", correct: true }
+      - { text: "Il s'éloigne de sa famille et dépense beaucoup", correct: true }
+      - { text: "Il demande un deuxième avis médical" }
+      - { text: "Il refuse des soins qu'il acceptait depuis longtemps", correct: true }
+    explanation: "Demander un deuxième avis est un droit. Les autres signes, surtout réunis, doivent alerter."
+    sources: [cnom-sectaire, cnop-sectaire]
+
+  - id: derive-faire
+    type: qru
+    tracks: [all]
+    stem: "Un patient atteint d'un cancer vous dit qu'un « thérapeute » lui interdit la chimiothérapie. Quelle est la meilleure attitude ?"
+    options:
+      - { text: "« Cet homme est un escroc, vous êtes naïf. »" }
+      - { text: "« C'est votre choix. » et ne plus en parler" }
+      - { text: "L'écouter, dire clairement le risque, prévenir l'oncologue avec son accord, et demander conseil à l'Ordre ou à la Miviludes", correct: true }
+      - { text: "Le menacer d'arrêter le suivi" }
+    explanation: "Se moquer ou se retirer renforce l'emprise. On garde le lien, on informe, et on ne reste pas seul."
+    sources: [cnom-sectaire]
+
+  - id: soin-mots
+    type: qru
+    tracks: [infirmier, odontologie, reeducation]
+    stem: "Avant un soin qui peut faire mal, quelle phrase est à la fois vraie et la moins nocive ?"
+    options:
+      - { text: "« Attention, ça va être très douloureux. »" }
+      - { text: "« Vous ne sentirez rien du tout. »" }
+      - { text: "« Vous allez sentir une pression. Dites-moi si vous voulez une pause. »", correct: true }
+      - { text: "« Les autres patients pleurent souvent. »" }
+    explanation: "Promettre l'absence de douleur est faux. Annoncer une forte douleur l'augmente. On décrit la sensation et on redonne du contrôle."
+    sources: [placebo-2024]
+
+  - id: cas-integratif
+    type: qrm
+    tracks: [all]
+    stem: "Mme Petit (personnage fictif), 52 ans, commence une chimiothérapie. Elle veut faire du yoga, prendre du millepertuis, et sauter une cure sur deux « pour se reposer ». Quelles réponses sont justes ?"
+    options:
+      - { text: "Le yoga, en plus du traitement : oui, si son état le permet", correct: true }
+      - { text: "Pas de millepertuis : il peut diminuer l'effet de certaines chimiothérapies", correct: true }
+      - { text: "Sauter une cure sur deux est sans conséquence" }
+      - { text: "Parler de sa fatigue à l'équipe, qui peut adapter le traitement", correct: true }
+    explanation: "On accepte ce qui s'ajoute sans nuire, on écarte ce qui interagit, et on traite la vraie raison : ici, la fatigue. Elle ne change pas seule le rythme des cures."
+    sources: [cam-2022, sjw-2020, rcp-irinotecan, johnson-2018]
+
+  - id: millep-depression
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "M. Roy (personnage fictif) prend de la sertraline. Il y ajoute du millepertuis « pour aider ». Deux jours plus tard : agitation, tremblements, sueurs, 38,6 °C. Quelle est l'explication la plus probable ?"
+    options:
+      - { text: "La sertraline est éliminée trop vite" }
+      - { text: "Un effet nocebo" }
+      - { text: "Un excès de sérotonine, par addition des deux effets", correct: true }
+      - { text: "Un sevrage de la sertraline" }
+    explanation: "C'est un syndrome sérotoninergique possible : on arrête la plante et on appelle un médecin tout de suite. L'association est à éviter."
+    sources: [rcp-sertraline]

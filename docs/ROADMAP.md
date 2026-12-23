@@ -25,6 +25,6 @@ effects, prescribing, dispensing, administration) and the anticoagulants are dra
 | 11. Poisoning | Principles and antidotes; psychotropics; heart drugs; analgesics, colchicine, metformin and iron; organ toxicity | med 337, sdd 340; internat 44 to 49 | drafted |
 | 12. Patients at risk | The older patient and polypharmacy; adherence and explaining a treatment; skin reactions to drugs | med 115, 130, sdd 264, 266, 352, 354 | drafted |
 | 13a. Making a medicine | Oral and rectal forms; injectable forms; modified release; topical, transdermal, eye, nose and lung forms; sterile preparations; parenteral nutrition | internat 50 to 55; pha-g-biopharma | drafted |
-| 13b. Proving a medicine | The life of a medicine and its proper use; clinical trials; critical appraisal; complementary medicine and non-drug treatments | med 321 to 323, 327, 328 | to do |
+| 13b. Proving a medicine | The life of a medicine and its proper use; clinical trials; critical appraisal; complementary medicine and non-drug treatments | med 321 to 323, 327, 328 | drafted |
 
 After the lessons: the exam simulators of section 3.3 of [PLAN.md](PLAN.md).

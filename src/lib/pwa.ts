@@ -69,7 +69,7 @@ export function appManifest({ base, preview }: ManifestInput): AppManifest {
   };
 }
 
-export { OFFLINE_GLOBS, OFFLINE_IGNORES } from './offline-pages';
+export { OFFLINE_GLOBS, OFFLINE_IGNORES, OFFLINE_MAX_BYTES } from './offline-pages';
 
 export type InstallAdvice = 'installed' | 'prompt' | 'ios' | 'android' | 'other';
 

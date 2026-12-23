@@ -4,7 +4,7 @@ import { AstroPWAIntegration } from '@vite-pwa/astro';
 import { defineConfig } from 'astro/config';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
-import { appManifest, OFFLINE_GLOBS, OFFLINE_IGNORES } from './src/lib/pwa.ts';
+import { appManifest, OFFLINE_GLOBS, OFFLINE_IGNORES, OFFLINE_MAX_BYTES } from './src/lib/pwa.ts';
 import rehypeTableScroll from './src/lib/rehype-table-scroll.mjs';
 
 // On GitHub Pages the site lives under /<repository>/: the deployment sets SITE_BASE
@@ -29,6 +29,7 @@ export default defineConfig({
       base,
       scope: base,
       manifest: appManifest({ base, preview: process.env.SHOW_DRAFTS === '1' }),
+      maximumFileSizeToCacheInBytes: OFFLINE_MAX_BYTES,
       generateSW: {
         globPatterns: [...OFFLINE_GLOBS],
         globIgnores: [...OFFLINE_IGNORES],
