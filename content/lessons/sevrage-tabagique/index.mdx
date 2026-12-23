@@ -3,7 +3,7 @@ title: "Arrêter de fumer : donner la nicotine sans la fumée"
 summary: "Ce n'est pas la nicotine qui donne le cancer, c'est la fumée. Mesurer la dépendance, doser un patch, y ajouter une gomme, et penser aux médicaments qui changent quand la fumée s'arrête."
 level: cycle-2
 tracks: [all]
-curriculum: ["med-r2c:sdd-242", pha-a-disp2, "med-r2c:74", pha-a-suivi, pha-a-etp, ide-b1, ide-prescription, ipa-rx-pcs, mai-rx-entourage, mai-rx-femmes, odo-g-pharmaco, kine-ue3, podo-116]
+curriculum: ["med-r2c:sdd-242", pha-a-disp2, "med-r2c:74", pha-a-suivi, pha-a-etp, ide-b1, ide-prescription, mai-rx-entourage, mai-rx-femmes, odo-g-pharmaco, kine-ue3, podo-116]
 review:
   status: drafted
 sources:
@@ -68,7 +68,7 @@ Mais la nicotine n'est que la **laisse**. Le cancer, l'infarctus et la bronchite
   title="Les pics, ou la ligne calme"
   task="Comparez la forme des deux courbes de nicotine."
   items={[
-    { label: "La nicotine dans le sang", scene: "nicotine-peaks", text: "Une journée.", off: "Avec les cigarettes : des pics, des creux. Chaque creux appelle la suivante.", on: "Avec un patch : une ligne presque plate. Pas de pic, moins de creux." },
+    { label: "La nicotine dans le sang", scene: "nicotine-peaks", states: ["Cigarettes", "Patch"], text: "Une journée.", off: "Avec les cigarettes : des pics, des creux. Chaque creux appelle la suivante.", on: "Avec un patch : une ligne presque plate. Pas de pic, moins de creux." },
   ]}
 />
 
@@ -173,7 +173,7 @@ La HAS les réserve à l'échec des substituts, **jamais** chez la femme enceint
   title="À moitié allumé"
   task="La varénicline tient la place de la nicotine. Que ressent le fumeur ?"
   items={[
-    { label: "Le récepteur de la nicotine", scene: "receptor", text: "Le schéma montre un agoniste qui ouvre son récepteur.", off: "Récepteur vide : le manque.", on: "Occupé par la varénicline : il répond un peu. Le manque diminue." },
+    { label: "Le récepteur de la nicotine", scene: "receptor", states: ["Rien sur le récepteur", "Varénicline"], text: "Le schéma montre un agoniste qui ouvre son récepteur.", off: "Récepteur vide : le manque.", on: "Occupé par la varénicline : il répond un peu. Le manque diminue." },
     { label: "Il fume quand même", text: "La place est prise : la nicotine n'apporte presque rien. La cigarette déçoit." },
   ]}
 />

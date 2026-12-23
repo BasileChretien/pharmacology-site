@@ -121,7 +121,7 @@ Dans le cerveau, un message dit « ralentis » : le **GABA** (acide gamma-aminob
 Une **benzodiazépine** se fixe à côté du GABA, sur sa propre place (son **site de fixation**). Elle n'ouvre pas la porte toute seule : elle aide le GABA à mieux l'ouvrir. En termes d'examen : c'est un **modulateur allostérique positif**, c'est-à-dire qu'elle renforce le GABA depuis une autre place que la sienne. **Sans GABA, elle ne fait rien.** Le RCP parle d'un agoniste de ce site, qui module l'ouverture du canal chlore [[5]](#source-rcp-oxazepam).
 
 <Explorer
-  title="La porte s'ouvre plus grand"
+  title="La porte s'ouvre plus souvent"
   task="Comparez les deux états. Combien de points passent la porte ?"
   items={[
     {
@@ -130,7 +130,7 @@ Une **benzodiazépine** se fixe à côté du GABA, sur sa propre place (son **si
       states: ["GABA seul", "GABA et benzodiazépine"],
       text: "Les points clairs sont le chlore. Le point violet, sur la porte, est le GABA.",
       off: "Le GABA entrouvre la porte. Un peu de chlore passe.",
-      on: "La gélule, c'est la benzodiazépine. Elle s'est fixée à côté. La porte s'ouvre plus, le chlore entre, la cellule se tait.",
+      on: "La gélule, c'est la benzodiazépine. Elle s'est fixée à côté. La porte s'ouvre plus souvent (le dessin la montre plus ouverte), le chlore entre, la cellule se tait.",
     },
   ]}
 />
@@ -373,7 +373,7 @@ Six semaines : on est bien dans les 4 à 10 semaines habituelles. Après six ans
   title="D'un coup, ou marche par marche"
   task="Comparez les deux façons d'arrêter."
   items={[
-    { label: "La quantité dans le corps", scene: "taper", text: "Le même traitement, deux façons de finir.", off: "Arrêt brutal : le corps, réglé sur le médicament, se retrouve sans rien.", on: "Par paliers : à chaque marche, il a le temps de se régler." },
+    { label: "Les doses, l'une après l'autre", scene: "taper", states: ["Arrêt d'un coup", "Par paliers"], text: "Le même traitement, deux façons de finir.", off: "Arrêt brutal : le corps, réglé sur le médicament, se retrouve sans rien.", on: "Par paliers : à chaque marche, il a le temps de se régler." },
   ]}
 />
 
@@ -407,6 +407,7 @@ Le **flumazénil** prend la place de la benzodiazépine sur son récepteur, sans
     {
       label: "Mais il dure moins longtemps",
       scene: "naloxone-short",
+      states: ["L'antidote agit", "L'antidote est parti"],
       text: "La même histoire que la naloxone avec les opioïdes.",
       off: "L'antidote agit : le patient se réveille.",
       on: "L'antidote est parti, le médicament est encore là. Le patient se rendort. On garde sous surveillance.",

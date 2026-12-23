@@ -250,7 +250,7 @@ On l'explique souvent ainsi : l'énergie revient **avant** l'humeur. Le patient 
   title="Le QT s'allonge"
   task="Regardez l'espace entre deux battements."
   items={[
-    { label: "ECG sous escitalopram", scene: "qt-long", text: "Le tracé du cœur.", off: "Tracé normal.", on: "Le temps de recharge s'allonge. Le cœur peut s'emballer : c'est la torsade de pointes, un trouble du rythme grave, surtout si le potassium est bas." },
+    { label: "ECG sous escitalopram", scene: "qt-long", states: ["QT normal", "QT long"], text: "Le tracé du cœur.", off: "Tracé normal.", on: "Le temps de recharge s'allonge. Le cœur peut s'emballer : c'est la torsade de pointes, un trouble du rythme grave, surtout si le potassium est bas." },
   ]}
 />
 
@@ -384,9 +384,9 @@ Le corps s'est réglé sur le médicament. Un arrêt brutal donne des **vertiges
 
 <Explorer
   title="Deux façons de finir"
-  task="Comparez la fin des deux courbes."
+  task="Chaque barre est une dose, dans l'ordre du temps. Comparez la fin."
   items={[
-    { label: "La fin du traitement", scene: "taper", text: "La même dose, deux arrêts.", off: "Arrêt d'un coup : vertiges et décharges dans les jours qui suivent.", on: "Par paliers : le cerveau a le temps de se régler." },
+    { label: "La fin du traitement", scene: "taper", states: ["Arrêt d'un coup", "Par paliers"], text: "La même dose, deux arrêts.", off: "Arrêt d'un coup : vertiges et décharges dans les jours qui suivent.", on: "Par paliers : le cerveau a le temps de se régler." },
   ]}
 />
 
