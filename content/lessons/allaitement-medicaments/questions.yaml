@@ -1,0 +1,146 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-am-ines
+    type: qru
+    tracks: [all]
+    stem: "Rage de dents, bébé allaité de 3 semaines. Que prendre ?"
+    options:
+      - { text: "Paracétamol-codéine, puis jeter une tétée" }
+      - { text: "Paracétamol seul", correct: true }
+      - { text: "Tramadol pendant une semaine" }
+      - { text: "Rien : aucun médicament n'est permis" }
+    explanation: "La codéine est contre-indiquée. Jeter une tétée ne suffit pas : le médicament repasse du sang vers le lait."
+    sources: [rcp-codeine, rcp-doliprane]
+
+  - id: q-am-calc
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Le lait contient 0,4 mg/L de médicament. Le bébé boit 150 mL/kg/jour. Quelle dose reçoit-il, en mg/kg/jour ?"
+    answer: "0,06"
+    explanation: "0,4 mg/L × 0,150 L/kg/jour = 0,06 mg/kg/jour."
+    sources: [lait-singh-2020]
+
+  - id: q-am-calc2
+    type: calcul
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Le bébé reçoit 0,06 mg/kg/jour. Sa mère prend 90 mg par jour et pèse 60 kg. Quelle est la dose relative du nourrisson, en % ?"
+    answer: "4"
+    explanation: "Mère : 90 / 60 = 1,5 mg/kg/jour. 0,06 / 1,5 × 100 = 4 %."
+    sources: [lait-singh-2020]
+
+  - id: q-am-factors
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Qu'est-ce qui réduit la dose reçue par le bébé ?"
+    options:
+      - { text: "Une forte liaison aux protéines du sang", correct: true }
+      - { text: "Une demi-vie courte", correct: true }
+      - { text: "Une grande solubilité dans le gras" }
+      - { text: "Une mauvaise absorption par l'intestin", correct: true }
+    explanation: "Le gras aide au contraire le passage dans le lait."
+    sources: [lait-davanzo-2018, lait-singh-2020]
+
+  - id: q-am-age
+    type: qru
+    tracks: [all]
+    stem: "Même médicament, même dose. Quel bébé risque le plus ?"
+    options:
+      - { text: "9 mois, il mange des purées" }
+      - { text: "6 mois" }
+      - { text: "10 jours", correct: true }
+      - { text: "18 mois" }
+    explanation: "Le nouveau-né élimine lentement et ne boit que du lait."
+    sources: [ansm-allaitement, lait-davanzo-2018]
+
+  - id: q-am-war
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Phlébite après l'accouchement, sous warfarine. Elle veut allaiter. Que répondre ?"
+    options:
+      - { text: "Interdit : elle est interdite pendant la grossesse" }
+      - { text: "Possible, en jetant une tétée sur deux" }
+      - { text: "Possible après trois mois" }
+      - { text: "Possible, avec vitamine K1 chez le bébé s'il ne prend que du lait maternel", correct: true }
+    explanation: "Elle passe en très faible quantité. La réponse n'est pas celle de la grossesse."
+    sources: [rcp-coumadine]
+
+  - id: q-am-urg
+    type: qru
+    tracks: [all]
+    stem: "La mère a pris de la codéine. Le bébé est mou et respire avec des pauses. Que faire ?"
+    options:
+      - { text: "Le stimuler et attendre la prochaine tétée" }
+      - { text: "Tirer et jeter le lait, et le surveiller" }
+      - { text: "Appeler le 15 ou le 112", correct: true }
+      - { text: "Lui donner du paracétamol" }
+    explanation: "Ce sont les signes d'une intoxication par la morphine."
+    sources: [rcp-codeine]
+
+  - id: q-am-beta
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Ordonnance d'aténolol pour une femme qui allaite un bébé de 10 jours. Que faire ?"
+    options:
+      - { text: "Appeler le prescripteur pour un autre produit", correct: true }
+      - { text: "Délivrer et conseiller de prendre après la tétée" }
+      - { text: "Délivrer à demi-dose" }
+      - { text: "Remplacer soi-même par l'acébutolol" }
+    explanation: "Les deux sont contre-indiqués : ils s'accumulent dans le lait."
+    sources: [rcp-atenolol, rcp-acebutolol]
+
+  - id: q-am-notice
+    type: qru
+    tracks: [all]
+    stem: "« La notice déconseille, donc j'ai arrêté mon antidépresseur. » Que dire ?"
+    options:
+      - { text: "C'est la bonne décision" }
+      - { text: "Une notice restreint souvent faute de données ; on appelle le prescripteur aujourd'hui", correct: true }
+      - { text: "On peut reprendre à demi-dose sans avis" }
+      - { text: "Il fallait plutôt arrêter d'allaiter" }
+    explanation: "L'arrêt seul expose à la rechute. La plupart des notices européennes sont restrictives."
+    sources: [lait-davanzo-2018, ansm-allaitement]
+
+  - id: q-am-hor
+    type: qru
+    tracks: [all]
+    stem: "Demi-vie de 2 heures. Quand prendre la dose ?"
+    options:
+      - { text: "Juste avant la tétée" }
+      - { text: "Juste après la tétée", correct: true }
+      - { text: "Pendant la tétée" }
+      - { text: "L'heure ne change rien" }
+    explanation: "La concentration a le temps de baisser avant la tétée suivante."
+    sources: [lait-davanzo-2018]
+
+  - id: q-am-dent
+    type: qru
+    tracks: [odontologie]
+    stem: "Extraction chez une femme qui allaite. Quel choix suit le guide dentaire ?"
+    options:
+      - { text: "Repousser après le sevrage" }
+      - { text: "Articaïne, puis clindamycine" }
+      - { text: "Articaïne, puis paracétamol", correct: true }
+      - { text: "Anesthésie générale" }
+    explanation: "Tous les soins sont possibles. La clindamycine est contre-indiquée dans ce guide."
+    sources: [odonto-grossesse-adf-2016]
+
+  - id: q-am-qroc
+    type: qroc
+    tracks: [all]
+    stem: "Complétez : l'antalgique opioïde contre-indiqué chez la femme qui allaite, présent dans des boîtes de paracétamol, est la…"
+    answer: "codéine"
+    explanation: "Le foie la transforme en morphine."
+    sources: [rcp-codeine]
+
+  - id: q-am-bebe
+    type: qru
+    tracks: [all]
+    stem: "Mère traitée pour une épilepsie. Son bébé allaité dort trop et tète mal depuis deux jours. Que conseiller ?"
+    options:
+      - { text: "Arrêter l'antiépileptique ce soir et attendre" }
+      - { text: "Suspendre l'allaitement, faire voir le bébé aujourd'hui, et appeler le prescripteur sans arrêter le traitement", correct: true }
+      - { text: "Prendre le comprimé juste après la tétée et revoir dans une semaine" }
+      - { text: "Diviser la dose par deux" }
+    explanation: "Le bébé doit être examiné. L'arrêt brutal de l'antiépileptique exposerait la mère à une crise."
+    sources: [ansm-allaitement, rcp-lamotrigine]

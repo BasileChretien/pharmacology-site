@@ -1,0 +1,158 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-ac-awa
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Placenta sorti, utérus mou, 500 mL de sang. Que faire d'abord ?"
+    options:
+      - { text: "Attendre 1000 mL" }
+      - { text: "Appeler l'obstétricien, puis l'anesthésiste dans 30 minutes" }
+      - { text: "Appeler tous les acteurs en même temps, vider et masser l'utérus, oxytocine", correct: true }
+      - { text: "Donner de la cabergoline" }
+    explanation: "Tout le monde est prévenu dès le diagnostic. Le temps perdu coûte du sang."
+    sources: [hpp-cngof-2014]
+
+  - id: q-ac-ordre
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Quelles phrases sont justes ?"
+    options:
+      - { text: "Un col défavorable se prépare avec une prostaglandine", correct: true }
+      - { text: "L'oxytocine et Angusta se donnent ensemble" }
+      - { text: "L'oxytocine se donne à la pompe pendant le travail", correct: true }
+      - { text: "On surveille le cœur du bébé en continu", correct: true }
+    explanation: "Ensemble, leurs effets s'ajoutent : c'est contre-indiqué."
+    sources: [rcp-oxytocine, rcp-angusta]
+
+  - id: q-ac-cic
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Césarienne antérieure, col fermé. Pourquoi pas de prostaglandine ?"
+    options:
+      - { text: "Elle passe dans le lait" }
+      - { text: "L'utérus peut se rompre", correct: true }
+      - { text: "Elle bloque l'oxytocine" }
+      - { text: "Elle ferme le col" }
+    explanation: "La cicatrice est le point faible du muscle."
+    sources: [rcp-propess, rcp-angusta]
+
+  - id: q-ac-calc
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "5 UI d'oxytocine dans 500 mL. Débit prescrit : 4 mUI/min. Quel réglage de pompe, en mL/h ?"
+    answer: "24"
+    explanation: "5 UI = 5000 mUI, soit 10 mUI/mL. 4 mUI/min = 0,4 mL/min, soit 24 mL/h."
+    sources: [rcp-oxytocine]
+
+  - id: q-ac-calc2
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "500 µg de sulprostone dans 50 mL. La pompe tourne à 10 mL/h. Combien de µg par heure ?"
+    answer: "100"
+    explanation: "500 / 50 = 10 µg/mL ; 10 mL/h × 10 = 100 µg/h."
+    sources: [rcp-nalador]
+
+  - id: q-ac-sulp
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Hémorragie, oxytocine sans effet à 25 minutes. Elle a un asthme sévère. Que choisir ?"
+    options:
+      - { text: "Sulprostone en injection directe" }
+      - { text: "Misoprostol" }
+      - { text: "Un ballon, une embolisation ou la chirurgie, sans attendre", correct: true }
+      - { text: "Encore 40 UI d'oxytocine" }
+    explanation: "L'asthme sévère contre-indique la sulprostone ; cet interdit ne devient relatif que si la vie est en jeu. Le misoprostol n'est pas un recours."
+    sources: [rcp-nalador, hpp-cngof-2014]
+
+  - id: q-ac-woman
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Essai WOMAN : morts par saignement, 1,9 % sous placebo et 1,5 % sous acide tranexamique. Que conclure ?"
+    options:
+      - { text: "Il remplace l'oxytocine" }
+      - { text: "Il évite toutes les ablations de l'utérus" }
+      - { text: "Il réduit un peu les morts par saignement, surtout s'il est donné tôt", correct: true }
+      - { text: "Il n'a aucun effet" }
+    explanation: "Le nombre d'ablations de l'utérus n'a pas changé."
+    sources: [woman-2017]
+
+  - id: q-ac-lait
+    type: qru
+    tracks: [all]
+    stem: "« Je n'allaite pas. Il me faut le comprimé. » Que répondre ?"
+    options:
+      - { text: "Il est obligatoire" }
+      - { text: "Il n'est pas nécessaire d'office ; on explique ses effets et elle choisit", correct: true }
+      - { text: "La bromocriptine est préférable" }
+      - { text: "Il se prend pendant trois mois" }
+    explanation: "Sans tétée, la montée de lait finit par passer."
+    sources: [postpartum-cngof-2015]
+
+  - id: q-ac-halo
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Cabergoline prescrite, elle prend du métoclopramide contre les nausées. Quel problème ?"
+    options:
+      - { text: "L'un stimule la dopamine, l'autre la bloque : association contre-indiquée", correct: true }
+      - { text: "Aucun" }
+      - { text: "La tension monte trop" }
+      - { text: "Le lait devient toxique" }
+    explanation: "Le métoclopramide est un neuroleptique antiémétique."
+    sources: [rcp-cabergoline]
+
+  - id: q-ac-vert
+    type: qru
+    tracks: [all]
+    stem: "Vertige au lever, le lendemain d'un comprimé contre la montée de lait. Quelle cause chercher d'abord ?"
+    options:
+      - { text: "Une allergie" }
+      - { text: "Un excès de lait" }
+      - { text: "Une migraine" }
+      - { text: "Une chute de tension", correct: true }
+    explanation: "On l'allonge et on mesure. Un saignement qui continue donne aussi des vertiges : on le cherche."
+    sources: [rcp-cabergoline]
+
+  - id: q-ac-urg
+    type: qru
+    tracks: [all]
+    stem: "Quatre jours après l'accouchement, elle trempe une protection en une demi-heure et se sent mal. Que faire ?"
+    options:
+      - { text: "Attendre le rendez-vous de la semaine" }
+      - { text: "Prendre de l'ibuprofène" }
+      - { text: "L'allonger et appeler le 15 ou le 112", correct: true }
+      - { text: "Lui conseiller d'appeler sa sage-femme demain" }
+    explanation: "Un saignement abondant avec malaise est une urgence."
+    sources: [hpp-cngof-2014]
+
+  - id: q-ac-qroc
+    type: qroc
+    tracks: [all]
+    stem: "Complétez : un utérus qui reste mou après l'accouchement s'appelle une… utérine."
+    answer: "atonie"
+    explanation: "C'est la première cause d'hémorragie."
+    sources: [hpp-cngof-2014]
+
+  - id: q-ac-cause
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "HPP, mais l'utérus est ferme et bien contracté. Que chercher ?"
+    options:
+      - { text: "Rien : un utérus ferme ne saigne pas" }
+      - { text: "Une plaie du col ou du vagin, un reste de placenta, un trouble de la coagulation", correct: true }
+      - { text: "Un manque d'oxytocine, à doubler" }
+      - { text: "Un excès de cabergoline" }
+    explanation: "Les plaies causent environ une HPP sur cinq. L'oxytocine n'y change rien : il faut examiner."
+    sources: [hpp-cngof-2014]
+
+  - id: q-ac-cabpe
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Pré-éclampsie à la naissance, tension encore à 150/95. Elle ne veut pas allaiter et demande un comprimé. Que répondre ?"
+    options:
+      - { text: "Bromocriptine plutôt que cabergoline" }
+      - { text: "Cabergoline, 1 mg, dès aujourd'hui" }
+      - { text: "Cabergoline à demi-dose" }
+      - { text: "Pas de cabergoline ; la montée de lait finit par passer sans tétée", correct: true }
+    explanation: "Le RCP l'écarte après une hypertension de la grossesse, sauf bénéfice supérieur. La bromocriptine n'a plus sa place."
+    sources: [rcp-cabergoline, postpartum-cngof-2015]

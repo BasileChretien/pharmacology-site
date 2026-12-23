@@ -1,0 +1,315 @@
+---
+title: "La contraception d'urgence : arriver avant l'ovule"
+summary: "Lévonorgestrel, ulipristal, DIU au cuivre : lequel, jusqu'à quand, avec quels médicaments, et ce qu'on fait le lendemain."
+level: cycle-2
+tracks: [all]
+curriculum: [med-r2c:36, med-r2c:sdd-257, mai-rx-femmes, ide-prescription, pha-a-disp2]
+review:
+  status: drafted
+sources:
+  - id: has-contraception-urgence-2019
+    title: "Fiche mémo : contraception d'urgence, mise à jour de juillet 2019"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2013-04/fiche-contraception-urgence.pdf"
+    accessed: 2026-12-24
+  - id: contraception-cngof-2018
+    title: "Recommandations pour la pratique clinique : contraception (texte court), 2018"
+    publisher: "Collège national des gynécologues et obstétriciens français"
+    url: "https://cngof.fr/app/uploads/2025/11/Contraception202018_RPC.pdf"
+    accessed: 2026-12-24
+  - id: rcp-norlevo
+    title: "Norlevo 1,5 mg, comprimé (lévonorgestrel) : résumé des caractéristiques du produit, version du 16 mai 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60812935/extrait"
+    accessed: 2026-12-23
+  - id: ema-ellaone
+    title: "ellaOne (ulipristal) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/ellaone-epar-product-information_fr.pdf"
+    accessed: 2026-12-24
+  - id: cnop-contraception-urgence-2023
+    title: "Contraception d'urgence : 100 % prise en charge par l'Assurance maladie, 23 février 2023"
+    publisher: "Ordre national des pharmaciens"
+    url: "https://www.ordre.pharmacien.fr/les-communications/focus-sur/les-actualites/contraception-d-urgence-100-prise-en-charge-par-l-assurance-maladie"
+    accessed: 2026-12-24
+  - id: has-contraception-rapport-2019
+    title: "Contraception chez l'homme et chez la femme, rapport d'élaboration des fiches mémo, mise à jour de juillet 2019"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2019-08/reco327_333-342_rapport_elaboration_fm_contraception_maj_juillet_2019.pdf"
+    accessed: 2026-12-24
+  - id: has-contraception-2020
+    title: "Contraception : de la consultation initiale au suivi médical, juillet 2020"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2020-06/contraception_de_la_consultation_initiale_au_suivi_medical.pdf"
+    accessed: 2026-12-24
+  - id: ide-arrete-2026
+    title: "Arrêté du 26 juin 2026 fixant la liste des produits de santé et examens complémentaires que les infirmiers diplômés d'État sont autorisés à prescrire ou à renouveler (NOR SFHH2617311A)"
+    publisher: "Journal officiel du 27 juin 2026, copie de la Fédération hospitalière de France"
+    url: "https://www.fhf.fr/sites/default/files/2026-06/Arr%C3%AAt%C3%A9%20du%2026%20juin%202026%20-%20liste%20des%20produits%20de%20sant%C3%A9%20et%20examens%20compl%C3%A9mentaires.pdf"
+    accessed: 2026-12-09
+  - id: csp-annexe-41-4
+    title: "Code de la santé publique, annexe 41-4 : médicaments et dispositifs médicaux que les sages-femmes peuvent prescrire (version en vigueur au 4 décembre 2026)"
+    publisher: "Légifrance ; texte conservé dans sources/text/mai-annexe-41-4.txt"
+    accessed: 2026-12-04
+updated: 2026-12-24
+---
+
+Samedi, 19 heures, à la pharmacie. Clara, 24 ans, personnage fictif, parle tout bas. Le préservatif a craqué **jeudi soir**. Elle prend de la **carbamazépine** pour son épilepsie.
+
+« Il me faut la pilule du lendemain. Mais on est déjà le surlendemain. C'est trop tard ? »
+
+Non, ce n'est pas trop tard. Mais le comprimé qu'elle demande risque de ne pas marcher. Pourquoi ?
+
+## Une course contre l'ovule
+
+Les spermatozoïdes survivent plusieurs jours dans l'utérus. L'ovule, lui, n'est pas toujours sorti de l'**ovaire**. Sa sortie s'appelle l'**ovulation**. Les comprimés la **retardent**, le temps que les spermatozoïdes meurent. C'est leur effet principal.
+
+- Si l'ovule est **déjà sorti**, ils arrivent trop tard.
+- Si une grossesse a **déjà commencé**, les comprimés ne l'arrêtent pas. Ce n'est **pas** un avortement [[1]](#source-has-contraception-urgence-2019) [[4]](#source-ema-ellaone).
+
+<Explorer
+  title="Qui arrive le premier ?"
+  task="Ajoutez le comprimé, puis comparez avec le cuivre."
+  items={[
+    {
+      label: "L'ovule attend",
+      scene: "egg-release",
+      states: ["Sans comprimé", "Avec un comprimé pris à temps"],
+      text: "L'ovule n'est pas encore sorti.",
+      off: "L'ovule sort : il peut rencontrer un spermatozoïde.",
+      on: "Il reste dans l'ovaire quelques jours de plus. Les spermatozoïdes meurent.",
+    },
+    {
+      label: "Le cuivre",
+      scene: "womb-device",
+      states: ["Sans dispositif", "Avec un DIU au cuivre"],
+      text: "Le DIU ne retient pas l'ovule.",
+      off: "Les spermatozoïdes traversent l'utérus.",
+      on: "Le cuivre les abîme. Et si un ovule est fécondé, la muqueuse irritée ne l'accueille pas : aucune grossesse ne s'installe.",
+    },
+  ]}
+/>
+
+### L'ordre de sortir : la LH
+
+Le cerveau envoie une hormone, la **LH** (hormone lutéinisante). Elle **monte**, atteint un **pic**, puis l'ovule sort. Tout dépend du moment où le comprimé arrive.
+
+| Moment de la prise | Ovule retenu 5 jours : **lévonorgestrel** | **Ulipristal** |
+| --- | --- | --- |
+| **Avant** la montée | 25 % | **100 %** |
+| La montée a **commencé** | 14 % | **79 %** |
+| **Après** le pic | 9 % | 8 % |
+
+D'après [[4]](#source-ema-ellaone) : petites études, quand l'ovule est presque prêt à sortir. Après le pic, **aucun comprimé** ne fait mieux qu'un placebo. Une femme ne sait pas où elle en est : elle prend donc le comprimé **le plus tôt possible**.
+
+## Les trois moyens
+
+| | **DIU au cuivre** | **Ulipristal** (ellaOne) | **Lévonorgestrel** (Norlevo) |
+| --- | --- | --- | --- |
+| Classe | dispositif, sans hormone | **modulateur du récepteur de la progestérone** : il prend sa place et trouble son signal | **progestatif** : une hormone de synthèse, cousine de la progestérone |
+| Jusqu'à | **5 jours** (120 h) | **5 jours** (120 h) | **3 jours** (72 h) |
+| Dose | une pose | **30 mg**, une fois | **1,5 mg**, une fois |
+| Efficacité | la **meilleure** | bonne | baisse vite ; au mieux avant **12 h** |
+| Où | ordonnance, puis pose par un médecin ou une sage-femme | pharmacie | pharmacie, infirmerie scolaire |
+| Interdit si | infection en cours, saignement inexpliqué, utérus malformé | allergie | allergie |
+| Ensuite | il **reste** comme contraception | préservatif jusqu'aux **règles suivantes** | préservatif jusqu'aux **règles suivantes** |
+
+D'après [[1]](#source-has-contraception-urgence-2019) [[3]](#source-rcp-norlevo) [[4]](#source-ema-ellaone) [[2]](#source-contraception-cngof-2018).
+
+**Pour les comprimés, chaque heure compte.** On ne garde pas le comprimé pour demain matin. Et il ne marche jamais à tous les coups [[4]](#source-ema-ellaone) [[3]](#source-rcp-norlevo).
+
+<Explorer
+  title="Combien d'heures depuis le rapport ?"
+  task="Faites avancer le temps."
+  variant="scale"
+  items={[
+    { label: "Dans la nuit", tick: "12 h", text: "Les trois sont possibles. Le lévonorgestrel est au mieux." },
+    { label: "Trois jours", tick: "72 h", text: "Dernière limite du lévonorgestrel. Le DIU au cuivre et l'ulipristal restent possibles." },
+    { label: "Cinq jours", tick: "120 h", text: "Dernière limite de l'ulipristal et du DIU au cuivre." },
+    { label: "Après", tick: "+", text: "Plus de contraception d'urgence. Test de grossesse, et rendez-vous." },
+  ]}
+/>
+
+<Verif
+  question="Rapport non protégé il y a 4 jours, aucun médicament. Que proposer ?"
+  options={["Lévonorgestrel, double dose", "DIU au cuivre, ou ulipristal", "Attendre les règles"]}
+  correct={1}
+  explication="Le lévonorgestrel s'arrête à 72 heures. Doubler la dose n'allonge pas ce délai."
+/>
+
+## Choisir : cinq questions
+
+1. **Quand** était le rapport ? Y en a-t-il eu d'autres depuis les dernières règles ?
+2. **Quels médicaments** depuis 4 semaines ? Millepertuis compris.
+3. Prend-elle **déjà** une contraception hormonale ?
+4. **Allaite**-t-elle ?
+5. **Sa santé** : poids, asthme sévère, maladie du foie, grossesse extra-utérine (hors de l'utérus) passée ?
+
+**Une pilule oubliée demande-t-elle une urgence ?** Oui, si le retard dépasse le délai de sa pilule **et** qu'un rapport a eu lieu dans les 5 jours d'avant [[7]](#source-has-contraception-2020) : voir [la règle de l'oubli](../contraception/).
+
+| Situation | Choix | Pourquoi |
+| --- | --- | --- |
+| **Pilule oubliée**, rapport de moins de 72 h | **lévonorgestrel** plutôt | l'ulipristal et le progestatif visent le même récepteur : chacun peut affaiblir l'autre |
+| **Inducteur** en cours, ou arrêté depuis moins de 4 semaines | **DIU au cuivre** ; sinon lévonorgestrel **3 mg** | le foie détruit le comprimé (enzyme **CYP3A4**) ; ulipristal **déconseillé** |
+| **IMC de 30 et plus** | **DIU au cuivre** ou **ulipristal** | le lévonorgestrel semble échouer plus souvent |
+| **Allaitement** | **DIU au cuivre** : rien à changer. Ou **lévonorgestrel**, puis **8 h** sans donner ce lait | après ulipristal : **1 semaine** à tirer et jeter |
+| **Asthme sévère** traité par corticoïde en comprimé | pas d'**ulipristal** | il gêne aussi le récepteur des corticoïdes |
+| **Maladie sévère du foie** | **DIU au cuivre** | les deux comprimés sont déconseillés |
+| Antécédent de **grossesse extra-utérine** ou de salpingite (infection des trompes) | lévonorgestrel **déconseillé** ; **DIU au cuivre** possible, ou avis médical | si le comprimé échoue, une nouvelle grossesse hors de l'utérus est à craindre |
+| **Vomissement dans les 3 heures** | **reprendre** un comprimé | il n'est pas absorbé |
+
+D'après [[3]](#source-rcp-norlevo) [[4]](#source-ema-ellaone) [[2]](#source-contraception-cngof-2018) [[1]](#source-has-contraception-urgence-2019). IMC : indice de masse corporelle. Un **inducteur** pousse le foie à détruire le comprimé plus vite : rifampicine, carbamazépine, phénytoïne, phénobarbital, éfavirenz, ritonavir pris longtemps, millepertuis. Avec la rifampicine, il reste **dix fois moins** d'ulipristal dans le sang [[4]](#source-ema-ellaone).
+
+**Le poids fait débat.** Dans une analyse, une femme dont l'IMC atteint 30 avait 4,4 fois plus de risque d'échec avec le lévonorgestrel, et 2,6 fois plus avec l'ulipristal [[2]](#source-contraception-cngof-2018). Les RCP (résumés des caractéristiques du produit) jugent ces données limitées et **ne refusent pas** le comprimé [[3]](#source-rcp-norlevo) [[4]](#source-ema-ellaone). Donc : on **préfère** autre chose, mais on ne laisse jamais une femme repartir sans rien.
+
+<Interaction title="La carbamazépine et le comprimé" task="Ajoutez l'inducteur : que reste-t-il de l'hormone ?" kind="inducer" />
+
+<Verif
+  question="Clara prend de la carbamazépine. Aucun DIU ne peut être posé avant lundi soir, 96 heures après. Que faire samedi ?"
+  options={["Ulipristal 30 mg", "Rien, puisque le DIU est le meilleur choix", "Lévonorgestrel 3 mg ce soir, et rendez-vous pour un DIU lundi"]}
+  correct={2}
+  explication="La double dose de lévonorgestrel est la solution de secours sous inducteur. Le DIU reste possible jusqu'à 120 heures. L'ulipristal est déconseillé avec un inducteur."
+/>
+
+## Après le comprimé
+
+| Après | Contraception hormonale | Préservatif |
+| --- | --- | --- |
+| **Lévonorgestrel** | la continuer ou la commencer **tout de suite** | jusqu'aux **règles suivantes** |
+| **Ulipristal** | possible, **avec** préservatif. Mais une pilule commencée **le lendemain** pourrait affaiblir l'ulipristal lui-même | jusqu'aux **règles suivantes** |
+
+D'après [[1]](#source-has-contraception-urgence-2019) [[3]](#source-rcp-norlevo) [[4]](#source-ema-ellaone) [[2]](#source-contraception-cngof-2018).
+
+**Pilule et ulipristal, dans les deux sens.** L'ulipristal peut affaiblir la pilule. Et un progestatif pris le lendemain pourrait rendre l'ulipristal moins efficace ; les données sont limitées [[2]](#source-contraception-cngof-2018). C'est pourquoi une femme **déjà** sous hormone reçoit plutôt le lévonorgestrel. Le RCP permet de commencer après l'ulipristal ; le préservatif **continue jusqu'aux règles** [[4]](#source-ema-ellaone). Le CNGOF (Collège national des gynécologues et obstétriciens français) demande au moins 12 jours : les règles sont le repère le plus simple.
+
+- Le comprimé **ne protège pas** des rapports **suivants**.
+- **Règles** : elles peuvent venir quelques jours plus tôt ou plus tard. **Retard de plus de 5 à 7 jours**, ou règles inhabituelles : **test de grossesse** [[3]](#source-rcp-norlevo) [[4]](#source-ema-ellaone) [[1]](#source-has-contraception-urgence-2019).
+- **Douleur du bas-ventre et retard de règles** : urgence. Il faut exclure une grossesse **extra-utérine**, hors de l'utérus.
+- **Effets fréquents** : nausée, mal de tête, fatigue, ventre douloureux, petits saignements [[3]](#source-rcp-norlevo) [[4]](#source-ema-ellaone).
+- **Ça a échoué, elle est enceinte** : le lévonorgestrel n'a pas été lié à des malformations. Pour l'ulipristal, les données sont rassurantes mais limitées ; elle contacte son médecin [[3]](#source-rcp-norlevo) [[4]](#source-ema-ellaone).
+- **Reprendre une contraception d'urgence** un autre jour est possible. Ce n'est pas dangereux, c'est **moins efficace** qu'une contraception régulière [[1]](#source-has-contraception-urgence-2019).
+
+**Jamais les deux comprimés ensemble** : ils se gênent [[4]](#source-ema-ellaone).
+
+<Verif
+  question="Elle a pris de l'ulipristal ce matin et veut commencer une pilule. Quand ?"
+  options={["Elle peut la commencer, avec un préservatif jusqu'aux règles suivantes", "Elle peut la commencer, et elle est protégée dès ce soir", "Jamais dans les trois mois"]}
+  correct={0}
+  explication="L'ulipristal occupe le récepteur de la progestérone : la pilule peut agir moins au début. Le préservatif couvre ce temps."
+/>
+
+## Qui la donne ?
+
+- En **pharmacie** : **sans ordonnance**, **gratuite**, à toute femme, sans limite d'âge. Pour une **mineure**, elle est **anonyme** [[5]](#source-cnop-contraception-urgence-2023).
+- **Sage-femme, médecin, infirmier** peuvent la prescrire [[9]](#source-csp-annexe-41-4) [[8]](#source-ide-arrete-2026). L'infirmier scolaire peut la donner [[1]](#source-has-contraception-urgence-2019).
+- Le **DIU** demande un médecin ou une sage-femme.
+
+**L'avoir chez soi d'avance** est possible, au cas par cas [[6]](#source-has-contraception-rapport-2019).
+
+**On ne juge pas, on ne fait pas attendre.** On propose aussi un dépistage des infections sexuelles. Risque de **VIH** : un traitement d'urgence se commence avant 48 heures, voir [la prévention du VIH](../prevention-vih/). Rapport **imposé** : on écoute, on la croit, on l'oriente aux urgences, et on ne reste pas seul avec l'information.
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
+
+- **Le comptoir** : un coin à l'écart, les cinq questions, puis le comprimé **avalé sur place** si elle le souhaite.
+- **Le DIU au cuivre se propose toujours**, même si l'on donne un comprimé [[2]](#source-contraception-cngof-2018). Ayez le numéro d'un poseur.
+- **Lévonorgestrel 3 mg sous inducteur** : la quantité dans le sang est jugée suffisante, mais l'efficacité n'a pas été prouvée [[2]](#source-contraception-cngof-2018).
+- **Ulipristal** et **antiacides, IPP** (inhibiteurs de la pompe à protons) : ils baissent sa concentration ; l'effet réel est inconnu [[4]](#source-ema-ellaone).
+- **Ensuite** : parler de [la contraception régulière](../contraception/). Une urgence est souvent un oubli de pilule.
+
+<Explorer
+  title="Au comptoir"
+  task="Que délivrez-vous ?"
+  items={[
+    { label: "Pilule oubliée 24 h, rapport hier", text: "Lévonorgestrel. Reprendre la pilule tout de suite, préservatif jusqu'aux règles." },
+    { label: "Rapport il y a 90 heures, aucune contraception", text: "Ulipristal maintenant, ou DIU au cuivre avant 120 heures." },
+    { label: "15 ans, seule, inquiète", text: "Gratuit, anonyme, sans les parents. On demande si le rapport était voulu." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers">
+
+- **Vous pouvez prescrire** le comprimé d'urgence, ainsi que les préservatifs, le dosage de bêta-HCG (hormone de grossesse) et les tests d'infections sexuelles [[8]](#source-ide-arrete-2026).
+- **Au collège et au lycée** : l'infirmerie la donne, gratuite et **anonyme** [[1]](#source-has-contraception-urgence-2019).
+- **À vérifier avant** : l'heure du rapport, les médicaments, l'asthme sévère, l'allaitement.
+- **À dire après** : vomissement avant 3 heures, revenir. Retard de règles, test. Mal au bas-ventre, urgence [[1]](#source-has-contraception-urgence-2019).
+
+<Explorer
+  title="À l'infirmerie du lycée"
+  task="Que faites-vous ?"
+  items={[
+    { label: "« J'ai vomi une heure après »", text: "Un deuxième comprimé, maintenant." },
+    { label: "« C'était il y a six jours »", text: "Trop tard pour la contraception d'urgence. Rendez-vous rapide. Test de grossesse si les règles ont 5 à 7 jours de retard." },
+    { label: "« Je n'étais pas d'accord »", text: "Vous restez avec elle. Prise en charge médicale tout de suite, et le comprimé ne se fait pas attendre." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique">
+
+- **Vous prescrivez les trois** et vous pouvez **poser le DIU** [[9]](#source-csp-annexe-41-4) [[7]](#source-has-contraception-2020).
+- **Après un accouchement** : inutile avant le **21e jour**, car l'ovulation n'est pas revenue [[6]](#source-has-contraception-rapport-2019).
+- **Elle allaite** : lévonorgestrel, juste après une tétée, puis 8 heures sans donner ce lait. Ulipristal : une semaine à tirer et jeter, pour garder la lactation [[3]](#source-rcp-norlevo) [[4]](#source-ema-ellaone).
+- **DIU en urgence et risque d'infection** (moins de 25 ans, partenaire récent ou multiple) : on prélève le jour de la pose et on traite si le test est positif [[2]](#source-contraception-cngof-2018).
+
+<Explorer
+  title="Au cabinet"
+  task="Quel moyen ?"
+  items={[
+    { label: "4 mois après la naissance, allaite, règles revenues", text: "Le DIU au cuivre ne touche pas au lait. Sinon lévonorgestrel, avec 8 heures d'attente." },
+    { label: "IMC 34, rapport il y a 60 heures", text: "DIU au cuivre d'abord, ulipristal ensuite." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie">
+
+- **La question arrive au fauteuil.** Votre patiente prend une pilule chaque jour. L'antibiotique que vous avez prescrit l'a fait vomir, peu après sa pilule. C'est **comme un oubli**. Si un rapport est récent : **pharmacie aujourd'hui**, sans ordonnance [[5]](#source-cnop-contraception-urgence-2023).
+- **Le comprimé d'urgence** pris récemment : notez-le dans le dossier, avec la date.
+
+<Explorer
+  title="Au cabinet dentaire"
+  task="Que répondez-vous ?"
+  items={[
+    { label: "« C'est trop tard, c'était avant-hier »", text: "Non. Jusqu'à 3 ou 5 jours selon le moyen. Pharmacie, ce soir." },
+    { label: "« J'ai vomi une heure après ma pilule »", text: "Comme un oubli : reprendre un comprimé, préservatif 7 jours. Rapport récent : pharmacie aujourd'hui." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie, ergothérapie, orthophonie, podologie">
+
+- **Une confidence en séance** : le bon réflexe est l'**heure**. « Allez à la pharmacie **ce soir**, c'est gratuit et sans ordonnance » [[5]](#source-cnop-contraception-urgence-2023).
+- **Elle prend un antiépileptique** : qu'elle le dise au pharmacien. Le choix change [[3]](#source-rcp-norlevo).
+- **Douleur vive du bas-ventre et retard de règles** : on arrête la séance, urgence médicale [[3]](#source-rcp-norlevo).
+
+<Explorer
+  title="Pendant la séance"
+  task="Que dites-vous ?"
+  items={[
+    { label: "« Le préservatif a craqué hier »", text: "Pharmacie dès la fin de la séance. Chaque heure compte." },
+    { label: "« J'ai pris le comprimé, je suis protégée ce mois-ci »", text: "Non. Il ne couvre pas les rapports suivants : préservatif." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- Les comprimés **retiennent l'ovule**. Ils n'arrêtent **pas** une grossesse.
+- **Lévonorgestrel** : 72 heures. **Ulipristal** et **DIU au cuivre** : 120 heures. Le plus tôt possible.
+- Le plus efficace : le **DIU au cuivre**.
+- **Inducteur** : DIU au cuivre, ou lévonorgestrel **3 mg**. Pas d'ulipristal.
+- **Pilule oubliée** : plutôt le lévonorgestrel.
+- **Vomissement dans les 3 heures** : on reprend un comprimé.
+- **Elle allaite** : DIU au cuivre, ou lévonorgestrel puis 8 heures sans donner ce lait.
+- **Ensuite** : préservatif. Retard de plus de 5 à 7 jours : test.
+- **Pharmacie** : gratuite, sans ordonnance, anonyme pour une mineure.
+
+**Et Clara ?** La carbamazépine détruit l'hormone. Quarante-huit heures ont passé : le pharmacien lui donne **3 mg** de lévonorgestrel, avalés sur place. C'est le filet de sécurité. Puis il appelle un centre : le DIU au cuivre peut attendre la 120e heure, soit **mardi soir**. Il est posé **lundi**. Il restera, et la carbamazépine ne peut rien contre lui.

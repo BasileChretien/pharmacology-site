@@ -1,0 +1,138 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-cu-clara
+    type: qru
+    tracks: [all]
+    stem: "Rapport non protégé il y a 48 heures, carbamazépine au long cours. Quel moyen est le plus efficace pour elle ?"
+    options:
+      - { text: "Lévonorgestrel 1,5 mg" }
+      - { text: "Ulipristal 30 mg" }
+      - { text: "DIU au cuivre", correct: true }
+      - { text: "Les deux comprimés ensemble" }
+    explanation: "Le cuivre n'est pas détruit par le foie. À défaut, lévonorgestrel 3 mg."
+    sources: [contraception-cngof-2018, rcp-norlevo, ema-ellaone]
+
+  - id: q-cu-4j
+    type: qru
+    tracks: [all]
+    stem: "Rapport il y a 100 heures, aucun médicament. La pharmacie est ouverte, aucun DIU possible avant trois jours. Que donner ?"
+    options:
+      - { text: "Lévonorgestrel 1,5 mg" }
+      - { text: "Ulipristal 30 mg", correct: true }
+      - { text: "Lévonorgestrel 3 mg" }
+      - { text: "Rien, il est trop tard" }
+    explanation: "L'ulipristal est possible jusqu'à 120 heures, le lévonorgestrel jusqu'à 72."
+    sources: [ema-ellaone, has-contraception-urgence-2019]
+
+  - id: q-cu-vrai
+    type: qrm
+    tracks: [all]
+    stem: "Que peut-on dire du comprimé d'urgence ?"
+    options:
+      - { text: "Il est plus efficace pris tôt", correct: true }
+      - { text: "Il interrompt une grossesse débutante" }
+      - { text: "Il peut décaler les règles", correct: true }
+      - { text: "Il protège jusqu'à la fin du mois" }
+    explanation: "Il retarde l'ovulation, et parfois les règles. Il n'arrête pas une grossesse et ne couvre pas les rapports suivants."
+    sources: [has-contraception-urgence-2019, ema-ellaone, rcp-norlevo]
+
+  - id: q-cu-vom
+    type: qru
+    tracks: [all]
+    stem: "Elle a pris le comprimé à 14 h et vomi à 16 h. Que faire ?"
+    options:
+      - { text: "Reprendre un comprimé tout de suite", correct: true }
+      - { text: "Attendre le retard de règles" }
+      - { text: "Attendre 24 heures avant d'en reprendre un" }
+      - { text: "Ne rien faire, il est déjà absorbé" }
+    explanation: "Avant 3 heures, on considère qu'il n'a pas été absorbé."
+    sources: [has-contraception-urgence-2019]
+
+  - id: q-cu-oubli
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Pilule combinée, 4e comprimé de la plaquette oublié depuis 30 heures, rapport la veille. Quel comprimé d'urgence plutôt ?"
+    options:
+      - { text: "L'ulipristal, car il agit plus longtemps" }
+      - { text: "L'ulipristal, puis la pilule doublée" }
+      - { text: "Aucun, la pilule suivante suffit" }
+      - { text: "Le lévonorgestrel, et elle reprend sa pilule", correct: true }
+    explanation: "L'ulipristal et le progestatif de la pilule peuvent s'affaiblir l'un l'autre."
+    sources: [contraception-cngof-2018, ema-ellaone]
+
+  - id: q-cu-lait
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Elle allaite, rapport il y a 24 heures, elle préfère un comprimé. Que conseiller ?"
+    options:
+      - { text: "Ulipristal, puis tétée une heure après" }
+      - { text: "Lévonorgestrel juste après une tétée, puis 8 heures sans donner ce lait", correct: true }
+      - { text: "Lévonorgestrel, puis arrêt définitif de l'allaitement" }
+      - { text: "Aucun comprimé tant qu'elle allaite" }
+    explanation: "Après l'ulipristal, il faudrait tirer et jeter le lait une semaine."
+    sources: [has-contraception-urgence-2019, rcp-norlevo]
+
+  - id: q-cu-ret
+    type: qru
+    tracks: [all]
+    stem: "Trois semaines après le comprimé : dix jours de retard, douleur vive à droite du bas-ventre. Que faire ?"
+    options:
+      - { text: "Un deuxième comprimé" }
+      - { text: "Du paracétamol et un rendez-vous dans la semaine" }
+      - { text: "Les urgences, tout de suite", correct: true }
+      - { text: "Attendre encore une semaine" }
+    explanation: "Il faut exclure une grossesse hors de l'utérus."
+    sources: [rcp-norlevo, has-contraception-urgence-2019]
+
+  - id: q-cu-impc
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "IMC de 33, rapport il y a 20 heures. Le DIU n'est pas possible et l'ulipristal est en rupture. Que faire ?"
+    options:
+      - { text: "Attendre la livraison de l'ulipristal après-demain" }
+      - { text: "Donner le lévonorgestrel maintenant", correct: true }
+      - { text: "Ne rien donner, il ne marche pas" }
+      - { text: "Donner deux boîtes de pilule combinée" }
+    explanation: "Le poids fait préférer autre chose, il n'interdit pas le lévonorgestrel. Les données sont limitées."
+    sources: [contraception-cngof-2018, rcp-norlevo, ema-ellaone]
+
+  - id: q-cu-h
+    type: qroc
+    tracks: [all]
+    stem: "Complétez : l'ulipristal se prend au plus tard … heures après le rapport (en chiffres)."
+    answer: "120"
+    explanation: "Soit 5 jours."
+    sources: [has-contraception-urgence-2019, ema-ellaone]
+
+  - id: q-cu-qui
+    type: qru
+    tracks: [all]
+    stem: "Une lycéenne de 16 ans demande le comprimé d'urgence en pharmacie, sans ordonnance ni argent. Que fait-on ?"
+    options:
+      - { text: "On appelle ses parents" }
+      - { text: "On demande une ordonnance" }
+      - { text: "On la fait payer puis rembourser" }
+      - { text: "On le lui donne, gratuitement et de façon anonyme", correct: true }
+    explanation: "Aucune limite d'âge, aucune ordonnance, anonymat pour les mineures."
+    sources: [cnop-contraception-urgence-2023]
+
+  - id: q-cu-heure
+    type: calcul
+    tracks: [all]
+    stem: "Rapport lundi à 22 h. Jusqu'à quel jour, à 22 h, le DIU au cuivre peut-il être posé ? Répondez par le nombre de jours après lundi."
+    answer: "5"
+    explanation: "120 heures = 5 jours : samedi à 22 h. Le lévonorgestrel, lui, s'arrête jeudi à 22 h."
+    sources: [has-contraception-urgence-2019]
+
+  - id: q-cu-multi
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Rapport il y a 80 heures. Elle a arrêté la rifampicine il y a deux semaines. Que proposer ?"
+    options:
+      - { text: "Ulipristal, puisque la rifampicine est arrêtée" }
+      - { text: "Lévonorgestrel 3 mg, puis ulipristal le lendemain" }
+      - { text: "DIU au cuivre, avant la 120e heure", correct: true }
+      - { text: "Un test de grossesse dans trois semaines, sans autre mesure" }
+    explanation: "L'inducteur compte encore 4 semaines après l'arrêt. À 80 heures, le lévonorgestrel a dépassé son délai. Le cuivre n'est pas touché."
+    sources: [ema-ellaone, contraception-cngof-2018, has-contraception-urgence-2019]
