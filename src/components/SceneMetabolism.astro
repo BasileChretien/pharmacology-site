@@ -96,8 +96,7 @@ const OUTSIDE: Point[] = [[164, 92], [180, 80], [190, 104], [174, 116], [206, 88
 const STOMACH: Shape[] = [shape('organ', 'M98 -4V30Q66 38 62 78Q60 126 108 128Q140 130 158 112L246 112V92L166 88Q174 36 136 30Q122 28 118 34V-4Z')];
 
 // ---------------------------------------------------------------- The gland of the brain and the thyroid
-const THYROID = (active: boolean): Shape =>
-  shape(active ? 'inf-gland' : 'inf-gland inf-frail', 'M58 108Q50 76 32 80Q16 86 20 112Q26 138 44 132Q54 128 60 120Q66 128 76 132Q94 138 100 112Q104 86 88 80Q70 76 62 108Z');
+const THYROID = shape('inf-gland', 'M58 108Q50 76 32 80Q16 86 20 112Q26 138 44 132Q54 128 60 120Q66 128 76 132Q94 138 100 112Q104 86 88 80Q70 76 62 108Z');
 const LOOP: Shape[] = [shape('inf-pituitary', 'M44 6H76V16Q82 34 60 38Q38 34 44 16Z')];
 const hormone = (list: Point[]): Shape[] => list.map(([x, y]) => shape('hem-at', disc(x, y, 5)));
 
@@ -191,8 +190,8 @@ const PICTURES: Record<MetabolismSceneName, Picture> = {
   },
   'thyroid-loop': {
     base: LOOP,
-    off: [THYROID(false), arrow(60, 46, 60, 72), ...dots([[40, 50], [48, 62], [76, 50], [84, 64], [34, 66], [92, 50]], 3.4), ...hormone([[134, 104]]), arrow(150, 104, 222, 104)],
-    on: [THYROID(false), ...dots([[48, 54]], 3.4), ...pill(120, 40), ...hormone([[128, 78], [146, 92], [130, 106], [150, 116], [134, 128]]), arrow(166, 104, 222, 104)],
+    off: [THYROID, arrow(60, 46, 60, 72), ...dots([[40, 50], [48, 62], [76, 50], [84, 64], [34, 66], [92, 50]], 3.4), ...hormone([[134, 104]]), arrow(150, 104, 222, 104)],
+    on: [THYROID, ...dots([[48, 54]], 3.4), ...pill(120, 40), ...hormone([[128, 78], [146, 92], [130, 106], [150, 116], [134, 128]]), arrow(166, 104, 222, 104)],
   },
   'white-cells': {
     base: capillary(20, 128, [[24, 40], [60, 108], [96, 52], [150, 112], [196, 44], [222, 96], [30, 84]]),
@@ -202,7 +201,7 @@ const PICTURES: Record<MetabolismSceneName, Picture> = {
   'bone-remodel': {
     base: [],
     off: [bone(20), ...digger(70, 104), ...digger(170, 104), ...builder(120, 90)],
-    on: [bone(6), ...pill(58, 108), ...pill(158, 108), ...builder(70, 96), ...builder(120, 90), ...builder(170, 96)],
+    on: [bone(6), ...pill(58, 108), ...pill(158, 108), ...builder(70, 96), ...builder(120, 90), ...digger(170, 90)],
   },
   'bone-build': {
     base: [],

@@ -1,7 +1,7 @@
 ---
 // An enzyme inducer or inhibitor is added: enzyme activity over the days, and the
 // concentration of a fictitious drug that this enzyme metabolises.
-// In MDX: <Interaction title="..." task="..." />
+// In MDX: <Interaction title="..." task="..." kind="inhibitor" /> (kind: where it starts, inducer by default)
 import '../styles/diagrams.css';
 import { strings } from '../i18n';
 import { hiddenUnless, numberFormatter } from '../lib/diagram';
@@ -17,6 +17,7 @@ import {
   PERCENT_TICKS,
   START_DAY,
   xPosition,
+  type InteractionKind,
 } from '../lib/interaction';
 import DiagramControls from './DiagramControls.astro';
 import DiagramFormula from './DiagramFormula.astro';
@@ -24,11 +25,13 @@ import DiagramFormula from './DiagramFormula.astro';
 interface Props {
   title: string;
   task?: string;
+  kind?: InteractionKind;
 }
 
-const { title, task } = Astro.props;
+const { title, task, kind = 'inducer' } = Astro.props;
+const initial = { ...DEFAULTS, kind };
 const t = strings.interaction;
-const view = interactionView(DEFAULTS, strings);
+const view = interactionView(initial, strings);
 const uid = `in-${Math.random().toString(36).slice(2, 8)}`;
 const n = numberFormatter(strings.locale);
 const left = FRAME.left;
@@ -36,7 +39,7 @@ const right = FRAME.width - FRAME.right;
 const startX = xPosition(START_DAY);
 ---
 
-<section class="diagram" data-diagram="interaction">
+<section class="diagram" data-diagram="interaction" data-kind={kind}>
   <p class="bloc-label">{strings.diagram.label} · {strings.diagram.fictitious}</p>
   <p class="diagram-title" id={`${uid}-title`}>{title}</p>
   {task && <p class="task">{task}</p>}
@@ -94,7 +97,7 @@ const startX = xPosition(START_DAY);
 
   <p class="state" id={`${uid}-state`} data-description aria-live="polite">{view.description}</p>
 
-  <DiagramControls uid={uid} controls={CONTROLS} state={DEFAULTS} view={view} labels={t.controls} options={t.options} />
+  <DiagramControls uid={uid} controls={CONTROLS} state={initial} view={view} labels={t.controls} options={t.options} />
   <DiagramFormula tex={t.formula} note={t.formulaNote} />
 </section>
 
@@ -104,6 +107,7 @@ const startX = xPosition(START_DAY);
   import { CONTROLS, DEFAULTS, interactionView } from '../lib/interaction';
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-diagram="interaction"]')) {
-    mountDiagram(root, CONTROLS, DEFAULTS, (state) => interactionView(state, strings));
+    const initial = { ...DEFAULTS, kind: root.dataset.kind ?? DEFAULTS.kind };
+    mountDiagram(root, CONTROLS, initial, (state) => interactionView(state, strings));
   }
 </script>

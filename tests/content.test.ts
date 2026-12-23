@@ -42,7 +42,8 @@ describe('lesson files', () => {
       const text = readFileSync(join(dir, 'index.mdx'), 'utf8');
       const targets = [...text.matchAll(/\]\(\.\.\/([^/)#]+)/g)].map((m) => m[1]);
       expect(targets.filter((t) => !slugs.includes(t))).toEqual([]);
-      expect(text).not.toMatch(/\]\(\/lecons\//);
+      // A link that is neither "../slug/", an anchor, nor a web address leads nowhere.
+      expect(text.match(/\]\((?!\.\.\/|#|https?:|mailto:)[^)]*\)/g) ?? []).toEqual([]);
     });
 
     it('references only ids that exist in the curriculum map', () => {
