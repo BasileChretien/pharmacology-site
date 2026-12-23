@@ -1,0 +1,156 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-cible-sartan
+    type: qru
+    tracks: [all]
+    stem: "Quelle est la cible du losartan ?"
+    options:
+      - { text: "L'enzyme de conversion" }
+      - { text: "La rénine" }
+      - { text: "Le récepteur AT1 de l'angiotensine II", correct: true }
+      - { text: "Le récepteur de l'aldostérone" }
+    explanation: "L'enzyme est la cible des IEC, le récepteur de l'aldostérone celle de la spironolactone."
+    sources: [rcp-losartan]
+
+  - id: q-substance-toux
+    type: qroc
+    tracks: [all]
+    stem: "Quelle substance s'accumule sous IEC et peut expliquer la toux ?"
+    answer: "bradykinine"
+    explanation: "L'enzyme de conversion la détruit. Bloquée, elle ne le fait plus."
+    sources: [rcp-ramipril, toux-iec-2023]
+
+  - id: q-toux
+    type: qru
+    tracks: [all]
+    stem: "Toux sèche depuis cinq semaines chez une femme fictive, sans fièvre. Elle a commencé l'énalapril il y a deux mois. Que proposer ?"
+    options:
+      - { text: "Diviser l'énalapril par deux" }
+      - { text: "Un appel au médecin pour changer l'énalapril", correct: true }
+      - { text: "Passer au ramipril, un autre IEC" }
+      - { text: "Un sirop antitussif pendant un mois" }
+    explanation: "La toux de l'IEC cesse à son arrêt. Elle ne semble pas dépendre de la dose, et tout IEC peut la donner. Un sartan donne environ trois fois moins de toux."
+    sources: [rcp-ramipril, toux-iec-2023]
+
+  - id: q-angioedeme
+    type: qrm
+    tracks: [all]
+    stem: "Un homme fictif sous ramipril a la langue qui gonfle. Que faut-il faire ?"
+    options:
+      - { text: "Appeler le 15", correct: true }
+      - { text: "Arrêter définitivement le ramipril", correct: true }
+      - { text: "Attendre l'effet d'un antihistaminique" }
+      - { text: "Reprendre plus tard un autre IEC" }
+    explanation: "L'antihistaminique marche mal sur ce gonflement. L'antécédent contre-indique tous les IEC."
+    sources: [rcp-ramipril, sfmu-anaphylaxie-2016]
+
+  - id: q-controle
+    type: qru
+    tracks: [all]
+    stem: "Quand refaire la prise de sang après le début d'un sartan ?"
+    options:
+      - { text: "Le lendemain" }
+      - { text: "Entre 1 et 4 semaines", correct: true }
+      - { text: "À 6 mois" }
+    explanation: "Potassium, sodium et créatinine. Le lendemain serait trop tôt, six mois bien trop tard."
+    sources: [has-hta-2016]
+
+  - id: q-rein
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive de 83 ans prend ramipril et hydrochlorothiazide. Elle a une gastro-entérite et mal au genou. Que choisir contre la douleur ?"
+    options:
+      - { text: "Du kétoprofène" }
+      - { text: "De l'ibuprofène à petite dose" }
+      - { text: "Du paracétamol, et un appel au médecin pour les deux autres", correct: true }
+    explanation: "Un AINS en plus pourrait provoquer une insuffisance rénale aiguë. Une pause du ramipril et du diurétique est à discuter."
+    sources: [has-hta-2016, triple-2022]
+
+  - id: q-hausse
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Trois semaines après le début du ramipril, la créatinine d'une patiente fictive passe de 80 à 108 µmol/L. De combien de pour cent a-t-elle monté ?"
+    answer: "35"
+    explanation: "(108 − 80) ÷ 80 = 0,35, soit 35 %. C'est au-dessus de 30 % : on appelle le prescripteur le jour même."
+    sources: [creat-2017]
+
+  - id: q-petite-hausse
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme fictif prend du losartan depuis trois semaines. Sa créatinine passe de 90 à 99 µmol/L, son potassium est à 4,5 mmol/L. Que faire ?"
+    options:
+      - { text: "Arrêter le losartan, son rein est abîmé" }
+      - { text: "Continuer, et recontrôler au prochain changement de dose", correct: true }
+      - { text: "Ajouter un IEC pour protéger le rein" }
+      - { text: "Doubler la dose sans autre contrôle" }
+    explanation: "Une hausse de 10 % est attendue : la sortie du filtre s'est ouverte. Le seuil d'alerte usuel est de 30 %."
+    sources: [creat-2017, triple-2022]
+
+  - id: q-foie-rein
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Clairance à 40 mL/min chez une femme fictive hypertendue. Quelle dose maximale de ramipril par jour ?"
+    options:
+      - { text: "2,5 mg" }
+      - { text: "10 mg" }
+      - { text: "5 mg", correct: true }
+      - { text: "Aucune, il est contre-indiqué" }
+    explanation: "Le rein élimine le ramiprilate, la forme active. Entre 10 et 60 mL/min, on ne dépasse pas 5 mg."
+    sources: [rcp-ramipril]
+
+  - id: q-double
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quelle association n'est pas recommandée ?"
+    options:
+      - { text: "Périndopril et valsartan", correct: true }
+      - { text: "Périndopril et amlodipine" }
+      - { text: "Valsartan et hydrochlorothiazide" }
+    explanation: "IEC et sartan ensemble : double blocage, plus de risques pour le rein et le potassium."
+    sources: [rcp-ramipril, has-hta-2016]
+
+  - id: q-grossesse
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive sous losartan apprend qu'elle est enceinte de 6 semaines. Que lui dire ?"
+    options:
+      - { text: "D'arrêter à la fin du premier trimestre" }
+      - { text: "De continuer jusqu'au prochain rendez-vous" }
+      - { text: "D'arrêter aujourd'hui et de voir un médecin pour un remplaçant", correct: true }
+    explanation: "Arrêt immédiat dès la grossesse connue. Le labétalol, la nicardipine, la nifédipine ou l'alpha-méthyldopa peuvent le remplacer."
+    sources: [rcp-losartan, sfhta-grossesse-2015]
+
+  - id: q-stenose
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Pourquoi le ramipril est-il interdit si les deux artères rénales sont rétrécies ?"
+    options:
+      - { text: "Il se dépose dans les artères" }
+      - { text: "Le filtre ne garde sa pression que grâce à l'angiotensine II", correct: true }
+      - { text: "Il fait baisser le potassium" }
+    explanation: "Peu de sang arrive. Seule la sortie serrée maintient la pression. L'IEC l'ouvre : la filtration s'effondre."
+    sources: [rcp-ramipril]
+
+  - id: q-potassium
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Avec un IEC, qu'est-ce qui fait monter le risque d'hyperkaliémie ?"
+    options:
+      - { text: "Une insuffisance rénale", correct: true }
+      - { text: "Le furosémide" }
+      - { text: "La spironolactone", correct: true }
+      - { text: "Le triméthoprime", correct: true }
+    explanation: "Le furosémide fait perdre du potassium."
+    sources: [rcp-ramipril, rcp-spironolactone]
+
+  - id: q-allaitement
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Une femme fictive allaite un enfant né à terme, en bonne santé. Quel IEC le consensus français accepte-t-il ?"
+    options:
+      - { text: "Le ramipril" }
+      - { text: "L'énalapril", correct: true }
+      - { text: "Le périndopril" }
+    explanation: "Avec le bénazépril, le captopril et le quinapril. Pas si l'enfant est prématuré ou a une insuffisance rénale."
+    sources: [sfhta-grossesse-2015]

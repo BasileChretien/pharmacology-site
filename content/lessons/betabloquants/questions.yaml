@@ -1,0 +1,150 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-asthme
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive asthmatique demande un traitement de fond de la migraine. Lequel faut-il écarter ?"
+    options:
+      - { text: "Le propranolol", correct: true }
+      - { text: "L'amitriptyline" }
+      - { text: "Le topiramate" }
+    explanation: "Non sélectif, il bloque aussi les bêta-2 des bronches : contre-indiqué, même si l'asthme est ancien."
+    sources: [rcp-propranolol]
+
+  - id: q-suffixe
+    type: qrm
+    tracks: [all]
+    stem: "Lesquels sont des bêtabloquants ?"
+    options:
+      - { text: "Le bisoprolol", correct: true }
+      - { text: "Le carvédilol", correct: true }
+      - { text: "Le salbutamol" }
+      - { text: "Le labétalol", correct: true }
+    explanation: "Le salbutamol fait l'inverse : il stimule les bêta-2 pour ouvrir les bronches. Carvédilol et labétalol bloquent aussi les récepteurs alpha."
+    sources: [rcp-bisoprolol, rcp-carvedilol, sfhta-grossesse-2015]
+
+  - id: q-arret
+    type: qru
+    tracks: [all]
+    stem: "Quel est le plus grand danger de l'arrêt brutal du bisoprolol chez un angineux ?"
+    options:
+      - { text: "Un pouls trop lent" }
+      - { text: "Un infarctus", correct: true }
+      - { text: "Une crise d'asthme" }
+      - { text: "Une hypoglycémie" }
+    explanation: "Le cœur, devenu plus sensible à l'adrénaline, manque d'oxygène. On descend par paliers."
+    sources: [rcp-bisoprolol, rcp-atenolol]
+
+  - id: q-descente
+    type: calcul
+    tracks: [all]
+    stem: "Un patient fictif prend 10 mg de bisoprolol par jour. On divise la dose par deux chaque semaine. Quelle dose par jour, en mg, prend-il pendant la deuxième semaine de descente ?"
+    answer: "2,5"
+    explanation: "Première semaine : 5 mg. Deuxième semaine : 2,5 mg."
+    sources: [rcp-bisoprolol]
+
+  - id: q-oubli
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive angineuse n'a pas pris son bisoprolol 10 mg depuis cinq jours. Elle va bien. Quel conseil ?"
+    options:
+      - { text: "Reprendre 10 mg ce soir, sans appeler" }
+      - { text: "Prendre 20 mg aujourd'hui pour rattraper" }
+      - { text: "Attendre le prochain rendez-vous, dans un mois" }
+      - { text: "Appeler le médecin aujourd'hui pour savoir à quelle dose reprendre", correct: true }
+    explanation: "Son cœur est exposé sans le médicament, et peut mal supporter une reprise à pleine dose. Si une douleur serre la poitrine : le 15."
+    sources: [rcp-bisoprolol, rcp-propranolol]
+
+  - id: q-surdosage
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Surdosage en bisoprolol, pouls à 34, tension basse. Quel médicament donne-t-on d'abord par la veine pour le pouls ?"
+    options:
+      - { text: "Le vérapamil" }
+      - { text: "L'atropine", correct: true }
+      - { text: "Le furosémide" }
+      - { text: "Le salbutamol" }
+    explanation: "Si elle ne suffit pas : isoprénaline, parfois un stimulateur. Le glucagon peut aider la tension."
+    sources: [rcp-bisoprolol]
+
+  - id: q-hypo
+    type: qru
+    tracks: [all]
+    stem: "Un diabétique fictif sous insuline et propranolol est en sueur et confus. Son pouls est à 64. Que faire d'abord ?"
+    options:
+      - { text: "Mesurer son sucre", correct: true }
+      - { text: "Le rassurer : sans palpitations, ce n'est pas une hypoglycémie" }
+      - { text: "Lui donner son insuline" }
+    explanation: "Le bêtabloquant efface le cœur rapide. L'absence de palpitations ne prouve rien."
+    sources: [rcp-propranolol]
+
+  - id: q-depart
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Insuffisance cardiaque stable. À quelle dose commencer le bisoprolol ?"
+    options:
+      - { text: "10 mg par jour" }
+      - { text: "5 mg par jour" }
+      - { text: "1,25 mg par jour", correct: true }
+    explanation: "Trop vite ou trop fort, il aggrave le cœur. On monte ensuite par paliers."
+    sources: [rcp-bisoprolol]
+
+  - id: q-association
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quel ajout au bisoprolol vous fait appeler le prescripteur ?"
+    options:
+      - { text: "L'amlodipine" }
+      - { text: "Le vérapamil", correct: true }
+      - { text: "Le ramipril" }
+      - { text: "Le furosémide" }
+    explanation: "Vérapamil et bêtabloquant ralentissent tous deux le cœur : bloc et défaillance possibles."
+    sources: [rcp-bisoprolol, rcp-verapamil]
+
+  - id: q-contre-indications
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quelles situations contre-indiquent le bisoprolol ?"
+    options:
+      - { text: "Un bloc auriculo-ventriculaire du 3e degré", correct: true }
+      - { text: "Un choc cardiogénique", correct: true }
+      - { text: "Une insuffisance cardiaque chronique stable" }
+      - { text: "Un asthme sévère", correct: true }
+    explanation: "Stable, l'insuffisance cardiaque est au contraire une de ses indications."
+    sources: [rcp-bisoprolol]
+
+  - id: q-effort
+    type: qru
+    tracks: [reeducation, medecine]
+    stem: "Comment régler l'effort d'un patient fictif sous bêtabloquant ?"
+    options:
+      - { text: "Avec la formule 220 moins l'âge" }
+      - { text: "Avec l'essoufflement et la fatigue ressentie", correct: true }
+      - { text: "En arrêtant le médicament le jour de la séance" }
+    explanation: "Le pouls monte moins à l'effort : la formule surestime ce qu'il peut faire."
+    sources: [rcp-bisoprolol]
+
+  - id: q-nouveau-ne
+    type: qrm
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "Mère sous labétalol jusqu'à l'accouchement. Que surveiller chez l'enfant ?"
+    options:
+      - { text: "Le pouls", correct: true }
+      - { text: "La glycémie", correct: true }
+      - { text: "Le calcium du sang" }
+      - { text: "La couleur des urines" }
+    explanation: "Pendant les 3 à 5 premiers jours : pouls lent et hypoglycémie sont possibles."
+    sources: [rcp-propranolol, rcp-atenolol]
+
+  - id: q-hta
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Hypertension simple, sans autre maladie. Pourquoi ne pas commencer par un bêtabloquant ?"
+    options:
+      - { text: "Il ne baisse pas la tension" }
+      - { text: "Il semble moins protéger de l'AVC que les autres classes", correct: true }
+      - { text: "Il abîme le rein au long cours" }
+      - { text: "Il est réservé aux moins de 40 ans" }
+    explanation: "On choisit d'abord un thiazidique, un inhibiteur calcique, un IEC ou un sartan."
+    sources: [has-hta-2016, esc-hta-2025]

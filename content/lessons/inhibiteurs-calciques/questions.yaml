@@ -1,0 +1,124 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-familles
+    type: qrm
+    tracks: [all]
+    stem: "Quels inhibiteurs calciques ralentissent nettement le cœur ?"
+    options:
+      - { text: "Le vérapamil", correct: true }
+      - { text: "L'amlodipine" }
+      - { text: "Le diltiazem", correct: true }
+      - { text: "La nicardipine" }
+    explanation: "Les « -dipines » agissent surtout sur les artères."
+    sources: [rcp-verapamil, rcp-diltiazem, calcique-2024]
+
+  - id: q-chevilles
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive a les deux chevilles gonflées le soir depuis que son amlodipine est passée à 10 mg. Ni essoufflement, ni prise de poids. Quelle est la meilleure suite ?"
+    options:
+      - { text: "Ajouter du furosémide" }
+      - { text: "Demander au médecin de revoir l'amlodipine", correct: true }
+      - { text: "Lui dire d'arrêter tout de suite, sans prévenir" }
+      - { text: "Remplacer l'amlodipine par la nifédipine" }
+    explanation: "Le liquide est mal placé, pas en excès. On baisse la dose, on change, ou on associe un IEC."
+    sources: [oedeme-dhp-2022, rcp-amlodipine]
+
+  - id: q-mollet
+    type: qru
+    tracks: [all]
+    stem: "Sous amlodipine, un homme fictif a un seul mollet gonflé, chaud et douloureux depuis hier. À quoi penser d'abord ?"
+    options:
+      - { text: "À l'amlodipine" }
+      - { text: "À un manque de potassium" }
+      - { text: "À une phlébite", correct: true }
+    explanation: "L'amlodipine gonfle les deux côtés. Un seul mollet douloureux demande un avis médical le jour même."
+    sources: [oedeme-dhp-2022]
+
+  - id: q-equilibre
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Chez une patiente fictive, la demi-vie de l'amlodipine est de 48 heures. Combien de jours faut-il pour cinq demi-vies ?"
+    answer: "10"
+    explanation: "5 × 48 h = 240 h, soit 10 jours. La quantité dans le sang ne monte plus. Pour changer la dose, on attend en pratique des semaines, avec des mesures de tension."
+    sources: [rcp-amlodipine]
+
+  - id: q-simva
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Simvastatine 40 mg et début d'amlodipine. Que faire ?"
+    options:
+      - { text: "Appeler : la simvastatine ne doit pas dépasser 20 mg", correct: true }
+      - { text: "Rien : les deux ne se gênent pas" }
+      - { text: "Espacer les deux prises de deux heures" }
+    explanation: "L'amlodipine fait monter la simvastatine. Espacer les prises n'y change rien. Une autre statine est souvent la solution."
+    sources: [rcp-amlodipine]
+
+  - id: q-verapamil-ci
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Dans quelles situations le vérapamil est-il contre-indiqué ?"
+    options:
+      - { text: "Un cœur qui se contracte mal", correct: true }
+      - { text: "Une constipation passagère" }
+      - { text: "Un bloc auriculo-ventriculaire du 2e degré, sans pacemaker", correct: true }
+      - { text: "La prise d'ivabradine", correct: true }
+    explanation: "Il ralentit le cœur et le rend moins fort. La constipation est un effet à surveiller, pas une contre-indication."
+    sources: [rcp-verapamil]
+
+  - id: q-gencive
+    type: qru
+    tracks: [all]
+    stem: "Gencive ferme et gonflée entre les dents de devant. Quel médicament de l'ordonnance fictive peut l'expliquer ?"
+    options:
+      - { text: "Le ramipril" }
+      - { text: "La nifédipine", correct: true }
+      - { text: "L'hydrochlorothiazide" }
+      - { text: "Le bisoprolol" }
+    explanation: "C'est l'inhibiteur calcique le plus souvent en cause. Une bonne hygiène dentaire limite l'effet."
+    sources: [gencive-2021]
+
+  - id: q-grossesse
+    type: qrm
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "Quels médicaments le consensus français propose-t-il en premier contre l'hypertension de la grossesse ?"
+    options:
+      - { text: "La nicardipine", correct: true }
+      - { text: "La nifédipine", correct: true }
+      - { text: "Le ramipril" }
+      - { text: "Le labétalol", correct: true }
+    explanation: "S'y ajoute l'alpha-méthyldopa. Les IEC et les sartans ne doivent pas être utilisés pendant la grossesse."
+    sources: [sfhta-grossesse-2015]
+
+  - id: q-jus
+    type: qroc
+    tracks: [all]
+    stem: "Quel fruit, mangé ou en jus, n'est pas recommandé avec l'amlodipine ?"
+    answer: "pamplemousse"
+    explanation: "Il freine l'enzyme qui détruit le médicament : la tension peut trop baisser."
+    sources: [rcp-amlodipine]
+
+  - id: q-association
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quel médicament, ajouté à l'amlodipine, baisse la tension et réduit aussi le gonflement des chevilles ?"
+    options:
+      - { text: "Un bêtabloquant" }
+      - { text: "Le vérapamil" }
+      - { text: "Un IEC", correct: true }
+      - { text: "Une autre -dipine" }
+    explanation: "Associé à l'amlodipine, un IEC réduit ces œdèmes. L'association est aussi logique contre l'hypertension."
+    sources: [oedeme-dhp-2022, has-hta-2016]
+
+  - id: q-millepertuis
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme fictif sous vérapamil prend du millepertuis pour son moral. Que se passe-t-il ?"
+    options:
+      - { text: "Le vérapamil monte : pouls très lent" }
+      - { text: "Le vérapamil chute : il perd son effet", correct: true }
+      - { text: "Rien, c'est une plante" }
+      - { text: "Le potassium monte" }
+    explanation: "L'association est contre-indiquée. La plupart des autres interactions du vérapamil font au contraire monter l'autre médicament."
+    sources: [rcp-verapamil]
