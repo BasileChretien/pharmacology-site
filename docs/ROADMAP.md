@@ -26,5 +26,6 @@ effects, prescribing, dispensing, administration) and the anticoagulants are dra
 | 12. Patients at risk | The older patient and polypharmacy; adherence and explaining a treatment; skin reactions to drugs | med 115, 130, sdd 264, 266, 352, 354 | drafted |
 | 13a. Making a medicine | Oral and rectal forms; injectable forms; modified release; topical, transdermal, eye, nose and lung forms; sterile preparations; parenteral nutrition | internat 50 to 55; pha-g-biopharma | drafted |
 | 13b. Proving a medicine | The life of a medicine and its proper use; clinical trials; critical appraisal; complementary medicine and non-drug treatments | med 321 to 323, 327, 328 | drafted |
+| 14. Last gaps | Treating a sexually transmitted infection and the partners; venous access; blood stem cells and transplantation | med 177, sdd 271; internat 59; mai-rx-partenaires; ide-b3 | drafted |
 
 After the lessons: the exam simulators of section 3.3 of [PLAN.md](PLAN.md).

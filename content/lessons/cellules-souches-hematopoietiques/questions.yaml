@@ -1,0 +1,182 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: qui-attaque
+    type: qru
+    tracks: [all]
+    stem: "Vingt-cinq jours après une allogreffe, une femme a des plaques rouges sur les paumes et une diarrhée abondante. Quel mécanisme explique le mieux ce tableau ?"
+    options:
+      - { text: "Ses propres anticorps détruisent les cellules greffées" }
+      - { text: "Les lymphocytes du donneur attaquent sa peau et son intestin", correct: true }
+      - { text: "Sa leucémie envahit la peau et l'intestin" }
+      - { text: "La chimiothérapie du conditionnement brûle encore la peau" }
+    explanation: "Peau et intestin, avant 100 jours, après une allogreffe : c'est le tableau d'une GVH aiguë. On cherche aussi une infection."
+    sources: [aladag-2020, ema-jakavi]
+
+  - id: autogreffe-myelome
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quelles affirmations sont exactes pour une autogreffe dans un myélome ?"
+    options:
+      - { text: "Les cellules souches viennent du patient lui-même", correct: true }
+      - { text: "Elle permet une chimiothérapie très forte", correct: true }
+      - { text: "La ciclosporine est nécessaire pendant six mois" }
+      - { text: "L'effet du greffon contre la maladie est le but recherché" }
+    explanation: "Pas de donneur, donc pas de GVH à prévenir, et pas d'effet immunitaire nouveau contre la maladie."
+    sources: [duminuco-2026, aladag-2020]
+
+  - id: plerixafor-dose
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Un homme de 95 kg, avec une fonction rénale normale, doit recevoir du plérixafor à 0,24 mg/kg. La solution contient 20 mg/mL. Quel volume injecter, en mL (deux décimales) ?"
+    answer: "1,14"
+    explanation: "95 × 0,24 = 22,8 mg, sous le maximum de 40 mg. 22,8 ÷ 20 = 1,14 mL."
+    sources: [ema-mozobil]
+
+  - id: plerixafor-rein
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Une femme de 75 kg a une clairance de la créatinine à 35 mL/min. Quelle dose de plérixafor prévoir par jour, en mg ?"
+    answer: "12"
+    explanation: "Entre 20 et 50 mL/min : 0,16 mg/kg. 75 × 0,16 = 12 mg, sous le maximum de 27 mg."
+    sources: [ema-mozobil]
+
+  - id: mobilisation-faible
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un homme de 66 ans a un lymphome et une autogreffe prévue. Après 4 jours de G-CSF, il a 7 cellules souches par microlitre de sang. Quelle décision est la plus adaptée ?"
+    options:
+      - { text: "Commencer la cytaphérèse et la répéter dix jours" }
+      - { text: "Doubler le G-CSF pendant une semaine" }
+      - { text: "Ajouter du plérixafor avant la cytaphérèse", correct: true }
+      - { text: "Passer à une allogreffe" }
+    explanation: "Sous 20 par microlitre, la récolte sera mauvaise. Le plérixafor est fait pour cette situation, dans le lymphome et le myélome."
+    sources: [ema-mozobil]
+
+  - id: donneuse-epaule
+    type: qru
+    tracks: [infirmier, medecine, pharmacie, maieutique]
+    stem: "Au quatrième jour de filgrastim, une donneuse a une douleur vive de l'épaule gauche et se sent faiblir. Que faire ?"
+    options:
+      - { text: "Donner du paracétamol : les douleurs des os sont habituelles" }
+      - { text: "Attendre la cytaphérèse du lendemain" }
+      - { text: "Lui conseiller de la chaleur sur l'épaule" }
+      - { text: "Arrêter le filgrastim et l'envoyer aux urgences", correct: true }
+    explanation: "La douleur des os est diffuse. Une douleur de l'épaule gauche avec malaise fait craindre une rupture de la rate."
+    sources: [ema-zarzio]
+
+  - id: poids-monte
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Au douzième jour après la greffe, un patient a pris 5 kg en quatre jours. Son ventre gonfle, son foie est douloureux et sa bilirubine monte. Quelle est l'hypothèse à évoquer en premier ?"
+    options:
+      - { text: "Une maladie veino-occlusive du foie", correct: true }
+      - { text: "Un excès de nutrition parentérale" }
+      - { text: "Une GVH chronique" }
+      - { text: "Une mucite" }
+    explanation: "Poids, foie douloureux, jaunisse et ventre gonflé dans les trois premières semaines : c'est le tableau typique. Le défibrotide traite les formes graves."
+    sources: [sawyer-2024, ema-defitelio]
+
+  - id: poche-irradiee
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Pourquoi irradie-t-on les globules rouges destinés à un patient qui vient d'être allogreffé ?"
+    options:
+      - { text: "Pour tuer les virus de la poche" }
+      - { text: "Pour les garder plus longtemps" }
+      - { text: "Pour empêcher les lymphocytes de la poche de se multiplier et de l'attaquer", correct: true }
+      - { text: "Pour éviter une réaction entre groupes sanguins" }
+    explanation: "Son immunité ne peut plus éliminer ces lymphocytes. L'irradiation les empêche de se diviser. Elle ne désinfecte pas la poche."
+    sources: [has-cgr-2014]
+
+  - id: clarithro-greffe
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un homme allogreffé il y a 3 mois prend de la ciclosporine. Un médecin de ville lui prescrit de la clarithromycine. Que craindre ?"
+    options:
+      - { text: "Une baisse de la ciclosporine, et une GVH" }
+      - { text: "Une hausse de la ciclosporine, et une atteinte du rein", correct: true }
+      - { text: "Une perte d'effet de la clarithromycine" }
+      - { text: "Un rejet de la greffe dans les heures qui suivent" }
+    explanation: "La clarithromycine bloque le CYP3A4, l'enzyme qui détruit la ciclosporine : son exposition peut doubler. On appelle le centre avant de délivrer."
+    sources: [rcp-ciclosporine]
+
+  - id: vaccin-voyage
+    type: qru
+    tracks: [all]
+    stem: "Un homme, allogreffé il y a 14 mois, encore sous immunosuppresseur, demande un vaccin contre la rougeole. Que lui répondre ?"
+    options:
+      - { text: "Oui, un an suffit" }
+      - { text: "Oui, à demi-dose" }
+      - { text: "Pas maintenant : ce vaccin est vivant", correct: true }
+      - { text: "Inutile : ses vaccins d'enfance le protègent" }
+    explanation: "Un vaccin vivant attend au moins 24 mois, l'arrêt de l'immunosuppresseur et l'absence de GVH. Et l'immunité d'avant la greffe est en grande partie effacée. On vaccine l'entourage."
+    sources: [ifversen-2021]
+
+  - id: cordon-famille
+    type: qru
+    tracks: [maieutique]
+    stem: "Un couple veut payer un laboratoire pour garder le sang du cordon de son bébé, « au cas où il aurait une leucémie ». Quelle réponse est exacte ?"
+    options:
+      - { text: "En France, ce n'est pas autorisé dans ce but, et ses propres cellules n'attaqueraient pas la leucémie", correct: true }
+      - { text: "C'est possible dans toutes les maternités, sur demande écrite" }
+      - { text: "C'est utile surtout pour les leucémies de l'enfant" }
+      - { text: "C'est autorisé si la famille paie elle-même" }
+    explanation: "L'effet contre la leucémie vient d'un donneur différent. Le couple peut donner la poche à tous, dans une maternité du réseau."
+    sources: [abm-cordon-2010, abm-cordon-2017]
+
+  - id: dents-j-moins
+    type: qrm
+    tracks: [odontologie]
+    stem: "Une femme aura une allogreffe dans trois semaines. Que faites-vous à la consultation ?"
+    options:
+      - { text: "Un examen complet de la bouche", correct: true }
+      - { text: "L'extraction d'une dent qu'on ne peut pas garder", correct: true }
+      - { text: "L'ajustement d'une prothèse qui blesse", correct: true }
+      - { text: "Le report de tous les soins après la greffe" }
+    explanation: "On supprime avant l'aplasie ce qui peut s'infecter ou blesser. Après, il sera trop tard pendant des semaines."
+    sources: [elad-2015]
+
+  - id: kine-rhume
+    type: qru
+    tracks: [reeducation]
+    stem: "Vous avez un rhume. Vous devez voir un patient en chambre protégée, dix jours après sa greffe. Que faites-vous ?"
+    options:
+      - { text: "J'y vais avec un masque et je me lave les mains" }
+      - { text: "J'y vais, mais dix minutes seulement" }
+      - { text: "Je prends un antibiotique avant d'y aller" }
+      - { text: "Je n'y vais pas, et je me fais remplacer", correct: true }
+    explanation: "Un virus banal pour vous peut être mortel pour lui. Le masque ne suffit pas à rendre la visite sûre."
+    sources: [ifversen-2021]
+
+  - id: cas-marc
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Trente jours après une allogreffe, un homme a une éruption étendue et une diarrhée. Une GVH aiguë est confirmée. Quelles décisions sont justes ?"
+    options:
+      - { text: "Commencer un corticoïde à 1 ou 2 mg/kg par jour", correct: true }
+      - { text: "Continuer la ciclosporine", correct: true }
+      - { text: "Arrêter tout immunosuppresseur, pour mieux lutter contre les infections" }
+      - { text: "Prévoir le ruxolitinib si le corticoïde ne suffit pas", correct: true }
+    explanation: "Arrêter le frein ferait flamber l'attaque. Le corticoïde suffit environ une fois sur deux."
+    sources: [aladag-2020, ema-jakavi]
+
+  - id: cd34-par-kilo
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "La cytaphérèse d'une donneuse de 55 kg donne 360 millions de cellules CD34. Le receveur, son frère, pèse 80 kg. Combien de millions de CD34 par kilo recevra-t-il (une décimale) ?"
+    answer: "4,5"
+    explanation: "On divise par le poids du receveur, pas du donneur : 360 ÷ 80 = 4,5 millions par kilo. Le but, 4 millions, est atteint."
+    sources: [ema-zarzio]
+
+  - id: gvh-chronique-cas
+    type: qru
+    tracks: [all]
+    stem: "Dix mois après une allogreffe, une femme a la bouche sèche, les yeux qui piquent et la peau des avant-bras dure. Elle s'essouffle à la montée des escaliers. À quoi penser d'abord ?"
+    options:
+      - { text: "Aux effets tardifs de la chimiothérapie seule, à surveiller" }
+      - { text: "À une GVH chronique, à montrer au centre le jour même", correct: true }
+      - { text: "À un rejet de la greffe par son corps" }
+      - { text: "À une allergie à un médicament récent" }
+    explanation: "Bouche, œil, peau dure et poumon, des mois après : c'est le tableau d'une GVH chronique. L'essoufflement impose un avis rapide."
+    sources: [choe-2026, inamoto-2017, dean-2022]
