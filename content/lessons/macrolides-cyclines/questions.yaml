@@ -1,0 +1,151 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+
+  - id: q-colchicine
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Patient fictif sous colchicine. Quels antibiotiques sont contre-indiqués ?"
+    options:
+      - { text: "Clarithromycine", correct: true }
+      - { text: "Amoxicilline" }
+      - { text: "Pristinamycine", correct: true }
+      - { text: "Doxycycline" }
+    explanation: "Les deux font monter le taux de colchicine : risque d'aplasie médullaire. L'amoxicilline et la doxycycline n'ont pas cette contre-indication."
+    sources: [rcp-clarithromycine, rcp-pristinamycine]
+
+  - id: q-statine
+    type: qru
+    tracks: [all]
+    stem: "Sous simvastatine et clarithromycine, quelle plainte impose un appel immédiat ?"
+    options:
+      - { text: "Goût de métal" }
+      - { text: "Muscles douloureux et urines foncées", correct: true }
+      - { text: "Selles un peu molles" }
+      - { text: "Bouche sèche" }
+    explanation: "Destruction des muscles : rhabdomyolyse."
+    sources: [rcp-clarithromycine]
+
+  - id: q-qt
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quels facteurs font craindre une torsade de pointes sous clarithromycine ?"
+    options:
+      - { text: "Potassium à 3,0 mmol/L", correct: true }
+      - { text: "Potassium à 4,2 mmol/L" }
+      - { text: "Traitement par sotalol", correct: true }
+      - { text: "QT déjà long", correct: true }
+    explanation: "Le potassium bas, un autre médicament du QT et un QT long s'ajoutent."
+    sources: [rcp-clarithromycine]
+
+  - id: q-doxy-conseils
+    type: qrm
+    tracks: [all]
+    stem: "Quels conseils donnez-vous avec la doxycycline ?"
+    options:
+      - { text: "La prendre au coucher, avec une gorgée d'eau" }
+      - { text: "Éviter le soleil", correct: true }
+      - { text: "La prendre à plus de 2 heures du fer", correct: true }
+      - { text: "L'associer à l'isotrétinoïne pour l'acné" }
+    explanation: "Au coucher, elle peut brûler l'œsophage. Avec l'isotrétinoïne, c'est contre-indiqué."
+    sources: [rcp-doxycycline]
+
+  - id: q-atypique
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Pneumonie : l'amoxicilline échoue à 72 heures, le malade est stable. Que propose-t-on ?"
+    options:
+      - { text: "Clarithromycine", correct: true }
+      - { text: "Amoxicilline à double dose" }
+      - { text: "Fosfomycine" }
+      - { text: "Cloxacilline" }
+    explanation: "On pense à une bactérie atypique, sans paroi ou cachée dans les cellules."
+    sources: [has-durees-2024, rcp-amoxicilline]
+
+  - id: q-cyp
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Complétez : la clarithromycine bloque la principale enzyme du foie et de l'intestin, le CYP…"
+    answer: "3A4"
+    explanation: "D'où l'accumulation de simvastatine et de colchicine."
+    sources: [rcp-clarithromycine]
+
+  - id: q-fer
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Fer et doxycycline sont prescrits à 8 heures. Que proposez-vous ?"
+    options:
+      - { text: "Les donner ensemble, avec du lait" }
+      - { text: "Décaler le fer de plus de deux heures", correct: true }
+      - { text: "Doubler la doxycycline" }
+      - { text: "Ouvrir les gélules" }
+    explanation: "Le fer retient la doxycycline dans l'intestin."
+    sources: [rcp-doxycycline]
+
+  - id: q-oeso
+    type: qru
+    tracks: [all]
+    stem: "Douleur en avalant, au 4e jour de doxycycline prise au lit. L'explication la plus probable ?"
+    options:
+      - { text: "Angine" }
+      - { text: "Allergie" }
+      - { text: "Mycose de la bouche" }
+      - { text: "Ulcère de l'œsophage", correct: true }
+    explanation: "Le comprimé reste collé. On le prend assis, avec un grand verre d'eau."
+    sources: [rcp-doxycycline]
+
+  - id: q-cible
+    type: qru
+    tracks: [all]
+    stem: "Mycoplasma n'a pas de paroi. Pourquoi la clarithromycine agit-elle quand même ?"
+    options:
+      - { text: "Elle fabrique une paroi artificielle" }
+      - { text: "Elle vise le ribosome, que Mycoplasma possède", correct: true }
+      - { text: "Elle coupe son ADN" }
+      - { text: "Elle bloque sa bêta-lactamase" }
+    explanation: "Pas de paroi, pas de cible pour l'amoxicilline. Le ribosome, lui, est là."
+    sources: [rcp-clarithromycine, rcp-amoxicilline]
+
+  - id: q-clarithro-rein
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Clarithromycine 500 mg deux fois par jour. Clairance de la créatinine : 22 mL/min. Le RCP demande la moitié de la dose. Quelle dose totale par jour, en mg ?"
+    answer: "500"
+    explanation: "1 000 mg par jour ÷ 2 = 500 mg par jour."
+    sources: [rcp-clarithromycine]
+
+  - id: q-pristina
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Allergie vraie à l'amoxicilline. Chez lequel de ces patients fictifs la pristinamycine est-elle contre-indiquée ?"
+    options:
+      - { text: "Celui qui a une maladie cœliaque" }
+      - { text: "Celui dont la clairance est à 40 mL/min" }
+      - { text: "Celui qui prend du paracétamol" }
+      - { text: "Celui qui est allergique au blé", correct: true }
+    explanation: "L'excipient est de l'amidon de blé. L'allergie au blé est une contre-indication ; la maladie cœliaque n'en est pas une, car la teneur en gluten est très faible."
+    sources: [rcp-pristinamycine]
+
+  - id: q-doxy-qui
+    type: qru
+    tracks: [all]
+    stem: "Mal de tête, vision floue et nausées au 10e jour d'un traitement par doxycycline et isotrétinoïne. À quoi penser d'abord ?"
+    options:
+      - { text: "À une hypertension intracrânienne : arrêt et avis médical le jour même", correct: true }
+      - { text: "À une simple migraine : paracétamol" }
+      - { text: "À une allergie : antihistaminique" }
+      - { text: "À un manque de fer" }
+    explanation: "La pression monte dans le crâne. C'est la raison de la contre-indication entre cyclines et rétinoïdes par la bouche."
+    sources: [rcp-doxycycline]
+
+  - id: q-statine-autre
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "La clarithromycine est indispensable. Le patient fictif prend de la simvastatine. Que propose-t-on ?"
+    options:
+      - { text: "Donner la simvastatine le matin et la clarithromycine le soir" }
+      - { text: "Réduire la clarithromycine de moitié" }
+      - { text: "Suspendre la simvastatine pendant le traitement", correct: true }
+      - { text: "Ajouter du potassium" }
+    explanation: "L'association est contre-indiquée. Un écart dans la journée ne suffit pas : le CYP3A4 reste inhibé."
+    sources: [rcp-clarithromycine]

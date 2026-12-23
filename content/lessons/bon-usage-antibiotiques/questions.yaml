@@ -1,0 +1,143 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+
+  - id: q-reeval
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "À 48-72 heures d'un antibiotique, que peut-on décider ?"
+    options:
+      - { text: "L'arrêter, si ce n'était pas une bactérie", correct: true }
+      - { text: "Passer à un spectre plus étroit", correct: true }
+      - { text: "Ajouter toujours un second antibiotique" }
+      - { text: "Passer à la voie orale", correct: true }
+    explanation: "On réévalue l'état du malade et les résultats. Ajouter un second antibiotique n'a rien d'automatique."
+    sources: [has-principes-2014]
+
+  - id: q-bacteriurie
+    type: qru
+    tracks: [all]
+    stem: "ECBU positif, aucun signe. Chez qui traite-t-on ?"
+    options:
+      - { text: "Homme de 80 ans qui porte une sonde" }
+      - { text: "Femme diabétique de 60 ans" }
+      - { text: "Femme de 88 ans en Ehpad" }
+      - { text: "Femme enceinte de 20 semaines", correct: true }
+    explanation: "Une bactériurie sans signe ne se traite pas, sauf pendant la grossesse."
+    sources: [has-durees-2024]
+
+  - id: q-ordre
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Pyélonéphrite sans signe de gravité. Dans quel ordre agit-on ?"
+    options:
+      - { text: "Antibiotique, puis ECBU le lendemain" }
+      - { text: "ECBU, puis première dose", correct: true }
+      - { text: "ECBU, puis attente de l'antibiogramme sans traiter" }
+      - { text: "Antibiotique seul" }
+    explanation: "On prélève d'abord, sans retarder le traitement : on commence sur la bactérie la plus probable."
+    sources: [has-principes-2014]
+
+  - id: q-cdiff
+    type: qrm
+    tracks: [all]
+    stem: "Diarrhée à Clostridioides difficile. Que fait-on ?"
+    options:
+      - { text: "On donne du lopéramide" }
+      - { text: "On arrête l'antibiotique en cause, si c'est possible", correct: true }
+      - { text: "On se lave les mains au savon doux après le soin", correct: true }
+      - { text: "On se contente d'une friction alcoolique" }
+    explanation: "Les ralentisseurs du transit sont à éviter. Le savon entraîne les spores."
+    sources: [spilf-icd-2021, sf2h-ville-2015]
+
+  - id: q-critique
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Lesquels sont classés « à restreindre » par la SPILF en ville ?"
+    options:
+      - { text: "Lévofloxacine", correct: true }
+      - { text: "Amoxicilline" }
+      - { text: "Fosfomycine" }
+      - { text: "Céfixime", correct: true }
+    explanation: "Fluoroquinolones et céphalosporines sélectionnent plus de résistances."
+    sources: [spilf-critiques-2022]
+
+  - id: q-pilule
+    type: qru
+    tracks: [all]
+    stem: "Quel antibiotique impose une contraception sans hormones ?"
+    options:
+      - { text: "Clarithromycine" }
+      - { text: "Amoxicilline" }
+      - { text: "Rifampicine", correct: true }
+      - { text: "Fosfomycine" }
+    explanation: "La rifampicine diminue l'effet des contraceptifs hormonaux."
+    sources: [rcp-rifampicine, rcp-clarithromycine]
+
+  - id: q-dent
+    type: qru
+    tracks: [odontologie]
+    stem: "Pulpite, 28 ans, en bonne santé, pas de fièvre. Votre conduite ?"
+    options:
+      - { text: "Ouvrir la dent, sans antibiotique", correct: true }
+      - { text: "Amoxicilline 7 jours, puis ouvrir la dent" }
+      - { text: "Métronidazole seul" }
+      - { text: "Gel antibiotique dans la dent" }
+    explanation: "Le geste est le traitement. Pas d'antibiotique local."
+    sources: [has-dentaire-2026]
+
+  - id: q-refus
+    type: qru
+    tracks: [all]
+    stem: "Lequel de ces patients fictifs a besoin d'un antibiotique dès aujourd'hui ?"
+    options:
+      - { text: "Bronchite aiguë, fumeur de 40 ans, crachats jaunes depuis 5 jours" }
+      - { text: "Enfant de 4 ans, otite purulente peu gênante" }
+      - { text: "Adulte, jambe rouge, chaude et gonflée avec fièvre : érysipèle", correct: true }
+      - { text: "Femme de 70 ans, bactéries dans l'urine, aucun signe" }
+    explanation: "L'érysipèle se traite par amoxicilline, 7 jours. La bronchite est virale, l'otite modérée après 2 ans se réexamine, et une bactériurie sans signe ne se traite pas hors grossesse."
+    sources: [has-principes-2014, has-durees-2024]
+
+  - id: q-selection
+    type: qru
+    tracks: [all]
+    stem: "Une patiente fictive dit : « Je n'ai jamais eu d'infection résistante, donc je peux reprendre mes gélules. » Que répondre ?"
+    options:
+      - { text: "C'est exact : la résistance n'existe que dans les bactéries qui ont donné une infection" }
+      - { text: "C'est exact si elle finit la boîte" }
+      - { text: "Même sans infection, l'antibiotique garde dans son intestin les bactéries résistantes, qu'elle peut transmettre", correct: true }
+      - { text: "La résistance vient de son corps, qui s'habitue au médicament" }
+    explanation: "Ce sont les bactéries qui résistent, pas la personne. L'antibiotique passe partout et laisse la place aux résistantes."
+    sources: [has-principes-2014]
+
+  - id: q-abces
+    type: qru
+    tracks: [all]
+    stem: "Furoncle isolé du dos, homme fictif en bonne santé, pas de fièvre. Votre conduite ?"
+    options:
+      - { text: "Soins locaux, sans antibiotique", correct: true }
+      - { text: "Pommade antibiotique" }
+      - { text: "Pristinamycine 5 jours" }
+      - { text: "Amoxicilline-acide clavulanique 7 jours" }
+    explanation: "Un furoncle isolé et non compliqué ne se traite pas par antibiotique, ni local ni général. Un abcès, lui, s'incise."
+    sources: [has-durees-2024]
+
+  - id: q-72h
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Pneumonie de ville sous amoxicilline depuis 72 heures : la fièvre ne bouge pas, mais l'état reste sans gravité. Que propose la HAS chez un adulte sans autre maladie ?"
+    options:
+      - { text: "Finir les 7 jours d'amoxicilline sans rien changer" }
+      - { text: "Passer à la clarithromycine", correct: true }
+      - { text: "Passer à la lévofloxacine" }
+      - { text: "Ajouter du paracétamol et revoir dans une semaine" }
+    explanation: "L'échec à 72 heures fait penser à une bactérie que l'amoxicilline ne touche pas, comme Mycoplasma. Avant, on relit les interactions de la clarithromycine."
+    sources: [has-durees-2024]
+
+  - id: q-calcul-cg
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif prend 1 g d'amoxicilline trois fois par jour. Sa clairance tombe à 20 mL/min : le maximum devient 500 mg deux fois par jour. De combien de mg par jour faut-il baisser ?"
+    answer: "2000"
+    explanation: "3 000 − 1 000 = 2 000 mg par jour."
+    sources: [rcp-amoxicilline]

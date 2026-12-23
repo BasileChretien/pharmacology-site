@@ -1,0 +1,147 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+
+  - id: q-pic-heure
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Gentamicine passée de 14 h à 14 h 30. À quelle heure prélever le pic ?"
+    options:
+      - { text: "14 h 30" }
+      - { text: "14 h 45" }
+      - { text: "15 h", correct: true }
+      - { text: "22 h" }
+    explanation: "30 minutes après la fin de la perfusion."
+    sources: [ansm-aminosides-2011]
+
+  - id: q-creux
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Gentamicine : pic à 35 mg/L, creux à 1,6 mg/L. Que faire ?"
+    options:
+      - { text: "Augmenter la dose" }
+      - { text: "Réduire la dose, même intervalle" }
+      - { text: "Passer à trois doses par jour" }
+      - { text: "Attendre plus longtemps avant la dose suivante", correct: true }
+    explanation: "Le pic est bon. Le creux est trop haut : on espace."
+    sources: [ansm-aminosides-2011]
+
+  - id: q-dose
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 60 kg, gentamicine 7 mg/kg. Dose, en mg ?"
+    answer: "420"
+    explanation: "60 × 7 = 420 mg, en une fois."
+    sources: [ansm-aminosides-2011, rcp-gentamicine]
+
+  - id: q-vanco-duree
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Vancomycine 1 250 mg, vitesse maximale 10 mg par minute. Durée minimale, en minutes ?"
+    answer: "125"
+    explanation: "1 250 ÷ 10 = 125 minutes. C'est plus de 60 : on garde 125."
+    sources: [rcp-vancomycine]
+
+  - id: q-dapto
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Dans quelle infection la daptomycine ne convient-elle pas ?"
+    options:
+      - { text: "Infection de la peau" }
+      - { text: "Bactériémie à staphylocoque" }
+      - { text: "Pneumonie", correct: true }
+      - { text: "Endocardite du cœur droit" }
+    explanation: "Elle n'est pas efficace dans les pneumonies."
+    sources: [rcp-daptomycine]
+
+  - id: q-equilibre
+    type: qru
+    tracks: [reeducation, infirmier]
+    stem: "Après 8 jours de gentamicine, un patient fictif marche les jambes écartées et tombe dans le noir. Votre hypothèse ?"
+    options:
+      - { text: "Fatigue du lit" }
+      - { text: "Hypoglycémie" }
+      - { text: "Fracture de fatigue" }
+      - { text: "Atteinte de l'oreille interne", correct: true }
+    explanation: "L'aminoside peut détruire les cellules de l'équilibre. On le signale au médecin."
+    sources: [rcp-gentamicine]
+
+  - id: q-duj
+    type: qru
+    tracks: [all]
+    stem: "La gentamicine a une demi-vie d'environ 2 heures. Pourquoi une seule dose par jour suffit-elle ?"
+    options:
+      - { text: "Parce qu'elle s'accumule dans la graisse" }
+      - { text: "Parce que c'est la hauteur du pic qui tue, et le creux bas qui protège", correct: true }
+      - { text: "Parce que son métabolite agit 24 heures" }
+      - { text: "Parce que les bactéries dorment la nuit" }
+    explanation: "Elle est concentration-dépendante. Le creux bas laisse le rein et l'oreille se vider."
+    sources: [ansm-aminosides-2011]
+
+  - id: q-ci
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Chez lequel de ces patients fictifs la gentamicine est-elle contre-indiquée ?"
+    options:
+      - { text: "Celui qui a fait un choc à la pénicilline" }
+      - { text: "Celui dont la clairance est à 50 mL/min" }
+      - { text: "Celle qui a une myasthénie", correct: true }
+      - { text: "Celui qui a un diabète" }
+    explanation: "Elle n'a aucune parenté avec les pénicillines. Un rein malade fait espacer les doses. La myasthénie, elle, l'interdit."
+    sources: [rcp-gentamicine, rcp-amikacine]
+
+  - id: q-intervalle
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Clairance à 30 mL/min, pas de dosage possible au laboratoire. Première dose donnée. Quand donner la suivante ?"
+    options:
+      - { text: "12 heures après" }
+      - { text: "24 heures après, à moitié dose" }
+      - { text: "36 heures après" }
+      - { text: "48 heures après, à la même dose", correct: true }
+    explanation: "De 20 à 39 mL/min : 48 heures. On espace, on ne réduit pas."
+    sources: [rcp-gentamicine]
+
+  - id: q-debit
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Vancomycine 1 g dans 250 mL, à passer en 100 minutes. Débit de la pompe, en mL par heure ?"
+    answer: "150"
+    explanation: "250 ÷ 100 = 2,5 mL par minute. 2,5 × 60 = 150 mL/h."
+    sources: [rcp-vancomycine]
+
+  - id: q-rouge
+    type: qru
+    tracks: [all]
+    stem: "Dix minutes de vancomycine. Visage rouge, puis voix rauque, sifflement, tension à 70/40. Que faites-vous ?"
+    options:
+      - { text: "Ralentir la perfusion de moitié" }
+      - { text: "Donner un antihistaminique et attendre" }
+      - { text: "Arrêter, appeler, traiter comme une anaphylaxie : adrénaline", correct: true }
+      - { text: "Finir la perfusion, puis prévenir le médecin" }
+    explanation: "Rouge et stable : on arrête et on appelle, c'est souvent la vitesse. Gêne à respirer ou choc : on traite comme une anaphylaxie, sans attendre de trancher."
+    sources: [rcp-vancomycine]
+
+  - id: q-voie
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Diarrhée à Clostridioides difficile. Quelle voie pour la vancomycine ?"
+    options:
+      - { text: "La bouche : elle reste dans l'intestin", correct: true }
+      - { text: "La veine : elle passe du sang à l'intestin" }
+      - { text: "Le muscle, une fois par jour" }
+      - { text: "La veine et le muscle" }
+    explanation: "Elle traverse très mal la paroi de l'intestin. Dans le muscle, elle provoque une nécrose."
+    sources: [rcp-vancomycine, spilf-icd-2021]
+
+  - id: q-linez
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patiente fictive sous sertraline (ISRS). On commence le linézolide. Elle devient agitée, en sueur, avec des secousses et 39 °C. À quoi penser d'abord ?"
+    options:
+      - { text: "À une rechute de l'infection" }
+      - { text: "À une allergie" }
+      - { text: "À un syndrome sérotoninergique", correct: true }
+      - { text: "À une anémie" }
+    explanation: "Le linézolide est un IMAO : la sérotonine s'accumule. Avec un ISRS, il est contre-indiqué, sauf surveillance étroite."
+    sources: [rcp-linezolide]

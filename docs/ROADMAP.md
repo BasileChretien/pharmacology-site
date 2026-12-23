@@ -16,7 +16,8 @@ effects, prescribing, dispensing, administration) and the anticoagulants are dra
 | 4. Metabolism and hormones | Insulins; other antidiabetics; thyroid; osteoporosis; menopause | med 330, 124, sdd 280, 281; internat 22, 40, 43 | drafted |
 | 5a. Mind | Benzodiazepines and sleep; antidepressants; mood stabilisers; antipsychotics; addictions: tobacco, alcohol, other drugs and doping | med 330, 74, 76 to 78, 80, sdd 256; internat 9 to 11, 46; ipa-rx-psy | drafted |
 | 5b. Brain | Antiepileptics; migraine; Parkinson, Alzheimer and multiple sclerosis | med 330; internat 7 | drafted |
-| 6. Anti-infectives | Principles of antibiotic use; beta-lactams; macrolides and cyclines; aminoglycosides, glycopeptides; quinolones, sulfonamides; tuberculosis; antivirals; HIV; antifungals; parasites and malaria; antiseptics | med 177, sdd 255; internat 23 to 35; mai-socle-infectieux; odo-references | to do |
+| 6a. Antibiotics | Principles of antibiotic use; beta-lactams; macrolides and cyclines; aminoglycosides and glycopeptides; quinolones, sulfonamides, metronidazole, urinary antibiotics | med 177, sdd 255; internat 23 to 29; mai-socle-infectieux | drafted |
+| 6b. Other anti-infectives | Tuberculosis; antivirals; HIV; antifungals; parasites and malaria; antiseptics | med 177; internat 30 to 35; mai-socle-infectieux; odo-references | to do |
 | 7. Lungs and gut | Asthma and COPD; acid-related disease; nausea and vomiting; constipation, diarrhoea and spasm | internat 19, 36, 37; ipa lists; ide-b1 | to do |
 | 8. Women, pregnancy, newborn | Contraception; pregnancy; breastfeeding; oxytocics and medical abortion; the newborn; the midwife's list; the nurse's list | med 27, 36, sdd 257; mai tables; ide-prescription | to do |
 | 9. Anaesthesia and mouth | Local anaesthetics and vasoconstrictors; general anaesthesia and sedation; oral adverse effects; podiatry topicals | med 136; odo-g-anesth, odo-a-sedation; podo-prescription | to do |
