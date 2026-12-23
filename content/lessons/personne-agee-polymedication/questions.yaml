@@ -1,0 +1,166 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: cas-cascade
+    type: qru
+    tracks: [all]
+    stem: "Homme de 82 ans. Depuis l'amlodipine à 10 mg, ses deux chevilles gonflent. Pas d'essoufflement, examen du cœur normal. Quelle est la meilleure suite ?"
+    options:
+      - { text: "Ajouter du furosémide et revoir dans six mois" }
+      - { text: "Discuter une baisse ou un changement de l'amlodipine", correct: true }
+      - { text: "Demander d'abord une échographie des veines des jambes" }
+      - { text: "Conseiller de boire moins et de saler moins" }
+    explanation: "Le gonflement des deux côtés est un effet de l'amlodipine. Ajouter un diurétique serait une cascade. Un gonflement des deux côtés, sans autre signe, après une hausse de dose, n'évoque pas d'abord une phlébite."
+    sources: [rcp-amlodipine, has-polypath-2015]
+
+  - id: clairance-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme de 90 ans, 50 kg, créatinine 104 µmol/L. Avec Cockcroft et Gault, (140 − âge) × poids × 1,04 ÷ créatinine, quelle est sa clairance en mL/min ?"
+    answer: "25"
+    explanation: "(140 − 90) × 50 × 1,04 ÷ 104 = 2 600 ÷ 104 = 25 mL/min. La créatinine semblait à peine haute : le rein est sévèrement ralenti."
+    sources: [vieillir-pk-2025]
+
+  - id: apixaban-age
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Homme de 84 ans, 72 kg, créatinine 95 µmol/L, fibrillation atriale. Clairance à 52 mL/min. Quelle dose d'apixaban ?"
+    options:
+      - { text: "5 mg 2 fois par jour : un seul critère est présent", correct: true }
+      - { text: "2,5 mg 2 fois par jour, car il a plus de 80 ans" }
+      - { text: "2,5 mg une fois par jour, pour éviter de saigner" }
+      - { text: "Aucune : l'apixaban est interdit après 80 ans" }
+    explanation: "Il faut deux critères sur trois. Il n'a que l'âge. Réduire sans raison laisse le risque d'AVC : c'est un traitement insuffisant."
+    sources: [ema-eliquis]
+
+  - id: chute-qrm
+    type: qrm
+    tracks: [all]
+    stem: "Femme de 87 ans, tombée la nuit en se levant. Quelles lignes de son ordonnance peuvent expliquer la chute ?"
+    options:
+      - { text: "Zopiclone le soir", correct: true }
+      - { text: "Furosémide", correct: true }
+      - { text: "Doxazosine pour la tension", correct: true }
+      - { text: "Paracétamol" }
+    explanation: "La zopiclone endort et déséquilibre. Le furosémide et l'alphabloquant font chuter la tension debout. Le paracétamol n'a pas cet effet."
+    sources: [chutes-2023]
+
+  - id: atropiniques-somme
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme de 80 ans, confus et constipé depuis dix jours. Quels médicaments bloquent l'acétylcholine et s'additionnent ?"
+    options:
+      - { text: "Oxybutynine", correct: true }
+      - { text: "Hydroxyzine", correct: true }
+      - { text: "Amitriptyline", correct: true }
+      - { text: "Paracétamol" }
+    explanation: "Trois atropiniques ensemble : bouche sèche, constipation, urine bloquée, confusion. Le paracétamol n'en est pas un."
+    sources: [rcp-oxybutynine, rcp-hydroxyzine, vieillir-pk-2025]
+
+  - id: canicule
+    type: qru
+    tracks: [all]
+    stem: "Canicule. Femme de 86 ans sous périndopril, furosémide et metformine. Elle a la diarrhée depuis hier et boit peu. Que faites-vous ?"
+    options:
+      - { text: "Vous la faites boire et vous rappelez dans trois jours" }
+      - { text: "Vous lui dites d'arrêter seule ses trois médicaments" }
+      - { text: "Vous appelez son médecin aujourd'hui", correct: true }
+      - { text: "Vous lui conseillez un antidiarrhéique, sans prévenir personne" }
+    explanation: "Corps sec, rein menacé : le médecin décide aujourd'hui de ce qu'on suspend. Trois jours, c'est trop long ; et le tri se fait avec le médecin, car certains arrêts sont dangereux."
+    sources: [has-pa-2014]
+
+  - id: sortie-hopital
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Retour à domicile. Sur la table : les nouvelles boîtes et les anciennes, dont le même bêtabloquant sous deux noms. Quel est le bon geste ?"
+    options:
+      - { text: "Suivre la nouvelle ordonnance et garder les anciennes boîtes pour les finir ensuite" }
+      - { text: "Faire une seule liste avec le médecin et la pharmacie, et retirer les anciennes boîtes", correct: true }
+      - { text: "Écrire « ne pas prendre » sur les anciennes boîtes et les laisser sur la table" }
+      - { text: "Attendre la visite du médecin traitant le mois prochain pour trier" }
+    explanation: "La sortie d'hôpital est un moment à haut risque. Un même médicament sous deux noms, pris deux fois, ralentit dangereusement le cœur."
+    sources: [has-pa-2014]
+
+  - id: ordre-arret
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Femme de 85 ans, pouls à 44, nausées. Elle prend digoxine 0,25 mg, oxybutynine, oméprazole et zopiclone depuis des années. Par quoi commence-t-on ?"
+    options:
+      - { text: "L'oméprazole, pris depuis le plus longtemps" }
+      - { text: "Les quatre à la fois, pour gagner du temps" }
+      - { text: "La digoxine : on dose et on suspend, le danger est là", correct: true }
+      - { text: "La zopiclone, à arrêter d'un coup ce soir" }
+    explanation: "On traite d'abord ce qui menace la vie. Les autres suivent, 1 à 3 à la fois. La zopiclone descend par paliers."
+    sources: [deprescrire-2020, rcp-digoxine]
+
+  - id: underuse
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Homme de 83 ans, fibrillation atriale, déjà un AVC. Aucun anticoagulant : « trop âgé ». Il marche, ne tombe pas, son rein est correct. Comment nommer cette situation ?"
+    options:
+      - { text: "Un médicament en trop" }
+      - { text: "Une cascade médicamenteuse" }
+      - { text: "Un traitement utile manquant", correct: true }
+      - { text: "Une bonne prudence, à ne pas discuter" }
+    explanation: "L'âge seul n'est pas une raison de priver quelqu'un d'un traitement utile. On évalue le bénéfice et le risque avec lui."
+    sources: [has-pa-2014, stopp-2023]
+
+  - id: kine-tension
+    type: qru
+    tracks: [reeducation]
+    stem: "Séance de kinésithérapie. Couché : 134/76. Debout à 1 minute : 104/62, la patiente a la tête qui tourne. Un médicament de la tension a été ajouté lundi. Que faites-vous ?"
+    options:
+      - { text: "Vous lui dites d'arrêter le nouveau médicament" }
+      - { text: "Vous continuez la marche pour l'habituer" }
+      - { text: "Vous l'asseyez et vous appelez le prescripteur le jour même", correct: true }
+      - { text: "Vous notez les chiffres pour le bilan du mois prochain" }
+    explanation: "Baisse de 30 mmHg avec un malaise : hypotension orthostatique. On met en sécurité et on prévient aujourd'hui. L'arrêt se décide avec le prescripteur."
+    sources: [has-hta-2016, chutes-2023]
+
+  - id: dentiste-ains
+    type: qru
+    tracks: [odontologie]
+    stem: "Homme de 79 ans sous ramipril et hydrochlorothiazide. Douleur modérée après une extraction. Quel antalgique d'abord ?"
+    options:
+      - { text: "Ibuprofène 400 mg 3 fois par jour" }
+      - { text: "Kétoprofène 100 mg le soir" }
+      - { text: "Paracétamol", correct: true }
+      - { text: "Aspirine 1 g, 3 fois par jour" }
+    explanation: "Anti-inflammatoire, IEC et diurétique ensemble menacent le rein. L'aspirine à cette dose est aussi un anti-inflammatoire."
+    sources: [rcp-furosemide]
+
+  - id: sage-femme-fuites
+    type: qru
+    tracks: [maieutique]
+    stem: "Femme de 68 ans, suivi gynécologique. Des fuites d'urine sont apparues il y a trois semaines. Quelle est la première question ?"
+    options:
+      - { text: "« Un médicament a-t-il changé depuis un mois ? »", correct: true }
+      - { text: "« Avez-vous essayé de boire moins ? »" }
+      - { text: "« Combien d'enfants avez-vous eus ? »" }
+      - { text: "« Voulez-vous de l'oxybutynine ? »" }
+    explanation: "Un symptôme récent peut être un effet indésirable : diurétique, donépézil. Les autres causes se cherchent ensuite."
+    sources: [has-pa-2014]
+
+  - id: sevrage-confondu
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On arrête d'un coup une zopiclone prise depuis 8 ans. Deux jours après : anxiété, nuits blanches, tremblements. Que se passe-t-il ?"
+    options:
+      - { text: "Sa maladie d'anxiété de fond se révèle" }
+      - { text: "Un sevrage : on reprend, puis on descend par paliers", correct: true }
+      - { text: "Un surdosage retardé" }
+      - { text: "Une allergie à la zopiclone" }
+    explanation: "Après des années, le corps s'est réglé sur le médicament. L'arrêt brusque donne un sevrage. La descente prend souvent 4 à 10 semaines."
+    sources: [deprescrire-2020, has-arret-bzd-2015]
+
+  - id: cumul-risque
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "D'après les cinq questions de la HAS, qui est à risque d'événement indésirable ?"
+    options:
+      - { text: "Un homme qui prend 5 médicaments, dont un diurétique", correct: true }
+      - { text: "Une femme avec une insuffisance cardiaque et un diabète", correct: true }
+      - { text: "Une femme hospitalisée l'an dernier pour un effet indésirable", correct: true }
+      - { text: "Un homme de 80 ans sans maladie ni médicament" }
+    explanation: "Un seul critère suffit : 5 médicaments dont un diurétique, deux maladies chroniques, un antécédent. L'âge seul n'en est pas un."
+    sources: [has-pa-2014]

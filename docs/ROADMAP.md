@@ -23,7 +23,7 @@ effects, prescribing, dispensing, administration) and the anticoagulants are dra
 | 9. Anaesthesia and mouth | Local anaesthetics and vasoconstrictors; general anaesthesia and sedation; oral adverse effects; podiatry topicals | med 136; odo-g-anesth, odo-a-sedation; podo-prescription | drafted |
 | 10. Immunity, cancer, biologics | Immunosuppressants; anticancer drugs; monoclonal antibodies and targeted therapy; growth factors; vaccines; plasma-derived medicines and blood products | med 146, 201, 202, 329, sdd 254, 272, 322; internat 38, 39, 42, 56 to 59 | drafted |
 | 11. Poisoning | Principles and antidotes; psychotropics; heart drugs; analgesics, colchicine, metformin and iron; organ toxicity | med 337, sdd 340; internat 44 to 49 | drafted |
-| 12. Patients at risk | The older patient and polypharmacy; adherence and explaining a treatment; skin reactions to drugs | med 115, 130, sdd 264, 266, 352, 354 | to do |
+| 12. Patients at risk | The older patient and polypharmacy; adherence and explaining a treatment; skin reactions to drugs | med 115, 130, sdd 264, 266, 352, 354 | drafted |
 | 13. Making and proving a medicine | Dosage forms by route; sterile products and parenteral nutrition; clinical trials and critical appraisal; complementary medicine | med 321 to 328; internat 50 to 55; pha-g-biopharma | to do |
 
 After the lessons: the exam simulators of section 3.3 of [PLAN.md](PLAN.md).

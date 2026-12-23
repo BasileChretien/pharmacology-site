@@ -1,0 +1,192 @@
+---
+// Pictograms of the lessons on patients at risk (older patient, adherence, skin reactions),
+// drawn inside the <svg> of Scene.astro. They hold no text. A capsule or a small disc of its
+// colour is the medicine. Every shape is a path built here.
+export const CARE_SCENES = [
+  'body-fat-water',
+  'muscle-creatinine',
+  'pill-cascade',
+  'list-compare',
+  'step-down',
+  'week-box',
+  'white-coat',
+  'teach-back',
+  'hla-key',
+  'skin-killer',
+  'skin-spots',
+  'same-spot',
+  'skin-peel',
+  'body-percent',
+  'skin-organs',
+  'skin-pustules',
+] as const;
+export type CareSceneName = (typeof CARE_SCENES)[number];
+
+import { arrow, box, ellipse, pill, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+type Point = [number, number];
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const cross = (x: number, y: number, k = 8): Shape => shape('pain-stop', `M${x - k} ${y - k}L${x + k} ${y + k}M${x + k} ${y - k}L${x - k} ${y + k}`);
+const tick = (x: number, y: number): Shape => shape('crs-curve', `M${x - 9} ${y}l7 8l13 -16`);
+const dots = (list: Point[], c = 'drug', radius = 5): Shape[] => list.map(([x, y]) => shape(c, disc(x, y, radius)));
+const head = (x: number, y: number, c = 'pain-skin', k = 1): Shape[] => [
+  shape(c, `M${x - 18 * k} ${y + 44 * k}Q${x - 18 * k} ${y + 16 * k} ${x} ${y + 16 * k}Q${x + 18 * k} ${y + 16 * k} ${x + 18 * k} ${y + 44 * k}Z`),
+  shape(c, disc(x, y, Math.round(11 * k))),
+];
+
+// ---------------------------------------------------------------- A whole body, seen from the front
+const TORSO = 'M96 44Q120 34 144 44L142 92H98Z';
+const ARM_LEFT = 'M94 46Q82 50 80 64L74 98H86L94 70Z';
+const ARM_RIGHT = 'M146 46Q158 50 160 64L166 98H154L146 70Z';
+const LEG_LEFT = 'M98 94H118L116 146H102Z';
+const LEG_RIGHT = 'M122 94H142L138 146H124Z';
+const HEAD = disc(120, 20, 14);
+const BODY: Shape[] = [HEAD, ARM_LEFT, ARM_RIGHT, LEG_LEFT, LEG_RIGHT, TORSO].map((d) => shape('pain-skin', d));
+
+// ---------------------------------------------------------------- Skin in section: epidermis cells on the dermis
+const CELL_X = [2, 34, 66, 98, 130, 162, 194, 226];
+const skinCell = (x: number, y: number, c = 'pain-skin'): Shape[] => [shape(c, box(x - 14, y - 12, 28, 24, 7)), shape('cell-nucleus', disc(x, y, 5))];
+const LYMPHOCYTES = (list: Point[]): Shape[] => list.flatMap(([x, y]) => [shape('organ', disc(x, y, 10)), shape('cell-nucleus', disc(x, y, 6))]);
+const DERMIS = shape('stroma', 'M-2 78H242V152H-2z');
+
+// ---------------------------------------------------------------- A patch of skin seen from above
+const PATCH = shape('pain-skin', box(20, 14, 200, 122, 18));
+const SPOTS: [number, number, number][] = [[50, 40, 8], [78, 62, 11], [108, 36, 7], [136, 58, 10], [168, 38, 8], [194, 66, 9], [46, 84, 10], [84, 104, 8], [116, 88, 12], [150, 108, 9], [182, 100, 10], [60, 118, 6], [204, 120, 6]];
+
+// ---------------------------------------------------------------- Lists, a pill box, curves
+const list = (x: number, y: number, rows: number[], w = 58): Shape[] => [
+  shape('ad-paper', box(x, y, w, 100, 5)),
+  ...rows.flatMap((c, i) => (c === 0 ? [] : [shape(c === 2 ? 'target' : 'drug', disc(x + 13, y + 18 + i * 21, 5)), shape('ad-paper-line', `M${x + 24} ${y + 18 + i * 21}H${x + w - 8}`)])),
+];
+const WEEK = [14, 45, 76, 107, 138, 169, 200];
+const slots = (full: number[]): Shape[] => WEEK.flatMap((x, i) => [shape('lumen', box(x, 54, 27, 44, 5)), ...(full.includes(i) ? dots([[x + 13.5, 76]], 'drug', 8) : [])]);
+const AXES = shape('crs-axis', 'M22 10V130H230');
+const bars = (heights: number[], c = 'drug'): Shape[] => heights.map((h, i) => shape(c, box(32 + i * 24, 130 - h, 16, h)));
+const speech = (x: number, y: number, left: boolean): Shape[] => [
+  shape('ad-paper', `${box(x, y, 58, 32, 9)}M${left ? x + 12 : x + 46} ${y + 30}l${left ? -10 : 10} 14l${left ? 20 : -20} -14z`),
+  shape('ad-paper-line', `M${x + 10} ${y + 12}H${x + 48}M${x + 10} ${y + 21}H${x + 38}`),
+];
+/** Filters of the kidney: open rings, or dashed rings once lost. */
+const filters = (open: number): Shape[] => [0, 1, 2, 3, 4, 5].map((i) => shape(i < open ? 'target' : 'crs-dash', disc(178 + (i % 3) * 22, 98 + Math.floor(i / 3) * 24, 9)));
+const level = (): Shape[] => [shape('lumen', box(104, 18, 34, 112, 6)), shape('birth-blood', box(107, 76, 28, 51, 4))];
+
+const PICTURES: Record<CareSceneName, Picture> = {
+  'body-fat-water': {
+    base: [shape('lumen', box(30, 12, 60, 126, 8)), shape('lumen', box(150, 12, 60, 126, 8))],
+    off: [shape('birth-liquid', box(33, 38, 54, 97, 6)), ...dots([[48, 60], [70, 84], [50, 112], [72, 122]]), shape('birth-egg', box(153, 106, 54, 29, 6)), ...dots([[168, 120], [192, 120]], 'target')],
+    on: [shape('birth-liquid', box(33, 66, 54, 69, 6)), ...dots([[48, 80], [70, 92], [50, 112], [72, 122]]), shape('birth-egg', box(153, 68, 54, 67, 6)), ...dots([[166, 82], [192, 92], [168, 108], [190, 122], [178, 96]], 'target')],
+  },
+  'muscle-creatinine': {
+    base: [...level(), shape('crs-dash', 'M98 76H144')],
+    off: [shape('hrt-muscle', 'M10 74Q14 34 48 30Q82 34 86 74Q82 114 48 118Q14 114 10 74Z'), arrow(86, 60, 102, 60), arrow(140, 108, 164, 108), ...filters(6)],
+    on: [shape('hrt-muscle', 'M26 74Q28 52 48 50Q68 52 70 74Q68 96 48 98Q28 96 26 74Z'), arrow(76, 60, 100, 60), arrow(140, 108, 164, 108), ...filters(3)],
+  },
+  'pill-cascade': {
+    base: [shape('crs-axis', 'M6 130H78V96H152V60H234'), ...pill(28, 108)],
+    off: [arrow(62, 88, 62, 66), shape('pain-flame', disc(62, 50, 11))],
+    on: [arrow(62, 88, 62, 66), shape('pain-flame', disc(62, 50, 11)), arrow(78, 54, 98, 66), ...pill(102, 74), arrow(134, 56, 134, 38), shape('pain-flame', disc(134, 24, 11)), arrow(150, 26, 172, 34), ...pill(180, 38), cross(216, 28, 9)],
+  },
+  'list-compare': {
+    base: [],
+    off: [...list(28, 24, [1, 2, 1, 0]), ...list(154, 24, [1, 0, 1, 2]), cross(120, 62, 9), shape('crs-dash', 'M92 84H148')],
+    on: [...list(88, 24, [1, 1, 2, 1], 64), tick(180, 42), tick(180, 63), tick(180, 84), tick(180, 105)],
+  },
+  'step-down': {
+    base: [AXES],
+    off: [...bars([100, 100, 100, 100]), arrow(134, 34, 134, 122), cross(180, 118, 11)],
+    on: [...bars([100, 100, 82, 82, 62, 62, 44, 44]), arrow(74, 22, 206, 74)],
+  },
+  'week-box': {
+    base: [shape('ad-glass', box(6, 46, 228, 60, 9))],
+    off: slots([]),
+    on: slots([1, 4, 6]),
+  },
+  'white-coat': {
+    base: [AXES, shape('crs-dash', 'M76 10V130'), ...head(76, 18, 'inf-white', 0.6)],
+    off: [...bars([54, 88, 86, 0, 0, 0, 0, 0].filter((h) => h > 0))],
+    on: [...bars([54, 88, 86, 78, 72, 68, 66, 64]), arrow(116, 24, 210, 50)],
+  },
+  'teach-back': {
+    base: [...head(34, 84, 'inf-white'), ...head(206, 84)],
+    off: [...speech(44, 24, true), arrow(108, 40, 164, 40), shape('crs-dash', 'M176 24h40v30h-40z')],
+    on: [...speech(44, 14, true), arrow(108, 26, 164, 26), ...speech(138, 54, false), arrow(132, 72, 78, 72), tick(120, 112)],
+  },
+  'hla-key': {
+    base: [shape('pain-skin', 'M-2 96Q60 84 120 96T242 96V152H-2z'), ...LYMPHOCYTES([[120, 20]])],
+    off: [shape('target', 'M96 92V62H108V76H132V62H144V92Z'), ...pill(170, 54), arrow(150, 30, 190, 20)],
+    on: [shape('target', 'M96 92V56H106V70H134V56H144V92Z'), ...pill(107, 55), arrow(120, 34, 120, 50), shape('pain-star', 'M88 8L96 16M80 24H92M152 8L144 16M160 24H148')],
+  },
+  'skin-killer': {
+    base: [DERMIS],
+    off: [...CELL_X.flatMap((x) => [...skinCell(x, 30), ...skinCell(x, 58)]), ...LYMPHOCYTES([[90, 122]])],
+    on: [
+      ...CELL_X.filter((_, i) => ![2, 4, 5].includes(i)).flatMap((x) => skinCell(x, 30)),
+      ...CELL_X.filter((_, i) => ![1, 3, 4, 6].includes(i)).flatMap((x) => skinCell(x, 58)),
+      ...([[66, 30], [130, 30], [162, 30], [34, 58], [98, 58], [130, 58], [194, 58]] as Point[]).map(([x, y]) => shape('crs-dash', box(x - 14, y - 12, 28, 24, 7))),
+      ...LYMPHOCYTES([[34, 92], [98, 90], [130, 74], [194, 90], [66, 118], [160, 118]]),
+    ],
+  },
+  'skin-spots': {
+    base: [PATCH],
+    off: [],
+    on: SPOTS.map(([x, y, q]) => shape('birth-blood', disc(x, y, q))),
+  },
+  'same-spot': {
+    base: [PATCH],
+    off: [shape('inf-bruise', disc(144, 76, 24))],
+    on: [shape('birth-blood', disc(144, 76, 27)), shape('inf-bruise', disc(144, 76, 15)), ...pill(44, 68), arrow(76, 75, 108, 75)],
+  },
+  'skin-peel': {
+    base: [DERMIS],
+    off: [...CELL_X.flatMap((x) => [...skinCell(x, 38), ...skinCell(x, 65)])],
+    on: [
+      ...[2, 34, 226].flatMap((x) => [...skinCell(x, 38), ...skinCell(x, 65)]),
+      shape('birth-liquid', 'M50 78Q74 18 126 24Q190 22 210 78Z'),
+      shape('pain-skin', 'M46 78Q70 4 126 8Q196 6 214 78H202Q186 24 126 26Q76 24 58 78Z'),
+      shape('birth-blood', box(56, 76, 150, 7, 3)),
+    ],
+  },
+  'body-percent': {
+    base: BODY,
+    off: [shape('birth-blood', ellipse(120, 58, 15, 9)), shape('birth-blood', ellipse(120, 26, 7, 4))],
+    on: [shape('birth-blood', TORSO), shape('birth-blood', ARM_LEFT), shape('birth-blood', ellipse(120, 26, 9, 5)), shape('birth-blood', ellipse(131, 108, 7, 12))],
+  },
+  'skin-organs': {
+    base: [],
+    off: BODY,
+    on: [
+      shape('birth-blood', disc(120, 20, 18)),
+      ...[ARM_LEFT, ARM_RIGHT, LEG_LEFT, LEG_RIGHT, TORSO].map((d) => shape('birth-blood', d)),
+      shape('hem-liver-cell', 'M102 66Q118 56 136 64Q132 80 108 80Z'),
+      ...dots([[106, 44], [134, 44], [92, 58], [148, 58]], 'target', 5),
+      shape('organ', 'M196 92Q198 74 222 72Q234 84 224 100Q206 110 196 92Z'),
+      arrow(186, 90, 146, 74),
+    ],
+  },
+  'skin-pustules': {
+    base: [PATCH],
+    off: [],
+    on: [
+      shape('birth-blood', box(34, 26, 172, 98, 16)),
+      ...[46, 66, 86, 106, 126, 146, 166, 186].flatMap((x, i) => [40, 58, 76, 94, 110].map((y, j) => shape('birth-egg', disc(x + (j % 2) * 8, y + (i % 2) * 5, 4)))),
+    ],
+  },
+};
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}
