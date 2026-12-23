@@ -1,0 +1,154 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-canicule
+    type: qrm
+    tracks: [all]
+    stem: "Patiente fictive sous lithium. Quels éléments font monter sa lithiémie, à dose égale ?"
+    options:
+      - { text: "Une diarrhée depuis deux jours", correct: true }
+      - { text: "De l'ibuprofène pour le dos", correct: true }
+      - { text: "Un repas très salé" }
+      - { text: "Un nouveau traitement par ramipril", correct: true }
+    explanation: "Manque de sel, AINS, IEC : le rein garde le lithium. Trop de sel le fait partir."
+    sources: [rcp-lithium]
+
+  - id: q-surdose-signes
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif sous lithium. Diarrhée, gros tremblement, il marche comme s'il avait bu. Que faites-vous ?"
+    options:
+      - { text: "On fait doser la lithiémie demain et on continue d'ici là" }
+      - { text: "On remplace le lithium par un AINS" }
+      - { text: "On suspend la prise suivante et on l'adresse tout de suite", correct: true }
+      - { text: "On ajoute un diurétique" }
+    explanation: "Surdose probable. Lithiémie en urgence, eau et sel corrigés, dialyse si c'est grave."
+    sources: [rcp-lithium]
+
+  - id: q-lp-matin
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Lithium LP 400 mg pris à 20 h. Prise de sang à 8 h : 1,0 mmol/L. Le patient fictif va bien. Votre lecture ?"
+    options:
+      - { text: "Surdose : dialyse" }
+      - { text: "Valeur attendue à 12 heures pour cette forme", correct: true }
+      - { text: "Dose trop faible" }
+      - { text: "Résultat impossible" }
+    explanation: "Avec le LP, on attend 0,8 à 1,2 le matin et 0,5 à 0,8 le soir."
+    sources: [rcp-lithium-lp]
+
+  - id: q-comptoir-ains
+    type: qru
+    tracks: [all]
+    stem: "Patient fictif sous lithium, entorse légère. Quel antidouleur ?"
+    options:
+      - { text: "Paracétamol", correct: true }
+      - { text: "Ibuprofène" }
+      - { text: "Naproxène" }
+      - { text: "Kétoprofène" }
+    explanation: "Les AINS diminuent l'élimination du lithium par le rein."
+    sources: [rcp-lithium]
+
+  - id: q-clairance-arret
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Homme fictif sous lithium, 70 ans, 70 kg, créatinine 153 µmol/L. Cockcroft et Gault : (140 − âge) × poids × 1,23 ÷ créatinine. Quelle clairance, en mL/min, arrondie à l'entier ?"
+    answer: "39"
+    explanation: "70 × 70 × 1,23 ÷ 153 ≈ 39 mL/min. À 40 ou moins, on discute l'arrêt du lithium avec le néphrologue."
+    sources: [rcp-lithium]
+
+  - id: q-demi-vie
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Patient fictif, lithiémie 2,0 mmol/L, demi-vie de 24 heures, rein normal, prises arrêtées. Combien d'heures, en théorie, pour descendre à 0,5 mmol/L ?"
+    answer: "48"
+    explanation: "2,0 → 1,0 → 0,5 : deux demi-vies. En vrai, un rein abîmé allonge ce temps, et le lithium des cellules ressort."
+    sources: [rcp-lithium]
+
+  - id: q-bilan-lithium
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Que surveille-t-on régulièrement sous lithium ?"
+    options:
+      - { text: "La TSH", correct: true }
+      - { text: "La calcémie", correct: true }
+      - { text: "L'INR" }
+      - { text: "La créatinine", correct: true }
+    explanation: "Thyroïde, parathyroïde, rein. Et l'ECG."
+    sources: [rcp-lithium]
+
+  - id: q-valproate-attestation
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Femme fictive de 30 ans, ordonnance de valproate signée par un psychiatre. Que doit-elle présenter aussi à la pharmacie ?"
+    options:
+      - { text: "Un formulaire d'accord de soins signé il y a trois ans" }
+      - { text: "Un bilan du foie du jour" }
+      - { text: "Rien de plus" }
+      - { text: "Une attestation d'information partagée de moins d'un an", correct: true }
+    explanation: "Elle remplace le formulaire d'accord de soins depuis janvier 2025."
+    sources: [ansm-valproate-2025, ansm-valproate-guide]
+
+  - id: q-valproate-enceinte
+    type: qru
+    tracks: [all]
+    stem: "Patiente fictive sous Depakote. Test de grossesse positif ce matin. Quelle conduite ?"
+    options:
+      - { text: "Continuer jusqu'à l'accouchement" }
+      - { text: "La mettre en urgence en lien avec le spécialiste, qui arrête et remplace", correct: true }
+      - { text: "Arrêter seule et attendre l'échographie du 3e mois" }
+      - { text: "Passer au Depamide" }
+    explanation: "Contre-indiqué pendant la grossesse. Le Depamide donne la même substance dans le corps."
+    sources: [rcp-depakote, rcp-depamide]
+
+  - id: q-malformations
+    type: calcul
+    tracks: [all]
+    stem: "Malformations graves : 11 enfants sur 100 avec le valproate, 3 sur 100 sans. Combien d'enfants atteints en plus pour 50 grossesses exposées ?"
+    answer: "4"
+    explanation: "11 − 3 = 8 pour 100, donc 4 pour 50. Les retards de développement s'y ajoutent."
+    sources: [rcp-depakote]
+
+  - id: q-lamotrigine-eruption
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive, lamotrigine débutée il y a 18 jours avec du valproate. Fièvre et plaques rouges. Que faites-vous ?"
+    options:
+      - { text: "Arrêt et avis médical le jour même", correct: true }
+      - { text: "Antihistaminique, et on continue" }
+      - { text: "On baisse la dose de moitié" }
+      - { text: "Crème hydratante et contrôle dans un mois" }
+    explanation: "Début récent et valproate associé : le risque de réaction grave de la peau est plus grand."
+    sources: [rcp-lamotrigine]
+
+  - id: q-indication-aigue
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Lesquels ont une indication dans l'épisode maniaque ?"
+    options:
+      - { text: "Lithium", correct: true }
+      - { text: "Lamotrigine" }
+      - { text: "Quétiapine", correct: true }
+      - { text: "Divalproate, si le lithium ne convient pas", correct: true }
+    explanation: "La lamotrigine prévient les dépressions ; elle ne traite pas l'épisode aigu."
+    sources: [rcp-lithium, rcp-lamotrigine, rcp-quetiapine, rcp-depakote]
+
+  - id: q-indices-bipolaire
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Devant une dépression, quels indices font penser à un trouble bipolaire ?"
+    options:
+      - { text: "Première dépression à 18 ans", correct: true }
+      - { text: "Un frère bipolaire", correct: true }
+      - { text: "Une première dépression à 60 ans après un deuil" }
+      - { text: "Agitation et euphorie sous antidépresseur", correct: true }
+    explanation: "Début avant 25 ans, famille, réaction inhabituelle à l'antidépresseur."
+    sources: [has-bipolaire-2015]
+
+  - id: q-ion-commun
+    type: qroc
+    tracks: [all]
+    stem: "Complétez : dans le rein, le lithium est repris par la même porte que l'ion…"
+    answer: "sodium"
+    explanation: "Quand le corps manque de sodium, le rein le garde, et garde aussi le lithium."
+    sources: [rcp-lithium]

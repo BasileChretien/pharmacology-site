@@ -1,0 +1,98 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-sous-dosage
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif sous patch de 14 mg. Irritable, affamé, il fume 6 cigarettes par jour. Que proposez-vous ?"
+    options:
+      - { text: "Arrêter le patch" }
+      - { text: "Passer au bupropion aujourd'hui" }
+      - { text: "Augmenter la nicotine : plus de patch, ou des gommes en plus", correct: true }
+      - { text: "Attendre la fin du mois" }
+    explanation: "Ces signes et les cigarettes restantes traduisent un sous-dosage."
+    sources: [has-tabac-2014]
+
+  - id: q-dose-patch
+    type: calcul
+    tracks: [all]
+    stem: "Repère de 1 mg par cigarette. Une patiente fictive porte un patch de 21 mg et fume encore 8 cigarettes. Combien de gommes de 2 mg par jour ajouter pour les remplacer ?"
+    answer: "4"
+    explanation: "21 + 7 = 28 mg, par exemple un patch de 21 et un de 7."
+    sources: [has-tabac-2014]
+
+  - id: q-fagerstrom
+    type: calcul
+    tracks: [all]
+    stem: "Test court de Fagerström : première cigarette 10 minutes après le réveil (2 points), 25 cigarettes par jour (2 points). Quel score ?"
+    answer: "4"
+    explanation: "4 sur 6 : dépendance forte."
+    sources: [has-tabac-2014]
+
+  - id: q-bupropion
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Chez quels patients fictifs le bupropion est-il contre-indiqué ?"
+    options:
+      - { text: "Une jeune femme boulimique", correct: true }
+      - { text: "Un homme en sevrage d'alcool", correct: true }
+      - { text: "Une femme sous contraception orale" }
+      - { text: "Un homme épileptique", correct: true }
+    explanation: "Tous trois risquent une convulsion."
+    sources: [rcp-bupropion]
+
+  - id: q-clozapine-arret
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif sous clozapine passe de 30 cigarettes à un patch de 21 mg. Que devient la clozapine ?"
+    options:
+      - { text: "Elle monte, malgré le patch", correct: true }
+      - { text: "Elle baisse" }
+      - { text: "Rien : la nicotine continue" }
+      - { text: "Elle monte, puis le patch la ramène au niveau d'avant" }
+    explanation: "C'est la fumée qui stimule le CYP1A2, pas la nicotine."
+    sources: [rcp-varenicline, rcp-clozapine]
+
+  - id: q-varenicline-debut
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quand débuter la varénicline ?"
+    options:
+      - { text: "Trois mois avant la date d'arrêt" }
+      - { text: "1 à 2 semaines avant la date d'arrêt", correct: true }
+      - { text: "Le jour de l'arrêt, à pleine dose" }
+      - { text: "Un mois après l'arrêt, si l'envie revient" }
+    explanation: "On monte par paliers sur une semaine jusqu'à 1 mg deux fois par jour."
+    sources: [rcp-varenicline]
+
+  - id: q-grossesse
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Femme fictive enceinte, 15 cigarettes par jour, échec de l'arrêt sans aide. Que peut-on lui dire ?"
+    options:
+      - { text: "Un substitut est moins nocif que la cigarette", correct: true }
+      - { text: "La varénicline est le premier choix" }
+      - { text: "On préfère les formes orales", correct: true }
+      - { text: "Son conjoint peut aussi recevoir des substituts", correct: true }
+    explanation: "Varénicline et bupropion sont contre-indiqués pendant la grossesse selon la HAS."
+    sources: [has-tabac-2014, csp-annexe-41-4]
+
+  - id: q-gomme-technique
+    type: qru
+    tracks: [all]
+    stem: "Une gomme à la nicotine donne à un patient fictif des brûlures d'estomac et le hoquet. Pourquoi, le plus souvent ?"
+    options:
+      - { text: "La dose est trop forte pour tout fumeur" }
+      - { text: "Il la garde trop longtemps contre la joue" }
+      - { text: "Il a trop peu de nicotine" }
+      - { text: "Il la mâche trop vite", correct: true }
+    explanation: "La nicotine doit passer par la joue. Avalée, elle irrite et n'agit pas."
+    sources: [has-tabac-2014]
+
+  - id: q-famille
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Complétez : la varénicline stimule un peu le récepteur de la nicotine et empêche la nicotine d'agir. C'est un agoniste…"
+    answer: "partiel"
+    explanation: "Moins de manque, et moins de plaisir à fumer."
+    sources: [rcp-varenicline]

@@ -1,0 +1,206 @@
+---
+// Pictograms of the lessons on the brain and the mind, drawn inside the <svg> of Scene.astro.
+// They hold no text. A round dot is a message sent by a nerve cell, a square is another message
+// that excites, a capsule is the medicine.
+// Every shape is a path built here, so the markup below holds one element.
+export const MIND_SCENES = [
+  'gaba-door',
+  'gaba-antidote',
+  'night-fall',
+  'reuptake',
+  'mao-cut',
+  'mood-delay',
+  'mood-waves',
+  'narrow-gauge',
+  'dopamine-paths',
+  'depot-month',
+  'waist-grow',
+  'reward-spill',
+  'nicotine-peaks',
+  'brake-balance',
+] as const;
+export type MindSceneName = (typeof MIND_SCENES)[number];
+
+import { arrow, box, drops, ellipse, pill, r, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+type Point = [number, number];
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const ions = (list: Point[]): Shape[] => list.map(([x, y]) => shape('ion', disc(x, y, 4)));
+const message = (list: Point[], radius = 4.5): Shape[] => list.map(([x, y]) => shape('hem-at', disc(x, y, radius)));
+const cross = (x: number, y: number, k = 8): Shape => shape('pain-stop', `M${x - k} ${y - k}L${x + k} ${y + k}M${x + k} ${y - k}L${x - k} ${y + k}`);
+
+// ---------------------------------------------------------------- The chloride door of a nerve cell
+const CELL: Shape = shape('hrt-muscle', box(-6, 80, 252, 76, 6));
+/** The two halves of the door, apart by `gap`; each carries a hollow where a molecule sits. */
+const door = (gap: number): Shape[] => [
+  shape('hrt-hollow', box(120 - gap, 78, gap * 2, 34)),
+  shape('target', `M${120 - gap - 44} 60h12q2 12 12 12h20v40h-44z`),
+  shape('target', `M${120 + gap + 44} 60h-12q-2 12 -12 12h-20v40h44z`),
+];
+
+// ---------------------------------------------------------------- Two nerve cells and the gap between them
+const SYNAPSE: Shape[] = [
+  shape('hrt-muscle', 'M92 -4V24Q40 30 40 62Q40 82 62 82H178Q200 82 200 62Q200 30 148 24V-4Z'),
+  shape('hrt-muscle', box(20, 122, 200, 40, 10)),
+  ...[76, 120, 164].map((x) => shape('target', `M${x - 9} 114h5q0 6 4 6q4 0 4 -6h5v14h-18z`)),
+];
+const STORED: Point[] = [[74, 48], [90, 42], [106, 50], [88, 58]];
+const PUMP: Shape[] = [shape('target', box(154, 66, 12, 24, 3)), shape('target', box(178, 66, 12, 24, 3))];
+/** The enzyme that cuts: an open jaw. */
+const JAW: Shape = shape('target', 'M136 52a18 18 0 1 0 30 -14l-14 12z');
+
+// ---------------------------------------------------------------- Curves over time
+const BOTTOM = 124;
+const AXES = shape('crs-axis', `M20 10V${BOTTOM}H232`);
+function curve(c: string, f: (x: number) => number, x1 = 20, x2 = 230): Shape {
+  let d = '';
+  for (let x = x1; x <= x2; x += 2) d += `${d ? 'L' : 'M'}${x} ${r(BOTTOM - f(x))}`;
+  return shape(c, d);
+}
+const DAYS = [24, 54, 84, 114, 144, 174, 204];
+/** The sum of the doses still in the body, each one fading. */
+const doses = (x: number, times: number[], height: number, fade: number): number =>
+  times.reduce((sum, t) => sum + (x < t ? 0 : height * (1 - Math.exp(-(x - t) / 2)) * Math.exp(-(x - t) / fade)), 0);
+const syringe = (x: number, y: number): Shape[] => [
+  shape('inf-tube', box(x, y, 34, 12, 2)),
+  shape('drug', box(x + 2, y + 2, 20, 8, 1)),
+  shape('crs-axis', `M${x + 34} ${y + 6}h14M${x} ${y + 6}h-10M${x - 10} ${y}v12`),
+];
+
+// ---------------------------------------------------------------- A gauge whose good zone is thin
+const gauge = (level: number): Shape[] => [
+  shape('hrt-hollow', box(100, 8, 34, 134, 12)),
+  shape('substrate', box(105, 138 - level, 24, level, 5)),
+  shape('crs-axis', 'M140 84h22M140 62h22'),
+];
+
+// ---------------------------------------------------------------- The head from the side, with the brain
+const HEAD: Shape[] = [
+  shape('pain-skin', 'M60 154V126Q26 106 30 62Q36 8 104 6Q172 6 176 58L192 86L176 92V112Q174 124 146 122V154Z'),
+  shape('hrt-muscle', 'M48 64Q50 22 104 22Q160 24 160 60Q160 86 126 86Q118 96 112 112L98 112Q98 96 92 90Q50 94 48 64Z'),
+  shape('target', disc(102, 92, 7)),
+];
+
+// ---------------------------------------------------------------- A bed at night
+const NIGHT: Shape[] = [
+  shape('crs-axis', 'M4 140H236'),
+  shape('organ', box(14, 96, 116, 20, 5)),
+  shape('crs-axis', 'M20 116V140M124 116V140M14 74V120'),
+  shape('crs-curve', 'M206 12a18 18 0 1 0 14 30a20 20 0 0 1 -14 -30z'),
+];
+
+const torso = (half: number): Shape[] => [
+  shape('pain-skin', `M78 -4Q${120 - half} 70 74 154H166Q${120 + half} 70 162 -4Z`),
+  shape('pain-fold', 'M116 104q4 8 8 0'),
+  shape('crs-dash', `M${r(120 - half * 0.86)} 82Q120 96 ${r(120 + half * 0.86)} 82`),
+];
+
+// ---------------------------------------------------------------- Brake on one side, accelerator on the other
+/** A beam that tilts by `dy`: the left pan holds the brakes (dots), the right one the exciters (squares). */
+function balance(dy: number, brakes: number, exciters: number): Shape[] {
+  const left = 72 - dy;
+  const right = 72 + dy;
+  const rows = (n: number): Point[] => Array.from({ length: n }, (_, i) => [(i % 3) * 14 - 14, -8 - Math.floor(i / 3) * 13] as Point);
+  return [
+    shape('crs-axis', `M50 ${left - 26}L190 ${right - 26}M50 ${left - 26}V${left}M190 ${right - 26}V${right}`),
+    shape('organ', box(22, left, 56, 8, 3)),
+    shape('organ', box(162, right, 56, 8, 3)),
+    ...message(rows(brakes).map(([x, y]) => [50 + x, left + y] as Point), 5),
+    ...rows(exciters).map(([x, y]) => shape('substrate', box(185 + x, right + y - 5, 10, 10, 1.5))),
+  ];
+}
+const POST: Shape = shape('crs-axis', 'M120 46V138M92 138H148');
+const GLASS: Shape[] = [shape('hrt-hollow', 'M38 4H62L58 28H42Z'), shape('urine', 'M40 14H60L57.7 27H42.3Z')];
+
+const mood = (x: number, top: number): number => 62 + top * Math.sin((x - 20) / 17);
+
+const PICTURES: Record<MindSceneName, Picture> = {
+  'gaba-door': {
+    base: [CELL],
+    off: [...door(6), ...message([[82, 62]]), ...ions([[30, 24], [58, 40], [96, 22], [122, 44], [150, 22], [178, 42], [208, 24], [120, 96], [120, 134]])],
+    on: [...door(15), ...message([[73, 62]]), ...pill(150, 50), ...ions([[40, 26], [96, 22], [196, 26], [116, 46], [124, 84], [114, 104], [84, 128], [104, 136], [126, 126], [146, 138], [168, 126]]), arrow(120, 112, 120, 146)],
+  },
+  'gaba-antidote': {
+    base: [CELL],
+    off: [...door(15), ...message([[73, 62]]), ...pill(150, 50), ...ions([[40, 26], [96, 22], [196, 26], [116, 46], [124, 84], [114, 104], [84, 128], [104, 136], [126, 126], [146, 138], [168, 126]])],
+    on: [...door(6), ...message([[82, 62]]), shape('substrate', box(143, 50, 18, 18, 3)), ...pill(196, 22), arrow(166, 50, 192, 34), ...ions([[30, 24], [58, 40], [96, 22], [122, 44], [150, 22], [120, 96], [120, 134]])],
+  },
+  'night-fall': {
+    base: NIGHT,
+    off: [shape('crs-person', disc(30, 86, 11)), shape('hrt-muscle', 'M42 96Q46 80 70 80H120Q128 82 128 96Z')],
+    on: [shape('crs-person', disc(152, 128, 11)), shape('hrt-muscle', 'M164 138Q166 122 184 122L226 130V138Z'), shape('pain-flame', 'M192 120q2 -14 10 -20q0 8 6 12q4 -8 8 -10q6 10 4 18z'), ...pill(60, 82)],
+  },
+  'reuptake': {
+    base: [...SYNAPSE, ...message(STORED), ...PUMP],
+    off: [...message([[120, 104], [152, 102], [172, 78]]), arrow(172, 98, 172, 56)],
+    on: [...pill(159, 90), ...message([[70, 108], [58, 94], [86, 98], [104, 106], [120, 108], [122, 94], [140, 102], [164, 110], [146, 90]])],
+  },
+  'mao-cut': {
+    base: [...SYNAPSE, JAW],
+    off: [...message([[78, 50], [96, 58], [120, 106]]), ...message([[160, 34], [172, 40]], 2.4), ...message([[132, 40]])],
+    on: [...pill(142, 34), ...message([[62, 50], [76, 42], [90, 52], [104, 42], [116, 56], [78, 64], [98, 68], [70, 106], [96, 100], [120, 108], [140, 98], [164, 106]])],
+  },
+  'mood-delay': {
+    base: [AXES, ...DAYS.flatMap((x) => pill(x - 2, 131))],
+    off: [curve('crs-curve', (x) => 78 * (1 - Math.exp(-(x - 20) / 8)) * Math.exp(-Math.max(0, x - 40) / 42))],
+    on: [curve('crs-dash', (x) => 78 * (1 - Math.exp(-(x - 20) / 8)) * Math.exp(-Math.max(0, x - 40) / 42)), curve('crs-curve', (x) => 96 / (1 + Math.exp(-(x - 122) / 16)))],
+  },
+  'mood-waves': {
+    base: [AXES, curve('crs-dash', () => 62)],
+    off: [curve('crs-curve', (x) => mood(x, 50))],
+    on: [curve('crs-curve', (x) => mood(x, 50 * Math.exp(-Math.max(0, x - 40) / 40) + 6)), ...DAYS.flatMap((x) => pill(x - 2, 131))],
+  },
+  'narrow-gauge': {
+    base: [],
+    off: [...gauge(66), ...pill(44, 67)],
+    on: [...gauge(108), ...pill(44, 67), ...drops([[184, 100], [202, 112], [194, 82], [214, 92]])],
+  },
+  'dopamine-paths': {
+    base: HEAD,
+    off: [arrow(104, 84, 146, 52), arrow(100, 84, 84, 44), arrow(96, 88, 64, 66)],
+    on: [arrow(104, 84, 146, 52), arrow(100, 84, 84, 44), arrow(96, 88, 64, 66), cross(126, 67, 6), cross(92, 64, 6), cross(78, 76, 6), ...pill(196, 26)],
+  },
+  'depot-month': {
+    base: [AXES, curve('crs-dash', () => 44)],
+    off: [curve('crs-curve', (x) => doses(x, [24, 54, 84, 174, 204], 74, 20)), ...[24, 54, 84, 174, 204].flatMap((x) => pill(x - 6, 131)), cross(120, 138, 6), cross(150, 138, 6)],
+    on: [curve('crs-curve', (x) => 72 * (1 - Math.exp(-(x - 20) / 9)) - 7 * Math.sin((x - 20) / 33)), ...syringe(34, 132)],
+  },
+  'waist-grow': {
+    base: [],
+    off: torso(26),
+    on: [...torso(74), ...pill(196, 26)],
+  },
+  'reward-spill': {
+    base: SYNAPSE,
+    off: [...message([[74, 48], [90, 42], [106, 50], [124, 42], [140, 50], [156, 44], [120, 100], [100, 106]])],
+    on: [...message([[90, 42], [140, 50], [58, 96], [74, 92], [90, 98], [106, 92], [122, 98], [138, 92], [154, 98], [170, 92], [66, 108], [86, 110], [102, 108], [118, 110], [136, 108], [152, 110], [174, 108], [184, 98]]), ...pill(190, 6)],
+  },
+  'nicotine-peaks': {
+    base: [AXES],
+    off: [curve('crs-curve', (x) => doses(x, DAYS, 88, 11)), ...DAYS.flatMap((x) => [shape('inf-tube', box(x - 2, 131, 18, 6, 1)), shape('pain-flame', box(x + 16, 131, 4, 6, 1))])],
+    on: [curve('crs-dash', (x) => doses(x, DAYS, 88, 11)), curve('crs-curve', (x) => 40 * (1 - Math.exp(-(x - 20) / 22))), shape('pain-patch', box(100, 130, 52, 14, 5))],
+  },
+  'brake-balance': {
+    base: [POST],
+    off: [...balance(0, 4, 8), ...GLASS],
+    on: [...balance(24, 4, 8), shape('pain-flame', 'M190 40q4 -22 14 -30q0 12 9 18q4 -10 10 -14q6 16 2 26z')],
+  },
+};
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}
