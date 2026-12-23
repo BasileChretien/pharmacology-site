@@ -250,11 +250,11 @@ Quatre moyens, à connaître avec un exemple.
   items={[
     {
       label: "Elle détruit l'antibiotique",
-      scene: "lactamase-cut",
-      states: ["L'enzyme coupe", "L'enzyme est bloquée"],
-      text: "La bêta-lactamase, une enzyme en forme de bouche, coupe les pénicillines. Le triangle est l'acide clavulanique.",
-      off: "L'antibiotique est coupé avant d'arriver.",
-      on: "L'acide clavulanique occupe l'enzyme. L'antibiotique passe.",
+      scene: "lactamase-make",
+      states: ["Bactérie sensible", "Bactérie résistante"],
+      text: "La bêta-lactamase, une enzyme en forme de bouche, coupe les pénicillines. L'acide clavulanique sert à la bloquer.",
+      off: "Pas d'enzyme. L'antibiotique arrive au mur.",
+      on: "L'enzyme coupe l'antibiotique avant qu'il arrive.",
     },
     {
       label: "Elle change la cible",
@@ -578,7 +578,7 @@ Une dose **avant** un geste à risque, pour qu'il y ait de l'antibiotique dans l
 
 **Des bactéries dans l'urine, sans aucun signe** : chez la femme enceinte, **on traite**. Sinon, le risque est la pyélonéphrite. On attend l'antibiogramme : **amoxicilline 7 jours** si la bactérie est sensible [[2]](#source-has-durees-2024).
 
-**Une cystite** pendant la grossesse : fosfomycine, **une dose**, sans attendre [[2]](#source-has-durees-2024). Puis ECBU de contrôle.
+**Une cystite** pendant la grossesse : fosfomycine, **une dose**, sans attendre [[2]](#source-has-durees-2024). ECBU avant, et contrôle après. **Qui prescrit ?** La liste des sages-femmes parle de cystite simple, « sans facteur de risque de complications » [[20]](#source-csp-annexe-41-4). Or la grossesse en est un. La liste ne nomme pas ce cas : appelez le médecin **le jour même**.
 
 **Ce que vous pouvez prescrire** [[20]](#source-csp-annexe-41-4) : antibiotiques par la bouche pour la **bactériurie asymptomatique** de la femme enceinte et la **cystite simple** ; anti-infectieux des vaginoses et vaginites ; antibiotiques pour **prévenir l'infection du bébé** (streptocoque B) ; traitement de *Chlamydia* et du gonocoque.
 
@@ -589,7 +589,7 @@ Une dose **avant** un geste à risque, pour qu'il y ait de l'antibiotique dans l
   task="Traitez-vous, et comment ?"
   items={[
     { label: "ECBU positif, aucun signe", text: "Oui. On attend l'antibiogramme, puis l'antibiotique au spectre le plus étroit : amoxicilline 7 jours si sensible." },
-    { label: "Brûlures, pas de fièvre", text: "Oui, tout de suite : fosfomycine, une dose. ECBU avant, et contrôle après." },
+    { label: "Brûlures, pas de fièvre", text: "ECBU, et appel au médecin le jour même : le traitement attendu est la fosfomycine, une dose, sans attendre le résultat." },
     { label: "38,9 °C et mal au dos", text: "Pyélonéphrite probable. Hôpital, sans attendre." },
   ]}
 />
