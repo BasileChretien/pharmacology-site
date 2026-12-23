@@ -1,0 +1,166 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: essai-limite
+    type: qru
+    tracks: [all]
+    stem: "Sur un lot de 500 préparations, 10 flacons testés sont stériles. Que peut-on en conclure ?"
+    options:
+      - { text: "Au plus 2 % des flacons du lot peuvent être contaminés" }
+      - { text: "Le lot atteint un niveau d'assurance de stérilité de 10⁻⁶" }
+      - { text: "Le lot est stérile, mais peut contenir des endotoxines" }
+      - { text: "Rien de plus que : ces 10 flacons ne contenaient pas de microbe détecté", correct: true }
+    explanation: "Quelques flacons contaminés sur 500 ont de fortes chances d'échapper à l'essai. La garantie vient de l'ensemble des étapes."
+    sources: [bpp-2023]
+
+  - id: choix-procede
+    type: qru
+    tracks: [pharmacie, medecine]
+    stem: "Une solution aqueuse supporte très bien la chaleur. Quel procédé choisir en premier ?"
+    options:
+      - { text: "La filtration à 0,22 µm, puis la répartition" }
+      - { text: "L'autoclave, flacons déjà remplis et fermés", correct: true }
+      - { text: "L'oxyde d'éthylène" }
+      - { text: "La chaleur sèche, flacons remplis" }
+    explanation: "La stérilisation terminale à la chaleur est la méthode de choix. La chaleur sèche ferait s'évaporer la solution."
+    sources: [gmp-annex1-2022]
+
+  - id: endotoxines-filtre
+    type: qru
+    tracks: [pharmacie, medecine]
+    stem: "Une solution contient des bactéries. On la filtre à 0,22 µm. Le patient a tout de même de la fièvre une heure après l'injection. Quelle explication est la plus probable ?"
+    options:
+      - { text: "Le filtre a retenu le principe actif avec les bactéries" }
+      - { text: "Les bactéries ont repoussé dans la seringue pendant l'injection" }
+      - { text: "Les endotoxines des bactéries ont traversé le filtre", correct: true }
+      - { text: "La filtration a transformé la solution en suspension" }
+    explanation: "Les bactéries restent sur le filtre, leurs débris passent. Le filtre rend stérile, pas apyrogène : la propreté compte dès le départ."
+    sources: [gmp-annex1-2022]
+
+  - id: ruban-cabinet
+    type: qru
+    tracks: [all]
+    stem: "Dans un cabinet, le cycle d'autoclave s'est arrêté avant la fin. Les sachets ont changé de couleur. Que faire ?"
+    options:
+      - { text: "Utiliser les instruments, puisque la couleur a viré" }
+      - { text: "Utiliser seulement ceux du milieu de la charge" }
+      - { text: "Les essuyer avec un désinfectant puis les utiliser" }
+      - { text: "Recommencer un cycle complet", correct: true }
+    explanation: "La couleur dit que les sachets ont été chauffés, pas qu'ils l'ont été assez longtemps."
+    sources: [gmp-annex1-2022]
+
+  - id: cascade-porte
+    type: qru
+    tracks: [pharmacie, medecine, infirmier]
+    stem: "Pourquoi les deux portes d'un sas ne s'ouvrent-elles pas en même temps ?"
+    options:
+      - { text: "Pour garder la différence de pression et empêcher l'air sale d'entrer", correct: true }
+      - { text: "Pour laisser au désinfectant des mains le temps de sécher" }
+      - { text: "Pour que l'air du couloir équilibre la pression de la salle propre" }
+      - { text: "Pour garder la même température dans toutes les salles" }
+    explanation: "Sans différence de pression, l'air ne va plus du propre vers le sale. Un blocage alterné des portes l'empêche."
+    sources: [bpp-2023]
+
+  - id: isolateur-choix
+    type: qru
+    tracks: [pharmacie]
+    stem: "Un isolateur en dépression est installé pour des poudres toxiques, en système ouvert. Quelle doit être la classe de la salle ?"
+    options:
+      - { text: "Classe D" }
+      - { text: "Aucune classe exigée" }
+      - { text: "Classe C", correct: true }
+      - { text: "Classe A" }
+    explanation: "En dépression, une fuite aspire l'air de la salle vers le produit : la salle doit être plus propre que pour un isolateur en surpression, où la classe D suffit."
+    sources: [bpp-2023]
+
+  - id: hotte-gestes
+    type: qrm
+    tracks: [pharmacie, infirmier]
+    stem: "Sous une hotte à flux d'air, quels gestes sont corrects ?"
+    options:
+      - { text: "Garder le bouchon et l'aiguille dans l'air qui arrive directement du filtre", correct: true }
+      - { text: "Passer la manche au-dessus du flacon pour aller plus vite" }
+      - { text: "Limiter ses mouvements et les faire lentement", correct: true }
+      - { text: "Désinfecter les surfaces au début et à la fin du travail", correct: true }
+    explanation: "Tout ce qui passe entre le filtre et le flacon y fait tomber des particules. Les gestes brusques cassent le flux."
+    sources: [bpp-2023]
+
+  - id: service-ordre
+    type: qru
+    tracks: [infirmier, maieutique, medecine]
+    stem: "On prélève une deuxième fois dans le même flacon, dix minutes plus tard, pour le même patient. Que faire du bouchon ?"
+    options:
+      - { text: "Rien : il a déjà été désinfecté" }
+      - { text: "Souffler dessus pour ôter la poussière" }
+      - { text: "Le désinfecter de nouveau et le laisser sécher", correct: true }
+      - { text: "Le percer au même endroit, sans le toucher" }
+    explanation: "L'oubli de la deuxième désinfection est un écart observé dans les services."
+    sources: [sterile-services-2021]
+
+  - id: preparer-avance
+    type: qru
+    tracks: [infirmier, maieutique, medecine]
+    stem: "Pour gagner du temps, une équipe prépare à 7 heures tous les antibiotiques de la journée. Quel est le principal risque ?"
+    options:
+      - { text: "Les antibiotiques se concentrent, car l'eau s'évapore de la seringue" }
+      - { text: "Un microbe entré à la préparation a des heures pour se multiplier", correct: true }
+      - { text: "Le froid du réfrigérateur rend les microbes résistants" }
+      - { text: "Aucun, si les seringues sont étiquetées et gardées au froid" }
+    explanation: "S'y ajoutent la perte de stabilité et l'erreur de patient. Une préparation du service s'administre sans attendre."
+    sources: [bpp-2023, sterile-services-2021]
+
+  - id: outbreak-lecon
+    type: qrm
+    tracks: [all]
+    stem: "En 2012, des injections contaminées par un champignon ont touché 753 personnes aux États-Unis. Quelles leçons en tirer ?"
+    options:
+      - { text: "Une erreur à la pharmacie peut toucher des centaines de patients", correct: true }
+      - { text: "La garantie vient du procédé et des contrôles, pas du seul aspect du flacon", correct: true }
+      - { text: "Une injection sans conservateur est la seule cause possible d'infection" }
+      - { text: "Le numéro de lot permet de rappeler les flacons", correct: true }
+    explanation: "Plus on prépare en série, plus une seule faute a de conséquences. Près de la moelle, l'exigence est la plus forte."
+    sources: [preparations-erreurs-2021]
+
+  - id: cas-frissons
+    type: qru
+    tracks: [all]
+    stem: "Trente minutes après le début d'une perfusion préparée dans le service, un patient fictif frissonne et a 39,2 °C. Que faire d'abord ?"
+    options:
+      - { text: "Ralentir la perfusion et attendre une heure" }
+      - { text: "Jeter la poche et la tubulure aussitôt" }
+      - { text: "Donner du paracétamol et finir la poche" }
+      - { text: "Arrêter la perfusion, garder la voie, appeler", correct: true }
+    explanation: "Une contamination par des microbes ou des endotoxines est possible. La poche et la tubulure sont gardées pour analyse."
+    sources: [bpp-2023]
+
+  - id: detection-essai
+    type: calcul
+    tracks: [pharmacie, medecine]
+    stem: "Dans un lot, 5 % des flacons sont contaminés. On en teste 2, pris au hasard. Quelle est la probabilité, en %, que les deux soient négatifs ? Arrondir à l'unité."
+    answer: "90"
+    explanation: "0,95 × 0,95 = 0,9025, soit 90 %. Neuf fois sur dix, l'essai ne voit rien alors qu'un flacon sur vingt est contaminé."
+    sources: [bpp-2023]
+
+  - id: proteine-ou-verre
+    type: qrm
+    tracks: [pharmacie]
+    stem: "Quelles associations entre un objet et son procédé sont adaptées ?"
+    options:
+      - { text: "Flacons de verre vides : chaleur sèche au-dessus de 220 °C", correct: true }
+      - { text: "Solution de protéine fragile : filtration à 0,22 µm", correct: true }
+      - { text: "Suspension de cristaux : filtration à 0,22 µm" }
+      - { text: "Seringues en plastique sensibles à la chaleur : rayonnement", correct: true }
+    explanation: "Les cristaux d'une suspension resteraient sur le filtre. La chaleur sèche rend le verre stérile et sans endotoxines."
+    sources: [gmp-annex1-2022, ema-sterilisation-2019]
+
+  - id: liberer-lot
+    type: qru
+    tracks: [pharmacie]
+    stem: "Une poche filtrée est limpide et son dosage est exact. Le test d'intégrité du filtre, fait juste après, est non conforme. Que décide le pharmacien ?"
+    options:
+      - { text: "Libérer la poche : elle est limpide" }
+      - { text: "Libérer la poche : le dosage est exact" }
+      - { text: "Ne pas la libérer : rien ne prouve que les bactéries ont été retenues", correct: true }
+      - { text: "La libérer si elle est administrée dans l'heure" }
+    explanation: "Une contamination ne se voit pas toujours. Le filtre était la seule barrière : si son intégrité n'est pas prouvée, la stérilité ne l'est pas."
+    sources: [ema-sterilisation-2019, bpp-2023]

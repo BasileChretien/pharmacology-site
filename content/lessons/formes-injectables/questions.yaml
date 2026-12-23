@@ -1,0 +1,178 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: erreur-im-iv
+    type: qru
+    tracks: [all]
+    stem: "Une ceftriaxone doit être injectée dans une veine. La seule boîte disponible porte la mention IM et contient un solvant à la lidocaïne. Que faire ?"
+    options:
+      - { text: "Reconstituer avec ce solvant et injecter très lentement" }
+      - { text: "Reconstituer avec ce solvant, puis diluer dans une poche de perfusion" }
+      - { text: "Demander la présentation intraveineuse à la pharmacie", correct: true }
+      - { text: "Injecter dans le muscle, sans prévenir le prescripteur" }
+    explanation: "Dans une veine, la lidocaïne atteint d'un coup le cœur et le cerveau. Changer de voie est une décision du prescripteur."
+    sources: [rcp-ceftriaxone-im]
+
+  - id: forme-laiteuse
+    type: qru
+    tracks: [all]
+    stem: "Deux seringues blanches et laiteuses, sans étiquette, sont sur un plateau. L'une contient du propofol, l'autre une suspension pour le muscle. Que faire ?"
+    options:
+      - { text: "Injecter dans la veine celle qui ne forme pas de dépôt" }
+      - { text: "Jeter les deux et recommencer, en étiquetant", correct: true }
+      - { text: "Injecter les deux dans le muscle, par prudence" }
+      - { text: "Demander à un collègue de les reconnaître à l'œil" }
+    explanation: "Rien ne permet de les distinguer avec certitude. Une suspension dans une veine peut boucher des vaisseaux. Une seringue s'étiquette dès qu'elle est remplie."
+    sources: [rcp-propofol, rcp-benzathine]
+
+  - id: suspension-artere
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Benzathine benzylpénicilline : quelles affirmations sont exactes ?"
+    options:
+      - { text: "Elle s'injecte profondément dans le muscle", correct: true }
+      - { text: "On aspire avant d'injecter", correct: true }
+      - { text: "On peut la passer en perfusion si on la dilue assez" }
+      - { text: "Dans une artère, elle peut provoquer une gangrène", correct: true }
+    explanation: "C'est une suspension : diluer ne dissout pas ses grains, qui peuvent toujours boucher un vaisseau. Le RCP n'admet que le muscle."
+    sources: [rcp-benzathine]
+
+  - id: sterile-fievre
+    type: qru
+    tracks: [pharmacie]
+    stem: "Un lot de flacons de verre est stérile mais contient des endotoxines. Quel procédé permet de les éliminer du verre vide ?"
+    options:
+      - { text: "La filtration à 0,22 µm" }
+      - { text: "La réfrigération prolongée" }
+      - { text: "Le rinçage à l'alcool" }
+      - { text: "La chaleur sèche à haute température", correct: true }
+    explanation: "Les endotoxines résistent bien à la chaleur : il faut une chaleur sèche forte. Un filtre de 0,22 µm arrête les bactéries, pas leurs débris."
+    sources: [gmp-annex1-2022]
+
+  - id: nouveau-ne-calcium
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un nouveau-né fictif de 12 jours reçoit une nutrition parentérale contenant du calcium. Quelle phrase est exacte ?"
+    options:
+      - { text: "La ceftriaxone peut être passée sur une autre veine" }
+      - { text: "La ceftriaxone peut être donnée après rinçage de la tubulure" }
+      - { text: "La ceftriaxone est contre-indiquée", correct: true }
+      - { text: "La ceftriaxone est possible à demi-dose" }
+    explanation: "À 28 jours ou moins, elle est contre-indiquée si l'enfant reçoit ou doit recevoir du calcium dans la veine. Donner les deux produits l'un après l'autre, tubulure rincée, n'est admis qu'au-delà de cet âge."
+    sources: [rcp-ceftriaxone-im]
+
+  - id: solvant-amiodarone
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On prépare une perfusion d'amiodarone. Quel soluté choisir ?"
+    options:
+      - { text: "Chlorure de sodium à 0,9 %" }
+      - { text: "Glucose à 5 %", correct: true }
+      - { text: "Ringer lactate" }
+      - { text: "Eau pour préparations injectables" }
+    explanation: "Le RCP demande exclusivement du glucose à 5 %. L'eau pure est hypotonique : elle ferait éclater les globules rouges."
+    sources: [rcp-amiodarone-iv]
+
+  - id: ampoule-cristaux
+    type: qru
+    tracks: [all]
+    stem: "Une ampoule normalement limpide contient de petits cristaux. Que faire ?"
+    options:
+      - { text: "La réchauffer dans la main, et l'injecter si elle redevient limpide" }
+      - { text: "Injecter lentement en surveillant le patient" }
+      - { text: "Prélever le liquide du dessus, sans les cristaux" }
+      - { text: "Ne pas l'injecter, la garder et appeler la pharmacie", correct: true }
+    explanation: "Un aspect inhabituel suffit pour ne pas injecter. Le produit est gardé : il aidera à comprendre, et d'autres ampoules du lot peuvent être touchées."
+    sources: [rcp-amiodarone-iv, particules-2024]
+
+  - id: limpide-suffit
+    type: qru
+    tracks: [pharmacie, medecine, infirmier]
+    stem: "Une solution paraît parfaitement limpide. Que peut-on en conclure ?"
+    options:
+      - { text: "Elle peut contenir des particules trop petites pour être vues", correct: true }
+      - { text: "Elle ne contient aucune particule" }
+      - { text: "Elle est stérile" }
+      - { text: "Elle est apyrogène" }
+    explanation: "À 50 µm, une particule n'est presque jamais vue. Et ni les microbes en petit nombre ni les endotoxines ne se voient."
+    sources: [particules-2024]
+
+  - id: emulsion-duree
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Perfusion de propofol : quelles règles sont exactes ?"
+    options:
+      - { text: "Le flacon est utilisé dès son ouverture", correct: true }
+      - { text: "La seringue et la tubulure sont changées au plus tard à 12 heures", correct: true }
+      - { text: "Un filtre contre les microbes est placé sur la ligne" }
+      - { text: "Un flacon entamé peut servir au patient suivant" }
+    explanation: "Le RCP demande de ne pas le passer à travers un filtre antimicrobien. Un flacon ne sert qu'à un patient."
+    sources: [rcp-propofol]
+
+  - id: proteine-secouer
+    type: qru
+    tracks: [infirmier, pharmacie, medecine]
+    stem: "Un anticorps en lyophilisat doit être reconstitué. Quel geste est correct ?"
+    options:
+      - { text: "Secouer fort jusqu'à dissolution complète" }
+      - { text: "Ajouter le solvant en jet au centre de la poudre" }
+      - { text: "Laisser couler le solvant, puis tourner doucement", correct: true }
+      - { text: "Chauffer le flacon sous l'eau chaude" }
+    explanation: "L'agitation multiplie les surfaces entre l'air et l'eau, où la protéine se déforme et s'agrège."
+    sources: [lyophilisation-2025]
+
+  - id: cas-hoigne
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Pendant l'injection d'une suspension dans la fesse, une patiente fictive se sent mourir, devient confuse et voit des choses qui n'existent pas. Sa tension reste normale, sans éruption ni gêne à respirer. Quelle est l'explication la plus probable ?"
+    options:
+      - { text: "Une réaction allergique grave" }
+      - { text: "Une infection du site d'injection" }
+      - { text: "Le passage de grains dans une veine", correct: true }
+      - { text: "Une douleur normale à l'injection" }
+    explanation: "C'est le syndrome de Hoigné. La tension conservée, sans éruption ni gêne respiratoire, oriente vers lui plutôt que vers une anaphylaxie. On arrête l'injection, on appelle à l'aide, et dans le doute on traite comme une anaphylaxie."
+    sources: [rcp-benzathine]
+
+  - id: filtrer-suspension
+    type: qru
+    tracks: [pharmacie]
+    stem: "Pourquoi une suspension injectable ne peut-elle pas être stérilisée par filtration à 0,22 µm juste avant le remplissage des flacons ?"
+    options:
+      - { text: "Le filtre rendrait la suspension hypotonique" }
+      - { text: "Le filtre retiendrait le principe actif", correct: true }
+      - { text: "Le filtre laisserait passer les bactéries" }
+      - { text: "Le filtre ajouterait des endotoxines" }
+    explanation: "Les grains sont plus gros que les pores. On prépare donc la suspension à partir de constituants déjà stériles, en atmosphère protégée."
+    sources: [bpp-2023]
+
+  - id: volume-final
+    type: calcul
+    tracks: [all]
+    stem: "Médicament fictif : on ajoute 4,6 mL de solvant à un flacon de 500 mg. Le volume final est de 5 mL. L'enfant pèse 14 kg et doit recevoir 20 mg/kg. Quel volume prélever, en mL ?"
+    answer: "2,8"
+    explanation: "Dose : 14 × 20 = 280 mg. Concentration : 500 mg ÷ 5 mL (volume final, pas volume ajouté) = 100 mg/mL. Volume : 280 ÷ 100 = 2,8 mL."
+    sources: [rcp-ceftriaxone-iv]
+
+  - id: huile-veine
+    type: qru
+    tracks: [all]
+    stem: "Une ampoule contient un liquide jaune, parfaitement limpide, un peu épais. L'étiquette indique : solution huileuse, voie intramusculaire. Peut-on l'injecter dans une veine ?"
+    options:
+      - { text: "Oui, puisque le liquide est limpide" }
+      - { text: "Oui, si l'on dilue dans du glucose à 5 %" }
+      - { text: "Oui, comme le propofol, qui contient aussi de l'huile" }
+      - { text: "Non, la voie indiquée est le muscle seulement", correct: true }
+    explanation: "La limpidité ne donne pas la voie. L'huile du propofol est divisée en gouttes très fines dans de l'eau ; ici, tout le liquide est de l'huile, qui ne se mélange pas au sang."
+    sources: [nap-retard-2021, rcp-propofol]
+
+  - id: ceftriaxone-calcium-adulte
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un adulte fictif doit recevoir de la ceftriaxone et une perfusion contenant du calcium. Quelles propositions sont exactes ?"
+    options:
+      - { text: "Les deux ne passent jamais en même temps, même sur deux veines", correct: true }
+      - { text: "On peut les donner l'un après l'autre en rinçant bien la tubulure entre les deux", correct: true }
+      - { text: "La ceftriaxone est contre-indiquée à tout âge dès qu'il faut du calcium" }
+      - { text: "On peut les mélanger dans la poche si le liquide reste limpide" }
+    explanation: "Après 28 jours de vie, l'administration successive est possible : veines différentes, ou tubulure changée ou rincée au chlorure de sodium. Avant, la contre-indication est complète. Des cristaux peuvent être trop petits pour être vus."
+    sources: [rcp-ceftriaxone-im]

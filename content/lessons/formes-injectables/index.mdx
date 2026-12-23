@@ -1,0 +1,587 @@
+---
+title: "Les formes injectables : solution, suspension, émulsion, lyophilisat"
+summary: "Limpide ou laiteux, prêt à l'emploi ou à reconstituer, pour la veine ou pour le muscle : l'aspect d'un injectable et son étiquette disent où il peut aller. Ce qu'on exige de lui, et les erreurs qui tuent."
+level: cycle-2
+tracks: [all]
+curriculum: [pha-internat:51, pha-g-biopharma, ide-b3, core-pk, core-iatrogenie, mai-socle-pharmaco]
+review:
+  status: drafted
+sources:
+  - id: bpp-2023
+    title: "Bonnes pratiques de préparation, août 2023"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé (ANSM)"
+    url: "https://ansm.sante.fr/uploads/2023/08/02/20230802-bonnes-pratiques-de-preparation-08-2023.pdf"
+    accessed: 2026-12-24
+  - id: gmp-annex1-2022
+    title: "EU Guidelines for Good Manufacturing Practice, Annex 1: Manufacture of Sterile Medicinal Products, août 2022"
+    publisher: "Commission européenne"
+    url: "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf"
+    accessed: 2026-12-24
+  - id: particules-2024
+    title: "Visible particles in parenteral drug products: A review of current safety assessment practice (Liu et coll.)"
+    publisher: "Current Research in Toxicology, 2024 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11223083/"
+    accessed: 2026-12-24
+  - id: lyophilisation-2025
+    title: "Practical advice in the development of a lyophilized protein drug product (Cheng et coll.)"
+    publisher: "Antibody Therapeutics, 2025 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11744310/"
+    accessed: 2026-12-24
+  - id: sterile-services-2021
+    title: "Compounding Parenteral Products in Pediatric Wards, Effect of Environment and Aseptic Technique on Product Sterility (Virtanen et coll.)"
+    publisher: "Healthcare, 2021 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8393854/"
+    accessed: 2026-12-24
+  - id: rcp-ceftriaxone-im
+    title: "CEFTRIAXONE ALMUS 1 g/3,5 mL, poudre et solvant pour solution injectable (IM) (ceftriaxone) : résumé des caractéristiques du produit, version du 7 septembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62676989/extrait"
+    accessed: 2026-12-24
+  - id: rcp-benzathine
+    title: "Extencilline 2,4 MUI, suspension injectable (IM) (benzathine benzylpénicilline) : résumé des caractéristiques du produit, version du 18 février 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64699367/extrait"
+    accessed: 2026-12-23
+  - id: rcp-propofol
+    title: "Propofol Kabi 10 mg/mL, émulsion injectable/pour perfusion (propofol) : résumé des caractéristiques du produit, version du 8 août 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/66110981/extrait"
+    accessed: 2026-12-23
+  - id: rcp-intralipide
+    title: "INTRALIPIDE 20 %, émulsion pour perfusion (lipides) : résumé des caractéristiques du produit, version du 18 octobre 2019"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67173618/extrait"
+    accessed: 2026-12-24
+  - id: rcp-diazepam-inj
+    title: "DIAZEPAM RENAUDIN 10 mg/2 ml, solution injectable (diazépam) : résumé des caractéristiques du produit, version du 22 janvier 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61569856/extrait"
+    accessed: 2026-12-24
+  - id: rcp-amiodarone-iv
+    title: "Cordarone 150 mg/3 ml, solution injectable en ampoule (amiodarone) : résumé des caractéristiques du produit, version du 20 juin 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62305927/extrait"
+    accessed: 2026-12-23
+  - id: rcp-amphotericine-b
+    title: "Ambisome 50 mg, poudre pour perfusion (amphotéricine B liposomale) : résumé des caractéristiques du produit, version du 22 août 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65964911/extrait"
+    accessed: 2026-12-23
+  - id: rcp-nacl
+    title: "Chlorure de sodium 0,9 % B. Braun, solution pour perfusion : résumé des caractéristiques du produit, version du 20 octobre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62669247/extrait"
+    accessed: 2026-12-23
+  - id: rcp-midazolam
+    title: "Midazolam Aguettant 1 mg/ml, solution injectable (midazolam) : résumé des caractéristiques du produit, version du 16 août 2023"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/66231933/extrait"
+    accessed: 2026-12-23
+  - id: rcp-ceftriaxone-iv
+    title: "Ceftriaxone Arrow 1 g/10 mL, poudre et solvant pour solution injectable (IV) : résumé des caractéristiques du produit, version du 10 septembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62113300/extrait"
+    accessed: 2026-12-23
+  - id: nap-retard-2021
+    title: "Pharmacokinetic Characteristics of Long-Acting Injectable Antipsychotics for Schizophrenia: An Overview (Correll et coll.)"
+    publisher: "CNS Drugs, 2021 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7873121/"
+    accessed: 2026-12-24
+  - id: rcp-vincristine
+    title: "Vincristine Hospira 2 mg/2 ml, solution injectable (vincristine) : résumé des caractéristiques du produit, version du 10 novembre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60219803/extrait"
+    accessed: 2026-12-23
+updated: 2026-12-24
+---
+
+Inès (personnage fictif), étudiante en soins infirmiers, prépare avec son encadrante une
+injection de **ceftriaxone 1 g par voie intraveineuse**. Dans l'armoire, il reste une boîte :
+« Ceftriaxone 1 g, poudre et solvant ». La poudre est la bonne, la dose aussi, le solvant est
+fourni. L'encadrante arrête son geste et lui montre deux lettres sur la boîte : **IM**.
+
+« Même antibiotique, même gramme. Et pourtant, celle-ci est interdite dans la veine. » Pourquoi ?
+
+Cette leçon explique ce qu'un injectable a de particulier. Le geste et les vérifications sont
+dans la leçon sur l'[administration](../administration-medicaments/), les calculs dans celle
+sur les [doses et débits](../calcul-doses-debits/), les formes à action prolongée dans celle
+sur la [libération modifiée](../formes-liberation-modifiee/).
+
+## Ce que l'on exige d'un injectable
+
+Un médicament avalé rencontre l'acide de l'estomac, puis une paroi, puis le foie. Un
+médicament injecté saute ces barrières. On lui demande donc davantage.
+
+| Exigence | Ce que cela veut dire | Sinon |
+| --- | --- | --- |
+| **Stérile** | Aucun microbe vivant | Infection, qui peut gagner tout le corps par le sang [[5]](#source-sterile-services-2021) |
+| **Apyrogène** | Presque pas d'**endotoxines**, débris de bactéries qui donnent de la fièvre et résistent à la chaleur | Fièvre, frissons [[1]](#source-bpp-2023) [[2]](#source-gmp-annex1-2022) |
+| **Limpide** (pour une solution) | Pratiquement sans particule visible | Particules arrêtées dans les petits vaisseaux du poumon [[3]](#source-particules-2024) |
+| **Proche du plasma** : pression osmotique (ou tonicité, voir plus bas), pH | Ni trop dilué, ni trop concentré, ni trop acide, ni trop basique | Douleur, veine irritée, globules rouges abîmés |
+
+Un produit peut être **stérile sans être apyrogène** : la chaleur a tué les bactéries, mais
+leurs débris sont restés. La chaleur sèche très forte sert justement à les éliminer du
+matériel en verre [[2]](#source-gmp-annex1-2022). La leçon sur les
+[préparations stériles](../preparations-steriles/) décrit ces procédés.
+
+### La tonicité
+
+L'eau traverse la membrane des cellules et va vers le côté le plus concentré en substances
+dissoutes. On parle de **pression osmotique**. La leçon sur les
+[solutés de remplissage](../solutes-remplissage/) y revient.
+
+- **Isotonique** : aussi concentré que le plasma ; les cellules gardent leur taille. Exemple :
+  le chlorure de sodium à 0,9 % [[13]](#source-rcp-nacl).
+- **Hypotonique** : trop dilué ; l'eau entre, la cellule gonfle et peut éclater. C'est
+  l'**hémolyse** pour un globule rouge. **L'eau pour préparations injectables pure ne
+  s'injecte jamais seule en perfusion** : elle sert à dissoudre un médicament.
+- **Hypertonique** : trop concentré ; l'eau sort, la cellule rétrécit, et la paroi des petites
+  veines est irritée. Les solutions les plus concentrées passent par une **veine centrale**,
+  grosse, où le sang dilue aussitôt (exemple : la
+  [nutrition parentérale](../nutrition-parenterale/)).
+
+<Explorer
+  title="Un globule rouge dans deux liquides"
+  items={[
+    {
+      label: "Tonicité",
+      scene: "cell-swell",
+      states: ["Isotonique", "Hypotonique"],
+      text: "Le disque rouge est un globule rouge. Les petits points sont les substances dissoutes dans le liquide.",
+      off: "Isotonique : autant de substances dissoutes dehors que dedans. Le globule garde sa taille.",
+      on: "Hypotonique : dehors, le liquide est trop dilué. L'eau entre, le globule gonfle et peut éclater.",
+    },
+  ]}
+/>
+
+### Le pH et le solvant
+
+Un principe actif peu soluble dans l'eau n'est parfois dissous qu'à un pH éloigné de celui du
+sang (environ 7,4), ou grâce à un autre solvant. Le **diazépam** injectable contient ainsi du
+propylène glycol, de l'éthanol et de l'alcool benzylique : injecté trop vite dans une veine, il
+l'irrite, et peut y provoquer un caillot [[10]](#source-rcp-diazepam-inj). L'**amiodarone** injectable
+enflamme les petites veines : son résumé des caractéristiques du produit (RCP), le document
+officiel du médicament écrit pour les soignants, demande une **veine centrale**, comme la veine
+cave, atteinte par un cathéter [[11]](#source-rcp-amiodarone-iv). Seule exception : l'arrêt cardiaque, si l'on
+n'a pas de voie centrale [[11]](#source-rcp-amiodarone-iv).
+
+**À retenir de ces deux exemples** : dissoudre un médicament peut demander un liquide agressif. La
+**vitesse** d'injection et la **taille de la veine** font alors partie de la prescription.
+
+<Verif
+  question="Un flacon est passé à l'autoclave : aucune bactérie n'y est plus vivante. Peut-on affirmer qu'il ne donnera pas de fièvre après injection ?"
+  options={["Oui, puisqu'il est stérile", "Non : des endotoxines peuvent rester, même sans bactérie vivante", "Oui, à condition qu'il soit limpide"]}
+  correct={1}
+  explication="Stérile veut dire sans microbe vivant. Apyrogène veut dire presque sans endotoxines, ces débris de bactéries qui donnent de la fièvre. On ne les voit pas à l'œil."
+/>
+
+## Les formes à reconnaître
+
+Le tableau décrit ce que l'on tient en main **au moment d'injecter**. Un flacon de poudre n'est
+qu'un état de départ : une fois reconstitué, il devient une solution ou une suspension.
+
+| Forme | Aspect | Dans la veine ? | Exemple |
+| --- | --- | --- | --- |
+| **Solution dans l'eau** | Limpide, parfois colorée | Oui, si l'étiquette porte la voie IV | Diazépam, jaune et limpide [[10]](#source-rcp-diazepam-inj) |
+| **Solution huileuse** | Limpide, épaisse | **Non** : muscle seulement | Certains [antipsychotiques à action prolongée](../formes-liberation-modifiee/), dans l'huile de sésame [[16]](#source-nap-retard-2021) |
+| **Suspension** | Trouble ; un dépôt se forme au repos | **Non**, pour les suspensions à injecter dans le muscle | Benzathine benzylpénicilline [[7]](#source-rcp-benzathine) |
+| **Émulsion** : gouttes d'huile dans l'eau | Blanche, laiteuse | Oui, si elle a été conçue pour cela : gouttes très fines | Propofol, lipides de nutrition [[8]](#source-rcp-propofol) [[9]](#source-rcp-intralipide) |
+| **Poudre ou lyophilisat**, avant reconstitution | Solide | Selon l'étiquette **et le solvant** | Ceftriaxone, qui donne une solution [[6]](#source-rcp-ceftriaxone-im) ; benzathine benzylpénicilline, qui donne une suspension [[7]](#source-rcp-benzathine) |
+
+**Laiteux ne veut dire ni interdit, ni permis.** Le propofol est blanc et va dans la veine ; la
+benzathine benzylpénicilline est blanche et n'y va jamais. **Limpide non plus ne veut pas dire
+permis** : une solution huileuse est limpide et reste interdite dans la veine. Ce n'est pas la
+couleur qui tranche, c'est la **voie écrite sur l'étiquette**.
+
+Pourquoi l'émulsion passe-t-elle, et pas la suspension ? Ses gouttes sont liquides et bien plus
+petites que les plus fins vaisseaux. Les grains d'une suspension sont solides et plus gros.
+
+<Explorer
+  title="Trois flacons"
+  task="Comparez la solution aux deux autres."
+  items={[
+    {
+      label: "Solution, suspension, émulsion",
+      scene: "three-liquids",
+      states: ["Solution", "Suspension et émulsion"],
+      text: "Des flacons vus de près. Les tailles sont exagérées.",
+      off: "Solution : le principe actif est dissous. Le liquide est limpide et le même partout.",
+      on: "À gauche, une suspension : des grains solides dans un liquide. À droite, une émulsion : de fines gouttes d'huile dans l'eau.",
+    },
+    {
+      label: "Remettre en suspension",
+      scene: "settle-shake",
+      states: ["Au repos", "Après agitation"],
+      text: "Les petits disques sont les grains de principe actif.",
+      off: "Au repos : les grains sont tombés. Prélever maintenant donnerait une dose fausse.",
+      on: "Après agitation : le mélange est homogène. On prélève et on injecte sans attendre.",
+    },
+  ]}
+/>
+
+### Une suspension dans le mauvais vaisseau
+
+La **benzathine benzylpénicilline** s'injecte profondément dans le muscle. Les grains s'y
+dissolvent lentement. Dans un vaisseau, ils font bouchon [[7]](#source-rcp-benzathine) :
+
+- **syndrome de Hoigné**, par de minuscules bouchons : sensation de mort, confusion,
+  hallucinations, parfois peau bleutée, cœur rapide. La circulation ne s'effondre pas, et les signes
+  disparaissent en une heure environ ;
+- **dans une artère**, surtout chez l'enfant : les premiers signes sont des plaques pâles sur la
+  fesse ; une thrombose et une **gangrène** sont possibles.
+
+Pour cette suspension, le RCP demande d'**aspirer avant d'injecter**, afin de vérifier que
+l'aiguille n'est pas dans un vaisseau [[7]](#source-rcp-benzathine). **Du sang vient dans la seringue ?** On
+n'injecte pas : on retire l'aiguille et on recommence ailleurs, avec du matériel neuf.
+
+**Un malaise pendant l'injection ?** On arrête aussitôt et on appelle à l'aide, quelle que soit la
+cause. Une chute de tension, une urticaire, un gonflement du visage, une gêne à respirer font
+penser à une [anaphylaxie](../anaphylaxie/). **Dans le doute, on la traite comme telle** : c'est
+elle qui tue en quelques minutes.
+
+### Le lyophilisat : sécher pour conserver
+
+Beaucoup de protéines et certains antibiotiques se dégradent dans l'eau. La
+**lyophilisation** leur retire l'eau à froid, sans repasser par l'état liquide
+[[4]](#source-lyophilisation-2025) :
+
+1. **congélation** : l'eau devient glace ;
+2. **dessiccation** (séchage) **primaire** : sous vide, la glace passe directement à l'état de
+   vapeur ; on apporte juste assez de chaleur pour cela ;
+3. **dessiccation secondaire** : on retire l'essentiel de l'eau restée accrochée au produit.
+
+Il reste un « gâteau » poreux, stable longtemps, que l'eau traverse vite. Au moment de
+l'emploi, on ajoute le solvant : c'est la **reconstitution**. Le liquide obtenu doit être
+proche de l'isotonie [[4]](#source-lyophilisation-2025). Pour une protéine, on **ne secoue pas** : on
+fait tourner le flacon doucement, car la surface entre l'air et l'eau l'abîme
+[[4]](#source-lyophilisation-2025).
+
+<Explorer
+  title="Reconstituer un lyophilisat"
+  items={[
+    {
+      label: "Le flacon",
+      scene: "dry-cake",
+      states: ["Avant", "Après reconstitution"],
+      text: "Un flacon de verre avec son bouchon.",
+      off: "Avant : le principe actif est sec. Il se conserve longtemps.",
+      on: "Après reconstitution : le solvant indiqué a tout dissous. La conservation devient courte : on utilise aussitôt, sauf si le RCP donne un délai.",
+    },
+  ]}
+/>
+
+<Verif
+  question="Une ampoule contient un liquide blanc et laiteux. Peut-on l'injecter dans une veine ?"
+  options={["Non, un liquide trouble ne va jamais dans une veine", "Oui, si l'on injecte lentement", "Cela dépend de l'étiquette : certaines émulsions sont faites pour la veine"]}
+  correct={2}
+  explication="Le propofol et les lipides de nutrition sont blancs et vont dans la veine. Une suspension pour le muscle est blanche aussi et n'y va jamais. Seule l'étiquette le dit."
+/>
+
+## Le bon solvant, la bonne concentration
+
+### Le solvant fait partie du médicament
+
+La boîte d'Inès contient, comme solvant, de la **lidocaïne**, un anesthésique local : elle rend
+l'injection dans le muscle moins douloureuse. Dans une veine, elle atteindrait d'un coup le
+cœur et le cerveau, qu'une dose trop forte dérègle : trouble du rythme, convulsions
+([anesthésiques locaux](../anesthesiques-locaux/)). Le RCP l'écrit : une
+ceftriaxone reconstituée avec la lidocaïne **ne doit jamais** être injectée par voie
+intraveineuse [[6]](#source-rcp-ceftriaxone-im). La boîte « IV » prise en exemple contient la même poudre, avec
+10 mL d'eau pour préparations injectables [[15]](#source-rcp-ceftriaxone-iv).
+
+Le solvant peut aussi être interdit pour une autre raison : le **précipité**, un solide qui se
+forme quand deux produits réagissent.
+
+| Médicament | Règle | Pourquoi |
+| --- | --- | --- |
+| Ceftriaxone, à tout âge | Ni mélangée, ni passée **en même temps** qu'une solution contenant du **calcium** (comme le Ringer lactate ou une nutrition parentérale), même sur une autre veine | Cristaux de ceftriaxone et de calcium [[6]](#source-rcp-ceftriaxone-im) |
+| Amiodarone | Seulement dans le **glucose à 5 %** ; en perfusion, au moins 2 ampoules de 150 mg pour 500 mL | Trop diluée ou dans un autre soluté, elle n'est plus stable [[11]](#source-rcp-amiodarone-iv) |
+| Amphotéricine B liposomale (enfermée dans des bulles de graisse) | Dans le glucose, jamais dans le chlorure de sodium ; à travers le **filtre de 5 µm fourni** | Incompatible avec le chlorure de sodium ; le filtre retient les amas [[12]](#source-rcp-amphotericine-b) |
+
+Le micromètre (µm) est le millième de millimètre.
+
+#### Ceftriaxone et calcium : deux règles selon l'âge
+
+- **Après 28 jours** : on peut donner les deux **l'un après l'autre**, sur deux veines différentes,
+  ou sur la même à condition de changer la tubulure ou de bien la rincer au chlorure de sodium
+  [[6]](#source-rcp-ceftriaxone-im).
+- **Jusqu'à 28 jours** : contre-indiquée si l'enfant reçoit, ou risque de devoir recevoir, du
+  calcium dans la veine. Rincer ne suffit pas : des nouveau-nés sont morts, avec des cristaux dans
+  les poumons et les reins, et l'un au moins avait reçu les deux produits à des moments différents
+  [[6]](#source-rcp-ceftriaxone-im).
+
+Le calcium n'est pas la seule raison. La ceftriaxone prend aussi la place de la **bilirubine** sur
+l'albumine du sang ; libre, la bilirubine peut abîmer le cerveau. Elle est donc contre-indiquée
+[[6]](#source-rcp-ceftriaxone-im) :
+
+- chez le **prématuré**, jusqu'à 41 semaines d'âge corrigé (âge de grossesse + âge depuis la
+  naissance) ;
+- chez le nouveau-né à terme, jusqu'à 28 jours, s'il a une **jaunisse**, une albumine basse ou une
+  acidose.
+
+**La règle générale : un médicament, une seringue, une voie.** On ne mélange pas deux
+médicaments, et on rince la tubulure entre deux, sauf si la compatibilité est écrite dans le
+RCP ou confirmée par le pharmacien. Un mélange peut être incompatible **sans que rien ne se
+voie**.
+
+### Calculer après reconstitution
+
+La **concentration** est la quantité divisée par le volume **final**. Exemple fictif : un
+flacon de 1 g, reconstitué pour un volume final de 10 mL. On a prescrit 750 mg.
+
+$$
+\frac{1\,000 \text{ mg}}{10 \text{ mL}} = 100 \text{ mg/mL}
+\qquad
+\frac{750 \text{ mg}}{100 \text{ mg/mL}} = 7{,}5 \text{ mL}
+$$
+
+La poudre occupe elle aussi de la place. Exemple fictif : on ajoute 9,5 mL de solvant à un flacon
+de 1 g, et l'on obtient 10 mL. Qui divise par le volume **ajouté** trouve 105 mg/mL au lieu de 100.
+Quand on ne prélève qu'une partie du flacon, en pédiatrie surtout, on suit donc le volume final
+donné par le RCP, et non le volume ajouté.
+
+<DoseCalc
+  mode="volume"
+  title="Du flacon à la seringue"
+  task="Médicament fictif. Changez la quantité du flacon et son volume final : que devient le volume à prélever ?"
+/>
+
+<Verif
+  question="Un nouveau-né fictif de 10 jours reçoit une perfusion contenant du calcium. On envisage la ceftriaxone. Que faire ?"
+  options={["Choisir un autre antibiotique : elle est contre-indiquée ici", "La passer sur une autre voie, au même moment", "La diluer davantage, pour éviter les cristaux"]}
+  correct={0}
+  explication="À 28 jours ou moins, la ceftriaxone est contre-indiquée si l'enfant reçoit ou doit recevoir du calcium par la veine : des décès ont été rapportés, avec des cristaux dans les poumons et les reins."
+/>
+
+## Où injecter : les voies
+
+La **biodisponibilité** est la part de la dose qui arrive dans le sang.
+
+| Voie | Forme possible | Arrivée dans le sang | À retenir |
+| --- | --- | --- | --- |
+| **Intraveineuse (IV)** | Solution, émulsion fine | Immédiate et complète : biodisponibilité de 100 % | Rien ne se rattrape : on surveille |
+| **Intramusculaire (IM)** | Solution, suspension | Rapide pour une solution (midazolam : maximum en 30 minutes, biodisponibilité de plus de 90 % [[14]](#source-rcp-midazolam)) ; lente pour une suspension | Risque d'hématome sous [anticoagulant](../heparines/) |
+| **Sous-cutanée (SC)** | Solution, suspension, petit volume | Plus lente que l'IM en général | Changer de site ; le patient peut apprendre le geste |
+| **Intrathécale**, dans le liquide autour de la moelle | Solution **prévue pour cette voie**, sans conservateur | Agit sur place | Une erreur peut tuer. La vincristine, un anticancéreux réservé à la veine, y est mortelle [[17]](#source-rcp-vincristine) |
+
+En cas de choc, les muscles et la peau sont mal irrigués : l'absorption devient lente et
+imprévisible. On préfère la veine. L'exception est l'adrénaline dans
+l'[anaphylaxie](../anaphylaxie/) : injectée dans la cuisse, aussitôt, sans attendre une voie
+veineuse.
+
+<Explorer
+  title="Pourquoi la voie change la forme"
+  items={[
+    {
+      label: "Une particule dans un vaisseau",
+      scene: "particle-stop",
+      states: ["Solution limpide", "Particule ou précipité"],
+      text: "Un petit vaisseau, vu en long.",
+      off: "Solution limpide : le principe actif dissous suit le sang.",
+      on: "Particule ou précipité : un corps solide plus large que le vaisseau s'arrête et le bouche. Les capillaires du poumon ne mesurent que 6 à 8 µm.",
+    },
+  ]}
+/>
+
+## Les particules
+
+Le sang des veines va d'abord au **poumon**. Ses plus fins vaisseaux, les capillaires, mesurent
+6 à 8 µm de diamètre. Une particule de 10 µm ou plus peut y rester [[3]](#source-particules-2024). Or
+l'œil nu ne voit presque rien au-dessous de 50 µm, et ne repère presque à coup sûr qu'à partir
+de 200 µm [[3]](#source-particules-2024). **Limpide à l'œil ne veut donc pas dire sans particule.**
+
+D'où viennent-elles ? D'éclats de **verre** à l'ouverture d'une ampoule, de fragments de
+bouchon percé, d'un médicament mal dissous, d'un précipité [[3]](#source-particules-2024) [[4]](#source-lyophilisation-2025). Le risque des quelques particules d'une injection courante est mal
+connu, faute de données chez l'humain ; les accidents graves décrits concernent de grandes
+quantités, comme des cristaux dans une poche de nutrition [[3]](#source-particules-2024).
+
+<Explorer
+  variant="scale"
+  title="À quelle taille voit-on une particule ?"
+  task="Montez l'échelle, et comparez avec un capillaire du poumon : 6 à 8 µm."
+  items={[
+    { tick: "10 µm", label: "Invisible", text: "Elle peut pourtant rester dans les capillaires du poumon." },
+    { tick: "50 µm", label: "Presque jamais vue", text: "Probabilité de la voir proche de zéro, même dans de bonnes conditions." },
+    { tick: "100 µm", label: "Vue quatre fois sur dix", text: "Le contrôle à l'œil en laisse passer plus de la moitié." },
+    { tick: "200 µm", label: "Presque toujours vue", text: "Environ 95 % de détection, dans de bonnes conditions d'éclairage." },
+  ]}
+/>
+
+Pour une ampoule en verre : on désinfecte le col, on casse avec une compresse, on prélève sans
+racler le bord. On suit le protocole du service pour l'aiguille à filtre.
+
+**Avant toute injection, on regarde** : couleur, limpidité, particules, date, intégrité du
+flacon. Un produit inhabituel n'est pas injecté : on le garde, et on appelle la pharmacie.
+
+## Après l'ouverture : le temps compte
+
+Un flacon ouvert peut être contaminé. Sauf indication du RCP, un injectable s'utilise
+**aussitôt** et ne sert qu'**une fois**. Les **émulsions** demandent plus de soin encore : le
+propofol n'a pas de conservateur contre les microbes. Le flacon s'utilise dès l'ouverture, et
+la seringue, avec la tubulure, se change au plus tard au bout de **12 heures**. On ne le passe pas
+non plus à travers un filtre antimicrobien [[8]](#source-rcp-propofol) : tout repose sur la propreté du geste.
+
+Un **conservateur** permet les flacons à doses multiples, mais n'est pas toujours permis : il
+n'a pas sa place dans le liquide autour de la moelle. L'**alcool benzylique**, lui, s'accumule chez
+le tout-petit. L'amiodarone injectable en contient : son RCP demande de la prudence chez le
+nouveau-né **et** chez l'enfant de moins de 3 ans [[11]](#source-rcp-amiodarone-iv).
+
+**Combien de préparations faites dans les services sont contaminées ?** De moins de 1 % à plus de
+50 % selon les études, le plus souvent quelques-unes sur cent [[5]](#source-sterile-services-2021). Les écarts
+les plus courants [[5]](#source-sterile-services-2021) :
+
+- une **hygiène des mains** insuffisante ;
+- des flacons, des ampoules ou un **plan de travail** mal désinfectés ;
+- un bouchon non désinfecté avant une **deuxième** perforation.
+
+<Verif
+  question="Une seringue de propofol a été préparée à 8 heures. La perfusion continue. Quand change-t-on, au plus tard, la seringue et la tubulure ?"
+  options={["À 14 heures", "À 20 heures", "Le lendemain à 8 heures"]}
+  correct={1}
+  explication="Douze heures au plus. Le propofol est une émulsion sans conservateur, où les microbes peuvent se multiplier."
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
+
+- Médecine : choisissez la voie selon trois questions. Le patient peut-il avaler ? Alors, le plus
+  souvent, pas d'injection. Faut-il un effet immédiat, ou le patient est-il en état de choc ? La
+  veine. Prend-il un anticoagulant ? Évitez le muscle.
+- Écrivez la **voie** en toutes lettres, la **durée** d'injection, et le **solvant** quand il
+  compte. « Ceftriaxone 1 g » seul rend possible l'erreur qu'Inès allait faire.
+- Pharmacie : la qualité d'un injectable se lit à travers cinq mots : **stérilité, apyrogénicité,
+  limpidité, isotonie, pH**. S'y ajoutent la teneur en principe actif, la stabilité et le
+  récipient. Une suspension ne peut pas être limpide : on contrôle qu'elle se remet en suspension
+  et que ses grains sont assez fins pour passer l'aiguille.
+- Pharmacie : la filtration stérilisante (0,22 µm) convient à une solution, **pas à une
+  suspension** : le filtre retiendrait le principe actif.
+- Pharmacie : une protéine lyophilisée contient [[4]](#source-lyophilisation-2025) un **protecteur**, un sucre
+  qui la maintient en forme pendant le séchage ; un **tampon**, qui fixe le pH ; un **agent de
+  charge** comme le mannitol, qui donne du corps au gâteau ; un **tensioactif**, qui la protège au
+  contact de l'air et du verre.
+
+<Explorer
+  title="Trois situations"
+  items={[
+    { label: "Seule la boîte IM est disponible", text: "Pour une injection IV, on n'utilise pas la lidocaïne fournie. On demande la présentation IV à la pharmacie plutôt que d'improviser un autre solvant." },
+    { label: "Amiodarone dans du chlorure de sodium", text: "À refaire : le RCP demande exclusivement du glucose à 5 %." },
+    { label: "Trouble dans la tubulure", text: "Deux médicaments se sont rencontrés. On arrête, on ne pousse pas le contenu vers le patient, on change la tubulure, on surveille sa respiration et on prévient." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers">
+
+- Lisez la voie sur la **boîte**, puis sur le **flacon**, puis sur le **solvant**
+  [[6]](#source-rcp-ceftriaxone-im).
+- Désinfectez-vous les mains **et** le bouchon du flacon, laissez sécher, puis percez. Avant de
+  percer une deuxième fois, désinfectez de nouveau [[5]](#source-sterile-services-2021).
+- Regardez le liquide devant un fond clair, puis devant un fond sombre.
+- Étiquetez chaque seringue dès qu'elle est remplie : le propofol et une suspension se
+  ressemblent.
+- Patient essoufflé, qui frissonne ou se sent mourir pendant une injection : **arrêtez**, appelez
+  aussitôt, et gardez la voie veineuse s'il y en a une.
+
+<Explorer
+  title="Trois situations"
+  items={[
+    { label: "Protéine à reconstituer", text: "Faites couler le solvant le long du verre, tournez doucement, attendez. Ne secouez pas." },
+    { label: "Suspension préparée trop tôt", text: "Les grains sont tombés dans la seringue. Remettez en suspension juste avant d'injecter." },
+    { label: "Reste d'un flacon à usage unique", text: "Jetez-le, même si l'on pense s'en servir dans l'heure pour un autre patient." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique">
+
+- La **benzathine benzylpénicilline**, donnée contre la syphilis pendant la grossesse, est une
+  suspension : dans le muscle seulement, en aspirant avant d'injecter [[7]](#source-rcp-benzathine).
+  Une allergie à la **pénicilline**, à l'**arachide** ou au **soja** la contre-indique : posez la
+  question avant [[7]](#source-rcp-benzathine).
+- **Nouveau-né** : pas de ceftriaxone s'il est prématuré, s'il a une jaunisse, ou s'il reçoit ou
+  risque de recevoir du calcium dans la veine [[6]](#source-rcp-ceftriaxone-im). Attention aussi aux flacons
+  contenant de l'alcool benzylique [[11]](#source-rcp-amiodarone-iv).
+- Une injection dans le muscle se discute si la patiente reçoit un anticoagulant : appelez le
+  prescripteur avant de piquer.
+
+<Explorer
+  title="Deux situations"
+  items={[
+    { label: "Angoisse brutale pendant l'injection de benzathine", text: "Confusion, impression de mourir : arrêtez l'injection, appelez à l'aide. Tension normale, ni urticaire ni gêne à respirer : plutôt un syndrome de Hoigné. Tension qui chute, peau ou respiration atteintes, ou doute : traitez comme une anaphylaxie." },
+    { label: "Flacon qui ressemble à un autre", text: "Deux ampoules transparentes côte à côte sur le plateau d'accouchement : lisez l'étiquette à voix haute avant de prélever." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie">
+
+- La **cartouche** d'anesthésique est une solution injectable : limpide, à usage unique, pour
+  **un seul patient**. On jette ce qui reste
+  ([anesthésie dentaire](../anesthesie-dentaire/)).
+- Aspirez avant d'injecter : l'anesthésique local dans un vaisseau atteint le cerveau et le
+  cœur. C'est le même danger qu'avec la lidocaïne de la boîte d'Inès.
+- Une cartouche trouble, fendue ou où flotte une particule n'est pas utilisée.
+
+<Explorer
+  title="Deux situations"
+  items={[
+    { label: "Sang dans la cartouche à l'aspiration", text: "L'aiguille est dans un vaisseau. N'injectez pas : déplacez-la et aspirez de nouveau. Si le sang empêche de juger, changez de cartouche." },
+    { label: "Patient sous anticoagulant, antibiotique IM", text: "Pas d'injection dans le muscle sans avis : hématome possible. Un patient qui peut avaler reçoit le plus souvent son antibiotique par la bouche." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie, ergothérapie, orthophonie, podologie">
+
+- **Après une injection dans le muscle**, ne massez pas le site de votre propre initiative : la
+  notice de certains produits le demande, celle d'autres non. En cas de doute, l'infirmier ou le
+  pharmacien répond.
+- Une zone rouge, chaude, dure, qui grossit après une injection : le patient contacte son
+  prescripteur **le jour même**. Avec de la fièvre ou une douleur très forte : **15 ou 112**.
+- **Ergothérapie** : stylo, seringue, bouchon à percer demandent force, vue et précision.
+  Observez, proposez une aide, prévenez l'infirmier ou le pharmacien.
+- **Orthophonie** : si un patient n'avale plus ses comprimés, l'injection n'est pas la seule issue.
+  Vos conclusions sur la déglutition aident à choisir une [forme orale](../formes-orales/) adaptée.
+- **Podologie** : la cartouche d'anesthésique suit les mêmes règles qu'en odontologie. Ce que vous
+  pouvez prescrire et utiliser est décrit dans la leçon sur les
+  [anesthésiques locaux](../anesthesiques-locaux/).
+
+<Explorer
+  title="Deux situations"
+  items={[
+    { label: "Perfusion en place pendant la séance", text: "Bras gonflé, douleur, liquide sous la peau : arrêtez la mobilisation et prévenez l'infirmier tout de suite." },
+    { label: "Fesse douloureuse trois jours après une injection", text: "Pas de massage. Si la peau est rouge et chaude, le patient appelle son médecin le jour même." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- Un injectable est **stérile, apyrogène, sans particule visible** pour une solution, et proche
+  du plasma par sa pression osmotique et son pH.
+- **Solution** limpide (dans l'eau ou dans l'huile), **suspension** à agiter, **émulsion** laiteuse,
+  **poudre** ou **lyophilisat** à reconstituer.
+- La couleur ne dit pas la voie : **c'est l'étiquette qui tranche**. Une suspension pour le
+  muscle, ou une solution huileuse, ne va jamais dans un vaisseau.
+- Le **solvant** fait partie du médicament. Une ceftriaxone reconstituée avec la lidocaïne va dans
+  le muscle, jamais dans la veine.
+- Ceftriaxone et **calcium** : jamais ensemble, à tout âge. **Nouveau-né** : contre-indiquée s'il est
+  prématuré, s'il a une jaunisse, ou s'il reçoit ou risque de recevoir du calcium dans la veine.
+- Amiodarone : glucose à 5 % seulement, veine centrale (sauf arrêt cardiaque sans voie centrale).
+- Malaise pendant une injection : **arrêter, appeler**, et penser d'abord à l'anaphylaxie.
+- Limpide à l'œil ne veut pas dire sans particule : on ne voit presque rien au-dessous de 50 µm.
+- Usage immédiat, usage unique. Propofol : seringue et tubulure changées au plus tard à
+  12 heures.
+
+**Et Inès ?** Elle repose la boîte. Le solvant contenait de la lidocaïne : injectée dans la
+veine, elle aurait exposé le patient à un trouble du rythme ou à des convulsions. La pharmacie envoie la
+présentation IV. Inès retient l'ordre de lecture : la boîte, le flacon, **le solvant**. Son
+encadrante déclare la situation comme un presque-accident
+([erreur médicamenteuse](../erreur-medicamenteuse-vigilances/)) : la boîte IM n'avait rien à
+faire dans cette armoire.

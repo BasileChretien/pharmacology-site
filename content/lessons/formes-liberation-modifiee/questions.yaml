@@ -1,0 +1,174 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: coque-conduite
+    type: qru
+    tracks: [all]
+    stem: "Une patiente fictive, bien soulagée, retrouve un comprimé d'oxycodone LP dans ses selles. Que lui dire ?"
+    options:
+      - { text: "De reprendre un comprimé tout de suite" }
+      - { text: "De le couper en deux dès demain" }
+      - { text: "De continuer comme prévu : la matrice est vide", correct: true }
+      - { text: "De prendre ses comprimés pendant le repas pour qu'ils se dissolvent mieux" }
+    explanation: "La matrice ne se dissout pas et sort vide. Reprendre une dose doublerait la quantité d'opioïde."
+    sources: [rcp-oxycodone]
+
+  - id: lp-elimination
+    type: qru
+    tracks: [all]
+    stem: "On remplace une forme immédiate par une forme LP du même médicament, à dose quotidienne égale. Une fois le plateau atteint, qu'est-ce qui change ?"
+    options:
+      - { text: "La clairance diminue" }
+      - { text: "Le pic est plus bas et plus tardif", correct: true }
+      - { text: "La dose totale absorbée double" }
+      - { text: "Le volume de distribution augmente" }
+    explanation: "La forme agit sur l'arrivée dans le sang. Clairance et volume dépendent du médicament et du patient, pas du comprimé."
+    sources: [ema-lib-modifiee-2014]
+
+  - id: calcul-lp
+    type: calcul
+    tracks: [all]
+    stem: "Médicament fictif : un patient prend 10 mg en forme immédiate toutes les 6 heures. On passe à une forme LP de 12 heures, à dose quotidienne égale. Quelle dose par prise, en mg ?"
+    answer: "20"
+    explanation: "24 h ÷ 6 h = 4 prises de 10 mg = 40 mg par jour ; 40 mg ÷ 2 prises = 20 mg par prise."
+    sources: [rcp-oxycodone]
+
+  - id: ecraser-formes
+    type: qrm
+    tracks: [all]
+    stem: "Un résident fictif ne peut plus avaler de comprimés. Quelles affirmations sont exactes ?"
+    options:
+      - { text: "Un comprimé LP ne s'écrase pas", correct: true }
+      - { text: "Certaines gélules LP peuvent s'ouvrir, si le RCP le permet", correct: true }
+      - { text: "Des microgranules LP peuvent être écrasés s'ils sont mélangés à du yaourt" }
+      - { text: "On demande au pharmacien une autre forme", correct: true }
+    explanation: "Ouvrir une gélule laisse les microgranules intacts ; les écraser détruit leur film, dans l'eau comme dans le yaourt."
+    sources: [broyage-rothschild-2023, rcp-skenan]
+
+  - id: surdose-lp
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Après une surdose de morphine LP, un patient fictif se réveille grâce à la naloxone. Pourquoi ne pas le laisser partir ?"
+    options:
+      - { text: "La naloxone est un opioïde qui s'accumule" }
+      - { text: "Le médicament continue à passer dans le sang, plus longtemps que n'agit la naloxone", correct: true }
+      - { text: "La naloxone détruit la morphine et abîme le foie" }
+      - { text: "Le réveil prouve qu'il n'avait pas pris de morphine" }
+    explanation: "La naloxone agit peu de temps. Or la forme LP augmente encore la quantité de morphine pendant 12 heures après la prise : la respiration peut ralentir de nouveau."
+    sources: [rcp-skenan]
+
+  - id: mecanisme-pompe
+    type: qru
+    tracks: [pharmacie, medecine]
+    stem: "Un comprimé libère presque la même quantité chaque heure, quel que soit le pH, et sa coque percée sort intacte. De quel système s'agit-il ?"
+    options:
+      - { text: "Une pompe osmotique", correct: true }
+      - { text: "Une matrice hydrophile" }
+      - { text: "Un film gastro-résistant" }
+      - { text: "Un comprimé orodispersible" }
+    explanation: "La coque ne laisse entrer que l'eau. C'est la pression qui pousse le principe actif par le trou : le pH du dehors compte peu."
+    sources: [osmotique-2012]
+
+  - id: gastro-repas
+    type: qru
+    tracks: [pharmacie, medecine]
+    stem: "Pourquoi teste-t-on aussi une forme gastro-résistante à un pH de 3 à 5 ?"
+    options:
+      - { text: "C'est le pH de l'intestin grêle" }
+      - { text: "C'est le pH auquel le film doit se dissoudre" }
+      - { text: "C'est le pH de l'estomac après un repas", correct: true }
+      - { text: "C'est le pH de l'estomac à jeun" }
+    explanation: "Un repas tamponne l'acide. Le film doit tenir aussi dans ces conditions."
+    sources: [ema-lib-modifiee-2014]
+
+  - id: aspirine-gr-q
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif a déjà eu un ulcère qui a saigné. Il pense pouvoir prendre sans avis une aspirine gastro-résistante. Que répondre ?"
+    options:
+      - { text: "Oui, le film protège entièrement l'estomac" }
+      - { text: "Oui, si le comprimé est pris au milieu du repas" }
+      - { text: "Oui, si le comprimé est écrasé pour agir plus vite" }
+      - { text: "Non : le risque de saignement persiste, il faut un avis médical", correct: true }
+    explanation: "L'aspirine agit aussi une fois dans le sang : le film ne change rien à cet effet, et le RCP garde les mêmes mises en garde."
+    sources: [rcp-aspirine75]
+
+  - id: depot-effet
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif a reçu sa première injection de décanoate d'halopéridol il y a une semaine. L'effet paraît insuffisant. Quelle explication est la plus probable ?"
+    options:
+      - { text: "Le plateau n'est atteint qu'après 2 à 4 mois", correct: true }
+      - { text: "L'injection aurait dû être faite dans une veine" }
+      - { text: "Le foie détruit tout le médicament avant le sang" }
+      - { text: "Le médicament a déjà quitté le muscle" }
+    explanation: "La demi-vie apparente est d'environ 3 semaines : les injections s'ajoutent peu à peu."
+    sources: [rcp-haldol-decanoas]
+
+  - id: depot-olanzapine
+    type: qru
+    tracks: [medecine, infirmier, pharmacie]
+    stem: "Une heure après une injection de pamoate d'olanzapine, un patient fictif devient très somnolent et confus. À quoi penser d'abord ?"
+    options:
+      - { text: "À une phlébite du bras" }
+      - { text: "Au passage d'une partie du produit dans le sang", correct: true }
+      - { text: "À une libération trop lente du dépôt" }
+      - { text: "À un manque de médicament" }
+    explanation: "Au contact du sang, le sel se dissout vite et donne des signes de surdosage. C'est la raison des 3 heures de surveillance."
+    sources: [nap-retard-2021]
+
+  - id: liposome-confusion
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "L'amphotéricine B liposomale prescrite manque. Il reste la forme classique dans l'armoire. Que faire ?"
+    options:
+      - { text: "L'utiliser à la même dose, puisque le principe actif est le même" }
+      - { text: "L'utiliser à dose double, car elle est moins efficace" }
+      - { text: "Appeler le prescripteur et la pharmacie : les deux ne s'échangent pas dose pour dose", correct: true }
+      - { text: "L'utiliser à la même dose, mais en perfusion plus lente" }
+    explanation: "Le liposome change la répartition dans le corps, donc la dose et la toxicité, pour le rein surtout."
+    sources: [rcp-amphotericine-b, liposomes-2017]
+
+  - id: cas-integre-lp
+    type: qrm
+    tracks: [all]
+    stem: "Mme Roy (fictive), 80 ans, avale mal depuis un accident vasculaire cérébral. Son aide écrase tous ses comprimés, dont une nifédipine LP. Elle a des vertiges une heure après la prise. Quelles affirmations sont exactes ?"
+    options:
+      - { text: "La dose de la journée a pu arriver d'un coup et faire chuter la tension", correct: true }
+      - { text: "Le prescripteur doit être prévenu le jour même", correct: true }
+      - { text: "Couper le comprimé en deux moitiés réglerait le problème" }
+      - { text: "La liste complète est à revoir avec le pharmacien", correct: true }
+    explanation: "On l'allonge et on mesure sa tension tout de suite. Le comprimé ne doit être ni coupé, ni croqué, ni écrasé. D'autres médicaments de la liste peuvent poser le même problème."
+    sources: [rcp-nifedipine-lp30, rcp-skenan]
+
+  - id: depot-arret-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un dépôt injectable fictif a une demi-vie apparente de 3 semaines. La concentration est de 8 µg/L au moment où l'on décide d'arrêter. Quelle sera-t-elle au bout de 9 semaines, en µg/L ?"
+    answer: "1"
+    explanation: "9 semaines = 3 demi-vies : 8, puis 4, puis 2, puis 1 µg/L. Un effet indésirable peut donc durer des semaines après l'arrêt."
+    sources: [nap-retard-2021]
+
+  - id: flip-flop-q
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Par la bouche, un médicament fictif a une demi-vie d'un jour. En dépôt dans le muscle, la courbe met trois semaines à baisser de moitié. Pourquoi ?"
+    options:
+      - { text: "Le foie élimine moins bien un médicament injecté" }
+      - { text: "La sortie du dépôt est plus lente que l'élimination : c'est elle que l'on voit", correct: true }
+      - { text: "Le médicament injecté se répand dans un volume bien plus grand" }
+      - { text: "Le rein réabsorbe le médicament sorti du muscle" }
+    explanation: "C'est la cinétique flip-flop : la pente reflète l'absorption. La clairance du médicament n'a pas changé."
+    sources: [nap-retard-2021]
+
+  - id: profil-gastro
+    type: qru
+    tracks: [pharmacie]
+    stem: "Un comprimé gastro-résistant fictif est placé en milieu acide. Au bout de 2 heures, 18 % du principe actif est sorti. Que conclure ?"
+    options:
+      - { text: "Conforme : plus de 80 % est encore dans le comprimé" }
+      - { text: "Conforme, si le reste sort ensuite en milieu moins acide" }
+      - { text: "On ne peut rien dire avant la fin de l'essai" }
+      - { text: "Non conforme : moins de 10 % devait être sorti", correct: true }
+    explanation: "Le film doit tenir dans l'acide : moins de 10 % en 2 heures. Ici, il laisse passer trop de principe actif."
+    sources: [ema-lib-modifiee-2014]

@@ -1,0 +1,337 @@
+---
+// Pictograms of the lessons on dosage forms (oral, injectable, modified release, local and
+// transdermal), on sterile preparation and on parenteral nutrition, drawn inside the <svg> of
+// Scene.astro. They hold no text. A capsule or a small disc of its colour is the medicine.
+export const FORM_SCENES = [
+  'tablet-break',
+  'tablet-mix',
+  'capsule-open',
+  'fizz-glass',
+  'melt-tongue',
+  'under-tongue',
+  'score-halves',
+  'measure-spoon',
+  'rectal-melt',
+  'three-liquids',
+  'settle-shake',
+  'dry-cake',
+  'cell-swell',
+  'particle-stop',
+  'matrix-gel',
+  'coat-pores',
+  'osmotic-hole',
+  'enteric-gate',
+  'dose-dump',
+  'release-curve',
+  'depot-beads',
+  'fat-bubble',
+  'patch-layers',
+  'patch-heat',
+  'cream-seal',
+  'nose-aim',
+  'eye-pocket',
+  'duct-press',
+  'steam-kill',
+  'dry-oven',
+  'sieve-germs',
+  'clean-rings',
+  'pressure-steps',
+  'hood-flow',
+  'broth-test',
+  'gut-first',
+  'vein-size',
+  'three-rooms',
+  'salt-crystals',
+  'refeed-shift',
+  'line-filter',
+] as const;
+export type FormSceneName = (typeof FORM_SCENES)[number];
+
+import { arrow, box, ellipse, pill, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+type Point = [number, number];
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const cross = (x: number, y: number, k = 8): Shape => shape('pain-stop', `M${x - k} ${y - k}L${x + k} ${y + k}M${x + k} ${y - k}L${x - k} ${y + k}`);
+const tick = (x: number, y: number): Shape => shape('crs-curve', `M${x - 9} ${y}l7 8l13 -16`);
+const dots = (list: Point[], c = 'drug', radius = 5): Shape[] => list.map(([x, y]) => shape(c, disc(x, y, radius)));
+/** A grid of points, one row slightly shifted from the next. */
+const grid = (x: number, y: number, cols: number, rows: number, dx: number, dy: number): Point[] =>
+  Array.from({ length: cols * rows }, (_, i): Point => [x + (i % cols) * dx + (Math.floor(i / cols) % 2) * (dx / 3), y + Math.floor(i / cols) * dy]);
+const AXES = shape('crs-axis', 'M22 10V130H230');
+/** A microbe: a small rod with two hairs. */
+const germ = (x: number, y: number): Shape[] => [shape('organ', box(x - 11, y - 6, 22, 12, 6)), shape('crs-dash', `M${x + 11} ${y}q6 -6 10 0`)];
+const germs = (list: Point[]): Shape[] => list.flatMap(([x, y]) => germ(x, y));
+
+// ---------------------------------------------------------------- Containers
+const glass = (x: number, w: number, level: number, c = 'birth-liquid'): Shape[] => [
+  shape(c, `M${x + 4} ${level}H${x + w - 4}V126H${x + 4}Z`),
+  shape('ad-paper-line', `M${x} 24V130H${x + w}V24`),
+];
+const vial = (x: number, level: number, c = 'birth-liquid'): Shape[] => [
+  shape('lumen', box(x, 40, 48, 92, 8)),
+  shape(c, box(x + 4, level, 40, 128 - level, 5)),
+  shape('ad-metal', box(x + 9, 22, 30, 18, 3)),
+];
+const bag = (x: number, y: number, w: number, h: number, c: string): Shape[] => [shape('ad-glass', box(x, y, w, h, 9)), shape(c, box(x + 5, y + 14, w - 10, h - 19, 6))];
+
+// ---------------------------------------------------------------- Tissue in section
+const SKIN = [shape('pain-skin', 'M-2 74H242V104H-2z'), shape('stroma', 'M-2 104H242V152H-2z'), shape('birth-blood', 'M-2 126H242V138H-2z')];
+const EYE = [
+  shape('ad-paper', 'M30 78Q92 22 172 78Q96 128 30 78Z'),
+  shape('birth-antibody', disc(102, 74, 22)),
+  shape('cell-nucleus', disc(102, 74, 10)),
+];
+const DUCT = shape('birth-tissue', 'M170 66Q196 66 196 92V140H184V96Q184 82 170 82Z');
+const TANK = shape('lumen', box(48, 20, 144, 112, 14));
+
+const PICTURES: Record<FormSceneName, Picture> = {
+  'tablet-break': {
+    base: [shape('birth-liquid', 'M-2 56H242V152H-2z')],
+    off: [shape('ad-paper', box(76, 62, 88, 42, 12)), ...dots(grid(92, 74, 5, 2, 13, 18), 'drug', 4)],
+    on: [
+      ...([[40, 84], [76, 108], [118, 82], [152, 116], [196, 90]] as Point[]).flatMap(([x, y]) => [shape('ad-paper', box(x - 13, y - 10, 26, 20, 6)), ...dots([[x - 3, y]], 'drug', 4)]),
+      ...dots([[62, 72], [98, 66], [138, 96], [174, 72], [98, 128], [214, 118], [22, 116], [178, 136], [130, 134]], 'drug', 4),
+    ],
+  },
+  'tablet-mix': {
+    base: [shape('ad-paper', disc(120, 76, 62))],
+    off: dots([[120, 76], [92, 58], [146, 98]], 'drug', 6),
+    on: [
+      ...dots([[120, 76], [92, 58], [146, 98]], 'drug', 6),
+      ...dots([[118, 40], [84, 86], [150, 62], [112, 112], [160, 82]], 'birth-egg', 8),
+      ...dots([[98, 34], [136, 48], [76, 68], [106, 92], [132, 122], [168, 100]], 'target', 5),
+    ],
+  },
+  'capsule-open': {
+    base: [],
+    off: [shape('drug', 'M62 52H120V100H62A24 24 0 0 1 62 52Z'), shape('birth-egg', 'M120 52H178A24 24 0 0 1 178 100H120Z')],
+    on: [
+      shape('drug', 'M34 52H84V100H34A24 24 0 0 1 34 52Z'),
+      shape('birth-egg', 'M156 52H206A24 24 0 0 1 206 100H156Z'),
+      ...dots([[96, 66], [112, 84], [128, 62], [142, 86], [120, 104], [104, 122], [138, 118]], 'drug', 5),
+    ],
+  },
+  'fizz-glass': {
+    base: glass(72, 96, 48),
+    off: [shape('ad-paper', box(92, 106, 56, 18, 6))],
+    on: [...dots([[92, 60], [120, 72], [146, 58], [100, 92], [136, 98], [118, 116], [152, 84]], 'ad-glass', 7), ...dots([[108, 60], [132, 84], [90, 78], [150, 112], [104, 110], [126, 54]], 'drug', 4)],
+  },
+  'melt-tongue': {
+    base: [shape('birth-tissue', 'M18 74Q120 40 222 74L214 118Q120 142 26 118Z')],
+    off: [shape('ad-paper', box(92, 44, 56, 18, 7))],
+    on: [shape('birth-liquid', ellipse(120, 60, 74, 11)), ...dots([[70, 62], [94, 56], [118, 64], [142, 56], [168, 62]], 'drug', 5)],
+  },
+  'under-tongue': {
+    base: [shape('birth-tissue', 'M30 20Q120 0 210 20L196 62Q120 82 44 62Z'), shape('pain-skin', 'M-2 96H242V152H-2z'), shape('birth-blood', 'M-2 114H242V132H-2z')],
+    off: pill(107, 80),
+    on: [...pill(107, 80), arrow(120, 96, 120, 112), ...dots([[134, 123], [162, 123], [190, 123]]), arrow(200, 123, 232, 123)],
+  },
+  'score-halves': {
+    base: [],
+    off: [shape('ad-paper', box(50, 46, 140, 56, 26)), shape('ad-paper-line', 'M120 48V100')],
+    on: [shape('ad-paper', 'M56 46H116L108 66L118 82L110 102H56A28 28 0 0 1 56 46Z'), shape('ad-paper', 'M148 46H184A28 28 0 0 1 184 102H142L150 82L140 66Z'), ...dots([[126, 116], [136, 124], [118, 128], [130, 96]], 'ad-paper', 4)],
+  },
+  'measure-spoon': {
+    base: [],
+    off: [shape('ad-metal', ellipse(78, 78, 40, 24)), shape('ad-metal', box(116, 72, 100, 11, 5)), shape('inf-cream', ellipse(78, 74, 29, 13)), cross(196, 112)],
+    on: [
+      shape('lumen', box(56, 60, 118, 32, 5)), shape('inf-cream', box(60, 64, 62, 24, 3)), shape('ad-metal', box(122, 62, 7, 28)), shape('ad-metal', box(129, 72, 80, 8)),
+      shape('ad-metal', box(206, 56, 8, 40, 3)), shape('ad-metal', box(34, 70, 22, 12, 4)), shape('ad-paper-line', 'M74 60v10M90 60v10M106 60v10M122 60v10M138 60v10M154 60v10'), tick(120, 124),
+    ],
+  },
+  'rectal-melt': {
+    base: [shape('birth-tissue', 'M70 -2H170V96Q170 124 128 130V152H112V130Q70 124 70 96Z'), shape('lumen', 'M90 -2H150V92Q150 110 120 114Q90 110 90 92Z')],
+    off: [shape('birth-egg', 'M106 56Q120 26 134 56V92Q120 100 106 92Z')],
+    on: [shape('birth-egg', 'M92 66Q120 54 148 66V92Q148 106 120 111Q92 106 92 92Z'), ...dots([[102, 80], [120, 72], [138, 82], [112, 96], [130, 98]]), arrow(146, 76, 184, 60), arrow(94, 76, 56, 60)],
+  },
+  'three-liquids': {
+    base: [],
+    off: [...vial(96, 60), ...dots(grid(106, 72, 3, 4, 11, 14), 'drug', 2)],
+    on: [
+      ...vial(24, 60), ...dots(grid(34, 74, 2, 3, 16, 19), 'ad-paper', 5), ...dots([[44, 82], [60, 104]], 'drug', 4),
+      ...vial(168, 60, 'inf-cream'), ...dots(grid(180, 74, 2, 3, 17, 19), 'birth-egg', 7),
+    ],
+  },
+  'settle-shake': {
+    base: vial(96, 58),
+    off: dots([[106, 122], [116, 122], [126, 122], [134, 122], [111, 114], [121, 114], [130, 114]], 'drug', 4),
+    on: [...dots(grid(107, 68, 3, 4, 10, 15), 'drug', 4), arrow(80, 100, 80, 50), arrow(160, 50, 160, 100)],
+  },
+  'dry-cake': {
+    base: [shape('lumen', box(84, 40, 72, 92, 9)), shape('ad-metal', box(98, 22, 44, 18, 3))],
+    off: [shape('ad-paper', box(90, 100, 60, 27, 5))],
+    on: [shape('birth-liquid', box(88, 66, 64, 62, 6)), ...dots(grid(100, 78, 4, 3, 13, 18), 'drug', 3), arrow(26, 40, 78, 76)],
+  },
+  'cell-swell': {
+    base: [shape('birth-liquid', 'M-2 -2H242V152H-2z')],
+    off: [shape('red-cell', disc(120, 76, 30)), shape('red-cell-core', disc(120, 76, 14)), ...dots(grid(24, 24, 3, 5, 24, 26), 'target', 4), ...dots(grid(164, 24, 3, 5, 24, 26), 'target', 4)],
+    on: [
+      shape('red-cell', disc(120, 76, 54)), shape('red-cell-core', disc(120, 76, 14)),
+      arrow(24, 76, 62, 76), arrow(216, 76, 178, 76), ...dots([[30, 24], [208, 128]], 'target', 4),
+    ],
+  },
+  'particle-stop': {
+    base: [shape('plasma', 'M-2 44H242V108H-2z'), shape('vessel-wall', 'M-2 44H242M-2 108H242')],
+    off: [...dots([[30, 66], [60, 88], [92, 62], [124, 90], [156, 66], [188, 86], [218, 64]])],
+    on: [...dots([[24, 66], [44, 90]]), shape('ad-metal', 'M116 48L146 52L158 80L142 104L112 100L104 72Z'), cross(196, 76)],
+  },
+  'matrix-gel': {
+    base: [],
+    off: [shape('ad-paper', box(70, 44, 100, 64, 18)), ...dots(grid(88, 60, 5, 3, 15, 16), 'drug', 4)],
+    on: [shape('birth-liquid', box(40, 20, 160, 112, 34)), shape('ad-paper', box(88, 56, 64, 40, 12)), ...dots(grid(100, 68, 3, 2, 16, 16), 'drug', 4), ...dots([[66, 52], [62, 94], [118, 34], [172, 60], [170, 102], [116, 116]], 'drug', 4), arrow(196, 76, 230, 76), arrow(44, 76, 10, 76)],
+  },
+  'coat-pores': {
+    base: [shape('drug', disc(120, 76, 40))],
+    off: [shape('crs-axis', disc(120, 76, 48))],
+    on: [
+      shape('crs-dash', disc(120, 76, 48)), arrow(172, 76, 206, 76), arrow(68, 76, 34, 76), arrow(120, 26, 120, 6),
+      ...dots([[214, 66], [220, 90], [26, 66], [20, 90], [146, 14], [96, 14], [150, 138], [90, 138]], 'drug', 4),
+    ],
+  },
+  'osmotic-hole': {
+    base: [shape('ad-metal', box(60, 26, 120, 100, 30)), shape('drug', 'M70 76V56Q70 36 90 36H150Q170 36 170 56V76Z')],
+    off: [shape('birth-liquid', 'M70 80H170V96Q170 116 150 116H90Q70 116 70 96Z')],
+    on: [
+      shape('birth-liquid', 'M70 58H170V96Q170 116 150 116H90Q70 116 70 96Z'), shape('lumen', box(112, 22, 16, 16)),
+      ...dots([[120, 16], [110, 6], [130, 6]], 'drug', 4), arrow(24, 88, 58, 88), arrow(216, 88, 182, 88),
+    ],
+  },
+  'enteric-gate': {
+    base: [shape('birth-tissue', 'M16 20Q70 -4 100 36Q112 60 96 88Q74 120 40 106Q8 90 16 20Z'), shape('pain-skin', 'M96 74Q138 70 150 98Q160 124 236 116V88Q190 94 180 80Q166 52 104 48Z')],
+    off: [...pill(42, 52), shape('crs-axis', box(36, 46, 38, 26, 12))],
+    on: [shape('crs-dash', box(156, 86, 38, 26, 12)), ...dots([[170, 98], [184, 104], [200, 98], [214, 106], [226, 100]]), arrow(82, 64, 132, 78)],
+  },
+  'dose-dump': {
+    base: [AXES, shape('crs-dash', 'M22 40H230')],
+    off: [shape('crs-curve', 'M22 130Q50 74 90 70Q150 68 230 78')],
+    on: [shape('crs-curve', 'M22 130Q38 16 56 16Q84 18 110 78Q150 122 230 128'), shape('pain-star', 'M66 6L78 -1M74 18H88M44 4L34 -2')],
+  },
+  'release-curve': {
+    base: [AXES],
+    off: [shape('crs-curve', 'M22 130Q34 26 50 26Q70 28 90 118Q92 122 94 118Q104 26 118 26Q138 28 158 118Q160 122 162 118Q172 26 186 26Q206 28 228 118')],
+    on: [shape('crs-curve', 'M22 130Q50 70 90 66Q150 64 228 80')],
+  },
+  'depot-beads': {
+    base: [shape('hrt-muscle', 'M-2 60H242V152H-2z'), shape('pain-skin', 'M-2 34H242V60H-2z')],
+    off: dots(grid(96, 84, 4, 3, 17, 17), 'birth-egg', 8),
+    on: [...dots(grid(96, 84, 4, 3, 17, 17), 'birth-egg', 5), ...dots([[84, 78], [168, 82], [80, 108], [172, 112], [120, 132], [62, 94], [192, 98], [44, 112], [210, 122], [146, 136]], 'drug', 4)],
+  },
+  'fat-bubble': {
+    base: [],
+    off: dots([[60, 40], [90, 80], [120, 50], [150, 100], [180, 60], [110, 116], [66, 108], [196, 104]], 'drug', 6),
+    on: [shape('birth-egg', disc(120, 76, 58)), shape('ad-paper', disc(120, 76, 48)), shape('birth-egg', disc(120, 76, 40)), shape('birth-liquid', disc(120, 76, 33)), ...dots([[106, 62], [132, 60], [120, 78], [104, 92], [134, 92]], 'drug', 6)],
+  },
+  'patch-layers': {
+    base: [...SKIN, shape('ad-metal', box(60, 44, 120, 8, 3)), shape('drug', box(60, 52, 120, 12)), shape('birth-egg', box(60, 64, 120, 9))],
+    off: [],
+    on: [...dots([[84, 86], [112, 92], [140, 84], [164, 94], [98, 112], [130, 114], [156, 110], [120, 132], [170, 132], [206, 132]], 'drug', 4), arrow(200, 88, 200, 120)],
+  },
+  'patch-heat': {
+    base: [...SKIN, shape('ad-metal', box(60, 50, 120, 8, 3)), shape('drug', box(60, 58, 120, 15))],
+    off: dots([[94, 88], [146, 92], [120, 132]], 'drug', 4),
+    on: [shape('pain-flame', 'M120 42Q96 28 112 10Q116 20 122 4Q144 22 132 32Q136 38 120 42Z'), ...dots([[76, 88], [94, 94], [112, 86], [130, 94], [148, 86], [166, 94], [86, 112], [118, 112], [150, 112], [60, 132], [90, 132], [120, 132], [150, 132], [180, 132], [210, 132]], 'drug', 4)],
+  },
+  'cream-seal': {
+    base: SKIN,
+    off: [shape('inf-cream', 'M50 74Q54 60 90 60H150Q186 60 190 74Z'), arrow(90, 54, 90, 26), arrow(120, 54, 120, 26), arrow(150, 54, 150, 26)],
+    on: [shape('birth-egg', 'M50 74Q54 54 90 54H150Q186 54 190 74Z'), arrow(90, 98, 90, 80), arrow(120, 98, 120, 80), arrow(150, 98, 150, 80), shape('crs-axis', 'M70 48H170')],
+  },
+  'nose-aim': {
+    base: [shape('pain-skin', 'M60 132Q30 116 58 70Q82 20 120 12Q158 20 182 70Q210 116 180 132Z'), shape('lumen', ellipse(88, 110, 19, 14)), shape('lumen', ellipse(152, 110, 19, 14)), shape('crs-axis', 'M120 60V126')],
+    off: [arrow(76, 146, 112, 104), cross(118, 40)],
+    on: [arrow(100, 146, 78, 100), tick(120, 40)],
+  },
+  'eye-pocket': {
+    base: EYE,
+    off: [shape('drug', 'M102 6Q114 24 102 32Q90 24 102 6Z'), shape('crs-dash', 'M102 34V50')],
+    on: [shape('birth-tissue', 'M46 90Q96 146 160 88Q152 128 104 136Q58 128 46 90Z'), shape('drug', 'M102 92Q116 112 102 120Q88 112 102 92Z'), arrow(102, 128, 102, 149)],
+  },
+  'duct-press': {
+    base: [...EYE, DUCT],
+    off: [...dots([[164, 74], [182, 78], [190, 94], [190, 110], [190, 126]]), arrow(212, 112, 212, 142)],
+    on: [...dots([[62, 78], [80, 94], [126, 94], [146, 80]]), shape('birth-egg', 'M240 34L190 62Q176 72 184 82Q194 88 206 78L242 62Z'), cross(190, 118)],
+  },
+  'steam-kill': {
+    base: [TANK, shape('ad-metal', box(192, 58, 12, 36, 4)), ...bag(92, 44, 56, 72, 'birth-liquid')],
+    off: germs([[112, 74], [128, 96]]),
+    on: [shape('crs-curve', 'M66 116Q58 100 66 84Q74 68 66 48M172 116Q164 100 172 84Q180 68 172 48'), shape('pain-flame', 'M100 150Q92 140 104 134Q108 140 114 132Q120 140 126 132Q132 140 138 134Q148 140 140 150Z'), cross(112, 74), cross(128, 96)],
+  },
+  'dry-oven': {
+    base: [TANK, shape('ad-glass', box(72, 58, 26, 56, 5)), shape('ad-glass', box(108, 58, 26, 56, 5)), shape('ad-glass', box(144, 58, 26, 56, 5))],
+    off: germs([[84, 96], [120, 82], [156, 100]]),
+    on: [shape('pain-flame', 'M64 50Q58 38 68 28Q72 36 78 26Q86 40 78 50Z'), shape('pain-flame', 'M112 50Q106 38 116 28Q120 36 126 26Q134 40 126 50Z'), shape('pain-flame', 'M160 50Q154 38 164 28Q168 36 174 26Q182 40 174 50Z'), cross(84, 96), cross(120, 82), cross(156, 100)],
+  },
+  'sieve-germs': {
+    base: [shape('birth-liquid', box(70, 4, 100, 142, 8)), shape('crs-dash', 'M62 78H178')],
+    off: [...germs([[96, 34], [136, 48]]), ...dots([[116, 24], [148, 24], [92, 58]], 'drug', 4)],
+    on: [...germs([[96, 66], [136, 66]]), ...dots([[90, 98], [118, 92], [148, 102], [104, 124], [136, 128]], 'drug', 4), arrow(196, 40, 196, 116)],
+  },
+  'clean-rings': {
+    base: [shape('stroma', box(6, 6, 228, 138, 12))],
+    off: [...dots(grid(24, 24, 9, 5, 23, 26), 'pain-crack', 3)],
+    on: [shape('birth-tissue', box(36, 22, 168, 106, 10)), shape('birth-liquid', box(66, 38, 108, 74, 8)), shape('ad-paper', box(94, 54, 52, 42, 6)), ...dots([[20, 30], [22, 74], [20, 120], [220, 30], [218, 76], [220, 122], [120, 136]], 'pain-crack', 3), ...dots([[50, 50], [190, 96]], 'pain-crack', 3), ...pill(107, 68)],
+  },
+  'pressure-steps': {
+    base: [shape('birth-liquid', box(8, 30, 70, 92)), shape('birth-tissue', box(86, 30, 68, 92)), shape('stroma', box(162, 30, 70, 92))],
+    off: [shape('crs-axis', 'M82 26V126M158 26V126')],
+    on: [shape('crs-axis', 'M82 26V60M82 94V126M158 26V126'), arrow(56, 76, 112, 76), tick(120, 12)],
+  },
+  'hood-flow': {
+    base: [shape('ad-metal', box(20, 6, 200, 20, 4)), shape('ad-metal', box(20, 124, 200, 10, 3)), shape('ad-glass', box(20, 26, 8, 98)), ...vial(150, 84).slice(0, 2)],
+    off: [shape('birth-egg', 'M242 30L160 36Q140 40 142 48Q146 56 164 52L242 58Z'), arrow(166, 30, 166, 34), cross(174, 66)],
+    on: [arrow(56, 30, 56, 112), arrow(92, 30, 92, 112), arrow(128, 30, 128, 112), arrow(174, 28, 174, 60), shape('birth-egg', 'M242 96L212 92Q200 90 200 98Q202 106 214 108L242 116Z')],
+  },
+  'broth-test': {
+    base: [],
+    off: [...vial(96, 60, 'pain-flame'), tick(182, 86)],
+    on: [...vial(96, 60, 'inf-cream'), ...germs([[112, 78], [126, 98], [110, 114]]), cross(184, 86)],
+  },
+  'gut-first': {
+    base: [shape('stroma', box(20, 8, 124, 136, 20)), shape('birth-tissue', 'M36 24Q92 4 116 36Q130 62 94 74Q74 80 80 88Q92 96 112 90Q136 88 136 116V140H112V118Q90 122 68 108Q46 90 62 68Q74 58 92 52Q74 34 40 42Z')],
+    off: [...bag(176, 14, 44, 60, 'inf-cream'), shape('birth-blood', box(156, 112, 90, 22)), arrow(198, 74, 198, 110), cross(92, 62, 14)],
+    on: [...dots([[62, 32], [94, 38], [96, 62], [76, 88], [104, 100], [124, 122]], 'inf-cream', 6), tick(190, 76)],
+  },
+  'vein-size': {
+    base: [],
+    off: [shape('birth-blood', 'M-2 66H242V84H-2z'), ...dots(grid(24, 72, 12, 1, 17, 0), 'target', 5), shape('pain-star', 'M60 54L54 40M120 52V36M180 54L186 40')],
+    on: [shape('birth-blood', 'M-2 26H242V126H-2z'), ...dots([[40, 50], [92, 92], [138, 56], [178, 100], [214, 66], [66, 110]], 'target', 5), arrow(60, 76, 180, 76)],
+  },
+  'three-rooms': {
+    base: [shape('ad-glass', box(34, 8, 172, 132, 14))],
+    off: [shape('pain-flame', box(42, 26, 48, 104, 6)), shape('inf-cream', box(96, 26, 48, 104, 6)), shape('birth-liquid', box(150, 26, 48, 104, 6))],
+    on: [shape('inf-cream', box(42, 26, 156, 104, 8)), ...dots(grid(64, 46, 5, 4, 26, 22), 'birth-egg', 4), arrow(16, 40, 16, 110)],
+  },
+  'salt-crystals': {
+    base: [...bag(72, 8, 96, 132, 'birth-liquid')],
+    off: [...dots([[96, 44], [130, 60], [102, 88], [138, 104]], 'target', 6), ...dots([[118, 40], [92, 66], [128, 82], [110, 116]], 'drug', 6)],
+    on: [...([[96, 118], [120, 124], [144, 116], [108, 104], [134, 102]] as Point[]).map(([x, y]) => shape('ad-paper', `M${x} ${y - 10}L${x + 9} ${y}L${x} ${y + 10}L${x - 9} ${y}Z`)), cross(196, 76)],
+  },
+  'refeed-shift': {
+    base: [shape('birth-blood', 'M-2 -2H92V152H-2z'), shape('pain-skin', box(112, 14, 116, 122, 26))],
+    off: dots([[24, 24], [60, 40], [30, 66], [66, 84], [28, 108], [62, 128]], 'target', 7),
+    on: [...dots([[30, 66]], 'target', 7), ...dots([[142, 42], [172, 60], [204, 46], [146, 86], [184, 98], [160, 118]], 'target', 7), arrow(66, 44, 126, 44), arrow(66, 104, 126, 104)],
+  },
+  'line-filter': {
+    base: [...bag(18, 4, 52, 64, 'inf-cream'), shape('crs-curve', 'M44 68V96H88'), shape('ad-metal', box(88, 78, 44, 36, 8)), shape('crs-curve', 'M132 96H232')],
+    off: dots([[54, 96], [70, 96]], 'pain-crack', 4),
+    on: [shape('crs-dash', 'M110 80V112'), ...dots([[98, 88], [100, 100], [97, 106]], 'pain-crack', 4), arrow(150, 82, 214, 82), tick(180, 118)],
+  },
+};
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}

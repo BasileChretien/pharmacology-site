@@ -1,0 +1,194 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: ordre-etapes
+    type: qru
+    tracks: [all]
+    stem: "Dans quel ordre se succèdent les étapes, pour un comprimé à avaler ?"
+    options:
+      - { text: "Dissolution, délitement, absorption" }
+      - { text: "Délitement, dissolution, absorption", correct: true }
+      - { text: "Absorption, délitement, dissolution" }
+      - { text: "Délitement, absorption, dissolution" }
+    explanation: "Le comprimé se défait en grains, le principe actif se dissout, puis il traverse la paroi du tube digestif."
+    sources: [delitement-2017]
+
+  - id: role-delitant
+    type: qru
+    tracks: [pharmacie]
+    stem: "La crospovidone est ajoutée à un comprimé pour qu'il éclate au contact de l'eau. Quel est son rôle ?"
+    options:
+      - { text: "Liant" }
+      - { text: "Diluant" }
+      - { text: "Délitant", correct: true }
+      - { text: "Lubrifiant" }
+    explanation: "Un délitant pousse les grains voisins ou reprend sa forme au contact de l'eau : le comprimé se défait et le principe actif se dissout plus vite."
+    sources: [delitement-2017]
+
+  - id: essai-qualite
+    type: qru
+    tracks: [pharmacie]
+    stem: "Un fabricant mesure, minute après minute, la quantité de principe actif passée dans un liquide à 37 °C. De quel essai s'agit-il ?"
+    options:
+      - { text: "Essai de désagrégation" }
+      - { text: "Essai de dissolution", correct: true }
+      - { text: "Essai de division d'un comprimé sécable" }
+      - { text: "Pesée des comprimés" }
+    explanation: "La désagrégation vérifie que le comprimé se défait dans un temps fixé. La dissolution mesure le passage du principe actif en solution au fil du temps."
+    sources: [delitement-2017]
+
+  - id: oro-ou-sub
+    type: qrm
+    tracks: [all]
+    stem: "Orodispersible et sublingual : quelles affirmations sont exactes ?"
+    options:
+      - { text: "L'orodispersible se défait avec la salive, puis il est avalé", correct: true }
+      - { text: "Le sublingual doit rester sous la langue jusqu'à dissolution complète", correct: true }
+      - { text: "L'orodispersible est absorbé pour l'essentiel sous la langue" }
+      - { text: "Le sublingual gagne le sang à travers la muqueuse de la bouche", correct: true }
+    explanation: "L'orodispersible facilite la prise, mais son principe actif est ensuite avalé : pour l'essentiel, il passe par l'intestin et le foie comme celui d'un comprimé classique."
+    sources: [orodispersibles-2011, sublingual-2025, rcp-buprenorphine]
+
+  - id: sodium-jour
+    type: calcul
+    tracks: [all]
+    stem: "Une patiente fictive prend deux comprimés effervescents par jour, à 397 mg de sodium chacun. Quel pourcentage de l'apport maximal de 2 000 mg cela représente-t-il ? Arrondissez à l'unité."
+    answer: "40"
+    explanation: "2 × 397 = 794 mg ; 794 ÷ 2 000 = 0,397, soit environ 40 %."
+    sources: [rcp-doliprane-effervescent, ema-excipients-2017]
+
+  - id: choix-forme-ic
+    type: qru
+    tracks: [all]
+    stem: "Un homme fictif de 74 ans suit un régime pauvre en sel pour une insuffisance cardiaque. Il lui faut du paracétamol et il avale sans difficulté. Quelle forme choisir ?"
+    options:
+      - { text: "Comprimé effervescent de 1 g" }
+      - { text: "Poudre effervescente en sachet" }
+      - { text: "Comprimé à avaler", correct: true }
+      - { text: "Suppositoire, pour éviter l'estomac" }
+    explanation: "L'effervescent apporte beaucoup de sodium. Le comprimé à avaler convient. Le suppositoire est plus lent et peut irriter : rien ne le justifie ici."
+    sources: [rcp-doliprane-effervescent]
+
+  - id: excipient-pcu
+    type: qru
+    tracks: [all]
+    stem: "Un enfant fictif a une phénylcétonurie. Quel excipient faut-il chercher dans la notice ?"
+    options:
+      - { text: "Le lactose" }
+      - { text: "Le sorbitol" }
+      - { text: "L'aspartame", correct: true }
+      - { text: "L'huile d'arachide" }
+    explanation: "L'aspartame libère de la phénylalanine, que l'enfant n'élimine pas correctement."
+    sources: [ema-excipients-2017]
+
+  - id: suppo-choix
+    type: qrm
+    tracks: [all]
+    stem: "Suppositoire de paracétamol : quelles affirmations sont exactes ?"
+    options:
+      - { text: "Il peut servir quand l'enfant vomit", correct: true }
+      - { text: "Il agit plus vite que la forme à avaler" }
+      - { text: "Il n'est pas adapté en cas de diarrhée", correct: true }
+      - { text: "Il expose à une irritation locale si l'on répète les prises", correct: true }
+    explanation: "La voie rectale se passe de l'estomac : elle sert quand on vomit. Mais l'absorption y est plus lente : concentration maximale en 2 à 3 heures. On ne dépasse pas quatre suppositoires par jour, et on arrête dès que possible."
+    sources: [rectal-2022, rcp-paracetamol-suppositoire]
+
+  - id: barre-cassure
+    type: qru
+    tracks: [all]
+    stem: "On prescrit un demi-comprimé d'un médicament qui porte une rainure. Quelle est la première chose à faire ?"
+    options:
+      - { text: "Couper au couteau, puis peser chaque moitié" }
+      - { text: "Vérifier dans le RCP que la rainure sert à diviser la dose", correct: true }
+      - { text: "Écraser le comprimé et donner la moitié de la poudre" }
+      - { text: "Donner un comprimé entier un jour sur deux" }
+    explanation: "Une rainure peut n'être là que pour aider à avaler, ou pour décorer. Le RCP dit si les parts sont égales ; un coupe-comprimé est préférable au couteau."
+    sources: [coupe-comprimes-2022, broyage-rothschild-2023]
+
+  - id: broyage-gestes
+    type: qrm
+    tracks: [infirmier, pharmacie]
+    stem: "On vous a prescrit l'écrasement de deux comprimés écrasables, pour un patient qui peut boire de l'eau. Quels gestes sont corrects ?"
+    options:
+      - { text: "Écraser et donner chaque comprimé séparément", correct: true }
+      - { text: "Préparer les poudres le matin pour toute la journée" }
+      - { text: "Rincer deux fois le récipient et donner l'eau de rinçage", correct: true }
+      - { text: "Mélanger les deux poudres pour gagner du temps" }
+    explanation: "Un à la fois, et tout de suite : le mélange expose à une réaction entre médicaments, et l'attente à une dégradation. Sans rinçage, une partie de la dose reste dans le récipient."
+    sources: [broyage-rothschild-2023, crush-2018]
+
+  - id: sonde-jus
+    type: qru
+    tracks: [infirmier, pharmacie, medecine]
+    stem: "Une sonde de nutrition a tendance à se boucher après les médicaments. Avec quoi la rincer entre deux médicaments ?"
+    options:
+      - { text: "Du jus de fruits, pour son acidité" }
+      - { text: "Un soda, pour ses bulles" }
+      - { text: "De l'eau gélifiée, 20 mL" }
+      - { text: "De l'eau, 5 à 10 mL", correct: true }
+    explanation: "Sodas et jus de fruits forment des dépôts avec les médicaments et bouchent la sonde. On arrête la nutrition, on rince avec 20 mL d'eau avant, puis avec 5 à 10 mL entre deux médicaments."
+    sources: [broyage-rothschild-2023]
+
+  - id: cas-sublingual
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif trouve son comprimé sublingual de buprénorphine peu efficace. Il explique qu'il l'avale avec son café. Quelle explication est la plus probable ?"
+    options:
+      - { text: "Avalé, le comprimé n'agit presque pas : il doit fondre sous la langue", correct: true }
+      - { text: "Le café détruit la buprénorphine dans la bouche" }
+      - { text: "La dose prescrite est trop faible et doit être doublée" }
+      - { text: "Le comprimé est absorbé trop vite, donc éliminé trop tôt" }
+    explanation: "La voie sublinguale est la seule efficace pour ce comprimé. On corrige la technique avant de toucher à la dose."
+    sources: [rcp-buprenorphine]
+
+  - id: cas-suspension
+    type: qru
+    tracks: [all]
+    stem: "Une suspension buvable est donnée sans être agitée pendant une semaine. Les derniers jours, l'enfant fictif a des effets indésirables qu'il n'avait pas. Pourquoi ?"
+    options:
+      - { text: "Le principe actif s'est dégradé avec le temps" }
+      - { text: "Les dernières doses étaient trop diluées" }
+      - { text: "Les dernières doses étaient trop concentrées", correct: true }
+      - { text: "Le médicament s'est accumulé dans le corps de l'enfant" }
+    explanation: "Les grains sont restés au fond : les premières doses étaient trop faibles, et les dernières trop fortes."
+    sources: [rcp-amphotericine-orale]
+
+  - id: dose-recue
+    type: calcul
+    tracks: [all]
+    stem: "Un nourrisson fictif de 6 kg a reçu 5 mL d'une solution de paracétamol à 30 mg/mL. Quelle dose a-t-il reçue, en mg/kg ?"
+    answer: "25"
+    explanation: "5 mL × 30 mg/mL = 150 mg ; 150 ÷ 6 = 25 mg/kg. La dose prévue est de 15 mg/kg, soit 3 mL : il a reçu trop. On le signale et on demande un avis médical avant toute autre prise."
+    sources: [rcp-efferalgan-pediatrique]
+
+  - id: gouttes-confusion
+    type: calcul
+    tracks: [all]
+    stem: "Une goutte de clonazépam contient 0,1 mg. On a prescrit 0,5 mg. Combien de gouttes ?"
+    answer: "5"
+    explanation: "0,5 ÷ 0,1 = 5 gouttes. Avec un flacon où une goutte contient 1 mg, comme l'amitriptyline, 5 gouttes donneraient 5 mg : dix fois plus."
+    sources: [rcp-clonazepam-gouttes, rcp-amitriptyline-gouttes]
+
+  - id: etape-lente
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un principe actif est très peu soluble dans l'eau, mais traverse bien la paroi de l'intestin. Quel changement a le plus de chances d'accélérer son arrivée dans le sang ?"
+    options:
+      - { text: "Le broyer plus finement, pour qu'il se dissolve plus vite", correct: true }
+      - { text: "Augmenter la quantité de lubrifiant dans le comprimé" }
+      - { text: "Remplacer le lactose par un autre diluant de même volume" }
+      - { text: "Ajouter un enrobage qui masque son goût" }
+    explanation: "Pour un produit peu soluble, l'étape la plus lente est le plus souvent la dissolution. Des grains plus fins offrent plus de surface au liquide. Un excès de lubrifiant, qui repousse l'eau, ferait l'inverse."
+    sources: [delitement-2017]
+
+  - id: cas-integre-forme
+    type: qrm
+    tracks: [all]
+    stem: "Une résidente fictive de 82 ans, au régime pauvre en sel, avale de travers depuis peu. Elle prend un antalgique en comprimé LP et du paracétamol en gros comprimé. Quelles propositions sont adaptées ?"
+    options:
+      - { text: "Signaler la fausse route au médecin le jour même", correct: true }
+      - { text: "Demander une autre forme pour l'antalgique LP, sans l'écraser", correct: true }
+      - { text: "Remplacer le paracétamol par des comprimés effervescents" }
+      - { text: "Couper le comprimé LP en deux s'il porte une rainure" }
+    explanation: "Une forme LP coupée ou écrasée peut libérer toute la dose d'un coup, et une rainure ne suffit pas à l'autoriser : on lit le RCP. L'effervescent apporterait trop de sodium. Une solution buvable épaissie ou une autre voie se discutent avec le médecin et le pharmacien."
+    sources: [broyage-rothschild-2023, ema-excipients-2017, rcp-doliprane-effervescent]
