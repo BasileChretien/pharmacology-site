@@ -1,0 +1,190 @@
+---
+// Pictograms of the lessons on heart failure, angina, heart rhythm, lipids and infusion fluids,
+// drawn inside the <svg> of Scene.astro. They hold no text. A round dot is sodium or an electrical
+// impulse, a square is sugar or potassium, a drop is water, a yellow ball is an LDL particle.
+// Every shape is a path built here, so the markup below holds one element.
+export const HEART_CARE_SCENES = [
+  'pump-beat',
+  'lungs-wet',
+  'sugar-tubule',
+  'plaque-clot',
+  'stent',
+  'nitrate-veins',
+  'av-gate',
+  'ecg-irregular',
+  'qt-long',
+  'digoxin-potassium',
+  'ldl-receptor',
+  'plaque-years',
+  'fluid-spread',
+] as const;
+export type HeartCareSceneName = (typeof HEART_CARE_SCENES)[number];
+
+import { arrow, box, capillary, drops, ellipse, pill, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+type Point = [number, number];
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const dots = (list: Point[], radius = 4): Shape[] => list.map(([x, y]) => shape('ion', disc(x, y, radius)));
+const squares = (list: Point[]): Shape[] => list.map(([x, y]) => shape('substrate', box(x - 4, y - 4, 8, 8, 1)));
+const cells = (list: Point[]): Shape[] => list.flatMap(([x, y]) => redCell(x, y));
+const platelets = (list: Point[]): Shape => shape('hem-platelet', list.map(([x, y]) => ellipse(x, y, 7.5, 5)).join(''));
+
+// ---------------------------------------------------------------- The ventricle, cut open
+/** The muscle of the heart around a hollow of the given half-width, at the end of a beat. */
+const ventricle = (half: number): Shape[] => [
+  shape('hrt-muscle', 'M40 34Q36 18 56 18H124Q144 18 142 38Q142 100 90 142Q40 100 40 34Z'),
+  shape('hrt-hollow', `M${90 - half} 34H${90 + half}Q${90 + half} ${52 + half * 1.1} 90 ${60 + half * 1.5}Q${90 - half} ${52 + half * 1.1} ${90 - half} 34Z`),
+];
+
+// ---------------------------------------------------------------- The lungs
+const LUNGS: Shape[] = [
+  shape('hrt-airway', 'M120 -4V34M120 34L98 52M120 34L142 52'),
+  shape('hrt-airway-in', 'M120 -4V34M120 34L98 52M120 34L142 52'),
+  shape('hrc-lung', 'M100 34Q74 22 58 60Q42 100 46 134Q48 144 62 140Q88 134 102 128Q108 90 100 34Z'),
+  shape('hrc-lung', 'M140 34Q166 22 182 60Q198 100 194 134Q192 144 178 140Q152 134 138 128Q132 90 140 34Z'),
+];
+
+// ---------------------------------------------------------------- The first part of a tubule
+const PROXIMAL = 'M46 40H150Q176 40 176 66V172';
+const TUBULE: Shape[] = [
+  shape('hrt-tubule-edge', PROXIMAL),
+  shape('hrt-tubule', PROXIMAL),
+  shape('hrt-segment', 'M84 40H136'),
+  shape('hrt-tubule', 'M84 40H136'),
+  shape('hrt-filter', disc(30, 40, 19)),
+  shape('pain-tuft', 'M18 40q-2 -12 7 -12q5 0 5 5q0 -6 6 -5q8 1 6 12q2 11 -6 11q-6 0 -6 -5q0 6 -6 5q-8 -1 -6 -11z'),
+];
+
+// ---------------------------------------------------------------- An artery and its plaque
+const ARTERY: Shape[] = [shape('hrt-muscle', 'M-4 28H244V122H-4z'), shape('hrt-hollow', 'M-4 42H244V108H-4z')];
+/** A plaque on the lower wall, `height` high. */
+const plaque = (height: number): Shape => shape('hrc-plaque', `M50 108Q82 108 96 ${108 - height}Q120 ${100 - height} 146 ${108 - height}Q160 108 192 108Z`);
+
+// ---------------------------------------------------------------- Traces of the heart
+const LINE = 100;
+/** One beat drawn at x: a small wave of the atria, a spike, a wave of recovery `late` further on. */
+const beat = (x: number, atria: boolean, late = 0): string =>
+  `L${x - 14} ${LINE}${atria ? `q4 -10 8 0` : ''}L${x - 3} ${LINE}l3 -52l5 64l4 -12l${8 + late} 0q9 -20 18 0`;
+const FLUTTER = (from: number, to: number): string => {
+  let d = '';
+  for (let x = from; x + 8 <= to; x += 8) d += `q2 -6 4 0q2 5 4 0`;
+  return d;
+};
+const trace = (d: string): Shape => shape('ans-trace', d);
+
+// ---------------------------------------------------------------- Two rooms and one gate
+/** The atria above, the ventricles below, and the gate between them. */
+const ROOMS: Shape[] = [
+  shape('hrt-hollow', box(42, 6, 156, 52, 14)),
+  shape('hrt-hollow', box(42, 92, 156, 54, 14)),
+  shape('hrt-muscle', 'M34 60H104V90H34zM136 60H206V90H136z'),
+];
+
+// ---------------------------------------------------------------- The pump of the heart cell
+const PUMP: Shape[] = [
+  shape('hrt-muscle', box(-6, 84, 252, 72, 6)),
+  shape('target', 'M84 58h20v18q0 8 8 8h16q8 0 8 -8v-18h20v26q0 24 -24 24h-24q-24 0 -24 -24z'),
+];
+
+// ---------------------------------------------------------------- LDL, and the liver cell
+const ldl = (list: Point[]): Shape[] => list.map(([x, y]) => shape('hrc-ldl', disc(x, y, 7)));
+const receptor = (x: number): Shape => shape('target', `M${x - 11} 78q0 12 8 14v14h6v-14q8 -2 8 -14h-5q0 8 -6 8t-6 -8z`);
+const LIVER: Shape[] = [shape('plasma', box(-4, -4, 248, 100)), shape('hem-liver-cell', box(-6, 100, 252, 60, 8))];
+
+// ---------------------------------------------------------------- Water around a vessel
+const WATER_VESSEL = capillary(48, 100, [[28, 62], [66, 86], [120, 74], [170, 60], [214, 84]]);
+const big = (list: Point[]): Shape[] => list.map(([x, y]) => shape('hem-at', disc(x, y, 6)));
+
+const PICTURES: Record<HeartCareSceneName, Picture> = {
+  'pump-beat': {
+    base: [],
+    off: [...ventricle(12), ...cells([[90, 48]]), arrow(150, 62, 222, 62), arrow(150, 84, 222, 84), arrow(150, 106, 222, 106)],
+    on: [...ventricle(34), ...cells([[72, 46], [90, 60], [108, 46], [78, 74], [102, 78], [90, 94]]), arrow(156, 84, 190, 84)],
+  },
+  'lungs-wet': {
+    base: LUNGS,
+    off: [],
+    on: drops([[66, 126], [82, 130], [94, 118], [60, 106], [78, 110], [174, 126], [158, 130], [146, 118], [180, 106], [162, 110], [72, 88], [168, 88]]),
+  },
+  'sugar-tubule': {
+    base: [...TUBULE, ...dots([[58, 36], [74, 44]], 3.6), ...squares([[66, 45], [82, 36]])],
+    off: [arrow(110, 54, 110, 76), ...squares([[92, 92], [110, 96], [128, 92]]), ...dots([[100, 108], [120, 108], [176, 110]], 3.6)],
+    on: [...pill(97, 52), ...squares([[104, 40], [146, 40], [176, 72], [176, 104], [176, 136]]), ...dots([[124, 40], [166, 48], [176, 88], [176, 120]], 3.6)],
+  },
+  'plaque-clot': {
+    base: [...ARTERY, plaque(34)],
+    off: cells([[18, 62], [40, 90], [70, 60], [118, 54], [170, 62], [206, 90], [222, 60]]),
+    on: [
+      ...cells([[14, 58], [34, 74], [16, 92], [54, 58], [54, 90]]),
+      platelets([[90, 52], [104, 50], [120, 50], [136, 50], [150, 54], [96, 62], [112, 60], [128, 60], [144, 62], [86, 66], [156, 68]]),
+      shape('hem-thread', 'M82 48L158 72M84 68L156 46M104 44L110 66M132 44L136 66'),
+    ],
+  },
+  stent: {
+    base: ARTERY,
+    off: [plaque(38), ...cells([[18, 62], [40, 90], [120, 52], [212, 66]])],
+    on: [
+      plaque(10),
+      shape('hrc-mesh', 'M64 44L84 96L104 44L124 92L144 44L164 96L184 44M64 96L84 44L104 94L124 44L144 94L164 44L184 96'),
+      ...cells([[18, 62], [40, 90], [94, 66], [134, 70], [172, 66], [212, 84]]),
+    ],
+  },
+  'nitrate-veins': {
+    base: [shape('pain-flame', 'M120 60q-28 -20 -28 -38q0 -14 14 -14q10 0 14 10q4 -10 14 -10q14 0 14 14q0 18 -28 38z')],
+    off: [shape('hrt-vein', 'M66 146V76Q66 38 90 34M174 146V76Q174 38 150 34'), arrow(40, 112, 40, 62), arrow(200, 112, 200, 62)],
+    on: [shape('hrt-vein hrc-pool', 'M66 146V76'), shape('hrt-vein', 'M66 76Q66 38 90 34'), shape('hrt-vein hrc-pool', 'M174 146V76'), shape('hrt-vein', 'M174 76Q174 38 150 34'), ...pill(107, 110)],
+  },
+  'av-gate': {
+    base: [...ROOMS, ...dots([[60, 22], [84, 40], [104, 20], [128, 38], [152, 20], [176, 40]])],
+    off: [arrow(120, 48, 120, 98), ...dots([[66, 112], [92, 128], [120, 112], [148, 128], [174, 112]])],
+    on: [...pill(107, 68), ...dots([[92, 120], [148, 120]])],
+  },
+  'ecg-irregular': {
+    base: [shape('crs-axis', 'M8 136H232')],
+    off: [trace(`M8 ${LINE}${[36, 90, 144, 198].map((x) => beat(x, true)).join('')}L232 ${LINE}`)],
+    on: [trace(`M8 ${LINE}${FLUTTER(8, 18)}${beat(32, false)}${FLUTTER(0, 10)}${beat(80, false)}${beat(122, false)}${FLUTTER(0, 34)}${beat(204, false)}`)],
+  },
+  'qt-long': {
+    base: [shape('crs-axis', 'M8 136H232')],
+    off: [trace(`M8 ${LINE}${beat(60, true)}${beat(160, true)}L232 ${LINE}`), shape('hrc-span', 'M57 124H98M57 118v12M98 118v12')],
+    on: [trace(`M8 ${LINE}${beat(60, true, 32)}${beat(160, true, 32)}L232 ${LINE}`), shape('hrc-span', 'M57 124H130M57 118v12M130 118v12')],
+  },
+  'digoxin-potassium': {
+    base: PUMP,
+    off: [...squares([[30, 20], [62, 40], [96, 22], [142, 30], [180, 18], [210, 42], [120, 70], [112, 60], [128, 60]]), ...pill(196, 60), arrow(120, 40, 120, 52)],
+    on: [...squares([[30, 20], [210, 42]]), ...pill(107, 64), ...pill(60, 26), ...pill(150, 20)],
+  },
+  'ldl-receptor': {
+    base: LIVER,
+    off: [receptor(120), ...ldl([[24, 22], [52, 46], [78, 20], [104, 44], [120, 74], [136, 18], [160, 48], [188, 24], [214, 52], [36, 74], [84, 72], [176, 78], [224, 14]])],
+    on: [...[30, 75, 120, 165, 210].map(receptor), ...ldl([[30, 74], [120, 74], [165, 74], [84, 28], [190, 36], [60, 130], [150, 128]]), ...pill(196, 122)],
+  },
+  'plaque-years': {
+    base: ARTERY,
+    off: [plaque(6), ...cells([[20, 60], [48, 86], [84, 66], [120, 82], [160, 60], [200, 86]])],
+    on: [plaque(44), ...ldl([[104, 84], [122, 76], [138, 88], [118, 96], [86, 100], [156, 100]]), ...cells([[20, 60], [36, 90], [120, 50], [212, 72]])],
+  },
+  'fluid-spread': {
+    base: [shape('stroma', 'M-2 -2H242V152H-2z'), ...WATER_VESSEL],
+    off: [...drops([[46, 74], [90, 66], [146, 84], [196, 74]]), ...drops([[24, 24], [58, 18], [92, 26], [130, 18], [166, 26], [204, 20], [30, 126], [66, 134], [104, 124], [142, 134], [180, 124], [216, 134]]), arrow(78, 44, 78, 32), arrow(160, 104, 160, 116)],
+    on: [...big([[44, 74], [92, 62], [100, 88], [146, 84], [190, 74], [190, 92]]), ...drops([[30, 82], [56, 64], [80, 74], [110, 62], [134, 66], [156, 68], [176, 86], [204, 66], [230, 72]]), ...drops([[92, 24], [142, 132]])],
+  },
+};
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}

@@ -42,6 +42,17 @@ describe('lesson files', () => {
       expect(unknownRefs(lesson.curriculum, ids)).toEqual([]);
     });
 
+    it('links to other pages with relative addresses', () => {
+      // A link that starts with a slash skips the base path of the published site and breaks there.
+      const text = readFileSync(join(dir, 'index.mdx'), 'utf8');
+      expect(text.match(/\]\(\/[^)]*\)/g) ?? []).toEqual([]);
+    });
+
+    it('has no unfinished citation marker', () => {
+      const text = readFileSync(join(dir, 'index.mdx'), 'utf8');
+      expect(text.match(/\{\{[a-z][a-z0-9, -]*\}\}/g) ?? []).toEqual([]);
+    });
+
     it('uses only known tracks', () => {
       const used = [lesson, ...cards, ...questions].flatMap((x) => x.tracks);
       expect(used.filter((t) => t !== 'all' && !trackIds.has(t))).toEqual([]);

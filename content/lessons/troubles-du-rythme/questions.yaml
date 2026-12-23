@@ -1,0 +1,184 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-digoxine
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 79 ans sous digoxine et furosémide n'a plus faim et se dit confus. Digoxine à 1,3 ng/mL (zone habituelle 0,5 à 1,5), potassium à 2,8 mmol/L, ECG avec des battements en trop. Quelle conclusion est juste ?"
+    options:
+      - { text: "Le taux est dans la zone : la digoxine est hors de cause" }
+      - { text: "Il faut augmenter la digoxine pour régulariser le cœur" }
+      - { text: "Une intoxication est probable malgré ce taux : on arrête et on appelle", correct: true }
+      - { text: "Il suffit d'arrêter le furosémide" }
+    explanation: "Avec un potassium bas, la digoxine se fixe plus sur la pompe. Elle peut être toxique à un taux habituel."
+    sources: [rcp-digoxine]
+
+  - id: q-score
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme de 77 ans, hypertendue et diabétique, en fibrillation auriculaire. Aucun AVC, pas d'insuffisance cardiaque, artères saines. Quel est son score CHA₂DS₂-VA ?"
+    answer: "4"
+    explanation: "Âge de 75 ans ou plus : 2. Hypertension : 1. Diabète : 1. Le sexe ne compte plus. Anticoagulant."
+    sources: [esc-fa-2024]
+
+  - id: q-aspirine
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 79 ans en fibrillation auriculaire préfère « juste de l'aspirine » à un anticoagulant. Que lui dire ?"
+    options:
+      - { text: "C'est aussi efficace et plus sûr" }
+      - { text: "Il faut prendre les deux ensemble, à vie" }
+      - { text: "L'aspirine suffit si le rythme est redevenu normal" }
+      - { text: "L'aspirine protège moins bien de l'AVC : l'anticoagulant est le traitement conseillé", correct: true }
+    explanation: "À 79 ans, il a au moins 2 points. L'anticoagulant est conseillé, quel que soit le rythme du jour."
+    sources: [esc-fa-2024]
+
+  - id: q-amio-bilan
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quels examens font partie du suivi courant de l'amiodarone ?"
+    options:
+      - { text: "TSH", correct: true }
+      - { text: "Transaminases", correct: true }
+      - { text: "ECG", correct: true }
+      - { text: "Dosage du fer" }
+      - { text: "Acide urique" }
+    explanation: "Thyroïde, foie, cœur. La radiographie du poumon s'ajoute devant une toux ou un essoufflement."
+    sources: [rcp-amiodarone]
+
+  - id: q-amio-toux
+    type: qru
+    tracks: [all]
+    stem: "Un homme sous amiodarone depuis huit mois tousse sans cracher et s'essouffle. Que faire ?"
+    options:
+      - { text: "Un sirop contre la toux, et on revoit dans un mois" }
+      - { text: "Une radiographie sans attendre, et on prévient le prescripteur", correct: true }
+      - { text: "Doubler l'amiodarone" }
+      - { text: "Rien : c'est un effet normal et sans gravité" }
+    explanation: "L'amiodarone peut enflammer le poumon, parfois gravement."
+    sources: [rcp-amiodarone]
+
+  - id: q-flecainide
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Chez lequel de ces patients en fibrillation auriculaire le flécaïnide est-il possible ?"
+    options:
+      - { text: "Femme de 48 ans, cœur normal à l'échographie", correct: true }
+      - { text: "Homme de 66 ans, infarctus il y a quatre ans" }
+      - { text: "Homme de 70 ans, FEVG à 32 %" }
+      - { text: "Femme de 59 ans, syndrome de Brugada" }
+    explanation: "Il faut un cœur sain. Après un infarctus, l'essai CAST a montré plus de morts et d'arrêts cardiaques."
+    sources: [rcp-flecainide]
+
+  - id: q-qt
+    type: qrm
+    tracks: [all]
+    stem: "Une femme prend du sotalol. Quels médicaments ou situations augmentent son risque de torsade de pointes ?"
+    options:
+      - { text: "Une diarrhée qui dure", correct: true }
+      - { text: "L'escitalopram", correct: true }
+      - { text: "Le paracétamol" }
+      - { text: "La dompéridone", correct: true }
+      - { text: "L'amoxicilline" }
+    explanation: "La diarrhée fait perdre du potassium. L'escitalopram et la dompéridone allongent le QT : ils sont contre-indiqués avec le sotalol."
+    sources: [rcp-sotalol, qt-2022]
+
+  - id: q-flutter
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient au cœur sain, en flutter, doit recevoir du flécaïnide. Quel médicament ajoute-t-on souvent, et pourquoi ?"
+    options:
+      - { text: "De l'atropine, pour éviter un pouls lent" }
+      - { text: "Un bêtabloquant, pour que le nœud AV ne laisse pas passer toutes les impulsions", correct: true }
+      - { text: "De l'aspirine, pour éviter l'AVC" }
+      - { text: "De la digoxine par la veine, pour renforcer le cœur" }
+    explanation: "Le flécaïnide ralentit l'oreillette ; chaque impulsion peut alors passer, et le ventricule s'emballe. L'aspirine ne remplace pas l'anticoagulant."
+    sources: [rcp-flecainide, esc-fa-2024]
+
+  - id: q-magnesium
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quel produit injecte-t-on dans la veine pour traiter des torsades de pointes ? (nom complet, en trois mots)"
+    answer: "sulfate de magnésium"
+    explanation: "On corrige aussi le potassium, et on arrête le médicament en cause."
+    sources: [rcp-sotalol]
+
+  - id: q-sotalol-rein
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "La dose usuelle de sotalol d'un patient serait de 160 mg par jour. Sa clairance est de 40 mL/min. Quelle dose par jour, en mg, correspond à l'adaptation de la notice ?"
+    answer: "80"
+    explanation: "Entre 30 et 60 mL/min, on donne la moitié : 160 ÷ 2 = 80 mg."
+    sources: [rcp-sotalol]
+
+  - id: q-cardioversion
+    type: qru
+    tracks: [medecine, infirmier]
+    stem: "Fibrillation auriculaire depuis cinq jours. Tension 12/7, pas de gêne importante. Aucun anticoagulant. On veut rétablir le rythme. Que faire ?"
+    options:
+      - { text: "Un choc électrique dans l'heure" }
+      - { text: "De l'amiodarone ce soir, sans autre précaution" }
+      - { text: "Anticoaguler au moins trois semaines d'abord, ou chercher un caillot par échographie œsophagienne", correct: true }
+      - { text: "De l'aspirine, puis un choc demain" }
+    explanation: "Au-delà de 24 heures sans anticoagulant, un caillot peut partir vers le cerveau, que le rythme revienne par choc ou par médicament. L'anticoagulant continue au moins 4 semaines après."
+    sources: [esc-fa-2024, cardioversion-2021]
+
+  - id: q-adenosine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Tachycardie jonctionnelle à 185, tension correcte, manœuvres vagales sans effet. La patiente est asthmatique. Quel médicament est contre-indiqué ?"
+    options:
+      - { text: "L'adénosine", correct: true }
+      - { text: "Le vérapamil" }
+      - { text: "Le diltiazem" }
+      - { text: "Le sulfate de magnésium" }
+    explanation: "L'adénosine peut fermer les bronches."
+    sources: [rcp-adenosine]
+
+  - id: q-infirmier
+    type: qru
+    tracks: [infirmier]
+    stem: "On demande un dosage de digoxine. Le patient a pris son comprimé à 8 h. Quel est le premier moment correct pour prélever aujourd'hui ?"
+    options:
+      - { text: "9 h" }
+      - { text: "11 h" }
+      - { text: "13 h" }
+      - { text: "16 h", correct: true }
+    explanation: "Au moins 8 heures après la prise. Plus tôt, le taux est faussement élevé."
+    sources: [rcp-digoxine]
+
+  - id: q-sage-femme
+    type: qru
+    tracks: [maieutique]
+    stem: "Pourquoi l'amiodarone est-elle contre-indiquée à partir du deuxième trimestre ?"
+    options:
+      - { text: "Elle ferme le canal artériel" }
+      - { text: "Son iode peut dérégler la thyroïde du bébé", correct: true }
+      - { text: "Elle déclenche le travail" }
+      - { text: "Elle ne traverse pas le placenta" }
+    explanation: "La thyroïde du fœtus capte l'iode à partir de 14 semaines. Il y a un risque d'hypothyroïdie et de goitre."
+    sources: [rcp-amiodarone]
+
+  - id: q-dentiste
+    type: qru
+    tracks: [odontologie]
+    stem: "Un patient sous digoxine a un abcès dentaire. Il n'est allergique à rien. Quel antibiotique éviter ?"
+    options:
+      - { text: "L'amoxicilline" }
+      - { text: "Le métronidazole" }
+      - { text: "La clarithromycine", correct: true }
+      - { text: "Aucun n'est à éviter" }
+    explanation: "La clarithromycine fait monter le taux de digoxine."
+    sources: [rcp-digoxine]
+
+  - id: q-kine
+    type: qru
+    tracks: [reeducation]
+    stem: "En prenant le pouls d'un homme de 74 ans, vous le trouvez irrégulier. Il se sent bien et n'a jamais eu d'ECG. Que faire ?"
+    options:
+      - { text: "Le noter et le revérifier à la fin du traitement" }
+      - { text: "Le lui dire et écrire à son médecin le jour même", correct: true }
+      - { text: "Lui conseiller de l'aspirine" }
+      - { text: "Lui dire de surveiller son pouls avec une montre" }
+    explanation: "Une fibrillation auriculaire est possible. Un anticoagulant donné à temps peut éviter un AVC."
+    sources: [esc-fa-2024]

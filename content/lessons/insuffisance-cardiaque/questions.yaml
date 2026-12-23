@@ -1,0 +1,207 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-piliers
+    type: qrm
+    tracks: [all]
+    stem: "FEVG à 30 %. Quelles classes font partie des quatre piliers ?"
+    options:
+      - { text: "Un diurétique de l'anse" }
+      - { text: "Un bêtabloquant", correct: true }
+      - { text: "Une gliflozine", correct: true }
+      - { text: "Un antagoniste de l'aldostérone", correct: true }
+      - { text: "La digoxine" }
+    explanation: "Le quatrième pilier est l'ARNI ou l'IEC. Le diurétique soulage. La digoxine est un ajout, plus tard."
+    sources: [ic-revue-2026]
+
+  - id: q-balance
+    type: qru
+    tracks: [all]
+    stem: "Poids de référence 68 kg. Lundi 68,3 kg, mardi 69,6 kg, mercredi 70,9 kg. Le patient respire bien. Que lui dire ?"
+    options:
+      - { text: "Attendre d'être essoufflé" }
+      - { text: "Boire moins et se peser dans une semaine" }
+      - { text: "Appeler aujourd'hui", correct: true }
+      - { text: "Arrêter ses médicaments du cœur" }
+    explanation: "Plus de 2 kg en trois jours : l'eau revient avant l'essoufflement. Agir tôt peut éviter l'hôpital."
+    sources: [ic-autosoins-2021]
+
+  - id: q-delai
+    type: calcul
+    tracks: [all]
+    stem: "Dernier ramipril lundi à 20 h. Il est mardi, 14 h. Dans combien d'heures, au plus tôt, le patient peut-il prendre le premier sacubitril-valsartan ?"
+    answer: "18"
+    explanation: "Il faut 36 heures : pas avant mercredi 8 h. Mardi à 14 h, 18 heures sont passées, il en reste 18. Plus tôt, le visage et la gorge peuvent gonfler."
+    sources: [ema-entresto]
+
+  - id: q-association
+    type: qru
+    tracks: [all]
+    stem: "Quelle association est contre-indiquée ?"
+    options:
+      - { text: "Bisoprolol et ramipril" }
+      - { text: "Sacubitril-valsartan et ramipril", correct: true }
+      - { text: "Dapagliflozine et spironolactone" }
+      - { text: "Furosémide et bisoprolol" }
+    explanation: "Les deux augmentent la bradykinine : risque d'angiœdème."
+    sources: [ema-entresto]
+
+  - id: q-cetose
+    type: qru
+    tracks: [all]
+    stem: "Une femme sous dapagliflozine vomit, a mal au ventre et respire vite. Glycémie : 1,9 g/L. Quel dosage est le plus urgent ?"
+    options:
+      - { text: "Les corps cétoniques dans le sang", correct: true }
+      - { text: "Le NT-proBNP" }
+      - { text: "Le sucre dans les urines" }
+      - { text: "Le cholestérol" }
+    explanation: "L'acidocétose sous gliflozine peut exister avec un sucre peu élevé. Le sucre dans les urines, lui, est attendu et n'apprend rien."
+    sources: [ema-forxiga]
+
+  - id: q-aine
+    type: qru
+    tracks: [all]
+    stem: "Un insuffisant cardiaque prend aussi de l'aspirine 75 mg depuis un infarctus. Il a mal au genou et demande un anti-inflammatoire. Que faire ?"
+    options:
+      - { text: "Ibuprofène trois jours, à la place de l'aspirine" }
+      - { text: "Un coxib, qui ménage l'estomac" }
+      - { text: "Kétoprofène à petite dose, avec plus de furosémide" }
+      - { text: "Paracétamol, et l'aspirine continue", correct: true }
+    explanation: "Tous les AINS retiennent l'eau et le sel, coxibs compris. L'aspirine à petite dose protège ses artères : on ne l'arrête pas."
+    sources: [ic-medicaments-2025]
+
+  - id: q-enzyme
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Quelle enzyme le sacubitril bloque-t-il ?"
+    answer: "néprilysine"
+    explanation: "Elle détruit les peptides natriurétiques, mais aussi la bradykinine."
+    sources: [ema-entresto]
+
+  - id: q-eviter
+    type: qrm
+    tracks: [all]
+    stem: "FEVG à 28 %. Quels médicaments peuvent aggraver ce patient ?"
+    options:
+      - { text: "Le diltiazem", correct: true }
+      - { text: "Le naproxène", correct: true }
+      - { text: "Le paracétamol" }
+      - { text: "La flécaïnide", correct: true }
+    explanation: "Diltiazem et flécaïnide affaiblissent la contraction. Le naproxène est un AINS."
+    sources: [ic-medicaments-2025]
+
+  - id: q-ordre
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Comment commencer les quatre piliers chez un patient stable ?"
+    options:
+      - { text: "Un seul, jusqu'à la dose maximale, puis le suivant" }
+      - { text: "Tous à la dose maximale dès le premier jour" }
+      - { text: "Plusieurs tôt, à petite dose, puis on monte toutes les 1 à 2 semaines", correct: true }
+      - { text: "Seulement après l'échec du furosémide" }
+    explanation: "Chaque classe protège dès les petites doses. Attendre prive le patient des autres."
+    sources: [ic-revue-2026]
+
+  - id: q-creatinine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Deux semaines après le début du ramipril, la créatinine a un peu monté et reste stable. Le patient respire mieux. Que faire ?"
+    options:
+      - { text: "Continuer et recontrôler", correct: true }
+      - { text: "Arrêter le ramipril pour toujours" }
+      - { text: "Ajouter un AINS" }
+      - { text: "Remplacer par un sartan" }
+    explanation: "Une petite hausse stable est attendue. Un sartan ferait la même chose."
+    sources: [ic-revue-2026]
+
+  - id: q-ivabradine
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Chez quel patient l'ivabradine n'a-t-elle aucun intérêt ?"
+    options:
+      - { text: "Rythme sinusal, pouls à 82 sous bisoprolol" }
+      - { text: "Rythme sinusal, pouls à 88, bêtabloquant contre-indiqué" }
+      - { text: "Fibrillation auriculaire permanente", correct: true }
+      - { text: "FEVG à 30 %" }
+    explanation: "Elle agit sur le nœud sinusal. Dans la fibrillation, ce n'est plus lui qui commande."
+    sources: [ema-procoralan, ic-revue-2026]
+
+  - id: q-guerison
+    type: qru
+    tracks: [all]
+    stem: "Sous traitement, la FEVG est passée de 32 à 54 %. Quel médicament peut-on souvent réduire en premier ?"
+    options:
+      - { text: "Le bisoprolol" }
+      - { text: "Le furosémide", correct: true }
+      - { text: "La spironolactone" }
+      - { text: "Le sacubitril-valsartan" }
+    explanation: "Le diurétique soulage, il ne protège pas. Les quatre piliers restent."
+    sources: [ic-revue-2026]
+
+  - id: q-potassium
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous ramipril et spironolactone 25 mg, le potassium est à 5,7 mmol/L. Le patient se sent bien. Quelle conduite ?"
+    options:
+      - { text: "Arrêter le ramipril et la spironolactone pour de bon" }
+      - { text: "Attendre le contrôle prévu dans trois mois" }
+      - { text: "Contrôler, faire un électrocardiogramme, baisser la spironolactone et chercher une cause", correct: true }
+      - { text: "Ajouter un complément de potassium" }
+    explanation: "Au-dessus de 5,5, la spironolactone passe à 25 mg un jour sur deux. À 6, on l'arrête. Arrêter tous les bloqueurs d'un coup augmente le risque pour le cœur."
+    sources: [rcp-spironolactone, ic-revue-2026]
+
+  - id: q-nnt
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "PARADIGM-HF : 21,8 % d'accidents sous sacubitril-valsartan, 26,5 % sous énalapril. Quelle est la différence absolue, en points de pourcentage ?"
+    answer: "4,7"
+    explanation: "26,5 − 21,8 = 4,7. Soit 100 ÷ 4,7, environ 21 patients à traiter pour éviter un accident pendant l'essai."
+    sources: [ema-entresto]
+
+  - id: q-pese
+    type: qru
+    tracks: [infirmier]
+    stem: "Comment peser un patient pour que les chiffres se comparent ?"
+    options:
+      - { text: "Le soir au coucher, sur la même balance" }
+      - { text: "Le matin après le petit-déjeuner, habillé" }
+      - { text: "Le matin, après les toilettes, en vêtements légers, même balance", correct: true }
+      - { text: "Le matin à jeun, en alternant deux balances" }
+    explanation: "Les mêmes conditions chaque jour : sinon on mesure le repas ou les chaussures."
+    sources: [ic-autosoins-2021]
+
+  - id: q-postpartum
+    type: qru
+    tracks: [maieutique]
+    stem: "Douze jours après un accouchement, une femme dort assise et tousse la nuit. Quelle conduite ?"
+    options:
+      - { text: "Un sirop contre la toux" }
+      - { text: "Un avis médical en urgence", correct: true }
+      - { text: "Une prise de sang pour chercher une anémie, résultat dans la semaine" }
+      - { text: "Une visite la semaine prochaine" }
+    explanation: "Ne pas pouvoir s'allonger évoque un cœur qui lâche. La cardiomyopathie du péripartum existe."
+    sources: [ic-revue-2026]
+
+  - id: q-dentiste
+    type: qru
+    tracks: [odontologie]
+    stem: "Un insuffisant cardiaque stable s'essouffle quand le fauteuil est à plat. Que faire ?"
+    options:
+      - { text: "Le soigner demi-assis, et lui demander si c'est nouveau", correct: true }
+      - { text: "Le soigner à plat, plus vite" }
+      - { text: "Lui donner un AINS avant" }
+      - { text: "Doubler son furosémide" }
+    explanation: "Si cela est nouveau, son cœur décompense peut-être : on appelle son médecin avant de soigner."
+    sources: [ic-revue-2026]
+
+  - id: q-kine
+    type: qru
+    tracks: [reeducation]
+    stem: "Sous bisoprolol, quel repère choisir pour régler l'effort ?"
+    options:
+      - { text: "Le pouls seul" }
+      - { text: "Le pouls d'avant le traitement, moins 10" }
+      - { text: "La capacité à parler en bougeant", correct: true }
+      - { text: "La transpiration" }
+    explanation: "Le bêtabloquant freine le pouls : il ne monte plus comme avant."
+    sources: [rcp-bisoprolol, ic-autosoins-2021]

@@ -1,0 +1,200 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-glucose
+    type: qru
+    tracks: [all]
+    stem: "Un patient est en choc. Quel soluté ne corrige PAS son manque de volume ?"
+    options:
+      - { text: "Le Ringer lactate" }
+      - { text: "Le chlorure de sodium à 0,9 %" }
+      - { text: "Le glucose à 5 %", correct: true }
+      - { text: "Un soluté balancé isotonique" }
+    explanation: "Son eau quitte les vaisseaux et entre dans les cellules."
+    sources: [perfusion-2025]
+
+  - id: q-reste
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On perfuse 1 500 mL de Ringer lactate. Quel volume reste-t-il environ dans les vaisseaux après l'équilibre, en mL ?"
+    answer: "300"
+    explanation: "Environ un cinquième (20 %) y reste : 1 500 × 0,20 = 300 mL. Les 1 200 autres sont entre les cellules."
+    sources: [perfusion-2025]
+
+  - id: q-dose-sepsis
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme de 60 kg en choc septique. Quel volume de cristalloïde correspond à 30 mL/kg, en mL ?"
+    answer: "1800"
+    explanation: "30 × 60 = 1 800 mL, dans les trois premières heures, en réexaminant après chaque dose."
+    sources: [sepsis-2021]
+
+  - id: q-debit
+    type: calcul
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Une poche de 500 mL doit passer en 30 minutes sur une pompe. Quel débit régler, en mL/h ?"
+    answer: "1000"
+    explanation: "500 mL en une demi-heure, c'est 1 000 mL en une heure."
+    sources: [sfar-remplissage-2021]
+
+  - id: q-crane
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Accident de moto, traumatisme grave du crâne, tension à 84/50. Quel soluté choisir d'abord ?"
+    options:
+      - { text: "Le Ringer lactate" }
+      - { text: "Le chlorure de sodium à 0,9 %", correct: true }
+      - { text: "L'albumine à 20 %" }
+      - { text: "Le glucose à 5 %" }
+    explanation: "Il faut un cristalloïde isotonique. Un soluté hypotonique peut aggraver l'œdème du cerveau."
+    sources: [sfar-remplissage-2021]
+
+  - id: q-surcharge
+    type: qrm
+    tracks: [all]
+    stem: "Quels signes, pendant une perfusion rapide, font craindre une surcharge ?"
+    options:
+      - { text: "Il s'essouffle", correct: true }
+      - { text: "Sa saturation baisse", correct: true }
+      - { text: "Les veines de son cou gonflent", correct: true }
+      - { text: "Il urine davantage" }
+      - { text: "Ses mains se réchauffent" }
+    explanation: "Uriner et se réchauffer sont de bons signes : les organes reçoivent plus de sang."
+    sources: [rcp-albumine]
+
+  - id: q-amidon
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quelle famille de colloïdes a été suspendue en Europe en 2022 ?"
+    options:
+      - { text: "Les gélatines fluides modifiées" }
+      - { text: "Les solutions d'albumine humaine" }
+      - { text: "Les solutés balancés" }
+      - { text: "Les hydroxyéthylamidons", correct: true }
+    explanation: "Risque d'atteinte du rein et de décès dans les états graves."
+    sources: [ema-hea-2022]
+
+  - id: q-gelatine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quel antécédent contre-indique la gélatine fluide modifiée ?"
+    options:
+      - { text: "Une allergie à la viande rouge", correct: true }
+      - { text: "Une allergie à la pénicilline" }
+      - { text: "Une allergie aux crustacés" }
+      - { text: "Une allergie à l'œuf" }
+    explanation: "L'alpha-gal, un sucre de la viande de mammifère, peut provoquer une réaction croisée."
+    sources: [rcp-gelofusine]
+
+  - id: q-albumine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Dans quelle situation l'albumine est-elle suggérée ?"
+    options:
+      - { text: "Une albumine à 26 g/L chez une personne dénutrie" }
+      - { text: "Première heure d'un choc septique" }
+      - { text: "Ponction de 7 litres d'ascite dans une cirrhose", correct: true }
+      - { text: "Traumatisme du crâne" }
+    explanation: "Au-delà de 5 litres, elle aide à éviter une chute de la circulation."
+    sources: [albumine-2024]
+
+  - id: q-lactate
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Chez quels patients la notice contre-indique-t-elle le Ringer lactate ?"
+    options:
+      - { text: "Potassium du sang trop haut", correct: true }
+      - { text: "Patient sous digoxine", correct: true }
+      - { text: "Insuffisance cardiaque décompensée", correct: true }
+      - { text: "Femme enceinte en bonne santé" }
+      - { text: "Patient sous paracétamol" }
+    explanation: "Il contient du potassium et du calcium, et il ajoute du volume."
+    sources: [rcp-ringer-lactate]
+
+  - id: q-suite
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Choc septique : la tension reste basse après un remplissage bien conduit. Quel vasopresseur choisir en premier ?"
+    answer: "noradrénaline"
+    explanation: "Elle resserre les vaisseaux. On vise une tension moyenne d'environ 65 mmHg."
+    sources: [sepsis-2021]
+
+  - id: q-sang
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Vous devez transfuser un patient qui reçoit du Ringer lactate sur sa seule tubulure. Que faire ?"
+    options:
+      - { text: "Brancher le sang sur la même tubulure" }
+      - { text: "Brancher le sang en ralentissant le Ringer lactate" }
+      - { text: "Remplacer le Ringer lactate par du glucose à 5 % sur la même tubulure, sans la changer" }
+      - { text: "Ne pas mélanger : une autre voie, ou changer la tubulure et le soluté", correct: true }
+    explanation: "Le calcium du Ringer lactate peut faire coaguler le sang."
+    sources: [rcp-ringer-lactate]
+
+  - id: q-sage-femme
+    type: qru
+    tracks: [maieutique]
+    stem: "Une patiente a une prééclampsie sévère et urine peu. Quelle conduite pour le remplissage ?"
+    options:
+      - { text: "Un litre de sérum salé d'emblée" }
+      - { text: "Pas de remplissage à l'aveugle : avis de l'obstétricien et de l'anesthésiste", correct: true }
+      - { text: "Du glucose à 5 % à volonté" }
+      - { text: "De l'albumine à 20 % en première intention" }
+    explanation: "Le sérum salé est contre-indiqué en cas de rétention sévère d'eau et de sel, comme dans la prééclampsie. Le risque est l'œdème du poumon."
+    sources: [rcp-nacl]
+
+  - id: q-ionogramme
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme vomit depuis quatre jours. Tension 88/54. Bicarbonates à 37 mmol/L (normale : environ 24), potassium à 3,0. Quel soluté choisir pour remplir ?"
+    options:
+      - { text: "Le Ringer lactate" }
+      - { text: "Le glucose à 5 %" }
+      - { text: "Le chlorure de sodium à 0,9 %", correct: true }
+      - { text: "La gélatine" }
+    explanation: "Il est en alcalose : le Ringer lactate est contre-indiqué. Le potassium se corrige à part."
+    sources: [rcp-ringer-lactate, rcp-nacl]
+
+  - id: q-reevaluer
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Choc septique, 70 kg. Après 1 500 mL de cristalloïde, la pression artérielle moyenne reste à 54 mmHg. Des crépitants apparaissent aux deux poumons. Que faire ?"
+    options:
+      - { text: "Finir les 30 mL/kg avant de réfléchir" }
+      - { text: "Arrêter le remplissage et commencer la noradrénaline, même par une veine du pli du coude", correct: true }
+      - { text: "Passer à un amidon" }
+      - { text: "Attendre la pose d'une voie centrale avant tout vasopresseur" }
+    explanation: "Les poumons se remplissent. Les 30 mL/kg sont un repère, pas une obligation. Retarder le vasopresseur fait perdre du temps."
+    sources: [sepsis-2021]
+
+  - id: q-gouttes
+    type: calcul
+    tracks: [infirmier, maieutique]
+    stem: "Vous passez 1 000 mL en 8 heures avec un perfuseur à 20 gouttes par mL. Combien de gouttes par minute ? (arrondissez à l'unité)"
+    answer: "42"
+    explanation: "1 000 × 20 ÷ 480 minutes = 41,7, soit 42 gouttes par minute."
+    sources: [omedit-calcul-elearning]
+
+  - id: q-dentiste
+    type: qru
+    tracks: [odontologie]
+    stem: "Après une anesthésie locale, un patient a des plaques, siffle et son pouls est à 128. Quel est le premier traitement ?"
+    options:
+      - { text: "L'adrénaline dans le muscle de la cuisse", correct: true }
+      - { text: "Lever les jambes et attendre" }
+      - { text: "Un verre d'eau sucrée" }
+      - { text: "Un antihistaminique seul" }
+    explanation: "C'est une allergie grave. L'adrénaline passe avant le remplissage et tout autre traitement."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-kine
+    type: qru
+    tracks: [reeducation]
+    stem: "Au bord du lit, un patient hospitalisé pour déshydratation a la tête qui tourne, et son pouls passe de 84 à 118. Que faire ?"
+    options:
+      - { text: "Le lever vite pour que cela passe" }
+      - { text: "Le recoucher et prévenir l'infirmier", correct: true }
+      - { text: "Augmenter vous-même le débit de la perfusion" }
+      - { text: "Continuer la séance assis sans rien dire" }
+    explanation: "Il manque sans doute encore de volume. Le débit se règle sur prescription."
+    sources: [sfar-remplissage-2021]

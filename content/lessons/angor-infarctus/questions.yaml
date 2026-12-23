@@ -1,0 +1,184 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-crise
+    type: qru
+    tracks: [all]
+    stem: "Un patient angineux a mal en marchant. Il s'assoit et prend une dose de trinitrine, puis une deuxième. Cinq minutes après celle-ci, il a toujours mal. Que faire ?"
+    options:
+      - { text: "Prendre une troisième dose et attendre 15 minutes" }
+      - { text: "Se faire conduire chez son médecin" }
+      - { text: "Coller un patch de trinitrine" }
+      - { text: "Appeler le 15", correct: true }
+    explanation: "Une douleur qui dure 5 minutes après la deuxième dose peut être un infarctus. Le patch agit trop lentement."
+    sources: [has-scc-2021, rcp-discotrine]
+
+  - id: q-interdit
+    type: qrm
+    tracks: [all]
+    stem: "Dans quelles situations ne donne-t-on pas de trinitrine ?"
+    options:
+      - { text: "Le patient a pris du sildénafil hier soir", correct: true }
+      - { text: "La tension est à 7/4, la peau est froide", correct: true }
+      - { text: "Le patient prend du bisoprolol" }
+      - { text: "L'infarctus touche le ventricule droit", correct: true }
+      - { text: "Le patient a eu mal à la tête la dernière fois" }
+    explanation: "Le mal de tête est un effet attendu. Dans les trois autres cas, la tension peut s'effondrer."
+    sources: [rcp-natispray]
+
+  - id: q-patch
+    type: calcul
+    tracks: [all]
+    stem: "Un patch de trinitrine est posé à 8 h. L'ordonnance prévoit 10 heures sans patch avant la pose du lendemain, à 8 h. À quelle heure faut-il le retirer ? (en heures, de 0 à 24)"
+    answer: "22"
+    explanation: "8 h le lendemain moins 10 heures donne 22 h. La pause doit durer 8 à 12 heures."
+    sources: [rcp-discotrine]
+
+  - id: q-tolerance
+    type: qroc
+    tracks: [all]
+    stem: "Un patch de trinitrine gardé jour et nuit agit de moins en moins. Comment appelle-t-on cette perte d'effet ?"
+    answer: "tolérance"
+    explanation: "Les notices disent aussi échappement thérapeutique. Une pause chaque jour l'évite."
+    sources: [rcp-discotrine]
+
+  - id: q-association
+    type: qru
+    tracks: [all]
+    stem: "Un angor reste gênant sous bisoprolol. La tension est à 14/8. Quel médicament peut-on ajouter ?"
+    options:
+      - { text: "Le vérapamil" }
+      - { text: "L'amlodipine", correct: true }
+      - { text: "Le diltiazem" }
+      - { text: "Un deuxième bêtabloquant" }
+    explanation: "Le vérapamil et le diltiazem ralentissent le cœur comme le bêtabloquant : pouls trop lent, bloc. L'amlodipine ouvre les artères."
+    sources: [has-scc-2021]
+
+  - id: q-troponine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Douleur de repos d'une heure. ECG sans sus-décalage. La troponine est élevée et monte encore au deuxième dosage. Quel est le diagnostic le plus probable ?"
+    options:
+      - { text: "Infarctus sans sus-décalage du segment ST", correct: true }
+      - { text: "Angor stable" }
+      - { text: "Angor instable" }
+      - { text: "Infarctus avec sus-décalage du segment ST" }
+    explanation: "La troponine qui monte dit que du muscle meurt. Sans elle, ce serait un angor instable."
+    sources: [esc-sca-2024]
+
+  - id: q-reperfusion
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Infarctus avec sus-décalage depuis 2 heures. L'hôpital le plus proche qui fait l'angioplastie est à 3 heures de route. Aucune contre-indication. Que proposer ?"
+    options:
+      - { text: "Le transfert seul, sans autre traitement" }
+      - { text: "Attendre la troponine" }
+      - { text: "Une thrombolyse", correct: true }
+      - { text: "Un patch de trinitrine" }
+    explanation: "L'artère ne serait pas ouverte dans les 120 minutes : on dissout le caillot, puis on transfère. On n'attend pas la troponine : le sus-décalage suffit."
+    sources: [stemi-delais-2025, esc-sca-2024, rcp-actilyse]
+
+  - id: q-abyss
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "AβYSS : 23,8 % d'accidents chez ceux qui arrêtent le bêtabloquant, 21,1 % chez ceux qui continuent. Combien d'accidents de plus pour 1 000 patients qui arrêtent ?"
+    answer: "27"
+    explanation: "23,8 − 21,1 = 2,7 %, soit 27 pour 1 000 sur environ 3 ans."
+    sources: [abyss-2024]
+
+  - id: q-protege
+    type: qrm
+    tracks: [all]
+    stem: "Après un infarctus, quels médicaments servent à éviter un nouvel accident ?"
+    options:
+      - { text: "La trinitrine en spray" }
+      - { text: "Une statine", correct: true }
+      - { text: "L'aspirine à faible dose", correct: true }
+      - { text: "L'ivabradine" }
+      - { text: "Un IEC, si le cœur se contracte mal", correct: true }
+    explanation: "La trinitrine et l'ivabradine soulagent la douleur. Elles ne protègent pas de l'infarctus."
+    sources: [has-scc-2021, ema-procoralan]
+
+  - id: q-bb-arret
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Infarctus il y a deux ans, FEVG à 60 %, aucune crise. Le patient veut arrêter son bêtabloquant. Quelle réponse est juste ?"
+    options:
+      - { text: "Les essais ont montré qu'il doit le prendre à vie" }
+      - { text: "Il peut l'arrêter seul, d'un coup" }
+      - { text: "Il faut le remplacer par du vérapamil" }
+      - { text: "Les essais se contredisent : décision du cardiologue, et arrêt progressif", correct: true }
+    explanation: "AβYSS n'a pas démontré que l'arrêt était aussi sûr ; SMART-DECISION l'a démontré, avec d'autres patients et d'autres critères."
+    sources: [abyss-2024, smart-decision-2026, rcp-bisoprolol]
+
+  - id: q-spasme
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Une femme a des douleurs la nuit, au repos. Ses coronaires ne sont pas rétrécies ; on prouve un spasme. Quel traitement choisir ?"
+    options:
+      - { text: "Propranolol" }
+      - { text: "Amlodipine", correct: true }
+      - { text: "Bisoprolol" }
+      - { text: "Ivabradine" }
+    explanation: "L'inhibiteur calcique détend l'artère. Le bêtabloquant peut favoriser le spasme."
+    sources: [rcp-amlodipine, rcp-bisoprolol, esc-scc-2025]
+
+  - id: q-comptoir
+    type: qru
+    tracks: [pharmacie, medecine]
+    stem: "Ordonnance après un infarctus : aspirine, ticagrélor, atorvastatine, ramipril, bisoprolol. Quelle ligne manque ?"
+    options:
+      - { text: "Trinitrine d'action rapide", correct: true }
+      - { text: "Ibuprofène en cas de douleur" }
+      - { text: "Diltiazem" }
+      - { text: "Un deuxième bêtabloquant" }
+    explanation: "Le patient doit avoir de quoi traiter une crise. L'ibuprofène peut gêner l'aspirine, le diltiazem ne va pas avec le bisoprolol."
+    sources: [has-scc-2021]
+
+  - id: q-infirmier
+    type: qru
+    tracks: [infirmier]
+    stem: "Un patient hospitalisé dit que sa poitrine se serre. Tension 14/8. Après avoir appelé, quel geste ne doit pas attendre la fin de la douleur ?"
+    options:
+      - { text: "Une radiographie du thorax" }
+      - { text: "Un dosage du cholestérol" }
+      - { text: "Un ECG", correct: true }
+      - { text: "La pose d'un patch de trinitrine" }
+    explanation: "L'ECG se fait en urgence. Une anomalie peut ne se voir que pendant la douleur."
+    sources: [esc-sca-2024]
+
+  - id: q-sage-femme
+    type: qru
+    tracks: [maieutique]
+    stem: "À 34 semaines, une femme de 41 ans, fumeuse, a une douleur entre les épaules, des sueurs et du mal à respirer. Que faire ?"
+    options:
+      - { text: "La rassurer : c'est le poids du ventre" }
+      - { text: "Appeler le médecin et demander un ECG tout de suite", correct: true }
+      - { text: "Donner un antiacide et la revoir demain" }
+      - { text: "Coller un patch de trinitrine" }
+    explanation: "La douleur entre les épaules et l'essoufflement peuvent être les signes d'un syndrome coronarien aigu, surtout chez une femme."
+    sources: [esc-sca-2024]
+
+  - id: q-dentiste
+    type: qru
+    tracks: [odontologie]
+    stem: "Un patient a un ulcère de la joue depuis six semaines. Il prend aspirine, bisoprolol, nicorandil et atorvastatine. Lequel est le premier suspect ?"
+    options:
+      - { text: "L'atorvastatine" }
+      - { text: "Le bisoprolol" }
+      - { text: "L'aspirine à faible dose avalée" }
+      - { text: "Le nicorandil", correct: true }
+    explanation: "Le nicorandil peut creuser des ulcères. On écrit au médecin, et on cherche aussi les autres causes."
+    sources: [has-scc-2021]
+
+  - id: q-kine
+    type: qru
+    tracks: [reeducation]
+    stem: "Pendant le vélo, un patient angineux se tient la mâchoire et grimace. Que faire d'abord ?"
+    options:
+      - { text: "Arrêter l'effort et l'asseoir", correct: true }
+      - { text: "Baisser un peu la résistance et continuer" }
+      - { text: "Masser la mâchoire" }
+      - { text: "Attendre la fin de la série" }
+    explanation: "L'angor peut se sentir dans la mâchoire. On arrête, puis la trinitrine selon son ordonnance."
+    sources: [has-scc-2021]
