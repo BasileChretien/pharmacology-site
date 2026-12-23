@@ -68,7 +68,7 @@ A site in another language translates the lessons and `src/i18n/fr.ts`, nothing 
   `src/i18n/fr.ts`. Templates use `{name}` placeholders, filled by `fill()`.
 - Formulas are TeX in the strings file, because symbols change with the language (CE50, EC50).
 - Numbers go through `numberFormatter(strings.locale)`: never `toFixed` into a text.
-- Pictograms hold no letters. Shapes carry the meaning: capsule for the drug, dot for an ion,
+- Pictograms hold no letters. Shapes carry the meaning: capsule for the drug, dot for an ion or a message of the body,
   square for a substrate, diamond for a protein.
 - Pictograms are drawn to be recognised, in the manner of a plain textbook plate: the digestive
   wall is a row of cells over a capillary with red cells, the intestine a coiled tube, the liver

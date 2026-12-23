@@ -188,11 +188,11 @@ Le clopidogrel doit être **activé** par le foie, surtout par l'enzyme **CYP2C1
   items={[
     {
       label: "Foie habituel",
-      scene: "fate-prodrug",
+      scene: "fate-prodrug-block",
       states: ["Avalé", "Après le foie"],
       text: "Le comprimé n'agit pas tel quel.",
-      off: "La molécule est inactive.",
-      on: "Une petite partie devient active. Elle peut alors se fixer sur la plaquette.",
+      off: "La molécule est inactive : l'ADP agit toujours sur la plaquette.",
+      on: "Une petite partie devient active. Elle prend la place de l'ADP : la plaquette est bloquée.",
     },
     {
       label: "Avec l'oméprazole",
