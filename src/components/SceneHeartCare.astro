@@ -17,6 +17,7 @@ export const HEART_CARE_SCENES = [
   'ldl-receptor',
   'plaque-years',
   'fluid-spread',
+  'bed-legs',
 ] as const;
 export type HeartCareSceneName = (typeof HEART_CARE_SCENES)[number];
 
@@ -118,7 +119,10 @@ const PICTURES: Record<HeartCareSceneName, Picture> = {
   },
   'plaque-clot': {
     base: [...ARTERY, plaque(34)],
-    off: cells([[18, 62], [40, 90], [70, 60], [118, 54], [170, 62], [206, 90], [222, 60]]),
+    off: [
+      ...cells([[18, 62], [40, 90], [70, 60], [118, 54], [170, 62], [206, 90], [222, 60]]),
+      platelets([[56, 74], [94, 58], [146, 58], [190, 76]]),
+    ],
     on: [
       ...cells([[14, 58], [34, 74], [16, 92], [54, 58], [54, 90]]),
       platelets([[90, 52], [104, 50], [120, 50], [136, 50], [150, 54], [96, 62], [112, 60], [128, 60], [144, 62], [86, 66], [156, 68]]),
@@ -168,6 +172,23 @@ const PICTURES: Record<HeartCareSceneName, Picture> = {
     base: ARTERY,
     off: [plaque(6), ...cells([[20, 60], [48, 86], [84, 66], [120, 82], [160, 60], [200, 86]])],
     on: [plaque(44), ...ldl([[104, 84], [122, 76], [138, 88], [118, 96], [86, 100], [156, 100]]), ...cells([[20, 60], [36, 90], [120, 50], [212, 72]])],
+  },
+  // Passive leg raising: half-sitting in bed, then the bed lowers the trunk and lifts the legs.
+  'bed-legs': {
+    base: [],
+    off: [
+      shape('crs-axis', 'M34 62L104 118H214'),
+      shape('crs-person', disc(48, 44, 13)),
+      shape('inf-body', 'M60 58L108 104H206M76 74L104 78'),
+      ...dots([[136, 96], [158, 96], [180, 96]], 3.5),
+    ],
+    on: [
+      shape('crs-axis', 'M26 118H120L208 62'),
+      shape('crs-person', disc(38, 98, 13)),
+      shape('inf-body', 'M54 104H118L198 52M68 104L96 98'),
+      arrow(170, 48, 122, 80),
+      ...dots([[70, 88], [88, 86], [106, 84]], 3.5),
+    ],
   },
   'fluid-spread': {
     base: [shape('stroma', 'M-2 -2H242V152H-2z'), ...WATER_VESSEL],

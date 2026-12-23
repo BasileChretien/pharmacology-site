@@ -34,6 +34,7 @@ import { arrow, box, capillary, ellipse, metabolite, pill, redCell, shape, squar
 
 export const SCENES = [
   'receptor',
+  'receptor-blocked',
   'channel',
   'enzyme',
   'transporter',
@@ -200,6 +201,12 @@ const PICTURES: Record<string, Picture> = {
     base: [CYTOPLASM, ...bilayer(62, [[109, 131]]), ...receptor(0)],
     off: pill(34, 14),
     on: [...pill(107, 27), ...signal(0)],
+  },
+  // An antagonist: the body's own message acts, then the medicine takes its place and stays silent.
+  'receptor-blocked': {
+    base: [CYTOPLASM, ...bilayer(62, [[109, 131]]), ...receptor(0)],
+    off: [dot(120, 32), dot(64, 24), dot(176, 20), ...signal(0)],
+    on: [...pill(107, 27), dot(78, 16), dot(64, 34), dot(176, 20)],
   },
   channel: {
     base: [
