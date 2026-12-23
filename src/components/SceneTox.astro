@@ -10,6 +10,7 @@ export const TOX_SCENES = [
   'tissue-hide',
   'urine-trap',
   'toxin-wrap',
+  'iron-claw',
   'toxin-gate',
   'line-call',
   'qrs-wide',
@@ -101,7 +102,7 @@ const PICTURES: Record<ToxSceneName, Picture> = {
   },
   'tissue-hide': {
     base: [shape('birth-blood', box(8, 30, 60, 100, 8)), shape('birth-tissue', box(84, 14, 148, 126, 10))],
-    off: [...dots([[24, 48], [50, 54], [30, 76], [54, 92], [26, 108], [48, 116], [36, 60]]), ...dots([[120, 80]])],
+    off: [...dots([[28, 50], [48, 80], [28, 110]]), ...dots([[108, 40], [144, 34], [184, 44], [214, 70], [120, 72], [160, 78], [196, 98], [104, 108], [142, 120], [180, 126]])],
     on: [...dots([[38, 80]]), ...dots([[104, 36], [136, 32], [170, 40], [206, 34], [112, 66], [146, 62], [184, 70], [214, 66], [100, 98], [132, 94], [166, 100], [200, 98], [118, 124], [152, 126], [188, 124]]), arrow(60, 50, 92, 50)],
   },
   'urine-trap': {
@@ -113,6 +114,16 @@ const PICTURES: Record<ToxSceneName, Picture> = {
     base: [],
     off: [heart(180, 76), ...dots([[36, 40], [66, 70], [40, 104], [86, 110], [96, 46]], 'pain-flame', 7), arrow(108, 60, 142, 66), arrow(104, 100, 142, 92)],
     on: [heart(180, 76), ...([[36, 48], [70, 78], [40, 116], [92, 118], [98, 48]] as Point[]).flatMap(([x, y]) => [shape('pain-flame', disc(x, y, 7)), antibody(x, y - 18)]), tick(180, 26)],
+  },
+  'iron-claw': {
+    base: [shape('birth-tissue', box(-6, 78, 252, 14)), shape('urine', box(-6, 92, 252, 52))],
+    off: [heart(186, 40), ...dots([[30, 26], [58, 54], [82, 24], [106, 52]], 'pain-flame', 7), arrow(118, 34, 150, 36)],
+    on: [
+      heart(186, 40),
+      ...([[34, 34], [82, 40], [58, 116], [112, 112], [164, 116]] as Point[]).flatMap(([x, y]) => [shape('pain-flame', disc(x, y, 7)), shape('pain-stop', `M${x + 9} ${y - 11}A14 14 0 1 0 ${x + 9} ${y + 11}`)]),
+      arrow(124, 44, 124, 90),
+      arrow(192, 128, 232, 128),
+    ],
   },
   'toxin-gate': {
     base: [shape('target', box(100, 48, 40, 56, 8))],

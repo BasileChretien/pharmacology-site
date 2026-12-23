@@ -54,7 +54,7 @@ questions:
       - { text: "La vitesse d'absorption dans l'intestin" }
       - { text: "Le volume de distribution", correct: true }
       - { text: "Le nombre de comprimés avalés" }
-    explanation: "0,8 L/kg pour le lithium, 16 L/kg pour l'amitriptyline. La machine ne lave que le sang : il faut que le produit y soit."
+    explanation: "0,8 L/kg pour le lithium, 16 L/kg pour l'amitriptyline. La machine ne lave que le sang : il faut qu'il en contienne assez. Le lithium est surtout dans les tissus, lui aussi, mais bien moins que l'amitriptyline."
     sources: [rcp-lithium, rcp-amitriptyline, srlf-2020]
 
   - id: concentration-calcul
@@ -145,11 +145,15 @@ questions:
     explanation: "Ces trois antidotes attrapent le dabigatran, le cyanure et le fer. Le glucagon, lui, contourne le bêtabloquant en passant par un autre récepteur."
     sources: [ema-praxbind, ema-cyanokit, rcp-deferoxamine, srlf-2020]
 
-  - id: toxidrome-qroc
-    type: qroc
+  - id: toxidrome-peau
+    type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Complétez : agitation, pupilles larges, peau sèche et rouge, urines bloquées. C'est un syndrome …"
-    answer: "anticholinergique"
+    stem: "Agitation, pupilles larges, peau sèche et rouge, urines bloquées. Quel est ce syndrome ?"
+    options:
+      - { text: "Le syndrome sympathomimétique (adrénergique)" }
+      - { text: "Le syndrome opioïde" }
+      - { text: "Le syndrome cholinergique" }
+      - { text: "Le syndrome anticholinergique (atropinique)", correct: true }
     explanation: "La peau sèche fait la différence avec la cocaïne et les amphétamines, où la peau est moite."
     sources: [toxidromes-2025]
 
