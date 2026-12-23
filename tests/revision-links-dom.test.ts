@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // The two places outside the review page that show the reader's cards: the menu and a lesson.
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PROGRESS_EVENT, wireDue } from '../src/lib/due-notice-dom';
 import { mountLessonRevision } from '../src/lib/lesson-revision-dom';
 import { saveProgress } from '../src/lib/progress-store';
@@ -13,9 +13,15 @@ const dueYesterday = {
 };
 const dueLater = { ...dueYesterday, dueAt: new Date(now.getTime() + 9 * 86_400_000).toISOString() };
 
+// The menu reads the real clock, so the clock is held at the date of the saved cards.
 beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'], now });
   localStorage.clear();
   document.body.innerHTML = '';
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe('the count in the menu', () => {
