@@ -3,7 +3,7 @@
 // drug on its way to a tissue (two cases to compare).
 // They hold no text. The words that say what each state shows come from the lesson, beside
 // the picture, so the picture itself is hidden from screen readers.
-// Shapes carry the meaning: capsule = drug, round dot = ion or a message of the body, square = substrate, diamond = protein.
+// Shapes carry the meaning: capsule = drug, round dot = ion, message of the body or small chemical group, square = substrate, diamond = protein.
 import '../styles/scene-core.css';
 import '../styles/scene-autonomic.css';
 import '../styles/scene-variability.css';
@@ -206,7 +206,7 @@ const PICTURES: Record<string, Picture> = {
   // A prodrug whose metabolite blocks: the capsule leaves the body's message through, its metabolite does not.
   'fate-prodrug-block': {
     base: [CYTOPLASM, ...bilayer(62, [[166, 188]]), ...receptor(57)],
-    off: [...pill(28, 24), dot(177, 32), ...signal(57)],
+    off: [...pill(28, 24), dot(177, 32), dot(222, 22), ...signal(57)],
     on: [...metabolite(164, 27), dot(134, 18), dot(222, 22)],
   },
   // An antagonist: the body's own message acts, then the medicine takes its place and stays silent.
