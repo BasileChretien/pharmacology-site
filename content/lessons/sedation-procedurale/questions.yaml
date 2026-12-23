@@ -1,0 +1,170 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: douleur
+    type: qru
+    tracks: [all]
+    stem: "Pour un pansement très douloureux, un patient reçoit seulement du midazolam. Que se passe-t-il ?"
+    options:
+      - { text: "Il n'a plus mal" }
+      - { text: "Il a mal, mais risque de ne pas s'en souvenir", correct: true }
+      - { text: "Il est protégé par l'amnésie" }
+      - { text: "Il dort comme sous anesthésie générale" }
+    explanation: "Oublier n'est pas ne pas souffrir. Il faut un antalgique ou une anesthésie locale."
+    sources: [rcp-midazolam]
+
+  - id: air
+    type: qrm
+    tracks: [all]
+    stem: "Chez quels patients le MEOPA est-il contre-indiqué ?"
+    options:
+      - { text: "Pneumothorax", correct: true }
+      - { text: "Ventre très distendu par des gaz", correct: true }
+      - { text: "Asthme stable, sans crise" }
+      - { text: "Gaz injecté dans l'œil il y a un mois", correct: true }
+    explanation: "Dans les trois cas, de l'air ou du gaz piégé peut gonfler."
+    sources: [rcp-meopa]
+
+  - id: masque
+    type: qru
+    tracks: [all]
+    stem: "Un enfant de 6 ans repousse le masque de MEOPA en pleurant. Que faire ?"
+    options:
+      - { text: "Tenir le masque fermement jusqu'à l'effet" }
+      - { text: "Arrêter, le rassurer, chercher un autre moyen", correct: true }
+      - { text: "Augmenter le débit et recommencer de force" }
+      - { text: "Le faire tenir par deux adultes" }
+    explanation: "Le masque n'est jamais imposé : on perd la sécurité et la confiance."
+    sources: [rcp-meopa]
+
+  - id: delai
+    type: qru
+    tracks: [all]
+    stem: "Un soignant pose le masque de MEOPA et pique 30 secondes plus tard. Le patient crie. Quelle est l'erreur ?"
+    options:
+      - { text: "Le mélange ne calme jamais les piqûres" }
+      - { text: "Le masque aurait dû être retiré" }
+      - { text: "Il fallait attendre au moins 3 minutes", correct: true }
+      - { text: "Il fallait d'abord donner de l'oxygène pur" }
+    explanation: "L'effet complet demande au moins 3 minutes d'inhalation."
+    sources: [rcp-meopa]
+
+  - id: age
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Patiente de 78 ans, sédation consciente par midazolam dans la veine. Quelle première dose ?"
+    options:
+      - { text: "5 mg" }
+      - { text: "2,5 mg" }
+      - { text: "0,5 mg", correct: true }
+      - { text: "0,05 mg/kg toutes les minutes" }
+    explanation: "Après 60 ans : 0,5 à 1 mg, puis on attend."
+    sources: [rcp-midazolam]
+
+  - id: flumazenil-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une patiente réveillée par le flumazénil veut rentrer 15 minutes plus tard. Que répondre ?"
+    options:
+      - { text: "Oui : l'antidote a éliminé le midazolam" }
+      - { text: "Oui, si sa saturation est normale" }
+      - { text: "Oui, si un proche la ramène en voiture" }
+      - { text: "Non : elle peut se rendormir quand l'antidote cesse d'agir", correct: true }
+    explanation: "Le flumazénil prend la place du midazolam sans l'éliminer, et dure moins longtemps."
+    sources: [rcp-flumazenil]
+
+  - id: calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Midazolam à 5 mg/mL. On prélève 1 mL et on complète à 5 mL. Quelle concentration obtient-on, en mg/mL ?"
+    answer: "1"
+    explanation: "5 mg dans 5 mL : 1 mg/mL. Une solution moins concentrée aide à titrer."
+    sources: [rcp-midazolam]
+
+  - id: ketamine-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quel antécédent contre-indique la kétamine ?"
+    options:
+      - { text: "Un AVC", correct: true }
+      - { text: "Un asthme" }
+      - { text: "Une allergie à la pénicilline" }
+      - { text: "Un diabète de type 2" }
+    explanation: "Elle fait monter la tension. Un AVC ancien suffit à la contre-indiquer."
+    sources: [rcp-ketamine]
+
+  - id: contraction
+    type: qru
+    tracks: [maieutique, medecine]
+    stem: "Pendant le travail, à quel moment commencer à inhaler le MEOPA ?"
+    options:
+      - { text: "Au pic de la douleur" }
+      - { text: "Entre deux contractions seulement" }
+      - { text: "Au tout début de la contraction", correct: true }
+      - { text: "Après la contraction" }
+    explanation: "L'effet met du temps à venir : on prend de l'avance sur la douleur."
+    sources: [rcp-meopa]
+
+  - id: association
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "On doit associer midazolam et morphine. Quelles précautions ?"
+    options:
+      - { text: "De petites doses titrées", correct: true }
+      - { text: "Une surveillance prolongée", correct: true }
+      - { text: "Les deux antidotes prêts", correct: true }
+      - { text: "Du flumazénil donné d'avance à tous" }
+    explanation: "Les effets sur la respiration s'ajoutent. L'antidote se prépare, il ne se donne pas d'office."
+    sources: [sedation-urgence-2010, rcp-midazolam]
+
+  - id: b12
+    type: qru
+    tracks: [all]
+    stem: "Fourmillements des pieds et démarche instable chez un jeune qui inhale souvent du protoxyde d'azote. Quelle vitamine est en cause ?"
+    options:
+      - { text: "La vitamine C" }
+      - { text: "La vitamine B12", correct: true }
+      - { text: "La vitamine D" }
+      - { text: "La vitamine K" }
+    explanation: "Le protoxyde d'azote la rend inactive. La gaine des nerfs s'abîme."
+    sources: [rcp-meopa]
+
+  - id: seance
+    type: qru
+    tracks: [reeducation, infirmier]
+    stem: "Deux heures après une sédation par midazolam, le patient semble réveillé. Comment lui donner les consignes d'exercices ?"
+    options:
+      - { text: "À l'oral, une seule fois" }
+      - { text: "Par écrit, et à l'accompagnant", correct: true }
+      - { text: "À l'oral, en lui faisant répéter" }
+      - { text: "Par téléphone, une heure plus tard" }
+    explanation: "Le midazolam fait oublier ce qui est dit autour du soin."
+    sources: [rcp-midazolam]
+
+  - id: titrer
+    type: qroc
+    tracks: [all]
+    stem: "Comment appelle-t-on la méthode qui donne de petites doses répétées jusqu'à l'effet voulu ?"
+    answer: "titration"
+    explanation: "On attend l'effet de chaque dose avant la suivante."
+    sources: [rcp-midazolam]
+
+  - id: enfant-midazolam
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Enfant de 8 ans, 30 kg. Sédation consciente : midazolam dans la veine, première dose de 0,05 mg/kg. Solution à 1 mg/mL. Quel volume, en mL ?"
+    answer: "1,5"
+    explanation: "0,05 × 30 = 1,5 mg, soit 1,5 mL à 1 mg/mL. Avec une ampoule à 5 mg/mL, le même volume en contiendrait cinq fois plus."
+    sources: [rcp-midazolam]
+
+  - id: cas-choix
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme de 45 ans, épaule luxée, très douloureuse. Il a un pneumothorax. Quel choix convient pour commencer ?"
+    options:
+      - { text: "MEOPA seul" }
+      - { text: "Midazolam seul" }
+      - { text: "MEOPA et midazolam" }
+      - { text: "Morphine titrée, avec surveillance", correct: true }
+    explanation: "Le pneumothorax interdit le MEOPA. Le midazolam n'enlève pas la douleur."
+    sources: [rcp-meopa, rcp-midazolam, sedation-urgence-2010]

@@ -1,0 +1,174 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: gencives-cause
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 30 ans a les gencives qui recouvrent une partie des dents. Un traitement a commencé il y a 3 mois. Lequel est le plus suspect ?"
+    options:
+      - { text: "Le paracétamol" }
+      - { text: "L'oméprazole" }
+      - { text: "La phénytoïne", correct: true }
+      - { text: "La metformine" }
+    explanation: "La phénytoïne touche 20 à 57 % des patients, et le délai de 1 à 3 mois correspond."
+    sources: [aafp-bouche-2020, rcp-phenytoine]
+
+  - id: gencives-decision
+    type: qru
+    tracks: [all]
+    stem: "Un patient épileptique bien équilibré a les gencives gonflées sous phénytoïne. Quelle conduite est la bonne ?"
+    options:
+      - { text: "Renforcer l'hygiène des dents et écrire au prescripteur", correct: true }
+      - { text: "Lui dire d'arrêter la phénytoïne dès ce soir" }
+      - { text: "Couper la gencive avant toute autre mesure" }
+      - { text: "Donner un antifongique pendant deux semaines" }
+    explanation: "La plaque aggrave le gonflement. Seul le prescripteur change l'antiépileptique : un arrêt brutal expose aux crises."
+    sources: [aafp-bouche-2020]
+
+  - id: miconazole-interactions
+    type: qrm
+    tracks: [all]
+    stem: "Avec quels médicaments le miconazole buccal est-il contre-indiqué ?"
+    options:
+      - { text: "La warfarine", correct: true }
+      - { text: "Le paracétamol" }
+      - { text: "Le gliclazide", correct: true }
+      - { text: "L'amoxicilline" }
+    explanation: "Le miconazole freine leur dégradation : hémorragie avec l'AVK, hypoglycémie avec le sulfamide."
+    sources: [rcp-miconazole-buccal]
+
+  - id: muguet-ordonnance
+    type: qru
+    tracks: [medecine, pharmacie, odontologie, infirmier]
+    stem: "Une résidente sous fluindione a un muguet. Quel traitement local convient ?"
+    options:
+      - { text: "Le miconazole en gel, 4 fois par jour" }
+      - { text: "Le miconazole en comprimé à coller sur la gencive" }
+      - { text: "Aucun, un muguet guérit toujours seul" }
+      - { text: "L'amphotéricine B en suspension buvable", correct: true }
+    explanation: "Les deux formes de miconazole sont contre-indiquées avec un AVK. L'amphotéricine B passe très peu dans le sang."
+    sources: [rcp-miconazole-buccal, rcp-amphotericine-orale]
+
+  - id: mtx-alarme
+    type: qru
+    tracks: [all]
+    stem: "Une patiente sous méthotrexate pour une polyarthrite a des plaies dans la bouche depuis 2 jours. Que faire ?"
+    options:
+      - { text: "Prendre la dose prévue demain, puis en parler au prochain rendez-vous" }
+      - { text: "Ne pas prendre la dose suivante et appeler le médecin le jour même", correct: true }
+      - { text: "Prendre la moitié de la dose prévue" }
+      - { text: "Faire des bains de bouche pendant un mois" }
+    explanation: "Une bouche ulcérée peut annoncer une toxicité grave. On vérifie aussi que la prise est bien hebdomadaire."
+    sources: [rcp-methotrexate]
+
+  - id: onmm-avant-traitement
+    type: qru
+    tracks: [all]
+    stem: "Un cancer du sein avec métastases osseuses va être traité par dénosumab à forte dose. Que faire d'abord ?"
+    options:
+      - { text: "Commencer, puis voir le dentiste au bout d'un an" }
+      - { text: "Donner un antibiotique pendant tout le traitement" }
+      - { text: "Faire un bilan dentaire et les extractions nécessaires, puis attendre la cicatrisation", correct: true }
+      - { text: "Commencer à demi-dose pendant les soins dentaires" }
+    explanation: "L'extraction pendant le traitement est le premier déclencheur d'ostéonécrose. On la fait donc avant."
+    sources: [ufsbd-osteonecrose-2021, ema-xgeva]
+
+  - id: onmm-classer
+    type: qrm
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Quels patients sont à risque élevé d'ostéonécrose de la mâchoire ?"
+    options:
+      - { text: "Zolédronate mensuel pour des métastases", correct: true }
+      - { text: "Alendronate depuis 1 an, sans autre facteur de risque" }
+      - { text: "Alendronate depuis 7 ans", correct: true }
+      - { text: "Alendronate depuis 2 ans, avec un traitement immunosuppresseur", correct: true }
+    explanation: "Le risque est faible seulement si trois conditions sont réunies : faible dose, moins de 4 ans, aucun autre facteur."
+    sources: [ufsbd-osteonecrose-2021]
+
+  - id: onmm-dent
+    type: qru
+    tracks: [odontologie, medecine]
+    stem: "Une molaire infectée, chez un patient à risque élevé d'ostéonécrose de la mâchoire. Quelle option préférer ?"
+    options:
+      - { text: "L'extraction immédiate au cabinet" }
+      - { text: "Un implant à la place" }
+      - { text: "Un antibiotique seul, sans soigner la dent" }
+      - { text: "Le traitement de racine, sous antibiotique", correct: true }
+    explanation: "On supprime l'infection sans blesser l'os. L'extraction est à éviter."
+    sources: [ufsbd-osteonecrose-2021]
+
+  - id: seche-pilocarpine
+    type: qru
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Pourquoi associer la pilocarpine à l'amitriptyline est-il peu logique ?"
+    options:
+      - { text: "L'une stimule et l'autre bloque le même type de récepteur", correct: true }
+      - { text: "La pilocarpine freine la destruction de l'amitriptyline" }
+      - { text: "Elles assèchent toutes les deux la bouche" }
+      - { text: "La pilocarpine empêche d'avaler l'amitriptyline" }
+    explanation: "La pilocarpine stimule le récepteur muscarinique, l'amitriptyline le bloque. Mieux vaut revoir l'amitriptyline."
+    sources: [rcp-pilocarpine, rcp-amitriptyline]
+
+  - id: iec-urgence
+    type: qru
+    tracks: [all]
+    stem: "La langue d'un homme sous ramipril depuis 3 ans gonfle depuis une heure. Quelle conduite ?"
+    options:
+      - { text: "Sauter la prise du soir et attendre demain" }
+      - { text: "Remplacer le ramipril par le périndopril" }
+      - { text: "Appeler le 15", correct: true }
+      - { text: "Prendre un antihistaminique et surveiller à la maison" }
+    explanation: "L'angio-œdème peut boucher la gorge. Il peut survenir après des années, et contre-indique tous les IEC."
+    sources: [rcp-ramipril, aafp-bouche-2020]
+
+  - id: ulcere-angor
+    type: qroc
+    tracks: [all]
+    stem: "Complétez : chez un patient traité pour un angor, des ulcères de la bouche qui ne guérissent pas font suspecter un médicament, le …"
+    answer: "nicorandil"
+    explanation: "Ces ulcères ne guérissent qu'à l'arrêt du nicorandil, décidé par le prescripteur."
+    sources: [rcp-nicorandil]
+
+  - id: bouche-conseils
+    type: qrm
+    tracks: [all]
+    stem: "Quels conseils donner à une personne qui a la bouche sèche ?"
+    options:
+      - { text: "Sucer des bonbons sucrés toute la journée" }
+      - { text: "Boire souvent par petites gorgées", correct: true }
+      - { text: "Mâcher un chewing-gum sans sucre", correct: true }
+      - { text: "Se brosser les dents avec un dentifrice riche en fluor", correct: true }
+    explanation: "Le sucre, sans salive pour le diluer, accélère les caries."
+    sources: [aafp-bouche-2020]
+
+  - id: bebe-muguet
+    type: qru
+    tracks: [maieutique, pharmacie, medecine, infirmier]
+    stem: "Un bébé de 6 semaines a un muguet. Sa mère a gardé un gel buccal de miconazole. Que lui dire ?"
+    options:
+      - { text: "L'appliquer au fond de la gorge avec le doigt" }
+      - { text: "L'appliquer sur la tétine à chaque sieste" }
+      - { text: "Ne pas l'utiliser et montrer le bébé", correct: true }
+      - { text: "L'utiliser à demi-dose" }
+    explanation: "Avant 4 mois, le gel est contre-indiqué : il peut boucher la gorge."
+    sources: [rcp-miconazole-buccal]
+
+  - id: amphotericine-volume
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Adulte : amphotéricine B en suspension, 1,5 g par jour en 3 prises. La suspension contient 100 mg/mL. Quel volume par prise, en mL ?"
+    answer: "5"
+    explanation: "1 500 mg ÷ 100 = 15 mL par jour, soit 5 mL par prise : une cuillère à café."
+    sources: [rcp-amphotericine-orale]
+
+  - id: cas-integre
+    type: qrm
+    tracks: [medecine, pharmacie, odontologie, infirmier]
+    stem: "Femme de 70 ans sous méthotrexate pour une polyarthrite. Elle prend de l'ibuprofène depuis une semaine. Plaies de la bouche depuis ce matin, 38,7 °C. Que faire ?"
+    options:
+      - { text: "Demander une prise de sang en urgence", correct: true }
+      - { text: "Ne plus prendre de méthotrexate ni d'ibuprofène jusqu'à l'avis médical", correct: true }
+      - { text: "Coller un comprimé de miconazole et attendre 48 heures" }
+      - { text: "Vérifier que le méthotrexate est bien pris une fois par semaine", correct: true }
+    explanation: "L'AINS peut freiner l'élimination du méthotrexate. Plaies et fièvre font craindre une chute des globules blancs."
+    sources: [rcp-methotrexate]
