@@ -54,6 +54,14 @@ describe('risk in 100 people', () => {
   });
 });
 
+describe('wording of a single event', () => {
+  it('puts no plural verb after a count that can be 1', () => {
+    for (const state of [risk(4, 25), risk(4, 75)]) {
+      expect(riskView(state, strings).description).not.toMatch(/\b1 (l'|auraient)/);
+    }
+  });
+});
+
 describe('confidence interval of a difference', () => {
   it('is centred on the observed difference and narrows with the size of the trial', () => {
     const small = differenceOf(trial(50, 10));

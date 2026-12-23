@@ -660,7 +660,7 @@ export const fr = {
     formulaNote:
       "Essai inventé. Le nombre de sujets à traiter est arrondi à l'entier supérieur. Le dessin compte des personnes en moyenne : on ne sait jamais laquelle a évité l'événement.",
     describe:
-      "100 personnes traitées. Sans traitement, {baseline} auraient eu l'événement. Avec le traitement, {treated} l'ont encore et {spared} l'évitent : le risque baisse de {reduction} % en valeur relative, mais de {spared} pour 100 en valeur absolue. Pour les {unchanged} autres, le traitement ne change rien à cet événement. Il faut traiter {nnt} personnes pour en éviter un.",
+      "100 personnes traitées. Événements sans traitement : {baseline}. Avec le traitement : {treated}. Événements évités : {spared}. Le risque baisse de {reduction} % en valeur relative, mais de {spared} pour 100 en valeur absolue. Pour les {unchanged} autres, le traitement ne change rien à cet événement. Il faut traiter {nnt} personnes pour en éviter un.",
   },
   trialInterval: {
     points: '{value} points',
