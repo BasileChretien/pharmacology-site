@@ -1,0 +1,154 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: surcharge-cas
+    type: qru
+    tracks: [all]
+    stem: "Une femme de 84 ans, insuffisante cardiaque, reçoit une deuxième poche. Elle s'essouffle, sa tension monte à 185/95. Que faire en premier ?"
+    options:
+      - { text: "Ralentir et surveiller" }
+      - { text: "Donner du paracétamol et poursuivre" }
+      - { text: "Arrêter la transfusion, l'asseoir et appeler le médecin", correct: true }
+      - { text: "Passer la fin de la poche plus vite" }
+    explanation: "Le tableau évoque une surcharge. On arrête d'abord. Oxygène et diurétique viennent ensuite."
+    sources: [ansm-hemovigilance-2024, has-cgr-2014]
+
+  - id: abo-signes
+    type: qrm
+    tracks: [infirmier, medecine, pharmacie, maieutique]
+    stem: "Trois minutes après le début d'une poche de globules rouges, le patient frissonne et a très mal au dos. Quels gestes sont justes ?"
+    options:
+      - { text: "Arrêter la transfusion", correct: true }
+      - { text: "Garder la voie veineuse", correct: true }
+      - { text: "Vérifier l'identité, la poche et le carton", correct: true }
+      - { text: "Reprendre plus lentement après dix minutes" }
+    explanation: "Une incompatibilité ABO est possible. On ne reprend pas cette poche."
+    sources: [sfts-hemovigilance-2019, instruction-transfusion-2026]
+
+  - id: carton-lecture
+    type: qru
+    tracks: [infirmier, medecine, pharmacie, maieutique]
+    stem: "Sur le carton, le patient réagit avec l'anti-A et l'anti-B. La poche ne réagit avec aucun des deux. Que conclure ?"
+    options:
+      - { text: "Le patient est AB et la poche O : compatible", correct: true }
+      - { text: "Le patient est O et la poche AB : incompatible" }
+      - { text: "Le patient est AB et la poche O : incompatible" }
+      - { text: "Le carton est raté" }
+    explanation: "Une réaction montre que l'antigène est présent. Le patient a A et B. La poche n'en a aucun : elle convient."
+    sources: [instruction-transfusion-2026, has-cgr-2014]
+
+  - id: plasma-ab
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Quel plasma peut-on donner à un patient dont on ne connaît pas le groupe ?"
+    options:
+      - { text: "Du plasma O" }
+      - { text: "Du plasma AB", correct: true }
+      - { text: "Du plasma A" }
+      - { text: "Aucun" }
+    explanation: "Le plasma AB ne contient ni anti-A ni anti-B. Pour le plasma, la règle est l'inverse de celle des globules rouges."
+    sources: [ansm-plasma-2012]
+
+  - id: plaquettes-fievre
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous chimiothérapie, une patiente a 15 G/L de plaquettes et 39 °C. Elle ne saigne pas. Que faire pour les plaquettes ?"
+    options:
+      - { text: "Attendre 10 G/L" }
+      - { text: "Transfuser, car la fièvre fait passer le seuil à 20 G/L", correct: true }
+      - { text: "Transfuser seulement si elle saigne" }
+      - { text: "Donner du plasma" }
+    explanation: "Sans facteur de risque, le seuil est de 10 G/L. Avec une fièvre à 38,5 °C ou plus, il monte à 20 G/L."
+    sources: [has-plaquettes-2015]
+
+  - id: dent-plaquettes
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Une extraction dentaire est nécessaire. Le patient a 28 G/L de plaquettes. Quelle est la bonne conduite ?"
+    options:
+      - { text: "Extraire au cabinet avec une suture" }
+      - { text: "Extraire au cabinet après avoir donné de l'acide tranexamique" }
+      - { text: "Organiser le soin à l'hôpital, avec des plaquettes au-dessus de 50 G/L", correct: true }
+      - { text: "Extraire après un bain de bouche" }
+    explanation: "Le seuil pour une extraction est de 50 G/L. L'acide tranexamique et la suture aident, mais ne remplacent pas les plaquettes."
+    sources: [has-plaquettes-2015]
+
+  - id: debit-calcul
+    type: calcul
+    tracks: [infirmier, medecine, pharmacie, maieutique]
+    stem: "Une poche de 300 mL doit passer en 2 heures avec une tubulure de 15 gouttes par mL. Quel débit, en gouttes par minute ? Arrondissez à l'unité."
+    answer: "38"
+    explanation: "300 ÷ 120 = 2,5 mL par minute. 2,5 × 15 = 37,5, soit 38 gouttes par minute."
+    sources: [has-cgr-2014]
+
+  - id: plasma-calcul
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "On prescrit du plasma à 15 mL/kg à un patient de 70 kg. Quel volume, en mL ?"
+    answer: "1050"
+    explanation: "15 × 70 = 1 050 mL. Ce volume expose à une surcharge : on surveille."
+    sources: [ansm-plasma-2012]
+
+  - id: duree-rai
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Complétez par un nombre : en règle générale, une RAI est valable… heures."
+    answer: "72"
+    explanation: "Le délai peut aller à 21 jours si elle est négative, sans transfusion, grossesse ni greffe dans les six mois."
+    sources: [instruction-transfusion-2026]
+
+  - id: fievre-poche
+    type: qru
+    tracks: [infirmier, medecine, pharmacie, maieutique]
+    stem: "Pendant une transfusion, la température passe de 37 à 38,6 °C, avec des frissons. La patiente se sent assez bien. Que faire ?"
+    options:
+      - { text: "Donner du paracétamol et continuer" }
+      - { text: "Continuer, car c'est toujours bénin" }
+      - { text: "Ralentir de moitié" }
+      - { text: "Arrêter, appeler, et chercher une infection ou une incompatibilité", correct: true }
+    explanation: "La réaction fébrile bénigne est un diagnostic d'élimination. Le paracétamol donné en continuant masquerait une cause grave."
+    sources: [ansm-rfnh-2018, instruction-transfusion-2026]
+
+  - id: concordance
+    type: qrm
+    tracks: [infirmier, medecine, pharmacie, maieutique]
+    stem: "Que vérifie-t-on au lit du patient avant chaque poche de globules rouges ?"
+    options:
+      - { text: "Son identité, qu'il énonce lui-même", correct: true }
+      - { text: "Le groupe, la RAI et le numéro de la poche", correct: true }
+      - { text: "La compatibilité ABO, sur le carton", correct: true }
+      - { text: "Le taux de plaquettes du jour" }
+    explanation: "Le contrôle est fait par la personne qui transfuse, pour chaque poche, sans interruption."
+    sources: [instruction-transfusion-2026]
+
+  - id: seuil-tolerance
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une femme de 83 ans, 50 kg, sans maladie du cœur connue, a 8,6 g/dL d'hémoglobine. Elle est essoufflée et a mal dans la poitrine en marchant. Que proposer ?"
+    options:
+      - { text: "Pas de transfusion : elle est au-dessus de 7 g/dL" }
+      - { text: "Une poche, lentement, puis réévaluer", correct: true }
+      - { text: "Deux poches d'emblée pour dépasser 10 g/dL" }
+      - { text: "Du plasma, moins risqué à son âge" }
+    explanation: "L'anémie est mal supportée : le seuil passe à 10 g/dL. À 50 kg, une poche apporte environ 1,5 g/dL : on commence par une."
+    sources: [has-cgr-2014, had-cgr-2021]
+
+  - id: taco-trali
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Deux heures après du plasma, un homme de 45 ans au cœur sain est essoufflé, fiévreux, avec une tension à 90/50. Rien n'évoque une surcharge. À quoi pense-t-on d'abord ?"
+    options:
+      - { text: "Une surcharge (TACO)" }
+      - { text: "Une réaction fébrile bénigne" }
+      - { text: "Une allo-immunisation" }
+      - { text: "Une lésion du poumon (TRALI)", correct: true }
+    explanation: "Moins de 6 heures, tension basse, cœur sain : c'est un tableau de TRALI. On cherche aussi une infection de la poche. Dans la surcharge, la tension monte."
+    sources: [ansm-trali-2023]
+
+  - id: gain-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une patiente de 50 kg a 6,5 g/dL. À ce poids, une poche apporte environ 1,5 g/dL. Quel taux attend-on après une poche, en g/dL ?"
+    answer: "8"
+    explanation: "6,5 + 1,5 = 8 g/dL. C'est une estimation : on contrôle le taux et la tolérance avant de décider d'une autre poche."
+    sources: [had-cgr-2021]

@@ -1,0 +1,146 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: interaction-clari
+    type: qru
+    tracks: [all]
+    stem: "Un patient greffé du rein, sous tacrolimus, reçoit de la clarithromycine. Trois jours plus tard, il tremble et sa créatininémie monte. Quelle est l'explication la plus probable ?"
+    options:
+      - { text: "La clarithromycine a accéléré l'élimination du tacrolimus" }
+      - { text: "La clarithromycine a freiné l'élimination du tacrolimus, qui s'accumule", correct: true }
+      - { text: "Le tacrolimus a empêché la clarithromycine d'agir" }
+      - { text: "La clarithromycine a détruit les lymphocytes de la greffe" }
+    explanation: "La clarithromycine bloque le CYP3A4, qui élimine le tacrolimus. La concentration monte : tremblement, atteinte du rein. On dose et on appelle le centre."
+    sources: [rcp-tacrolimus]
+
+  - id: cibles-associer
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Quelles associations entre un médicament et sa cible sont exactes ?"
+    options:
+      - { text: "Ciclosporine et calcineurine", correct: true }
+      - { text: "Basiliximab et récepteur de l'interleukine 2", correct: true }
+      - { text: "Mycophénolate et protéine mTOR" }
+      - { text: "Évérolimus et protéine mTOR", correct: true }
+    explanation: "Le mycophénolate bloque l'IMPDH, une enzyme qui fabrique la guanine."
+    sources: [ema-cellcept, rcp-everolimus, ema-simulect, rcp-ciclosporine]
+
+  - id: millepertuis-greffe
+    type: qru
+    tracks: [all]
+    stem: "Une patiente greffée sous ciclosporine achète du millepertuis pour son moral. Quel est le risque ?"
+    options:
+      - { text: "Une insuffisance rénale par excès de ciclosporine" }
+      - { text: "Une baisse des globules blancs" }
+      - { text: "Un rejet, car la ciclosporine baisse", correct: true }
+      - { text: "Une chute de tension" }
+    explanation: "Le millepertuis accélère l'élimination de la ciclosporine. L'association est contre-indiquée."
+    sources: [rcp-ciclosporine]
+
+  - id: c0-erreur
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On vous demande de prélever une C0 de tacrolimus. Le patient a pris sa gélule il y a deux heures. Que faites-vous ?"
+    options:
+      - { text: "Vous ne prélevez pas pour une C0 et vous reprogrammez avant une prise", correct: true }
+      - { text: "Vous prélevez et vous notez C0 sur le tube" }
+      - { text: "Vous prélevez et vous divisez le résultat par deux" }
+      - { text: "Vous donnez une seconde gélule puis vous prélevez" }
+    explanation: "La C0 se mesure juste avant la prise. Deux heures après, la concentration est plus haute et ne se compare pas à la cible."
+    sources: [has-greffe-2007]
+
+  - id: goutte-aza
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient greffé prend de l'azathioprine. On veut traiter sa goutte au long cours. Quelle affirmation est exacte ?"
+    options:
+      - { text: "Le fébuxostat est le bon choix, car il n'interagit pas" }
+      - { text: "L'allopurinol est possible à dose pleine" }
+      - { text: "L'azathioprine protège des crises de goutte" }
+      - { text: "L'allopurinol et le fébuxostat sont tous deux contre-indiqués", correct: true }
+    explanation: "Tous deux bloquent la xanthine oxydase. La 6-mercaptopurine s'accumule et la moelle osseuse est menacée."
+    sources: [rcp-azathioprine]
+
+  - id: vaccins-greffe
+    type: qrm
+    tracks: [all]
+    stem: "Un adulte greffé du rein, sous traitement, demande quels vaccins il peut recevoir. Lesquels sont possibles ?"
+    options:
+      - { text: "Grippe injectable", correct: true }
+      - { text: "Pneumocoque", correct: true }
+      - { text: "Rougeole-oreillons-rubéole" }
+      - { text: "Fièvre jaune" }
+    explanation: "Grippe injectable et pneumocoque sont non vivants. Les deux autres sont vivants : contre-indiqués."
+    sources: [calendrier-2026, hcsp-immunodeprimes-2014]
+
+  - id: mmf-projet
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Une femme greffée du rein, sous mycophénolate et tacrolimus, souhaite une grossesse. Que faire en premier ?"
+    options:
+      - { text: "Arrêter les deux médicaments dès le test positif" }
+      - { text: "Garder le traitement et surveiller par échographie" }
+      - { text: "Préparer le projet avec le centre, qui remplace le mycophénolate avant la conception", correct: true }
+      - { text: "Remplacer le tacrolimus par l'évérolimus" }
+    explanation: "Le mycophénolate provoque des malformations. On le remplace avant, sous contraception. Le tacrolimus peut rester. L'évérolimus est à éviter pendant la grossesse."
+    sources: [ema-cellcept, has-greffe-2007]
+
+  - id: dose-aza-calcul
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Un patient de 80 kg a un déficit partiel en TPMT. La dose habituelle choisie est de 2 mg/kg par jour. On commence à 50 % de cette dose. Quelle dose par jour, en mg ?"
+    answer: "80"
+    explanation: "2 × 80 = 160 mg par jour. La moitié : 80 mg. Elle reste dans les 30 à 70 % recommandés."
+    sources: [rcp-azathioprine]
+
+  - id: seuil-creat-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "La créatininémie la plus basse d'un greffé est de 120 µmol/L. À partir de quelle valeur, en µmol/L, faut-il joindre le centre de greffe ?"
+    answer: "144"
+    explanation: "Seuil : 20 % de plus que la plus basse. 120 × 1,20 = 144 µmol/L."
+    sources: [has-greffe-2007]
+
+  - id: enzyme-tpmt
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Complétez : avant l'azathioprine, on recherche un déficit d'une enzyme désignée par quatre lettres, la…"
+    answer: "TPMT"
+    explanation: "La thiopurine S-méthyltransférase inactive le médicament. Son absence expose à une atteinte grave de la moelle osseuse."
+    sources: [rcp-azathioprine]
+
+  - id: fievre-urgence
+    type: qru
+    tracks: [all]
+    stem: "Une femme greffée du rein a 39,2 °C, des frissons et se sent très mal. Quelle est la bonne conduite ?"
+    options:
+      - { text: "Attendre 72 heures, délai prévu par la HAS" }
+      - { text: "Arrêter elle-même ses immunosuppresseurs" }
+      - { text: "Prendre du paracétamol et revoir le médecin la semaine suivante" }
+      - { text: "Demander un avis médical en urgence, sans attendre", correct: true }
+    explanation: "Le délai de 48 à 72 heures vaut pour une fièvre banale bien supportée. Frissons et malaise font craindre une infection grave. Et on n'arrête jamais seul."
+    sources: [has-greffe-2007]
+
+  - id: effets-tacro
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, reeducation]
+    stem: "Quels effets indésirables font penser à un excès de tacrolimus ?"
+    options:
+      - { text: "Un tremblement des mains", correct: true }
+      - { text: "Une créatininémie qui monte", correct: true }
+      - { text: "Un potassium qui monte", correct: true }
+      - { text: "Une baisse de la tension" }
+    explanation: "Rein, nerfs et potassium sont touchés. On dose le tacrolimus. La tension, elle, monte plutôt."
+    sources: [rcp-tacrolimus]
+
+  - id: cas-abces
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Un patient greffé sous tacrolimus, sans allergie, a un abcès dentaire avec fièvre. Quel choix évite l'interaction sur le CYP3A4 ?"
+    options:
+      - { text: "La clarithromycine avec de l'ibuprofène" }
+      - { text: "L'amoxicilline, avec un appel au centre de greffe", correct: true }
+      - { text: "L'érythromycine seule" }
+      - { text: "La spiramycine avec du kétoprofène" }
+    explanation: "Clarithromycine et érythromycine font monter le tacrolimus. Ibuprofène et kétoprofène, des anti-inflammatoires, ajoutent un risque pour le rein. On draine l'abcès dans tous les cas."
+    sources: [rcp-tacrolimus, rcp-ciclosporine]
