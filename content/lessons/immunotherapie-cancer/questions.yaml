@@ -1,0 +1,174 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: mecanisme-q
+    type: qru
+    tracks: [all]
+    stem: "Le pembrolizumab se fixe sur PD-1. Quelle est la conséquence ?"
+    options:
+      - { text: "La tumeur ne peut plus copier son ADN" }
+      - { text: "Le lymphocyte T n'est plus freiné par la tumeur", correct: true }
+      - { text: "Le lymphocyte T est détruit" }
+      - { text: "Les vaisseaux de la tumeur se ferment" }
+    explanation: "PD-1 est un frein. L'anticorps empêche PD-L1 et PD-L2 de l'actionner."
+    sources: [ema-keytruda]
+
+  - id: delai-q
+    type: qru
+    tracks: [all]
+    stem: "Un patient a fini son immunothérapie il y a cinq mois. Il est épuisé et a de fortes céphalées inhabituelles. Que penser ?"
+    options:
+      - { text: "Le médicament est éliminé : il faut chercher ailleurs" }
+      - { text: "La fatigue est normale : on attend le prochain rendez-vous" }
+      - { text: "Un effet immunomédié reste possible : avis le jour même", correct: true }
+      - { text: "C'est un sevrage de l'immunothérapie" }
+    explanation: "L'hypophyse peut être touchée. L'effet sur l'immunité dure bien après la dernière perfusion."
+    sources: [inca-ici-2025]
+
+  - id: diarrhee-q
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous ipilimumab, une patiente a une diarrhée forte avec du sang et de la fièvre. Quelles propositions sont justes ?"
+    options:
+      - { text: "On l'hospitalise", correct: true }
+      - { text: "On cherche aussi une infection", correct: true }
+      - { text: "On donne du lopéramide" }
+      - { text: "On prévoit un corticoïde par la veine", correct: true }
+    explanation: "Grade 3 au moins. Le lopéramide expose à la perforation. On prélève les selles sans retarder le corticoïde."
+    sources: [inca-ici-2025]
+
+  - id: hypothyroidie-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous nivolumab, la TSH est très haute et la T4 basse. Le cortisol est normal. Quelle conduite ?"
+    options:
+      - { text: "Prednisone à 1 mg/kg par jour et arrêt du nivolumab" }
+      - { text: "Surveillance simple, sans traitement" }
+      - { text: "Arrêt définitif du nivolumab, puis lévothyroxine" }
+      - { text: "Lévothyroxine, en poursuivant le nivolumab", correct: true }
+    explanation: "La glande est détruite : le corticoïde ne la sauve pas. On remplace l'hormone."
+    sources: [inca-ici-2025]
+
+  - id: surrenale-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient sous immunothérapie a 80/45 de tension, vomit et a une glycémie basse. On suspecte la surrénale. Que fait-on d'abord ?"
+    options:
+      - { text: "On prélève le cortisol et on injecte l'hydrocortisone aussitôt", correct: true }
+      - { text: "On attend le cortisol de 8 heures demain" }
+      - { text: "On donne de la prednisone par la bouche" }
+      - { text: "On donne de la lévothyroxine" }
+    explanation: "Attendre peut tuer. Et la lévothyroxine donnée seule peut aggraver une insuffisance surrénale."
+    sources: [inca-ici-2025]
+
+  - id: coeur-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, reeducation]
+    stem: "Trois semaines après la première perfusion de deux immunothérapies, un homme est essoufflé, a les cuisses faibles et une paupière qui tombe. Que craindre surtout ?"
+    options:
+      - { text: "Un déconditionnement" }
+      - { text: "Une atteinte du cœur et des muscles", correct: true }
+      - { text: "Une hypothyroïdie" }
+      - { text: "Une carence en fer" }
+    explanation: "La myocardite survient tôt, surtout avec deux médicaments, et s'accompagne souvent d'une atteinte des muscles. C'est une urgence."
+    sources: [inca-ici-2025]
+
+  - id: dose-pred-q
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Cas fictif. Pneumopathie de grade 2, femme de 60 kg. Schéma inventé pour le calcul : prednisone 1 mg/kg par jour pendant 7 jours, puis 40 mg par jour pendant 7 jours. Combien de comprimés de 20 mg faut-il pour ces 14 jours ?"
+    answer: "35"
+    explanation: "60 mg = 3 comprimés, pendant 7 jours : 21. Puis 40 mg = 2 comprimés, pendant 7 jours : 14. Total : 35. La descente continue ensuite."
+    sources: [inca-ici-2025]
+
+  - id: ordonnance-q
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Avant une première perfusion de pembrolizumab, vous relisez l'ordonnance d'un patient. Que faut-il rediscuter ?"
+    options:
+      - { text: "Un oméprazole pris depuis des années sans motif clair", correct: true }
+      - { text: "Un kétoprofène pris chaque semaine", correct: true }
+      - { text: "De la prednisone à 20 mg par jour", correct: true }
+      - { text: "Un vaccin inactivé contre la grippe prévu cette semaine" }
+    explanation: "L'IPP et l'AINS augmentent les risques du rein et de l'intestin. Au-dessus de 10 mg par jour, la prednisone peut affaiblir la réponse. Le vaccin inactivé est possible."
+    sources: [inca-ici-2025]
+
+  - id: auto-immune-q
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Une femme a une polyarthrite rhumatoïde. Peut-elle recevoir une immunothérapie ?"
+    options:
+      - { text: "Non, c'est une contre-indication" }
+      - { text: "Oui, avec 30 mg de prednisone en prévention" }
+      - { text: "Oui, en la prévenant du risque de poussée et avec un suivi conjoint", correct: true }
+      - { text: "Oui, après l'arrêt de tout son traitement de fond" }
+    explanation: "Ce n'est pas une contre-indication. Un corticoïde préventif n'est pas indiqué : il peut affaiblir l'effet."
+    sources: [inca-ici-2025]
+
+  - id: cart-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Trois jours après une perfusion de cellules CAR-T, un patient a 40 °C, des frissons et une tension qui baisse. Quel traitement vise le mécanisme ?"
+    options:
+      - { text: "L'adrénaline" }
+      - { text: "Le tocilizumab", correct: true }
+      - { text: "Le filgrastim" }
+      - { text: "La lévothyroxine" }
+    explanation: "C'est un probable relargage de cytokines. Le tocilizumab bloque le récepteur de l'interleukine 6. On cherche aussi une infection."
+    sources: [ema-kymriah]
+
+  - id: cart-ident-q
+    type: qru
+    tracks: [infirmier, pharmacie]
+    stem: "La poche de cellules CAR-T porte un identifiant différent de celui du patient. Que faire ?"
+    options:
+      - { text: "Perfuser si le groupe sanguin et le nom de famille concordent" }
+      - { text: "Perfuser lentement, sous surveillance" }
+      - { text: "Faire signer le médecin, puis perfuser" }
+      - { text: "Ne pas perfuser et appeler le centre", correct: true }
+    explanation: "Les cellules viennent du patient et ne vont qu'à lui."
+    sources: [ema-kymriah]
+
+  - id: sigle-q
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Complétez : les cellules CAR-T de type tisagenlecleucel reconnaissent, sur les lymphocytes B, la protéine ________."
+    answer: "CD19"
+    explanation: "Les lymphocytes B sains la portent aussi : ils disparaissent, et les anticorps manquent."
+    sources: [ema-kymriah]
+
+  - id: cas-seance-q
+    type: qru
+    tracks: [reeducation]
+    stem: "En séance, une patiente sous immunothérapie depuis deux mois tousse et s'essouffle au moindre pas, ce qui est nouveau. Que faire ?"
+    options:
+      - { text: "Travailler la respiration et réévaluer dans une semaine" }
+      - { text: "Arrêter la séance et lui conseiller d'en parler à la prochaine perfusion" }
+      - { text: "Arrêter l'effort et faire appeler l'équipe tout de suite", correct: true }
+      - { text: "Continuer à moitié de l'intensité" }
+    explanation: "Le poumon ou le cœur peuvent être touchés. Si l'essoufflement est brutal ou s'accompagne d'une douleur : 15 ou 112."
+    sources: [inca-ici-2025]
+
+  - id: grade-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous nivolumab, un patient a 5 selles de plus par jour que d'habitude, sans fièvre ni sang. Quelle conduite ?"
+    options:
+      - { text: "Continuer le nivolumab et surveiller tous les trois jours" }
+      - { text: "Suspendre le nivolumab et donner un corticoïde par la bouche", correct: true }
+      - { text: "Arrêter le nivolumab pour toujours et hospitaliser" }
+      - { text: "Continuer le nivolumab en doublant le lopéramide" }
+    explanation: "4 à 6 selles de plus : grade 2. On cherche aussi une infection. À partir de 7, c'est le grade 3 : hôpital et corticoïde par la veine."
+    sources: [inca-ici-2025]
+
+  - id: bouche-q
+    type: qru
+    tracks: [odontologie, maieutique]
+    stem: "Une patiente traitée par pembrolizumab a des plaies diffuses dans la bouche, des boutons et de la fièvre depuis hier. Que faire ?"
+    options:
+      - { text: "Un bain de bouche et un contrôle dans une semaine" }
+      - { text: "Un antiviral, car c'est sûrement un herpès" }
+      - { text: "Une cure courte de prednisolone" }
+      - { text: "Un appel immédiat de son équipe", correct: true }
+    explanation: "Une atteinte grave de la peau et des muqueuses est possible. Aucun corticoïde sans l'avis de l'oncologue."
+    sources: [inca-ici-2025]

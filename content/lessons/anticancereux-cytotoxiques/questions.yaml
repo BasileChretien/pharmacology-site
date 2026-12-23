@@ -1,0 +1,190 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: famille-q
+    type: qru
+    tracks: [all]
+    stem: "Un médicament bloque la dihydrofolate réductase. La cellule manque alors de briques pour copier son ADN. De quel médicament s'agit-il ?"
+    options:
+      - { text: "La vincristine" }
+      - { text: "Le cisplatine" }
+      - { text: "Le méthotrexate", correct: true }
+      - { text: "La doxorubicine" }
+    explanation: "Le méthotrexate est un antimétabolite. La vincristine vise la tubuline, le cisplatine s'accroche à l'ADN, la doxorubicine s'y glisse."
+    sources: [rcp-methotrexate-inj, rcp-vincristine, rcp-cisplatine, rcp-doxorubicine]
+
+  - id: tissus-q
+    type: qrm
+    tracks: [all]
+    stem: "Quels effets s'expliquent par l'atteinte de tissus sains qui se divisent vite ?"
+    options:
+      - { text: "La chute des neutrophiles", correct: true }
+      - { text: "Les plaies de la bouche", correct: true }
+      - { text: "La chute des cheveux", correct: true }
+      - { text: "L'insuffisance cardiaque tardive" }
+    explanation: "La moelle, la bouche et la racine des cheveux se renouvellent vite. Le cœur, lui, se divise peu : la doxorubicine l'abîme autrement, selon la dose cumulée."
+    sources: [rcp-doxorubicine, rcp-fluorouracile]
+
+  - id: creux-q
+    type: qru
+    tracks: [all]
+    stem: "Une patiente a reçu de la doxorubicine le 1er mars. Quel jour ses neutrophiles risquent-ils le plus d'être au plus bas ?"
+    options:
+      - { text: "Le 2 mars" }
+      - { text: "Le 12 mars", correct: true }
+      - { text: "Le 24 mars" }
+      - { text: "Le 31 mars" }
+    explanation: "Le creux se situe entre le 10e et le 14e jour. Les neutrophiles reviennent à la normale vers le 21e jour."
+    sources: [rcp-doxorubicine]
+
+  - id: dose-q
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Cas fictif. Doxorubicine prescrite à 50 mg/m². Surface corporelle : 1,6 m². Solution à 2 mg/mL. Quel volume de solution prélever, en mL ?"
+    answer: "40"
+    explanation: "Dose : 50 × 1,6 = 80 mg. Volume : 80 ÷ 2 = 40 mL."
+    sources: [rcp-doxorubicine]
+
+  - id: cumul-q
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Cas fictif. Une patiente a déjà reçu 5 cures de doxorubicine à 60 mg/m². On retient une limite de 550 mg/m². Combien de cures complètes de 50 mg/m² peut-elle encore recevoir au plus ?"
+    answer: "5"
+    explanation: "Déjà reçu : 5 × 60 = 300 mg/m². Il reste 550 − 300 = 250 mg/m², soit 250 ÷ 50 = 5 cures, si le cœur le permet."
+    sources: [rcp-doxorubicine]
+
+  - id: mesna-q
+    type: calcul
+    tracks: [pharmacie, infirmier]
+    stem: "Cas fictif. Ifosfamide : 3 000 mg. Le mesna représente 60 % de cette dose, en trois injections égales. Combien de mg par injection ?"
+    answer: "600"
+    explanation: "60 % de 3 000 = 1 800 mg. Divisé en trois : 600 mg, à l'heure 0, à la 4e et à la 8e heure."
+    sources: [rcp-mesna]
+
+  - id: vincristine-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Au bloc, un patient attend une ponction lombaire. On apporte de la vincristine dans une seringue. Que faire ?"
+    options:
+      - { text: "L'injecter par la ponction lombaire si l'ordonnance porte la voie intrathécale" }
+      - { text: "La garder au bloc et l'injecter dans la veine juste après la ponction" }
+      - { text: "La renvoyer : elle ne se donne que dans une veine", correct: true }
+      - { text: "La faire vérifier par un second soignant, puis l'utiliser" }
+    explanation: "Près de la moelle épinière, elle est mortelle. La préparer en poche et la garder loin d'une ponction lombaire évite la confusion."
+    sources: [rcp-vincristine]
+
+  - id: cisplatine-q
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient va recevoir du cisplatine. Que vérifier ou organiser ?"
+    options:
+      - { text: "Une clairance d'au moins 60 mL/min", correct: true }
+      - { text: "Des perfusions d'eau salée avant et après", correct: true }
+      - { text: "L'absence de gentamicine associée", correct: true }
+      - { text: "Un diurétique donné à la place des perfusions" }
+    explanation: "Le cisplatine abîme le rein. L'eau le protège ; un aminoside comme la gentamicine ajoute sa toxicité."
+    sources: [rcp-cisplatine]
+
+  - id: dpd-q
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient doit commencer du 5-fluorouracile. Uracilémie : 180 ng/mL, rein normal. Quelle conduite ?"
+    options:
+      - { text: "Dose habituelle, avec une surveillance rapprochée" }
+      - { text: "Dose de départ réduite de moitié" }
+      - { text: "Capécitabine en comprimés à la place" }
+      - { text: "Ni 5-fluorouracile ni capécitabine", correct: true }
+    explanation: "À partir de 150 ng/mL, on suspecte un déficit complet. La capécitabine devient du 5-fluorouracile : même danger."
+    sources: [inca-has-dpd-2018, rcp-fluorouracile]
+
+  - id: ordonnance-dpd-q
+    type: qru
+    tracks: [pharmacie]
+    stem: "Une ordonnance de capécitabine arrive, sans aucune mention de l'uracilémie. Que faites-vous ?"
+    options:
+      - { text: "Vous délivrez la moitié de la boîte en attendant" }
+      - { text: "Vous appelez le prescripteur avant toute délivrance", correct: true }
+      - { text: "Vous délivrez si le patient en a déjà pris" }
+      - { text: "Vous délivrez et notez l'oubli au dossier" }
+    explanation: "La mention « résultats uracilémie pris en compte » conditionne la délivrance. Le pharmacien la vérifie."
+    sources: [ansm-dpd-2021]
+
+  - id: capecitabine-q
+    type: qrm
+    tracks: [all]
+    stem: "Un patient prend de la capécitabine à la maison. Pour quels signes doit-il arrêter les comprimés et demander de l'aide le jour même ou aussitôt ?"
+    options:
+      - { text: "Des mains rouges, gonflées et douloureuses", correct: true }
+      - { text: "Six selles liquides de plus que d'habitude par jour", correct: true }
+      - { text: "Une douleur dans la poitrine", correct: true }
+      - { text: "Une fatigue légère en fin de journée" }
+    explanation: "Les deux premiers signes imposent l'arrêt et un appel le jour même. La douleur dans la poitrine : 15 ou 112."
+    sources: [rcp-capecitabine, rcp-fluorouracile]
+
+  - id: folinique-q
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Complétez : après une forte dose de méthotrexate, on protège les cellules saines en donnant de l'acide ________."
+    answer: "folinique"
+    explanation: "C'est la forme déjà activée de l'acide folique. Elle contourne l'enzyme bloquée."
+    sources: [rcp-methotrexate-inj, rcp-folinate]
+
+  - id: irinotecan-q
+    type: qru
+    tracks: [all]
+    stem: "Cinq jours après l'irinotécan, une patiente a une première selle liquide. Pas de fièvre. Elle a du lopéramide prescrit pour cela. Que fait-elle ?"
+    options:
+      - { text: "Elle attend le lendemain pour voir si cela passe" }
+      - { text: "Elle boit beaucoup et commence le lopéramide aussitôt", correct: true }
+      - { text: "Elle boit moins pour assécher les selles" }
+      - { text: "Elle double la dose de lopéramide pendant quatre jours" }
+    explanation: "La diarrhée tardive peut déshydrater vite. On boit et on traite dès la première selle, 48 heures au plus."
+    sources: [rcp-irinotecan]
+
+  - id: lyse-q
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient a un gros lymphome et un déficit en G6PD. On craint une lyse tumorale. Quel médicament est contre-indiqué ?"
+    options:
+      - { text: "L'allopurinol" }
+      - { text: "Le sérum salé en perfusion" }
+      - { text: "La rasburicase", correct: true }
+      - { text: "L'ondansétron" }
+    explanation: "La rasburicase produit de l'eau oxygénée, qui fait éclater les globules rouges en cas de déficit en G6PD."
+    sources: [ema-fasturtec]
+
+  - id: cas-methotrexate
+    type: qrm
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Un patient reçoit du méthotrexate à forte dose demain. Son dentiste lui a prescrit de l'amoxicilline, et il prend de l'oméprazole. Qu'en penser ?"
+    options:
+      - { text: "L'amoxicilline peut freiner la sortie du méthotrexate par le rein", correct: true }
+      - { text: "L'oméprazole peut faire monter le méthotrexate dans le sang", correct: true }
+      - { text: "Il faut appeler l'équipe avant la perfusion", correct: true }
+      - { text: "Il suffit d'espacer les prises de deux heures" }
+    explanation: "Les deux font monter le méthotrexate pendant des heures ou des jours. Espacer les prises ne change rien : le problème est dans le rein, pas dans l'estomac."
+    sources: [rcp-methotrexate-inj]
+
+  - id: contraception-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une femme de 34 ans a fini il y a huit mois une chimiothérapie avec 5-fluorouracile et oxaliplatine. Elle souhaite une grossesse. Que lui dire ?"
+    options:
+      - { text: "Le délai est passé : 6 mois suffisent" }
+      - { text: "Il faut encore 7 mois au moins, à cause de l'oxaliplatine", correct: true }
+      - { text: "Le délai ne concerne que les hommes" }
+      - { text: "Il faut attendre 7 mois de plus, à cause du 5-fluorouracile" }
+    explanation: "On retient le délai le plus long : 15 mois après l'oxaliplatine pour une femme. Elle en parle avec son oncologue."
+    sources: [rcp-oxaliplatine, rcp-fluorouracile]
+
+  - id: signature-q
+    type: qrm
+    tracks: [all]
+    stem: "Quelles associations entre médicament et organe menacé sont justes ?"
+    options:
+      - { text: "Bléomycine et poumon", correct: true }
+      - { text: "Doxorubicine et cœur", correct: true }
+      - { text: "Vincristine et vessie" }
+      - { text: "Cisplatine et oreille", correct: true }
+    explanation: "La vincristine touche les nerfs et l'intestin. La vessie est menacée par le cyclophosphamide et l'ifosfamide."
+    sources: [rcp-bleomycine, rcp-doxorubicine, rcp-cisplatine, rcp-vincristine]

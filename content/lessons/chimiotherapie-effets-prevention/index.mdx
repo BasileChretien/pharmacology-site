@@ -1,0 +1,512 @@
+---
+title: "Chimiothérapie : prévenir, repérer, réagir"
+summary: "La fièvre qui n'attend pas demain, les nausées que l'on prévient, le produit qui sort de la veine, la peau, la bouche et la fertilité."
+level: cycle-2
+tracks: [all]
+curriculum: [med-r2c:330, med-r2c:sdd-254, pha-internat:42, pha-a-suivi, pha-a-etp, core-iatrogenie, ide-b1, ide-b3, ipa-rx-onco]
+review:
+  status: drafted
+sources:
+  - id: freres-2015
+    title: "Freres P. et al. La neutropénie fébrile. Rev Med Liège 2015;70(4):195-200"
+    publisher: "Revue médicale de Liège"
+    url: "https://rmlg.uliege.be/download/2671/1976/P.-Freres_2015_70_4_0.pdf"
+    accessed: 2026-12-23
+  - id: nvai-afsos-2024
+    title: "Prise en charge des nausées et vomissements anticancéreux-induits, août 2024"
+    publisher: "Association francophone des soins oncologiques de support"
+    url: "https://afsos.org/wp-content/uploads/2024/09/AFSOS-referentiel-NVAI_0824.pdf"
+    accessed: 2026-12-23
+  - id: clb-extravasation-2021
+    title: "Extravasation d’une chimiothérapie au domicile du patient (8 mars 2021)"
+    publisher: "Centre Léon Bérard"
+    url: "https://www.centreleonberard.fr/sites/default/files/2022-12/extravasation_dune_chimiotherapie_au_domicile_du_patient.pdf"
+    accessed: 2026-12-23
+  - id: ema-savene
+    title: "Savene (dexrazoxane) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/savene-epar-product-information_fr.pdf"
+    accessed: 2026-12-24
+  - id: inca-fertilite-2024
+    title: "Préservation de la fertilité : fiche (2024)"
+    publisher: "Institut national du cancer"
+    url: "https://cancer.fr/content/download/8162/file/inca-FichePreservationFertilite-2024-@.pdf?version=7"
+    accessed: 2026-12-23
+  - id: rcp-capecitabine
+    title: "Capecitabine Biogaran 500 mg, comprimé pelliculé (capécitabine) : résumé des caractéristiques du produit, version du 4 septembre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61174695/extrait"
+    accessed: 2026-12-23
+  - id: rcp-doxorubicine
+    title: "Doxorubicine Accord 2 mg/ml, solution pour perfusion (doxorubicine) : résumé des caractéristiques du produit, version du 20 novembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62783375/extrait"
+    accessed: 2026-12-23
+  - id: rcp-vincristine
+    title: "Vincristine Hospira 2 mg/2 ml, solution injectable (vincristine) : résumé des caractéristiques du produit, version du 10 novembre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60219803/extrait"
+    accessed: 2026-12-23
+  - id: rcp-oxaliplatine
+    title: "Oxaliplatine Accord 5 mg/ml, solution à diluer pour perfusion (oxaliplatine) : résumé des caractéristiques du produit, version du 27 octobre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67228961/extrait"
+    accessed: 2026-12-23
+  - id: rcp-irinotecan
+    title: "Irinotecan Accord 20 mg/mL, solution à diluer pour perfusion (irinotécan) : résumé des caractéristiques du produit, version du 7 avril 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65484054/extrait"
+    accessed: 2026-12-23
+  - id: rcp-cisplatine
+    title: "Cisplatine Accord 1 mg/ml, solution à diluer pour perfusion (cisplatine) : résumé des caractéristiques du produit, version du 30 juin 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62426576/extrait"
+    accessed: 2026-12-23
+  - id: rcp-paclitaxel
+    title: "Paclitaxel Ahcl 6 mg/ml, solution à diluer pour perfusion (paclitaxel) : résumé des caractéristiques du produit, version du 6 janvier 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65394660/extrait"
+    accessed: 2026-12-23
+  - id: rcp-fluorouracile
+    title: "Fluorouracile Accord 50 mg/ml, solution à diluer pour perfusion (fluorouracile) : résumé des caractéristiques du produit, version du 15 juin 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65502207/extrait"
+    accessed: 2026-12-23
+  - id: rcp-filgrastim
+    title: "Neupogen 30 MU/0,5 mL (0,6 mg/mL), solution injectable en seringue préremplie (filgrastim) : résumé des caractéristiques du produit, version du 22 juillet 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/66663761/extrait"
+    accessed: 2026-12-23
+  - id: rcp-ondansetron
+    title: "Zophren 4 mg, comprimé (ondansétron) : résumé des caractéristiques du produit, version du 28 août 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60530882/extrait"
+    accessed: 2026-12-23
+  - id: ema-aprepitant
+    title: "Emend (aprépitant) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/emend-epar-product-information_fr.pdf"
+    accessed: 2026-12-23
+  - id: has-atb-dentaire
+    title: "Prescription des antibiotiques en pratique bucco-dentaire, recommandation de bonne pratique (fiche de synthèse)"
+    publisher: "Haute Autorité de santé, adoptée le 16 juillet 2026"
+    url: "https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire"
+    accessed: 2026-12-04
+  - id: ipa-arrete-2025
+    title: "Arrêté du 25 avril 2025 modifiant l'arrêté du 18 juillet 2018 fixant les listes permettant l'exercice infirmier en pratique avancée (NOR TSSH2512327A, version initiale)"
+    publisher: "Journal officiel du 30 avril 2025, Légifrance"
+    url: "https://www.legifrance.gouv.fr/eli/arrete/2025/4/25/TSSH2512327A/jo/texte"
+    accessed: 2026-12-09
+  - id: ema-temodal
+    title: "Temodal (témozolomide) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/temodal-epar-product-information_fr.pdf"
+    accessed: 2026-12-24
+  - id: rcp-cyclophosphamide
+    title: "Endoxan 500 mg, poudre pour solution injectable (cyclophosphamide) : résumé des caractéristiques du produit, version du 21 mai 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64635418/extrait"
+    accessed: 2026-12-23
+updated: 2026-12-24
+---
+
+**M. Haddad**, 64 ans (personnage fictif), est traité pour un cancer du côlon : oxaliplatine et 5-fluorouracile, il y a **dix jours**. Samedi, 22 heures : **38,7 °C** et des frissons. Il se sent « juste grippé ». Il a du paracétamol. Il pense appeler lundi.
+
+Lundi, il sera peut-être trop tard. Cette leçon apprend à reconnaître ce qui n'attend pas, et à prévenir le reste.
+
+Avant de commencer : [la chimiothérapie classique](../anticancereux-cytotoxiques/) et le creux des globules. À lire aussi : [les médicaments contre les vomissements](../antiemetiques/).
+
+## La fièvre : une urgence, pas un symptôme
+
+### Reconnaître la neutropénie fébrile
+
+**Définition** [[1]](#source-freres-2015) :
+
+- une **fièvre** : plus de **38,5 °C** une fois, ou plus de **38 °C** deux fois à **2 heures** d'intervalle ;
+- **et** des **neutrophiles sous 500/mm³**, ou qui vont sans doute y tomber dans les jours qui viennent.
+
+**Cette définition sert à l'hôpital. À la maison, une seule règle : on appelle dès 38 °C.**
+
+**Pourquoi c'est grave.** Sans neutrophiles, une bactérie se multiplie sans frein. Il n'y a pas de pus, peu de signes : parfois **la fièvre est seule**. On meurt dans **2 à 20 %** des cas selon les situations [[1]](#source-freres-2015). On ne trouve le germe que dans **20 à 30 %** des cas : une recherche négative ne rassure pas.
+
+**Quand y penser ?** Toute fièvre pendant les semaines qui suivent une chimiothérapie. Le creux se situe souvent entre le **9ᵉ et le 14ᵉ jour** [[7]](#source-rcp-doxorubicine) [[13]](#source-rcp-fluorouracile).
+
+<Explorer
+  title="Le thermomètre et le téléphone"
+  task="Dites ce que le patient fait dans chaque cas."
+  items={[
+    { label: "La température", scene: "fever-call", states: ["Sous le seuil", "Au-dessus"], off: "La température reste sous 38 °C, le seuil en pointillés. Le téléphone est éteint.", on: "La température dépasse le seuil. Le patient appelle tout de suite.", text: "Le numéro à appeler, jour et nuit, est donné avant la première cure." },
+    { label: "Les neutrophiles au même moment", scene: "count-dip", states: ["Loin d'une cure", "Dix jours après"], off: "Les défenses sont là.", on: "La courbe est sous le seuil : la fièvre tombe au pire moment.", text: "On ne connaît pas le chiffre à la maison. On fait donc comme s'il était bas." },
+  ]}
+/>
+
+### Ce que l'on fait
+
+**Le patient** : il appelle **aussitôt** le numéro du service, ou le **15 (112)**. **Pas de paracétamol avant d'avoir appelé** : il cache la fièvre sans soigner l'infection.
+
+**À l'hôpital** [[1]](#source-freres-2015) :
+
+1. numération, rein, foie, et **deux paires d'hémocultures** (des cultures de sang) ;
+2. on regarde la bouche, la peau, le cathéter, le poumon, le ventre. **Pas de toucher rectal** : il ferait passer des bactéries dans le sang ;
+3. **antibiotique dans les 60 minutes**, sans attendre les résultats.
+
+**Le premier antibiotique passe d'abord.** Le score **MASCC** vient **ensuite** : il estime le risque de complication, pour choisir entre comprimés et perfusion, retour à la maison ou hôpital. On additionne :
+
+| Critère | Points |
+| --- | --- |
+| Gêne due à la fièvre : absente ou légère | 5 |
+| Gêne due à la fièvre : modérée | 3 |
+| Pas de tension basse (tension **systolique** au-dessus de 90 mmHg) | 5 |
+| Pas de bronchopneumopathie chronique obstructive (BPCO) | 4 |
+| Tumeur solide ; ou cancer du sang (**hémopathie maligne**) chez quelqu'un qui n'a jamais eu d'infection à champignon | 4 |
+| Pas de déshydratation | 3 |
+| Patient hors de l'hôpital quand la fièvre commence | 3 |
+| Moins de 60 ans | 2 |
+
+D'après [[1]](#source-freres-2015). On compte **une seule** ligne de symptômes.
+
+| Score | Risque | Traitement |
+| --- | --- | --- |
+| **21 ou plus** | faible | comprimés possibles : **amoxicilline-acide clavulanique + ciprofloxacine**, après avis de l'équipe, si le patient peut revenir vite |
+| **moins de 21** | élevé | hôpital, **par la veine** : céfépime, ceftazidime, pipéracilline-tazobactam ou un carbapénème |
+
+D'après [[1]](#source-freres-2015). **Allergie à la pénicilline ?** On le dit tout de suite : le choix change.
+
+**Exemple (cas fictif).** Femme de 58 ans, cancer du sein, à la maison. Symptômes modérés (3), tension normale (5), pas de BPCO (4), tumeur solide (4), déshydratée (0), hors de l'hôpital (3), moins de 60 ans (2). Total : **21**. Le risque est faible : les comprimés sont possibles. Mais elle est déshydratée : l'équipe peut choisir de la garder pour la perfuser. **Le score aide, il ne décide pas seul.**
+
+<Verif
+  question="Neuvième jour après une cure, 38,8 °C, le patient se sent bien. Que fait-il ?"
+  options={["Il appelle le service tout de suite", "Il reprend sa température demain", "Il commence un antibiotique gardé en réserve"]}
+  correct={0}
+  explication="Se sentir bien ne rassure pas. Sans neutrophiles, la fièvre est parfois le seul signe d'une infection grave."
+/>
+
+### Prévenir
+
+- **Se laver les mains**, éviter les personnes malades, soigner la bouche.
+- **Vaccins** : grippe, pneumocoque. Les vaccins **vivants** sont interdits pendant le traitement et des mois après [[20]](#source-rcp-cyclophosphamide). Voir [le calendrier vaccinal](../calendrier-vaccinal/).
+- **G-CSF** : un facteur de croissance qui fait remonter les neutrophiles. Il se commence **au moins 24 heures après** la chimiothérapie [[14]](#source-rcp-filgrastim). Voir [les facteurs de croissance](../facteurs-croissance-fer/).
+- **Témozolomide avec rayons** : un traitement prévient la **pneumocystose**, une infection du poumon par un champignon [[19]](#source-ema-temodal).
+
+### Les plaquettes basses
+
+La moelle fabrique aussi les **plaquettes**, qui arrêtent les saignements : elles baissent en même temps [[7]](#source-rcp-doxorubicine). Signes : saignements de nez, bleus sans choc, petits points rouges sur la peau. On évite l'**aspirine et les AINS**, les injections dans le muscle et les gestes qui saignent. Le chiffre à partir duquel un geste redevient possible se demande à l'équipe.
+
+## Les nausées : on les prévient avant la première cure
+
+Trois moments, trois mécanismes [[2]](#source-nvai-afsos-2024) :
+
+| Type | Quand | Ce qui domine |
+| --- | --- | --- |
+| **Aiguës** | dans les **24 premières heures** | la sérotonine de l'intestin |
+| **Retardées** | **après 24 heures**, pendant des jours | la substance P, dans le cerveau |
+| **Anticipées** | **avant** la cure, à l'odeur ou à la vue de l'hôpital | la mémoire d'une cure mal vécue |
+
+D'après [[2]](#source-nvai-afsos-2024) [[16]](#source-ema-aprepitant).
+
+**Les médicaments** : un **anti-NK1** (aprépitant) bloque la substance P ; un **sétron** (ondansétron) bloque la sérotonine ; un **anti-D2** (métoclopramide) bloque la dopamine ; la **dexaméthasone** est un corticoïde ; l'**olanzapine** en bloque plusieurs à la fois.
+
+**La règle** : c'est le médicament **le plus émétisant** (celui qui fait le plus vomir) du protocole qui fixe la prévention, dès la première cure [[2]](#source-nvai-afsos-2024).
+
+| Risque de vomir | Exemples | Prévention |
+| --- | --- | --- |
+| **Haut** : plus de 90 % | cisplatine ; doxorubicine **associée au** cyclophosphamide | anti-NK1 + sétron + corticoïde + olanzapine |
+| **Moyen** : 30 à 90 % | oxaliplatine, irinotécan, carboplatine | anti-NK1 + sétron + corticoïde |
+| **Faible** : 10 à 30 % | paclitaxel, docétaxel, 5-fluorouracile | **un seul** : corticoïde, sétron **ou** anti-D2 |
+| **Très faible** : moins de 10 % | vincristine, bléomycine | rien d'office |
+
+D'après [[2]](#source-nvai-afsos-2024). Les doses et les précautions sont dans [la leçon sur les antiémétiques](../antiemetiques/).
+
+- **Une seule nausée évitée compte** : elle évite aussi les nausées **anticipées** des cures suivantes.
+- **Risque plus fort** : femme, moins de 60 ans, vomissements de grossesse ou en voyage, nuit de moins de 7 heures [[2]](#source-nvai-afsos-2024).
+- **Sétrons** : ils **constipent** et donnent mal à la tête. Ils allongent le temps **QT** à l'électrocardiogramme [[15]](#source-rcp-ondansetron).
+- **Aprépitant et ifosfamide** : à éviter ensemble, par prudence [[2]](#source-nvai-afsos-2024).
+- **Aprépitant et contraception** : il affaiblit la **pilule** et les autres hormones. Préservatif ou autre méthode sans hormone pendant le traitement et **2 mois** après [[16]](#source-ema-aprepitant). Il fait aussi monter la dexaméthasone : on donne la **moitié** de la dose habituelle.
+- **À table** : 6 à 8 petits repas, froids ou tièdes (moins d'odeur), ni gras ni épicés ; boire entre les repas ; rester assis 30 minutes après [[2]](#source-nvai-afsos-2024). **Exception : sous oxaliplatine**, le froid réveille des décharges dans la gorge et les doigts [[9]](#source-rcp-oxaliplatine) : à température ambiante, jamais glacé.
+- **On rappelle l'équipe** à partir de **3 vomissements en 24 heures**, ou si boire devient impossible : à ce stade, une aide médicale est indiquée [[2]](#source-nvai-afsos-2024).
+
+<Explorer
+  variant="scale"
+  title="Quand vomit-on ?"
+  task="Suivez le temps, et dites ce qui domine."
+  items={[
+    { label: "Avant la cure", tick: "Anticipées", text: "Le souvenir suffit. On les évite en réussissant la toute première prévention." },
+    { label: "Les 24 premières heures", tick: "Aiguës", text: "L'intestin libère de la sérotonine : c'est le moment du sétron." },
+    { label: "Les jours suivants", tick: "Retardées", text: "La substance P domine : c'est le moment de l'anti-NK1 et du corticoïde." },
+  ]}
+/>
+
+<Verif
+  question="Un protocole associe cisplatine (haut risque) et vincristine (très faible). Quelle prévention ?"
+  options={["Celle de la vincristine", "Une moyenne des deux", "Celle du cisplatine"]}
+  correct={2}
+  explication="Le plus émétisant commande."
+/>
+
+## Le produit sort de la veine : l'extravasation
+
+La perfusion passe **à côté** de la veine. Selon le produit, la peau rougit ou meurt [[3]](#source-clb-extravasation-2021).
+
+| Groupe | Risque | Exemples |
+| --- | --- | --- |
+| **Vésicant** | **nécrose** : la peau, parfois le tendon et l'os | doxorubicine et autres anthracyclines, **vincristine**, paclitaxel |
+| **Irritant** | inflammation forte | cyclophosphamide, ifosfamide, oxaliplatine, docétaxel |
+| **Non irritant** | rougeur simple | 5-fluorouracile, méthotrexate, bléomycine |
+
+D'après [[3]](#source-clb-extravasation-2021). Le classement varie un peu d'un hôpital à l'autre : on suit la fiche du service.
+
+**Y penser** : le débit ralentit, la peau gonfle ou change de couleur, le patient **brûle** ou **pique**. La douleur peut venir **plus tard** : au moindre doute, on arrête sans l'attendre [[3]](#source-clb-extravasation-2021).
+
+**Réagir** [[3]](#source-clb-extravasation-2021) :
+
+1. **Arrêter** la perfusion. **Laisser l'aiguille en place.**
+2. Prévenir le patient et **appeler le médecin**.
+3. **Aspirer** 3 à 5 mL de sang par l'aiguille, puis la retirer. Avec une **chambre implantable** (boîtier sous la peau), c'est pareil : on regarde autour de l'aiguille de Huber et le long du trajet.
+4. **Tracer le contour** au feutre, photographier, noter l'heure et le volume.
+5. **Froid ou chaud**, selon le produit : une vessie de glace **protégée par une serviette**, ou un pansement chaud.
+6. Produit vésicant : le patient reste **à jeun**, avis du **chirurgien** en moins de **6 heures**.
+
+| Produit | Température | Antidote |
+| --- | --- | --- |
+| **Doxorubicine** et autres anthracyclines | **froid** | **dexrazoxane** par la veine |
+| **Vincristine** et sa famille | **chaud** | — |
+| **Oxaliplatine** | **ni chaud ni froid** | — |
+| **Les autres**, paclitaxel compris | froid | — |
+
+D'après [[3]](#source-clb-extravasation-2021) [[4]](#source-ema-savene).
+
+**Dexrazoxane (Savene)** : une perfusion par jour pendant **3 jours**, 1 000, 1 000 puis 500 mg/m² (au plus 2 000 mg par dose). La première **dans les 6 heures**. Clairance sous 40 mL/min : **moitié** de la dose. On retire la glace **au moins 15 minutes avant** : le froid ferme les vaisseaux, et l'antidote doit arriver par le sang. Pas de crème au **DMSO** en même temps [[4]](#source-ema-savene).
+
+<Explorer
+  title="La veine et la peau"
+  task="Repérez la fuite."
+  items={[
+    { label: "Perfusion de doxorubicine", scene: "vein-leak", states: ["Dans la veine", "À côté"], off: "Le produit part avec le sang.", on: "La pointe est sortie de la veine. Le produit s'étale sous la peau, qui brûle.", text: "On arrête, on aspire, on appelle. Chaque minute de plus étend la zone." },
+  ]}
+/>
+
+<Verif
+  question="Extravasation de vincristine. Que pose-t-on sur la peau ?"
+  options={["De la glace", "Du chaud", "Un pansement serré"]}
+  correct={1}
+  explication="Le chaud disperse la vincristine. La glace convient à la doxorubicine. Avec l'oxaliplatine, ni l'un ni l'autre."
+/>
+
+## La bouche, la peau, les cheveux
+
+### La bouche
+
+La **mucite** : la muqueuse de la bouche, qui se renouvelle vite, rougit puis s'ulcère.
+
+- **Avant la première cure** : consultation chez le dentiste, quand le délai le permet [[17]](#source-has-atb-dentaire).
+- **Pendant** : brosse très souple, rinçages doux, repas tièdes et mous.
+- **Plaies** : antalgiques, traitements posés dans la bouche. Une plaie est une **porte d'entrée** : fièvre et mucite ensemble, on appelle aussitôt.
+- L'**infirmier en pratique avancée** (IPA) en cancérologie peut prescrire des antiémétiques, des laxatifs, des émollients, des soins de bouche et certains antalgiques [[18]](#source-ipa-arrete-2025).
+
+### Les mains et les pieds
+
+Le **syndrome main-pied** touche surtout les patients sous **capécitabine** [[6]](#source-rcp-capecitabine).
+
+| Grade | Ce que l'on voit | Conduite |
+| --- | --- | --- |
+| **1** | peau rouge ou qui picote, **sans douleur** | on continue, on hydrate la peau, on le dit à la consultation |
+| **2** | rougeur **douloureuse**, gonflement, gestes gênés | **on arrête**, on appelle le jour même |
+| **3** | peau qui pèle, cloques, plaies, douleur vive : travail impossible | **on arrête**, on appelle le jour même |
+
+D'après [[6]](#source-rcp-capecitabine). Des fourmis **sans rougeur**, sous oxaliplatine ou paclitaxel, viennent plutôt des **nerfs**. On reprend quand c'est revenu au grade 1 ; après un grade 3, à **dose réduite**.
+
+**Au quotidien** : crème hydratante, eau tiède, chaussures souples, pas de frottement ni de marche forcée.
+
+<Explorer
+  title="La main sous capécitabine"
+  task="Décidez : continuer ou arrêter ?"
+  items={[
+    { label: "Paume et doigts", scene: "hand-red", states: ["Peau saine", "Peau atteinte"], off: "La paume est souple, sans rougeur.", on: "La paume est rouge et fissurée, le bout des doigts aussi.", text: "La question qui décide : est-ce que cela fait MAL ?" },
+    { label: "Les cheveux", scene: "hair-fall", states: ["Avant", "Quelques semaines après"], off: "Les cheveux sont là.", on: "Ils sont tombés.", text: "Avec le paclitaxel, la chute touche près de 9 patients sur 10, et elle peut être soudaine." },
+  ]}
+/>
+
+### Les cheveux
+
+L'**alopécie** est brutale sous **paclitaxel** : 87 % des patients [[12]](#source-rcp-paclitaxel). Elle est fréquente sous doxorubicine [[7]](#source-rcp-doxorubicine). On en parle **avant** : perruque, foulard, coupe courte. Les cheveux repoussent en général après la fin du traitement [[20]](#source-rcp-cyclophosphamide).
+
+## Le ventre et les nerfs
+
+- **Diarrhée sous irinotécan** [[10]](#source-rcp-irinotecan) : pendant la perfusion ou juste après, avec sueurs et crampes, on appelle le soignant (atropine). **Plus de 24 heures après** la cure, on boit et on prend le lopéramide **dès la première selle liquide**, comme prescrit. **Diarrhée et fièvre : hôpital.** Doses : [leçon sur les cytotoxiques](../anticancereux-cytotoxiques/).
+- **Diarrhée sous capécitabine** : 4 selles de plus que d'habitude par jour, on arrête et on appelle [[6]](#source-rcp-capecitabine). Si elle est très forte dès la première cure, pensez à un **déficit en DPD** : [leçon sur les cytotoxiques](../anticancereux-cytotoxiques/).
+- **Constipation** : vincristine, sétrons, opioïdes. On donne un laxatif **sans attendre** [[8]](#source-rcp-vincristine). Ventre gonflé, vomissements, plus de gaz : l'intestin est peut-être **arrêté**, on appelle aussitôt. Voir [les laxatifs](../laxatifs/).
+- **Nerfs** : fourmis, objets qui tombent, pieds « en coton ». On le note avant chaque cure : l'oncologue réduit la dose **avant** que ce soit définitif. Après l'oxaliplatine, la gêne peut durer des **années** [[9]](#source-rcp-oxaliplatine).
+
+## Le cœur et l'allergie
+
+- **5-FU et capécitabine** peuvent fermer les artères du cœur : une **douleur dans la poitrine** arrête la perfusion ou les comprimés, et impose le **15 (112)** [[13]](#source-rcp-fluorouracile).
+- **Paclitaxel et oxaliplatine** peuvent provoquer une **allergie grave** pendant la perfusion : rougeur, gorge serrée, sifflement, malaise. On arrête et on appelle [[12]](#source-rcp-paclitaxel) [[9]](#source-rcp-oxaliplatine). Voir [l'anaphylaxie](../anaphylaxie/).
+
+## Protéger les autres : manipuler sans se contaminer
+
+Ces médicaments abîment aussi les cellules de celui qui les touche.
+
+- **Préparation des perfusions** : par du personnel formé, dans un local réservé, avec gants, masque, lunettes et blouse [[7]](#source-rcp-doxorubicine).
+- **Enceinte** : on ne manipule pas de cytotoxique [[20]](#source-rcp-cyclophosphamide).
+- **Comprimés** : on ne coupe pas, on n'écrase pas. L'aidant met des **gants**.
+- **Urines et vomissures** : gants aussi, puis lavage des mains. Le document officiel du cisplatine demande de les manipuler avec précaution [[11]](#source-rcp-cisplatine).
+- **Boîtes entamées** : retour à la pharmacie, jamais à la poubelle.
+
+<Explorer
+  title="Donner le comprimé d'un proche"
+  task="Qu'est-ce qui change ?"
+  items={[
+    { label: "La main de l'aidant", scene: "glove-wrap", states: ["Main nue", "Main gantée"], off: "Le comprimé laisse des traces sur la peau.", on: "Le gant arrête les traces.", text: "Gants à usage unique, puis lavage des mains." },
+  ]}
+/>
+
+## La fertilité et la contraception
+
+La chimiothérapie peut détruire les cellules qui donnent les ovocytes et les spermatozoïdes, parfois pour toujours. **On en parle avant la première dose**, même si le patient ne veut pas d'enfant aujourd'hui [[5]](#source-inca-fertilite-2024).
+
+| Qui | Ce que l'on propose |
+| --- | --- |
+| **Homme pubère de moins de 60 ans** | conservation de **spermatozoïdes**, **systématique**, quel que soit le traitement |
+| **Femme**, selon l'âge et le traitement | consultation spécialisée ; conservation d'**ovocytes**, d'embryons ou de tissu ovarien |
+| **Enfant avant la puberté** | conservation de tissu ovarien ou testiculaire, selon le traitement |
+
+D'après [[5]](#source-inca-fertilite-2024).
+
+**Contraception** pour le patient et son ou sa partenaire, pendant le traitement et **plusieurs mois après**. La durée dépend du médicament : le tableau est dans [la leçon sur la chimiothérapie classique](../anticancereux-cytotoxiques/). L'absence de règles **ne protège pas** d'une grossesse, et le médicament peut abîmer l'embryon. **Allaitement** : contre-indiqué pendant le traitement [[7]](#source-rcp-doxorubicine).
+
+<Verif
+  question="Homme de 24 ans, cancer du testicule, sans projet d'enfant. Que propose-t-on avant la chimiothérapie ?"
+  options={["Rien, puisqu'il n'a pas de projet", "Une conservation après la dernière cure", "Une conservation de spermatozoïdes"]}
+  correct={2}
+  explication="Elle est proposée d'office avant le traitement, quel que soit le projet du moment. Après, il est souvent trop tard."
+/>
+
+## Que dire au patient avant la première cure
+
+| Signe | Que faire |
+| --- | --- |
+| **Fièvre au-dessus de 38 °C, frissons** | appel **tout de suite**, jour et nuit |
+| **Douleur dans la poitrine, essoufflement brutal** | **15 (112)** |
+| **Brûlure au bras pendant la perfusion** | sonner **aussitôt** |
+| **3 vomissements en 24 heures**, impossible de boire | appel le jour même |
+| **4 selles de plus par jour** | appel le jour même |
+| **Plaies de la bouche** qui empêchent de manger | appel le jour même |
+| **Saignement** qui ne s'arrête pas, bleus nombreux | appel tout de suite |
+| **Mains ou pieds rouges et douloureux** | appel le jour même |
+| **Fourmis dans les doigts** | le dire avant la cure suivante |
+
+D'après [[1]](#source-freres-2015) [[13]](#source-rcp-fluorouracile) [[3]](#source-clb-extravasation-2021) [[2]](#source-nvai-afsos-2024) [[6]](#source-rcp-capecitabine) [[9]](#source-rcp-oxaliplatine). On appelle **dès 38 °C** : c'est plus prudent que d'attendre la définition complète.
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
+
+- **Neutropénie fébrile** : hémocultures puis antibiotique **dans l'heure**. Le score MASCC se calcule ensuite [[1]](#source-freres-2015).
+- **Comptoir** : toute demande de **paracétamol pour une fièvre** chez un patient sous chimiothérapie se transforme en appel au service [[1]](#source-freres-2015).
+- **Vérifiez l'ordonnance antiémétique** à la première cure : elle doit correspondre au médicament le plus émétisant [[2]](#source-nvai-afsos-2024).
+- **Avant la première cure, la liste** : numération, rein, foie, **uracilémie** (5-FU, capécitabine), antiémétiques, dents, fertilité, contraception, vaccins [[5]](#source-inca-fertilite-2024) [[2]](#source-nvai-afsos-2024).
+- **Automédication** : ni aspirine ni AINS quand les plaquettes peuvent être basses.
+
+<Explorer
+  title="Au comptoir et aux urgences"
+  task="Répondez avant d'ouvrir."
+  items={[
+    { label: "« Du paracétamol, il a 38,6 °C depuis sa chimio »", text: "On appelle le service avec lui, maintenant." },
+    { label: "Cisplatine demain, seul du métoclopramide prescrit", text: "Insuffisant. On appelle le prescripteur." },
+    { label: "Score MASCC à 15", text: "Hôpital, antibiotique par la veine." },
+    { label: "Vaccin contre la grippe pendant la chimiothérapie", text: "Oui : il est inactivé. Les vaccins vivants sont interdits." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers">
+
+- **Avant un vésicant** : vérifiez le **retour de sang** et la perméabilité. Restez près du patient, regardez le point de ponction [[3]](#source-clb-extravasation-2021).
+- **Fuite** : arrêter, laisser l'aiguille, appeler, aspirer, tracer. Sachez où est le **kit d'extravasation** [[3]](#source-clb-extravasation-2021).
+- **Fièvre dans le service** : hémocultures et premier antibiotique dans l'heure [[1]](#source-freres-2015).
+- **À domicile** : température, bouche, peau, selles, urines, cathéter à chaque passage.
+- **Gants** pour les urines et les vomissures [[11]](#source-rcp-cisplatine).
+
+<Explorer
+  title="Pendant le soin"
+  task="Quel premier geste ?"
+  items={[
+    { label: "Le débit de doxorubicine ralentit, le bras pique", text: "On arrête. On laisse l'aiguille. On appelle." },
+    { label: "Le patient vomit à la simple odeur du service", text: "Nausées anticipées. On le note et on revoit la prévention avec le médecin." },
+    { label: "Oxaliplatine passée sous la peau", text: "Ni chaud ni froid. Le reste de la conduite est le même." },
+    { label: "Fille enceinte qui prépare le pilulier de capécitabine", text: "Elle ne touche pas ces comprimés. On organise autrement." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique">
+
+- **Avant le traitement** : une femme jeune a droit à une consultation sur sa fertilité. Demandez si elle a eu lieu [[5]](#source-inca-fertilite-2024).
+- **Contraception** : l'arrêt des règles ne suffit pas. L'**aprépitant** affaiblit la pilule jusqu'à 2 mois après [[16]](#source-ema-aprepitant). Le choix de la méthode se fait avec l'oncologue si le cancer dépend des hormones.
+- **Fièvre** chez une femme sous chimiothérapie, enceinte ou non : hôpital aussitôt [[1]](#source-freres-2015).
+- **Après** : si rien n'a été proposé avant le traitement, une consultation spécialisée reste possible [[5]](#source-inca-fertilite-2024).
+
+<Explorer
+  title="Vos réponses"
+  task="Que dites-vous ?"
+  items={[
+    { label: "« Je n'ai plus de règles, j'arrête la contraception »", text: "Non : une ovulation reste possible, et le médicament abîme l'embryon." },
+    { label: "Lymphome à 22 ans, chimiothérapie dans 10 jours", text: "Consultation de fertilité en urgence : on peut encore agir." },
+    { label: "38,6 °C, dixième jour après une cure, jeune mère", text: "Appel immédiat du service d'oncologie. Ne l'attribuez pas à la montée de lait." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie">
+
+- **Bilan et soins avant** la première cure, quand le délai le permet [[17]](#source-has-atb-dentaire).
+- **Pendant** : le patient est à **risque infectieux augmenté**. Numération récente, geste le moins traumatique possible, bain de bouche antiseptique avant [[17]](#source-has-atb-dentaire).
+- **Neutrophiles sous 500/mm³** : pas de geste non urgent, et avis de l'équipe [[17]](#source-has-atb-dentaire).
+- **Joue gonflée et fièvre** : hôpital, pas d'antibiotique « en attendant demain » [[1]](#source-freres-2015).
+
+<Explorer
+  title="Au cabinet"
+  task="Que décidez-vous ?"
+  items={[
+    { label: "Détartrage demandé au 11e jour", text: "On reporte, juste avant la cure suivante, après une numération." },
+    { label: "Mucite douloureuse, sans fièvre", text: "Brosse souple, soins de bouche, appel à l'équipe si le patient ne mange plus." },
+    { label: "Mucite et 38,3 °C", text: "Appel immédiat du service." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie, ergothérapie, orthophonie, podologie">
+
+- **Tous** : un patient **fébrile** n'a pas de séance. Il appelle son service **devant vous** [[1]](#source-freres-2015).
+- **Kinésithérapie** : plaquettes basses : pas de massage appuyé ni d'exercice à risque de chute. Demandez à l'équipe les derniers chiffres et ce qu'elle autorise.
+- **Ergothérapie** : fourmis dans les doigts : gros manches, boutons remplacés, eau du bain vérifiée au thermomètre. Signalement avant la cure suivante [[9]](#source-rcp-oxaliplatine).
+- **Orthophonie** : une bouche à vif gêne pour avaler. Textures molles et tièdes, et appel le jour même si le patient ne peut plus boire.
+- **Podologie** : ni lame ni geste qui saigne pendant le creux. Pied rouge et **douloureux** sous capécitabine : arrêt et appel le jour même [[6]](#source-rcp-capecitabine).
+
+<Explorer
+  title="En séance"
+  task="On continue ?"
+  items={[
+    { label: "Frissons en arrivant", text: "On arrête. Température, puis appel du service aussitôt." },
+    { label: "Ongle incarné, 10e jour après la cure", text: "Pas de geste. On regarde l'infection, on appelle l'équipe si la peau est rouge ou chaude." },
+    { label: "Fausses routes nouvelles, bouche à vif", text: "Textures adaptées, et appel du médecin le jour même." },
+    { label: "Bleus sans choc sur les bras", text: "Pas de massage. Appel tout de suite : plaquettes basses ?" },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- **Fièvre après une chimiothérapie : appel immédiat.** Pas de paracétamol avant.
+- **Neutropénie fébrile** : plus de 38,5 °C (ou 38 °C deux fois) **et** neutrophiles sous **500/mm³**. Antibiotique **dans l'heure**.
+- **Nausées** : on les prévient dès la première cure, selon le médicament le plus émétisant.
+- **Extravasation** : arrêter, laisser l'aiguille, appeler, aspirer. Doxorubicine : **froid**. Vincristine : **chaud**. Oxaliplatine : **ni l'un ni l'autre**.
+- **Main-pied** : si cela fait **mal**, on arrête la capécitabine et on appelle.
+- **Fertilité** : on en parle **avant**.
+
+**Et M. Haddad ?** Dixième jour, 38,7 °C, frissons : c'est une **neutropénie fébrile** jusqu'à preuve du contraire. Il n'attend pas lundi et ne prend pas de paracétamol : il appelle tout de suite. Une heure plus tard, à l'hôpital : hémocultures, puis antibiotique, **sans attendre** la numération. Elle montre 200 neutrophiles par mm³. Sa tension est à 88/50, il est déshydraté, sa gêne est modérée : 3 + 0 + 4 + 4 + 0 + 3 + 0, son score est de **14**. Le risque est élevé : il reste à l'hôpital, avec un antibiotique par la veine. La cure suivante sera discutée : dose réduite, ou G-CSF.

@@ -1,0 +1,186 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: cible-q
+    type: qru
+    tracks: [all]
+    stem: "Une patiente a un cancer du sein. On envisage le trastuzumab. Quel résultat faut-il avoir ?"
+    options:
+      - { text: "Un taux d'estrogènes élevé dans le sang" }
+      - { text: "Une tumeur qui porte trop de HER2", correct: true }
+      - { text: "Une uracilémie normale" }
+      - { text: "Une mutation de l'EGFR" }
+    explanation: "Sans excès de HER2, le trastuzumab n'a pas de cible et n'apporte que ses risques."
+    sources: [ema-herceptin]
+
+  - id: fevg-q
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous trastuzumab, la fraction d'éjection était de 65 % au départ. Dans quels cas suspend-on ?"
+    options:
+      - { text: "58 % à 3 mois" }
+      - { text: "52 % à 3 mois" }
+      - { text: "48 % à 3 mois", correct: true }
+      - { text: "45 % à 6 mois", correct: true }
+    explanation: "Il faut les deux : baisse d'au moins 10 points ET valeur sous 50 %. À 52 %, la baisse est de 13 points, mais la valeur reste au-dessus de 50 % : on surveille de près."
+    sources: [ema-herceptin]
+
+  - id: noms-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "L'ordonnance indique « trastuzumab emtansine 3,6 mg/kg ». La pharmacie livre une poche étiquetée « trastuzumab ». Que faire ?"
+    options:
+      - { text: "La poser : la cible est la même" }
+      - { text: "La poser après avoir recopié la dose de l'ordonnance sur l'étiquette" }
+      - { text: "Ne pas la poser et appeler la pharmacie", correct: true }
+      - { text: "La poser à 6 mg/kg, la dose habituelle du trastuzumab" }
+    explanation: "Ce sont deux médicaments. L'emtansine porte un toxique. On vérifie le nom entier et le nom de marque."
+    sources: [ema-kadcyla, ema-herceptin]
+
+  - id: dose-trastu-q
+    type: calcul
+    tracks: [pharmacie, infirmier]
+    stem: "Cas fictif. Trastuzumab : 8 mg/kg à la première perfusion, puis 6 mg/kg. Patiente de 65 kg. Quelle dose reçoit-elle au total sur les deux premières perfusions, en mg ?"
+    answer: "910"
+    explanation: "8 × 65 = 520 mg, puis 6 × 65 = 390 mg. Total : 910 mg."
+    sources: [ema-herceptin]
+
+  - id: beva-q
+    type: qrm
+    tracks: [all]
+    stem: "Un patient sous bévacizumab a une plaie au pied qui ne ferme pas. Quelles propositions sont justes ?"
+    options:
+      - { text: "Le médicament peut retarder la cicatrisation", correct: true }
+      - { text: "La plaie se signale à l'oncologue", correct: true }
+      - { text: "La plaie n'a aucun lien avec le traitement" }
+      - { text: "On évite un geste qui coupe sans avis", correct: true }
+    explanation: "Une plaie a besoin de vaisseaux neufs, que le bévacizumab empêche."
+    sources: [ema-avastin]
+
+  - id: beva-ventre-q
+    type: qru
+    tracks: [all]
+    stem: "Sous bévacizumab, un patient a une douleur brutale et intense du ventre. Que craindre en premier ?"
+    options:
+      - { text: "Une constipation due aux antalgiques" }
+      - { text: "Une diarrhée due à la chimiothérapie associée" }
+      - { text: "Une perforation de l'intestin", correct: true }
+      - { text: "Une infection urinaire" }
+    explanation: "C'est une urgence : 15 ou 112. La perforation impose l'arrêt définitif du bévacizumab."
+    sources: [ema-avastin]
+
+  - id: imatinib-q
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Un patient sous imatinib vous montre ses autres produits. Lesquels posent problème ?"
+    options:
+      - { text: "Du millepertuis", correct: true }
+      - { text: "Un jus de pamplemousse quotidien", correct: true }
+      - { text: "De la rifampicine prescrite hier", correct: true }
+      - { text: "Du paracétamol une fois par semaine" }
+    explanation: "Le millepertuis et la rifampicine font chuter l'imatinib. Le pamplemousse freine le CYP3A4 et peut le faire monter."
+    sources: [ema-glivec]
+
+  - id: tamoxifene-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une patiente sous tamoxifène doit commencer un antidépresseur. On lui prescrit de la fluoxétine. Que faire ?"
+    options:
+      - { text: "Arrêter le tamoxifène pendant l'antidépresseur" }
+      - { text: "Espacer les deux prises de douze heures" }
+      - { text: "Doubler la dose de tamoxifène" }
+      - { text: "Demander un antidépresseur qui bloque peu le CYP2D6", correct: true }
+    explanation: "La fluoxétine bloque l'enzyme en continu : espacer ne change rien. Le tamoxifène protège de la rechute, on le garde."
+    sources: [rcp-tamoxifene]
+
+  - id: activation-q
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Complétez : le tamoxifène est transformé en métabolite actif, l'endoxifène, par une enzyme du foie, le ________."
+    answer: "CYP2D6"
+    explanation: "C'est aussi l'enzyme qui active la codéine. La paroxétine, la fluoxétine et le bupropion la bloquent."
+    sources: [rcp-tamoxifene]
+
+  - id: letrozole-q
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Femme de 43 ans, règles régulières, cancer du sein. On propose du létrozole seul. Qu'en penser ?"
+    options:
+      - { text: "Il ne convient pas : ses ovaires vont être relancés", correct: true }
+      - { text: "C'est le meilleur choix, car elle est jeune" }
+      - { text: "C'est possible en doublant la dose" }
+      - { text: "C'est possible à condition de prendre du calcium" }
+    explanation: "Avant la ménopause, bloquer l'aromatase fait remonter les commandes du cerveau, qui stimulent les ovaires."
+    sources: [rcp-letrozole]
+
+  - id: leuproreline-q
+    type: qru
+    tracks: [all]
+    stem: "Un homme a des métastases dans les vertèbres. Il a reçu sa première injection de leuproréline il y a six jours. Ses jambes faiblissent et il n'urine plus. Que faire ?"
+    options:
+      - { text: "Attendre : la poussée du début dure deux semaines" }
+      - { text: "Prendre rendez-vous avec l'urologue cette semaine" }
+      - { text: "Appeler le 15 ou le 112", correct: true }
+      - { text: "Annuler la prochaine injection et surveiller" }
+    explanation: "La montée de testostérone peut faire gonfler les métastases et comprimer la moelle épinière. Chaque heure compte."
+    sources: [rcp-leuproreline]
+
+  - id: abiraterone-q
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quels conseils donner à un homme qui commence l'abiratérone ?"
+    options:
+      - { text: "La prendre au moins deux heures après un repas", correct: true }
+      - { text: "Ne pas arrêter la prednisone associée", correct: true }
+      - { text: "Faire surveiller la tension et le potassium", correct: true }
+      - { text: "La prendre avec un repas gras pour mieux l'absorber" }
+    explanation: "Un repas augmente beaucoup la dose reçue, de façon imprévisible. La prednisone évite la tension haute et la chute du potassium."
+    sources: [ema-zytiga]
+
+  - id: cas-saignement
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Femme de 58 ans, sous tamoxifène depuis trois ans. Elle saigne légèrement depuis deux jours et a le mollet gauche douloureux. Quelles propositions sont justes ?"
+    options:
+      - { text: "Le saignement doit être exploré vite", correct: true }
+      - { text: "Le mollet peut cacher une phlébite, à examiner le jour même", correct: true }
+      - { text: "Elle arrête le tamoxifène d'elle-même et attend trois mois" }
+      - { text: "Un estrogène local réglera le saignement" }
+    explanation: "Utérus et caillots : les deux risques majeurs du tamoxifène. Un essoufflement brutal imposerait le 15 ou le 112."
+    sources: [rcp-tamoxifene]
+
+  - id: palbo-q
+    type: qru
+    tracks: [all]
+    stem: "Quinzième jour de palbociclib. Une patiente a 38,4 °C et se sent bien. Que fait-elle ?"
+    options:
+      - { text: "Elle attend la numération prévue dans deux semaines" }
+      - { text: "Elle appelle son équipe tout de suite", correct: true }
+      - { text: "Elle prend du paracétamol et poursuit le traitement" }
+      - { text: "Elle double la prise suivante" }
+    explanation: "Le palbociclib fait baisser les neutrophiles. La fièvre peut être le seul signe d'une infection grave."
+    sources: [ema-ibrance]
+
+  - id: osimertinib-q
+    type: qru
+    tracks: [all]
+    stem: "Un homme sous osimertinib tousse et s'essouffle un peu plus depuis deux jours, sans douleur ni malaise. Quelle conduite ?"
+    options:
+      - { text: "Un sirop contre la toux, et un point dans dix jours" }
+      - { text: "Une dose sur deux jusqu'au rendez-vous" }
+      - { text: "Un appel à l'oncologue le jour même, avant la prise suivante", correct: true }
+      - { text: "Un antibiotique, sans interrompre le traitement" }
+    explanation: "L'osimertinib peut enflammer le poumon. L'oncologue suspend et demande un scanner. Essoufflement brutal : 15 ou 112."
+    sources: [ema-tagrisso]
+
+  - id: olaparib-q
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Pourquoi l'olaparib abîme-t-il surtout les cellules dont le gène BRCA est en panne ?"
+    options:
+      - { text: "Elles captent plus de médicament que les autres" }
+      - { text: "Leur récepteur HER2 est bloqué" }
+      - { text: "Elles se divisent moins vite" }
+      - { text: "Elles perdent alors leurs deux moyens de réparer l'ADN", correct: true }
+    explanation: "BRCA assure une réparation, PARP l'autre. Une cellule saine garde BRCA."
+    sources: [ema-lynparza]
