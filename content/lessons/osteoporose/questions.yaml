@@ -1,0 +1,186 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-denosumab-retard
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 71 ans, dénosumab depuis 4 ans. Elle n'a pas eu d'injection depuis 8 mois. Quel est le danger ?"
+    options:
+      - { text: "Aucun, l'effet dure des années" }
+      - { text: "Une accumulation dans l'os" }
+      - { text: "Des fractures de vertèbres par rebond", correct: true }
+      - { text: "Une phlébite" }
+    explanation: "Le dénosumab ne reste pas dans l'os. À l'arrêt, la résorption bondit. Il faut une injection ou un relais sans tarder."
+    sources: [has-osteoporose-2023, ema-prolia]
+
+  - id: q-prise
+    type: qrm
+    tracks: [all]
+    stem: "Alendronate 70 mg par semaine. Quelles consignes sont justes ?"
+    options:
+      - { text: "Le prendre au lever, avant le petit déjeuner", correct: true }
+      - { text: "Le prendre avec le comprimé de calcium" }
+      - { text: "Rester debout ou assis 30 minutes", correct: true }
+      - { text: "L'avaler avec un grand verre d'eau du robinet", correct: true }
+    explanation: "Le calcium l'accroche dans l'intestin : on attend au moins 2 heures."
+    sources: [rcp-alendronate, rcp-calcium-d3]
+
+  - id: q-arr
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "En 3 ans, le dénosumab fait baisser de 4,8 points de pourcentage le risque de nouvelle fracture de vertèbre. Combien de femmes faut-il traiter 3 ans pour en éviter une ? Arrondissez à l'unité."
+    answer: "21"
+    explanation: "100 ÷ 4,8 = 20,8, soit 21 femmes."
+    sources: [ema-prolia]
+
+  - id: q-clairance
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 86 ans, clairance à 28 mL/min, vertèbre cassée. Quels médicaments sont contre-indiqués par cette clairance ?"
+    options:
+      - { text: "Le zolédronate", correct: true }
+      - { text: "Le dénosumab" }
+      - { text: "Le risédronate", correct: true }
+      - { text: "La vitamine D à dose ordinaire" }
+    explanation: "Zolédronate : contre-indiqué sous 35. Risédronate : sous 30. Le dénosumab reste possible, mais le calcium peut chuter gravement."
+    sources: [rcp-zoledronate, rcp-risedronate, ema-prolia]
+
+  - id: q-romo
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Femme fictive de 69 ans, hanche cassée, AVC il y a deux ans. Lequel est exclu ?"
+    options:
+      - { text: "Le risédronate" }
+      - { text: "Le romosozumab", correct: true }
+      - { text: "L'alendronate" }
+      - { text: "Le calcium" }
+    explanation: "Un antécédent d'infarctus ou d'AVC est une contre-indication du romosozumab."
+    sources: [ema-evenity]
+
+  - id: q-cuisse
+    type: qru
+    tracks: [reeducation, medecine, pharmacie, infirmier]
+    stem: "Patiente fictive sous alendronate depuis 9 ans. Douleur de la cuisse gauche depuis trois semaines, sans choc. Que faire ?"
+    options:
+      - { text: "Des étirements et revoir dans un mois" }
+      - { text: "Un anti-inflammatoire et continuer la marche" }
+      - { text: "Augmenter le calcium" }
+      - { text: "Une radio des deux fémurs", correct: true }
+    explanation: "La fracture atypique du fémur s'annonce souvent par une douleur, et elle touche souvent les deux côtés."
+    sources: [rcp-alendronate]
+
+  - id: q-cortico
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 63 ans, prednisone à 10 mg par jour prévue pour six mois. Quand protéger l'os ?"
+    options:
+      - { text: "Dès le début", correct: true }
+      - { text: "Au bout de deux ans" }
+      - { text: "Seulement après une fracture" }
+      - { text: "Jamais à cette dose" }
+    explanation: "Après la ménopause ou à partir de 50 ans : dès 7,5 mg par jour pour plus de 3 mois. La perte est maximale la première année."
+    sources: [has-osteoporose-2023]
+
+  - id: q-chiffre-seul
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Femme fictive de 54 ans, T-score à -2,7, aucun autre facteur de risque, aucune fracture. Que dit la HAS ?"
+    options:
+      - { text: "Dénosumab d'emblée" }
+      - { text: "Tériparatide pendant 24 mois" }
+      - { text: "Le T-score seul ne suffit pas à décider un traitement", correct: true }
+      - { text: "Arrêter toute activité physique" }
+    explanation: "Entre -2,5 et -3, on regarde les autres facteurs de risque de fracture."
+    sources: [has-osteoporose-2023]
+
+  - id: q-mecanisme
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Pourquoi le dénosumab provoque-t-il un rebond à l'arrêt, et pas l'alendronate ?"
+    options:
+      - { text: "Il est donné sous la peau" }
+      - { text: "L'alendronate reste fixé dans l'os, le dénosumab non", correct: true }
+      - { text: "Il bâtit de l'os fragile" }
+      - { text: "Il fait baisser le calcium" }
+    explanation: "Le dénosumab bloque RANKL dans le sang et les tissus. Quand il disparaît, les ostéoclastes reviennent. L'alendronate est libéré de l'os pendant des années."
+    sources: [ema-prolia, rcp-alendronate, has-osteoporose-2023]
+
+  - id: q-poignet
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Femme fictive de 64 ans, poignet cassé en tombant de sa hauteur, T-score à -2,2. Que propose la HAS ?"
+    options:
+      - { text: "Rien : la densité est au-dessus de -2,5" }
+      - { text: "Le tériparatide" }
+      - { text: "Calculer le FRAX et comparer au seuil de son âge", correct: true }
+      - { text: "Le dénosumab en premier" }
+    explanation: "Fracture non sévère et T-score au-dessus de -3 : le FRAX aide à décider. Une hanche ou une vertèbre cassée ferait traiter d'emblée."
+    sources: [has-osteoporose-2023]
+
+  - id: q-chaussure
+    type: qru
+    tracks: [reeducation, infirmier]
+    stem: "Patiente fictive de 75 ans. Elle a manqué son injection de dénosumab. Douleur brutale du dos en se penchant. Que faire en séance ?"
+    options:
+      - { text: "Masser et mobiliser le dos" }
+      - { text: "Arrêter et l'adresser au médecin : tassement possible", correct: true }
+      - { text: "Continuer plus doucement" }
+      - { text: "Attendre la prochaine injection" }
+    explanation: "Après une injection manquée, plusieurs vertèbres peuvent se tasser. On ne mobilise pas avant l'avis médical."
+    sources: [has-osteoporose-2023]
+
+  - id: q-dentiste
+    type: qrm
+    tracks: [odontologie, medecine, pharmacie, infirmier]
+    stem: "Qu'est-ce qui augmente le risque d'ostéonécrose de la mâchoire ?"
+    options:
+      - { text: "Un cancer traité par bisphosphonate dans la veine", correct: true }
+      - { text: "Une extraction dentaire", correct: true }
+      - { text: "Le tabac", correct: true }
+      - { text: "Un détartrage régulier" }
+    explanation: "Une bonne hygiène et un suivi dentaire protègent, au contraire."
+    sources: [rcp-alendronate]
+
+  - id: q-calcium-digoxine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif sous digoxine. On ajoute calcium et vitamine D. Que craint-on ?"
+    options:
+      - { text: "Une baisse d'effet de la digoxine" }
+      - { text: "Un trouble du rythme", correct: true }
+      - { text: "Une hypoglycémie" }
+      - { text: "Une fracture atypique" }
+    explanation: "Le calcium augmente la toxicité de la digoxine. ECG et calcium du sang à surveiller."
+    sources: [rcp-calcium-d3]
+
+  - id: q-hypocalcemie
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quel élément du sang doit être dosé avant chaque injection de dénosumab ?"
+    answer: "calcium"
+    explanation: "Trop bas, l'injection est contre-indiquée : il peut chuter encore, parfois gravement."
+    sources: [ema-prolia]
+
+  - id: q-teri-cancer
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Femme fictive de 77 ans, trois vertèbres cassées, métastases osseuses d'un cancer du sein. Quel médicament est contre-indiqué ?"
+    options:
+      - { text: "Le dénosumab" }
+      - { text: "Le zolédronate" }
+      - { text: "Le risédronate" }
+      - { text: "Le tériparatide", correct: true }
+    explanation: "Une tumeur ou une métastase de l'os contre-indique le tériparatide."
+    sources: [rcp-teriparatide]
+
+  - id: q-fievre-zol
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Première perfusion de zolédronate hier. Patiente fictive, 38,2 °C et courbatures, sans autre signe. Quel conseil ?"
+    options:
+      - { text: "Du paracétamol, et rappeler si cela dure ou s'aggrave", correct: true }
+      - { text: "Un antibiotique d'emblée" }
+      - { text: "Ne plus jamais recevoir ce médicament" }
+      - { text: "Une seconde perfusion" }
+    explanation: "Près d'une personne sur cinq a de la fièvre la première fois. C'est plus rare ensuite."
+    sources: [rcp-zoledronate]

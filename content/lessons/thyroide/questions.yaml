@@ -1,0 +1,202 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-angine-ats
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 35 ans, carbimazole depuis 5 semaines. Mal de gorge et 39 °C ce vendredi soir. Que lui dites-vous ?"
+    options:
+      - { text: "Continuer le comprimé et prendre du paracétamol" }
+      - { text: "Diviser la dose par deux et revoir lundi" }
+      - { text: "Arrêter le comprimé et faire une numération ce soir", correct: true }
+      - { text: "Commencer un antibiotique et surveiller" }
+    explanation: "On pense à une agranulocytose jusqu'à preuve du contraire. Elle arrive brutalement."
+    sources: [rcp-carbimazole, has-hyperthyroidie-2022]
+
+  - id: q-dose-poids
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Thyroïde enlevée, patiente fictive de 50 kg, 40 ans, cœur sain. Avec 1,6 microgramme par kilo, quelle dose de lévothyroxine par jour, en microgrammes ?"
+    answer: "80"
+    explanation: "1,6 × 50 = 80 microgrammes par jour. En pratique, on choisit le comprimé dont la dose est la plus proche, puis on ajuste sur la TSH."
+    sources: [has-hypothyroidie-2022]
+
+  - id: q-tsh-trop-tot
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Dose de lévothyroxine augmentée il y a 10 jours. TSH encore à 9. Que fait-on ?"
+    options:
+      - { text: "On augmente encore" }
+      - { text: "On attend 6 à 8 semaines après le changement", correct: true }
+      - { text: "On arrête, elle ne marche pas" }
+      - { text: "On ajoute de la T3" }
+    explanation: "Avec une demi-vie d'environ 7 jours, l'équilibre n'est pas atteint."
+    sources: [has-hypothyroidie-2022, rcp-levothyroxine]
+
+  - id: q-grossesse-lt4
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Femme fictive bien équilibrée sous 100 microgrammes, un comprimé par jour. Test de grossesse positif, pas de rendez-vous avant 10 jours. Quel conseil suit la HAS ?"
+    options:
+      - { text: "Arrêter jusqu'au rendez-vous" }
+      - { text: "Ne rien changer" }
+      - { text: "Prendre deux comprimés tous les jours" }
+      - { text: "Prendre 9 comprimés par semaine au lieu de 7", correct: true }
+    explanation: "Cela fait environ 30 % de plus. Le bébé dépend de l'hormone de sa mère au premier trimestre."
+    sources: [has-hypothyroidie-2022]
+
+  - id: q-absorption
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Lesquels peuvent gêner l'absorption de la lévothyroxine ?"
+    options:
+      - { text: "Le fer", correct: true }
+      - { text: "Le carbonate de calcium", correct: true }
+      - { text: "L'oméprazole", correct: true }
+      - { text: "Le paracétamol" }
+    explanation: "Le fer et le calcium l'accrochent. L'oméprazole diminue l'acidité dont elle a besoin."
+    sources: [rcp-levothyroxine]
+
+  - id: q-agee-tsh
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 83 ans, sans signe. TSH à 14 sur deux dosages, T4 libre normale. Que dit la HAS ?"
+    options:
+      - { text: "On discute au cas par cas, selon les signes et le cœur", correct: true }
+      - { text: "On traite toujours au-dessus de 10" }
+      - { text: "C'est normal à cet âge, on ne fait plus rien" }
+      - { text: "On traite d'emblée à 1,6 microgramme par kilo" }
+    explanation: "À son âge, la limite haute proposée est 8. Entre 10 et 20, on discute. Au-dessus de 20, on traite."
+    sources: [has-hypothyroidie-2022]
+
+  - id: q-angor
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 62 ans, angine de poitrine et hypothyroïdie avérée. Quelle est la bonne façon de commencer la lévothyroxine ?"
+    options:
+      - { text: "À dose complète, pour gagner du temps" }
+      - { text: "Jamais, elle est contre-indiquée" }
+      - { text: "À 25 à 50 microgrammes, puis par paliers", correct: true }
+      - { text: "Par la T3, plus rapide" }
+    explanation: "L'hormone fait travailler le cœur davantage. On avance doucement."
+    sources: [has-hypothyroidie-2022]
+
+  - id: q-debut-ats
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Basedow sous carbimazole depuis 4 semaines. T4 libre redevenue normale, TSH toujours très basse. Comment l'expliquez-vous ?"
+    options:
+      - { text: "Le traitement a échoué" }
+      - { text: "L'hypophyse met plus de temps à se réveiller", correct: true }
+      - { text: "La dose est beaucoup trop faible" }
+      - { text: "Le laboratoire s'est trompé" }
+    explanation: "Au début, on se guide sur la T4 libre. La TSH suit avec retard."
+    sources: [has-hyperthyroidie-2022]
+
+  - id: q-ptu-place
+    type: qrm
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Quand le propylthiouracile garde-t-il une place ?"
+    options:
+      - { text: "Au premier trimestre de la grossesse, si un traitement est nécessaire", correct: true }
+      - { text: "Après une petite allergie au carbimazole", correct: true }
+      - { text: "Après une agranulocytose sous carbimazole" }
+      - { text: "En premier choix pour tous" }
+    explanation: "Après une agranulocytose, aucun antithyroïdien n'est permis. Le risque pour le foie écarte le propylthiouracile du premier choix."
+    sources: [has-hyperthyroidie-2022, rcp-ptu]
+
+  - id: q-iode-grossesse
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Femme fictive de 30 ans qui a reçu de l'iode radioactif. Combien de temps doit-elle attendre avant une grossesse ?"
+    options:
+      - { text: "Un mois au moins" }
+      - { text: "Trois mois au moins" }
+      - { text: "Deux ans au moins" }
+      - { text: "Six mois au moins", correct: true }
+    explanation: "La HAS demande au minimum 6 mois, avec une contraception efficace."
+    sources: [has-hyperthyroidie-2022]
+
+  - id: q-fuite
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Thyroïdite de De Quervain : cou douloureux, TSH basse, l'hormone fuit de la glande enflammée. Quel médicament soulage les palpitations ?"
+    options:
+      - { text: "Le propranolol", correct: true }
+      - { text: "Le carbimazole" }
+      - { text: "La lévothyroxine" }
+      - { text: "L'iode radioactif" }
+    explanation: "Un antithyroïdien bloque la fabrication, pas la fuite. On soulage en attendant."
+    sources: [has-hyperthyroidie-2022]
+
+  - id: q-demivie
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On arrête la lévothyroxine. Sa demi-vie est de 7 jours. Quel pourcentage de l'hormone du comprimé reste-t-il après 21 jours ? Arrondissez à 0,5 près."
+    answer: "12,5"
+    explanation: "21 jours font 3 demi-vies : 100, 50, 25, puis 12,5 %. C'est pourquoi un comprimé oublié ne se sent pas, et qu'une TSH se contrôle à 6-8 semaines."
+    sources: [rcp-levothyroxine, has-hypothyroidie-2022]
+
+  - id: q-maigrir
+    type: qru
+    tracks: [all]
+    stem: "Une amie fictive, thyroïde normale, veut de la lévothyroxine pour maigrir. Que répondez-vous ?"
+    options:
+      - { text: "Une petite dose est sans danger et efficace" }
+      - { text: "Oui, si la TSH reste contrôlée" }
+      - { text: "Non : inefficace à dose normale, dangereux à forte dose", correct: true }
+      - { text: "Oui, un mois au plus" }
+    explanation: "À forte dose, elle peut mettre la vie en danger, surtout avec d'autres produits pour maigrir."
+    sources: [rcp-levothyroxine]
+
+  - id: q-sang
+    type: qroc
+    tracks: [all]
+    stem: "Quelles cellules du sang disparaissent dans l'agranulocytose ? (un mot)"
+    answer: "neutrophiles"
+    explanation: "Les polynucléaires neutrophiles tuent les microbes. La numération formule sanguine (NFS) les compte."
+    sources: [has-hyperthyroidie-2022, rcp-carbimazole]
+
+  - id: q-avk-inr
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 72 ans sous warfarine, INR stable. On commence la lévothyroxine. Que prévoit-on ?"
+    options:
+      - { text: "Une hausse de la dose de warfarine" }
+      - { text: "Un contrôle rapproché de l'INR : il peut monter", correct: true }
+      - { text: "Rien, les deux ne se rencontrent pas" }
+      - { text: "Deux heures entre les deux comprimés, et c'est tout" }
+    explanation: "La lévothyroxine augmente l'effet des antivitamines K. Le risque est le saignement."
+    sources: [rcp-levothyroxine]
+
+  - id: q-comprimes
+    type: calcul
+    tracks: [infirmier, pharmacie]
+    stem: "Prescription : 75 microgrammes de lévothyroxine le matin. Vous avez des comprimés de 25 microgrammes. Combien de comprimés ?"
+    answer: "3"
+    explanation: "75 ÷ 25 = 3. On relit l'unité : des microgrammes, pas des milligrammes."
+    sources: [has-hypothyroidie-2022]
+
+  - id: q-carbimazole-enceinte
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Femme fictive sous carbimazole, test de grossesse positif à 5 semaines. Que faire ?"
+    options:
+      - { text: "Ajouter de la lévothyroxine et continuer" }
+      - { text: "Doubler le carbimazole : les besoins montent" }
+      - { text: "Attendre la première échographie" }
+      - { text: "Avis spécialisé le jour même : arrêt surveillé ou relais", correct: true }
+    explanation: "Le carbimazole peut donner des malformations au premier trimestre. C'est la lévothyroxine qu'on augmente, pas l'antithyroïdien."
+    sources: [has-hyperthyroidie-2022, rcp-carbimazole]
+
+  - id: q-dentiste-ats
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Patient fictif sous thiamazole depuis un mois. Ulcère de la bouche et 38,6 °C. Que fait le dentiste ?"
+    options:
+      - { text: "Il prescrit un antibiotique et revoit dans 48 heures" }
+      - { text: "Il fait arrêter le comprimé, demande une numération en urgence et joint le médecin", correct: true }
+      - { text: "Il demande une numération en urgence, sans toucher au traitement" }
+      - { text: "Il prescrit un bain de bouche et appelle le lendemain" }
+    explanation: "L'ulcère de la bouche avec fièvre peut être le premier signe d'une agranulocytose."
+    sources: [has-hyperthyroidie-2022, rcp-carbimazole]

@@ -38,6 +38,13 @@ describe('lesson files', () => {
       readYaml(join(dir, 'questions.yaml')) ?? { questions: [] },
     ).questions;
 
+    it('links to other lessons by a relative address that exists', () => {
+      const text = readFileSync(join(dir, 'index.mdx'), 'utf8');
+      const targets = [...text.matchAll(/\]\(\.\.\/([^/)#]+)/g)].map((m) => m[1]);
+      expect(targets.filter((t) => !slugs.includes(t))).toEqual([]);
+      expect(text).not.toMatch(/\]\(\/lecons\//);
+    });
+
     it('references only ids that exist in the curriculum map', () => {
       expect(unknownRefs(lesson.curriculum, ids)).toEqual([]);
     });
