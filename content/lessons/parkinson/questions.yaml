@@ -1,0 +1,162 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-nausee
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif sous lévodopa, il vomit. Quel médicament est contre-indiqué ?"
+    options:
+      - { text: "Le paracétamol" }
+      - { text: "Le métoclopramide", correct: true }
+      - { text: "Une solution de réhydratation" }
+      - { text: "L'oméprazole" }
+    explanation: "Neuroleptique caché : il bloque les récepteurs de la dopamine."
+    sources: [rcp-levodopa-benserazide, rcp-metoclopramide]
+
+  - id: q-horaires
+    type: qru
+    tracks: [all]
+    stem: "Une patiente fictive prend sa lévodopa à 7 h, 11 h, 15 h et 19 h. Elle entre à l'hôpital. Que fait-on ?"
+    options:
+      - { text: "On répartit la même dose totale sur 8 h, 12 h et 18 h" }
+      - { text: "On passe à une forme prolongée, une fois par jour" }
+      - { text: "On garde les doses, avec une heure de marge" }
+      - { text: "On garde ses doses et ses heures exactes", correct: true }
+    explanation: "La régularité des prises évite les blocages."
+    sources: [has-parkinson-2016]
+
+  - id: q-agoniste-effets
+    type: qrm
+    tracks: [all]
+    stem: "Quels effets chercher chez un patient fictif sous pramipexole ?"
+    options:
+      - { text: "Achats ou jeu sans contrôle", correct: true }
+      - { text: "Accès de sommeil brutaux", correct: true }
+      - { text: "Hallucinations", correct: true }
+      - { text: "Tension qui chute debout", correct: true }
+    explanation: "Tous les quatre. Le patient en parle rarement de lui-même."
+    sources: [rcp-pramipexole, has-parkinson-2016]
+
+  - id: q-fin-dose
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, reeducation]
+    stem: "Femme fictive, dix ans de maladie. Elle se bloque une demi-heure avant chaque prise. Quelle adaptation est logique ?"
+    options:
+      - { text: "Espacer les prises" }
+      - { text: "Ajouter du métoclopramide" }
+      - { text: "Rapprocher les prises", correct: true }
+      - { text: "Arrêter la lévodopa" }
+    explanation: "Akinésie de fin de dose. On peut aussi ajouter une IMAO-B, un agoniste ou l'entacapone."
+    sources: [has-parkinson-2016]
+
+  - id: q-syndrome-malin
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif, traitement arrêté depuis deux jours : raideur extrême, 39,5 °C, confusion. À quoi penser ?"
+    options:
+      - { text: "Une infection : on attend les prélèvements pour agir" }
+      - { text: "Une dyskinésie de pic : on espace les doses" }
+      - { text: "Un syndrome malin : urgence vitale", correct: true }
+      - { text: "Une évolution de la maladie : on revoit le neurologue" }
+    explanation: "L'arrêt brutal y expose. On cherche aussi une infection, mais on n'attend pas."
+    sources: [has-parkinson-2016]
+
+  - id: q-imaob
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Patient fictif sous rasagiline. Quels produits sont contre-indiqués ou à éviter ?"
+    options:
+      - { text: "Dextrométhorphane", correct: true }
+      - { text: "Paracétamol" }
+      - { text: "Pseudoéphédrine", correct: true }
+      - { text: "Péthidine", correct: true }
+    explanation: "Risque de syndrome sérotoninergique ou de poussée de tension."
+    sources: [rcp-rasagiline, has-parkinson-2016]
+
+  - id: q-hallucinations
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive sous lévodopa, ropinirole et trihexyphénidyle. Elle voit des animaux. Aucune infection. Que réduit-on en premier ?"
+    options:
+      - { text: "Le trihexyphénidyle", correct: true }
+      - { text: "La lévodopa" }
+      - { text: "Le ropinirole" }
+      - { text: "Rien : on ajoute de l'halopéridol" }
+    explanation: "Ordre : anticholinergique, amantadine, agoniste, IMAO-B et ICOMT. La lévodopa en dernier."
+    sources: [has-parkinson-2016]
+
+  - id: q-anticho
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Chez quels patients fictifs éviter le trihexyphénidyle ?"
+    options:
+      - { text: "Un homme qui urine mal à cause de sa prostate", correct: true }
+      - { text: "Une femme qui a des troubles de la mémoire", correct: true }
+      - { text: "Une femme hypothyroïdienne bien équilibrée" }
+      - { text: "Un homme de 50 ans gêné par un tremblement, sans autre maladie" }
+    explanation: "Il bloque l'acétylcholine : vessie, œil, mémoire."
+    sources: [rcp-trihexyphenidyle, has-parkinson-2016]
+
+  - id: q-enzyme
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Complétez : le bensérazide bloque, hors du cerveau, une enzyme qui change la lévodopa en dopamine : la dopa-…"
+    answer: "décarboxylase"
+    explanation: "La carbidopa bloque la même."
+    sources: [rcp-levodopa-benserazide]
+
+  - id: q-anesthesie
+    type: qru
+    tracks: [medecine, infirmier, pharmacie]
+    stem: "Opération prévue demain matin chez un patient fictif sous lévodopa. Que fait-on du traitement ?"
+    options:
+      - { text: "On l'arrête une semaine avant" }
+      - { text: "On le remplace par de l'halopéridol" }
+      - { text: "On ne le reprend qu'à la sortie" }
+      - { text: "On le poursuit aussi longtemps que possible", correct: true }
+    explanation: "Puis on le reprend dès que possible, avec l'accord de l'anesthésiste."
+    sources: [rcp-levodopa-benserazide]
+
+  - id: q-repas-proteines
+    type: qrm
+    tracks: [all]
+    stem: "Homme fictif sous Modopar depuis huit ans. La dose de 13 h, prise au milieu d'un déjeuner de viande, n'agit pas. Quels conseils sont justes ?"
+    options:
+      - { text: "La prendre une demi-heure avant de manger", correct: true }
+      - { text: "Prendre deux gélules pendant le repas" }
+      - { text: "Vérifier qu'il ne prend pas de fer en même temps", correct: true }
+      - { text: "Supprimer toute protéine de son alimentation" }
+    explanation: "Les protéines et le fer gênent son passage. On déplace la prise ; on n'affame pas un patient qui maigrit déjà."
+    sources: [rcp-levodopa-benserazide, rcp-levodopa-carbidopa]
+
+  - id: q-fractionner
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif : 150 mg de lévodopa quatre fois par jour. Le neurologue garde le même total, mais en six prises égales. Combien de mg par prise ?"
+    answer: "100"
+    explanation: "4 × 150 = 600 mg par jour. 600 / 6 = 100 mg. Pics moins hauts, creux moins profonds."
+    sources: [has-parkinson-2016]
+
+  - id: q-rein-foie
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Femme fictive de 78 ans, Parkinson, clairance de la créatinine 35 mL/min, foie normal, sous pramipexole. Quelle conduite ?"
+    options:
+      - { text: "Rien à changer : il s'élimine par le foie" }
+      - { text: "Réduire la dose, fractionnée en deux prises", correct: true }
+      - { text: "Passer à trois prises, même total" }
+      - { text: "Arrêt net le jour même" }
+    explanation: "Entre 20 et 50 mL/min, le RCP réduit la dose de départ et la donne en deux fois. L'arrêt d'un agoniste se fait par paliers."
+    sources: [rcp-pramipexole]
+
+  - id: q-avaler
+    type: qru
+    tracks: [infirmier, medecine, pharmacie, reeducation]
+    stem: "Homme fictif, Parkinson, aux urgences. Il tousse en buvant. Sa lévodopa est due dans dix minutes. Que faites-vous ?"
+    options:
+      - { text: "Le comprimé avec un grand verre d'eau" }
+      - { text: "On saute la dose, on verra demain" }
+      - { text: "On ouvre une gélule à libération prolongée" }
+      - { text: "On appelle maintenant pour une autre voie ou une autre forme", correct: true }
+    explanation: "Fausse route possible. Mais la dose ne saute pas : forme à dissoudre, sonde, ou patch dont le neurologue fixe la dose."
+    sources: [has-parkinson-2016]

@@ -1,0 +1,166 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-mecanisme
+    type: qru
+    tracks: [all]
+    stem: "Comment agit le donépézil ?"
+    options:
+      - { text: "Il bloque les récepteurs de l'acétylcholine" }
+      - { text: "Il freine le récepteur NMDA du glutamate" }
+      - { text: "Il bloque l'enzyme qui détruit l'acétylcholine", correct: true }
+      - { text: "Il enlève l'amyloïde du cerveau" }
+    explanation: "Inhibiteur de la cholinestérase."
+    sources: [rcp-donepezil]
+
+  - id: q-syncope
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 80 ans sous donépézil et bisoprolol. Elle perd connaissance. Quelle cause chercher en premier ?"
+    options:
+      - { text: "Un cœur trop lent", correct: true }
+      - { text: "L'évolution normale de la maladie" }
+      - { text: "Une carence en fer" }
+      - { text: "Un manque de donépézil" }
+    explanation: "Les deux médicaments ralentissent le cœur."
+    sources: [rcp-donepezil, rcp-rivastigmine]
+
+  - id: q-effets
+    type: qrm
+    tracks: [all]
+    stem: "Quels effets attendre d'un inhibiteur de la cholinestérase ?"
+    options:
+      - { text: "Diarrhée", correct: true }
+      - { text: "Bouche sèche et constipation" }
+      - { text: "Cœur lent", correct: true }
+      - { text: "Perte de poids", correct: true }
+    explanation: "Trop d'acétylcholine. La bouche sèche et la constipation viennent de l'effet inverse."
+    sources: [rcp-donepezil, rcp-rivastigmine]
+
+  - id: q-benefice
+    type: qru
+    tracks: [all]
+    stem: "Que dit la HAS de l'effet du donépézil, de la rivastigmine, de la galantamine et de la mémantine ?"
+    options:
+      - { text: "Un ralentissement de la maladie, prouvé après un an" }
+      - { text: "Un effet établi sur le comportement et la qualité de vie" }
+      - { text: "Une entrée en institution nettement retardée" }
+      - { text: "Un effet à court terme sur les tests, d'intérêt incertain", correct: true }
+    explanation: "D'où un service médical rendu insuffisant en 2016."
+    sources: [has-leqembi-2025]
+
+  - id: q-annule
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif sous rivastigmine. Depuis, il a des envies pressantes d'uriner. Quel ajout irait contre son traitement ?"
+    options:
+      - { text: "Une protection et des horaires de toilettes" }
+      - { text: "L'oxybutynine", correct: true }
+      - { text: "Un examen des urines" }
+      - { text: "Une baisse de la rivastigmine" }
+    explanation: "Elle bloque l'acétylcholine que la rivastigmine garde. Et les envies pressantes peuvent venir de la rivastigmine : c'est une cascade."
+    sources: [rcp-rivastigmine]
+
+  - id: q-agitation
+    type: qru
+    tracks: [all]
+    stem: "Résident fictif atteint d'Alzheimer, agité depuis ce matin. Que fait-on d'abord ?"
+    options:
+      - { text: "On donne de la rispéridone, 0,25 mg" }
+      - { text: "On ajoute de l'hydroxyzine le soir" }
+      - { text: "On cherche une cause : douleur, vessie, infection", correct: true }
+      - { text: "On attribue l'agitation à la maladie, et on observe" }
+    explanation: "Le médicament ne vient qu'après l'échec des autres approches et s'il y a danger."
+    sources: [rcp-risperidone]
+
+  - id: q-risperidone
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Rispéridone dans la maladie d'Alzheimer : quelles affirmations sont justes ?"
+    options:
+      - { text: "Six semaines au plus", correct: true }
+      - { text: "Première solution devant une insomnie" }
+      - { text: "Plus de décès et d'AVC chez ces patients", correct: true }
+      - { text: "Sans danger dans la démence à corps de Lewy" }
+    explanation: "Réservée à l'agressivité persistante avec danger, après échec du reste."
+    sources: [rcp-risperidone]
+
+  - id: q-patch
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive qui vomit, pouls à 45. Vous trouvez trois patchs de rivastigmine dans son dos. Que faites-vous ?"
+    options:
+      - { text: "Vous les retirez tous et vous appelez le médecin", correct: true }
+      - { text: "Vous en retirez un" }
+      - { text: "Vous en collez un nouveau ailleurs" }
+      - { text: "Vous les laissez jusqu'au soir" }
+    explanation: "Surdosage : trop d'acétylcholine."
+    sources: [ema-exelon]
+
+  - id: q-aria
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Pourquoi fait-on des IRM répétées sous lécanémab ?"
+    options:
+      - { text: "Pour mesurer la disparition de l'amyloïde" }
+      - { text: "Pour chercher un œdème ou de petits saignements", correct: true }
+      - { text: "Pour suivre la perte de volume du cerveau" }
+      - { text: "Pour calculer la dose suivante" }
+    explanation: "Ce sont les ARIA-E et ARIA-H, souvent sans signe au début."
+    sources: [has-leqembi-2025]
+
+  - id: q-sans-medicament
+    type: qrm
+    tracks: [all]
+    stem: "Quelles aides la HAS cite-t-elle, sans médicament, pour une personne fictive atteinte d'Alzheimer ?"
+    options:
+      - { text: "Orthophonie", correct: true }
+      - { text: "Régime sans gluten" }
+      - { text: "Activité physique, surtout la marche", correct: true }
+      - { text: "Équipe spécialisée à domicile", correct: true }
+    explanation: "Leur preuve reste mince, mais elles sont recommandées."
+    sources: [has-leqembi-2025]
+
+  - id: q-memantine-rein
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive, clairance de la créatinine 22 mL/min. La mémantine est prescrite à 20 mg par jour. Quelle dose quotidienne, en mg, le RCP indique-t-il à cette clairance ?"
+    answer: "10"
+    explanation: "Entre 5 et 29 mL/min : 10 mg par jour. Entre 30 et 49 : 10 mg, puis 20 si la tolérance est bonne."
+    sources: [rcp-memantine]
+
+  - id: q-ordonnance
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Ordonnance d'une femme fictive de 84 ans : donépézil, bisoprolol, hydroxyzine le soir, paracétamol. Pouls à 48. Quelles remarques sont justes ?"
+    options:
+      - { text: "Donépézil et bisoprolol ralentissent tous deux le cœur", correct: true }
+      - { text: "Donépézil et hydroxyzine allongent tous deux le QT", correct: true }
+      - { text: "Le paracétamol est le médicament le plus suspect" }
+      - { text: "L'hydroxyzine peut la rendre confuse", correct: true }
+    explanation: "ECG, arrêt du donépézil et de l'hydroxyzine, avis sur le bisoprolol."
+    sources: [rcp-donepezil, rcp-hydroxyzine]
+
+  - id: q-apoe-deux
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Homme fictif au stade très précoce, porteur de deux copies d'ApoE4. Il demande le lécanémab. Que répondez-vous ?"
+    options:
+      - { text: "Possible, avec des IRM plus fréquentes" }
+      - { text: "Non autorisé chez lui : le risque d'ARIA est trop élevé", correct: true }
+      - { text: "Possible à demi-dose" }
+      - { text: "Il vaut mieux attendre le stade modéré" }
+    explanation: "Deux copies : hors AMM, pour le lécanémab comme pour le donanémab."
+    sources: [has-leqembi-2025, has-kisunla-2026]
+
+  - id: q-confusion-aigue
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif atteint d'Alzheimer. Vendredi, il marchait et parlait. Lundi, il somnole, puis s'agite, et ne suit plus une phrase. Qu'est-ce qui est le plus probable ?"
+    options:
+      - { text: "Une étape normale de la maladie" }
+      - { text: "Un manque de donépézil" }
+      - { text: "Une dépression" }
+      - { text: "Une confusion aiguë, dont il faut trouver la cause", correct: true }
+    explanation: "Trop rapide pour la maladie. Infection, vessie bloquée, douleur, nouveau médicament."
+    sources: [rcp-hydroxyzine, rcp-risperidone]

@@ -1,0 +1,162 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-gestes
+    type: qrm
+    tracks: [all]
+    stem: "Homme fictif, crise tonico-clonique depuis une minute, dans un couloir. Que faites-vous ?"
+    options:
+      - { text: "Je note l'heure", correct: true }
+      - { text: "Je retiens ses bras pour limiter les secousses" }
+      - { text: "J'écarte les meubles autour de lui", correct: true }
+      - { text: "Je le mets sur le côté dès que c'est possible", correct: true }
+    explanation: "La priorité : voies aériennes libres, position latérale, protection contre les blessures. Rien dans la bouche. L'heure décide de la suite à 5 minutes."
+    sources: [has-epilepsies-2020, epilepsie-france-crise]
+
+  - id: q-cinq-minutes
+    type: qru
+    tracks: [all]
+    stem: "À partir de quelle durée de convulsions donne-t-on une benzodiazépine d'urgence, sauf protocole particulier ?"
+    options:
+      - { text: "Plus de 2 minutes" }
+      - { text: "Plus de 5 minutes", correct: true }
+      - { text: "Plus de 10 minutes" }
+      - { text: "Plus de 30 minutes" }
+    explanation: "Au-delà de 5 minutes, on parle d'état de mal. Après la crise, elle n'est pas indiquée."
+    sources: [has-epilepsies-2020]
+
+  - id: q-buccal-ecole
+    type: qru
+    tracks: [all]
+    stem: "Enfant fictive de 8 ans, convulsions depuis 5 minutes. Quelle dose de midazolam buccal ?"
+    options:
+      - { text: "2,5 mg" }
+      - { text: "5 mg" }
+      - { text: "10 mg" }
+      - { text: "7,5 mg", correct: true }
+    explanation: "De 5 ans à moins de 10 ans : 7,5 mg, étiquette mauve. Une seule dose par l'entourage."
+    sources: [ema-buccolam]
+
+  - id: q-deuxieme-ligne
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "État de mal chez un homme fictif : deux doses de clonazépam n'ont pas suffi. Quelles deuxièmes lignes veineuses sont possibles ?"
+    options:
+      - { text: "Lévétiracétam", correct: true }
+      - { text: "Gabapentine" }
+      - { text: "Valproate", correct: true }
+      - { text: "Fosphénytoïne", correct: true }
+    explanation: "La fiche cite ces trois molécules. La troisième ligne est l'anesthésie."
+    sources: [eme-fiche-2022]
+
+  - id: q-midazolam-im
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "État de mal, pas de veine. Homme fictif de 60 kg. Midazolam 0,15 mg/kg dans le muscle. Quelle dose, en mg ?"
+    answer: "9"
+    explanation: "0,15 × 60 = 9 mg."
+    sources: [eme-fiche-2022]
+
+  - id: q-urgence-inducteur
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive sous phénytoïne, rapport non protégé la veille. Quelle contraception d'urgence recommande la HAS ?"
+    options:
+      - { text: "Lévonorgestrel, un comprimé" }
+      - { text: "Une plaquette de pilule prise en une fois" }
+      - { text: "Un DIU au cuivre", correct: true }
+      - { text: "Un implant posé le jour même" }
+    explanation: "La phénytoïne est un inducteur : elle fait détruire plus vite les hormones, dont celles du comprimé d'urgence. Le DIU au cuivre n'en contient pas."
+    sources: [has-epilepsies-2020]
+
+  - id: q-grossesse-choix
+    type: qrm
+    tracks: [all]
+    stem: "Pour quels antiépileptiques les données disponibles ne montrent-elles pas d'augmentation des malformations graves, chez l'enfant exposé pendant la grossesse ?"
+    options:
+      - { text: "Topiramate" }
+      - { text: "Lamotrigine", correct: true }
+      - { text: "Carbamazépine" }
+      - { text: "Lévétiracétam", correct: true }
+    explanation: "Classement de l'ANSM. Topiramate : risque multiplié par 3. Carbamazépine : par 2 à 3."
+    sources: [ansm-ae-grossesse-2023]
+
+  - id: q-vpa-enceinte
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive sous valproate pour une épilepsie. Test de grossesse positif ce matin. Que lui dites-vous ?"
+    options:
+      - { text: "Arrêtez ce soir : le risque pour l'enfant passe avant tout" }
+      - { text: "Continuez comme avant jusqu'à la première échographie" }
+      - { text: "Prenez de l'acide folique : il annule le risque du valproate" }
+      - { text: "Continuez ce soir ; vous verrez le spécialiste en urgence", correct: true }
+    explanation: "Le risque pour l'enfant est réel, mais une grande crise menace aussi la mère et le fœtus. L'acide folique ne prévient pas les malformations dues au valproate."
+    sources: [rcp-valproate-lp, has-epilepsies-2020]
+
+  - id: q-post-partum
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Une femme fictive a vu sa lamotrigine augmentée pendant la grossesse. Que prévoir après la naissance ?"
+    options:
+      - { text: "Une nouvelle hausse de la dose" }
+      - { text: "Une baisse vers la dose d'avant la grossesse", correct: true }
+      - { text: "Un arrêt immédiat" }
+      - { text: "Un relais par le valproate" }
+    explanation: "Les taux remontent vite après l'accouchement : vertiges, vue double."
+    sources: [rcp-lamotrigine, has-epilepsies-2020]
+
+  - id: q-pere
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Homme fictif sous valproate, projet d'enfant. Quelle phrase est exacte ?"
+    options:
+      - { text: "Le risque pour l'enfant est prouvé : environ 11 % de malformations" }
+      - { text: "Aucune étude n'a évoqué de risque quand c'est le père qui est traité" }
+      - { text: "Un risque est possible, non prouvé : on en discute avant la conception", correct: true }
+      - { text: "Il suffit d'arrêter le jour où le couple cesse la contraception" }
+    explanation: "Le RCP parle de preuves contradictoires. Contraception pendant le traitement et 3 mois après, alternatives à discuter."
+    sources: [rcp-valproate-lp]
+
+  - id: q-arret-pilule
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Femme fictive : sa lamotrigine a été doublée à cause d'une pilule œstroprogestative. Elle arrête la pilule pour un DIU au cuivre. Que prévoir ?"
+    options:
+      - { text: "Garder la dose doublée, par sécurité" }
+      - { text: "Redescendre la dose par marches", correct: true }
+      - { text: "Doubler encore la dose" }
+      - { text: "Arrêter la lamotrigine une semaine" }
+    explanation: "Sans œstrogène, l'élimination ralentit et le taux monte : vertiges, vue double. Le RCP prévoit de réduire peu à peu, jusqu'à la moitié."
+    sources: [rcp-lamotrigine]
+
+  - id: q-crise-34-sa
+    type: qru
+    tracks: [medecine, maieutique, infirmier, pharmacie]
+    stem: "Femme fictive enceinte de 34 SA, sans épilepsie connue. Maux de tête depuis le matin, tension 170/110, elle convulse. Quel médicament est propre à cette situation ?"
+    options:
+      - { text: "Sulfate de magnésium dans la veine", correct: true }
+      - { text: "Valproate dans la veine" }
+      - { text: "Lamotrigine par la bouche" }
+      - { text: "Carbamazépine par la bouche" }
+    explanation: "C'est une éclampsie jusqu'à preuve du contraire : 4 g en 20 à 30 minutes, puis perfusion continue."
+    sources: [rcp-magnesium]
+
+  - id: q-levetiracetam-charge
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "État de mal, deuxième ligne. Femme fictive de 55 kg. Lévétiracétam 40 mg/kg dans la veine. Le flacon contient 100 mg par mL. Combien de mL prélever ?"
+    answer: "22"
+    explanation: "40 × 55 = 2 200 mg. À 100 mg par mL : 22 mL, à diluer puis à passer en 10 minutes."
+    sources: [eme-fiche-2022]
+
+  - id: q-topiramate-pilule
+    type: qrm
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Femme fictive de 26 ans, topiramate pour une épilepsie, pilule œstroprogestative. Que lui dites-vous ?"
+    options:
+      - { text: "Le topiramate expose le fœtus à des malformations", correct: true }
+      - { text: "La pilule seule suffit" }
+      - { text: "Un DIU, ou la pilule avec un préservatif", correct: true }
+      - { text: "La contraception s'arrête le même jour que le topiramate" }
+    explanation: "Contraception hautement efficace obligatoire, et jusqu'à 4 semaines après l'arrêt. Le topiramate peut diminuer l'efficacité de la pilule."
+    sources: [rcp-topiramate]

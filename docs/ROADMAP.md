@@ -15,7 +15,7 @@ effects, prescribing, dispensing, administration) and the anticoagulants are dra
 | 3. Heart and vessels | Diuretics; renin-angiotensin system; beta blockers; calcium channel blockers; hypertension; heart failure; angina and antiplatelet use; arrhythmias and digoxin; lipid-lowering drugs; plasma volume expanders | med 330, sdd 252, 253, 282; internat 12 to 18, 41, 48; ide-b1 | drafted |
 | 4. Metabolism and hormones | Insulins; other antidiabetics; thyroid; osteoporosis; menopause | med 330, 124, sdd 280, 281; internat 22, 40, 43 | drafted |
 | 5a. Mind | Benzodiazepines and sleep; antidepressants; mood stabilisers; antipsychotics; addictions: tobacco, alcohol, other drugs and doping | med 330, 74, 76 to 78, 80, sdd 256; internat 9 to 11, 46; ipa-rx-psy | drafted |
-| 5b. Brain | Antiepileptics; migraine; Parkinson, Alzheimer and multiple sclerosis | med 330; internat 7 | to do |
+| 5b. Brain | Antiepileptics; migraine; Parkinson, Alzheimer and multiple sclerosis | med 330; internat 7 | drafted |
 | 6. Anti-infectives | Principles of antibiotic use; beta-lactams; macrolides and cyclines; aminoglycosides, glycopeptides; quinolones, sulfonamides; tuberculosis; antivirals; HIV; antifungals; parasites and malaria; antiseptics | med 177, sdd 255; internat 23 to 35; mai-socle-infectieux; odo-references | to do |
 | 7. Lungs and gut | Asthma and COPD; acid-related disease; nausea and vomiting; constipation, diarrhoea and spasm | internat 19, 36, 37; ipa lists; ide-b1 | to do |
 | 8. Women, pregnancy, newborn | Contraception; pregnancy; breastfeeding; oxytocics and medical abortion; the newborn; the midwife's list; the nurse's list | med 27, 36, sdd 257; mai tables; ide-prescription | to do |

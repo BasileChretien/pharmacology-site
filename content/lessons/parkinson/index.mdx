@@ -1,0 +1,553 @@
+---
+title: "Maladie de Parkinson : la dopamine, à l'heure exacte"
+summary: "Remplacer la dopamine sans la perdre en route, tenir les horaires, repérer le jeu, le sommeil brutal et les hallucinations, et savoir quels médicaments bloquent un patient en une journée."
+level: cycle-2
+tracks: [all]
+curriculum: ["med-r2c:330", "med-r2c:sdd-264", "med-r2c:sdd-348", "pha-internat:7", pha-a-patho, pha-a-suivi, pha-a-etp, pha-a-disp2, ide-b1, ide-b3, ipa-rx-pcs, mai-socle-pharmaco, odo-g-pharmaco, odo-a-risque, kine-ue3, kine-ue18, podo-116]
+review:
+  status: drafted
+sources:
+  - id: has-parkinson-2016
+    title: "Guide du parcours de soins : maladie de Parkinson, septembre 2016"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2012-04/guide_parcours_de_soins_parkinson.pdf"
+    accessed: 2026-12-23
+  - id: rcp-levodopa-benserazide
+    title: "Modopar 125 (100 mg/25 mg), gélule (lévodopa-bensérazide) : résumé des caractéristiques du produit, version du 15 novembre 2023"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65122219/extrait"
+    accessed: 2026-12-23
+  - id: rcp-levodopa-carbidopa
+    title: "Lévodopa carbidopa Teva 100 mg/10 mg, comprimé sécable (lévodopa-carbidopa) : résumé des caractéristiques du produit, version du 6 octobre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64275824/extrait"
+    accessed: 2026-12-23
+  - id: rcp-pramipexole
+    title: "Pramipexole Arrow Lab 0,18 mg, comprimé sécable (pramipexole) : résumé des caractéristiques du produit, version du 20 août 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61129497/extrait"
+    accessed: 2026-12-23
+  - id: rcp-ropinirole
+    title: "Ropinirole Arrow Génériques 2 mg, comprimé pelliculé (ropinirole) : résumé des caractéristiques du produit, version du 9 juin 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64293046/extrait"
+    accessed: 2026-12-23
+  - id: ema-neupro
+    title: "Neupro (rotigotine, patch) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/neupro-epar-product-information_fr.pdf"
+    accessed: 2026-12-23
+  - id: rcp-rasagiline
+    title: "Rasagiline Accord 1 mg, comprimé (rasagiline) : résumé des caractéristiques du produit, version du 12 avril 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/69211811/extrait"
+    accessed: 2026-12-23
+  - id: rcp-entacapone
+    title: "Entacapone Arrow 200 mg, comprimé pelliculé (entacapone) : résumé des caractéristiques du produit, version du 17 novembre 2021"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67403058/extrait"
+    accessed: 2026-12-23
+  - id: rcp-amantadine
+    title: "Mantadix 100 mg, capsule (amantadine) : résumé des caractéristiques du produit, version du 21 juillet 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67703803/extrait"
+    accessed: 2026-12-23
+  - id: rcp-trihexyphenidyle
+    title: "Artane 5 mg, comprimé (trihexyphénidyle) : résumé des caractéristiques du produit, version du 13 août 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65387616/extrait"
+    accessed: 2026-12-23
+  - id: rcp-apomorphine
+    title: "Apokinon 30 mg/3 ml (1 %), solution injectable en stylo pré-rempli (apomorphine) : résumé des caractéristiques du produit, version du 24 octobre 2023"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64630264/extrait"
+    accessed: 2026-12-23
+  - id: rcp-domperidone
+    title: "Dompéridone Arrow 10 mg, comprimé pelliculé (dompéridone) : résumé des caractéristiques du produit, version du 25 mars 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68427304/extrait"
+    accessed: 2026-12-23
+  - id: rcp-metoclopramide
+    title: "Métoclopramide Viatris 10 mg, comprimé sécable (métoclopramide) : résumé des caractéristiques du produit, version du 10 décembre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/63076709/extrait"
+    accessed: 2026-12-23
+  - id: rcp-clozapine
+    title: "Clozapine Accord 100 mg, comprimé sécable (clozapine) : résumé des caractéristiques du produit, version du 28 mai 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68735825/extrait"
+    accessed: 2026-12-23
+  - id: ipa-arrete-2025
+    title: "Arrêté du 25 avril 2025 modifiant l'arrêté du 18 juillet 2018 fixant les listes permettant l'exercice infirmier en pratique avancée (NOR TSSH2512327A, version initiale)"
+    publisher: "Journal officiel du 30 avril 2025, Légifrance"
+    url: "https://www.legifrance.gouv.fr/eli/arrete/2025/4/25/TSSH2512327A/jo/texte"
+    accessed: 2026-12-09
+  - id: rcp-rivastigmine
+    title: "Rivastigmine Arrow 1,5 mg, gélule (rivastigmine) : résumé des caractéristiques du produit, version du 29 décembre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/63268887/extrait"
+    accessed: 2026-12-23
+  - id: rcp-dextromethorphane
+    title: "Tussidane 1,5 mg/mL, sirop (dextrométhorphane) : résumé des caractéristiques du produit, version du 6 juin 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60940109/extrait"
+    accessed: 2026-12-23
+  - id: ansm-pseudoephedrine-2024
+    title: "Rhume : ordonnance obligatoire pour toute dispensation de médicament à base de pseudoéphédrine, 10 décembre 2024"
+    publisher: "ANSM"
+    url: "https://ansm.sante.fr/actualites/rhume-ordonnance-obligatoire-pour-toute-dispensation-de-medicament-a-base-de-pseudoephedrine"
+    accessed: 2026-12-23
+updated: 2026-12-23
+---
+
+Henri, 74 ans, personnage fictif, a une maladie de Parkinson depuis neuf ans. Il prend sa **lévodopa** cinq fois par jour : 7 h, 10 h, 13 h, 16 h, 19 h. Avec elle, il marche, il jardine.
+
+Ce matin, il entre à l'hôpital pour une fracture du poignet. Son traitement arrive avec le chariot, à 8 h, 12 h et 18 h. Il vomit : on lui injecte du **métoclopramide**. Le soir, il est **raide comme une planche**. Il n'avale plus. Il a 39 °C.
+
+Personne n'a voulu mal faire. Pourtant, deux gestes ordinaires l'ont bloqué. Lesquels ?
+
+## Ce qui manque
+
+Au fond du cerveau, dans la **substance noire**, des neurones fabriquent la **dopamine**. Ils la libèrent dans le **striatum**, où elle se pose sur des **récepteurs** (D1, D2, D3) et permet de **lancer** un mouvement. C'est la voie **nigrostriée**. Dans la maladie de Parkinson, ces neurones meurent peu à peu [[1]](#source-has-parkinson-2016).
+
+Trois signes, qui commencent souvent **d'un seul côté** : **lenteur** (akinésie), **raideur** (rigidité), **tremblement au repos**. Le tremblement peut manquer. La maladie touche aussi d'autres messagers (acétylcholine, noradrénaline, sérotonine) : odorat, sommeil, intestin, humeur, tension.
+
+<Explorer
+  title="Entre deux neurones"
+  task="Comptez les points de dopamine."
+  items={[
+    {
+      label: "La synapse",
+      scene: "dopamine-dry",
+      text: "En haut, le neurone qui donne. En bas, celui qui reçoit. Dessin de principe.",
+      off: "Peu de dopamine passe. Le mouvement tarde, il est petit, il est raide.",
+      on: "Le traitement remet de la dopamine. Le mouvement part mieux. Les neurones perdus, eux, ne reviennent pas.",
+    },
+  ]}
+/>
+
+**Aucun médicament n'arrête la maladie.** Ils soulagent les signes. S'ils ne gênent pas la vie du patient, on peut attendre [[1]](#source-has-parkinson-2016).
+
+**Avant tout, une question : prend-il un neuroleptique ?** Un médicament qui **bloque** la dopamine donne les mêmes signes : c'est un **syndrome parkinsonien iatrogène**, qui peut disparaître à l'arrêt [[1]](#source-has-parkinson-2016). Il peut se cacher dans un traitement des nausées. Voir [les antipsychotiques](../antipsychotiques/).
+
+## La lévodopa : le plus efficace
+
+La dopamine avalée n'entre pas dans le cerveau. On donne donc sa matière première, la **lévodopa**, qui passe. Le cerveau la transforme en dopamine.
+
+Mais le corps la transforme aussi, **trop tôt**, dans l'intestin et le foie. On ajoute un gardien : le **bensérazide** ou la **carbidopa**. Il bloque l'enzyme (la **décarboxylase**) hors du cerveau, et lui n'y entre pas [[2]](#source-rcp-levodopa-benserazide).
+
+<Explorer
+  title="Le voyage de la lévodopa"
+  task="Ajoutez le gardien."
+  items={[
+    {
+      label: "Du sang au cerveau",
+      scene: "dopa-ticket",
+      states: ["Lévodopa seule", "Avec le gardien"],
+      text: "Au milieu, la barrière du cerveau. Les carrés sont l'inhibiteur de la décarboxylase. Dessin de principe.",
+      off: "Presque tout est changé en dopamine avant la barrière. Elle reste dehors : nausées, chute de tension.",
+      on: "La lévodopa arrive entière. Elle passe. Moins de dose, moins de nausées.",
+    },
+  ]}
+/>
+
+**Doses** : on commence **bas** (Modopar 62,5, trois à quatre fois par jour), on monte **lentement**, on garde la **plus petite dose qui marche** [[2]](#source-rcp-levodopa-benserazide).
+
+**Attention au chiffre de la boîte.** Modopar **125**, c'est 100 mg de lévodopa **plus** 25 mg de bensérazide. Les neurologues comptent en général la **lévodopa seule**. On écrit toujours les deux nombres : « 100/25 ».
+
+**Aucun effet, même à 1 000 mg de lévodopa par jour**, montés lentement ? On doute du diagnostic [[1]](#source-has-parkinson-2016).
+
+**Elle part vite** : sa demi-vie est d'environ **1 h 30** [[2]](#source-rcp-levodopa-benserazide). D'où les prises nombreuses.
+
+### Et les repas ?
+
+La lévodopa ressemble aux morceaux de **protéines** du repas (les acides aminés). Ils prennent la même porte, dans l'intestin puis à l'entrée du cerveau.
+
+<Explorer
+  title="La porte de l'intestin"
+  task="Ajoutez un steak."
+  items={[
+    {
+      label: "La paroi de l'intestin",
+      scene: "meat-door",
+      states: ["À jeun", "Avec un repas de viande"],
+      text: "Les ronds : la lévodopa. Les carrés : les morceaux de protéines. Dessin de principe.",
+      off: "La porte est libre. La lévodopa entre.",
+      on: "Les protéines occupent la porte. La lévodopa attend. La dose agit tard, ou mal.",
+    },
+  ]}
+/>
+
+**Deux RCP, deux conseils.** Celui de Modopar demande **au moins 30 minutes avant** le repas, ou **2 heures après** [[2]](#source-rcp-levodopa-benserazide). Celui de la lévodopa-carbidopa conseille la **fin du repas**, ou un peu de nourriture [[3]](#source-rcp-levodopa-carbidopa). Que retenir ?
+
+- **Au début**, la nausée est le problème : un peu de nourriture aide.
+- **Plus tard**, si une dose agit mal, on l'éloigne du repas, surtout d'un repas riche en protéines. Les deux RCP disent que les protéines la gênent.
+- **Toujours de la même façon**, jour après jour.
+
+**Le fer** la retient : **plus de 2 heures** d'écart ; **2 à 3 heures** avec l'entacapone [[3]](#source-rcp-levodopa-carbidopa) [[8]](#source-rcp-entacapone).
+
+**Dose oubliée ou vomie ?** On ne double pas. On prend la suivante à l'heure, ou on appelle si la gêne est forte ou si les vomissements durent.
+
+<Verif
+  question="« Ma dose de midi ne marche jamais. » Que demandez-vous d'abord ?"
+  options={["La marque de la boîte", "S'il la prend pendant le repas", "S'il dort bien"]}
+  correct={1}
+  explication="Un repas riche en protéines retarde son passage. On avance la prise de 30 minutes."
+/>
+
+## Les autres médicaments
+
+Quatre mots avant le tableau. **« On »** : le médicament agit, il bouge. **« Off »** : il n'agit plus, il se bloque. **Dyskinésies** : des mouvements en trop, qu'il ne commande pas. **MAO-B** et **COMT** : deux enzymes qui détruisent la dopamine ou la lévodopa. Le « I » devant veut dire **inhibiteur**.
+
+| Classe | Exemples | Que fait-elle ? | Sa place |
+| --- | --- | --- | --- |
+| **Lévodopa + inhibiteur** | Modopar, Sinemet | devient dopamine | la plus forte ; en premier chez la personne âgée |
+| **Agonistes dopaminergiques** | **pramipexole**, **ropinirole**, rotigotine (patch), piribédil | imitent la dopamine, surtout sur D2 et D3 | en premier avant 65 ans ; puis avec la lévodopa |
+| **IMAO-B** | **rasagiline** 1 mg par jour, sélégiline | la dopamine est détruite moins vite | gêne légère ; ou en renfort |
+| **ICOMT** | **entacapone** 200 mg avec chaque prise de lévodopa ; tolcapone (surveillance du foie) | la lévodopa dure plus | jamais seul ; fin de dose |
+| **Amantadine** | 100 mg, 1 à 2 fois par jour | calme les mouvements en trop | dyskinésies |
+| **Anticholinergiques** | trihexyphénidyle | rééquilibrent l'acétylcholine | tremblement du sujet jeune, sans trouble de mémoire |
+| **Apomorphine** | stylo ou pompe, sous la peau | agoniste très rapide | blocages, sur avis du neurologue |
+
+D'après [[1]](#source-has-parkinson-2016) [[7]](#source-rcp-rasagiline) [[8]](#source-rcp-entacapone) [[9]](#source-rcp-amantadine) [[10]](#source-rcp-trihexyphenidyle) [[11]](#source-rcp-apomorphine). Le guide de la HAS date de 2016 : les places peuvent avoir bougé, et des médicaments plus récents n'y sont pas.
+
+<Explorer
+  title="Où agit chacun ?"
+  task="Suivez la dopamine, de sa fabrication à sa destruction."
+  items={[
+    {
+      label: "Agoniste : il prend la place de la dopamine",
+      scene: "receptor",
+      text: "Pramipexole, ropinirole, rotigotine, apomorphine.",
+      off: "Le récepteur est vide.",
+      on: "L'agoniste s'y pose et l'allume.",
+    },
+    {
+      label: "IMAO-B : il coupe les ciseaux",
+      scene: "enzyme",
+      text: "Rasagiline, sélégiline. L'enzyme MAO-B détruit la dopamine dans le cerveau.",
+      off: "L'enzyme découpe la dopamine.",
+      on: "L'enzyme est bloquée. La dopamine reste plus longtemps.",
+    },
+    {
+      label: "ICOMT : il protège la lévodopa en route",
+      scene: "enzyme",
+      text: "Entacapone. L'enzyme COMT détruit la lévodopa dans le corps, avant le cerveau.",
+      off: "L'enzyme découpe la lévodopa.",
+      on: "L'enzyme est bloquée. Chaque dose de lévodopa dure plus longtemps. Souvent, il faut alors baisser la lévodopa.",
+    },
+  ]}
+/>
+
+**Pourquoi un agoniste d'abord chez le plus jeune ?** Avec les années, la lévodopa expose à des **mouvements en trop** et à des hauts et des bas. La HAS (2016) commence donc par autre chose quand c'est possible. Ce n'est pas une interdiction : si la gêne est forte, on donne la lévodopa. Chez la personne **âgée**, les agonistes donnent trop de confusion et d'hallucinations : lévodopa d'emblée [[1]](#source-has-parkinson-2016).
+
+**Reins et foie**
+
+| | Rein malade | Foie malade |
+| --- | --- | --- |
+| **Pramipexole** | dose **réduite** sous 50 mL/min | |
+| **Amantadine** | dose **réduite** selon la clairance | |
+| **Ropinirole** | **contre-indiqué** sous 30 mL/min sans dialyse | **contre-indiqué** |
+| **Rasagiline** | | **contre-indiquée** si atteinte sévère ; à éviter si modérée |
+| **Entacapone** | rien à changer | **contre-indiquée** |
+| **Apomorphine** | | **contre-indiquée** |
+
+D'après [[4]](#source-rcp-pramipexole) [[9]](#source-rcp-amantadine) [[5]](#source-rcp-ropinirole) [[7]](#source-rcp-rasagiline) [[8]](#source-rcp-entacapone) [[11]](#source-rcp-apomorphine). Une case vide : le RCP a peut-être une consigne, à lire avant de prescrire.
+
+<Verif
+  question="Homme fictif de 82 ans, mémoire fragile. Quel premier traitement ?"
+  options={["Lévodopa", "Trihexyphénidyle", "Pramipexole à forte dose"]}
+  correct={0}
+  explication="Les anticholinergiques et les agonistes le rendraient confus."
+/>
+
+## Quelques années plus tard : les hauts et les bas
+
+Au début, la dose tient des heures : les neurones restants mettent la dopamine en réserve. Puis ils sont trop peu. L'effet suit alors la courbe du sang, et cette courbe est courte. Le patient **vit au rythme des comprimés** : ce sont les **fluctuations motrices**.
+
+<Explorer
+  title="Une journée"
+  task="Comparez les premières années et la dixième."
+  items={[
+    {
+      label: "Le taux de lévodopa et les deux limites",
+      scene: "on-off-window",
+      states: ["Au début", "Des années après"],
+      text: "Entre les deux traits : il bouge bien. En dessous : bloqué. Au-dessus : il bouge trop.",
+      off: "La courbe reste entre les traits toute la journée.",
+      on: "Chaque prise monte trop haut, puis tombe trop bas. Trop haut : mouvements en trop. Trop bas : blocage.",
+    },
+  ]}
+/>
+
+- **« Off »** : il se bloque, souvent **juste avant la prise suivante** (fin de dose, ou akinésie de fin de dose).
+- **« On »** : il bouge.
+- **Dyskinésies** : des mouvements en trop, souvent **au pic** de la dose.
+- **Enrayage cinétique** (« freezing ») : les pieds **collent au sol**, au départ, au demi-tour, au passage d'une porte [[1]](#source-has-parkinson-2016). Ce n'est pas toujours un « off » : on note l'heure, pour le savoir.
+
+| Problème | Ce que le neurologue peut faire |
+| --- | --- |
+| **Blocage de fin de dose** | rapprocher les prises, chacune plus petite ; ajouter entacapone, IMAO-B ou agoniste |
+| **Dyskinésies de pic** | baisser **chaque** dose ; ajouter l'amantadine |
+| **Blocage brutal** | apomorphine au stylo |
+| **Fluctuations sévères malgré tout** | **stimulation cérébrale profonde** (des électrodes posées dans le cerveau) ; pompe d'apomorphine sous la peau ; gel de lévodopa poussé en continu dans l'intestin par une sonde |
+
+D'après [[1]](#source-has-parkinson-2016).
+
+<Explorer
+  variant="scale"
+  title="La journée de Monsieur K."
+  task="Il prend 200 mg à 8 h, 12 h, 16 h et 20 h. Lisez son carnet."
+  items={[
+    { label: "Il jardine", tick: "9 h", text: "« On ». La dose agit." },
+    { label: "Ses bras dansent tout seuls", tick: "9 h 30", text: "Dyskinésie de pic : cette dose est trop forte pour lui." },
+    { label: "Il ne peut plus se lever de sa chaise", tick: "11 h 30", text: "« Off » de fin de dose : l'intervalle est trop long." },
+    { label: "Il reprend, il repart", tick: "12 h 45", text: "Le comprimé met du temps à agir." },
+    { label: "Le carnet va au neurologue", tick: "Soir", text: "Piste : 160 mg cinq fois au lieu de 200 mg quatre fois. Même total, 800 mg : des pics moins hauts, des creux moins profonds." },
+  ]}
+/>
+
+<Verif
+  question="Un patient fictif se bloque toujours une demi-heure avant sa prise. Quelle piste ?"
+  options={["Tout prendre le matin", "Supprimer la prise suivante", "Rapprocher les prises"]}
+  correct={2}
+  explication="C'est une akinésie de fin de dose."
+/>
+
+## Ce que le patient n'ose pas dire
+
+Trop de dopamine ailleurs dans le cerveau change le **comportement**. Le patient a honte. **C'est à vous de demander**, à lui et à ses proches.
+
+<Explorer
+  title="Trois effets à chercher"
+  task="Lisez la phrase. Que se passe-t-il ?"
+  items={[
+    { label: "« Il a dépensé 8 000 euros au casino en ligne »", text: "Trouble du contrôle des impulsions : jeu, achats, sexe, nourriture. Surtout avec un agoniste. On baisse l'agoniste, avec le neurologue. Ce n'est pas un défaut moral." },
+    { label: "« Il s'est endormi au feu rouge »", text: "Accès de sommeil brutal, parfois sans prévenir. On ne conduit plus. On revoit le traitement." },
+    { label: "« Il voit des enfants dans le salon »", text: "Hallucinations. On cherche une infection, une déshydratation, un nouveau médicament. Puis on allège le traitement." },
+  ]}
+/>
+
+D'après [[1]](#source-has-parkinson-2016) [[4]](#source-rcp-pramipexole). L'endormissement brutal existe **aussi avec la lévodopa** seule, plus rarement [[2]](#source-rcp-levodopa-benserazide).
+
+**Autres effets** : nausées, **tension qui chute debout**, œdème des chevilles (agonistes), réactions de peau sous le patch de rotigotine, nodules aux points d'injection de l'apomorphine, urines **brun-rouge**, sans gravité, et diarrhée avec l'entacapone [[8]](#source-rcp-entacapone) [[11]](#source-rcp-apomorphine).
+
+**L'ordre pour alléger, en cas d'hallucinations** : anticholinergique, amantadine, agoniste, puis IMAO-B et ICOMT. La lévodopa reste **en dernier**. Si cela ne suffit pas : **clozapine**. Elle peut faire disparaître les globules blancs qui défendent des bactéries (**agranulocytose**). D'où une prise de sang **chaque semaine pendant 18 semaines**, puis **chaque mois jusqu'à un an**, puis toutes les 12 semaines si tout va bien. Fièvre ou mal de gorge : on appelle tout de suite [[1]](#source-has-parkinson-2016) [[14]](#source-rcp-clozapine).
+
+**La mémoire baisse ?** On retire d'abord l'anticholinergique. La **rivastigmine** est autorisée dans la démence de la maladie de Parkinson ; elle peut aggraver le tremblement [[16]](#source-rcp-rivastigmine). Voir [les médicaments de la maladie d'Alzheimer](../alzheimer/).
+
+<Explorer
+  title="Il se lève trop vite"
+  task="Faites-le se lever."
+  items={[
+    {
+      label: "Assis, puis debout",
+      scene: "stand-drop",
+      states: ["Assis", "Debout"],
+      text: "La maladie et ses médicaments font tous deux baisser la tension debout.",
+      off: "Assis : la tension va bien.",
+      on: "Debout : elle tombe. Vertige, chute. On mesure couché puis debout, et on relit l'ordonnance : diurétique, alphabloquant…",
+    },
+  ]}
+/>
+
+## Ce qui bloque un patient en un jour
+
+**1. L'arrêt brutal.** Jamais. Le risque : **akinésie aiguë**, ou **syndrome malin** : raideur extrême, **fièvre**, confusion, sueurs, tension instable. **C'est une urgence vitale** [[1]](#source-has-parkinson-2016).
+
+**2. Un médicament qui bloque la dopamine.**
+
+| Pas ceux-là | On fait plutôt |
+| --- | --- |
+| **métoclopramide**, métopimazine, alizapride (nausées) | **dompéridone**, peu de jours, si le cœur le permet |
+| **halopéridol**, rispéridone et les autres neuroleptiques | chercher la cause ; **clozapine** si besoin |
+
+D'après [[1]](#source-has-parkinson-2016) [[2]](#source-rcp-levodopa-benserazide) [[13]](#source-rcp-metoclopramide).
+
+**La dompéridone** bloque la dopamine dans le ventre, pas dans le cerveau. Elle n'aggrave donc pas la raideur. Mais elle peut allonger le **QT**, un intervalle de l'ECG : le cœur risque alors de s'emballer. En pratique :
+
+- **après 60 ans**, le risque est plus grand : la HAS conseille de l'éviter [[1]](#source-has-parkinson-2016) ;
+- dose la plus petite, durée la plus courte, en général **une semaine au plus** ;
+- **contre-indiquée** si le QT est long, le cœur malade, le potassium déréglé, le foie atteint, ou avec un autre médicament qui allonge le QT ou qui freine fortement le CYP3A4 [[12]](#source-rcp-domperidone) ;
+- **seule exception : l'apomorphine**, avec un ECG avant et des contrôles, si le bénéfice le justifie [[12]](#source-rcp-domperidone) [[11]](#source-rcp-apomorphine).
+
+<Explorer
+  title="Un anti-nausée au mauvais endroit"
+  task="Donnez le métoclopramide."
+  items={[
+    {
+      label: "Le récepteur de la dopamine",
+      scene: "receptor-blocked",
+      text: "Le peu de dopamine qui reste a besoin de cette place.",
+      off: "La dopamine se pose. Il bouge.",
+      on: "Le métoclopramide occupe la place. La dopamine n'agit plus. Il se bloque.",
+    },
+  ]}
+/>
+
+**3. Les autres mauvais mélanges** [[1]](#source-has-parkinson-2016) [[7]](#source-rcp-rasagiline) :
+
+| Mélange | Ce qui arrive | Règle |
+| --- | --- | --- |
+| **IMAO-B + péthidine** (un opioïde) | effets graves rapportés | **contre-indiqué** ; prévenir l'anesthésiste |
+| **IMAO-B + autre IMAO ou millepertuis** | trop de dopamine, de noradrénaline, de sérotonine | **contre-indiqué** |
+| **IMAO-B + dextrométhorphane** (toux) | trop de **sérotonine** | non recommandé |
+| **IMAO-B + pseudoéphédrine ou éphédrine** (rhume) | la **tension** peut bondir | non recommandé |
+| **IMAO-B + fluoxétine ou fluvoxamine** | trop de sérotonine | à éviter ; 5 semaines d'attente après la fluoxétine |
+| **IMAO-B + autre antidépresseur** (ISRS, IRSNA, tricyclique) | même risque, plus rare | prudence |
+| **Ropinirole + ciprofloxacine** | ropinirole freiné au foie : sa concentration monte | adapter la dose |
+| **Lévodopa ou entacapone + fer** | ils se collent et ne passent plus | les espacer |
+| **Apomorphine + ondansétron** (nausées) | chute de tension grave | **contre-indiqué** |
+
+D'après [[7]](#source-rcp-rasagiline) [[5]](#source-rcp-ropinirole) [[8]](#source-rcp-entacapone) [[11]](#source-rcp-apomorphine). **Trop de sérotonine** (syndrome sérotoninergique) : agitation, sueurs, tremblements, fièvre. Urgence.
+
+**Dextrométhorphane et pseudoéphédrine** demandent aujourd'hui une **ordonnance** [[17]](#source-rcp-dextromethorphane) [[18]](#source-ansm-pseudoephedrine-2024). Le danger reste entier : une vieille boîte dans l'armoire, ou une ordonnance d'un médecin qui ne sait pas.
+
+<Verif
+  question="Henri vomit aux urgences. Quel médicament lui était interdit ?"
+  options={["Le métoclopramide", "Le sérum salé", "Le paracétamol"]}
+  correct={0}
+  explication="Il bloque la dopamine dans le cerveau. Avec la lévodopa, il est contre-indiqué."
+/>
+
+### À l'hôpital
+
+<Explorer
+  variant="scale"
+  title="Un patient parkinsonien entre dans le service"
+  task="Les bons gestes, dans l'ordre."
+  items={[
+    { label: "Recopier SES heures", tick: "1", text: "7 h, 10 h, 13 h, 16 h, 19 h. Pas celles du chariot." },
+    { label: "Vérifier qu'il avale", tick: "2", text: "AVANT la première dose. Sinon : forme à dissoudre ou sonde. Un patch de rotigotine est possible, mais c'est le neurologue qui convertit la dose. On n'ouvre pas une forme à libération prolongée." },
+    { label: "Donner la première dose à l'heure", tick: "3", text: "Pas en stock ? On prend celle qu'il a apportée, selon la règle du service, ou on appelle la pharmacie." },
+    { label: "Écrire en rouge « pas de neuroleptique, pas de métoclopramide »", tick: "4", text: "Sur la prescription et dans le dossier." },
+    { label: "S'il est opéré", tick: "5", text: "Le traitement continue aussi longtemps que possible avant, et reprend dès que possible après. L'anesthésiste connaît la liste, surtout l'IMAO-B." },
+  ]}
+/>
+
+D'après [[1]](#source-has-parkinson-2016) [[2]](#source-rcp-levodopa-benserazide). **Nourri par sonde ?** Les protéines de la poche gênent la lévodopa, comme le repas : on demande au pharmacien comment les espacer.
+
+**Le patch et l'IRM.** La rotigotine en patch contient de l'aluminium : on le **retire** avant une IRM ou un choc électrique, sinon il brûle [[6]](#source-ema-neupro).
+
+**Ceux qu'on évite toujours chez certains.** L'anticholinergique : **glaucome** par fermeture de l'angle, **prostate** qui gêne pour uriner, troubles de la **mémoire** [[10]](#source-rcp-trihexyphenidyle) [[1]](#source-has-parkinson-2016).
+
+## Avant 25 ans, et chez la femme qui peut être enceinte
+
+Modopar est **contre-indiqué** avant 25 ans, pendant la grossesse, l'allaitement, et sans contraception [[2]](#source-rcp-levodopa-benserazide). L'amantadine l'est également pendant la grossesse [[9]](#source-rcp-amantadine). La maladie est rare à cet âge : un projet de grossesse se prépare avec le neurologue.
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
+
+**Contre-indications à connaître** : lévodopa : **glaucome à angle fermé**, psychose grave, infarctus ou trouble du rythme récent ; mélanome pour la forme avec carbidopa. Anticholinergique : glaucome, **prostate**. Apomorphine : démence, confusion [[2]](#source-rcp-levodopa-benserazide) [[3]](#source-rcp-levodopa-carbidopa) [[10]](#source-rcp-trihexyphenidyle) [[11]](#source-rcp-apomorphine).
+
+**L'infirmier en pratique avancée** (IPA, pathologies chroniques stabilisées) : la liste de 2025 lui ouvre « agoniste dopaminergique, L-DOPA, IMAO-B en cas de suspicion de déséquilibre », après un diagnostic posé par un médecin [[15]](#source-ipa-arrete-2025).
+
+<Explorer
+  title="Au comptoir"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Rasagiline + ordonnance de dextrométhorphane", text: "Non recommandé : trop de sérotonine. On appelle le prescripteur." },
+    { label: "Rasagiline, et « j'ai encore un vieux médicament du rhume »", text: "On regarde la boîte. Pseudoéphédrine : on la garde et on la détruit." },
+    { label: "Lévodopa + ordonnance de métoclopramide", text: "Contre-indiqué. On appelle." },
+    { label: "Lévodopa + fer", text: "2 heures d'écart au moins. On l'écrit sur la boîte." },
+    { label: "« Je n'en ai plus depuis hier soir »", text: "On dépanne tout de suite. Un arrêt est dangereux." },
+    { label: "Pramipexole : « 0,18 » sur une boîte, « 0,25 » sur l'autre", text: "La même dose : l'une compte la base, l'autre le sel. On vérifie avant de changer." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers">
+
+- **L'heure est le soin.** Une dose à 30 minutes près peut décider de la toilette, du repas, d'une chute.
+- **On mobilise pendant le « on ».** On fait manger assis, pendant le « on ».
+- **Tension couché puis debout.** On surveille aussi la constipation, le poids, la peau et les **fausses routes** (l'aliment part dans les bronches).
+- **Stylo d'apomorphine** : sous la peau du ventre ou de la cuisse, dès le début du blocage ; effet attendu en 10 minutes. On change de point, on cherche les nodules. Jamais dans la veine [[11]](#source-rcp-apomorphine).
+- **IPA** : la liste de 2025 cite les médicaments du Parkinson, pour une suspicion de déséquilibre, après le diagnostic d'un médecin [[15]](#source-ipa-arrete-2025).
+- **Fièvre + raideur** : on appelle tout de suite.
+- **Patch de rotigotine** : un par jour, à heure fixe, on change de place ; on **enlève l'ancien**. Pas de bouillotte dessus [[6]](#source-ema-neupro).
+
+<Explorer
+  title="Au lit du patient"
+  task="Quelle est votre action ?"
+  items={[
+    { label: "12 h : il est au scanner, sa dose est à 12 h", text: "La dose part avec lui, ou on décale l'examen." },
+    { label: "Il crache son comprimé", text: "On prévient : forme dispersible, avis orthophonique." },
+    { label: "Agité la nuit, on vous propose de l'halopéridol", text: "Vous rappelez le Parkinson. Douleur, vessie bloquée (globe), infection ?" },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique">
+
+Vous verrez peu de Parkinson. Mais vous manierez les mêmes récepteurs.
+
+- **Le métoclopramide**, donné pour les vomissements de la grossesse, bloque la dopamine du cerveau. Il peut tordre le cou ou les yeux d'une femme jeune (**dystonie** : un muscle se contracte sans pouvoir s'arrêter) : on arrête, on appelle [[13]](#source-rcp-metoclopramide).
+- **La dopamine freine la prolactine**, l'hormone du lait. La dompéridone, qui la bloque, est contre-indiquée en cas de tumeur à prolactine. Elle passe un peu dans le lait et peut toucher le cœur du bébé : son RCP demande de choisir entre allaiter et la prendre [[12]](#source-rcp-domperidone).
+
+<Explorer
+  title="Dopamine et sage-femme"
+  task="Que répondez-vous ?"
+  items={[
+    { label: "Sa mâchoire se crispe une heure après l'injection", text: "Dystonie due au métoclopramide. Arrêt, appel du médecin." },
+    { label: "« Ma sœur a un Parkinson, elle veut un bébé »", text: "Le neurologue avant l'arrêt de la contraception : plusieurs de ces traitements sont contre-indiqués." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie">
+
+- **Rendez-vous court, pendant le « on »**, souvent une heure après la prise.
+- **Relever le fauteuil lentement** : la tension chute.
+- **Il avale mal** : aspiration, tête un peu relevée, peu d'eau.
+- **Bouche sèche** (anticholinergique) : caries. **Bave** : il avale moins souvent, il n'en fabrique pas trop.
+- **Prothèse** : les dyskinésies de la bouche la font bouger et blessent.
+- Pas de métoclopramide [[1]](#source-has-parkinson-2016). **Adrénaline de l'anesthésie** : l'**entacapone** freine l'enzyme qui la détruit, et son RCP demande la prudence [[8]](#source-rcp-entacapone) ; la **rasagiline** ne va pas avec les sympathomimétiques du rhume, de la même famille [[7]](#source-rcp-rasagiline). Dose minimale, on aspire avant d'injecter, avis si doute.
+
+<Explorer
+  title="Au fauteuil"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Sa mâchoire bouge sans cesse", text: "C'est une dyskinésie. On fait une pause. On ne force pas." },
+    { label: "Il se bloque au milieu du soin", text: "On arrête, on protège. L'heure de sa dose est-elle passée ?" },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Rééducation">
+
+- **L'activité physique fait partie du traitement**, dès le début [[1]](#source-has-parkinson-2016).
+- **Notez l'heure de la dernière dose** à chaque bilan. Un test en « off » et un test en « on » ne se comparent pas.
+- **Blocage au passage d'une porte** : une ligne au sol, compter à voix haute, un grand pas.
+- **Orthophonie** : voix faible, fausses routes, écriture petite. À voir **tôt**.
+- **Ergothérapie** : tapis enlevés, barre, couverts lestés, pilulier avec alarme.
+- **Pédicurie-podologie** : orteils en griffe, dystonie du pied le matin (fin de dose), chaussures sans lacets. L'œdème de la cheville peut venir de l'agoniste.
+
+<Explorer
+  title="En séance"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Aujourd'hui, il ne marche plus. Hier il courait", text: "À quelle heure, la dernière dose ? A-t-il un nouveau médicament ? De la fièvre ?" },
+    { label: "Il pâlit en se levant du tapis", text: "On l'allonge, jambes hautes, on prend la tension. Prévenir le médecin." },
+    { label: "Sa femme parle de cartes à gratter, tous les jours", text: "Trouble des impulsions possible. Vous le dites au médecin, avec leur accord." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- Il manque de la **dopamine**. La **lévodopa**, avec son inhibiteur, est le traitement le plus fort.
+- **Loin du fer**, et loin des repas riches en protéines quand une dose agit mal. Modopar : 30 minutes avant de manger.
+- Avant 65 ans, souvent un **agoniste** d'abord ; plus âgé, la **lévodopa**.
+- Avec les années : **blocages** de fin de dose, **dyskinésies** de pic. On donne des doses plus petites et plus rapprochées.
+- Demander toujours : **jeu, achats, sexe ; sommeil brutal ; hallucinations**.
+- **Jamais d'arrêt brutal.** Fièvre et raideur : urgence.
+- **Pas de métoclopramide, pas de neuroleptique**, sauf la clozapine.
+- **IMAO-B** : ni péthidine, ni dextrométhorphane, ni pseudoéphédrine.
+- **L'heure exacte**, partout, y compris à l'hôpital.
+- Et Henri ? Deux erreurs : ses prises passées de cinq à trois, et le métoclopramide. On a redonné la lévodopa par sonde, à ses heures, en soins intensifs. Il est rentré chez lui, avec une carte dans son portefeuille : « Parkinson. Mes horaires. Mes interdits. »

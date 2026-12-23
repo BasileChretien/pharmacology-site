@@ -1,0 +1,174 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-alerte
+    type: qru
+    tracks: [all]
+    stem: "Laquelle de ces plaintes impose d'appeler le 15 ?"
+    options:
+      - { text: "Douleur qui bat à gauche depuis six heures, comme d'habitude" }
+      - { text: "Zigzags qui s'étendent en dix minutes, puis la douleur" }
+      - { text: "Étau des deux côtés après une journée d'écran" }
+      - { text: "La pire douleur de sa vie, maximale en une minute", correct: true }
+    explanation: "Céphalée en coup de tonnerre : hémorragie méningée possible."
+    sources: [eigenbrodt-2021]
+
+  - id: q-crise-severe
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 28 ans, sans autre maladie. Crises sévères, l'ibuprofène ne suffit plus. Que propose-t-on ?"
+    options:
+      - { text: "Du tramadol" }
+      - { text: "Un triptan", correct: true }
+      - { text: "Du propranolol pendant la crise" }
+      - { text: "Une association paracétamol et codéine" }
+    explanation: "Le triptan est le traitement de la crise sévère. Le propranolol est un traitement de fond. Les opioïdes sont à éviter."
+    sources: [migraine-crise-2022, eigenbrodt-2021]
+
+  - id: q-triptan-ci
+    type: qrm
+    tracks: [all]
+    stem: "Chez quels patients fictifs le sumatriptan est-il contre-indiqué ?"
+    options:
+      - { text: "Un homme qui a eu un infarctus", correct: true }
+      - { text: "Une femme qui a eu un AIT", correct: true }
+      - { text: "Une femme qui prend du paracétamol" }
+      - { text: "Un homme dont l'hypertension n'est pas contrôlée", correct: true }
+    explanation: "Il resserre les artères et fait monter la tension."
+    sources: [rcp-sumatriptan]
+
+  - id: q-triptan-second
+    type: qru
+    tracks: [all]
+    stem: "Un homme fictif a pris un comprimé de sumatriptan il y a trois heures. Aucun effet. Que fait-il ?"
+    options:
+      - { text: "Un AINS ou du paracétamol, si rien ne l'interdit", correct: true }
+      - { text: "Un deuxième comprimé de sumatriptan" }
+      - { text: "Un comprimé de zolmitriptan" }
+      - { text: "Deux comprimés de sumatriptan" }
+    explanation: "Sans soulagement par la première dose, pas de deuxième pour la même crise. Deux triptans ne s'associent pas."
+    sources: [rcp-sumatriptan]
+
+  - id: q-abus
+    type: qrm
+    tracks: [all]
+    stem: "Quels comportements, depuis quatre mois, exposent à la céphalée par abus médicamenteux ?"
+    options:
+      - { text: "Un triptan 12 jours par mois", correct: true }
+      - { text: "Du paracétamol 5 jours par mois" }
+      - { text: "Du paracétamol codéiné 11 jours par mois", correct: true }
+      - { text: "Un AINS 18 jours par mois", correct: true }
+    explanation: "Seuils : 10 jours pour triptans, opioïdes et associations ; 15 jours pour un AINS ou du paracétamol seuls."
+    sources: [eigenbrodt-2021]
+
+  - id: q-pilule-aura
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 25 ans, migraine avec aura visuelle. Quelle contraception lui déconseille-t-on ?"
+    options:
+      - { text: "Un DIU au cuivre" }
+      - { text: "Un implant progestatif" }
+      - { text: "Une pilule œstroprogestative", correct: true }
+      - { text: "Un préservatif" }
+    explanation: "Aura et œstrogène : le risque d'AVC se multiplie."
+    sources: [migraine-contraception-2017]
+
+  - id: q-fond-asthme
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif asthmatique, migraines huit jours par mois. Quel traitement de fond est exclu ?"
+    options:
+      - { text: "Propranolol", correct: true }
+      - { text: "Amitriptyline" }
+      - { text: "Topiramate" }
+      - { text: "Érénumab" }
+    explanation: "Le propranolol bloque aussi les récepteurs bêta-2 des bronches : il peut déclencher un bronchospasme."
+    sources: [rcp-propranolol, eigenbrodt-2021]
+
+  - id: q-fond-delai
+    type: qru
+    tracks: [all]
+    stem: "Une patiente fictive prend du candésartan pour ses migraines depuis trois semaines, sans effet. Que lui dit-on ?"
+    options:
+      - { text: "Arrêtez, c'est un échec" }
+      - { text: "Prenez-le seulement les jours de crise" }
+      - { text: "Continuez : on juge après deux à trois mois", correct: true }
+      - { text: "Ajoutez un deuxième traitement de fond dès ce soir" }
+    explanation: "Le candésartan se prend chaque jour et agit lentement."
+    sources: [eigenbrodt-2021]
+
+  - id: q-metoclopramide
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Chez quels migraineux fictifs le métoclopramide est-il contre-indiqué ?"
+    options:
+      - { text: "Une femme qui a une maladie de Parkinson", correct: true }
+      - { text: "Un homme qui a une épilepsie", correct: true }
+      - { text: "Une femme qui a un syndrome prémenstruel" }
+      - { text: "Un homme qui a une hypertension bien contrôlée" }
+    explanation: "Il bloque la dopamine et augmente les crises d'épilepsie."
+    sources: [rcp-metoclopramide]
+
+  - id: q-messager
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Complétez : l'érénumab bloque le récepteur d'un messager de la douleur, désigné par quatre lettres : le …"
+    answer: "CGRP"
+    explanation: "Peptide lié au gène de la calcitonine. Son taux monte pendant la crise."
+    sources: [ema-aimovig]
+
+  - id: q-jours-de-prise
+    type: calcul
+    tracks: [all]
+    stem: "Calendrier d'une patiente fictive ce mois-ci. Du 1er au 4 : un triptan chaque jour. Le 10 et le 11 : un triptan et un AINS. Du 20 au 24 : un comprimé de paracétamol codéiné trois fois par jour. Combien de jours de traitement de crise ?"
+    answer: "11"
+    explanation: "4 + 2 + 5 = 11 jours. On compte des jours, pas des comprimés. Avec des triptans et une association codéinée, le seuil est de 10 jours : elle le dépasse."
+    sources: [eigenbrodt-2021]
+
+  - id: q-avf
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Homme fictif, douleur atroce autour de l'œil droit pendant une heure, œil qui pleure. Il marche de long en large. Quel traitement de crise ?"
+    options:
+      - { text: "Carbamazépine" }
+      - { text: "Codéine" }
+      - { text: "Topiramate" }
+      - { text: "Oxygène pur au masque et sumatriptan sous la peau", correct: true }
+    explanation: "Algie vasculaire de la face. La carbamazépine traite la névralgie du trijumeau."
+    sources: [ean-avf-2023, rcp-sumatriptan-inj, rcp-oxygene]
+
+  - id: q-grossesse-crise
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive enceinte de 31 semaines d'aménorrhée, migraineuse connue. Crise habituelle, tension normale, pas de protéines dans les urines. Que prend-elle ?"
+    options:
+      - { text: "Ibuprofène 400 mg, une seule fois" }
+      - { text: "Aspirine 1 000 mg" }
+      - { text: "Paracétamol 1 g", correct: true }
+      - { text: "Paracétamol codéiné" }
+    explanation: "Les AINS, aspirine à cette dose comprise, sont interdits à partir de 24 semaines, même en une prise."
+    sources: [eigenbrodt-2021, rcp-ibuprofene]
+
+  - id: q-topiramate-femme
+    type: qrm
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Femme fictive de 29 ans sous pilule progestative. On envisage du topiramate pour ses migraines. Quelles affirmations sont exactes ?"
+    options:
+      - { text: "Il est contre-indiqué dans la migraine pendant la grossesse", correct: true }
+      - { text: "Une méthode barrière s'ajoute à la contraception hormonale", correct: true }
+      - { text: "Une attestation d'information est nécessaire", correct: true }
+      - { text: "Il faut boire peu pour éviter les calculs du rein" }
+    explanation: "On boit assez, au contraire. Le topiramate peut diminuer l'efficacité d'une contraception hormonale."
+    sources: [rcp-topiramate, ansm-valproate-2025]
+
+  - id: q-sabrina
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Femme fictive de 34 ans, migraine avec aura, un paquet de cigarettes par jour, pilule œstroprogestative, tension normale. Elle demande un triptan. Par quoi commence-t-on ?"
+    options:
+      - { text: "On délivre le triptan : elle est jeune" }
+      - { text: "On le refuse à vie : l'aura l'interdit" }
+      - { text: "On remplace la pilule et on demande un bilan cardiovasculaire", correct: true }
+      - { text: "On garde la pilule et on ajoute du propranolol" }
+    explanation: "Aura et tabac : pas d'œstrogène. Une grosse fumeuse a un bilan cardiovasculaire avant un triptan. L'aura ordinaire, elle, n'interdit pas le triptan."
+    sources: [migraine-contraception-2017, rcp-sumatriptan]
