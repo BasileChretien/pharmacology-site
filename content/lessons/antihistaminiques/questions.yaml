@@ -1,0 +1,109 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-cellule
+    type: qroc
+    tracks: [all]
+    stem: "Quelle cellule libère l'histamine lors d'une allergie immédiate ?"
+    answer: "mastocyte"
+    explanation: "Le mastocyte porte les anticorps. L'allergène les relie, et les grains d'histamine s'ouvrent."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-conduite
+    type: qru
+    tracks: [all]
+    stem: "Une conductrice de bus fictive a une rhinite au pollen. Quel antihistaminique lui convient le mieux ?"
+    options:
+      - { text: "Hydroxyzine" }
+      - { text: "Desloratadine", correct: true }
+      - { text: "Dexchlorphéniramine" }
+    explanation: "C'est la seule des trois de deuxième génération, avec un effet négligeable sur la conduite."
+    sources: [rcp-desloratadine, csaci-2019]
+
+  - id: q-atropinique
+    type: qrm
+    tracks: [all]
+    stem: "Quels effets peut donner la dexchlorphéniramine ?"
+    options:
+      - { text: "Une bouche sèche", correct: true }
+      - { text: "Une rétention d'urine", correct: true }
+      - { text: "Une diarrhée" }
+      - { text: "Une somnolence", correct: true }
+    explanation: "L'effet atropinique ralentit l'intestin : il donne une constipation, pas une diarrhée."
+    sources: [rcp-dexchlorpheniramine]
+
+  - id: q-rein
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif filtre à 40 mL/min. Quelle dose de cétirizine ?"
+    options:
+      - { text: "10 mg par jour" }
+      - { text: "5 mg par jour", correct: true }
+      - { text: "5 mg tous les 2 jours" }
+      - { text: "Aucune : elle est contre-indiquée" }
+    explanation: "Entre 30 et 60 mL/min : 5 mg par jour. L'intervalle s'allonge entre 15 et 30, la contre-indication commence sous 15."
+    sources: [rcp-cetirizine]
+
+  - id: q-qt
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Dans quelles situations l'hydroxyzine est-elle contre-indiquée ?"
+    options:
+      - { text: "Un potassium bas", correct: true }
+      - { text: "Une prise avec un autre médicament qui allonge le QT", correct: true }
+      - { text: "Une tension artérielle bien équilibrée par un sartan" }
+      - { text: "Une mort subite dans la famille proche", correct: true }
+    explanation: "Les trois autres situations favorisent les torsades de pointes. L'hypertension équilibrée, seule, n'est pas une contre-indication."
+    sources: [rcp-hydroxyzine]
+
+  - id: q-dose-max
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif de 82 ans reçoit des comprimés d'hydroxyzine à 25 mg. Combien de comprimés par jour ne faut-il jamais dépasser ?"
+    answer: "2"
+    explanation: "La dose maximale est de 50 mg par jour chez la personne âgée : 50 ÷ 25 = 2. Mieux vaut encore l'éviter à cet âge."
+    sources: [rcp-hydroxyzine]
+
+  - id: q-ramipril
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Une femme fictive sous ramipril a la langue qui gonfle depuis une heure. Pas de plaque, pas de démangeaison. Que faire ?"
+    options:
+      - { text: "Donner une cétirizine et la revoir demain" }
+      - { text: "Appeler le 15 en citant le ramipril", correct: true }
+      - { text: "Donner un corticoïde et la laisser rentrer" }
+    explanation: "Un angiœdème à bradykinine est possible. L'antihistaminique et le corticoïde le traitent mal, et la gorge peut se fermer."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-paumes
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "À 33 semaines, une femme fictive se gratte les paumes et les plantes toutes les nuits. Sa peau est normale. Quelle est la première étape ?"
+    options:
+      - { text: "Une cétirizine, puis un contrôle dans deux semaines" }
+      - { text: "Un corticoïde fort sur les mains" }
+      - { text: "Le dosage des acides biliaires et de l'ALAT", correct: true }
+    explanation: "C'est le tableau d'une cholestase de la grossesse. L'enjeu est l'enfant : on dose avant de se contenter de calmer."
+    sources: [cngof-cholestase-2023]
+
+  - id: q-urgence
+    type: qru
+    tracks: [all]
+    stem: "Dix minutes après une piqûre de guêpe, un homme fictif a des plaques, respire mal et se sent partir. Que donner en premier ?"
+    options:
+      - { text: "Une cétirizine" }
+      - { text: "Un corticoïde" }
+      - { text: "De l'adrénaline dans le muscle de la cuisse", correct: true }
+    explanation: "Peau, respiration et malaise : c'est une anaphylaxie. L'antihistaminique ne remonte ni la tension ni les bronches."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-urticaire
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Urticaire chronique fictive, encore gênante sous cétirizine 10 mg par jour. Quelle étape propose la recommandation de 2026 ?"
+    options:
+      - { text: "Ajouter un second antihistaminique" }
+      - { text: "Prednisone tous les jours pendant six mois" }
+      - { text: "Augmenter la même molécule, jusqu'à 4 fois la dose", correct: true }
+    explanation: "On augmente avant de changer. Cet usage dépasse la dose du RCP : il se fait sur prescription."
+    sources: [urticaire-2026]

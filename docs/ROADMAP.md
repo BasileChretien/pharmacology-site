@@ -11,7 +11,7 @@ effects, prescribing, dispensing, administration) and the anticoagulants are dra
 | Batch | Lessons | Main entries | State |
 | --- | --- | --- | --- |
 | 1. Pain | Pain and the choice of an analgesic; paracetamol; NSAIDs; opioids; opioid overdose and dependence | med 330, 134, 135, 137, sdd 249, 250; internat 8, 20, 47; ide-prescription; mai-rx-femmes; odo-g-douleur | drafted |
-| 2. Inflammation and allergy | Corticosteroids; antihistamines and anaphylaxis; gout | med 330, 338, sdd 251; internat 19 to 21 | to do |
+| 2. Inflammation and allergy | Corticosteroids: prescribing, stopping, local use; antihistamines; anaphylaxis; gout | med 330, 338, sdd 251; internat 19 to 21 | drafted |
 | 3. Heart and vessels | Diuretics; renin-angiotensin system; beta blockers; calcium channel blockers; hypertension; heart failure; angina and antiplatelet use; arrhythmias and digoxin; lipid-lowering drugs; plasma volume expanders | med 330, sdd 252, 253, 282; internat 12 to 18, 41, 48; ide-b1 | to do |
 | 4. Metabolism and hormones | Insulins; other antidiabetics; thyroid; osteoporosis; menopause | med 330, 124, sdd 280, 281; internat 22, 40, 43 | to do |
 | 5. Brain and mind | Benzodiazepines and sleep; antidepressants and mood stabilisers; antipsychotics; antiepileptics; migraine; Parkinson, Alzheimer and multiple sclerosis; addictions | med 330, 74, 76 to 78, 80, sdd 256; internat 7, 9 to 11, 46; ipa-rx-psy | to do |

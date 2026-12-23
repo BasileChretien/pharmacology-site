@@ -1,0 +1,117 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-noyau
+    type: qroc
+    tracks: [all]
+    stem: "Dans quelle partie de la cellule le récepteur occupé par un corticoïde va-t-il agir ?"
+    answer: "noyau"
+    explanation: "Le récepteur attend dans la cellule. Une fois occupé, il entre dans le noyau et règle la lecture des gènes."
+    sources: [strehl-2019]
+
+  - id: q-conversion
+    type: calcul
+    tracks: [all]
+    stem: "Un patient fictif reçoit 80 mg de méthylprednisolone par jour. Quelle dose de prednisone a le même effet, en mg ?"
+    answer: "100"
+    explanation: "4 mg de méthylprednisolone valent 5 mg de prednisone : 80 ÷ 4 × 5 = 100 mg."
+    sources: [ese-corticoides-2024]
+
+  - id: q-comprimes
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une prescription fictive demande 0,5 mg/kg par jour de prednisone chez un adulte de 70 kg. Combien de comprimés à 5 mg par jour ?"
+    answer: "7"
+    explanation: "0,5 × 70 = 35 mg, puis 35 ÷ 5 = 7 comprimés, en une prise le matin."
+    sources: [rcp-prednisone]
+
+  - id: q-effets
+    type: qrm
+    tracks: [all]
+    stem: "Quels effets peut-on attendre d'une corticothérapie longue ?"
+    options:
+      - { text: "Une glycémie plus haute", correct: true }
+      - { text: "Un potassium plus haut" }
+      - { text: "Une faiblesse des cuisses et des épaules", correct: true }
+      - { text: "Une peau plus fine", correct: true }
+    explanation: "Le corticoïde fait monter le sucre, fait fondre le muscle et amincit la peau. Le potassium, lui, baisse."
+    sources: [rcp-prednisone]
+
+  - id: q-os
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive de 70 ans commence 20 mg de prednisone par jour pour plusieurs mois. Quand penser à son os ?"
+    options:
+      - { text: "Après un an, si la densité a baissé" }
+      - { text: "À la première fracture" }
+      - { text: "Dès le début du traitement", correct: true }
+      - { text: "À l'arrêt du traitement" }
+    explanation: "Le risque de fracture monte en 3 à 6 mois, souvent avant que la densité ne change."
+    sources: [bbc-2022]
+
+  - id: q-infection
+    type: qru
+    tracks: [all]
+    stem: "Un homme fictif prend 40 mg de prednisone depuis un mois. Il tousse, il est essoufflé, il a 37,9 °C. Que faire ?"
+    options:
+      - { text: "Le faire examiner le jour même", correct: true }
+      - { text: "Attendre 38,5 °C pour s'inquiéter" }
+      - { text: "Arrêter la prednisone jusqu'à la guérison" }
+    explanation: "Le corticoïde masque la fièvre : une infection sérieuse est possible. L'arrêt brutal ajouterait un second danger."
+    sources: [rcp-prednisone]
+
+  - id: q-vaccin
+    type: qru
+    tracks: [all]
+    stem: "Chez lequel de ces adultes fictifs le vaccin vivant de la fièvre jaune est-il contre-indiqué ?"
+    options:
+      - { text: "Sous 5 mg de prednisone par jour depuis un an" }
+      - { text: "Sous 40 mg par jour depuis 3 jours, pour 5 jours en tout" }
+      - { text: "Après six mois à 20 mg par jour, arrêtés il y a un mois", correct: true }
+    explanation: "Il faut plus de 10 mg par jour pendant plus de 2 semaines. La contre-indication dure encore 3 mois après l'arrêt."
+    sources: [rcp-prednisone]
+
+  - id: q-associations
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Quelles associations avec la prednisone augmentent un risque ?"
+    options:
+      - { text: "Prednisone et ibuprofène : ulcère, saignement", correct: true }
+      - { text: "Prednisone et ritonavir : le corticoïde s'accumule", correct: true }
+      - { text: "Prednisone et rifampicine : le corticoïde s'accumule" }
+      - { text: "Prednisone et furosémide : potassium bas", correct: true }
+    explanation: "La rifampicine fait l'inverse : elle accélère la destruction du corticoïde, dont le niveau baisse."
+    sources: [rcp-prednisone]
+
+  - id: q-globules
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une semaine après le début de 60 mg de prednisone, un patient fictif sans fièvre a plus de globules blancs à la prise de sang. Il se sent bien et son examen est normal. Quelle lecture est juste ?"
+    options:
+      - { text: "Le corticoïde peut l'expliquer seul, mais on reste attentif à une infection", correct: true }
+      - { text: "C'est la preuve d'une infection grave" }
+      - { text: "C'est impossible : un corticoïde fait toujours baisser les globules blancs" }
+    explanation: "Les globules blancs collés aux parois passent dans le sang. Comme le corticoïde masque aussi la fièvre, on examine quand même."
+    sources: [rcp-prednisone]
+
+  - id: q-dentaire
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Lequel de ces patients fictifs la HAS classe-t-elle à risque infectieux augmenté pour un soin dentaire ?"
+    options:
+      - { text: "60 mg de prednisolone par jour depuis 3 jours" }
+      - { text: "5 mg par jour depuis 2 ans" }
+      - { text: "15 mg par jour depuis 6 semaines", correct: true }
+    explanation: "Il faut les deux seuils : au moins 10 mg par jour, et plus de 2 semaines."
+    sources: [has-atb-dentaire]
+
+  - id: q-kine
+    type: qru
+    tracks: [reeducation, medecine, infirmier]
+    stem: "Une patiente fictive sous prednisone depuis un an a, depuis la veille, une douleur vive au milieu du dos. Que fait le kinésithérapeute ?"
+    options:
+      - { text: "Il poursuit la séance avec des exercices plus doux" }
+      - { text: "Il arrête et demande un avis médical", correct: true }
+      - { text: "Des étirements, puis il réévalue dans un mois" }
+    explanation: "Une vertèbre a pu se tasser sans choc. On fait examiner avant de mobiliser."
+    sources: [rcp-prednisone, bbc-2022]
