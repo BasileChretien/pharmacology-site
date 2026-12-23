@@ -1,0 +1,258 @@
+---
+// Pictograms of the corticosteroid, allergy and gout lessons, drawn inside the <svg> of
+// Scene.astro. They hold no text. A spiked Y is an antibody, a diamond an allergen, a needle a
+// urate crystal; a bar beside a dashed line is what the body makes against what it needs.
+// Every shape is a path built here, so the markup below holds one element.
+export const INFLAMMATION_SCENES = [
+  'adrenal-loop',
+  'adrenal-stress',
+  'steroid-genes',
+  'bone-loss',
+  'skin-thin',
+  'fingertip-hands',
+  'mast-release',
+  'brain-barrier',
+  'pen-thigh',
+  'leg-raise',
+  'urate-crystals',
+  'urate-enzyme',
+  'neutrophil-crystal',
+] as const;
+export type InflammationSceneName = (typeof INFLAMMATION_SCENES)[number];
+
+import { arrow, box, capillary, ellipse, pill, r, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const dots = (list: [number, number][], radius = 4): Shape[] => list.map(([x, y]) => shape('ion', disc(x, y, radius)));
+
+// ---------------------------------------------------------------- The brain and the adrenal gland
+// The brain commands the gland (left arrow); the hormone made by the gland goes to the body.
+const COMMAND: Shape[] = [
+  shape('pain-brain', 'M26 44C16 26 34 10 52 14C64 2 88 4 92 18C108 20 110 42 98 48C96 62 74 66 64 58C50 66 28 60 26 44Z'),
+  shape('pain-fold', 'M42 28q10 -5 15 5M68 18q10 0 12 11M46 48q12 5 19 -5'),
+  shape('inf-pituitary', disc(66, 70, 7)),
+];
+/** The kidney, with the gland on top of it: full size, or shrunk by a long rest. */
+const kidney: Shape = shape('organ', 'M58 152Q36 136 52 116Q66 104 80 116Q88 126 78 134Q74 142 82 152Z');
+const gland = (big: boolean): Shape =>
+  shape('inf-gland', big ? 'M36 116Q42 88 62 88Q86 88 96 114Q74 100 60 104Q46 106 36 116Z' : 'M52 112Q56 102 65 102Q74 102 80 111Q70 107 64 108Q58 108 52 112Z');
+
+// ---------------------------------------------------------------- What the body makes, what it needs
+const SUPPLY: Shape[] = [kidney, gland(false), shape('crs-axis', 'M118 136H232')];
+const bar = (x: number, height: number, c: string): Shape => shape(c, box(x, 136 - height, 34, height, 4));
+const need = (height: number): Shape => shape('crs-dash', `M124 ${136 - height}H228`);
+
+// ---------------------------------------------------------------- A steroid in the nucleus
+const CELL: Shape[] = [
+  shape('hem-liver-cell', box(6, 6, 228, 138, 34)),
+  shape('inf-nucleus', ellipse(150, 82, 74, 48)),
+  shape('inf-dna', wave(0)),
+  shape('inf-dna', wave(1)),
+];
+/** One of the two strands of DNA, across the nucleus. */
+function wave(strand: 0 | 1): string {
+  const sign = strand === 0 ? 1 : -1;
+  return `M88 92${Array.from({ length: 5 }, (_, i) => `q12 ${(i % 2 === 0 ? -16 : 16) * sign} 24 0`).join('')}`;
+}
+const cage = (x: number, y: number): Shape => shape('target', `M${x} ${y}h8v10q0 6 6 6h14q6 0 6 -6v-10h8v14q0 14 -14 14h-14q-14 0 -14 -14z`);
+
+// ---------------------------------------------------------------- The inside of a bone
+const BONE: Shape[] = [shape('inf-bone', box(20, 10, 200, 130, 22)), shape('inf-marrow', box(36, 26, 168, 98, 12))];
+const LATTICE = ['M36 58H204', 'M36 92H204', 'M70 26V124', 'M106 26V124', 'M142 26V124', 'M176 26V124', 'M36 26L70 58', 'M204 124L176 92'];
+
+// ---------------------------------------------------------------- The skin, cut across
+const cream = (y: number): Shape => shape('inf-cream', `M52 ${y}q8 -12 26 -9q14 -9 32 -2q20 -9 36 0q22 -5 34 11z`);
+/** Skin whose outer layer is `depth` thick; the vessels lie right under it. */
+const skin = (depth: number): Shape[] => [
+  shape('pain-skin', `M-2 40H242V${40 + depth}Q212 ${50 + depth} 182 ${40 + depth}T122 ${40 + depth}T62 ${40 + depth}T-2 ${40 + depth}Z`),
+];
+const DERMIS: Shape[] = [shape('stroma', 'M-2 40H242V152H-2z'), ...capillary(106, 134, [[24, 116], [70, 126], [122, 115], [176, 125], [222, 116]])];
+
+// ---------------------------------------------------------------- A line of cream, two hands
+// The last segment of a finger; then the area it covers, two flat hands.
+const FINGER: Shape[] = [
+  shape('pain-skin', 'M-4 54H78Q110 54 110 78Q110 102 78 102H-4z'),
+  shape('inf-nail', 'M84 62Q104 64 104 78Q104 92 84 94Q78 78 84 62Z'),
+  shape('pain-fold', 'M44 58q5 20 0 40'),
+];
+const hand = (x: number): Shape =>
+  shape('pain-skin', `M${x} 112V74q0 -5 4.5 -5t4.5 5V46q0 -5 4.5 -5t4.5 5V40q0 -5 4.5 -5t4.5 5V46q0 -5 4.5 -5t4.5 5V84l6 -9q5 -5 8 0L${x + 44} 106Q${x + 38} 132 ${x + 26} 134H${x + 14}Q${x} 132 ${x} 112Z`);
+
+// ---------------------------------------------------------------- A mast cell and its granules
+/** An antibody standing on the cell: a Y with its two arms up. */
+const antibody = (x: number, y: number): Shape => shape('inf-antibody', `M${x} ${y}v-13l-8 -10M${x} ${y - 13}l8 -10`);
+const allergen = (x: number, y: number): Shape => shape('substrate', `M${x} ${y - 10}l12 10l-12 10l-12 -10z`);
+const MAST: Shape[] = [
+  shape('hem-liver-cell', 'M48 152Q30 92 84 74Q120 62 158 74Q210 92 192 152Z'),
+  shape('cell-nucleus', ellipse(120, 128, 22, 15)),
+  antibody(98, 71),
+  antibody(142, 71),
+];
+const GRANULES: [number, number][] = [[70, 104], [92, 92], [116, 88], [140, 92], [164, 100], [178, 120], [66, 128], [88, 118], [154, 122], [176, 140]];
+const granule = ([x, y]: [number, number]): Shape[] => [shape('pain-vesicle', disc(x, y, 8.5)), ...dots([[x - 2.5, y - 1.5], [x + 2.5, y + 1.5]], 2.3)];
+
+// ---------------------------------------------------------------- The wall between blood and brain
+const BARRIER: Shape[] = [
+  shape('inf-brain-side', 'M-2 88H242V152H-2z'),
+  ...capillary(8, 58, [[22, 20], [74, 48], [150, 18], [222, 46]]),
+  ...Array.from({ length: 7 }, (_, i) => shape('epithelium', box(-10 + i * 38, 62, 36, 22, 6))),
+  shape('pain-neuron', 'M40 152Q42 126 66 122Q72 112 84 118Q96 112 100 124Q124 128 126 152Z'),
+  shape('target', 'M66 108h7v7h12v-7h7v15h-26z'),
+];
+
+// ---------------------------------------------------------------- The thigh and the pen
+const THIGH: Shape[] = [
+  shape('pain-skin', 'M-4 66Q90 54 166 72Q214 84 222 154H176Q168 140 136 136Q60 130 -4 142z'),
+  shape('inf-cloth', 'M-4 66Q74 57 132 64L120 134Q60 130 -4 142z'),
+  shape('pain-fold', 'M190 96q-12 4 -14 16'),
+];
+/** An auto-injector, tip down, at a height above the thigh. */
+const pen = (x: number, y: number): Shape[] => [
+  shape('inf-pen', box(x - 8, y - 58, 16, 48, 4)),
+  shape('inf-pen-tip', `M${x - 6} ${y - 10}h12v7l-4 3h-4l-4 -3z`),
+];
+
+// ---------------------------------------------------------------- Lying down, legs up
+const GROUND = shape('crs-axis', 'M8 132H232');
+const HEAD = shape('crs-person', disc(38, 112, 14));
+
+// ---------------------------------------------------------------- A joint and its crystals
+const JOINT: Shape[] = [
+  shape('inf-bone', 'M-4 34H68Q96 34 100 52Q104 74 98 96Q94 114 68 114H-4z'),
+  shape('inf-bone', 'M244 34H172Q144 34 140 52Q136 74 142 96Q146 114 172 114H244z'),
+  shape('inf-joint', 'M80 24Q120 10 160 24Q148 40 142 60Q138 76 144 98Q150 116 160 126Q120 140 80 126Q90 116 96 98Q102 76 98 60Q92 40 80 24Z'),
+];
+/** A urate crystal: a thin needle, by its middle, its half length and its angle in degrees. */
+function needle(x: number, y: number, half: number, degrees: number): Shape {
+  const a = (degrees * Math.PI) / 180;
+  const [ux, uy] = [Math.cos(a), Math.sin(a)];
+  return shape(
+    'inf-crystal',
+    `M${r(x - half * ux)} ${r(y - half * uy)}L${r(x - 3 * uy)} ${r(y + 3 * ux)}L${r(x + half * ux)} ${r(y + half * uy)}L${r(x + 3 * uy)} ${r(y - 3 * ux)}Z`,
+  );
+}
+
+// ---------------------------------------------------------------- From purine to uric acid
+const CHAIN: Shape[] = [
+  shape('substrate', box(8, 60, 26, 26, 4)),
+  arrow(42, 73, 74, 73),
+  shape('target', 'M84 48q0 -8 8 -8h18v14q0 7 7 7h8q7 0 7 -7v-14h18q8 0 8 8v40q0 18 -37 18t-37 -18z'),
+];
+
+// ---------------------------------------------------------------- White cells on their way
+const whiteCell = (x: number, y: number): Shape[] => [
+  shape('inf-white', disc(x, y, 16)),
+  shape('cell-nucleus', `${disc(x - 6, y - 3, 5)}${disc(x + 2, y + 4, 5)}${disc(x + 7, y - 4, 4.5)}`),
+];
+const TISSUE: Shape[] = [
+  shape('stroma', 'M-2 -2H242V152H-2z'),
+  shape('plasma', 'M-2 92H242V144H-2z'),
+  shape('vessel-wall', 'M-2 92H92M148 92H242M-2 144H242'),
+  needle(120, 24, 24, 20),
+  needle(140, 34, 22, -35),
+  needle(98, 36, 20, 70),
+];
+
+const PICTURES: Record<InflammationSceneName, Picture> = {
+  'adrenal-loop': {
+    base: [...COMMAND, kidney],
+    off: [gland(true), arrow(50, 72, 50, 90), ...dots([[112, 96], [128, 88], [128, 106], [146, 96], [164, 88], [164, 106]]), arrow(182, 97, 224, 97)],
+    on: [gland(false), shape('pain-stop', 'M40 84H62'), ...pill(136, 78), ...pill(170, 90), ...pill(136, 102), arrow(132, 72, 100, 60)],
+  },
+  'adrenal-stress': {
+    base: SUPPLY,
+    off: [need(44), bar(134, 44, 'substrate'), shape('hem-at', 'M186 104l8 9l16 -20l6 5l-21 27l-14 -15z')],
+    on: [need(112), bar(134, 44, 'substrate'), arrow(196, 88, 196, 30)],
+  },
+  'steroid-genes': {
+    base: CELL,
+    off: [cage(24, 60), ...dots([[34, 122], [50, 30], [58, 128], [70, 22], [96, 134], [120, 20], [26, 104]])],
+    on: [cage(126, 48), ...pill(134, 46), arrow(48, 74, 78, 78), ...dots([[34, 122]])],
+  },
+  'bone-loss': {
+    base: BONE,
+    off: [shape('inf-beam', LATTICE.join('')), shape('inf-beam', 'M36 92L70 124M204 26L176 58')],
+    on: [shape('inf-beam inf-frail', 'M36 58H94M124 58H204M36 92H84M156 92H204M70 26V78M106 70V124M142 26V52M142 84V124M176 26V124')],
+  },
+  'skin-thin': {
+    base: DERMIS,
+    off: [...skin(48), cream(38)],
+    on: [...skin(14), cream(38), arrow(116, 58, 116, 100), ...pill(82, 113), shape('inf-bruise', ellipse(190, 84, 26, 11))],
+  },
+  'fingertip-hands': {
+    base: [],
+    off: [...FINGER, shape('inf-cream', box(48, 71, 56, 13, 6)), shape('inf-tube', 'M124 77L150 64H226V91H150Z')],
+    on: [hand(56), hand(136), shape('inf-cream inf-film', `${box(58, 84, 34, 40, 10)}${box(138, 84, 34, 40, 10)}`)],
+  },
+  'mast-release': {
+    base: MAST,
+    off: [...GRANULES.flatMap(granule), allergen(40, 26), allergen(206, 34)],
+    on: [
+      allergen(120, 46),
+      ...GRANULES.slice(6).flatMap(granule),
+      ...dots([[60, 58], [44, 76], [28, 60], [40, 40], [74, 36], [180, 56], [196, 74], [212, 56], [198, 36], [168, 34], [30, 96], [214, 98]]),
+    ],
+  },
+  'brain-barrier': {
+    base: BARRIER,
+    off: [...pill(94, 26), arrow(120, 44, 104, 94), ...pill(68, 98)],
+    on: [...pill(94, 26), ...pill(130, 34), ...pill(182, 22), shape('pain-stop', 'M96 57H124')],
+  },
+  'pen-thigh': {
+    base: THIGH,
+    off: pen(94, 54),
+    on: [...pen(94, 64), arrow(94, 68, 94, 96), ...dots([[82, 104], [94, 110], [106, 104], [72, 94], [116, 94]], 3.5)],
+  },
+  'leg-raise': {
+    base: [GROUND],
+    off: [
+      shape('crs-person', disc(120, 30, 13)),
+      shape('inf-body', 'M120 48V92M120 92L106 128M120 92L134 128M120 58L100 78M120 58L140 78'),
+      arrow(166, 50, 166, 118),
+      ...dots([[102, 122], [140, 120], [110, 108], [131, 108]], 3.5),
+    ],
+    on: [
+      HEAD,
+      shape('inf-body', 'M56 118H134M134 118L206 78M68 120L96 126'),
+      shape('inf-rest', 'M168 128L214 84V128Z'),
+      arrow(178, 72, 120, 98),
+      ...dots([[70, 106], [86, 105], [102, 106]], 3.5),
+    ],
+  },
+  'urate-crystals': {
+    base: JOINT,
+    off: [
+      needle(118, 40, 17, 60), needle(126, 58, 16, 110), needle(112, 74, 16, 80), needle(126, 90, 17, 50), needle(116, 108, 15, 120),
+      ...dots([[106, 28], [134, 28], [120, 22], [108, 56], [132, 74], [110, 92], [130, 112], [104, 120], [138, 122]], 3.2),
+    ],
+    on: [needle(120, 74, 9, 60), ...dots([[118, 34], [124, 112]], 3.2)],
+  },
+  'urate-enzyme': {
+    base: CHAIN,
+    off: [arrow(168, 73, 194, 73), needle(216, 56, 15, 70), needle(222, 78, 15, 30), needle(208, 92, 14, 110)],
+    on: [...pill(108, 44), shape('pain-stop', 'M178 59V87')],
+  },
+  'neutrophil-crystal': {
+    base: TISSUE,
+    off: [...whiteCell(34, 118), ...whiteCell(120, 92), ...whiteCell(84, 52), ...whiteCell(160, 58), arrow(120, 74, 120, 52), shape('pain-flame', 'M210 70q-20 -2 -20 -18q0 -10 9 -18q0 8 6 9q-3 -14 9 -23q0 11 9 18q7 7 7 15q0 16 -20 17z')],
+    on: [...whiteCell(34, 118), ...whiteCell(90, 118), ...whiteCell(202, 118), ...pill(134, 112), shape('pain-stop', 'M96 82H144')],
+  },
+};
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}

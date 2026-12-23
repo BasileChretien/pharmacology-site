@@ -1,0 +1,123 @@
+/* Styles of the pictograms of SceneInflammation.astro: classes this file alone uses.
+ * Colours come from the tokens of global.css, never from a value written here. */
+.scene :is(.inf-dna, .inf-beam, .inf-antibody, .inf-body) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scene :is(.inf-pituitary, .inf-gland, .inf-nucleus, .inf-bone, .inf-marrow, .inf-cream, .inf-nail, .inf-tube, .inf-cloth, .inf-pen, .inf-pen-tip, .inf-joint, .inf-crystal, .inf-white, .inf-rest, .inf-brain-side) {
+  stroke: var(--m-trait);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* The adrenal gland and its command */
+.scene .inf-pituitary {
+  fill: var(--m-corail);
+}
+
+.scene .inf-gland {
+  fill: var(--m-soleil);
+}
+
+/* The nucleus and its DNA */
+.scene .inf-nucleus {
+  fill: var(--bg);
+}
+
+.scene .inf-dna {
+  stroke: var(--o-vein-deep);
+  stroke-width: 3.5;
+}
+
+/* Bone */
+.scene .inf-bone {
+  fill: var(--o-bone);
+}
+
+.scene .inf-marrow {
+  fill: var(--o-tissue);
+  stroke-width: 1.4;
+}
+
+.scene .inf-beam {
+  stroke: var(--o-bone);
+  stroke-width: 11;
+}
+
+.scene .inf-beam.inf-frail {
+  stroke-width: 4;
+}
+
+/* Cream, on the skin or on a finger */
+.scene .inf-cream {
+  fill: var(--o-tablet);
+  stroke-width: 1.6;
+}
+
+.scene .inf-cream.inf-film {
+  opacity: 0.72;
+}
+
+.scene .inf-bruise {
+  fill: var(--o-vein);
+  opacity: 0.7;
+}
+
+.scene .inf-nail {
+  fill: var(--o-bone);
+  stroke-width: 1.4;
+}
+
+.scene .inf-tube {
+  fill: var(--o-metal);
+}
+
+/* A mast cell armed with antibodies */
+.scene .inf-antibody {
+  stroke: var(--m-trait);
+  stroke-width: 5;
+}
+
+.scene .inf-brain-side {
+  fill: var(--o-brain);
+  stroke: none;
+}
+
+/* The auto-injector */
+.scene .inf-cloth {
+  fill: var(--m-ciel);
+}
+
+.scene .inf-pen {
+  fill: var(--m-soleil);
+}
+
+.scene .inf-pen-tip {
+  fill: var(--m-corail);
+}
+
+/* A person lying down */
+.scene .inf-body {
+  stroke: var(--ink);
+  stroke-width: 9;
+}
+
+.scene .inf-rest {
+  fill: var(--o-tablet-side);
+}
+
+/* A joint and its crystals */
+.scene .inf-joint {
+  fill: var(--o-fluid);
+}
+
+.scene .inf-crystal {
+  fill: var(--m-soleil);
+  stroke-width: 1.2;
+}
+
+.scene .inf-white {
+  fill: var(--bg);
+}
