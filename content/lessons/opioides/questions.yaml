@@ -1,0 +1,141 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-cyp
+    type: qroc
+    tracks: [all]
+    stem: "Quelle enzyme du foie transforme la codéine en morphine ?"
+    answer: "CYP2D6"
+    explanation: "Une activité faible supprime l'effet ; une activité ultrarapide expose à une surdose à dose normale."
+    sources: [rcp-codeine]
+
+  - id: q-iv
+    type: calcul
+    tracks: [all]
+    stem: "Un patient reçoit 120 mg de morphine par jour par la bouche. Quelle est la dose équivalente par jour dans la veine, en mg ?"
+    answer: "40"
+    explanation: "De la bouche vers la veine, on divise par 3 : 120 ÷ 3 = 40 mg par jour."
+    sources: [rcp-oramorph]
+
+  - id: q-interdose-calc
+    type: calcul
+    tracks: [all]
+    stem: "Une patiente prend 100 mg de morphine LP matin et soir. Quelle interdose prévoir, en mg, à 10 % de la dose par jour ?"
+    answer: "20"
+    explanation: "100 × 2 = 200 mg par jour, et 10 % de 200 font 20 mg. Le piège est de calculer sur une seule prise."
+    sources: [rcp-skenan]
+
+  - id: q-somnolence
+    type: qru
+    tracks: [all]
+    stem: "Un patient sous morphine depuis deux jours s'endort en parlant. Il respire 9 fois par minute. Que faire ?"
+    options:
+      - { text: "Le laisser dormir : il est enfin soulagé" }
+      - { text: "Donner la dose suivante, car l'heure est venue" }
+      - { text: "Ne pas donner la dose, le stimuler et appeler le médecin", correct: true }
+      - { text: "Baisser un peu la dose suivante et repasser dans 4 heures" }
+    explanation: "Somnolence et moins de 10 respirations par minute : ce sont les signes d'alerte d'une surdose. On réduit ou on arrête l'opioïde, et la naloxone doit être prête."
+    sources: [has-opioides-2022]
+
+  - id: q-rein
+    type: qru
+    tracks: [all]
+    stem: "Une femme de 86 ans prend la même dose de morphine depuis un mois. Après une gastro-entérite, sa créatinine a doublé et elle devient somnolente. Quelle est l'explication ?"
+    options:
+      - { text: "Elle est devenue tolérante" }
+      - { text: "Un métabolite très actif, éliminé par le rein, s'accumule", correct: true }
+      - { text: "Le CYP2D6 transforme trop de morphine" }
+    explanation: "La morphine-6-glucuronide part par le rein. Quand la filtration baisse, elle s'accumule, sans que la dose ait changé."
+    sources: [rcp-oramorph]
+
+  - id: q-association
+    type: qru
+    tracks: [all]
+    stem: "Quel ajout augmente le plus le risque de dépression respiratoire chez un patient sous morphine ?"
+    options:
+      - { text: "Le paracétamol" }
+      - { text: "Le néfopam" }
+      - { text: "Une benzodiazépine", correct: true }
+      - { text: "L'ibuprofène" }
+    explanation: "Les benzodiazépines, les gabapentinoïdes et l'alcool ajoutent leur effet sédatif à celui de l'opioïde."
+    sources: [has-opioides-2022, rcp-codeine]
+
+  - id: q-enfant-codeine
+    type: qru
+    tracks: [all]
+    stem: "Un enfant de 7 ans a mal après l'ablation des amygdales. Pourquoi ne pas donner de codéine ?"
+    options:
+      - { text: "Elle est moins efficace que le paracétamol à cet âge" }
+      - { text: "Elle fait saigner la zone opérée, comme l'aspirine" }
+      - { text: "Certains enfants la transforment trop vite en morphine : des décès sont survenus", correct: true }
+    explanation: "La codéine est contre-indiquée avant 12 ans, et avant 18 ans après cette opération."
+    sources: [rcp-codeine, has-enfant-2016]
+
+  - id: q-serotonine
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Avec quels médicaments le tramadol expose-t-il à un syndrome sérotoninergique ?"
+    options:
+      - { text: "Un antidépresseur ISRS", correct: true }
+      - { text: "Un triptan, contre la migraine", correct: true }
+      - { text: "Le paracétamol" }
+      - { text: "Un laxatif osmotique" }
+    explanation: "Le tramadol augmente déjà la sérotonine. Les signes : agitation, tremblements, sueurs, fièvre."
+    sources: [has-opioides-2022, rcp-tramadol]
+
+  - id: q-patch-aigu
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi le patch de fentanyl est-il contre-indiqué contre une douleur après une opération ?"
+    options:
+      - { text: "On ne peut pas ajuster la dose, et une dépression respiratoire grave peut survenir", correct: true }
+      - { text: "Il est trop faible" }
+      - { text: "Il empêche la cicatrisation" }
+    explanation: "L'effet complet demande au moins 24 heures et dure longtemps après le retrait : la titration est impossible."
+    sources: [rcp-fentanyl]
+
+  - id: q-sf-nalbuphine
+    type: qru
+    tracks: [maieutique]
+    stem: "Une femme traitée par méthadone est en début de travail et a mal. Pourquoi écarter la nalbuphine ?"
+    options:
+      - { text: "Elle n'est jamais autorisée chez la femme enceinte" }
+      - { text: "Elle peut déclencher un sevrage", correct: true }
+      - { text: "Elle arrête les contractions" }
+    explanation: "La nalbuphine est un agoniste-antagoniste : chez une personne traitée par méthadone, elle prend la place sur le récepteur µ et peut provoquer un sevrage."
+    sources: [rcp-nalbuphine]
+
+  - id: q-kine-patch
+    type: qru
+    tracks: [reeducation, infirmier]
+    stem: "Vous prévoyez un enveloppement chaud du dos chez une patiente qui porte un patch de fentanyl sur l'omoplate. Que faire ?"
+    options:
+      - { text: "Chauffer par-dessus : le patch protège la peau" }
+      - { text: "Retirer le patch, chauffer, puis le recoller" }
+      - { text: "Renoncer à la chaleur sur cette zone", correct: true }
+    explanation: "La chaleur augmente le passage du fentanyl dans le sang. On ne retire pas non plus un patch prescrit pour la durée d'une séance."
+    sources: [rcp-fentanyl]
+
+  - id: q-sc
+    type: calcul
+    tracks: [all]
+    stem: "Un patient reçoit 80 mg de morphine par jour par la bouche. Quelle est la dose équivalente par jour sous la peau, en mg ?"
+    answer: "40"
+    explanation: "De la bouche vers la voie sous-cutanée, on divise par 2 : 80 ÷ 2 = 40 mg par jour."
+    sources: [rcp-oramorph]
+
+  - id: q-rotation
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient passe de 160 mg de morphine par jour à l'oxycodone, par la bouche. Avec un rapport de 2 mg de morphine pour 1 mg d'oxycodone, puis une réduction de sécurité de 50 %, quelle dose d'oxycodone par jour, en mg ?"
+    answer: "40"
+    explanation: "Dose équivalente : 160 ÷ 2 = 80 mg. Réduite de moitié : 40 mg par jour. On prévoit des interdoses et on ajuste vite."
+    sources: [rcp-oxycodone, has-opioides-2022]
+
+  - id: q-dent-tramadol
+    type: calcul
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Après une chirurgie buccale, un adulte prend 100 mg de tramadol toutes les 4 heures, jour et nuit. De combien de mg dépasse-t-il le maximum par jour ?"
+    answer: "200"
+    explanation: "6 prises de 100 mg font 600 mg par jour ; le maximum est de 400 mg. L'intervalle minimal ne dit pas le nombre de prises permis."
+    sources: [rcp-tramadol]

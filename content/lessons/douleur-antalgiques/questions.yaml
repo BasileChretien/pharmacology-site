@@ -1,0 +1,180 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-mecanisme-diabete
+    type: qru
+    tracks: [all]
+    stem: "Une patiente diabétique décrit des brûlures et des fourmillements dans les deux pieds, sans plaie. Quel mécanisme est le plus probable ?"
+    options:
+      - { text: "Nociceptif" }
+      - { text: "Nociplastique" }
+      - { text: "Neuropathique", correct: true }
+      - { text: "Une douleur psychique, puisqu'il n'y a pas de plaie" }
+    explanation: "Brûlures et fourmillements font partie du DN4. Le diabète peut léser les nerfs : la douleur est neuropathique."
+    sources: [has-echelles-2023, rcp-gabapentine]
+
+  - id: q-dn4-score
+    type: calcul
+    tracks: [all]
+    stem: "Un patient décrit une brûlure, des décharges électriques, des picotements et un engourdissement. À l'examen, le frottement déclenche la douleur ; le toucher et la piqûre sont normaux. Quel est son score DN4 ?"
+    answer: "5"
+    explanation: "Brûlure, décharges, picotements, engourdissement et frottement : 5 points sur 10. Le seuil est de 4 : une douleur neuropathique est probable."
+    sources: [has-opioides-2022]
+
+  - id: q-cortex-descendante
+    type: qrm
+    tracks: [all]
+    stem: "Quels médicaments augmentent la noradrénaline et la sérotonine, utilisées par les voies descendantes ?"
+    options:
+      - { text: "L'amitriptyline", correct: true }
+      - { text: "Le tramadol", correct: true }
+      - { text: "L'ibuprofène" }
+      - { text: "La gabapentine" }
+    explanation: "L'amitriptyline empêche les neurones de les reprendre (c'est le blocage de la « recapture »). Le tramadol y ajoute une action sur les récepteurs opioïdes. L'ibuprofène réduit les prostaglandines, la gabapentine agit sur des canaux calciques."
+    sources: [rcp-amitriptyline, rcp-tramadol, rcp-gabapentine]
+
+  - id: q-sensibilisation
+    type: qroc
+    tracks: [all]
+    stem: "Quelles molécules, fabriquées par un tissu blessé, abaissent le seuil des nocicepteurs et sont la cible des AINS ?"
+    answer: "prostaglandines"
+    explanation: "Les prostaglandines sensibilisent les nocicepteurs. Les AINS bloquent leur fabrication."
+    sources: [yam-2018, rcp-ketoprofene]
+
+  - id: q-echelle-demence
+    type: qru
+    tracks: [all]
+    stem: "Une femme de 88 ans, atteinte d'une démence sévère, gémit pendant la toilette. Comment évaluer sa douleur ?"
+    options:
+      - { text: "On ne peut pas l'évaluer, puisqu'elle ne parle pas" }
+      - { text: "Avec une échelle d'observation comme Algoplus", correct: true }
+      - { text: "En demandant une note à sa famille" }
+      - { text: "Avec le DN4" }
+    explanation: "Ne pas pouvoir parler ne veut pas dire ne pas souffrir. L'échelle d'observation s'appuie sur le comportement ; Algoplus conduit à traiter à partir de 2 sur 5."
+    sources: [iasp-2020, has-echelles-2023]
+
+  - id: q-migraine
+    type: qru
+    tracks: [all]
+    stem: "Un patient a une crise de migraine à 9 sur 10, mal soulagée par le paracétamol. Que penser d'un opioïde ?"
+    options:
+      - { text: "Il est indiqué, car la douleur dépasse 6 sur 10" }
+      - { text: "Il est indiqué en seconde intention" }
+      - { text: "Il n'est pas recommandé, quelle que soit l'intensité", correct: true }
+      - { text: "Il est indiqué, si c'est de la codéine" }
+    explanation: "La HAS ne recommande pas les opioïdes dans la crise de migraine, même en deuxième intention et quelle que soit l'intensité."
+    sources: [has-aigue-2022]
+
+  - id: q-association
+    type: qrm
+    tracks: [all]
+    stem: "Un patient sans autre traitement ni maladie a besoin de deux antalgiques. Quelles associations sont rationnelles ?"
+    options:
+      - { text: "Paracétamol et kétoprofène", correct: true }
+      - { text: "Ibuprofène et kétoprofène" }
+      - { text: "Morphine et paracétamol", correct: true }
+      - { text: "Codéine et tramadol" }
+    explanation: "Deux AINS ou deux opioïdes ont la même cible : leurs effets indésirables s'ajoutent."
+    sources: [has-opioides-2022, rcp-ketoprofene]
+
+  - id: q-zona-choix
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 82 ans garde une douleur neuropathique, sur une petite zone du thorax, trois mois après un zona. Il prend déjà un médicament qui l'endort. Quel traitement de première ligne l'expose le moins à une somnolence supplémentaire ?"
+    options:
+      - { text: "L'emplâtre de lidocaïne", correct: true }
+      - { text: "La gabapentine" }
+      - { text: "L'amitriptyline" }
+      - { text: "La morphine" }
+    explanation: "L'emplâtre agit sur place, et il est autorisé justement pour la douleur après un zona. La gabapentine et l'amitriptyline sont sédatives ; la morphine n'est pas une première ligne."
+    sources: [rcp-lidocaine, moisset-2020, rcp-gabapentine, rcp-amitriptyline]
+
+  - id: q-amitriptyline-arret
+    type: qru
+    tracks: [all]
+    stem: "Après 5 jours d'amitriptyline à 10 mg le soir, une patiente bien tolérante trouve que « ça ne marche pas ». Que lui répondre ?"
+    options:
+      - { text: "D'arrêter : le médicament est inefficace" }
+      - { text: "De passer à la morphine" }
+      - { text: "De prendre 75 mg dès ce soir" }
+      - { text: "Que l'effet demande 2 à 4 semaines, et que la dose monte par étapes avec le prescripteur", correct: true }
+    explanation: "L'effet sur la douleur apparaît en 2 à 4 semaines. La dose augmente de 10 à 25 mg tous les 3 à 7 jours, selon la tolérance."
+    sources: [rcp-amitriptyline]
+
+  - id: q-objectif-chronique
+    type: qru
+    tracks: [all]
+    stem: "Un patient a une lombalgie chronique, évaluée à 7 sur 10. Quel premier objectif est réaliste ?"
+    options:
+      - { text: "0 sur 10 en une semaine" }
+      - { text: "Environ 5 sur 10, et reprendre la marche", correct: true }
+      - { text: "Aucun objectif : la douleur chronique ne change jamais" }
+    explanation: "Une baisse de 30 % est un premier but raisonnable : 7 moins 30 % font environ 5. Le seuil de 4 indique quand agir ; il ne fixe pas le but d'une douleur chronique. Le progrès se juge aussi sur les activités."
+    sources: [has-opioides-2022]
+
+  - id: q-dent
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Après l'avulsion d'une dent de sagesse, un adulte sans antécédent a une douleur à 5 sur 10 malgré le paracétamol. Quel ajout est cohérent avec les recommandations ?"
+    options:
+      - { text: "De la morphine à libération prolongée" }
+      - { text: "Un AINS pendant moins de 72 heures", correct: true }
+      - { text: "Deux AINS différents" }
+      - { text: "Rien avant la prochaine consultation, dans un mois" }
+    explanation: "La douleur est modérée : un AINS, en cure courte, est l'une des options de la HAS. Une douleur qui persiste impose un contrôle."
+    sources: [has-buccale-2005]
+
+  - id: q-ide-reevaluer
+    type: qru
+    tracks: [infirmier]
+    stem: "Vous avez donné du paracétamol par la bouche à 10 h à un patient coté 5 sur 10. Que faire ensuite ?"
+    options:
+      - { text: "Rien si le patient n'appelle pas" }
+      - { text: "Réévaluer avec une autre échelle, pour varier" }
+      - { text: "Réévaluer avec la même échelle quand l'effet est attendu, et l'écrire", correct: true }
+    explanation: "Sans seconde mesure, avec la même échelle, on ne sait pas si le traitement a agi."
+    sources: [has-echelles-2023, has-opioides-2022]
+
+  - id: q-sf-ains
+    type: qru
+    tracks: [maieutique]
+    stem: "Une femme enceinte de 26 semaines d'aménorrhée a mal au dos et demande de l'ibuprofène. Que répondre ?"
+    options:
+      - { text: "Une seule prise est possible" }
+      - { text: "Il est contre-indiqué, même en une prise", correct: true }
+      - { text: "Il est possible sous forme de gel" }
+    explanation: "Les AINS sont contre-indiqués à partir de 24 semaines d'aménorrhée, même pour une seule prise, et y compris en gel."
+    sources: [has-opioides-2022, rcp-ketoprofene, rcp-ketum]
+
+  - id: q-tramadol-irsna
+    type: qru
+    tracks: [all]
+    stem: "Une femme traitée par venlafaxine reçoit du tramadol pour une sciatique. Le lendemain : agitation, tremblements, fièvre à 38,7 °C. À quoi penser d'abord ?"
+    options:
+      - { text: "À un syndrome sérotoninergique", correct: true }
+      - { text: "À une surdose d'opioïde" }
+      - { text: "À une allergie au tramadol" }
+    explanation: "Les deux produits augmentent la sérotonine. Une surdose d'opioïde donnerait au contraire une somnolence et une respiration lente. On arrête et on fait voir la patiente en urgence."
+    sources: [rcp-tramadol]
+
+  - id: q-cancer
+    type: qru
+    tracks: [all]
+    stem: "Un homme atteint d'un cancer osseux a mal à 7 sur 10 malgré le paracétamol et un AINS bien pris. Il a peur de la morphine. Que penser ?"
+    options:
+      - { text: "La garder pour la toute fin de vie" }
+      - { text: "Elle est indiquée, à petite dose pour commencer, en expliquant et en prévenant les effets indésirables", correct: true }
+      - { text: "La refuser : un opioïde est toujours un dernier recours" }
+    explanation: "La règle du dernier recours vaut pour la douleur chronique hors cancer. Ici, l'opioïde est indiqué quand les non opioïdes ne suffisent pas."
+    sources: [has-opioides-2022]
+
+  - id: q-kine-dn4
+    type: qru
+    tracks: [reeducation]
+    stem: "En rééducation après une fracture du poignet, une patiente décrit des brûlures, des décharges et des fourmillements, et le frottement de la manche fait mal. Que faire ?"
+    options:
+      - { text: "Continuer : une douleur après une fracture est toujours nociceptive" }
+      - { text: "Appliquer un gel d'AINS sur la zone" }
+      - { text: "Penser à une part neuropathique, noter les signes du DN4 et l'adresser au médecin", correct: true }
+    explanation: "Brûlures, décharges, fourmillements et douleur au frottement : 4 points au DN4. Le traitement change, et la cause se recherche."
+    sources: [has-echelles-2023, has-opioides-2022]

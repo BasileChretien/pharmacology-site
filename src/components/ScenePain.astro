@@ -1,0 +1,324 @@
+---
+// Pictograms of the pain and analgesic lessons, drawn inside the <svg> of Scene.astro. They hold
+// no text. A yellow cord is a nerve, chevrons along it are its messages; a star is an injury;
+// two enzymes side by side are the two cyclooxygenases; a spiked dot is a toxic metabolite.
+// Every shape is a path built here, so the markup below holds one element.
+export const PAIN_SCENES = [
+  'pain-injury',
+  'pain-nerve-lesion',
+  'pain-amplified',
+  'pain-descending',
+  'pain-two-sites',
+  'pain-gauge',
+  'pain-synapse',
+  'cox-both',
+  'cox-two',
+  'stomach-mucus',
+  'kidney-afferent',
+  'fetal-duct',
+  'napqi-overdose',
+  'napqi-antidote',
+  'opioid-breath',
+  'naloxone-swap',
+  'naloxone-short',
+  'patch-depot',
+] as const;
+export type PainSceneName = (typeof PAIN_SCENES)[number];
+
+import { arrow, box, capillary, ellipse, pill, r, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+
+/** A star with `points` spikes: an injury, or a toxic molecule when small. */
+function star(cx: number, cy: number, outer: number, inner: number, points = 8): string {
+  const at = (i: number): string => {
+    const radius = i % 2 === 0 ? outer : inner;
+    const angle = (Math.PI * i) / points;
+    return `${r(cx + radius * Math.sin(angle))} ${r(cy - radius * Math.cos(angle))}`;
+  };
+  return `M${Array.from({ length: points * 2 }, (_, i) => at(i)).join('L')}Z`;
+}
+
+// ---------------------------------------------------------------- From the tissue to the brain
+// The skin on the left, a nerve, the spinal cord cut across, and the way up to the brain.
+const PATHWAY: Shape[] = [
+  shape('tissue-block', box(-6, 84, 62, 72, 8)),
+  shape('tissue-line', 'M8 100h12M30 112h14M6 126h14M30 138h12'),
+  shape('pain-nerve-edge', 'M150 104Q165 60 188 44'),
+  shape('pain-nerve', 'M150 104Q165 60 188 44'),
+  shape('pain-nerve-edge', 'M42 104H120'),
+  shape('pain-nerve', 'M42 104H120'),
+  shape('pain-cord', ellipse(140, 104, 34, 26)),
+  shape('pain-grey', 'M128 90q-8 0 -8 14t8 14q6 0 7 -9h10q1 9 7 9q8 0 8 -14t-8 -14q-6 0 -7 9h-10q-1 -9 -7 -9z'),
+  shape('pain-brain', 'M168 34C160 18 176 4 190 8C200 -2 220 2 224 12C238 14 240 32 230 38C228 50 210 54 202 48C190 54 170 48 168 34Z'),
+  shape('pain-fold', 'M182 20q8 -4 12 4M204 14q8 0 10 8M184 36q10 4 16 -4M210 34q8 2 12 -4'),
+];
+/** Messages going along the nerve: chevrons, pointing to the cord. */
+const messages = (xs: number[]): Shape => shape('pain-message', xs.map((x) => `M${x} 97l7 7l-7 7`).join(''));
+/** Messages going from the cord up to the brain. */
+const upward = (big: boolean): Shape =>
+  shape(big ? 'pain-message pain-loud' : 'pain-message', 'M154 80l6 -9l8 7M163 62l8 -7l6 9');
+const ALARM = shape('pain-message', 'M160 6l-7 -6M156 24h-9M162 40l-7 5');
+const blocked = (x: number, y: number): Shape => shape('pain-stop', `M${x} ${y - 14}v28`);
+
+// ---------------------------------------------------------------- A relay between two neurons
+const SYNAPSE: Shape[] = [
+  shape('pain-neuron', 'M82 -4V20Q44 26 44 50Q44 70 66 70H174Q196 70 196 50Q196 26 158 20V-4z'),
+  shape('pain-neuron', 'M20 154V116Q20 106 30 106H210Q220 106 220 116V154z'),
+  shape('target', 'M190 36h36v6h-28v18h28v6h-36z'),
+  shape('target', [78, 120, 162].map((x) => `M${x - 11} 100h6v6h10v-6h6v14h-22z`).join('')),
+];
+const vesicles = (list: [number, number][]): Shape[] =>
+  list.flatMap(([x, y]) => [shape('pain-vesicle', disc(x, y, 10)), ...[[-3, -2], [3, -2], [0, 4]].map(([dx, dy]) => shape('ion', disc(x + dx!, y + dy!, 2.4)))]);
+const released = (list: [number, number][]): Shape[] => list.map(([x, y]) => shape('ion', disc(x, y, 3.6)));
+
+// ---------------------------------------------------------------- The two cyclooxygenases
+// Each enzyme has a pocket at its top, where its raw material, or a drug, comes in.
+const enzyme = (cx: number): Shape =>
+  shape('target', `M${cx - 34} 44q0 -6 6 -6h12v10q0 6 6 6h20q6 0 6 -6v-10h12q6 0 6 6v18q0 20 -34 20t-34 -20z`);
+const STOMACH = 'M44 104q-2 12 4 18q-14 4 -12 16q4 12 24 10q26 -2 26 -26q0 -14 -14 -14q-10 0 -12 8q-6 -2 -6 -12z';
+const FLAME = 'M182 148q-20 -2 -20 -18q0 -10 9 -18q0 8 6 9q-3 -14 9 -23q0 11 9 18q7 7 7 15q0 16 -20 17z';
+const COX: Shape[] = [
+  enzyme(60),
+  enzyme(180),
+  shape('substrate', box(112, 6, 16, 16, 3)),
+  arrow(106, 16, 72, 34),
+  arrow(134, 16, 168, 34),
+  shape('organ', STOMACH),
+  shape('pain-flame', FLAME),
+];
+const product = (cx: number): Shape[] => [arrow(cx, 84, cx, 100), shape('ion', disc(cx - 14, 92, 4)), shape('ion', disc(cx + 14, 92, 4))];
+
+// ---------------------------------------------------------------- The wall of the stomach
+const COLUMNS = Array.from({ length: 13 }, (_, i) => -4 + i * 19);
+const column = (x: number): Shape[] => [
+  shape('epithelium', `M${x} 104V73q0 -5 5 -5h9q5 0 5 5V104z`),
+  shape('cell-nucleus', ellipse(x + 9.5, 96, 4.6, 3.4)),
+];
+const acid = (list: [number, number][]): Shape[] => list.map(([x, y]) => shape('ion', disc(x, y, 4)));
+const STOMACH_BASE: Shape[] = [
+  shape('lumen', 'M-2 -2H242V70H-2z'),
+  shape('stroma', 'M-2 104H242V152H-2z'),
+  ...capillary(116, 142, [[20, 126], [66, 134], [112, 124], [158, 133], [214, 126]]),
+];
+
+// ---------------------------------------------------------------- The filter of the kidney
+// The vessel that arrives (left) is held open by prostaglandins; the one that leaves is on the right.
+const GLOMERULUS: Shape[] = [
+  shape('urine', 'M64 62Q64 18 120 18Q176 18 176 62Q176 96 134 104V152H106V104Q64 96 64 62Z'),
+  shape('filter-edge', 'M64 62Q64 18 120 18Q176 18 176 62Q176 96 134 104V152M106 152V104Q64 96 64 62'),
+  shape('pain-vessel-edge pain-narrow', 'M242 62H150'),
+  shape('pain-vessel pain-narrow', 'M242 62H150'),
+  shape('pain-tuft', 'M92 62q-6 -26 14 -26q14 0 14 12q0 -14 16 -12q18 2 12 26q4 24 -14 24q-14 0 -14 -12q0 14 -14 12q-18 -2 -14 -24z'),
+  shape('pain-fold', 'M104 46q12 6 4 16t6 18M136 46q-12 6 -4 16t-6 18'),
+];
+const drops = (list: [number, number][]): Shape[] =>
+  list.map(([x, y]) => shape('pain-drop', `M${x} ${y - 7}q6 8 0 12q-6 -4 0 -12z`));
+
+// ---------------------------------------------------------------- The duct of the fetal heart
+const TWO_VESSELS: Shape[] = [
+  shape('pain-great-edge', 'M-6 34H246'),
+  shape('pain-great', 'M-6 34H246'),
+  shape('pain-great-edge', 'M-6 116H246'),
+  shape('pain-great', 'M-6 116H246'),
+];
+const VESSEL_CELLS: Shape[] = [[24, 30], [70, 40], [170, 30], [216, 40], [30, 120], [84, 112], [164, 122], [212, 112]].flatMap(([x, y]) => redCell(x!, y!));
+
+// ---------------------------------------------------------------- The liver cell and its shields
+const LIVER: Shape[] = [
+  shape('hem-liver-cell', 'M66 10H174L218 75L174 140H66L22 75Z'),
+  shape('cell-nucleus', ellipse(172, 108, 13, 10)),
+];
+const toxic = (x: number, y: number): Shape => shape('pain-toxic', star(x, y, 10, 5.5));
+/** Glutathione: a shield holding the toxic metabolite. */
+const shield = (x: number, y: number): Shape =>
+  shape('hem-at', `M${x - 15} ${y - 12}q8 0 15 -6q7 6 15 6q2 22 -15 32q-17 -10 -15 -32z`);
+const held = (x: number, y: number): Shape[] => [shield(x, y), toxic(x, y + 1)];
+const CRACK = shape('pain-crack', 'M118 10l-10 24l16 14l-14 24M218 75l-26 -6l-8 12l-18 -6');
+
+// ---------------------------------------------------------------- Breathing
+const LUNGS: Shape[] = [
+  shape('pain-airway', 'M44 14V48M44 48L30 62M44 48L58 62'),
+  shape('pain-lung', 'M36 44C18 44 6 82 8 112Q10 124 24 118Q38 112 38 98V52Q38 44 36 44Z'),
+  shape('pain-lung', 'M52 44C70 44 82 82 80 112Q78 124 64 118Q50 112 50 98V52Q50 44 52 44Z'),
+  shape('crs-dash', 'M98 118H236'),
+];
+/** The trace of the chest: `count` breaths of a given height over the same time. */
+function breaths(count: number, height: number, until = 134): string {
+  const width = until / count;
+  const waves = Array.from({ length: count }, () => `c${r(width / 4)} 0 ${r(width / 4)} ${-height} ${r(width / 2)} ${-height}s${r(width / 4)} ${height} ${r(width / 2)} ${height}`);
+  return `M100 112${waves.join('')}H234`;
+}
+
+// ---------------------------------------------------------------- Naloxone on the receptor
+const DOCK: Shape[] = [
+  shape('stroma', 'M-2 104H242V152H-2z'),
+  shape('crs-bilayer', 'M-2 88H242V114H-2z'),
+  shape('crs-lipid-head', Array.from({ length: 30 }, (_, i) => 4 + i * 8).map((x) => `${disc(x, 91, 3)}${disc(x, 111, 3)}`).join('')),
+  shape('target', box(110, 74, 20, 48, 6)),
+  shape('target', 'M100 50h8v12q0 6 6 6h12q6 0 6 -6v-12h8v16q0 14 -14 14h-12q-14 0 -14 -14z'),
+];
+const antidote = (x: number, y: number): Shape => shape('hem-at', `M${x} ${y}h22v12l-11 8l-11 -8z`);
+
+// ---------------------------------------------------------------- An antidote that leaves first
+// Levels over time: the opioid falls slowly, naloxone fast.
+const AXES = shape('crs-axis', 'M24 135V18m-4.5 7l4.5 -7l4.5 7M19 130H232m-7 -4.5l7 4.5l-7 4.5');
+const fall = (from: number, rate: number): string =>
+  Array.from({ length: 50 }, (_, i) => `${i === 0 ? 'M' : 'L'}${24 + i * 4} ${r(130 - from * Math.exp(-rate * i))}`).join('');
+const instant = (i: number): Shape[] => [
+  shape('crs-drop', `M${24 + i * 4} 20V130`),
+  shape('ion', disc(24 + i * 4, r(130 - 74 * Math.exp(-0.012 * i)), 7)),
+  shape('hem-at', disc(24 + i * 4, r(130 - 100 * Math.exp(-0.07 * i)), 6)),
+];
+
+// ---------------------------------------------------------------- A patch and its reserve
+const SKIN: Shape[] = [
+  shape('pain-skin', 'M-2 44H242V70H-2z'),
+  shape('stroma', 'M-2 70H242V152H-2z'),
+  ...capillary(112, 140, [[24, 122], [70, 132], [122, 121], [176, 131], [222, 122]]),
+];
+const reserve = (list: [number, number][]): Shape[] => list.map(([x, y]) => shape('drug', disc(x, y, 4.5)));
+
+// ---------------------------------------------------------------- A pain score from 0 to 10
+const GAUGE: Shape[] = [
+  shape('pain-ramp', 'M20 104L220 60V104Z'),
+  shape('crs-tick', Array.from({ length: 11 }, (_, i) => `M${20 + i * 20} 104v${i % 5 === 0 ? 14 : 8}`).join('')),
+  shape('crs-axis', 'M20 104H220'),
+];
+const cursor = (score: number): Shape[] => {
+  const x = 20 + score * 20;
+  return [shape('crs-drop', `M${x} 44V104`), shape('target', `M${x - 11} 22h22v14l-11 12l-11 -12z`)];
+};
+
+const PICTURES: Record<PainSceneName, Picture> = {
+  'pain-injury': {
+    base: PATHWAY,
+    off: [],
+    on: [shape('pain-star', star(24, 100, 18, 9)), messages([62, 76, 90]), upward(false), ALARM],
+  },
+  'pain-nerve-lesion': {
+    base: PATHWAY,
+    off: [],
+    on: [shape('pain-star', star(70, 104, 16, 8)), messages([90, 100]), upward(false), ALARM],
+  },
+  'pain-amplified': {
+    base: PATHWAY,
+    off: [],
+    on: [shape('ion', disc(24, 92, 4)), messages([80]), shape('pain-halo', ellipse(140, 104, 40, 32)), upward(true), ALARM],
+  },
+  'pain-descending': {
+    base: PATHWAY,
+    off: [messages([62, 76, 90]), upward(false), ALARM],
+    on: [messages([62, 76, 90]), arrow(214, 52, 172, 92), blocked(166, 74), ...pill(206, 74)],
+  },
+  'pain-two-sites': {
+    base: PATHWAY,
+    off: [shape('pain-star', star(24, 100, 18, 9)), ...pill(127, 97), messages([62, 76, 90]), upward(false)],
+    on: [shape('pain-star', star(24, 100, 11, 6)), ...pill(12, 118), ...pill(127, 97), messages([76])],
+  },
+  'pain-gauge': { base: GAUGE, off: cursor(7), on: cursor(3) },
+  'pain-synapse': {
+    base: SYNAPSE,
+    off: [
+      ...vesicles([[78, 44], [106, 54], [134, 44], [162, 54]]),
+      ...released([[70, 82], [88, 88], [104, 80], [122, 90], [138, 80], [154, 88], [172, 82]]),
+      shape('pain-message pain-loud', 'M108 124l12 12l12 -12'),
+    ],
+    on: [...vesicles([[78, 40], [106, 46], [134, 40], [162, 46]]), ...released([[112, 86]]), ...pill(200, 44)],
+  },
+  'cox-both': { base: COX, off: [...product(60), ...product(180)], on: [...pill(47, 38), ...pill(167, 38)] },
+  'cox-two': { base: COX, off: [...product(60), ...product(180)], on: [...product(60), ...pill(167, 38)] },
+  'stomach-mucus': {
+    base: STOMACH_BASE,
+    off: [
+      shape('pain-mucus', 'M-2 40Q20 34 42 40T86 40T130 40T174 40T218 40T262 40V70H-2z'),
+      ...COLUMNS.flatMap(column),
+      ...acid([[20, 14], [58, 24], [96, 12], [134, 24], [172, 12], [212, 22]]),
+    ],
+    on: [
+      shape('pain-mucus', 'M-2 60Q20 57 42 60T86 62V70H-2zM156 62Q178 57 200 60T262 60V70H156z'),
+      ...COLUMNS.filter((x) => x < 80 || x > 145).flatMap(column),
+      shape('lumen', 'M90 66L108 104Q122 116 136 104L150 66z'),
+      ...acid([[20, 20], [60, 30], [102, 36], [122, 60], [138, 34], [118, 84], [176, 26], [214, 38]]),
+      ...[[112, 98], [130, 92], [124, 74]].flatMap(([x, y]) => redCell(x!, y!)),
+    ],
+  },
+  'kidney-afferent': {
+    base: GLOMERULUS,
+    off: [
+      shape('pain-vessel-edge pain-wide', 'M-6 62H92'),
+      shape('pain-vessel pain-wide', 'M-6 62H92'),
+      ...[[14, 56], [38, 68], [62, 57]].flatMap(([x, y]) => redCell(x!, y!)),
+      ...drops([[112, 114], [128, 114], [120, 128], [112, 142], [128, 142]]),
+    ],
+    on: [
+      shape('pain-vessel-edge pain-thin', 'M-6 62H92'),
+      shape('pain-vessel pain-thin', 'M-6 62H92'),
+      ...drops([[120, 128]]),
+    ],
+  },
+  'fetal-duct': {
+    base: [],
+    off: [
+      ...TWO_VESSELS,
+      shape('pain-duct-edge pain-wide', 'M132 106L108 44'),
+      shape('pain-vessel pain-duct pain-wide', 'M136 116L104 34'),
+      ...VESSEL_CELLS,
+      ...redCell(118, 72),
+      ...redCell(124, 88),
+    ],
+    on: [...TWO_VESSELS, shape('pain-duct-edge pain-thin', 'M130 100L110 50'), shape('pain-vessel pain-duct pain-hair', 'M134 112L106 40'), ...VESSEL_CELLS],
+  },
+  'napqi-overdose': {
+    base: LIVER,
+    off: [...pill(107, 24), ...held(84, 78), shield(126, 66), shield(132, 104)],
+    on: [...pill(70, 22), ...pill(102, 18), ...pill(134, 24), toxic(70, 66), toxic(100, 58), toxic(134, 64), toxic(160, 50), toxic(60, 96), toxic(94, 112), toxic(126, 96), toxic(182, 80), CRACK],
+  },
+  'napqi-antidote': {
+    base: LIVER,
+    off: [toxic(76, 60), toxic(118, 48), toxic(152, 70), toxic(88, 104), toxic(124, 92)],
+    on: [...held(76, 50), ...held(120, 36), ...held(156, 62), ...held(84, 96), ...held(124, 88)],
+  },
+  'opioid-breath': {
+    base: LUNGS,
+    off: [shape('crs-curve', breaths(5, 72))],
+    on: [shape('crs-curve', breaths(1, 26, 60)), ...pill(146, 60), ...pill(180, 60)],
+  },
+  'naloxone-swap': {
+    base: DOCK,
+    off: [...pill(107, 50), shape('signal', 'M104 130q16 10 32 0'), shape('signal signal-2', 'M94 138q26 14 52 0'), antidote(30, 20)],
+    on: [antidote(109, 46), ...pill(166, 20), arrow(142, 46, 162, 34)],
+  },
+  'naloxone-short': {
+    base: [shape('crs-curve', fall(74, 0.012)), shape('crs-dash', fall(100, 0.07)), AXES],
+    off: instant(2),
+    on: instant(38),
+  },
+  'patch-depot': {
+    base: SKIN,
+    off: [
+      shape('pain-patch', box(64, 28, 112, 16, 6)),
+      ...reserve([[84, 36], [104, 36], [124, 36], [144, 36], [94, 62], [126, 58], [150, 64], [104, 86], [138, 84]]),
+      arrow(120, 90, 120, 110),
+    ],
+    on: [...reserve([[84, 58], [100, 64], [122, 58], [146, 62], [104, 84], [136, 80]]), arrow(120, 90, 120, 110)],
+  },
+};
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}

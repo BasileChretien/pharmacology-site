@@ -257,6 +257,8 @@ Source rules:
 
 ## 8. Build order
 
+The lessons left to write, batch by batch, are listed in [ROADMAP.md](ROADMAP.md).
+
 **Milestone 0, foundations**
 - Human re-read of the curriculum map against Legifrance.
 - Repository, Astro project, lesson schema with review fields, build gate.

@@ -1,0 +1,210 @@
+/* Styles of the pictograms of ScenePain.astro: classes this file alone uses.
+ * Colours come from the tokens of global.css, never from a value written here. */
+
+/* A nerve, the spinal cord and the brain */
+.scene :is(.pain-nerve-edge, .pain-nerve, .pain-message, .pain-stop, .pain-fold, .pain-crack, .pain-airway) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scene .pain-nerve-edge {
+  stroke: var(--m-trait);
+  stroke-width: 15;
+}
+
+.scene .pain-nerve {
+  stroke: var(--o-nerve);
+  stroke-width: 11.5;
+}
+
+.scene .pain-cord {
+  fill: var(--o-bone);
+  stroke: var(--m-trait);
+  stroke-width: 2;
+}
+
+.scene .pain-grey {
+  fill: var(--o-brain);
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.4;
+}
+
+.scene .pain-brain {
+  fill: var(--o-brain);
+  stroke: var(--o-tissue-line);
+  stroke-width: 2;
+}
+
+.scene .pain-fold {
+  stroke: var(--o-tissue-line);
+  stroke-width: 1.8;
+}
+
+.scene .pain-message {
+  stroke: var(--accent);
+  stroke-width: 3.5;
+}
+
+.scene .pain-message.pain-loud {
+  stroke-width: 6.5;
+}
+
+.scene .pain-stop {
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+
+.scene .pain-halo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-dasharray: 9 7;
+}
+
+/* An injury */
+.scene .pain-star {
+  fill: var(--m-corail);
+  stroke: var(--m-trait);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.scene .pain-flame {
+  fill: var(--m-soleil);
+  stroke: var(--m-trait);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* The contact between two neurons */
+.scene .pain-neuron {
+  fill: var(--o-nerve);
+  stroke: var(--m-trait);
+  stroke-width: 2;
+}
+
+.scene .pain-vesicle {
+  fill: var(--bg);
+  stroke: var(--m-trait);
+  stroke-width: 1.4;
+}
+
+/* Stomach: the mucus over the cells */
+.scene .pain-mucus {
+  fill: var(--o-fluid);
+  stroke: var(--o-vein-deep);
+  stroke-width: 1.4;
+}
+
+/* Vessels of a changing width */
+.scene :is(.pain-vessel-edge, .pain-vessel, .pain-great-edge, .pain-great, .pain-duct-edge, .filter-edge) {
+  fill: none;
+}
+
+.scene :is(.pain-vessel-edge, .pain-great-edge, .pain-duct-edge) {
+  stroke: var(--o-blood-deep);
+}
+
+.scene :is(.pain-vessel, .pain-great) {
+  stroke: var(--o-plasma);
+}
+
+.scene .pain-great-edge {
+  stroke-width: 44;
+}
+
+.scene .pain-great {
+  stroke-width: 39;
+}
+
+.scene .pain-vessel-edge.pain-wide,
+.scene .pain-duct-edge.pain-wide {
+  stroke-width: 35;
+}
+
+.scene .pain-vessel.pain-wide {
+  stroke-width: 30;
+}
+
+.scene .pain-vessel-edge.pain-narrow {
+  stroke-width: 19;
+}
+
+.scene .pain-vessel.pain-narrow {
+  stroke-width: 14;
+}
+
+.scene .pain-vessel-edge.pain-thin,
+.scene .pain-duct-edge.pain-thin {
+  stroke-width: 11;
+}
+
+.scene .pain-vessel.pain-thin {
+  stroke-width: 6;
+}
+
+.scene .pain-vessel.pain-hair {
+  stroke-width: 4.5;
+}
+
+.scene .filter-edge {
+  stroke: var(--o-tissue-line);
+  stroke-width: 3;
+}
+
+.scene .pain-tuft {
+  fill: var(--o-blood);
+  stroke: var(--o-blood-deep);
+  stroke-width: 2;
+}
+
+.scene .pain-drop {
+  fill: var(--o-nerve);
+  stroke: var(--m-trait);
+  stroke-width: 1.4;
+}
+
+/* The toxic metabolite, and a cell that gives way */
+.scene .pain-toxic {
+  fill: var(--m-soleil);
+  stroke: var(--m-trait);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.scene .pain-crack {
+  stroke: var(--m-trait);
+  stroke-width: 4;
+}
+
+/* Breathing */
+.scene .pain-airway {
+  stroke: var(--o-tissue-line);
+  stroke-width: 6;
+}
+
+.scene .pain-lung {
+  fill: var(--o-lung);
+  stroke: var(--o-tissue-line);
+  stroke-width: 2;
+}
+
+/* A patch on the skin */
+.scene .pain-skin {
+  fill: var(--o-skin);
+  stroke: var(--o-skin-deep);
+  stroke-width: 2;
+}
+
+.scene .pain-patch {
+  fill: var(--o-tablet);
+  stroke: var(--m-trait);
+  stroke-width: 2;
+}
+
+/* A score that grows */
+.scene .pain-ramp {
+  fill: var(--m-corail);
+  opacity: 0.75;
+}
