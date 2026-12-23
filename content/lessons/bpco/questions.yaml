@@ -1,0 +1,162 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-bp-csi
+    type: qru
+    tracks: [all]
+    stem: "BPCO sans asthme, béclométasone inhalée seule. Que penser ?"
+    options:
+      - { text: "Bon traitement de fond, comme dans l'asthme" }
+      - { text: "Traitement à revoir : jamais seule, risque de pneumonie", correct: true }
+      - { text: "Il faut doubler la dose" }
+      - { text: "Il faut la remplacer par de la prednisolone" }
+    explanation: "Dans la BPCO, la base est le bronchodilatateur de longue durée."
+    sources: [bpco-has-2019, bpco-splf-2021]
+
+  - id: q-bp-tabac
+    type: qru
+    tracks: [all]
+    stem: "Quelle mesure ralentit le déclin du souffle ?"
+    options:
+      - { text: "Le corticoïde inhalé" }
+      - { text: "L'oxygène la nuit" }
+      - { text: "La trithérapie" }
+      - { text: "L'arrêt du tabac", correct: true }
+    explanation: "Les médicaments soulagent et peuvent réduire les exacerbations."
+    sources: [bpco-has-2019]
+
+  - id: q-bp-escal
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "BPCO sous tiotropium, geste correct. Essoufflement gênant, aucune exacerbation. Que proposer ?"
+    options:
+      - { text: "Ajouter un bêta-2 de longue durée", correct: true }
+      - { text: "Ajouter un corticoïde inhalé seul" }
+      - { text: "Ajouter un second anticholinergique" }
+      - { text: "Passer à la théophylline" }
+    explanation: "L'essoufflement appelle deux bronchodilatateurs longs."
+    sources: [bpco-splf-2021]
+
+  - id: q-bp-eos
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Deux exacerbations cette année sous bronchodilatateur long, éosinophiles à 420 par µL. Quelle association privilégier ?"
+    options:
+      - { text: "LAMA et théophylline" }
+      - { text: "Deux LAMA" }
+      - { text: "Corticoïde inhalé et LABA", correct: true }
+      - { text: "Corticoïde inhalé seul" }
+    explanation: "À 300 ou plus, le corticoïde inhalé a le plus de chances de réduire les exacerbations."
+    sources: [bpco-splf-2021]
+
+  - id: q-bp-atb
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Exacerbation de BPCO, VEMS à 55 %. Quels éléments, réunis, justifient l'antibiotique ?"
+    options:
+      - { text: "Crachats plus abondants", correct: true }
+      - { text: "Essoufflement seul" }
+      - { text: "Crachats plus purulents", correct: true }
+      - { text: "Depuis au moins 48 heures", correct: true }
+    explanation: "La plupart des exacerbations sont virales. La couleur seule ne suffit pas."
+    sources: [bpco-exacerbation-has-2024]
+
+  - id: q-bp-doublon
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Ordonnance : Trimbow (béclométasone, formotérol, glycopyrronium) et tiotropium. Quel problème ?"
+    options:
+      - { text: "Deux corticoïdes" }
+      - { text: "Deux bêta-2" }
+      - { text: "Aucun" }
+      - { text: "Deux anticholinergiques", correct: true }
+    explanation: "Glycopyrronium et tiotropium ont la même cible : bouche sèche, rétention d'urine."
+    sources: [ema-trimbow, rcp-tiotropium]
+
+  - id: q-bp-somn
+    type: qru
+    tracks: [all]
+    stem: "Exacerbation de BPCO : le patient devient somnolent et confus. Que faire ?"
+    options:
+      - { text: "Appeler le 15, ou l'équipe d'urgence à l'hôpital", correct: true }
+      - { text: "Le laisser se reposer" }
+      - { text: "Augmenter l'oxygène et revenir dans une heure" }
+      - { text: "Donner un somnifère léger" }
+    explanation: "La somnolence peut traduire une montée du gaz carbonique."
+    sources: [bpco-has-2019, bpco-exacerbation-has-2024]
+
+  - id: q-bp-coeur
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "BPCO stable et insuffisance cardiaque. Le cardiologue prescrit du bisoprolol. Que faire ?"
+    options:
+      - { text: "Refuser : bêtabloquant interdit" }
+      - { text: "Le remplacer par du propranolol" }
+      - { text: "L'accepter : il est cardiosélectif et utile au cœur", correct: true }
+      - { text: "L'accepter seulement en collyre" }
+    explanation: "Les cardiosélectifs réduisent la mortalité dans leurs indications du cœur."
+    sources: [bpco-splf-2021]
+
+  - id: q-bp-prev
+    type: qrm
+    tracks: [all]
+    stem: "Que proposer à une patiente essoufflée par sa BPCO, en plus des inhalateurs ?"
+    options:
+      - { text: "Réadaptation respiratoire", correct: true }
+      - { text: "Vaccins contre la grippe et le pneumocoque", correct: true }
+      - { text: "Repos au lit" }
+      - { text: "Aide à l'arrêt du tabac", correct: true }
+    explanation: "Bouger améliore le souffle et la qualité de vie."
+    sources: [bpco-has-2019]
+
+  - id: q-bp-kine
+    type: qru
+    tracks: [reeducation, infirmier, maieutique, odontologie]
+    stem: "Patient suivi pour une BPCO : crachats verts deux fois plus abondants depuis deux jours, essoufflement en hausse, il parle bien. Que faire ?"
+    options:
+      - { text: "Le 15 aussitôt" }
+      - { text: "Rien : c'est sa maladie" }
+      - { text: "Lui conseiller les antibiotiques de son armoire" }
+      - { text: "Il appelle son médecin le jour même", correct: true }
+    explanation: "C'est une exacerbation. Crachats plus abondants et plus purulents depuis 48 heures : le médecin discute un antibiotique. Le 15 s'il ne finit pas ses phrases, s'endort ou a les lèvres bleues."
+    sources: [bpco-exacerbation-has-2024]
+
+  - id: q-bp-qroc
+    type: qroc
+    tracks: [all]
+    stem: "Le diagnostic de BPCO se fait par une mesure du souffle : la … Complétez."
+    answer: "spirométrie"
+    explanation: "Sans elle, on risque de traiter une maladie qui n'est pas là."
+    sources: [bpco-has-2019]
+
+  - id: q-bp-rapport
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Spirométrie fictive après bronchodilatateur : VEMS 1,8 L, CVF 3,0 L. Que vaut le rapport VEMS/CVF ?"
+    answer: "0,6"
+    explanation: "1,8 ÷ 3,0 = 0,6. Sous 0,7 après bronchodilatateur : obstruction persistante."
+    sources: [bpco-splf-2021]
+
+  - id: q-bp-risque
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "74 ans, BPCO et insuffisance cardiaque. SpO₂ normale, crachats plus abondants et purulents depuis trois jours, pas d'allergie. Quel antibiotique ?"
+    options:
+      - { text: "Amoxicilline seule" }
+      - { text: "Pristinamycine" }
+      - { text: "Amoxicilline-acide clavulanique", correct: true }
+      - { text: "Lévofloxacine" }
+    explanation: "Plus de 65 ans et insuffisance cardiaque sont des facteurs de risque de complication. La lévofloxacine est un dernier recours."
+    sources: [bpco-exacerbation-has-2024]
+
+  - id: q-bp-cible
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Exacerbation de BPCO, risque d'hypercapnie. Quelle SpO₂ viser sous oxygène, en attendant les gaz du sang ?"
+    options:
+      - { text: "88 à 92 %", correct: true }
+      - { text: "94 à 98 %" }
+      - { text: "100 %" }
+      - { text: "75 à 80 %" }
+    explanation: "Trop d'oxygène peut faire monter le gaz carbonique. On ajuste ensuite selon les gaz du sang."
+    sources: [oxygene-bts-2017]

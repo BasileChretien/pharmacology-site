@@ -1,0 +1,395 @@
+---
+title: "L'acidité de l'estomac : la freiner, mais pas pour toujours"
+summary: "Reflux, ulcère, Helicobacter : quand un inhibiteur de la pompe à protons sert, quand il ne sert à rien, et comment l'arrêter."
+level: cycle-2
+tracks: [all]
+curriculum: [med-r2c:330, pha-internat:36, ide-b1, ipa-rx-tous, mai-rx-femmes]
+review:
+  status: drafted
+sources:
+  - id: ipp-has-2022
+    title: "Bon usage des inhibiteurs de la pompe à protons (IPP), septembre 2022"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2022-09/fiche_bum_-_bon_usage_des_inhibiteurs_de_la_pompe_a_protons_ipp.pdf"
+    accessed: 2026-12-23
+  - id: rcp-omeprazole
+    title: "Mopral 20 mg, gélule gastro-résistante (oméprazole) : résumé des caractéristiques du produit, version du 25 août 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64103828/extrait"
+    accessed: 2026-12-23
+  - id: rcp-famotidine
+    title: "Famotidine EG 20 mg, comprimé (famotidine) : résumé des caractéristiques du produit, version du 5 octobre 2023"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60005856/extrait"
+    accessed: 2026-12-23
+  - id: rcp-gaviscon
+    title: "Gaviscon, suspension buvable (alginate, bicarbonate) : résumé des caractéristiques du produit, version du 31 août 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/63636264/extrait"
+    accessed: 2026-12-23
+  - id: rcp-phosphalugel
+    title: "Phosphalugel, suspension buvable (phosphate d'aluminium) : résumé des caractéristiques du produit, version du 1er juillet 2023"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61421786/extrait"
+    accessed: 2026-12-23
+  - id: rcp-pylera
+    title: "Pylera, gélule (bismuth, métronidazole, tétracycline) : résumé des caractéristiques du produit, version du 4 juillet 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/63941426/extrait"
+    accessed: 2026-12-23
+  - id: pylori-gefh-2026
+    title: "Prise en charge des infections à Helicobacter pylori en 2026 : nouvelles recommandations du Groupe d'études français des Helicobacter"
+    publisher: "Hépato-Gastro et Oncologie digestive, copie de la Société française de microbiologie"
+    url: "https://www.sfm-microbiologie.org/wp-content/uploads/2026/03/HPG_33_2_Mise-au-point-Hp.pdf"
+    accessed: 2026-12-23
+  - id: ipa-arrete-2025
+    title: "Arrêté du 25 avril 2025 modifiant l'arrêté du 18 juillet 2018 fixant les listes permettant l'exercice infirmier en pratique avancée (NOR TSSH2512327A, version initiale)"
+    publisher: "Journal officiel du 30 avril 2025, Légifrance"
+    url: "https://www.legifrance.gouv.fr/eli/arrete/2025/4/25/TSSH2512327A/jo/texte"
+    accessed: 2026-12-09
+  - id: csp-annexe-41-4
+    title: "Code de la santé publique, annexe 41-4 : médicaments et dispositifs médicaux que les sages-femmes peuvent prescrire (version en vigueur au 4 décembre 2026)"
+    publisher: "Légifrance ; texte conservé dans sources/text/mai-annexe-41-4.txt"
+    accessed: 2026-12-04
+updated: 2026-12-23
+---
+
+André, 73 ans, personnage fictif, sort de l'hôpital. Sur son ordonnance, au milieu de huit lignes : **oméprazole 20 mg, à renouveler**. C'était « pour protéger l'estomac », pendant une semaine d'anti-inflammatoire.
+
+L'anti-inflammatoire est fini depuis **quatre ans**. L'oméprazole, non.
+
+Ce printemps, il a des crampes et des fourmillements dans les mains. Son **magnésium** est effondré.
+
+Qui aurait dû arrêter, et quand ?
+
+## Comment l'estomac fabrique son acide
+
+Dans la paroi, des **cellules pariétales** envoient l'acide dans l'estomac par une **pompe à protons** (la **H⁺/K⁺-ATPase**). L'**histamine**, entre autres, leur en donne l'ordre, par son récepteur **H2**.
+
+On peut agir de quatre façons : **bloquer l'ordre**, **bloquer la pompe**, **neutraliser** l'acide déjà sorti, ou **faire barrage** pour qu'il ne remonte pas.
+
+<Explorer
+  title="Trois des quatre façons d'agir"
+  task="Ajoutez le médicament à chaque étage."
+  items={[
+    {
+      label: "Bloquer la pompe : IPP",
+      scene: "acid-pump",
+      states: ["Sans médicament", "Avec un IPP"],
+      text: "La pompe est la dernière étape. Quel que soit l'ordre reçu, tout passe par elle.",
+      off: "Chaque pompe envoie de l'acide.",
+      on: "Les pompes sont bloquées : il reste très peu d'acide.",
+    },
+    {
+      label: "Bloquer l'ordre : anti-H2",
+      scene: "acid-messenger",
+      states: ["Sans médicament", "Avec la famotidine"],
+      text: "L'histamine se fixe sur le récepteur H2 de la cellule.",
+      off: "L'histamine donne l'ordre. Les pompes tournent.",
+      on: "Son récepteur est pris. D'autres ordres passent encore : l'acide baisse, moins qu'avec un IPP.",
+    },
+    {
+      label: "Faire barrage : alginate",
+      scene: "acid-raft",
+      states: ["Sans médicament", "Après l'alginate"],
+      text: "Le reflux, c'est du liquide acide qui remonte dans l'œsophage.",
+      off: "Rien ne le retient.",
+      on: "Un gel flotte dessus et fait barrière. L'estomac fabrique toujours de l'acide.",
+    },
+  ]}
+/>
+
+| Classe | Médicaments | Action | Effet |
+| --- | --- | --- | --- |
+| **IPP** : inhibiteurs de la pompe à protons | **oméprazole**, ésoméprazole, lansoprazole, pantoprazole, rabéprazole | bloquent la pompe | fort ; maximal après **4 jours** [[2]](#source-rcp-omeprazole) |
+| **Anti-H2** | **famotidine** | bloquent le récepteur H2 | moyen |
+| **Alginate** | Gaviscon | gel qui flotte | sur place, symptômes |
+| **Antiacide** | phosphate d'aluminium | tamponne l'acide, sur place | court, symptômes |
+
+L'oméprazole est détruit par l'acide. La gélule contient donc des **granulés protégés** : on l'avale **le matin**, sans la mâcher ni la croquer. Si elle ne passe pas, on peut l'**ouvrir** et avaler les granulés, **sans les croquer**, avec un demi-verre d'eau ou un peu de compote de pomme [[2]](#source-rcp-omeprazole).
+
+**Un trajet étonnant.** Les granulés traversent l'estomac et l'oméprazole est absorbé dans l'**intestin**. Il gagne la cellule pariétale. Là, dans le milieu très acide de ses petits canaux, il devient **actif** : c'est un **promédicament**. Il quitte le sang vite (**demi-vie** de moins d'une heure). Pourtant, **une prise par jour** freine l'acide pendant **24 heures** [[2]](#source-rcp-omeprazole).
+
+<Verif
+  question="Pourquoi un IPP freine-t-il plus l'acide qu'un anti-H2 ?"
+  options={["Il agit sur la dernière étape, la pompe, quel que soit l'ordre reçu", "Il neutralise l'acide déjà sorti", "Il agit pendant plus de repas"]}
+  correct={0}
+  explication="L'anti-H2 ne bloque qu'un des ordres. La pompe est le passage obligé."
+/>
+
+## Quand un IPP sert, quand il ne sert pas
+
+Un quart des Français en ont pris en 2019. **Plus de la moitié** des usages n'étaient pas justifiés [[1]](#source-ipp-has-2022).
+
+| Situation | IPP ? | Combien de temps ? |
+| --- | --- | --- |
+| **Reflux gastro-œsophagien (RGO)** : brûlures qui montent (**pyrosis**), remontées acides | **oui** si gênant | **4 semaines au plus**, puis on arrête |
+| **Ulcère duodénal** | oui, **et chercher *H. pylori*** | 2 semaines, parfois 4 |
+| **Ulcère de l'estomac** | oui, idem, **et écarter un cancer** | 4 semaines, parfois 8 |
+| **Avec un AINS**, si **65 ans et plus**, ou **ulcère passé**, ou **antiagrégant, anticoagulant ou corticoïde** associé | oui | **le temps de l'AINS**, pas un jour de plus |
+| Avec un AINS, **sans** facteur de risque | **non** | — |
+| Avec un antiagrégant ou un anticoagulant **sans AINS**, sans ulcère ni saignement digestif passé | **non** | — |
+| Avec un antiagrégant ou un anticoagulant, **après un ulcère ou un saignement digestif** | le risque n'est plus faible : **l'IPP se discute, ne l'arrêtez pas de vous-même** | décidé par le médecin |
+| Toux, gorge, asthme, **sans** reflux prouvé | **non** | — |
+| Bébé qui régurgite et grandit bien | **non** | — |
+
+D'après [[1]](#source-ipp-has-2022) [[2]](#source-rcp-omeprazole). Huit fois sur dix, l'IPP donné avec un AINS à un patient **sans** risque est inutile [[1]](#source-ipp-has-2022). (La notice de l'oméprazole dit « plus de 60 ans » pour l'AINS ; la Haute Autorité de santé retient **65**.)
+
+**Quelle dose pour le reflux simple ?** Oméprazole : **20 mg** par jour, la pleine dose. Les quatre autres : **demi-dose** [[1]](#source-ipp-has-2022).
+
+**Avant tout médicament** : repas du soir léger et tôt, tête du lit relevée, moins d'alcool et de tabac, perdre du poids si besoin.
+
+**Signes d'alarme : pas d'IPP « pour voir », mais un médecin.** Amaigrissement, vomissements répétés, **difficulté à avaler**, sang vomi, **selles noires** [[2]](#source-rcp-omeprazole). L'IPP peut calmer la douleur d'un cancer et **retarder** le diagnostic.
+
+<Explorer
+  title="IPP ou pas ?"
+  task="Décidez, puis ouvrez."
+  items={[
+    { label: "Ibuprofène 5 jours, 28 ans, en bonne santé", text: "Non. Aucun facteur de risque." },
+    { label: "Ibuprofène et aspirine faible dose, 70 ans", text: "D'abord : cette association est à éviter. Si l'AINS est vraiment nécessaire : oui. L'IPP s'arrête le même jour que l'ibuprofène. L'aspirine, elle, continue." },
+    { label: "Brûlures après chaque repas, 45 ans", text: "Oui, 4 semaines, avec les mesures de vie. Puis on arrête." },
+    { label: "Brûlures et amaigrissement", text: "Médecin et endoscopie d'abord." },
+  ]}
+/>
+
+## Arrêter un IPP
+
+**Plus de 4 semaines sur l'ordonnance ? On cherche pourquoi** [[1]](#source-ipp-has-2022).
+
+- **Pas de raison retrouvée, plus de symptôme** : on **arrête**.
+- **À garder**, avec réévaluation : **œsophagite** étendue (l'œsophage est abîmé par l'acide : grades C et D à l'endoscopie), **œsophage de Barrett** (sa paroi a changé de nature), reflux qui gâche la vie malgré un traitement par périodes.
+- **À ne pas arrêter sans avis** : IPP donné après un **ulcère qui a saigné**, ou pendant un AINS chez un patient à risque.
+- **Au-delà de 3 mois** : explorer, et chercher la plus petite dose.
+
+**Le piège du rebond.** Après l'arrêt, l'acide peut remonter **au-dessus** du niveau de départ, un temps. Le patient a plus mal qu'avant et croit qu'il « en a besoin ». On le **prévient**. Un rebond ne justifie pas une nouvelle ordonnance [[1]](#source-ipp-has-2022).
+
+<Explorer
+  title="Le rebond"
+  task="Suivez l'acidité après l'arrêt."
+  items={[
+    {
+      label: "L'acide au fil du temps",
+      scene: "acid-rebound",
+      states: ["Sous IPP", "Après l'arrêt"],
+      text: "La ligne pointillée est le niveau d'avant le traitement.",
+      off: "L'acide est bas.",
+      on: "Il dépasse un moment le niveau de départ, puis y revient. En attendant : alginate ou antiacide à la demande.",
+    },
+  ]}
+/>
+
+<Verif
+  question="Un patient fictif a arrêté son IPP il y a cinq jours. Ses brûlures sont pires qu'avant. Que lui dire ?"
+  options={["Il faut reprendre l'IPP à vie", "C'est probablement un rebond passager : alginate à la demande, et on fait le point", "C'est la preuve d'un ulcère"]}
+  correct={1}
+  explication="Le rebond est connu, et ne justifie pas à lui seul de re-prescrire. Un signe d'alarme, lui, changerait tout."
+/>
+
+## Ce que coûte un IPP au long cours
+
+| Effet | Quand | Que faire |
+| --- | --- | --- |
+| Mal de tête, ventre, diarrhée ou constipation | fréquent | signaler si cela dure |
+| **Magnésium bas** : crampes, fourmillements, vertiges, **convulsions, trouble du rythme** | après 3 mois, surtout **un an** | **doser** le magnésium si le traitement est long, ou associé à la digoxine ou à un diurétique |
+| **Vitamine B12** mal absorbée | au long cours | y penser |
+| **Fractures** : hanche, poignet, vertèbres | forte dose, **plus d'un an**, âgé | risque un peu plus haut : calcium, vitamine D |
+| **Infections** digestives : salmonelle, *Campylobacter*, peut-être *Clostridioides difficile* à l'hôpital | risque un peu plus haut | diarrhée qui dure : médecin |
+| **Rein** : néphrite | rare, à tout moment | sang dans l'urine, urine rare : médecin |
+| Peau : lupus au soleil, éruptions graves | très rare | **arrêt**, avis le jour même |
+
+D'après [[2]](#source-rcp-omeprazole). L'IPP fausse aussi un dosage : la **chromogranine A**. On l'arrête au moins **5 jours** avant [[2]](#source-rcp-omeprazole).
+
+**Interactions**
+
+| Avec | Mécanisme | Conduite |
+| --- | --- | --- |
+| **Clopidogrel** et **oméprazole** | l'oméprazole freine le **CYP2C19**, qui **active** le clopidogrel | association **déconseillée**. Voir [les antiagrégants](../antiagregants/) |
+| **Nelfinavir** | moins d'acide, moins d'absorption | **contre-indiqué** |
+| **Atazanavir** | idem | non recommandé |
+| **Posaconazole, erlotinib** | idem | à éviter |
+| Itraconazole, kétoconazole | idem | effet diminué |
+| **Méthotrexate** à forte dose | il s'accumule | arrêt provisoire de l'IPP |
+| **Tacrolimus** | niveau **↑** | dosage |
+| Antivitamine K, phénytoïne | CYP2C19 : niveau **↑** | surveiller INR ou dosage |
+
+D'après [[2]](#source-rcp-omeprazole).
+
+**Grossesse et allaitement** : l'oméprazole **peut** être utilisé [[2]](#source-rcp-omeprazole).
+
+### Et les autres ?
+
+- **Famotidine** : 40 mg le soir pour un ulcère. Elle part par le **rein** : clairance sous 30 mL/min, **demi-dose** [[3]](#source-rcp-famotidine).
+- **Gaviscon** : 10 mL **après** les 3 repas, et au coucher si besoin. Riche en **sel** : prudence si insuffisance cardiaque ou rénale. Pas mieux après **7 jours** : on revoit [[4]](#source-rcp-gaviscon).
+- **Phosphate d'aluminium** : après les repas ou au moment de la douleur. Constipation possible [[5]](#source-rcp-phosphalugel).
+- **À distance de 2 heures** des autres médicaments : ces produits gênent l'absorption des **quinolones**, des cyclines, des **hormones thyroïdiennes**, entre autres [[4]](#source-rcp-gaviscon) [[5]](#source-rcp-phosphalugel).
+
+## *Helicobacter pylori* : chasser la bactérie
+
+Cette bactérie vit **sous le mucus** de l'estomac. Le plus souvent, elle ne donne **aucun symptôme** [[7]](#source-pylori-gefh-2026). Chez certains, elle cause un **ulcère**, et parfois un **cancer**. La faire disparaître (l'**éradiquer**) guérit l'ulcère et limite les récidives [[2]](#source-rcp-omeprazole). Mais un ulcère peut aussi venir d'un **AINS**.
+
+<Explorer
+  title="La bactérie sous le mucus"
+  task="Ajoutez le traitement complet."
+  items={[
+    {
+      label: "Avant et après",
+      scene: "stomach-germ",
+      states: ["Infection et ulcère", "Après le traitement"],
+      text: "La couche claire est le mucus. Dessous, la paroi.",
+      off: "Les bactéries y sont à l'abri. L'acide creuse la paroi.",
+      on: "Un IPP et des antibiotiques, ensemble. La bactérie disparaît, l'ulcère guérit.",
+    },
+  ]}
+/>
+
+**Qui chercher ?** Ulcère, présent ou passé ; **avant un AINS prolongé** ; parent proche ayant eu un cancer de l'estomac ; carence en fer ou en B12 sans cause [[7]](#source-pylori-gefh-2026).
+
+**Trouver, traiter, vérifier.** Depuis 2026, le traitement est **guidé** : on cherche d'abord, sur une biopsie, si la bactérie **résiste à la clarithromycine** (environ 1 sur 5) [[7]](#source-pylori-gefh-2026).
+
+| La bactérie est… | Traitement | Durée |
+| --- | --- | --- |
+| **sensible** à la clarithromycine | **IPP** matin et soir (ésoméprazole 40 mg ou rabéprazole 20 mg) + **amoxicilline** 50 mg/kg par jour en 3 ou 4 prises (**2 g par prise au plus**) + **clarithromycine** 500 mg matin et soir | **14 jours** |
+| **résistante** | **quadrithérapie au bismuth**, quatre médicaments : **oméprazole** 20 mg matin et soir + **bismuth, métronidazole et tétracycline**, réunis dans une gélule (**Pylera**), 3 gélules **4 fois** par jour | **10 jours** |
+
+D'après [[7]](#source-pylori-gefh-2026) [[6]](#source-rcp-pylera). **Allergie prouvée à la pénicilline** : pas d'amoxicilline, donc bismuth. La notice de l'oméprazole parle encore de **7 jours** : c'est **dépassé**. Elle renvoie elle-même aux recommandations en vigueur [[2]](#source-rcp-omeprazole).
+
+**Le Pylera en pratique** [[6]](#source-rcp-pylera) : 12 gélules par jour, après chaque repas et au coucher.
+
+- **Contre-indiqué** : grossesse, allaitement, enfant jusqu'à 12 ans, insuffisance du rein ou du foie.
+- **Selles noires** : attendu, avec le bismuth. Goût métallique, nausées, diarrhée : fréquents.
+- Il contient du **métronidazole** (pas d'alcool) et de la **tétracycline** (soleil ; pas de lait ni d'antiacide en même temps). Voir [macrolides et cyclines](../macrolides-cyclines/).
+
+**La clarithromycine** bloque le **CYP3A4** : relire toute l'ordonnance (statine, colchicine, anticoagulant…). Voir [macrolides et cyclines](../macrolides-cyclines/).
+
+**Vérifier, toujours.** **Test respiratoire à l'urée**, au moins **4 semaines** après les antibiotiques (au mieux **8**), et sans IPP depuis **2 semaines**. Sinon, le test peut être faussement négatif. Pour ce **contrôle**, la prise de sang (**sérologie**) ne sert à rien : les anticorps restent des mois [[7]](#source-pylori-gefh-2026).
+
+**Un calcul.** Patiente fictive de **60 kg** : 50 × 60 = **3 000 mg** d'amoxicilline par jour, soit **1 g, 3 fois par jour**.
+
+<Verif
+  question="Quand faire le test respiratoire de contrôle ?"
+  options={["Le dernier jour des antibiotiques", "Huit semaines après, sans IPP depuis deux semaines", "Jamais, si la douleur a disparu"]}
+  correct={1}
+  explication="Trop tôt ou sous IPP, la bactérie est seulement endormie : le test peut être faussement négatif. Et l'absence de douleur ne prouve pas la guérison."
+/>
+
+## L'ulcère qui saigne
+
+**Sang vomi, selles noires et collantes, malaise, pâleur : le 15.** On ne donne rien à avaler, et surtout pas une nouvelle prise d'**AINS**.
+
+L'**aspirine** ou un autre antiagrégant, donné pour le cœur ou pour un **stent**, ne s'arrête **jamais sans l'avis du cardiologue** : le stent peut se boucher. C'est l'équipe qui décide, à l'hôpital. Voir [les antiagrégants](../antiagregants/).
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
+
+- **Écrire la durée et la raison** : « oméprazole 20 mg, 4 semaines, reflux ».
+- **Lettre de sortie** : dire quand l'IPP **s'arrête**.
+- **Au comptoir** : IPP renouvelé depuis des mois ? Demander pourquoi, proposer au médecin l'arrêt.
+- **Sans ordonnance** : brûlures simples. Alarme, plus de 50 ans avec des signes nouveaux, ou retour des brûlures à l'arrêt : médecin.
+- **Clopidogrel** : pas d'oméprazole.
+- **Pylera** : montrer le calendrier. Un oubli de plus de **4 prises de suite** : appeler le médecin [[6]](#source-rcp-pylera).
+
+<Explorer
+  title="Trois ordonnances"
+  task="Que proposez-vous ?"
+  items={[
+    { label: "Oméprazole et clopidogrel", text: "Association déconseillée. Appeler : l'IPP est-il utile ? Si oui, lequel ?" },
+    { label: "IPP depuis 4 ans, sans raison", text: "Proposer l'arrêt, prévenir du rebond, alginate à la demande." },
+    { label: "Lévothyroxine et Gaviscon", text: "Deux heures d'écart au moins." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers">
+
+- **Gélule** : granulés ni croqués ni écrasés. Elle peut être **ouverte** dans de la compote de pomme, à prendre aussitôt [[2]](#source-rcp-omeprazole). Sonde : demander la forme adaptée au pharmacien. Voir [l'administration](../administration-medicaments/).
+- **Selles noires** : fer ou bismuth ? Sinon, saignement : pouls, tension, médecin tout de suite.
+- **Crampes, fourmillements, vertiges** sous IPP long : parler du magnésium.
+- **Test respiratoire** : vérifier l'arrêt de l'IPP (2 semaines) et des antibiotiques (4 semaines).
+- **IPA** : antiacides d'action locale et IPP figurent sur la liste [[8]](#source-ipa-arrete-2025). La question de l'arrêt aussi vous revient.
+
+<Explorer
+  title="Pendant le tour"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Selles noires, pâle, pouls à 115", text: "Saignement jusqu'à preuve du contraire. Allongé, à jeun, appel immédiat." },
+    { label: "Elle écrase sa gélule dans la compote", text: "On ouvre la gélule et on mélange les granulés entiers à la compote. On n'écrase jamais, et on ne croque pas." },
+    { label: "« Je peux arrêter ? »", text: "On cherche la raison du traitement, et on pose la question au médecin." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique">
+
+- **Brûlures de la grossesse** : très fréquentes. D'abord : petits repas, dos relevé, rien avant de se coucher.
+- **Vous pouvez prescrire** : antiacides d'action locale et pansements, anti-H2 et IPP [[9]](#source-csp-annexe-41-4).
+- **Dans l'ordre** : alginate ou antiacide ; si cela ne suffit pas, **oméprazole**, possible pendant la grossesse [[2]](#source-rcp-omeprazole).
+- **Fer et antiacide** : à distance de 2 heures.
+- **Attention** : une douleur **en barre sous les côtes**, surtout avec mal de tête ou tension haute, **n'est pas un reflux** : prééclampsie possible. Urgence.
+- **Pylera** : contre-indiqué. *H. pylori* se traite après.
+
+<Explorer
+  title="« Ça brûle »"
+  task="Que cherchez-vous ?"
+  items={[
+    { label: "Derrière le sternum, allongée, après le repas", text: "Reflux. Mesures de vie, alginate." },
+    { label: "En barre sous les côtes, 32 semaines", text: "Tension, protéines dans l'urine, bilan : tout de suite." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie">
+
+- **Émail usé côté palais** : penser au reflux ou aux vomissements. Médecin.
+- **Après une remontée acide** : rincer à l'eau, **attendre** avant de brosser.
+- **Avant un AINS** : 65 ans, ulcère passé, anticoagulant, antiagrégant, corticoïde ? Mieux vaut le paracétamol. Voir [les AINS](../ains/).
+- **Sans facteur de risque** : pas d'IPP avec trois jours d'AINS [[1]](#source-ipp-has-2022).
+- **Fauteuil** : à demi assis si reflux.
+
+<Explorer
+  title="Avant l'ordonnance d'AINS"
+  task="IPP ou non ?"
+  items={[
+    { label: "25 ans, dent de sagesse, 3 jours", text: "Pas d'IPP. Dose la plus faible, durée la plus courte." },
+    { label: "72 ans, sous anticoagulant", text: "Pas d'AINS. Paracétamol." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie, ergothérapie, orthophonie, podologie">
+
+- **Kinésithérapeute** : reflux : pas de position tête en bas après un repas. **IPP depuis des années** et chute : penser à l'os.
+- **Crampes et fourmillements** : ce n'est pas toujours le dos. IPP long, diurétique : le patient en parle à son médecin le jour même.
+- **Orthophoniste** : voix enrouée, toux : le reflux n'est qu'une cause possible, à prouver. Gêne à **avaler** : médecin.
+- **Ergothérapeute** : tête de lit relevée, repas assis.
+- **Pédicure-podologue** : ibuprofène en vente libre : demander l'âge, l'estomac, les autres médicaments.
+- **Selles noires ou sang vomi** : le 15. Et **le patient n'arrête rien seul**.
+
+<Explorer
+  title="Ce que vous entendez"
+  task="Banal, ou pas ?"
+  items={[
+    { label: "« Ça brûle quand je me penche »", text: "Reflux probable. On adapte la position, il en parle au médecin." },
+    { label: "« Les aliments se coincent »", text: "Signe d'alarme. Médecin cette semaine, sans attendre." },
+    { label: "« Mes selles sont noires comme du goudron »", text: "Saignement possible. Le 15." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- **IPP** : bloque la pompe, la dernière étape. Le plus fort.
+- **Reflux** : **4 semaines**, puis on arrête.
+- **Avec un AINS** : seulement si **facteur de risque**. L'IPP s'arrête **en même temps que l'AINS**.
+- **Rebond** à l'arrêt : prévenir, ne pas re-prescrire.
+- **Long cours** : magnésium, B12, os, rein.
+- **Oméprazole et clopidogrel** : déconseillé.
+- **Signes d'alarme** : endoscopie, pas IPP à l'aveugle.
+- ***H. pylori*** : on cherche la résistance ; **14 jours** (clarithromycine) ou **10 jours** (bismuth) ; on **vérifie** au test respiratoire.
+
+**Et André ?** Personne n'avait écrit de date de fin. Son magnésium remonte avec des perfusions, puis tient, sans IPP. Trois jours de brûlures : on l'avait prévenu, il a pris un alginate. La pharmacienne a barré la ligne. L'ordonnance suivante en compte sept, et chacune a sa raison.

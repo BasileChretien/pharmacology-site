@@ -1,0 +1,158 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-ag-andre
+    type: qru
+    tracks: [all]
+    stem: "IPP depuis 4 ans, commencé avec une semaine d'AINS. Aucun symptôme, aucun ulcère. Que proposer ?"
+    options:
+      - { text: "Le garder par sécurité" }
+      - { text: "Doubler la dose" }
+      - { text: "L'arrêter, en prévenant d'un rebond possible", correct: true }
+      - { text: "Le remplacer par un autre IPP" }
+    explanation: "Il devait s'arrêter avec l'AINS. Un traitement long est rarement justifié."
+    sources: [ipp-has-2022]
+
+  - id: q-ag-ains
+    type: qrm
+    tracks: [all]
+    stem: "Un AINS est prescrit. Chez qui ajouter un IPP ?"
+    options:
+      - { text: "Femme de 70 ans", correct: true }
+      - { text: "Homme de 30 ans sans antécédent" }
+      - { text: "Homme de 50 ans qui a eu un ulcère", correct: true }
+      - { text: "Femme de 45 ans sous corticoïde", correct: true }
+    explanation: "Sans facteur de risque, l'IPP est inutile. Et les associations à risque sont d'abord à éviter."
+    sources: [ipp-has-2022]
+
+  - id: q-ag-cible
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Pourquoi l'IPP est-il plus puissant que l'anti-H2 ?"
+    options:
+      - { text: "Il bloque la dernière étape, commune à tous les ordres", correct: true }
+      - { text: "Il détruit la cellule pariétale" }
+      - { text: "Il neutralise l'acide déjà sorti" }
+      - { text: "Il bloque le récepteur de l'histamine plus longtemps" }
+    explanation: "L'anti-H2 ne bloque qu'une des voies qui commandent la pompe."
+    sources: [rcp-omeprazole, rcp-famotidine]
+
+  - id: q-ag-clopi
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Oméprazole et clopidogrel : quel est le risque ?"
+    options:
+      - { text: "Un saignement plus fort par surdosage en clopidogrel" }
+      - { text: "Un surdosage en oméprazole" }
+      - { text: "Une allergie croisée" }
+      - { text: "Un clopidogrel moins actif", correct: true }
+    explanation: "Le CYP2C19 transforme le clopidogrel en forme active. L'oméprazole freine cette enzyme."
+    sources: [rcp-omeprazole]
+
+  - id: q-ag-alarme
+    type: qru
+    tracks: [all]
+    stem: "Homme de 62 ans : brûlures d'estomac et 7 kg perdus en trois mois. Que faire ?"
+    options:
+      - { text: "IPP 4 semaines, puis revoir" }
+      - { text: "Médecin et endoscopie, avant tout IPP", correct: true }
+      - { text: "Alginate à la demande" }
+      - { text: "Test respiratoire seul" }
+    explanation: "Un IPP peut masquer un cancer et retarder le diagnostic."
+    sources: [rcp-omeprazole]
+
+  - id: q-ag-calc
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Traitement de H. pylori : amoxicilline 50 mg/kg par jour. Patient fictif de 80 kg. Dose totale par jour, en g ?"
+    answer: "4"
+    explanation: "50 × 80 = 4 000 mg, soit 4 g, à répartir en 3 ou 4 prises, sans dépasser 2 g par prise."
+    sources: [pylori-gefh-2026]
+
+  - id: q-ag-pyl
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Pylera : 3 gélules, 4 fois par jour, pendant 10 jours. Combien de gélules en tout ?"
+    answer: "120"
+    explanation: "3 × 4 × 10 = 120, plus l'oméprazole matin et soir."
+    sources: [rcp-pylera, pylori-gefh-2026]
+
+  - id: q-ag-test
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Test respiratoire négatif, fait deux semaines après les antibiotiques, sous IPP. Que conclure ?"
+    options:
+      - { text: "Guérison certaine" }
+      - { text: "Échec certain" }
+      - { text: "Allergie à l'urée" }
+      - { text: "Rien : le test est à refaire dans les bonnes conditions", correct: true }
+    explanation: "Il faut 4 semaines sans antibiotique et 2 semaines sans IPP."
+    sources: [pylori-gefh-2026]
+
+  - id: q-ag-mg
+    type: qru
+    tracks: [all]
+    stem: "Oméprazole depuis 18 mois : crampes, fourmillements, vertiges. Quel dosage demander ?"
+    options:
+      - { text: "Vitamine C" }
+      - { text: "Fer" }
+      - { text: "Magnésium", correct: true }
+      - { text: "Acide urique" }
+    explanation: "L'hypomagnésémie apparaît après trois mois, le plus souvent après un an."
+    sources: [rcp-omeprazole]
+
+  - id: q-ag-ordre
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Enceinte de 7 mois, brûlures après le repas, sans autre signe. Que proposer d'abord ?"
+    options:
+      - { text: "Petits repas, dos relevé, alginate", correct: true }
+      - { text: "Pylera" }
+      - { text: "AINS" }
+      - { text: "Arrêt de l'alimentation solide" }
+    explanation: "L'oméprazole est possible si cela ne suffit pas. Douleur en barre sous les côtes : penser à la prééclampsie."
+    sources: [rcp-omeprazole, rcp-gaviscon]
+
+  - id: q-ag-pont
+    type: qru
+    tracks: [odontologie, reeducation, infirmier]
+    stem: "Ibuprofène 3 jours après une extraction, 24 ans, aucun antécédent. Faut-il un IPP ?"
+    options:
+      - { text: "Oui, toujours avec un AINS" }
+      - { text: "Non : aucun facteur de risque", correct: true }
+      - { text: "Oui, un mois" }
+      - { text: "Oui, mais seulement le soir" }
+    explanation: "L'IPP préventif se réserve aux patients à risque : 65 ans et plus, ulcère passé, antiagrégant, anticoagulant ou corticoïde associé."
+    sources: [ipp-has-2022]
+
+  - id: q-ag-qroc
+    type: qroc
+    tracks: [all]
+    stem: "La cible de l'oméprazole est la pompe à … Complétez."
+    answer: "protons"
+    explanation: "C'est la H⁺/K⁺-ATPase de la cellule pariétale."
+    sources: [rcp-omeprazole]
+
+  - id: q-ag-penic
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "H. pylori sensible à la clarithromycine, chez un patient dont l'allergie à la pénicilline est prouvée. Quel traitement ?"
+    options:
+      - { text: "IPP, amoxicilline et clarithromycine, 14 jours" }
+      - { text: "IPP seul, 4 semaines" }
+      - { text: "Quadrithérapie au bismuth, 10 jours", correct: true }
+      - { text: "Amoxicilline à demi-dose" }
+    explanation: "L'amoxicilline est une pénicilline. La quadrithérapie au bismuth n'en contient pas."
+    sources: [pylori-gefh-2026, rcp-pylera]
+
+  - id: q-ag-aspi
+    type: qru
+    tracks: [all]
+    stem: "72 ans, aspirine faible dose pour un stent. Un AINS et un IPP ont été ajoutés pour une semaine. La semaine est finie. Que fait-on ?"
+    options:
+      - { text: "On arrête l'AINS, l'IPP et l'aspirine" }
+      - { text: "On arrête l'AINS et l'IPP, l'aspirine continue", correct: true }
+      - { text: "On arrête l'AINS et l'aspirine, l'IPP continue" }
+      - { text: "On garde les trois" }
+    explanation: "L'IPP était là pour l'AINS : il s'arrête avec lui, en l'absence d'ulcère ou de saignement passé. L'aspirine protège le stent."
+    sources: [ipp-has-2022]
