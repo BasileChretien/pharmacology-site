@@ -1,0 +1,201 @@
+---
+// Pictograms of the heart and vessel lessons, drawn inside the <svg> of Scene.astro. They hold
+// no text. A round dot is sodium, a square potassium, a string of beads a peptide; a ring is an
+// artery cut across, and a drop is urine or sweat.
+// Every shape is a path built here, so the markup below holds one element.
+export const HEART_SCENES = [
+  'nephron-loop',
+  'nephron-distal',
+  'nephron-collecting',
+  'ras-enzyme',
+  'ras-receptor',
+  'ras-cough',
+  'filter-outflow',
+  'filter-three',
+  'ankle-swell',
+  'hypo-mask',
+  'cuff-arm',
+  'stand-drop',
+  'pressure-pipe',
+] as const;
+export type HeartSceneName = (typeof HEART_SCENES)[number];
+
+import { arrow, box, drops, ellipse, glomerulus, pill, r, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const dots = (list: [number, number][], radius = 3.6): Shape[] => list.map(([x, y]) => shape('ion', disc(x, y, radius)));
+const squares = (list: [number, number][]): Shape[] => list.map(([x, y]) => shape('substrate', box(x - 4, y - 4, 8, 8, 1)));
+const stop = (d: string): Shape => shape('pain-stop', d);
+
+// ---------------------------------------------------------------- One tubule of the kidney
+// From the filter (top left), down and up the loop, along the distal part, down the collecting duct.
+const TUBULE = 'M46 32H78Q92 32 92 46V116Q92 132 107 132Q122 132 122 116V46Q122 28 138 28H180Q196 28 196 44V172';
+/** The tubule, with the segment where the drug acts drawn in the colour of a target. */
+const nephron = (segment: string): Shape[] => [
+  shape('hrt-tubule-edge', TUBULE),
+  shape('hrt-tubule', TUBULE),
+  shape('hrt-segment', segment),
+  shape('hrt-tubule', segment),
+  shape('hrt-filter', disc(30, 32, 19)),
+  shape('pain-tuft', 'M18 32q-2 -12 7 -12q5 0 5 5q0 -6 6 -5q8 1 6 12q2 11 -6 11q-6 0 -6 -5q0 6 -6 5q-8 -1 -6 -11z'),
+];
+const UPSTREAM: [number, number][] = [[58, 32], [74, 32], [92, 54], [92, 76], [92, 98], [107, 132]];
+
+// ---------------------------------------------------------------- Peptides, enzyme, artery
+/** A peptide: `count` beads in a row. */
+const chain = (x: number, y: number, count: number): Shape[] => [
+  shape('hrt-thread', `M${x} ${y}h${(count - 1) * 7}`),
+  shape('protein', Array.from({ length: count }, (_, i) => disc(x + i * 7, y, 4)).join('')),
+];
+/** An enzyme with its pocket on top; the pocket is 24 wide, centred on x. */
+const enzyme = (x: number, y: number): Shape =>
+  shape('target', `M${x - 32} ${y}q0 -7 7 -7h11v12q0 6 6 6h16q6 0 6 -6v-12h11q7 0 7 7v22q0 18 -32 18t-32 -18z`);
+/** An artery cut across: its muscle, then the hollow where blood runs. */
+const artery = (x: number, y: number, hollow: number): Shape[] => [
+  shape('hrt-muscle', disc(x, y, 34)),
+  shape('hrt-hollow', disc(x, y, hollow)),
+  ...(hollow > 14 ? [[-9, -6], [7, -9], [9, 6], [-5, 9]] : [[0, 0]]).flatMap(([dx, dy]) => redCell(x + dx!, y + dy!)),
+];
+const WINDPIPE: Shape[] = [shape('hrt-airway', 'M196 -4V60Q196 84 176 104M196 60Q196 84 216 104'), shape('hrt-airway-in', 'M196 -4V60Q196 84 176 104M196 60Q196 84 216 104')];
+
+// ---------------------------------------------------------------- The leg and the ankle
+const LEG = 'M84 -4C84 40 90 66 88 96Q86 112 90 124Q94 134 110 134H196Q208 134 206 122Q202 110 178 106Q152 102 144 88C140 66 146 40 146 -4Z';
+const SWOLLEN = 'M84 -4C82 40 78 64 68 92Q62 112 74 126Q84 136 110 136H200Q214 136 212 120Q206 100 182 96Q168 92 160 80C148 58 146 40 146 -4Z';
+
+// ---------------------------------------------------------------- A person seen from the front
+const BUST: Shape[] = [
+  shape('crs-person', disc(92, 32, 21)),
+  shape('crs-person', 'M44 152V92Q44 64 72 62H112Q140 64 140 92V152Z'),
+];
+const heart = (x: number, y: number): Shape =>
+  shape('pain-flame', `M${x} ${y + 20}q-20 -14 -20 -27q0 -10 10 -10q7 0 10 7q3 -7 10 -7q10 0 10 10q0 13 -20 27z`);
+const SWEAT = drops([[66, 24], [62, 42], [120, 26], [122, 44]]);
+/** The sugar gauge, low: a tube almost empty. */
+const LOW_SUGAR: Shape[] = [shape('hrt-tube', box(188, 20, 22, 112, 11)), shape('substrate', box(191, 110, 16, 19, 8)), arrow(224, 60, 224, 112)];
+
+// ---------------------------------------------------------------- Posture, table and gauge
+const gauge = (level: number): Shape[] => [
+  shape('hrt-tube', box(204, 14, 20, 120, 10)),
+  shape('hrt-level', box(207, 131 - level, 14, level, 7)),
+];
+const FLOOR = shape('crs-axis', 'M8 140H188');
+const CHAIR = shape('hrt-chair', 'M52 40V138M52 92H96V138');
+const SEATED: Shape[] = [
+  CHAIR,
+  shape('crs-person', disc(76, 24, 13)),
+  shape('inf-body', 'M74 44V86H108V134'),
+];
+const TABLE = shape('hrt-chair', 'M124 74H188M178 74V138');
+
+const PICTURES: Record<HeartSceneName, Picture> = {
+  'nephron-loop': {
+    base: [...nephron('M122 108V52'), ...dots(UPSTREAM)],
+    off: [...dots([[122, 104], [146, 80], [158, 66], [158, 94], [172, 80], [196, 118]]), arrow(130, 80, 140, 80)],
+    on: [...dots([[122, 104], [122, 56], [134, 31], [150, 28], [166, 28], [182, 28], [196, 46], [196, 64], [196, 82], [196, 100], [196, 118], [196, 136]]), ...pill(128, 73)],
+  },
+  'nephron-distal': {
+    base: [...nephron('M138 28H178'), ...dots([...UPSTREAM, [122, 104], [122, 80], [122, 56]])],
+    off: [...dots([[142, 28], [158, 58], [144, 70], [172, 70], [158, 82], [196, 118]]), arrow(158, 36, 158, 50)],
+    on: [...dots([[142, 28], [158, 28], [174, 28], [196, 52], [196, 74], [196, 96], [196, 118]]), ...pill(145, 36)],
+  },
+  'nephron-collecting': {
+    base: [...nephron('M196 60V112'), ...dots([...UPSTREAM, [122, 90], [122, 60], [150, 28], [174, 28]])],
+    off: [arrow(188, 74, 172, 74), ...dots([[164, 74], [152, 64], [152, 84]]), arrow(224, 98, 206, 98), ...squares([[232, 98], [196, 116], [196, 132]]), ...dots([[196, 52]])],
+    on: [...pill(202, 68), ...squares([[226, 92], [218, 106], [232, 110], [220, 122]]), ...dots([[196, 52], [196, 72], [196, 92], [196, 112], [196, 132]])],
+  },
+  'ras-enzyme': {
+    base: [...chain(10, 34, 10), arrow(50, 48, 62, 62), enzyme(84, 84)],
+    off: [...chain(118, 58, 8), arrow(180, 66, 190, 76), ...artery(194, 112, 8)],
+    on: [...pill(71, 78), stop('M118 76V104'), ...artery(194, 112, 22)],
+  },
+  'ras-receptor': {
+    base: [shape('hrt-muscle', box(-6, 92, 132, 64, 6)), shape('target', 'M36 62h12v14q0 7 7 7h10q7 0 7 -7v-14h12v18q0 16 -16 16v16h-16v-16q-16 0 -16 -16z')],
+    off: [...chain(35, 50, 8), shape('hrt-signal', 'M60 120v14m-6 -6l6 7l6 -7'), arrow(132, 84, 150, 84), ...artery(194, 84, 8)],
+    on: [...pill(47, 64), ...chain(66, 26, 8), arrow(132, 84, 150, 84), ...artery(194, 84, 22)],
+  },
+  'ras-cough': {
+    base: [enzyme(62, 84), ...WINDPIPE],
+    off: [...chain(38, 56, 9), arrow(62, 68, 62, 82), ...dots([[40, 142], [56, 145], [72, 142], [86, 145]], 2.6)],
+    on: [
+      ...pill(49, 78),
+      ...chain(18, 22, 9), ...chain(92, 44, 9), ...chain(24, 56, 9), ...chain(108, 74, 9), ...chain(100, 14, 9),
+      shape('pain-message', 'M176 24l-12 -5M214 24l12 -5M176 44h-12M214 44h12'),
+    ],
+  },
+  'filter-outflow': {
+    base: [],
+    off: [...glomerulus('narrow', 'thin'), ...drops([[106, 104], [120, 116], [134, 104], [120, 136]].map(([x, y]) => [x!, y!]))],
+    on: [...glomerulus('narrow', 'wide'), ...drops([[120, 126]])],
+  },
+  'filter-three': {
+    base: [],
+    off: [...glomerulus('wide', 'thin'), ...drops([[108, 108], [132, 108], [120, 122], [120, 142]])],
+    on: [...glomerulus('thin', 'wide'), ...drops([[120, 128]])],
+  },
+  'ankle-swell': {
+    base: [],
+    off: [shape('pain-skin', LEG), shape('hrt-vein', 'M112 -4Q118 50 112 92')],
+    on: [
+      shape('pain-skin', SWOLLEN),
+      shape('hrt-vein hrt-open', 'M112 -4Q118 50 112 92'),
+      ...drops([[90, 104], [104, 116], [122, 112], [140, 116], [88, 124], [158, 112], [136, 100]]),
+      shape('crs-dash', 'M88 72Q116 84 148 70'),
+    ],
+  },
+  'hypo-mask': {
+    base: [...BUST, ...SWEAT, ...LOW_SUGAR],
+    off: [heart(92, 98), shape('pain-message', 'M60 84q-6 12 0 24M124 84q6 12 0 24M34 104l-8 6l8 6l-8 6M150 104l8 6l-8 6l8 6')],
+    on: [heart(92, 98), ...pill(79, 126)],
+  },
+  'cuff-arm': {
+    base: [FLOOR, ...SEATED, TABLE, shape('hrt-monitor', box(152, 44, 34, 28, 4)), shape('crs-tick', 'M160 54h18M160 63h12')],
+    off: [shape('inf-body', 'M76 50L92 78L102 104'), shape('hrt-cuff', 'M80 53L89 70')],
+    on: [shape('inf-body', 'M76 50L104 68H142'), shape('hrt-cuff', 'M83 54L98 64'), shape('hem-at', 'M196 60l8 9l16 -20l6 5l-21 27l-14 -15z')],
+  },
+  'stand-drop': {
+    base: [FLOOR],
+    off: [...SEATED, shape('inf-body', 'M76 50L96 80'), ...gauge(92)],
+    on: [
+      CHAIR,
+      shape('crs-person', disc(128, 18, 13)),
+      shape('inf-body', 'M126 38V86M126 86L114 136M126 86L138 136M126 48L108 70M126 48L146 68'),
+      ...gauge(46),
+      arrow(192, 44, 192, 84),
+      shape('pain-message', 'M104 4q-8 6 -4 14M152 4q8 6 4 14'),
+    ],
+  },
+  'pressure-pipe': {
+    base: [shape('hrt-dial', disc(120, 38, 32)), shape('crs-tick', 'M96 52l4 -3M92 34h5M104 14l3 4M136 14l-3 4M148 34h-5M144 52l-4 -3')],
+    off: [...pipe(26), shape('hrt-needle', 'M120 40L104 24')],
+    on: [...pipe(10), shape('hrt-needle', 'M120 40L140 48')],
+  },
+};
+
+/** An artery seen from the side, `half` being half the width left to the blood. */
+function pipe(half: number): Shape[] {
+  const y = 112;
+  const cells: [number, number][] = half > 14 ? [[26, 100], [60, 120], [98, 104], [136, 122], [174, 102], [212, 118]] : [[26, 112], [98, 110], [170, 114]];
+  return [
+    shape('hrt-muscle', `M-4 ${y - 34}H244V${y + 34}H-4z`),
+    shape('hrt-hollow', `M-4 ${y - half}H244V${r(y + half)}H-4z`),
+    ...cells.flatMap(([x, cy]) => redCell(x, cy)),
+  ];
+}
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}
