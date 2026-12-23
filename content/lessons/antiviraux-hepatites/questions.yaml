@@ -1,0 +1,154 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-hv-but
+    type: qru
+    tracks: [all]
+    stem: "Virus B indétectable depuis 2 ans sous entécavir. Que dire ?"
+    options:
+      - { text: "« Vous êtes guéri, on arrête »" }
+      - { text: "« On espace : un jour sur deux »" }
+      - { text: "« Le virus est bloqué, pas parti : on continue »", correct: true }
+      - { text: "« Le vaccin va finir le travail »" }
+    explanation: "L'arrêt se décide avec le spécialiste, puis se surveille au moins 6 mois."
+    sources: [ema-entecavir]
+
+  - id: q-hv-amio
+    type: qru
+    tracks: [all]
+    stem: "Deuxième jour de sofosbuvir, amiodarone au long cours, malaise, pouls à 38. Que faire ?"
+    options:
+      - { text: "Appeler le 15", correct: true }
+      - { text: "Prendre rendez-vous avec le cardiologue cette semaine" }
+      - { text: "Avancer la prochaine prise" }
+      - { text: "Continuer : c'est la fatigue habituelle du traitement" }
+    explanation: "Bradycardie sévère décrite avec cette association."
+    sources: [ema-sofosbuvir-velpatasvir]
+
+  - id: q-hv-nom
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Quelles paires nom–cible sont justes ?"
+    options:
+      - { text: "Sofosbuvir : polymérase NS5B", correct: true }
+      - { text: "Pibrentasvir : NS5A", correct: true }
+      - { text: "Velpatasvir : neuraminidase" }
+      - { text: "Glécaprévir : protéase NS3/4A", correct: true }
+    explanation: "Le velpatasvir vise NS5A, comme le pibrentasvir. La neuraminidase appartient au virus de la grippe."
+    sources: [ema-sofosbuvir-velpatasvir, ema-glecaprevir-pibrentasvir]
+
+  - id: q-hv-b
+    type: qru
+    tracks: [all]
+    stem: "Avant Maviret, on dépiste l'hépatite B chez tous. Pourquoi ?"
+    options:
+      - { text: "Maviret soigne aussi le virus B" }
+      - { text: "Les deux virus ont la même enzyme" }
+      - { text: "Le virus B peut se réveiller quand le virus C disparaît", correct: true }
+      - { text: "La loi impose un vaccin avant" }
+    explanation: "Des cas mortels ont été décrits."
+    sources: [ema-glecaprevir-pibrentasvir]
+
+  - id: q-hv-ordo
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Maviret est prescrit. Quels médicaments du patient sont contre-indiqués avec lui ?"
+    options:
+      - { text: "L'atorvastatine", correct: true }
+      - { text: "Le paracétamol" }
+      - { text: "Le dabigatran", correct: true }
+      - { text: "La carbamazépine", correct: true }
+    explanation: "L'atorvastatine et le dabigatran s'accumulent. La carbamazépine, inducteur, fait chuter le taux de l'antiviral."
+    sources: [ema-glecaprevir-pibrentasvir]
+
+  - id: q-hv-maviret
+    type: qru
+    tracks: [infirmier, medecine, pharmacie, reeducation]
+    stem: "Comment prendre Maviret ?"
+    options:
+      - { text: "Un comprimé matin, midi et soir" }
+      - { text: "Trois comprimés à jeun" }
+      - { text: "Trois comprimés au coucher, 4 heures après le repas" }
+      - { text: "Trois comprimés ensemble, avec un repas, une fois par jour", correct: true }
+    explanation: "Les trois comprimés forment une seule dose. On les prend avec de la nourriture."
+    sources: [ema-glecaprevir-pibrentasvir]
+
+  - id: q-hv-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Maviret : 3 comprimés par jour pendant 8 semaines. Combien de comprimés en tout ?"
+    answer: "168"
+    explanation: "3 × 7 × 8 = 168."
+    sources: [ema-glecaprevir-pibrentasvir]
+
+  - id: q-hv-oubli
+    type: qru
+    tracks: [all]
+    stem: "Il n'a plus d'entécavir depuis dix jours et se sent bien. Le bon conseil ?"
+    options:
+      - { text: "Attendre le prochain rendez-vous dans 3 mois" }
+      - { text: "Appeler le spécialiste le jour même", correct: true }
+      - { text: "Reprendre le double pendant dix jours" }
+      - { text: "Se faire vacciner" }
+    explanation: "L'arrêt peut déclencher une flambée d'hépatite. La prise de sang la montre."
+    sources: [ema-entecavir]
+
+  - id: q-hv-bebe
+    type: qrm
+    tracks: [maieutique, medecine, infirmier, pharmacie]
+    stem: "Un bébé naît d'une mère dont l'antigène HBs est positif. Que lui donne-t-on ?"
+    options:
+      - { text: "Des immunoglobulines anti-HBs", correct: true }
+      - { text: "De l'entécavir" }
+      - { text: "Le vaccin contre l'hépatite B", correct: true }
+      - { text: "Du sofosbuvir" }
+    explanation: "Une protection immédiate et une protection durable."
+    sources: [rcp-ig-hbs, rcp-engerix]
+
+  - id: q-hv-dent
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Sous sofosbuvir et velpatasvir, névralgie du visage. Quel médicament ne faut-il pas ajouter ?"
+    options:
+      - { text: "Le paracétamol" }
+      - { text: "La lidocaïne locale" }
+      - { text: "La carbamazépine", correct: true }
+      - { text: "Un anesthésique local avec adrénaline" }
+    explanation: "Inducteur puissant : l'antiviral perdrait son effet."
+    sources: [ema-sofosbuvir-velpatasvir]
+
+  - id: q-hv-retard
+    type: qru
+    tracks: [all]
+    stem: "Elle prend son comprimé d'Epclusa chaque jour à 8 heures. Hier, elle l'a oublié. Il est 6 heures du matin, le lendemain. Que faire ?"
+    options:
+      - { text: "Le prendre maintenant, puis un autre à 8 heures" }
+      - { text: "Prendre deux comprimés à 8 heures" }
+      - { text: "Sauter la dose d'hier et prendre celle de 8 heures", correct: true }
+      - { text: "Recommencer les 12 semaines depuis le début" }
+    explanation: "Le retard est de 22 heures, au-delà des 18 heures. On ne double jamais."
+    sources: [ema-sofosbuvir-velpatasvir]
+
+  - id: q-hv-vih
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Avant de prescrire l'entécavir pour une hépatite B, pourquoi chercher le VIH ?"
+    options:
+      - { text: "L'entécavir est contre-indiqué chez toute personne qui vit avec le VIH" }
+      - { text: "Donné sans traitement du VIH, il peut rendre ce virus résistant", correct: true }
+      - { text: "L'entécavir guérit le VIH, et la dose change" }
+      - { text: "Le VIH empêche l'absorption de l'entécavir" }
+    explanation: "Sans traitement antirétroviral en même temps, l'entécavir n'est pas recommandé."
+    sources: [ema-entecavir]
+
+  - id: q-hv-grossesse
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Hépatite B traitée par entécavir. Cette patiente fictive veut un enfant. Quelle est la bonne démarche ?"
+    options:
+      - { text: "Arrêter l'entécavir dès l'arrêt de la contraception" }
+      - { text: "Continuer l'entécavir pendant toute la grossesse" }
+      - { text: "Attendre le test de grossesse positif pour en parler" }
+      - { text: "Voir le spécialiste avant : le ténofovir disoproxil, lui, est possible pendant la grossesse", correct: true }
+    explanation: "L'entécavir n'est pas pris pendant la grossesse, sauf nécessité absolue. L'arrêter seule expose à une flambée."
+    sources: [rcp-tenofovir, ema-entecavir]

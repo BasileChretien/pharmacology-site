@@ -1,0 +1,182 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-fg-paul
+    type: qru
+    tracks: [all]
+    stem: "Muguet chez un homme fictif sous warfarine. Quel traitement faut-il éviter ?"
+    options:
+      - { text: "L'amphotéricine B en bains de bouche" }
+      - { text: "Le gel buccal de miconazole", correct: true }
+      - { text: "Le retrait du dentier la nuit, sans médicament en attendant l'avis" }
+      - { text: "L'arrêt des plats acides en attendant l'avis" }
+    explanation: "Le gel est avalé peu à peu. Le miconazole fait s'accumuler la warfarine : des saignements mortels sont décrits."
+    sources: [rcp-miconazole-buccal]
+
+  - id: q-fg-cibles
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Quelles paires médicament–cible sont justes ?"
+    options:
+      - { text: "Caspofungine : bêta-1,3-glucane", correct: true }
+      - { text: "Terbinafine : squalène époxydase", correct: true }
+      - { text: "Fluconazole : paroi" }
+      - { text: "Amphotéricine B : ergostérol", correct: true }
+    explanation: "Le fluconazole bloque la fabrication de l'ergostérol."
+    sources: [rcp-caspofungine, rcp-terbinafine, rcp-amphotericine-b]
+
+  - id: q-fg-ongle
+    type: qru
+    tracks: [all]
+    stem: "Un seul ongle du pied, bord atteint, mycose confirmée au laboratoire. Premier choix ?"
+    options:
+      - { text: "Terbinafine par la bouche, 3 mois" }
+      - { text: "Crème d'éconazole, 2 semaines" }
+      - { text: "Fluconazole par la bouche, une dose" }
+      - { text: "Vernis d'amorolfine chaque semaine, ongle limé", correct: true }
+    explanation: "Un ou deux ongles, base saine : le vernis suffit, 9 à 12 mois pour un pied. La terbinafine par la bouche se garde pour les atteintes plus larges."
+    sources: [rcp-amorolfine]
+
+  - id: q-fg-terbi
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, reeducation]
+    stem: "Avant ou pendant la terbinafine par la bouche, que dites-vous ?"
+    options:
+      - { text: "« Une prise de sang du foie avant »", correct: true }
+      - { text: "« Vous pouvez perdre le goût »", correct: true }
+      - { text: "« On continue jusqu'à ce que l'ongle soit parfait »" }
+      - { text: "« Yeux jaunes : on arrête et on appelle »", correct: true }
+    explanation: "L'ongle sain finit de pousser après l'arrêt."
+    sources: [rcp-terbinafine]
+
+  - id: q-fg-enceinte
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Enceinte de 20 semaines, mycose vaginale. Que choisir ?"
+    options:
+      - { text: "Un traitement local", correct: true }
+      - { text: "Fluconazole 150 mg chaque semaine" }
+      - { text: "Itraconazole" }
+      - { text: "Voriconazole" }
+    explanation: "Par la bouche, le fluconazole expose à plus de fausses couches ; l'itraconazole est contre-indiqué."
+    sources: [rcp-fluconazole, rcp-fenticonazole]
+
+  - id: q-fg-coeur
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quel antifongique est contre-indiqué en insuffisance cardiaque, sauf infection qui met la vie en jeu ?"
+    options:
+      - { text: "Terbinafine" }
+      - { text: "Éconazole" }
+      - { text: "Itraconazole", correct: true }
+      - { text: "Caspofungine" }
+    explanation: "L'itraconazole diminue la force du cœur (effet inotrope négatif) et peut aggraver l'insuffisance cardiaque."
+    sources: [rcp-itraconazole]
+
+  - id: q-fg-calcul
+    type: calcul
+    tracks: [infirmier, pharmacie, medecine]
+    stem: "Amphotéricine B liposomale, 3 mg/kg par jour. Adulte fictif de 70 kg. Une fois reconstitué, le flacon contient 4 mg/mL. Quel volume prélever, en mL ?"
+    answer: "52,5"
+    explanation: "3 × 70 = 210 mg. 210 ÷ 4 = 52,5 mL, à diluer ensuite dans du glucose à 5 %."
+    sources: [rcp-amphotericine-b]
+
+  - id: q-fg-calc2
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Fluconazole : 800 mg le premier jour, puis 400 mg par jour. La clairance de la créatinine est à 35 mL/min. Quelle dose d'entretien, à partir du deuxième jour, en mg par jour ?"
+    answer: "200"
+    explanation: "50 mL/min ou moins : la première dose reste entière, puis on donne la moitié de la dose habituelle."
+    sources: [rcp-fluconazole]
+
+  - id: q-fg-solut
+    type: qru
+    tracks: [infirmier, pharmacie, medecine]
+    stem: "Amphotéricine B liposomale : dans quoi la diluer ?"
+    options:
+      - { text: "Sérum salé à 0,9 %" }
+      - { text: "Glucose à 5 %", correct: true }
+      - { text: "Ringer lactate" }
+      - { text: "Glucose à 5 % avec du chlorure de sodium" }
+    explanation: "Le sérum salé la fait précipiter."
+    sources: [rcp-amphotericine-b]
+
+  - id: q-fg-bebe
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Bébé de 6 semaines, muguet. Pourquoi pas le gel de miconazole ?"
+    options:
+      - { text: "Il abîme le foie avant 4 mois" }
+      - { text: "Il ne tue pas *Candida* chez le nourrisson" }
+      - { text: "Il fait vomir avant l'âge de 4 mois" }
+      - { text: "Il peut boucher la gorge : risque d'étouffement", correct: true }
+    explanation: "Contre-indiqué avant 4 mois."
+    sources: [rcp-miconazole-buccal]
+
+  - id: q-fg-savon
+    type: qroc
+    tracks: [all]
+    stem: "Complétez : sur une candidose de la peau, on évite un savon à pH …"
+    answer: "acide"
+    explanation: "L'acidité favorise *Candida*."
+    sources: [rcp-econazole]
+
+  - id: q-fg-seche
+    type: qru
+    tracks: [all]
+    stem: "Mycose entre les orteils, crème depuis 5 jours, ça ne gratte plus. Que conseiller ?"
+    options:
+      - { text: "Arrêter, c'est guéri" }
+      - { text: "Passer à un antibiotique" }
+      - { text: "Continuer jusqu'à la fin prévue, et sécher entre les orteils", correct: true }
+      - { text: "Mettre un pansement fermé" }
+    explanation: "Les signes partent avant le champignon."
+    sources: [rcp-econazole]
+
+  - id: q-fg-interac
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "La terbinafine par la bouche rend moins efficaces :"
+    options:
+      - { text: "La codéine", correct: true }
+      - { text: "Le paracétamol" }
+      - { text: "Le tamoxifène", correct: true }
+      - { text: "Le tramadol", correct: true }
+    explanation: "Ces trois-là doivent être activés par le CYP2D6."
+    sources: [rcp-terbinafine]
+
+  - id: q-fg-itra-simva
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient fictif prend de la simvastatine. On lui prescrit de l'itraconazole. Quel est le risque, et par quel mécanisme ?"
+    options:
+      - { text: "L'itraconazole chute, car la simvastatine est un inducteur" }
+      - { text: "La simvastatine s'accumule et abîme les muscles, car l'itraconazole freine le CYP3A4", correct: true }
+      - { text: "La simvastatine perd son effet, car l'itraconazole active le CYP3A4" }
+      - { text: "Aucun : ces deux médicaments n'ont pas d'enzyme en commun" }
+    explanation: "L'association est contre-indiquée. On appelle le prescripteur avant de délivrer."
+    sources: [rcp-itraconazole]
+
+  - id: q-fg-krusei
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Candidémie traitée par caspofungine depuis 5 jours. Le patient va mieux. Le laboratoire répond : *Candida krusei*. Pourquoi ne pas passer au fluconazole ?"
+    options:
+      - { text: "Le fluconazole ne se donne pas par la bouche" }
+      - { text: "Le fluconazole ne va pas dans le sang" }
+      - { text: "Cette levure est résistante au fluconazole", correct: true }
+      - { text: "Il faut attendre 2 semaines avant tout relais" }
+    explanation: "*C. krusei* et *C. auris* résistent au fluconazole. Le nom de la levure décide du relais."
+    sources: [rcp-fluconazole, rcp-caspofungine]
+
+  - id: q-fg-potassium
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Cinquième jour d'amphotéricine B liposomale. La créatinine monte, le potassium est à 2,9 mmol/L. Que faire ?"
+    options:
+      - { text: "Attendre le bilan de la fin du traitement" }
+      - { text: "Passer la perfusion en 10 minutes" }
+      - { text: "Diluer la prochaine dose dans du sérum salé" }
+      - { text: "Appeler le médecin tout de suite : le potassium bas menace le rythme du cœur", correct: true }
+    explanation: "L'amphotéricine B abîme le rein, qui perd le potassium. On corrige, et l'on surveille l'électrocardiogramme."
+    sources: [rcp-amphotericine-b]

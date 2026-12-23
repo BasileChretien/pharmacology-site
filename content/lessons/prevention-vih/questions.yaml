@@ -1,0 +1,166 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-pv-attendre
+    type: qru
+    tracks: [all]
+    stem: "Piqûre à 23 h avec une aiguille creuse, patient au virus détectable. Quand commencer ?"
+    options:
+      - { text: "Lundi, après la prise de sang" }
+      - { text: "Dans 72 heures" }
+      - { text: "Dès que possible, sans attendre de résultat", correct: true }
+      - { text: "Seulement si un signe apparaît" }
+    explanation: "L'idéal est 4 heures. Après 48 heures, il est trop tard."
+    sources: [has-tpe-2024]
+
+  - id: q-pv-indic
+    type: qrm
+    tracks: [all]
+    stem: "Dans quels cas le TPE n'est-il pas indiqué ?"
+    options:
+      - { text: "Seringue trouvée dans un parc", correct: true }
+      - { text: "Patient source traité depuis 2 ans, virus sous 50 le mois dernier", correct: true }
+      - { text: "Crachat sur la joue", correct: true }
+      - { text: "Coupure avec un bistouri souillé, patient au virus détectable" }
+    explanation: "La coupure souillée avec un virus détectable est une indication."
+    sources: [has-tpe-2024]
+
+  - id: q-pv-vagin
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive commence la PrEP lundi avec deux comprimés. Protégée pour un rapport vaginal quand ?"
+    options:
+      - { text: "Lundi, 2 heures plus tard" }
+      - { text: "Mardi" }
+      - { text: "Le lundi suivant", correct: true }
+      - { text: "Dans trois mois" }
+    explanation: "Il faut 7 jours de prise."
+    sources: [has-prep-2024]
+
+  - id: q-pv-primo
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Il demande la PrEP. Rapport à risque il y a 3 semaines, fièvre et éruption depuis 2 jours. Que faire ?"
+    options:
+      - { text: "Deux comprimés tout de suite" }
+      - { text: "Pas de PrEP : chercher une primo-infection, avec une charge virale", correct: true }
+      - { text: "Un TPE de 30 jours" }
+      - { text: "Attendre la fin de la fièvre, puis PrEP" }
+    explanation: "Deux médicaments ne suffisent pas à traiter un VIH installé, et le virus peut devenir résistant."
+    sources: [has-prep-2024]
+
+  - id: q-pv-demande
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "PrEP à la demande : première prise vendredi à 20 h. Quand prendre les deux comprimés suivants ?"
+    options:
+      - { text: "Samedi et dimanche vers 20 h", correct: true }
+      - { text: "Vendredi à minuit et samedi à midi" }
+      - { text: "Lundi et mardi" }
+      - { text: "Un seul, le samedi" }
+    explanation: "Un à 24 heures, un à 48 heures de la première prise."
+    sources: [has-prep-2024]
+
+  - id: q-pv-rein
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Demande de PrEP, débit de filtration à 42 mL/min. Que proposer ?"
+    options:
+      - { text: "Ténofovir et emtricitabine un jour sur deux" }
+      - { text: "La moitié d'un comprimé" }
+      - { text: "Ténofovir et emtricitabine, à la demande" }
+      - { text: "Le cabotégravir en injection", correct: true }
+    explanation: "Le ténofovir est contre-indiqué en PrEP sous 50 mL/min, à toute dose."
+    sources: [has-prep-2024]
+
+  - id: q-pv-couple
+    type: qru
+    tracks: [all]
+    stem: "Elle est séronégative. Son seul partenaire est traité depuis 2 ans, sa charge virale est sous 50 copies/mL, contrôlée régulièrement. PrEP ?"
+    options:
+      - { text: "Oui, à vie" }
+      - { text: "Non, elle n'est pas indiquée", correct: true }
+      - { text: "Oui, à la demande" }
+      - { text: "TPE après chaque rapport" }
+    explanation: "Dans ce couple, sans autre partenaire, il n'y a pas d'indication."
+    sources: [has-prep-2024]
+
+  - id: q-pv-suivi
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Que contrôle-t-on pendant la PrEP orale ?"
+    options:
+      - { text: "Le VIH", correct: true }
+      - { text: "Le rein", correct: true }
+      - { text: "Chlamydia, gonocoque et syphilis", correct: true }
+      - { text: "Le taux de ténofovir dans le sang" }
+    explanation: "À 1 mois, puis tous les 3 à 6 mois. On ne dose pas le médicament."
+    sources: [has-prep-2024]
+
+  - id: q-pv-podo
+    type: qru
+    tracks: [reeducation, odontologie, infirmier]
+    stem: "Vous vous coupez avec une lame souillée du sang d'un patient. Dans l'ordre ?"
+    options:
+      - { text: "Finir le soin, laver, appeler demain" }
+      - { text: "Appeler, puis laver après le retour d'appel" }
+      - { text: "Laver à l'eau et au savon, désinfecter, appeler tout de suite", correct: true }
+      - { text: "Mettre un pansement et surveiller" }
+    explanation: "L'heure compte : le TPE se décide aux urgences ou avec le référent."
+    sources: [has-tpe-2024]
+
+  - id: q-pv-hbv
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Il a une hépatite B chronique et veut arrêter sa PrEP. Quel risque ?"
+    options:
+      - { text: "Un rebond de la créatinine" }
+      - { text: "Une résistance du VIH" }
+      - { text: "Une fracture dans le mois" }
+      - { text: "Une hépatite aiguë grave", correct: true }
+    explanation: "Le ténofovir et l'emtricitabine freinaient aussi le virus B. Avis spécialisé avant l'arrêt."
+    sources: [has-prep-2024]
+
+  - id: q-pv-weekend
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "PrEP à la demande, hépatite B exclue. Il prend 2 comprimés vendredi à 18 h. Rapports vendredi soir, samedi soir et dimanche soir. Jusqu'à quel jour prend-il un comprimé ?"
+    options:
+      - { text: "Dimanche" }
+      - { text: "Lundi" }
+      - { text: "Mardi", correct: true }
+      - { text: "Le dimanche suivant" }
+    explanation: "On prend un comprimé par jour jusqu'à 2 jours après le dernier rapport. Dimanche plus 2 jours : mardi."
+    sources: [has-prep-2024]
+
+  - id: q-pv-oublis
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "PrEP continue. Cette femme a pris 4 comprimés sur les 7 derniers jours. Rapport vaginal à risque ce matin. Que faire ?"
+    options:
+      - { text: "Rien : 4 comprimés suffisent pour elle" }
+      - { text: "Un TPE, le plus tôt possible dans les 48 heures", correct: true }
+      - { text: "Doubler la PrEP pendant 7 jours" }
+      - { text: "Un test dans 6 semaines, sans traitement" }
+    explanation: "Pour un rapport vaginal réceptif, il faut au moins 6 prises sur 7 jours. Quatre suffisent seulement pour un rapport anal."
+    sources: [has-tpe-2024]
+
+  - id: q-pv-carba
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "TPE prescrit : TDF, lamivudine et doravirine. Le patient prend de la carbamazépine. Que faites-vous ?"
+    options:
+      - { text: "Délivrer, et doubler la doravirine de vous-même" }
+      - { text: "Arrêter la carbamazépine pendant 30 jours" }
+      - { text: "Attendre lundi l'avis du spécialiste" }
+      - { text: "Appeler tout de suite pour un autre schéma", correct: true }
+    explanation: "La carbamazépine fait détruire la doravirine : l'association est contre-indiquée. L'horloge du TPE continue de tourner."
+    sources: [ema-doravirine, has-tpe-2024]
+
+  - id: q-pv-heure
+    type: calcul
+    tracks: [all]
+    stem: "Une exposition a eu lieu mardi à 21 h. La personne arrive aux urgences mercredi à 15 h. Combien d'heures reste-t-il avant la limite du TPE ?"
+    answer: "30"
+    explanation: "De mardi 21 h à mercredi 15 h : 18 heures. 48 − 18 = 30 heures. Mais on n'attend pas : l'idéal était 4 heures."
+    sources: [has-tpe-2024]

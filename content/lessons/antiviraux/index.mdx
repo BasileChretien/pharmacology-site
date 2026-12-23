@@ -1,0 +1,505 @@
+---
+title: "Les antiviraux : herpès, zona, grippe, Covid-19, CMV"
+summary: "Un antiviral ne tue pas le virus : il l'empêche de se copier. Il faut donc arriver tôt, et regarder le rein."
+level: cycle-2
+tracks: [all]
+curriculum: [med-r2c:177, pha-internat:32, mai-socle-infectieux, mai-rx-femmes, mai-rx-nouveau-nes]
+review:
+  status: drafted
+sources:
+  - id: rcp-valaciclovir
+    title: "Valaciclovir Almus 500 mg, comprimé (valaciclovir) : résumé des caractéristiques du produit, version du 24 novembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68070731/extrait"
+    accessed: 2026-12-23
+  - id: rcp-aciclovir-iv
+    title: "Aciclovir Accord 25 mg/mL, solution à diluer pour perfusion (aciclovir) : résumé des caractéristiques du produit, version du 11 septembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/69516211/extrait"
+    accessed: 2026-12-23
+  - id: rcp-valganciclovir
+    title: "Valganciclovir Arrow 450 mg, comprimé (valganciclovir) : résumé des caractéristiques du produit, version du 1 juin 2023"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/66881532/extrait"
+    accessed: 2026-12-23
+  - id: ema-letermovir
+    title: "Prevymis (létermovir) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/prevymis-epar-product-information_fr.pdf"
+    accessed: 2026-12-23
+  - id: ema-oseltamivir
+    title: "Tamiflu (oseltamivir) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/tamiflu-epar-product-information_fr.pdf"
+    accessed: 2026-12-23
+  - id: has-ct-tamiflu-2026
+    title: "Tamiflu (oseltamivir) : avis de la Commission de la transparence, 18 février 2026"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/evamed/CT-21499_TAMIFLU_PIC_REEV_AvisDef_CT21499.pdf"
+    accessed: 2026-12-23
+  - id: ema-nirmatrelvir
+    title: "Paxlovid (nirmatrelvir, ritonavir) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/paxlovid-epar-product-information_fr.pdf"
+    accessed: 2026-12-23
+  - id: ema-nirsevimab
+    title: "Beyfortus (nirsévimab) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/beyfortus-epar-product-information_fr.pdf"
+    accessed: 2026-12-23
+  - id: csp-annexe-41-4
+    title: "Code de la santé publique, annexe 41-4 : médicaments et dispositifs médicaux que les sages-femmes peuvent prescrire (version en vigueur au 4 décembre 2026)"
+    publisher: "Légifrance ; texte conservé dans sources/text/mai-annexe-41-4.txt"
+    accessed: 2026-12-04
+  - id: rcp-colchicine
+    title: "Colchicine Opocalcium 1 mg, comprimé (colchicine) : résumé des caractéristiques du produit, version du 19 décembre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68066715/extrait"
+    accessed: 2026-12-23
+updated: 2026-12-23
+---
+
+Suzanne, 84 ans, personnage fictif, a un **zona** depuis hier : des vésicules en bande sur le côté droit du torse. Son médecin prescrit du **valaciclovir**, 1 000 mg trois fois par jour. C'est la bonne dose… pour un rein normal.
+
+Il fait chaud, elle boit peu. Le troisième jour, elle voit des chats sur son lit et ne reconnaît plus sa fille.
+
+Ce n'est pas une démence. Qu'est-ce que c'est ?
+
+Avant de lire : [la clairance et la demi-vie](../clairance-demi-vie/).
+
+## Un virus n'est pas une bactérie
+
+Un virus ne vit pas seul. Il entre dans une cellule et lui fait fabriquer des copies. Un antiviral bloque une **étape** : l'entrée du virus, sa copie ou sa sortie. Il ne détruit pas les copies déjà faites.
+
+Deux conséquences :
+
+- **il faut commencer tôt**, quand le virus se copie encore ;
+- **le virus de l'herpès ou du zona reste** dans les ganglions des nerfs, endormi. L'antiviral calme la crise, il n'efface pas le virus.
+
+Et un [antibiotique](../bon-usage-antibiotiques/) n'a aucune cible ici.
+
+<Explorer
+  title="La copie du virus"
+  task="Ajoutez l'antiviral."
+  items={[
+    {
+      label: "Dans la cellule",
+      scene: "virus-copy",
+      states: ["Sans antiviral", "Avec antiviral"],
+      text: "Le virus se sert de la cellule comme d'un atelier.",
+      off: "Les copies s'accumulent.",
+      on: "La copie est bloquée. Ce qui est déjà fait reste là.",
+    },
+  ]}
+/>
+
+| Virus | Médicament | Ce qu'il bloque | Quand |
+| --- | --- | --- | --- |
+| **Herpès (HSV), zona et varicelle (VZV)** | **aciclovir**, **valaciclovir** | la copie de l'ADN du virus | zona : dans les **72 heures** ; herpès : dès les premiers signes |
+| **Cytomégalovirus (CMV)** | **ganciclovir**, **valganciclovir** ; létermovir en prévention | la copie de l'ADN ; le létermovir agit à une autre étape | selon le bilan ; létermovir : en prévention |
+| **Grippe** | **oseltamivir** | la **sortie** du virus (neuraminidase) | dans les **48 heures** |
+| **Covid-19** | **nirmatrelvir + ritonavir** | la **protéase** du virus | dans les **5 jours** |
+| **Virus respiratoire syncytial (VRS)**, bébé | **nirsévimab** | l'**entrée** : c'est un anticorps | en prévention |
+
+D'après [[1]](#source-rcp-valaciclovir) [[3]](#source-rcp-valganciclovir) [[4]](#source-ema-letermovir) [[5]](#source-ema-oseltamivir) [[7]](#source-ema-nirmatrelvir) [[8]](#source-ema-nirsevimab).
+
+Les hépatites B et C ont [leur leçon](../antiviraux-hepatites/), le VIH aussi : [les antirétroviraux](../antiretroviraux/).
+
+## Aciclovir et valaciclovir
+
+### Une clé que seule la cellule infectée possède
+
+L'aciclovir arrive **inactif**. Pour l'activer, il faut une enzyme du virus, la **thymidine kinase**. La cellule saine ne l'a pas : elle reste tranquille. La cellule infectée l'a : le virus fait la première étape, la cellule termine. L'aciclovir **triphosphate** ainsi formé bloque l'**ADN polymérase** du virus, se glisse dans son ADN et **arrête la chaîne** [[1]](#source-rcp-valaciclovir).
+
+<Explorer
+  title="Pourquoi il épargne les cellules saines"
+  task="Passez de la cellule saine à la cellule infectée."
+  items={[
+    {
+      label: "Le même médicament",
+      scene: "virus-key",
+      states: ["Cellule saine", "Cellule infectée"],
+      text: "La clé est l'enzyme du virus.",
+      off: "Pas de clé. L'aciclovir reste inactif.",
+      on: "La clé l'active. La copie de l'ADN s'arrête.",
+    },
+  ]}
+/>
+
+Un virus qui perd cette enzyme devient **résistant**. C'est rare. Cela se voit surtout chez les personnes aux défenses très basses (**immunodépression**) [[2]](#source-rcp-aciclovir-iv).
+
+Le **valaciclovir** est une **prodrogue** : l'aciclovir accroché à un acide aminé, la valine, est mieux absorbé par la bouche. Le corps le retransforme en aciclovir.
+
+### Les doses de l'adulte aux défenses normales
+
+| Situation | Valaciclovir par la bouche | Durée |
+| --- | --- | --- |
+| **Zona** | 1 000 mg × 3 par jour, **dans les 72 heures** | 7 jours |
+| **Premier herpès génital** | 500 mg × 2 par jour | jusqu'à 10 jours |
+| **Récidive d'herpès génital** | 500 mg × 2 par jour, dès les premiers signes | 3 à 5 jours |
+| **Bouton de fièvre** (herpès labial) | 2 000 mg × 2, à 12 heures d'écart | **1 jour** |
+| **Prévention des récidives** | 500 mg × 1 par jour | on réévalue à 6-12 mois |
+
+D'après [[1]](#source-rcp-valaciclovir). Rein normal. Défenses affaiblies : doses plus fortes ou durées plus longues.
+
+**En perfusion**, pour les formes graves : aciclovir **5 mg/kg toutes les 8 heures** ; **10 mg/kg** pour l'**encéphalite** herpétique (le virus attaque le cerveau) ou le zona d'une personne aux défenses basses [[2]](#source-rcp-aciclovir-iv).
+
+<Explorer
+  title="Un herpès, un zona : par la bouche ou à l'hôpital ?"
+  task="Triez."
+  items={[
+    { label: "Zona du torse, depuis hier, 70 ans", text: "Valaciclovir par la bouche. Rein vérifié." },
+    { label: "Zona du front et du nez, œil rouge", text: "Avis ophtalmologique le jour même : l'œil est menacé." },
+    { label: "Fièvre, confusion, convulsion, sans autre cause", text: "Appeler le 15. Encéphalite herpétique possible : aciclovir en perfusion sans attendre tous les résultats." },
+    { label: "Zona sous chimiothérapie", text: "Hôpital : souvent en perfusion." },
+    { label: "Nouveau-né qui tète mal, vésicules", text: "Urgence. Herpès néonatal : perfusion, 14 à 21 jours." },
+  ]}
+/>
+
+<Verif
+  question="Zona commun apparu il y a 6 jours, défenses normales, croûtes déjà formées. Le valaciclovir ?"
+  options={["Dose double pour rattraper le retard", "Peu d'intérêt démontré : la fenêtre des 72 heures est passée", "Obligatoire jusqu'à disparition de la douleur"]}
+  correct={1}
+  explication="On n'a pas de données au-delà de 72 heures après l'éruption chez l'adulte aux défenses normales. Œil, défenses basses ou forme grave : avis médical quand même."
+/>
+
+### Le rein, puis le cerveau
+
+L'aciclovir part par le **rein**. S'il va trop vite ou s'il s'accumule :
+
+1. **il forme des cristaux dans le rein** : le rein s'abîme ;
+2. il reste dans le sang et atteint le **cerveau** : confusion, **hallucinations**, tremblements, parfois coma.
+
+Voilà Suzanne. Les personnes **âgées** et les reins malades sont les plus exposés. Le plus souvent, tout revient à la normale à l'arrêt [[1]](#source-rcp-valaciclovir).
+
+<Explorer
+  title="Le rein de Suzanne"
+  task="Comparez deux reins, avec la même dose."
+  items={[
+    {
+      label: "L'aciclovir dans le sang",
+      scene: "level-higher",
+      states: ["Rein normal", "Rein fatigué"],
+      text: "Courbes de principe.",
+      off: "Il part dans les urines.",
+      on: "Il s'accumule. Le cerveau est touché.",
+    },
+  ]}
+/>
+
+**Trois gestes** : **calculer la clairance** avant, **faire boire**, **réduire la dose**.
+
+| Clairance (mL/min) | Zona : valaciclovir |
+| --- | --- |
+| 50 et plus | 1 000 mg × 3 |
+| 30 à 49 | 1 000 mg × **2** |
+| 10 à 29 | 1 000 mg × **1** |
+| moins de 10 | **500 mg** × 1 |
+
+D'après [[1]](#source-rcp-valaciclovir). En dialyse : après la séance.
+
+**Les autres usages se réduisent aussi** :
+
+| | Clairance | Dose |
+| --- | --- | --- |
+| **Herpès génital**, valaciclovir | moins de 30 | 500 mg × **1** par jour |
+| **Bouton de fièvre**, valaciclovir | 30 à 49 | **1 000 mg** × 2, un jour |
+| **Perfusion** d'aciclovir | 25 à 50 | même dose, toutes les **12 heures** |
+| **Perfusion** d'aciclovir | 10 à 25 | même dose, toutes les **24 heures** |
+
+D'après [[1]](#source-rcp-valaciclovir) [[2]](#source-rcp-aciclovir-iv).
+
+<CreatinineClearance
+  title="Quel rein, quelle dose ?"
+  task="Mettez les curseurs près de Suzanne : femme, 85 ans, 50 kg, 111 µmol/L. Lisez la clairance, puis la ligne du tableau."
+/>
+
+Avec ses chiffres exacts (84 ans, 52 kg, 110 µmol/L), la formule de Cockcroft donne **28 mL/min**. Les curseurs donnent presque la même chose, et la même ligne du tableau.
+
+**Une confusion sous aciclovir ou valaciclovir** : pas de dose suivante, appel **le jour même**. C'est le **15** s'il y a aussi de la fièvre, une convulsion, une personne difficile à réveiller, ou une dose bien trop forte.
+
+**En perfusion** : **au moins une heure**, jamais en injection directe, à 5 mg/mL au plus, patient bien hydraté. Attention aux autres médicaments toxiques pour le rein : [aminosides](../aminosides-glycopeptides/), ciclosporine, produits de contraste [[2]](#source-rcp-aciclovir-iv) [[1]](#source-rcp-valaciclovir).
+
+<Verif
+  question="82 ans, valaciclovir depuis 3 jours pour un zona, hallucinations depuis ce matin. Votre première idée ?"
+  options={["Une démence qui se révèle", "Le médicament s'est accumulé : appel le jour même, créatinine", "Une réaction normale au zona : on continue"]}
+  correct={1}
+  explication="On ne donne pas la dose suivante sans avis. Le virus peut aussi avoir atteint le cerveau (encéphalite) : un médecin doit faire la différence aujourd'hui."
+/>
+
+## Le CMV : le virus des défenses basses
+
+Chez la plupart des gens, le CMV passe inaperçu. Après une **greffe**, ou avec un sida, il attaque l'œil, le tube digestif, le poumon.
+
+Le **ganciclovir** ressemble à l'aciclovir. Le **valganciclovir** est sa **prodrogue**, prise par la bouche : le même couple que valaciclovir et aciclovir.
+
+| Valganciclovir, avec un repas | Dose, rein normal | Durée |
+| --- | --- | --- |
+| **Soigner une rétinite** (l'œil), en cas de sida | 900 mg × 2 par jour | 21 jours |
+| **Entretien** ensuite | 900 mg × 1 par jour | décidée au cas par cas |
+| **Prévenir après une greffe d'organe** | 900 mg × 1 par jour, dans les 10 jours | jusqu'au 100ᵉ jour ; rein greffé : jusqu'à 200 possible |
+
+**Le rein, ici aussi** : on réduit la dose dès que la clairance passe sous **60 mL/min** [[3]](#source-rcp-valganciclovir).
+
+Il épuise la **moelle** : globules blancs, rouges et plaquettes baissent. Il est **toxique pour l'embryon** : contraception efficace, et on ne casse pas les comprimés [[3]](#source-rcp-valganciclovir).
+
+**Létermovir** : en **prévention** seulement, après certaines greffes. Il peut faire monter d'autres médicaments, dont les **statines** et la **ciclosporine** : l'équipe de greffe vérifie toute l'ordonnance [[4]](#source-ema-letermovir).
+
+<Explorer
+  title="Sous valganciclovir"
+  task="Que surveillez-vous ?"
+  items={[
+    { label: "La prise de sang", text: "Numération régulière : globules blancs, hémoglobine, plaquettes." },
+    { label: "38,5 °C", text: "Les globules blancs sont peut-être effondrés. Appel tout de suite." },
+    { label: "Projet de bébé", text: "Pas maintenant. Contraception pendant le traitement, puis encore 30 jours pour une femme, 90 jours (préservatif) pour un homme." },
+    { label: "Le comprimé", text: "Entier, avec un repas. Pas à mains nues s'il est cassé." },
+  ]}
+/>
+
+## La grippe : oseltamivir
+
+Les virus tout juste fabriqués restent collés à la cellule. La **neuraminidase** coupe l'attache. L'oseltamivir bloque ces ciseaux : les virus ne partent pas [[5]](#source-ema-oseltamivir).
+
+<Explorer
+  title="La sortie des virus"
+  task="Ajoutez l'oseltamivir."
+  items={[
+    {
+      label: "À la surface de la cellule",
+      scene: "virus-release",
+      states: ["Sans oseltamivir", "Avec oseltamivir"],
+      text: "Dessin de principe.",
+      off: "Les virus se détachent et vont infecter les voisines.",
+      on: "Ils restent collés.",
+    },
+  ]}
+/>
+
+**Pour qui ?** Pas pour tout le monde. En épidémie, la HAS le réserve (février 2026) aux personnes **à risque** de grippe grave et aux grippes **graves d'emblée**, pour soigner ou après un contact [[6]](#source-has-ct-tamiflu-2026) :
+
+- **soigner** : personne à risque (65 ans et plus, maladie chronique, **grossesse**…), grippe grave ou hospitalisée ;
+- **protéger après un contact** de moins de 48 heures : personne à risque seulement.
+
+On commence **sans attendre le test**, le plus tôt possible. Grippe simple chez une personne en bonne santé : la HAS n'en retient pas l'intérêt. On donne du [paracétamol](../paracetamol/), à boire, du repos.
+
+| | Dose de l'adulte | Durée |
+| --- | --- | --- |
+| **Soigner** | 75 mg × 2, dans les 48 heures | 5 jours (10 si défenses basses) |
+| **Après un contact** | 75 mg × 1 | 10 jours |
+
+D'après [[5]](#source-ema-oseltamivir). **Enfant** : la dose dépend du poids ; avant 1 an, 3 mg/kg × 2 par jour. **Rein** : pour soigner, 30 mg × 2 par jour entre 30 et 60 mL/min, 30 mg × 1 entre 10 et 30. Nausées et vomissements les deux premiers jours : avec un repas, c'est mieux.
+
+**Comportement étrange, délire, convulsion**, surtout chez un enfant ou un adolescent : la grippe peut en être la cause, et des cas sont décrits sous oseltamivir. On surveille de près, et on appelle [[5]](#source-ema-oseltamivir).
+
+**Il ne remplace pas le vaccin** [[5]](#source-ema-oseltamivir).
+
+<Verif
+  question="28 ans, en bonne santé, grippe depuis 3 jours. Oseltamivir ?"
+  options={["Oui, comme pour toute grippe", "Non : pas de risque particulier, et trop tard", "Oui, une seule gélule"]}
+  correct={1}
+  explication="Paracétamol, boisson, repos. On surveille la gêne pour respirer."
+/>
+
+## Le Covid-19 : nirmatrelvir et ritonavir
+
+**Paxlovid** : deux médicaments, deux rôles.
+
+- le **nirmatrelvir** bloque la **protéase** du virus, qui découpe ses protéines ;
+- le **ritonavir** n'attaque pas ce virus. Il bloque l'enzyme du foie, le **CYP3A**, pour que le nirmatrelvir **reste plus longtemps** [[7]](#source-ema-nirmatrelvir).
+
+**Pour qui** : à risque de forme grave, **sans besoin d'oxygène**, dans les **5 jours**. **300 mg + 100 mg, deux fois par jour, 5 jours.** 
+- **Rein entre 30 et 60 mL/min** : 150 mg + 100 mg, deux fois par jour.
+- **Rein sous 30 mL/min** : 300 mg + 100 mg le premier jour, puis 150 mg + 100 mg, **une** fois par jour.
+- **Foie très malade** (insuffisance hépatique sévère) : on ne le donne pas [[7]](#source-ema-nirmatrelvir).
+
+**Le prix de l'astuce** : le ritonavir bloque l'enzyme pour **tous les autres médicaments qu'elle détruit**. Ils s'accumulent. Il freine aussi un transporteur, la P-gp.
+
+<Interaction
+  title="Le ritonavir bloque l'enzyme"
+  task="Ajoutez l'inhibiteur et regardez monter l'autre médicament (fictif)."
+  kind="inhibitor"
+/>
+
+**Ceux qui montent** :
+
+| Déjà dans l'ordonnance | Ce qui arrive | Que faire |
+| --- | --- | --- |
+| **Colchicine** | intoxication, parfois mortelle | **contre-indiqué** |
+| **Simvastatine** | les muscles se détruisent (rhabdomyolyse) | **contre-indiqué** |
+| **Dérivés de l'ergot de seigle** (anciens antimigraineux) | les artères se ferment : doigts et orteils sans sang (ischémie) | **contre-indiqué** |
+| **Diazépam**, midazolam par la bouche | sédation, arrêt respiratoire | **contre-indiqué** |
+| **Quétiapine**, pimozide | trop endormi ; trouble du rythme du cœur | **contre-indiqué** |
+| **Ivabradine, éplérénone, ranolazine** (médicaments du cœur) | cœur trop lent, potassium trop haut, trouble du rythme | **contre-indiqué** |
+| **Sildénafil, tadalafil** | chute de tension | **contre-indiqué** |
+| **Apixaban**, rivaroxaban | **saignement** | avis : apixaban réduit de moitié, ou évité si la dose est déjà faible |
+| **Ciclosporine, tacrolimus** (greffe) | taux toxique, parfois mortel | jamais sans l'équipe de greffe |
+
+**L'effet inverse, avec les inducteurs.** Un **inhibiteur** bloque l'enzyme ; un **inducteur** en fait fabriquer plus. **Rifampicine, carbamazépine, phénytoïne, millepertuis** : l'antiviral est détruit trop vite et n'agit plus. **Contre-indiqués**, même arrêtés depuis peu, car leur effet dure.
+
+**La pilule combinée** protège moins : on ajoute un préservatif pendant le traitement, et jusqu'à la fin d'un cycle complet après l'arrêt.
+
+D'après [[7]](#source-ema-nirmatrelvir) [[10]](#source-rcp-colchicine). La liste est bien plus longue : **on vérifie toute l'ordonnance avant la première prise**. C'est le médecin qui décide de suspendre un traitement, ou de renoncer à l'antiviral.
+
+Goût métallique, diarrhée : fréquents, sans gravité.
+
+<Verif
+  question="Pourquoi y a-t-il du ritonavir dans le Paxlovid ?"
+  options={["Il attaque le virus à un second endroit", "Il protège l'estomac", "Il ralentit la destruction du nirmatrelvir"]}
+  correct={2}
+  explication="Il bloque le CYP3A. D'où les interactions avec tant d'autres médicaments."
+/>
+
+## Le VRS du bébé : nirsévimab
+
+Le VRS donne la **bronchiolite**. Le nirsévimab n'est ni un antiviral classique, ni un vaccin : c'est un **anticorps** tout prêt. Il empêche le virus d'entrer.
+
+**Une seule injection** dans le muscle : **50 mg** sous 5 kg, **100 mg** à partir de 5 kg. À la naissance pendant la saison du virus, ou juste avant la saison. Un enfant qui reste **fragile** (avant 24 mois) peut en recevoir **200 mg** avant sa deuxième saison [[8]](#source-ema-nirsevimab).
+
+<Explorer
+  title="Anticorps ou vaccin ?"
+  task="Comparez."
+  items={[
+    { label: "Le vaccin", text: "Le corps apprend à fabriquer ses anticorps. C'est plus lent, et ça dure." },
+    { label: "Le nirsévimab", text: "On donne l'anticorps. La protection est immédiate. Elle dure une saison, puis s'en va." },
+    { label: "Après l'injection", text: "Rougeur, fièvre possibles. Une allergie grave est rare : on surveille." },
+  ]}
+/>
+
+## Grossesse, allaitement, surdosage
+
+| | Enceinte | En allaitant |
+| --- | --- | --- |
+| **Aciclovir, valaciclovir** | si le bénéfice le justifie ; l'aciclovir est le mieux connu | possible : moins de 2 % de la dose dans le lait |
+| **Oseltamivir** | possible : la grippe est plus dangereuse | possible, à discuter |
+| **Nirmatrelvir + ritonavir** | peu de données : avis médical | allaitement suspendu pendant le traitement et 48 heures après |
+| **Valganciclovir** | **non**, sauf nécessité absolue | **contre-indiqué** |
+
+D'après [[1]](#source-rcp-valaciclovir) [[2]](#source-rcp-aciclovir-iv) [[5]](#source-ema-oseltamivir) [[7]](#source-ema-nirmatrelvir) [[3]](#source-rcp-valganciclovir).
+
+**Trop de valaciclovir** : rein bloqué, confusion, coma. Le **15**. La **dialyse** retire l'aciclovir [[1]](#source-rcp-valaciclovir).
+
+**Une dose oubliée** : on la prend dès qu'on y pense, sauf si la suivante est proche. **Jamais de dose double.**
+
+<Explorer
+  title="Qui appelle, et quand ?"
+  task="Triez."
+  items={[
+    { label: "Mal de tête, nausée sous valaciclovir", text: "Fréquents. On boit, on continue." },
+    { label: "Confusion, urines rares", text: "Appel le jour même. Pas de dose suivante sans avis. Fièvre, convulsion ou réveil difficile en plus : le 15." },
+    { label: "Rougeur étendue, bulles, fièvre", text: "Urgences : réaction grave de la peau." },
+    { label: "Grippe à 80 ans, essoufflée", text: "15." },
+  ]}
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine, pharmacie : le rein, l'ordonnance, l'heure">
+
+**Trois questions, à chaque antiviral** : depuis **quand** ? quel **rein** ? quels **autres médicaments** ?
+
+**Zona de Suzanne, refait** : clairance d'environ 28 mL/min. Valaciclovir **1 000 mg une fois par jour**, un litre et demi d'eau si le cœur le permet, sa fille prévenue [[1]](#source-rcp-valaciclovir).
+
+**Au comptoir** : « bouton de fièvre » : dès le picotement, un jour de traitement, pas plus. **Paxlovid** : liste complète, plantes comprises. Une colchicine « de temps en temps » compte [[7]](#source-ema-nirmatrelvir).
+
+<Explorer
+  title="Trois ordonnances"
+  task="Que voyez-vous ?"
+  items={[
+    { label: "Paxlovid et simvastatine", text: "Contre-indiqué. Appel. Le médecin suspend la simvastatine, ou choisit autrement." },
+    { label: "Aciclovir en perfusion et gentamicine", text: "Deux toxiques pour le rein. Hydratation, créatinine, et question : les deux sont-ils nécessaires ?" },
+    { label: "Oseltamivir « pour toute la famille »", text: "Seules les personnes à risque sont concernées après un contact." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Infirmier et IPA : la perfusion, l'eau, la confusion">
+
+- **Aciclovir en perfusion** : **une heure au moins**, pompe, 5 mg/mL au plus. S'il fuit à côté de la veine (**extravasation**), il peut **abîmer la peau** : on surveille le point d'entrée, et on arrête la perfusion si la peau gonfle ou fait mal [[2]](#source-rcp-aciclovir-iv). Exemple : 650 mg dans 130 mL, en 1 heure : **130 mL/h** au plus.
+- **Boire** : on propose, on note. Urines rares : on le signale.
+- **Confusion nouvelle** sous aciclovir : dose suivante en attente, appel le jour même ; le 15 s'il y a fièvre, convulsion ou réveil difficile.
+- **Zona** : on couvre les lésions. Le liquide des vésicules peut donner la **varicelle** à qui ne l'a jamais eue : une femme enceinte non protégée évite le contact.
+- **Grippe en EHPAD** : on prévient le médecin dès le premier cas. Le malade doit être traité dans les 48 heures après ses premiers signes ; un résident exposé, dans les 48 heures après le contact.
+
+<DoseCalc
+  mode="flow"
+  title="Régler la pompe"
+  task="Un volume à passer en une durée : réglez, puis lisez le débit. Pour l'aciclovir, la durée n'est jamais sous une heure."
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Sage-femme : herpès génital, nirsévimab">
+
+**Vous pouvez prescrire** [[9]](#source-csp-annexe-41-4) :
+
+- chez la femme : un antiviral pour un **premier** herpès génital, et pour **prévenir** les récidives. Rein normal : valaciclovir **500 mg × 2 par jour, jusqu'à 10 jours** [[1]](#source-rcp-valaciclovir) ;
+- chez le nouveau-né : le **nirsévimab**, ou un autre anticorps contre le VRS, le clesrovimab ; et des collyres antiviraux.
+
+**Un herpès génital près du terme** est une urgence d'avis : le bébé peut se contaminer en passant. Lésion au moment du travail : **obstétricien tout de suite**.
+
+**Pendant la grossesse**, l'aciclovir est la molécule la mieux connue [[2]](#source-rcp-aciclovir-iv).
+
+**Nirsévimab** : on pèse le bébé (5 kg, la limite), on note le **numéro de lot** [[8]](#source-ema-nirsevimab).
+
+<Explorer
+  title="Trois situations fictives"
+  task="Que faites-vous ?"
+  items={[
+    { label: "20 semaines, premières vésicules très douloureuses", text: "Premier herpès génital : prélèvement, antiviral, et avis médical." },
+    { label: "38 semaines, brûlures et vésicules", text: "Obstétricien le jour même : la voie d'accouchement se discute." },
+    { label: "Né en décembre, 3,2 kg", text: "Nirsévimab 50 mg, une injection, avec l'accord des parents." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Dentaire : le bouton de fièvre au fauteuil">
+
+- **Lésion d'herpès active** : on **reporte** le soin non urgent. Elle est contagieuse : vos doigts, vos yeux.
+- **Récidives après les soins** : le patient les connaît. Valaciclovir **2 000 mg × 2, un seul jour**, dès le picotement. **La question du rein d'abord** : entre 30 et 49 mL/min, la moitié [[1]](#source-rcp-valaciclovir).
+- **Zona du visage avec des lésions dans la bouche**, d'un seul côté : traitement dans les 72 heures. Œil ou nez touché : ophtalmologue le jour même.
+- **Patient sous Paxlovid** : pas de midazolam par la bouche, pas de diazépam [[7]](#source-ema-nirmatrelvir).
+
+<Explorer
+  title="Au fauteuil"
+  task="On soigne ?"
+  items={[
+    { label: "Vésicules sur la lèvre, détartrage", text: "On reporte." },
+    { label: "Vésicules, abcès très douloureux", text: "On traite l'urgence, lunettes et gants, sans étirer la lèvre." },
+    { label: "Vésicules sur une moitié du palais", text: "Zona possible. Avis médical aujourd'hui." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Rééducation, podologie, ergothérapie, orthophonie">
+
+- **Kinésithérapeute** : douleur en bande d'un seul côté, puis des vésicules : c'est un **zona**, pas un muscle. Médecin **le jour même** : 72 heures pour agir [[1]](#source-rcp-valaciclovir). Pas de massage sur la zone.
+- **Orthophoniste** : un visage qui tombe d'un coup : appel au **15**, c'est peut-être un AVC. Avec des vésicules dans l'oreille, le médecin pensera aussi au zona du nerf facial.
+- **Ergothérapeute** : confusion soudaine d'une personne âgée sous valaciclovir : pensez au médicament. Le patient ou sa famille appelle **le jour même**, avant la dose suivante.
+- **Pédicure-podologue** : vésicules en bande sur la jambe et le pied : zona. On couvre et on oriente.
+
+<Explorer
+  title="Ce que vous voyez en séance"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Brûlure en ceinture, la peau est normale", text: "Le zona fait mal avant de se voir, mais ce n'est pas la seule cause. Douleur dans la poitrine, essoufflement, malaise ou jambes faibles : 15. Sinon, avis médical, et la peau surveillée chaque jour." },
+    { label: "« Il y a des chats partout », zona traité", text: "Appel le jour même." },
+    { label: "Toux, 39 °C, patient fragile", text: "Masque, séance reportée, médecin : 48 heures pour la grippe." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- Un antiviral bloque **une étape** du virus. **Le plus tôt possible** : zona 72 heures, grippe 48 heures, Covid-19 5 jours. Œil touché, défenses basses ou forme grave : avis médical, même plus tard.
+- **Aciclovir** : activé par le virus. **Rein, eau, dose.** Confusion : c'est peut-être lui, appel le jour même.
+- **Perfusion d'aciclovir : une heure au moins.**
+- **Valganciclovir** : moelle, embryon.
+- **Oseltamivir** : personnes à risque ou formes graves. Pas un vaccin.
+- **Nirmatrelvir + ritonavir** (Paxlovid) : toute l'ordonnance d'abord. Colchicine, simvastatine : non.
+- **Nirsévimab** : un anticorps pour le bébé, une injection.
+
+**Et Suzanne ?** Sa fille appelle le jour même, et Suzanne est hospitalisée. On arrête le valaciclovir, on la réhydrate, et le médecin vérifie que le virus n'a pas atteint le cerveau. En trois jours, les chats ont disparu. Son rein filtrait 28 mL par minute : à ce niveau, la dose était trois fois trop forte. Un calcul d'une minute l'aurait changée.
