@@ -157,7 +157,8 @@ const PICTURES: Record<AccessSceneName, Picture> = {
   'air-entry': {
     base: [],
     off: [shape('pain-skin', 'M98 156V72Q98 50 120 50Q142 50 142 72V156Z'), shape('pain-skin', disc(120, 28, 20)), heart(120, 118, 0.6), shape('crs-dash', 'M130 62L122 98'), ...[[168, 40], [156, 50], [144, 58], [124, 84]].map(([x, y]) => shape('birth-antibody', disc(x!, y!, 5))), arrow(206, 22, 178, 36)],
-    on: [shape('crs-axis', 'M10 60L230 138'), shape('pain-skin', 'M92 74L196 110L186 140L82 104Q70 98 74 86Q80 72 92 74Z'), shape('pain-skin', disc(50, 70, 20)), shape('ad-paper', box(82, 74, 26, 20, 4)), tick(200, 40)],
+    // The bed slopes down to the left: the head is at the low end.
+    on: [shape('crs-axis', 'M10 136L230 58'), shape('pain-skin', 'M92 122L196 86L186 56L82 92Q70 98 74 110Q80 124 92 122Z'), shape('pain-skin', disc(50, 118, 20)), shape('ad-paper', box(80, 96, 26, 20, 4)), tick(204, 112)],
   },
   'skin-drip': {
     base: [...LAYERS.slice(1), ...capillary(108, 138, [[40, 122], [120, 124], [200, 120]]), shape('crs-axis', 'M84 4L112 76')],
