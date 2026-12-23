@@ -1,0 +1,161 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: duo-fievre
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme sous sertraline. Depuis ce matin, elle prend un sirop au dextrométhorphane. Ce soir : agitation, sueurs, diarrhée, pieds qui battent. Quel diagnostic ?"
+    options:
+      - { text: "Syndrome malin des neuroleptiques" }
+      - { text: "Syndrome sérotoninergique", correct: true }
+      - { text: "Syndrome anticholinergique" }
+      - { text: "Sevrage de la sertraline" }
+    explanation: "Début en heures après un ajout, peau moite, diarrhée et clonus. Le syndrome malin met des jours et raidit. L'anticholinergique donne une peau sèche."
+    sources: [toxidromes-2025]
+
+  - id: calmer-qui
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient brûlant est très agité. La cause peut être la sérotonine, un neuroleptique ou la cocaïne. Quel médicament choisir d'abord pour le calmer, en surveillant sa respiration ?"
+    options:
+      - { text: "Une benzodiazépine", correct: true }
+      - { text: "L'halopéridol" }
+      - { text: "La cyamémazine" }
+      - { text: "Le propranolol" }
+    explanation: "Les neuroleptiques aggravent un syndrome malin. Un bêtabloquant seul est à éviter avec la cocaïne. La benzodiazépine convient à toutes ces causes."
+    sources: [toxidromes-2025]
+
+  - id: bicarbonate-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme de 65 kg a un QRS à 150 ms et une tension effondrée après une surdose d'amitriptyline. On prescrit 2 mL/kg de bicarbonate à 8,4 %. Les ampoules contiennent 20 mL. Combien d'ampoules ouvrir (nombre entier) ?"
+    answer: "7"
+    explanation: "65 × 2 = 130 mL. 130 ÷ 20 = 6,5 : il faut ouvrir 7 ampoules, et injecter 130 mL."
+    sources: [srlf-2020]
+
+  - id: tricyclique-dose
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une femme a avalé 40 comprimés d'amitriptyline à 25 mg il y a une heure. Elle va bien. Quelle est la bonne lecture ?"
+    options:
+      - { text: "Dose sans danger, elle peut rentrer" }
+      - { text: "Dose modérée, un ECG demain suffit" }
+      - { text: "Dose qui peut être grave, hôpital et ECG maintenant", correct: true }
+      - { text: "Dose grave, mais le danger est passé" }
+    explanation: "40 × 25 = 1 000 mg, au-dessus de 750 mg. Les signes viennent dans les heures qui suivent : elle va bien parce qu'il est tôt."
+    sources: [rcp-amitriptyline]
+
+  - id: flumazenil-choix
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Chez quel patient comateux le flumazénil est-il le plus défendable, pour éviter une intubation ?"
+    options:
+      - { text: "Épileptique connu, boîte vide de clobazam" }
+      - { text: "Boîtes vides de lorazépam et de clomipramine" }
+      - { text: "Boîte vide de zopiclone et d'oxazépam, ECG normal, sans épilepsie", correct: true }
+      - { text: "Alprazolam à forte dose chaque jour depuis 15 ans" }
+    explanation: "L'épilepsie et le tricyclique le contre-indiquent. L'usage ancien et fort expose à des convulsions. Reste le patient sans ces trois risques."
+    sources: [srlf-2020]
+
+  - id: serotonine-prise
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Syndrome sérotoninergique avec 40 °C. Que fait-on ?"
+    options:
+      - { text: "On arrête tous les médicaments de la sérotonine", correct: true }
+      - { text: "On refroidit avec de la glace et de l'eau", correct: true }
+      - { text: "On donne du paracétamol toutes les 4 heures" }
+      - { text: "On donne une benzodiazépine", correct: true }
+    explanation: "Le paracétamol agit sur la fièvre d'une infection. Ici, la chaleur vient des muscles et du cerveau."
+    sources: [toxidromes-2025]
+
+  - id: malin-premier
+    type: qru
+    tracks: [all]
+    stem: "Un résident sous halopéridol est fiévreux, raide et confus. Il doit recevoir sa dose ce soir. Que fait-on ?"
+    options:
+      - { text: "On donne la dose, car il est agité" }
+      - { text: "On donne la moitié de la dose" }
+      - { text: "On attend le médecin de demain" }
+      - { text: "On ne donne pas la dose et on appelle le 15", correct: true }
+    explanation: "Fièvre et raideur sous neuroleptique : syndrome malin. Chaque dose de plus aggrave. C'est une urgence vitale."
+    sources: [toxidromes-2025]
+
+  - id: lithium-aigu-chronique
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Deux patients ont 3 mmol/L de lithium. A vient d'avaler une boîte pour la première fois. B en prend depuis 8 ans et vomit depuis 5 jours. Lequel a le plus de lithium dans le cerveau maintenant ?"
+    options:
+      - { text: "A, car il a tout pris d'un coup" }
+      - { text: "B, car le lithium a eu le temps d'entrer", correct: true }
+      - { text: "Les deux autant, car le chiffre est le même" }
+      - { text: "Aucun, car le lithium reste dans le sang" }
+    explanation: "Le lithium entre lentement dans les cellules. Le chiffre du sang ne dit pas ce que contient le cerveau."
+    sources: [rcp-lithium, srlf-2020]
+
+  - id: lithium-conduite
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Lithiémie à 5,6 mmol/L après une forme à libération prolongée. Quelles mesures conviennent ?"
+    options:
+      - { text: "Une hémodialyse", correct: true }
+      - { text: "Du charbon activé répété" }
+      - { text: "Un nouveau dosage après la dialyse", correct: true }
+      - { text: "Du furosémide pour faire uriner" }
+    explanation: "Au-dessus de 5 mmol/L, dialyse dans tous les cas, puis dosages répétés à cause du rebond. Le charbon ne capte pas le lithium, et le diurétique aggrave."
+    sources: [srlf-2020, rcp-lithium]
+
+  - id: valproate-dialyse
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Coma calme, pupilles serrées, ammoniaque très haute, valproate à 1 500 mg/L. Quelle association proposer ?"
+    options:
+      - { text: "Naloxone et charbon répété" }
+      - { text: "Flumazénil et surveillance simple" }
+      - { text: "L-carnitine et hémodialyse", correct: true }
+      - { text: "Bicarbonate et glucagon" }
+    explanation: "La carnitine vise l'ammoniaque. Au-dessus de 1 300 mg/L, l'hémodialyse est recommandée."
+    sources: [srlf-2020, rcp-valproate-lp]
+
+  - id: quetiapine-tension
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Surdose de quétiapine, tension à 75/40 malgré le remplissage. Quelle amine choisir ?"
+    options:
+      - { text: "L'adrénaline" }
+      - { text: "La noradrénaline", correct: true }
+      - { text: "La dopamine" }
+      - { text: "L'isoprénaline" }
+    explanation: "La quétiapine bloque les récepteurs alpha. Une amine à fort effet bêta dilaterait encore. L'adrénaline et la dopamine sont à éviter."
+    sources: [rcp-quetiapine]
+
+  - id: raideur-qroc
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Complétez : dans le syndrome malin, la bromocriptine agit parce qu'elle stimule les récepteurs de la …"
+    answer: "dopamine"
+    explanation: "Le neuroleptique bloque les récepteurs de la dopamine. La bromocriptine les stimule."
+    sources: [toxidromes-2025]
+
+  - id: tramadol-tous
+    type: qru
+    tracks: [all]
+    stem: "Une patiente sous sertraline prend du tramadol depuis hier. Elle tremble, sue, a la diarrhée, et son pied bat tout seul quand on le relève. À quoi pensez-vous ?"
+    options:
+      - { text: "À un syndrome sérotoninergique", correct: true }
+      - { text: "À un manque de sertraline" }
+      - { text: "À une surdose d'opioïde simple" }
+      - { text: "À une gastro-entérite" }
+    explanation: "Deux médicaments qui augmentent la sérotonine, de la sueur et un clonus. Un opioïde seul donnerait un sommeil et une respiration lente. On arrête et on appelle."
+    sources: [toxidromes-2025]
+  - id: lithium-diarrhee-tous
+    type: qru
+    tracks: [all]
+    stem: "Un homme sous lithium a la diarrhée depuis 3 jours. Ce matin il tremble plus et marche comme s'il était ivre. Que faire ?"
+    options:
+      - { text: "Attendre la prochaine consultation" }
+      - { text: "Lui donner un AINS contre les tremblements" }
+      - { text: "Faire appeler un médecin tout de suite, sans dose suivante", correct: true }
+      - { text: "Lui faire doubler la dose perdue" }
+    explanation: "La perte d'eau fait garder le lithium par le rein. Tremblement et démarche ivre sont les signes d'une intoxication."
+    sources: [rcp-lithium]

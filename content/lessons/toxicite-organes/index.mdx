@@ -1,0 +1,527 @@
+---
+title: "Quand un médicament abîme un organe"
+summary: "Avant la vente, comment on cherche la toxicité. Après, comment on la reconnaît : foie, rein, sang, poumon, cœur. Et la question qui revient : et si c'était le médicament ?"
+level: cycle-2
+tracks: [all]
+curriculum: [med-r2c:330, pha-internat:44, pha-internat:45, pha-g-patho, pha-a-suivi, ide-b1, ide-b3, ipa-rx-tous, kine-ue3, core-iatrogenie, core-variabilite]
+review:
+  status: drafted
+sources:
+  - id: ich-m3
+    title: "ICH M3(R2) : études non cliniques nécessaires avant les essais chez l'être humain"
+    publisher: "International Council for Harmonisation"
+    url: "https://database.ich.org/sites/default/files/M3_R2__Guideline.pdf"
+    accessed: 2026-12-24
+  - id: ich-s7a
+    title: "ICH S7A : études de pharmacologie de sécurité"
+    publisher: "International Council for Harmonisation"
+    url: "https://database.ich.org/sites/default/files/S7A_Guideline.pdf"
+    accessed: 2026-12-24
+  - id: ich-s7b
+    title: "ICH S7B : risque d'allongement de l'intervalle QT, études non cliniques"
+    publisher: "International Council for Harmonisation"
+    url: "https://database.ich.org/sites/default/files/S7B_Guideline.pdf"
+    accessed: 2026-12-24
+  - id: ich-s2
+    title: "ICH S2(R1) : génotoxicité, tests et interprétation"
+    publisher: "International Council for Harmonisation"
+    url: "https://database.ich.org/sites/default/files/S2%28R1%29%20Guideline.pdf"
+    accessed: 2026-12-24
+  - id: ich-s5
+    title: "ICH S5(R3) : toxicité pour la reproduction et le développement"
+    publisher: "International Council for Harmonisation"
+    url: "https://database.ich.org/sites/default/files/S5-R3_Step4_Guideline_2020_0218_1.pdf"
+    accessed: 2026-12-24
+  - id: dili-2022
+    title: "Brennan PN, et al. Drug-induced liver injury : lecture des recommandations européennes de l'EASL, 2022"
+    publisher: "Frontline Gastroenterology"
+    url: "https://doi.org/10.1136/flgastro-2021-101886"
+    accessed: 2026-12-24
+  - id: rein-2025
+    title: "Liu et al. Drug-induced acute kidney injury : mécanismes et classification, 2025"
+    publisher: "Renal Failure"
+    url: "https://doi.org/10.1080/0886022X.2025.2540563"
+    accessed: 2026-12-24
+  - id: agranulocytose-2020
+    title: "Lorenzo-Villalba N, et al. Drug-induced agranulocytosis in the elderly, 2020"
+    publisher: "Journal of Clinical Medicine"
+    url: "https://doi.org/10.3390/jcm9061808"
+    accessed: 2026-12-24
+  - id: thrombopenie-2009
+    title: "George JN, Aster RH. Drug-induced thrombocytopenia, 2009"
+    publisher: "Hematology, American Society of Hematology"
+    url: "https://doi.org/10.1182/asheducation-2009.1.153"
+    accessed: 2026-12-24
+  - id: poumon-2018
+    title: "Skeoch S, et al. Drug-induced interstitial lung disease : revue systématique, 2018"
+    publisher: "Journal of Clinical Medicine"
+    url: "https://doi.org/10.3390/jcm7100356"
+    accessed: 2026-12-24
+  - id: rcp-carbimazole
+    title: "Néo-Mercazole 20 mg, comprimé (carbimazole) : résumé des caractéristiques du produit, version du 7 octobre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61451683/extrait"
+    accessed: 2026-12-23
+  - id: rcp-clozapine
+    title: "Clozapine Accord 100 mg, comprimé sécable (clozapine) : résumé des caractéristiques du produit, version du 28 mai 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68735825/extrait"
+    accessed: 2026-12-23
+  - id: rcp-nitrofurantoine
+    title: "Furadantine 50 mg, gélule (nitrofurantoïne) : résumé des caractéristiques du produit, version du 28 octobre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62013296/extrait"
+    accessed: 2026-12-23
+  - id: rcp-amiodarone
+    title: "Amiodarone Biogaran 200 mg, comprimé sécable (amiodarone) : résumé des caractéristiques du produit, version du 28 août 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67745624/extrait"
+    accessed: 2026-12-23
+  - id: rcp-bleomycine
+    title: "Bleomycine Accord 15000 UI, poudre pour solution injectable / pour perfusion (bléomycine) : résumé des caractéristiques du produit, version du 12 mai 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60033389/extrait"
+    accessed: 2026-12-23
+  - id: rcp-doxorubicine
+    title: "Doxorubicine Accord 2 mg/ml, solution pour perfusion (doxorubicine) : résumé des caractéristiques du produit, version du 20 novembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62783375/extrait"
+    accessed: 2026-12-23
+  - id: inca-ici-2025
+    title: "Prévention et gestion des effets indésirables des anticancéreux. Immunothérapies : inhibiteurs de points de contrôle immunitaire (janvier 2025)"
+    publisher: "Institut national du cancer"
+    url: "https://en-www.cancer.fr/content/download/106512/file/REFEIANTIK24_Immunotherapies_Inhibiteurs.pdf?version=1"
+    accessed: 2026-12-23
+  - id: rcp-citalopram
+    title: "Citalopram Arrow Lab 20 mg, comprimé pelliculé sécable (citalopram) : résumé des caractéristiques du produit, version du 20 mai 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61979766/extrait"
+    accessed: 2026-12-23
+  - id: rcp-sotalol
+    title: "Sotalol Biogaran 160 mg, comprimé (sotalol) : résumé des caractéristiques du produit, version du 10 mars 2023"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65233835/extrait"
+    accessed: 2026-12-23
+updated: 2026-12-24
+---
+
+**Mme Costa**, 71 ans (personnage fictif), a souvent des cystites. Depuis **sept mois**, elle prend chaque soir une petite gélule de **nitrofurantoïne**, un antibiotique, « pour ne plus en avoir ». Et cela marche.
+
+Depuis deux mois, elle **tousse**, sans cracher. Elle s'essouffle dans l'escalier. On a parlé de l'âge, puis d'une bronchite. Deux antibiotiques n'ont rien changé.
+
+Personne n'a relu son **ordonnance**.
+
+Que pourrait-on y trouver ?
+
+Avant de commencer : [les effets indésirables](../effets-indesirables/) et [la pharmacovigilance](../pharmacovigilance/).
+
+## Avant la vente : chercher le danger
+
+Aucun médicament n'est donné à un humain sans avoir été testé. Les études de toxicité suivent des règles de qualité strictes, les **bonnes pratiques de laboratoire** (BPL) [[1]](#source-ich-m3). Ces études « **non cliniques** » se font sur des **cellules** et des **animaux**. Leurs règles sont les mêmes en Europe, aux États-Unis et au Japon : ce sont les textes **ICH** (le conseil international qui harmonise les règles du médicament).
+
+| L'étude | La question | Un exemple |
+| --- | --- | --- |
+| **Pharmacologie de sécurité** | arrête-t-il une fonction **vitale** ? | cœur et vaisseaux, cerveau, respiration |
+| **Doses répétées** | quel organe s'abîme, et à quelle dose ? | **deux espèces**, dont une qui n'est pas un rongeur |
+| **Génotoxicité** | abîme-t-il l'**ADN** ? | test d'**Ames**, sur des bactéries |
+| **Cancérogénicité** | donne-t-il un cancer après des années ? | traitements longs |
+| **Reproduction** | fertilité, **embryon**, petits | rongeur et lapin |
+
+D'après [[1]](#source-ich-m3) [[2]](#source-ich-s7a) [[4]](#source-ich-s2) [[5]](#source-ich-s5). On vérifie aussi la **tolérance locale** : le produit abîme-t-il la peau, la veine ou le muscle où on le met [[1]](#source-ich-m3) ?
+
+### Le chiffre clé : la dose sans effet nocif
+
+On donne des doses croissantes. La plus forte **sans effet nocif** s'appelle la **NOAEL** (dose sans effet nocif observé ; en anglais, *no observed adverse effect level*). Elle sert à choisir la **première dose humaine**, bien plus basse, avec une marge [[1]](#source-ich-m3).
+
+**Exemple fictif** : trois groupes reçoivent 5, 20 et 80 mg/kg par jour. À 80, le foie s'abîme. À 20 et à 5, rien. La NOAEL est **20 mg/kg**.
+
+**La durée suit l'usage prévu** : au moins **2 semaines** chez l'animal pour un essai court ; **6 mois** chez le rongeur et **9 mois** chez l'autre espèce pour un traitement de plus de 6 mois [[1]](#source-ich-m3).
+
+**Et la dose qui tue la moitié des animaux (DL50) ?** Elle appartient au passé : la **mort** ne doit plus être le but d'une étude de toxicité aiguë [[1]](#source-ich-m3).
+
+<Explorer
+  title="Trois questions avant l'humain"
+  task="Ouvrez chaque étude."
+  items={[
+    { label: "La première dose", scene: "first-dose", states: ["Chez l'animal", "Chez l'humain"], off: "On monte les doses. À partir d'un niveau, un effet nocif apparaît.", on: "La première dose humaine est placée très en dessous.", text: "Entre les deux, une marge de sécurité, car l'humain peut être plus sensible que l'animal." },
+    { label: "Le test d'Ames", scene: "dish-spots", states: ["Sans produit", "Produit mutagène"], off: "Les bactéries ne poussent presque pas.", on: "Des colonies apparaissent partout : l'ADN a changé.", text: "Ces bactéries ne poussent que si une mutation les répare. Beaucoup de colonies veut dire beaucoup de mutations." },
+    { label: "Le QT", scene: "qt-long", states: ["Sans", "Produit à risque"], off: "Le cœur se recharge à temps.", on: "La recharge traîne.", text: "On teste le canal potassium hERG sur des cellules, puis l'ECG chez l'animal." },
+  ]}
+/>
+
+### Le test d'Ames
+
+Des bactéries ont un gène cassé : sans aide, elles ne poussent pas. On ajoute le produit. S'il provoque des **mutations**, certaines réparent le gène par hasard et **poussent**. On compte les colonies. On refait le test avec des **enzymes du foie** (activation métabolique) : parfois, c'est le métabolite qui abîme l'ADN [[4]](#source-ich-s2).
+
+Il ne suffit pas seul : on ajoute un test sur des **cellules de mammifère** (chromosomes cassés), et un test **chez l'animal** [[4]](#source-ich-s2).
+
+### Le QT
+
+Beaucoup de médicaments, même loin du cœur, ferment le canal potassium **hERG** : le QT s'allonge et le cœur peut s'emballer. On le cherche donc **avant l'humain**, sur des cellules et chez l'animal [[3]](#source-ich-s7b).
+
+### Ce que ces études ne voient pas
+
+- **Les effets rares** : 1 cas sur 10 000 ne se voit ni sur quelques dizaines d'animaux, ni dans un essai.
+- **Les effets propres à une personne**, liés à son immunité ou à ses gènes.
+- **Les effets très tardifs.**
+
+D'où la suite : la **pharmacovigilance**, et votre œil.
+
+<Verif
+  question="Un nouveau médicament n'a donné aucune atteinte du foie chez l'animal. Peut-on dire qu'il est sûr pour le foie ?"
+  options={["Oui, deux espèces suffisent", "Oui, si le test d'Ames est négatif", "Non : une atteinte rare et imprévisible peut n'apparaître qu'après la vente"]}
+  correct={2}
+  explication="L'atteinte dite idiosyncrasique dépend de la personne. Elle est trop rare pour ces études. Le test d'Ames regarde l'ADN, pas le foie."
+/>
+
+## Deux façons d'abîmer
+
+| | **Prévisible** (type A) | **Imprévisible** (type B), ou **idiosyncrasique** |
+| --- | --- | --- |
+| **Dépend de la dose ?** | oui | peu ou pas |
+| **Qui ?** | tout le monde, si la dose est assez forte | quelques personnes |
+| **Quand ?** | souvent vite, ou après une **dose totale** | souvent jours à semaines ; parfois des mois |
+| **Exemples** | paracétamol et foie, aminoside et rein, doxorubicine et cœur | clozapine et globules blancs, quinine et plaquettes |
+| **On reprend ?** | parfois, à dose plus faible | **non**, en règle générale |
+
+D'après [[6]](#source-dili-2022) [[7]](#source-rein-2025) [[8]](#source-agranulocytose-2020) [[9]](#source-thrombopenie-2009) [[16]](#source-rcp-doxorubicine).
+
+**La méthode est toujours la même**, en quatre questions :
+
+1. **Quand ?** Le médicament a-t-il commencé **avant** ?
+2. **Quoi ?** Est-ce un effet **connu** ?
+3. **Quoi d'autre ?** Virus, infection, maladie : on les écarte.
+4. **Et à l'arrêt ?** Cela s'améliore-t-il ?
+
+C'est l'**imputabilité**, vue dans [la pharmacovigilance](../pharmacovigilance/).
+
+## Le foie
+
+Le foie transforme les médicaments : il est en première ligne. On parle d'**hépatite médicamenteuse**. Deux dosages la décrivent, et la **bilirubine** complète (haute, elle donne la jaunisse) :
+
+- **ALAT** : une enzyme des **cellules** du foie. Haute : des cellules se cassent.
+- **PAL** (phosphatases alcalines) : une enzyme des **canaux de la bile**. Haute : la bile passe mal.
+
+On compare chacune à sa **limite normale (N)** :
+
+> **R = (ALAT ÷ N) ÷ (PAL ÷ N)**
+
+| R | Type | Ce qui souffre |
+| --- | --- | --- |
+| **5 ou plus** | **hépatocellulaire** (cytolyse) | les cellules |
+| **entre 2 et 5** | **mixte** | les deux |
+| **2 ou moins** | **cholestatique** | les canaux de la bile |
+
+D'après [[6]](#source-dili-2022).
+
+**Exemple** : ALAT 600 (N 40), PAL 180 (N 120). ALAT : 15 fois N. PAL : 1,5 fois N. **R = 15 ÷ 1,5 = 10** : hépatocellulaire.
+
+<Explorer
+  title="Les cellules ou les canaux"
+  task="Qu'est-ce qui passe dans le sang ?"
+  items={[
+    { label: "Cytolyse", scene: "liver-leak", states: ["Foie sain", "Cellules cassées"], off: "L'ALAT reste dans les cellules.", on: "Les cellules s'ouvrent. L'ALAT passe dans le sang.", text: "Plus elle monte, plus il y a de cellules touchées." },
+    { label: "Cholestase", scene: "bile-block", states: ["Bile qui coule", "Bile bloquée"], off: "La bile descend vers l'intestin.", on: "La bile reste. La peau jaunit et gratte.", text: "Urines foncées, selles pâles, démangeaisons." },
+  ]}
+/>
+
+**La conduite** [[6]](#source-dili-2022) :
+
+1. **Arrêter** le suspect. Le plus souvent, le foie guérit seul.
+2. **Chercher autre chose** : hépatites virales de A à E, maladie auto-immune, **échographie** des voies biliaires.
+3. **Demander les plantes et compléments** : environ **16 %** des cas, dans une étude en Islande et dans le registre des États-Unis.
+4. **Ne pas redonner** : la rechute peut être foudroyante. Exception : un médicament vital sans remplaçant, sur avis spécialisé.
+
+**Le chiffre qui fait peur n'est pas l'ALAT seule.** Une ALAT haute **avec** une bilirubine haute est plus sérieuse. Et surtout le **TP** (taux de prothrombine) qui **chute**, ou l'INR qui monte : le foie ne fabrique plus assez de facteurs de la coagulation. Avec de la **confusion**, c'est l'urgence, et peut-être la **greffe** [[6]](#source-dili-2022).
+
+**Une exception au « rien à faire qu'arrêter »** : le **paracétamol** a un antidote, la N-acétylcystéine. Voir [les intoxications par les antalgiques](../intoxications-antalgiques-metaboliques/).
+
+Au-delà d'**un an** d'anomalies, on parle de forme **chronique** [[6]](#source-dili-2022).
+
+<Verif
+  question="ALAT 120 (N 40), PAL 480 (N 120), peau jaune, démangeaisons. Quel type ?"
+  options={["Cholestatique", "Hépatocellulaire", "Mixte"]}
+  correct={0}
+  explication="ALAT : 3 fois N. PAL : 4 fois N. R = 3 ÷ 4 = 0,75, donc 2 ou moins : cholestatique."
+/>
+
+## Le rein
+
+La **créatinine** monte. Avant de dire « rein abîmé », on se demande **où** est le problème.
+
+| Type | Ce qui se passe | Exemples | À l'arrêt, le rein |
+| --- | --- | --- | --- |
+| **Fausse alerte** (sécrétion de créatinine bloquée) | la créatinine sort moins, **le rein va bien** | **triméthoprime**, dolutégravir, cobicistat, cimétidine | n'a jamais été touché |
+| **Panne de pression** (insuffisance rénale fonctionnelle) | le filtre manque de pression, sans lésion | **IEC, sartans, diurétiques**, gliflozines | récupère vite |
+| **Lésion du tube** (nécrose tubulaire, cristaux) | les cellules du tube meurent, ou des cristaux bouchent | **aminosides**, vancomycine, ténofovir ; sulfamides | récupère lentement, parfois mal |
+| **Réaction immune** (néphrite interstitielle) | les défenses enflamment le tissu entre les tubes | bêta-lactamines, **inhibiteurs de la pompe à protons** | récupère si l'arrêt est rapide |
+| **Pression et lésion** | les deux à la fois | **AINS**, ciclosporine, tacrolimus | variable |
+
+D'après [[7]](#source-rein-2025). Pour reconnaître la fausse alerte, on dose la **cystatine C**, une autre mesure du filtre : elle reste normale [[7]](#source-rein-2025).
+
+**L'aminoside** entre dans la cellule du tube par une porte, s'**accumule**, et la tue. C'est pour cela qu'on le donne **en une seule injection par jour, peu de jours** : voir [les aminosides](../aminosides-glycopeptides/).
+
+**La néphrite interstitielle aiguë** est une **allergie du rein** : bêta-lactamines, rifampicine, **inhibiteurs de la pompe à protons**. Elle vient **quelques semaines** après une première prise, ou **3 à 5 jours** après une reprise [[7]](#source-rein-2025). La dose n'y est pour rien. Fièvre et boutons **peuvent manquer**.
+
+**La conduite devant une créatinine qui monte** :
+
+1. relire l'ordonnance et les achats sans ordonnance : **AINS** ?
+2. chercher la **déshydratation**, et mesurer **potassium** et urines ;
+3. **suspendre** avec le prescripteur ce qui aggrave, **adapter** les doses des médicaments éliminés par le rein ;
+4. contrôler en quelques jours. Pas de retour à la normale : avis du néphrologue.
+
+<Explorer
+  title="Où est le problème ?"
+  task="Trois créatinines hautes, trois causes."
+  items={[
+    { label: "La pression", scene: "filter-outflow", states: ["Sans IEC", "Avec IEC"], off: "La sortie du filtre est serrée : la pression tient.", on: "La sortie s'ouvre : la pression baisse, on filtre moins.", text: "Pas de lésion. Mais avec une diarrhée ou un AINS, le rein peut s'arrêter." },
+    { label: "Le tube", scene: "tubule-worn", states: ["Tube sain", "Sous aminoside"], off: "La paroi du tube est intacte.", on: "Des cellules meurent et se détachent.", text: "Il faut des jours ou des semaines pour réparer." },
+    { label: "Les cristaux", scene: "tubule-crystal", states: ["Urine abondante", "Urine rare"], off: "Le médicament reste dissous.", on: "Il cristallise et bouche le tube.", text: "La prévention tient en un mot : boire, ou perfuser assez." },
+  ]}
+/>
+
+<Verif
+  question="Sous cotrimoxazole (sulfamide + triméthoprime), la créatinine passe de 80 à 100 µmol/L en 3 jours, puis reste stable. Le patient va bien, la cystatine C est normale. Que penser ?"
+  options={["Le rein est détruit", "Fausse alerte probable : la créatinine sort moins", "Une allergie du rein, certaine"]}
+  correct={1}
+  explication="Le triméthoprime gêne la sortie de la créatinine sans abîmer le filtre. La cystatine C normale le confirme. On surveille tout de même le potassium et la suite."
+/>
+
+## Le sang
+
+### Les globules blancs : l'agranulocytose
+
+Les **neutrophiles** (PNN) tuent les bactéries. On parle d'agranulocytose sous **0,5 × 10⁹/L** (500 par mm³) ; dans la plupart des cas, ils sont même **sous 0,1** [[8]](#source-agranulocytose-2020). Une infection peut alors tuer en quelques heures.
+
+| | |
+| --- | --- |
+| **Fréquence** | environ **5 à 10** cas par million d'habitants et par an |
+| **Suspects** | **clozapine** (environ 1 %), **antithyroïdiens**, sulfasalazine, cotrimoxazole, bêta-lactamines |
+| **Quand ?** | **pendant** le traitement, ou dans les **7 jours** après l'arrêt |
+| **Signes** | **fièvre, mal de gorge**, plaies de la bouche |
+| **Issue** | **moins de 10 %** de décès ; plus chez la personne âgée |
+
+D'après [[8]](#source-agranulocytose-2020).
+
+**La règle** : **fièvre ou mal de gorge sous un de ces médicaments = numération le jour même** [[12]](#source-rcp-clozapine) [[11]](#source-rcp-carbimazole).
+
+**La prise de sang systématique** : la **numération** (NFS : le compte des cellules du sang) se fait avant la clozapine, puis **chaque semaine pendant 18 semaines**, puis chaque mois jusqu'à un an ; le détail est dans [les antipsychotiques](../antipsychotiques/) [[12]](#source-rcp-clozapine). Sous carbimazole : avant, puis **chaque semaine pendant 6 semaines** [[11]](#source-rcp-carbimazole). Entre deux prises de sang, c'est la **fièvre** qui alerte.
+
+**Si elle est confirmée** : arrêt, prélèvements, **antibiotiques larges par la veine** sans attendre. Un facteur de croissance (**G-CSF**) est souvent donné ; son bénéfice n'est pas prouvé [[8]](#source-agranulocytose-2020). La moelle repart en moins d'un mois en général. **Ce médicament n'est plus jamais redonné.**
+
+### Les plaquettes : la thrombopénie immune
+
+La **quinine** en est le modèle. Certaines personnes ont un **anticorps** qui ne tient sur les plaquettes que si la quinine est là. Les plaquettes marquées sont alors **détruites** [[9]](#source-thrombopenie-2009).
+
+- Plaquettes souvent **sous 20 × 10⁹/L** (20 000 par mm³) : petits **points rouges** sur la peau (purpura), saignements [[9]](#source-thrombopenie-2009).
+- À l'arrêt, elles remontent en **1 à 2 jours**, et sont normales en une semaine [[9]](#source-thrombopenie-2009).
+- L'anticorps reste **des années** : on évite ce produit **à vie**. Pour la quinine, cela veut dire aussi le **tonic** et le « bitter » [[9]](#source-thrombopenie-2009).
+
+**L'héparine est à part** : ses plaquettes basses donnent des **caillots**, pas des saignements. Voir [les héparines](../heparines/).
+
+<Explorer
+  title="Deux cellules qui disparaissent"
+  task="Regardez chaque population."
+  items={[
+    { label: "Les neutrophiles", scene: "white-cells", states: ["Normal", "Agranulocytose"], off: "Ils sont assez nombreux pour tuer les bactéries.", on: "Il n'y en a presque plus. La moindre bactérie passe.", text: "Le patient n'a parfois que de la fièvre : sans neutrophiles, il n'y a pas de pus." },
+    { label: "Les plaquettes", scene: "platelet-tag", states: ["Sans quinine", "Avec quinine"], off: "Les plaquettes circulent.", on: "Un anticorps se colle dessus. Elles sont détruites.", text: "L'anticorps n'agit qu'en présence du médicament. D'où la remontée rapide à l'arrêt." },
+  ]}
+/>
+
+<Verif
+  question="Une femme sous carbimazole a mal à la gorge et 38,5 °C un samedi. Que faire ?"
+  options={["Du paracétamol, et une prise de sang lundi", "De l'amoxicilline, sans prise de sang", "Une numération en urgence, sans reprendre le carbimazole avant le résultat"]}
+  correct={2}
+  explication="Une agranulocytose peut tuer en heures. On vérifie les neutrophiles le jour même. L'antibiotique seul masquerait le problème."
+/>
+
+## Le poumon
+
+Le médicament enflamme ou **durcit** le tissu entre les alvéoles : c'est une **pneumopathie interstitielle**.
+
+| Médicament | Ce qui compte |
+| --- | --- |
+| **Bléomycine** | **dose totale**, âge, rein, oxygène à forte dose |
+| **Amiodarone** | dose et durée ; elle reste des mois |
+| **Nitrofurantoïne** | forme **aiguë** en heures ou jours ; forme **lente** après des mois |
+| **Méthotrexate** | peut venir à faible dose |
+| **Immunothérapies du cancer** | le système immunitaire attaque le poumon |
+
+D'après [[10]](#source-poumon-2018) [[15]](#source-rcp-bleomycine) [[14]](#source-rcp-amiodarone) [[13]](#source-rcp-nitrofurantoine).
+
+**Les signes trompent** : **toux sèche**, **essoufflement**, parfois fièvre. On pense à une bronchite. La **radiographie peut être normale** : c'est le **scanner** qui montre. On écarte une infection. Le **transfert du CO**, qui mesure le passage des gaz des alvéoles vers le sang, baisse tôt [[10]](#source-poumon-2018).
+
+**La conduite** : **arrêter** le suspect avec le prescripteur, vite. Un corticoïde se discute dans les formes graves : les preuves sont faibles [[10]](#source-poumon-2018). Une fibrose installée **ne recule pas**.
+
+<Explorer
+  title="Un poumon qui se raidit"
+  task="Comparez deux inspirations."
+  items={[
+    { label: "Le tissu du poumon", scene: "lung-stiff", states: ["Souple", "Durci"], off: "Le poumon se gonfle largement.", on: "La paroi est épaisse. Il se gonfle peu, et l'oxygène passe mal.", text: "Le patient respire vite et court. En général, il ne siffle pas." },
+  ]}
+/>
+
+## Le cœur
+
+| Atteinte | Exemple | Ce qu'on surveille |
+| --- | --- | --- |
+| **Rythme** : QT long | antiarythmiques, certains antibiotiques et psychotropes | **ECG**, potassium |
+| **Muscle** : il s'affaiblit | **doxorubicine** | **dose totale** reçue dans la vie, échographie |
+| **Eau et sel** | AINS, corticoïdes | poids, chevilles, souffle |
+| **Inflammation** : myocardite | **immunothérapies** du cancer | essoufflement, douleur, malaise : ECG et troponine le jour même |
+
+D'après [[18]](#source-rcp-citalopram) [[19]](#source-rcp-sotalol) [[16]](#source-rcp-doxorubicine) [[17]](#source-inca-ici-2025). La ligne « eau et sel » est détaillée dans [les AINS](../ains/) et [les corticoïdes](../corticoides/). Le compteur de la doxorubicine est dans [les anticancéreux](../anticancereux-cytotoxiques/).
+
+### Le QT long : un danger qui s'additionne
+
+Un QT long expose aux **torsades de pointes**, un trouble du rythme : malaise, syncope, parfois arrêt du cœur. Il faut souvent **plusieurs causes à la fois** [[18]](#source-rcp-citalopram) :
+
+- un ou **deux médicaments** qui allongent le QT ;
+- un **potassium** ou un **magnésium bas** : diurétique, vomissements, diarrhée ;
+- une **femme**, un cœur déjà malade, un QT déjà long.
+
+**Avant d'ajouter** un médicament qui allonge le QT : relire la liste, corriger le potassium, faire un ECG.
+
+### La doxorubicine : la dose de toute une vie
+
+Elle abîme le muscle du cœur, parfois **des mois ou des années** plus tard. Le risque suit la **dose cumulée** : environ **1 à 2 %** à 300 mg/m², puis il monte lentement jusqu'à 450 à 550, et vite au-delà [[16]](#source-rcp-doxorubicine). On mesure la force du cœur (la **fraction d'éjection**) avant et pendant le traitement.
+
+<Explorer
+  title="Deux façons d'abîmer un cœur"
+  task="Le rythme, ou le muscle ?"
+  items={[
+    { label: "Le potassium et le QT", scene: "qt-long", states: ["QT normal", "QT long"], off: "Le cœur se recharge à temps.", on: "Le cœur se recharge en retard. Une torsade peut partir.", text: "Deux médicaments à risque et un potassium bas : trois petites causes, un grand danger." },
+    { label: "La dose totale", scene: "heart-total", states: ["Première cure", "Dose totale haute"], off: "Le compteur est bas. Le cœur se contracte bien.", on: "Le compteur est haut. Le muscle du cœur s'affaiblit.", text: "Le compteur ne revient jamais à zéro, même dix ans après." },
+  ]}
+/>
+
+<Verif
+  question="Une femme prend du citalopram et de l'indapamide, un diurétique. Diarrhée depuis 4 jours, puis syncope. Quel examen d'abord ?"
+  options={["Un scanner du poumon", "Un ECG, avec un dosage du potassium", "Un dosage des ALAT"]}
+  correct={1}
+  explication="Le citalopram allonge le QT ; le diurétique et la diarrhée font baisser le potassium. Ensemble, ils font craindre une torsade de pointes."
+/>
+
+## Le tableau à garder
+
+| Organe | Le signe | L'examen | Trois suspects |
+| --- | --- | --- | --- |
+| **Foie** | fatigue, jaunisse, urines foncées | ALAT, PAL, **TP** | paracétamol, amoxicilline-acide clavulanique, isoniazide |
+| **Rein** | souvent **rien** | créatinine, potassium, urines | AINS, aminoside, IEC + diurétique |
+| **Neutrophiles** | **fièvre, gorge** | numération | clozapine, carbimazole, cotrimoxazole |
+| **Plaquettes** | points rouges, saignements ; **caillots** avec l'héparine | numération | quinine, cotrimoxazole, héparine |
+| **Poumon** | **toux sèche, souffle court** | scanner | amiodarone, nitrofurantoïne, bléomycine |
+| **Cœur** | malaise, essoufflement | ECG, échographie | sotalol, doxorubicine, AINS |
+
+D'après [[6]](#source-dili-2022) [[7]](#source-rein-2025) [[8]](#source-agranulocytose-2020) [[9]](#source-thrombopenie-2009) [[10]](#source-poumon-2018) [[16]](#source-rcp-doxorubicine), et les leçons de chaque médicament.
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
+
+- **Devant tout bilan anormal** : la liste **complète**, avec les **dates** de début. Plantes, compléments, produits sans ordonnance.
+- **Arrêter n'est pas toujours simple** : amiodarone, antiépileptique, immunosuppresseur : on **remplace**, avec le spécialiste.
+- **Déclarez** au centre régional de pharmacovigilance, même sans certitude.
+- **Au comptoir** : fièvre sous antithyroïdien ou clozapine : pas de paracétamol « en attendant ». Numération.
+
+<Explorer
+  title="Face au bilan"
+  task="Que décidez-vous ?"
+  items={[
+    { label: "ALAT à 12 N, TP à 45 %, patient confus", text: "Appel de l'unité de greffe maintenant." },
+    { label: "Créatinine doublée : IEC, diurétique, ibuprofène, diarrhée", text: "Panne de pression : on suspend les trois, on remplit, on contrôle le potassium." },
+    { label: "Plaquettes à 8 × 10⁹/L, crampes nocturnes", text: "Quinine ? On arrête, on hospitalise, et plus jamais de tonic." },
+    { label: "Compléments « minceur » et jaunisse", text: "On demande la boîte. Arrêt et déclaration." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers">
+
+- **Vous voyez le premier signe** : peau jaune, urines foncées, points rouges, toux nouvelle.
+- **Fièvre sous clozapine ou antithyroïdien** : numération **le jour même**, et pas de prise suivante sans avis [[11]](#source-rcp-carbimazole) [[12]](#source-rcp-clozapine).
+- **Diurèse et poids** sous aminoside, vancomycine ou AINS. Une urine rare se signale le jour même.
+- **IPA** (infirmier en pratique avancée) : sous amiodarone, demandez la **toux** à chaque visite.
+
+<Explorer
+  title="Au lit du patient"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Points rouges sur les jambes depuis hier", text: "Appel tout de suite. Numération, pas d'injection dans le muscle." },
+    { label: "Gentamicine, 300 mL d'urine en 24 heures", text: "Appel avant la dose suivante. Créatinine." },
+    { label: "Sous clozapine, mal de gorge, 38,4 °C", text: "Appel immédiat, numération en urgence." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique">
+
+- **Études sur la reproduction** : elles se font chez l'animal [[5]](#source-ich-s5). Un résultat rassurant ne garantit rien pour l'humain. On vérifie : [médicaments et grossesse](../grossesse-medicaments/).
+- **Démangeaisons et ALAT hautes** en fin de grossesse : pensez à la grossesse **et** aux médicaments. Avis obstétrical le jour même.
+- **Antithyroïdien** : fièvre ou mal de gorge, numération le jour même [[11]](#source-rcp-carbimazole).
+
+<Explorer
+  title="En consultation"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Tisane « détox » et peau jaune", text: "Arrêt, bilan du foie et avis le jour même." },
+    { label: "Tonic et quinine chez une femme qui en a déjà saigné", text: "Interdit à vie, y compris la boisson." },
+    { label: "« C'est testé chez l'animal, donc sûr pour bébé »", text: "Non. On cherche les données chez la femme enceinte." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie">
+
+- **Plaies de la bouche et fièvre** : regardez l'ordonnance. Clozapine, carbimazole, méthotrexate : numération **le jour même**, avant tout soin [[8]](#source-agranulocytose-2020).
+- **Gencives qui saignent sans cause** : plaquettes ? Pas d'extraction avant une numération.
+- **AINS** chez un patient sous IEC et diurétique : non. Voir [les AINS](../ains/).
+- **Hépatite passée sous amoxicilline-acide clavulanique** : jamais plus.
+
+<Explorer
+  title="Au fauteuil"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Ulcères de la bouche, 38,7 °C, sous carbimazole", text: "Pas de soin. Numération en urgence, appel au médecin." },
+    { label: "Bulles de sang dans la bouche, bleus partout", text: "15 : plaquettes très basses possibles." },
+    { label: "« J'ai été jaune avec un antibiotique »", text: "Lequel ? On le retrouve avant de prescrire." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie, ergothérapie, orthophonie, podologie">
+
+- **Kinésithérapie** : **douleurs ou faiblesse des muscles** sous statine : voir [les hypolipémiants](../hypolipemiants/). Tendon douloureux sous quinolone : voir [les quinolones](../quinolones-sulfamides/). **Toux sèche et essoufflement** nouveaux sous amiodarone, nitrofurantoïne ou méthotrexate : appel au médecin **le jour même** [[10]](#source-poumon-2018). Le patient n'arrête pas seul.
+- **Ergothérapie** : des **bleus** partout sans chute, de la confusion : appel le jour même.
+- **Orthophonie** : mal de gorge et fièvre sous clozapine : pas de séance, appel **tout de suite** [[12]](#source-rcp-clozapine).
+- **Podologie** : **points rouges** sur les pieds et les jambes, qui ne s'effacent pas à la pression : pas de soin qui coupe, numération **le jour même**. Avec fièvre : le 15.
+
+<Explorer
+  title="En séance"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Rééducation du souffle, sous amiodarone, pire chaque semaine", text: "Ce n'est peut-être pas le muscle. Appel au médecin le jour même." },
+    { label: "Yeux jaunes, urines foncées, très fatigué", text: "Appel le jour même. 15 s'il est confus." },
+    { label: "Points rouges aux chevilles, il va bien", text: "On ne coupe rien. Numération le jour même." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- **Avant l'humain** : fonctions vitales, doses répétées, ADN, reproduction. La **NOAEL** guide la première dose. Les effets **rares** échappent.
+- **Prévisible** : la dose. **Imprévisible** : la personne.
+- **Foie** : R ≥ 5 cellules, R ≤ 2 bile. Le **TP** dit la gravité.
+- **Rein** : fausse alerte, pression, lésion, ou les deux.
+- **Fièvre + clozapine ou antithyroïdien = numération le jour même.**
+- **Quinine** : plaquettes basses ; plus jamais, tonic compris.
+- **Toux sèche qui dure** : relisez l'ordonnance.
+- **Cœur** : le **QT** s'additionne (médicaments, potassium bas) ; la **doxorubicine** se compte sur toute la vie.
+- **On arrête, on cherche autre chose, on déclare, on ne redonne pas.**
+
+**Et Mme Costa ?** Une pharmacienne relit la liste : nitrofurantoïne depuis sept mois. Elle appelle le médecin. La radiographie est presque normale ; le **scanner**, non : le poumon s'est épaissi. Pas d'infection. La nitrofurantoïne est **arrêtée le jour même**, pour toujours. Trois mois plus tard, Mme Costa monte un étage sans s'arrêter ; au deuxième, elle s'essouffle encore. Une partie est restée. Le cas est **déclaré**. Et la prévention des cystites se fait autrement : la nitrofurantoïne ne se donne **pas** au long cours [[13]](#source-rcp-nitrofurantoine).
