@@ -61,6 +61,11 @@ describe('lesson files', () => {
       expect(text.match(/\{\{[a-z][a-z0-9, -]*\}\}/g) ?? []).toEqual([]);
     });
 
+    it('has no Markdown emphasis in cards and questions, which are shown as plain text', () => {
+      const text = JSON.stringify([cards, questions]);
+      expect(text.match(/\*[A-Za-zÀ-ÿ][^*"]*\*/g) ?? []).toEqual([]);
+    });
+
     it('uses only known tracks', () => {
       const used = [lesson, ...cards, ...questions].flatMap((x) => x.tracks);
       expect(used.filter((t) => t !== 'all' && !trackIds.has(t))).toEqual([]);
