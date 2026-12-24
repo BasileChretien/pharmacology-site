@@ -1,0 +1,150 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-napqi
+    type: qroc
+    tracks: [all]
+    stem: "Quelle molécule du foie neutralise la NAPQI et s'épuise lors d'un surdosage ?"
+    answer: "glutathion"
+    explanation: "Le glutathion se lie à la NAPQI. Quand il manque, la NAPQI attaque les cellules du foie."
+    sources: [rcp-paracetamol-iv]
+
+  - id: q-enfant-dose
+    type: calcul
+    tracks: [all]
+    stem: "Un enfant de 14 kg reçoit du paracétamol par la bouche à 15 mg/kg par prise. Combien de mg contient chaque prise ?"
+    answer: "210"
+    explanation: "15 × 14 = 210 mg par prise, toutes les 6 heures."
+    sources: [rcp-doliprane-enfant]
+
+  - id: q-enfant-volume
+    type: calcul
+    tracks: [all]
+    stem: "Même enfant de 14 kg. La suspension contient 24 mg/mL. Quel volume donner par prise, en mL ?"
+    answer: "8,75"
+    explanation: "210 ÷ 24 = 8,75 mL. On remplit la pipette au trait de 14 kg : 14 × 0,625 = 8,75 mL."
+    sources: [rcp-doliprane-enfant]
+
+  - id: q-iv-nourrisson
+    type: calcul
+    tracks: [infirmier, medecine, pharmacie, maieutique]
+    stem: "Un nourrisson de 6 kg doit recevoir du paracétamol dans la veine à 7,5 mg/kg. La solution contient 10 mg/mL. Quel volume préparer, en mL ?"
+    answer: "4,5"
+    explanation: "7,5 × 6 = 45 mg, puis 45 ÷ 10 = 4,5 mL. Préparer 45 mL serait un surdosage de dix fois."
+    sources: [rcp-paracetamol-iv]
+
+  - id: q-max-45kg
+    type: calcul
+    tracks: [all]
+    stem: "Une femme de 45 kg, au foie sain, prend du paracétamol par la bouche. Quel est son maximum par jour, en mg ?"
+    answer: "2700"
+    explanation: "Au-dessous de 50 kg, la limite est de 60 mg/kg par jour, sans dépasser 3 g : 60 × 45 = 2 700 mg."
+    sources: [rcp-doliprane]
+
+  - id: q-max-alcool
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 80 kg a un alcoolisme chronique. Quel est son maximum de paracétamol par jour ?"
+    options:
+      - { text: "2 g", correct: true }
+      - { text: "3 g" }
+      - { text: "4 g" }
+      - { text: "4,8 g, soit 60 mg/kg" }
+    explanation: "L'alcoolisme chronique est un facteur de risque : le maximum est de 2 g par jour, malgré le poids."
+    sources: [rcp-doliprane]
+
+  - id: q-facteurs
+    type: qrm
+    tracks: [all]
+    stem: "Quelles situations rendent le paracétamol plus dangereux pour le foie ?"
+    options:
+      - { text: "Une dénutrition", correct: true }
+      - { text: "Un traitement par un inducteur enzymatique", correct: true }
+      - { text: "Un alcoolisme chronique", correct: true }
+      - { text: "Une hypertension bien contrôlée" }
+    explanation: "Les réserves de glutathion sont plus basses, ou la NAPQI se forme davantage."
+    sources: [rcp-doliprane, rcp-paracetamol-iv]
+
+  - id: q-intox-1h
+    type: qru
+    tracks: [all]
+    stem: "Une adolescente de 50 kg a avalé 10 g de paracétamol il y a une heure. Elle n'a aucun signe. Quelle est la bonne conduite ?"
+    options:
+      - { text: "La surveiller à la maison jusqu'au lendemain" }
+      - { text: "Doser le paracétamol tout de suite, et la laisser rentrer si le chiffre est bas" }
+      - { text: "Attendre la 4e heure à la maison, puis l'envoyer faire le dosage" }
+      - { text: "L'adresser immédiatement à l'hôpital", correct: true }
+    explanation: "L'absence de signe est habituelle au début. Le foie est atteint en 12 à 48 heures, et l'antidote agit d'autant mieux qu'il est donné tôt."
+    sources: [rcp-doliprane]
+
+  - id: q-nac-dose
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient de 60 kg reçoit de la N-acétylcystéine dans la veine : 150 mg/kg, puis 50 mg/kg, puis 100 mg/kg. Quelle est la dose totale, en g ?"
+    answer: "18"
+    explanation: "150 + 50 + 100 = 300 mg/kg ; 300 × 60 = 18 000 mg, soit 18 g en 21 heures."
+    sources: [rcp-nac]
+
+  - id: q-nac-reaction
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Vingt minutes après le début de la N-acétylcystéine, un patient a des rougeurs et de l'urticaire, sans chute de tension. Que faire ?"
+    options:
+      - { text: "Arrêter et ne plus jamais en donner" }
+      - { text: "Ralentir ou interrompre, traiter, puis reprendre plus lentement", correct: true }
+      - { text: "Continuer sans rien changer : ce n'est pas une vraie allergie" }
+    explanation: "Ces réactions surviennent surtout pendant la première perfusion, rapide. L'antidote reste nécessaire et n'a pas de contre-indication."
+    sources: [rcp-nac]
+
+  - id: q-doublon
+    type: calcul
+    tracks: [all]
+    stem: "Un patient prend 1 g de paracétamol 3 fois par jour, plus 2 comprimés d'une association contenant 325 mg de paracétamol chacun, 3 fois par jour. Combien de mg de paracétamol prend-il par jour ?"
+    answer: "4950"
+    explanation: "3 × 1 000 = 3 000 mg, et 3 × 2 × 325 = 1 950 mg. Le total est de 4 950 mg : la limite est dépassée."
+    sources: [rcp-doliprane]
+
+  - id: q-avk
+    type: qru
+    tracks: [all]
+    stem: "Une patiente sous warfarine prend 4 g de paracétamol par jour depuis 6 jours pour une arthrose. Que faut-il contrôler ?"
+    options:
+      - { text: "La glycémie" }
+      - { text: "L'INR", correct: true }
+      - { text: "Le TCA" }
+      - { text: "La créatinine" }
+    explanation: "À la dose maximale pendant au moins 4 jours, l'effet de l'antivitamine K peut augmenter. On contrôle l'INR plus souvent, y compris après l'arrêt."
+    sources: [rcp-doliprane]
+
+  - id: q-genou-gonfle
+    type: qru
+    tracks: [reeducation, medecine, infirmier]
+    stem: "Un genou est chaud et gonflé. Le patient prend du paracétamol depuis 3 jours, et le gonflement persiste. Comment l'expliquer ?"
+    options:
+      - { text: "La dose est sûrement trop faible" }
+      - { text: "Le paracétamol n'est pas utilisé comme anti-inflammatoire", correct: true }
+      - { text: "Il faut attendre 2 à 4 semaines" }
+    explanation: "Le paracétamol soulage la douleur et la fièvre. Une articulation chaude et gonflée demande un diagnostic."
+    sources: [mallet-2023, rcp-doliprane]
+
+  - id: q-nomogramme
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Douze heures après une prise unique, à une heure sûre, la concentration de paracétamol est de 50 mg/L. Que conclure avec la ligne « 150 » (150 mg/L à 4 heures, 37,5 mg/L à 12 heures) ?"
+    options:
+      - { text: "50 est inférieur à 150 : pas d'antidote" }
+      - { text: "Le point est au-dessus de la ligne à 12 heures : l'antidote est indiqué", correct: true }
+      - { text: "Le dosage ne s'interprète plus après 4 heures" }
+    explanation: "On compare au chiffre de la même heure : à 12 heures, la ligne est à 37,5 mg/L. L'antidote aide encore, même après la 10e heure."
+    sources: [jeong-2022, rcp-doliprane]
+
+  - id: q-prises-etalees
+    type: qru
+    tracks: [all]
+    stem: "Pour une rage de dents, un homme a pris 1 g de paracétamol toutes les 3 heures pendant deux jours. Il se sent bien. Que faire ?"
+    options:
+      - { text: "Le rassurer : aucune prise n'a atteint 7,5 g" }
+      - { text: "Lui conseiller d'attendre 4 heures entre deux prises, et le revoir dans une semaine" }
+      - { text: "L'adresser à l'hôpital : 8 g par jour pendant deux jours, c'est une intoxication", correct: true }
+    explanation: "Le seuil de 7,5 g vaut pour une prise unique. Des doses trop fortes et répétées menacent aussi le foie, et le nomogramme ne permet pas de se rassurer."
+    sources: [rcp-doliprane, jeong-2022]

@@ -1,0 +1,27 @@
+# Lesson roadmap
+
+What is left to write before the site covers every pharmacology entry of
+[curriculum/curriculum.yaml](../curriculum/curriculum.yaml), in the order it is written. Each batch
+is one pull request, or several when it is large. A lesson too long for one sitting is split.
+"Drafted" means written and still waiting for the author's check.
+
+The first-cycle core (pharmacokinetics, pharmacodynamics, autonomic system, variability, adverse
+effects, prescribing, dispensing, administration) and the anticoagulants are drafted.
+
+| Batch | Lessons | Main entries | State |
+| --- | --- | --- | --- |
+| 1. Pain | Pain and the choice of an analgesic; paracetamol; NSAIDs; opioids; opioid overdose and dependence | med 330, 134, 135, 137, sdd 249, 250; internat 8, 20, 47; ide-prescription; mai-rx-femmes; odo-g-douleur | drafted |
+| 2. Inflammation and allergy | Corticosteroids; antihistamines and anaphylaxis; gout | med 330, 338, sdd 251; internat 19 to 21 | to do |
+| 3. Heart and vessels | Diuretics; renin-angiotensin system; beta blockers; calcium channel blockers; hypertension; heart failure; angina and antiplatelet use; arrhythmias and digoxin; lipid-lowering drugs; plasma volume expanders | med 330, sdd 252, 253, 282; internat 12 to 18, 41, 48; ide-b1 | to do |
+| 4. Metabolism and hormones | Insulins; other antidiabetics; thyroid; osteoporosis; menopause | med 330, 124, sdd 280, 281; internat 22, 40, 43 | to do |
+| 5. Brain and mind | Benzodiazepines and sleep; antidepressants and mood stabilisers; antipsychotics; antiepileptics; migraine; Parkinson, Alzheimer and multiple sclerosis; addictions | med 330, 74, 76 to 78, 80, sdd 256; internat 7, 9 to 11, 46; ipa-rx-psy | to do |
+| 6. Anti-infectives | Principles of antibiotic use; beta-lactams; macrolides and cyclines; aminoglycosides, glycopeptides; quinolones, sulfonamides; tuberculosis; antivirals; HIV; antifungals; parasites and malaria; antiseptics | med 177, sdd 255; internat 23 to 35; mai-socle-infectieux; odo-references | to do |
+| 7. Lungs and gut | Asthma and COPD; acid-related disease; nausea and vomiting; constipation, diarrhoea and spasm | internat 19, 36, 37; ipa lists; ide-b1 | to do |
+| 8. Women, pregnancy, newborn | Contraception; pregnancy; breastfeeding; oxytocics and medical abortion; the newborn; the midwife's list; the nurse's list | med 27, 36, sdd 257; mai tables; ide-prescription | to do |
+| 9. Anaesthesia and mouth | Local anaesthetics and vasoconstrictors; general anaesthesia and sedation; oral adverse effects; podiatry topicals | med 136; odo-g-anesth, odo-a-sedation; podo-prescription | to do |
+| 10. Immunity, cancer, biologics | Immunosuppressants; anticancer drugs; monoclonal antibodies and targeted therapy; growth factors; vaccines; plasma-derived medicines and blood products | med 146, 201, 202, 329, sdd 254, 272, 322; internat 38, 39, 42, 56 to 59 | to do |
+| 11. Poisoning | Principles and antidotes; psychotropics; heart drugs; organ toxicity | med 337, sdd 340; internat 44 to 49 | to do |
+| 12. Patients at risk | The older patient and polypharmacy; adherence and explaining a treatment; skin reactions to drugs | med 115, 130, sdd 264, 266, 352, 354 | to do |
+| 13. Making and proving a medicine | Dosage forms by route; sterile products and parenteral nutrition; clinical trials and critical appraisal; complementary medicine | med 321 to 328; internat 50 to 55; pha-g-biopharma | to do |
+
+After the lessons: the exam simulators of section 3.3 of [PLAN.md](PLAN.md).

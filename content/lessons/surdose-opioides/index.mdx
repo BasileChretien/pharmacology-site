@@ -1,0 +1,399 @@
+---
+title: "Surdose et dépendance aux opioïdes"
+summary: "Reconnaître une surdose d'opioïde, agir dans les premières minutes, utiliser la naloxone et ses pièges, et distinguer dépendance et addiction."
+level: cycle-2
+tracks: [all]
+curriculum: ["med-r2c:78", "med-r2c:337", "med-r2c:sdd-340", "pha-internat:47", "pha-internat:49", pha-a-suivi, ide-b3, ipa-rx-tous, mai-rx-femmes, odo-a-risque]
+review:
+  status: drafted
+sources:
+  - id: has-opioides-2022
+    title: "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l'usage et des surdoses, recommandations, mars 2022"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf"
+    accessed: 2026-12-23
+  - id: rcp-naloxone
+    title: "Naloxone Aguettant 0,4 mg/mL, solution injectable : résumé des caractéristiques du produit, version du 22 février 2019"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/66883896/extrait"
+    accessed: 2026-12-23
+  - id: rcp-prenoxad
+    title: "Prenoxad, solution injectable en seringue préremplie (naloxone) : résumé des caractéristiques du produit, version du 17 mars 2023"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62968616/extrait"
+    accessed: 2026-12-23
+  - id: rcp-oramorph
+    title: "Oramorph 10 mg/5 mL, solution buvable (morphine) : résumé des caractéristiques du produit, version du 2 octobre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65036909/extrait"
+    accessed: 2026-12-23
+  - id: rcp-skenan
+    title: "Skenan L.P. 10 mg, gélule (morphine) : résumé des caractéristiques du produit, version du 23 janvier 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61227030/extrait"
+    accessed: 2026-12-23
+  - id: rcp-fentanyl
+    title: "Durogesic 25 microgrammes/heure, dispositif transdermique (fentanyl) : résumé des caractéristiques du produit, version du 1er juillet 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60914025/extrait"
+    accessed: 2026-12-23
+  - id: rcp-nalbuphine
+    title: "Nalbuphine Renaudin, solution injectable : résumé des caractéristiques du produit, version du 30 mai 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61214830/extrait"
+    accessed: 2026-12-23
+  - id: ipa-arrete-2025
+    title: "Arrêté du 25 avril 2025 modifiant l'arrêté du 18 juillet 2018 fixant les listes permettant l'exercice infirmier en pratique avancée (NOR TSSH2512327A, version initiale)"
+    publisher: "Journal officiel du 30 avril 2025, Légifrance"
+    url: "https://www.legifrance.gouv.fr/eli/arrete/2025/4/25/TSSH2512327A/jo/texte"
+    accessed: 2026-12-09
+  - id: csp-annexe-41-4
+    title: "Code de la santé publique, annexe 41-4 : médicaments et dispositifs médicaux que les sages-femmes peuvent prescrire (version en vigueur au 4 décembre 2026)"
+    publisher: "Légifrance ; texte conservé dans sources/text/mai-annexe-41-4.txt"
+    accessed: 2026-12-04
+  - id: rcp-tramadol
+    title: "Topalgic 50 mg, gélule (tramadol) : résumé des caractéristiques du produit, version du 9 avril 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/63435884/extrait"
+    accessed: 2026-12-23
+updated: 2026-12-23
+---
+
+Un homme ne se réveille pas. Ses lèvres sont bleues, il respire quatre fois par minute. Près de lui, une boîte d'antalgiques. Les gestes des **cinq prochaines
+minutes** décident de sa vie, et n'importe quel soignant doit les connaître. Cette leçon suit [Les antalgiques opioïdes](../opioides/). Elle
+finit par une question que posent presque tous les patients : « Est-ce que je vais devenir dépendant ? »
+
+## Chez qui le risque est-il le plus grand ?
+
+Le risque augmente avec :
+
+- une **dose** forte, qui vient d'augmenter, ou un traitement qui **commence** ;
+- un autre **dépresseur du système nerveux central** : benzodiazépine, gabapentinoïde (gabapentine, prégabaline), alcool ;
+- une **maladie** des poumons, du rein ou du foie, une apnée du sommeil, un **grand âge** ;
+- une **reprise** à l'ancienne dose après un arrêt. Le corps s'était habitué à l'opioïde (c'est la **tolérance**) ; cette habitude a disparu ;
+- un antécédent de surdose ou d'addiction, ou un risque de suicide.
+
+La HAS demande d'informer ces patients **et leur entourage**, qui sera là pour agir : une personne en surdose ne peut pas se soigner seule [[1]](#source-has-opioides-2022).
+
+<Explorer
+  title="La même dose, avant et après un arrêt"
+  task="Un patient fictif reprend son ancienne dose après deux mois sans opioïde."
+  items={[
+    {
+      label: "Marge de sécurité",
+      scene: "vig-margin",
+      states: ["Habitué", "Après l'arrêt"],
+      text: "La distance entre la dose prise et la dose dangereuse, comme image.",
+      off: "Le corps est habitué : la distance est grande.",
+      on: "La tolérance a disparu : la dose d'hier est devenue dangereuse.",
+    },
+  ]}
+/>
+
+## Reconnaître et traiter une surdose
+
+### La reconnaître
+
+Trois signes, la **triade** de la surdose [[1]](#source-has-opioides-2022) :
+
+1. **Conscience** altérée : la personne est somnolente, puis ne répond plus ;
+2. **Respiration** lente : moins de 10 par minute doit alerter ;
+3. **Pupilles** très serrées (**myosis**).
+
+Chez une personne sous opioïde, un myosis **seul** montre que le produit agit, pas qu'elle est en surdose. À l'inverse, une
+personne qui ne se réveille pas et respire mal est en danger **quelles que soient ses pupilles** : on agit d'abord. D'autres produits ont pu être pris en même temps. La **somnolence précède** l'arrêt de la respiration :
+c'est elle qu'on surveille en premier [[4]](#source-rcp-oramorph).
+
+<Explorer
+  title="La respiration sous opioïde"
+  task="Comptez les mouvements dans chaque état."
+  items={[
+    {
+      label: "Fréquence respiratoire",
+      scene: "opioid-breath",
+      states: ["Dose adaptée", "Surdose"],
+      text: "Les poumons, et le tracé des mouvements du thorax pendant le même temps.",
+      off: "Des mouvements amples et réguliers.",
+      on: "Un seul mouvement, petit, puis une longue pause : l'oxygène manque. C'est une urgence vitale.",
+    },
+  ]}
+/>
+
+### La traiter : la naloxone
+
+La **naloxone** est un antagoniste pur. À l'hôpital, elle s'impose quand la respiration passe **au-dessous de 8 par minute** avec une
+conscience altérée [[1]](#source-has-opioides-2022) ; on alerte et on la prépare dès **moins de 10**. L'antidote ne remplace pas l'essentiel : appeler à l'aide, libérer les voies aériennes, donner de l'**oxygène** et **aider à
+respirer**. La dose dépend de la situation [[2]](#source-rcp-naloxone) :
+
+| Situation | Naloxone dans la veine |
+| --- | --- |
+| Respiration freinée après une anesthésie | Petites doses de **1 à 2 µg/kg**, répétées après quelques minutes : l'antalgie est conservée |
+| Surdose | On prévoit une dose initiale de **0,4 à 2 mg**. On ne la pousse pas d'un coup : on injecte **0,1 mg à la fois**, et on s'arrête dès que la respiration suffit |
+| Surdose, réponse insuffisante | On redonne cette dose initiale toutes les 2 à 3 minutes |
+
+Le but est de le faire **respirer**, pas de supprimer toute l'antalgie : une grosse dose d'un coup réveille la douleur et peut
+déclencher un sevrage brutal.
+
+**Le piège de la durée.** Dans la veine, la naloxone agit en 30 secondes à 2 minutes, mais pendant **20 à 30 minutes** seulement [[2]](#source-rcp-naloxone). Beaucoup
+d'opioïdes durent plus longtemps : la surdose peut **revenir**. On garde donc le patient sous surveillance, avec des doses répétées ou une perfusion. Avec un **patch de
+fentanyl**, on retire le patch, mais la peau continue de libérer le produit : la concentration met environ 20 heures ou plus à baisser de moitié [[6]](#source-rcp-fentanyl).
+
+<Explorer
+  title="L'antidote et sa durée"
+  task="Regardez d'abord le récepteur, puis avancez dans le temps."
+  items={[
+    {
+      label: "Sur le récepteur",
+      scene: "naloxone-swap",
+      states: ["Surdose", "Après la naloxone"],
+      text: "Le récepteur opioïde dans la membrane d'un neurone. La gélule est l'opioïde, la forme bleue la naloxone.",
+      off: "L'opioïde occupe le récepteur et envoie un signal : la respiration ralentit.",
+      on: "La naloxone a pris sa place, sans envoyer de signal. L'opioïde n'est pas détruit : il attend à côté.",
+    },
+    {
+      label: "Dans le temps",
+      scene: "naloxone-short",
+      states: ["Juste après l'injection", "Plus tard"],
+      text: "Le trait plein est l'opioïde, le trait en tirets la naloxone. Les deux points se lisent au même moment.",
+      off: "La naloxone domine : le patient respire.",
+      on: "La naloxone est presque partie, l'opioïde est encore là : la surdose peut revenir.",
+    },
+  ]}
+/>
+
+**Ce que la naloxone ne fait pas** :
+
+- elle n'agit que sur les opioïdes : une benzodiazépine ou l'alcool pris en même temps continuent d'agir [[2]](#source-rcp-naloxone) ;
+- elle est **moins efficace** contre la **buprénorphine**, très fortement fixée au récepteur [[3]](#source-rcp-prenoxad) ;
+- en surdose, le **tramadol** peut aussi donner des **convulsions**. La naloxone aide à respirer, mais les convulsions se traitent par le **diazépam**, à l'hôpital
+  [[10]](#source-rcp-tramadol).
+
+Elle est donnée avec prudence en cas de maladie grave du cœur : la tension peut monter et le cœur s'accélérer [[2]](#source-rcp-naloxone).
+
+### En dehors de l'hôpital
+
+1. Protéger la personne, et appeler le **15** (ou le 112). **Répond-elle ? Respire-t-elle ?**
+2. **Retirer un patch** d'opioïde s'il y en a un [[6]](#source-rcp-fentanyl).
+3. Agir selon la respiration, et donner la **naloxone prête à l'emploi** dès qu'on l'a [[1]](#source-has-opioides-2022) [[3]](#source-rcp-prenoxad) :
+
+| Ce que l'on voit | Ce que l'on fait |
+| --- | --- |
+| Elle **ne respire pas** | **Massage cardiaque** tout de suite, avec les consignes du 15. Une autre personne donne la naloxone |
+| Elle respire **très lentement**, moins de 10 fois par minute | Naloxone. Décrire la respiration au 15, suivre ses consignes, ne pas la quitter des yeux : elle peut s'arrêter |
+| Elle respire bien, 10 à 12 fois par minute ou plus, mais dort | **Position latérale de sécurité** : sur le côté, pour que la gorge reste libre. Continuer à surveiller |
+
+4. Pas de mieux après **2 à 3 minutes**, ou une rechute : une **deuxième dose** [[3]](#source-rcp-prenoxad) [[1]](#source-has-opioides-2022).
+5. **Rester** jusqu'aux secours, même si elle se réveille. Le kit ne traite pas toute la surdose : il fait gagner du temps. Une surveillance de plusieurs heures à
+   l'hôpital est nécessaire [[3]](#source-rcp-prenoxad).
+
+**Dans un kit.** Il en existe à pulvériser dans le nez et à injecter dans un muscle. La seringue de Prenoxad, par exemple, contient **5 doses** de 0,4 mL, séparées par des
+traits noirs. On allonge la personne sur le dos, on pique dans le muscle extérieur de la cuisse, à travers les vêtements si besoin, on pousse jusqu'au premier trait, et on
+note l'heure [[3]](#source-rcp-prenoxad).
+
+<Explorer
+  title="Trois personnes, trois gestes"
+  task="Le 15 est appelé. Quel est votre premier geste ? Les cas sont fictifs."
+  items={[
+    { label: "Aucune respiration", text: "Massage cardiaque, sans attendre. La naloxone est donnée par une autre personne, ou dès que possible." },
+    { label: "4 respirations par minute", text: "Naloxone tout de suite, et le dire au 15. Si la respiration s'arrête, on commence le massage." },
+    { label: "12 par minute, endormie", text: "Position latérale de sécurité, sans la quitter. Si la respiration ralentit, naloxone." },
+  ]}
+/>
+
+La HAS demande au prescripteur de se demander, à chaque ordonnance d'opioïde, si un **kit de naloxone** est utile [[1]](#source-has-opioides-2022).
+
+<Verif
+  question="Une patiente fictive en surdose de méthadone, un opioïde de longue durée, se réveille après la naloxone et veut rentrer chez elle. Que faire ?"
+  options={["La laisser partir : l'antidote a agi", "La garder sous surveillance : la surdose peut revenir", "Lui redonner sa méthadone tout de suite"]}
+  correct={1}
+  explication="La naloxone agit 20 à 30 minutes dans la veine. L'opioïde, encore présent, peut de nouveau arrêter la respiration."
+/>
+
+## Dépendance et sevrage : deux mots à séparer
+
+| | Dépendance physique | Trouble de l'usage (addiction) |
+| --- | --- | --- |
+| Ce que c'est | Une **adaptation** normale du corps à un traitement régulier | Une perte de **contrôle** : la personne continue malgré les dommages |
+| Signe | Un **sevrage** (ou « manque ») à l'arrêt brutal : sueurs, bâillements, nez qui coule, crampes, diarrhée, courbatures, pupilles larges [[4]](#source-rcp-oramorph) | Une envie intense de consommer (le **craving**), des quantités plus grandes que prévu, des essais d'arrêt qui échouent, le travail et les proches délaissés |
+| Chez qui | Tout patient traité assez longtemps | Certains patients seulement |
+| Conduite | **Diminuer par étapes** | En parler sans juger, orienter, protéger avec de la naloxone |
+
+Le diagnostic d'addiction demande **au moins 2 critères sur 11**, sur 12 mois, avec une gêne réelle dans la vie [[1]](#source-has-opioides-2022).
+
+La **tolérance** est un troisième phénomène : la même dose fait moins d'effet avec le temps. Une dose qui monte ne prouve donc pas une addiction. On demande **qui** l'a
+augmentée et **pourquoi** : le médecin, contre une douleur qui revient ? Ou la personne seule, pour se sentir mieux ?
+
+Deux questionnaires aident à repérer le risque [[1]](#source-has-opioides-2022) :
+
+| | ORT (*Opioid Risk Tool*) | POMI (*Prescription Opioid Misuse Index*) |
+| --- | --- | --- |
+| Quand | **Avant** de prescrire | **Pendant** le traitement |
+| Ce qu'il demande | Antécédents d'alcool, de drogues, de maladie psychique ; âge | A-t-on pris plus que prescrit ? Plus souvent ? Renouvelé trop tôt ? Senti un effet stimulant ? |
+| Résultat | 4 à 7 : risque modéré ; 8 ou plus : élevé | 2 « oui » sur 5 ou plus : mésusage possible |
+
+### Comment diminuer ?
+
+La HAS recommande une baisse **lente, régulière et planifiée**. Elle précise qu'aucun schéma n'est vraiment validé : il n'y a donc pas de chiffre à apprendre
+[[1]](#source-has-opioides-2022). Les principes :
+
+1. **soulager d'abord** la douleur par d'autres moyens ;
+2. **prévenir** : une douleur peut réapparaître pendant la baisse. C'est parfois le sevrage, et non la preuve que l'opioïde reste nécessaire ;
+3. des signes de sevrage ? La baisse est **trop rapide** : on en parle, on ralentit ;
+4. au-delà de **6 mois** de traitement d'une douleur chronique hors cancer, essayer une baisse, pour vérifier que l'opioïde sert encore.
+
+<Explorer
+  title="La tolérance"
+  task="La tolérance est installée : comparez l'effet de la dose de départ et celui d'une dose augmentée."
+  items={[
+    {
+      label: "Dose et effet",
+      scene: "tolerance-dose",
+      states: ["Même dose", "Dose augmentée"],
+      text: "À gauche, la dose ; à droite, le soulagement (barre). Le cadre en tirets rappelle le soulagement du début. Les hauteurs sont arbitraires.",
+      off: "Une fois la tolérance installée, la dose de départ soulage moins.",
+      on: "Il faut plus de médicament pour retrouver le soulagement du début. Avant d'augmenter, on vérifie que la maladie n'a pas progressé.",
+    },
+  ]}
+/>
+
+### Traiter une addiction aux opioïdes
+
+Le médicament ne suffit pas : on traite aussi la douleur, les troubles psychiques et les difficultés sociales, avec une équipe d'addictologie [[1]](#source-has-opioides-2022).
+
+Le **traitement de substitution** remplace un usage dangereux par une prise régulière, suivie, qui évite le manque [[1]](#source-has-opioides-2022) :
+
+| | Méthadone | Buprénorphine |
+| --- | --- | --- |
+| Type | Agoniste complet | Agoniste **partiel**, fixé très fort au récepteur |
+| Quand la HAS la propose | Pour **réduire** d'abord la consommation | Pour **arrêter** la consommation |
+| Pourquoi | Elle ne chasse pas les autres opioïdes | Fixée très fort et peu active, elle gêne l'effet des autres opioïdes |
+| Risque de surdose | Plus élevé | Plus faible, mais réel avec d'autres sédatifs |
+| Cœur | Peut allonger l'intervalle **QT** de l'électrocardiogramme, avec un risque de trouble du rythme grave : on contrôle cet examen avant de commencer s'il y a un autre risque | |
+| Première ordonnance | Médecin d'un centre d'addictologie ou d'un hôpital | Tout médecin |
+| Première prise | 20 à 40 mg le premier jour, puis une hausse lente | De préférence quand des signes de manque sont apparus : plus tôt, elle peut chasser l'opioïde et provoquer le sevrage |
+
+<Explorer
+  title="Pourquoi attendre avant la buprénorphine"
+  task="Regardez ce qui occupe le récepteur."
+  items={[
+    { label: "Trop tôt", text: "L'opioïde occupe encore les récepteurs. La buprénorphine peut le chasser, et elle active moins : le patient risque d'être brusquement en manque. On décale la prise, ou on commence par une dose plus faible." },
+    { label: "Au bon moment", text: "Des signes de manque sont là : les récepteurs se sont libérés. La buprénorphine les occupe et soulage." },
+  ]}
+/>
+
+<Verif
+  question="Un patient fictif traité depuis deux mois par morphine pour un cancer demande : « Je suis accro ? » Il prend ses doses comme prévu, et a des sueurs s'il en oublie une."
+  options={["Oui, les sueurs le prouvent", "Non : c'est une dépendance physique, une adaptation attendue", "Non : la morphine ne donne jamais d'addiction"]}
+  correct={1}
+  explication="Des signes de sevrage montrent une adaptation du corps. L'addiction suppose une perte de contrôle malgré les dommages. Elle est possible sous morphine : on la recherche, sans la confondre."
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · prescrire et délivrer la naloxone">
+
+- À **chaque** ordonnance d'opioïde, se demander si la naloxone prête à l'emploi est utile, et l'expliquer à l'entourage [[1]](#source-has-opioides-2022). Le kit à injecter dans un muscle peut être délivré **sans ordonnance** ; l'ordonnance
+  permet le remboursement. Pour les sprays, la règle dépend du produit (texte de 2022).
+- **Expliquer le kit en quatre phrases** : « Il sert si la personne ne se réveille pas ou respire très lentement. Appelez d'abord le 15. Donnez une dose, puis une autre
+  après 2 à 3 minutes si rien ne change. Restez avec elle, même réveillée. »
+- Rappeler de garder l'opioïde **hors de portée des enfants**, dans son emballage, et de ne jamais le donner à quelqu'un d'autre
+  [[1]](#source-has-opioides-2022).
+- Revoir l'ordonnance d'un patient qui a fait une surdose : dose, rein, autres sédatifs, produits pris sans ordonnance.
+- Une **morphine LP** continue à libérer sa dose pendant 12 heures : la surveillance dure plus longtemps que l'effet de la naloxone [[5]](#source-rcp-skenan).
+- Pas de réponse malgré **10 mg** de naloxone au total : d'après le RCP, l'opioïde n'est pas en cause : on cherche une autre explication [[2]](#source-rcp-naloxone). Une exception à garder en tête : la
+  **buprénorphine**, sur laquelle la naloxone est moins efficace [[3]](#source-rcp-prenoxad).
+
+<Explorer
+  title="Trois patients au comptoir"
+  task="À qui parler de naloxone en premier ? Les cas sont fictifs."
+  items={[
+    { label: "Morphine et diazépam", text: "Un opioïde fort et une benzodiazépine : le risque est élevé. Appeler le prescripteur, parler de la naloxone et former un proche." },
+    { label: "Tramadol, 3 jours, entorse", text: "Traitement bref, sans autre sédatif : le risque est plus faible. Vérifier les autres médicaments, expliquer la somnolence." },
+    { label: "Reprise après un sevrage", text: "La tolérance a disparu : l'ancienne dose peut tuer. C'est une situation où la naloxone doit être à la maison." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Sciences infirmières · préparer et surveiller">
+
+**Exercice : diluer la naloxone.** Une ampoule contient 0,4 mg dans 1 mL. On la complète avec 9 mL de sérum physiologique : 0,4 mg dans
+10 mL, soit **0,04 mg par mL** [[2]](#source-rcp-naloxone). Pour 0,1 mg, on injecte 0,1 ÷ 0,04 = **2,5 mL**.
+
+**Au rythme de** 2,5 mL à la fois, on regarde la respiration entre deux injections.
+
+**Après l'injection** : la vigilance, la fréquence respiratoire et les pupilles, au rythme du protocole du service, bien au-delà de 30 minutes. Une agitation, des vomissements, une douleur qui revient traduisent
+souvent une dose trop forte de naloxone [[2]](#source-rcp-naloxone).
+
+L'infirmier en pratique avancée peut prescrire en urgence un kit de naloxone [[8]](#source-ipa-arrete-2025).
+
+<DoseCalc mode="dilution" title="Diluer une ampoule" task="Changez le volume ajouté et regardez la concentration. Le produit est fictif." />
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · la mère, puis l'enfant">
+
+- **Surdose pendant la grossesse** : la naloxone se donne, pour sauver la mère [[1]](#source-has-opioides-2022).
+- **Nouveau-né dont la mère a reçu un opioïde** pendant le travail : sa respiration peut ralentir, parfois tard [[7]](#source-rcp-nalbuphine). On aide d'abord à respirer. La naloxone,
+  à une dose calculée sur le **poids**, fait partie des produits que la sage-femme peut utiliser en urgence [[9]](#source-csp-annexe-41-4).
+- **Le piège** : si la mère prend un opioïde **depuis longtemps** (méthadone, héroïne), le nouveau-né est dépendant lui aussi. La naloxone peut déclencher un sevrage brutal,
+  avec des convulsions, qui peut être **mortel** à cet âge. Elle se donne alors en milieu médicalisé, par petites doses calculées sur le poids [[3]](#source-rcp-prenoxad).
+- **Mère sous méthadone ou buprénorphine** : on ne l'arrête pas pendant la grossesse, car le risque de rechute est grand. Si elle veut allaiter et que rien ne s'y oppose, on la
+  soutient [[1]](#source-has-opioides-2022).
+- **Mère traitée longtemps par un opioïde** : l'enfant est surveillé pour un **sevrage** [[4]](#source-rcp-oramorph).
+
+<Explorer
+  title="Deux nouveau-nés, deux risques"
+  task="Reliez l'histoire de la mère au risque de l'enfant."
+  items={[
+    { label: "Nalbuphine pendant le travail", text: "Le risque est une respiration trop lente, dans les heures qui suivent. On surveille la respiration." },
+    { label: "Méthadone toute la grossesse", text: "Le risque est un sevrage, dans les jours qui suivent. On surveille l'agitation, les pleurs, l'alimentation, et on n'arrête pas le traitement de la mère de soi-même." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · au fauteuil">
+
+- **Avant** une anesthésie ou une sédation, demander : opioïde, méthadone ou buprénorphine, benzodiazépine, alcool ?
+- Un patient sous **buprénorphine** ou **méthadone** a mal comme un autre : non opioïdes d'abord, à dose complète, et un avis spécialisé s'il faut aller plus loin. Pas de nalbuphine : elle bloque
+  l'effet de la méthadone et peut déclencher un sevrage [[7]](#source-rcp-nalbuphine).
+- Un patient qui s'endort et respire mal au fauteuil : on arrête tout, on le stimule, on libère les voies aériennes, on appelle le 15.
+
+<Explorer
+  title="Un patient trop calme"
+  task="Dans quel ordre agissez-vous ?"
+  variant="scale"
+  items={[
+    { tick: "1", label: "Stimuler", text: "L'appeler, le toucher : répond-il ? Tout arrêter, vider la bouche." },
+    { tick: "2", label: "Appeler", text: "Il ne répond pas : on appelle le 15 tout de suite, sans compter d'abord." },
+    { tick: "3", label: "Regarder et aider", text: "Respire-t-il ? Combien de fois ? Oxygène, aide à la respiration, naloxone si le cabinet en a, massage s'il ne respire pas." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie et pédicurie-podologie · à domicile, seul avec le patient">
+
+Vous êtes parfois le premier à entrer dans la chambre. Un patient sous opioïde qui « dort bien » à 11 heures doit être **réveillé** : s'il ne se réveille pas, on suit
+les gestes de la partie « En dehors de l'hôpital ». Cherchez un **patch** et retirez-le [[6]](#source-rcp-fentanyl) ; demandez à la famille où est la naloxone.
+
+<Explorer
+  title="Endormi ou en surdose ?"
+  task="Comparez les deux patients fictifs."
+  items={[
+    { label: "Il dort", text: "Il ouvre les yeux quand on l'appelle, répond, respire régulièrement." },
+    { label: "Il est en danger", text: "Il ne répond pas, ou se rendort aussitôt. Il ronfle, fait des pauses, respire moins de 10 fois par minute." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- Conscience altérée, respiration lente, pupilles serrées : surdose. La somnolence vient la première.
+- 15, naloxone, position latérale de sécurité si la personne respire bien, massage cardiaque si elle ne respire pas.
+- La naloxone répond mal à la buprénorphine, et n'arrête pas les convulsions du tramadol.
+- À l'hôpital : oxygène et aide à la respiration, puis naloxone par petites doses, quand la fréquence passe sous 8 par minute avec une conscience altérée.
+- La naloxone agit 20 à 30 minutes dans la veine : la surdose peut revenir.
+- Dépendance physique, tolérance et addiction sont trois choses différentes. On arrête par étapes.

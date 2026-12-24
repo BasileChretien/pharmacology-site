@@ -1,0 +1,108 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-antidote
+    type: qroc
+    tracks: [all]
+    stem: "Quel est l'antidote d'une surdose d'opioïde ?"
+    answer: "naloxone"
+    explanation: "La naloxone est un antagoniste pur des récepteurs opioïdes : elle prend la place de l'opioïde sans envoyer de signal."
+    sources: [rcp-naloxone]
+
+  - id: q-triade
+    type: qrm
+    tracks: [all]
+    stem: "Quels signes font évoquer une surdose d'opioïde ?"
+    options:
+      - { text: "Une respiration lente", correct: true }
+      - { text: "Des pupilles très larges" }
+      - { text: "Une conscience altérée", correct: true }
+      - { text: "Une diarrhée" }
+    explanation: "Les pupilles sont serrées, et non larges. Des pupilles larges et une diarrhée font plutôt penser à un sevrage."
+    sources: [has-opioides-2022, rcp-naloxone]
+
+  - id: q-dilution
+    type: calcul
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Une ampoule de naloxone (0,4 mg) est diluée dans un volume total de 10 mL. Quel volume injecter pour donner 0,1 mg, en mL ?"
+    answer: "2,5"
+    explanation: "0,4 ÷ 10 = 0,04 mg par mL ; 0,1 ÷ 0,04 = 2,5 mL."
+    sources: [rcp-naloxone]
+
+  - id: q-remorph
+    type: qru
+    tracks: [all]
+    stem: "Un homme porte un patch de fentanyl et fait une surdose. On retire le patch et on injecte de la naloxone : il se réveille. Combien de temps le danger dure-t-il ?"
+    options:
+      - { text: "Quelques minutes : le patch est retiré" }
+      - { text: "30 minutes, la durée de la naloxone" }
+      - { text: "Un jour ou plus : la peau continue de libérer du fentanyl", correct: true }
+    explanation: "Après le retrait, il faut environ 20 heures ou plus pour que la concentration baisse de moitié : le lendemain, il en reste encore près de la moitié. La naloxone, elle, agit 20 à 30 minutes dans la veine."
+    sources: [rcp-fentanyl, rcp-naloxone]
+
+  - id: q-dependance-peur
+    type: qru
+    tracks: [all]
+    stem: "Un patient sous morphine depuis trois semaines pour un cancer craint d'« être drogué » : quand il oublie une prise, il a des sueurs et des bâillements. Que lui dire ?"
+    options:
+      - { text: "Que c'est un début d'addiction, et qu'il faut l'adresser à un centre d'addictologie" }
+      - { text: "Que son corps s'est adapté : c'est une dépendance physique, et l'arrêt se fera par étapes", correct: true }
+      - { text: "Que sa dose est trop forte, et qu'il faut la réduire dès demain" }
+    explanation: "Des signes de sevrage traduisent une dépendance physique, attendue. L'addiction suppose une perte de contrôle malgré les dommages."
+    sources: [has-opioides-2022]
+
+  - id: q-temoin
+    type: qru
+    tracks: [all]
+    stem: "Chez lui, un homme sous morphine ne répond plus et ne respire plus. Sa femme a appelé le 15 et vient de lui donner la naloxone nasale. Que faire tout de suite ?"
+    options:
+      - { text: "Attendre 3 minutes l'effet de la naloxone" }
+      - { text: "Le mettre en position latérale de sécurité" }
+      - { text: "Commencer le massage cardiaque", correct: true }
+      - { text: "Lui donner à boire pour le réveiller" }
+    explanation: "La position latérale est pour une personne qui respire. Sans respiration, on masse, sans attendre l'antidote, avec l'aide du 15."
+    sources: [has-opioides-2022]
+
+  - id: q-myosis-seul
+    type: qru
+    tracks: [all]
+    stem: "Une patiente sous morphine a des pupilles très serrées. Elle parle normalement et respire 14 fois par minute. Que conclure ?"
+    options:
+      - { text: "Elle est imprégnée par l'opioïde, sans signe de surdose", correct: true }
+      - { text: "Elle est en surdose : il faut de la naloxone" }
+      - { text: "La morphine n'agit pas chez elle" }
+    explanation: "Le myosis seul est un signe d'imprégnation. La surdose se juge sur la vigilance et la respiration."
+    sources: [has-opioides-2022]
+
+  - id: q-bup-precoce
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme a pris de l'héroïne il y a une heure. Il demande sa première buprénorphine tout de suite. Quel est le risque ?"
+    options:
+      - { text: "Aucun : c'est aussi un opioïde" }
+      - { text: "Un sevrage brutal, car elle peut chasser l'héroïne et active moins le récepteur", correct: true }
+      - { text: "Une perte définitive de l'effet de la buprénorphine" }
+    explanation: "La buprénorphine est un agoniste partiel, fixé très fort. On attend les premiers signes de manque."
+    sources: [has-opioides-2022]
+
+  - id: q-quatre-par-minute
+    type: qru
+    tracks: [all]
+    stem: "Une femme sous méthadone ne répond pas. Elle respire 4 fois par minute. Le 15 est au téléphone et vous avez un kit de naloxone. Que faire d'abord ?"
+    options:
+      - { text: "La mettre sur le côté et attendre les secours, puisqu'elle respire" }
+      - { text: "Donner la naloxone, et décrire cette respiration au 15", correct: true }
+      - { text: "Attendre de voir ses pupilles avant de décider" }
+    explanation: "Quatre respirations par minute ne suffisent pas pour vivre. On donne l'antidote, on suit les consignes du 15, et on masse si la respiration s'arrête."
+    sources: [has-opioides-2022, rcp-prenoxad]
+
+  - id: q-morphine-lp-rein
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme en insuffisance rénale fait une surdose de morphine à libération prolongée. Deux doses de naloxone l'ont réveillé. Une heure plus tard, il se rendort et respire 8 fois par minute. Pourquoi ?"
+    options:
+      - { text: "La naloxone ne fait plus effet, alors que la morphine est toujours là", correct: true }
+      - { text: "Il est devenu tolérant à la naloxone" }
+      - { text: "La naloxone, à dose répétée, endort" }
+    explanation: "La forme LP libère de la morphine pendant 12 heures, et le rein malade élimine mal son produit actif. La naloxone agit 20 à 30 minutes : il faut des doses répétées ou une perfusion."
+    sources: [rcp-skenan, rcp-naloxone]

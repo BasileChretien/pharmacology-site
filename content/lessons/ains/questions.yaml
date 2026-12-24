@@ -1,0 +1,181 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-cox-estomac
+    type: qroc
+    tracks: [all]
+    stem: "Quelle forme de la cyclo-oxygénase fabrique surtout les prostaglandines qui protègent l'estomac ?"
+    answer: "COX-1"
+    explanation: "Les AINS qui bloquent surtout la COX-1 sont les plus risqués pour le tube digestif."
+    sources: [ansm-ains-2013]
+
+  - id: q-effets-explication
+    type: qrm
+    tracks: [all]
+    stem: "Quels effets des AINS s'expliquent par la baisse des prostaglandines ?"
+    options:
+      - { text: "La baisse de la fièvre", correct: true }
+      - { text: "L'ulcère de l'estomac", correct: true }
+      - { text: "La baisse de la filtration du rein", correct: true }
+      - { text: "La photosensibilité du kétoprofène en gel" }
+    explanation: "Les trois premiers découlent du mécanisme commun. La photosensibilité ne vient pas des prostaglandines : c'est une réaction de la peau à la molécule de kétoprofène, sous l'effet du soleil."
+    sources: [ansm-ains-2013, rcp-ketum]
+
+  - id: q-triple
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 79 ans prend du ramipril (un IEC) et du furosémide (un diurétique). Il achète de l'ibuprofène pour son dos. Quel accident craindre en premier ?"
+    options:
+      - { text: "Une hypoglycémie" }
+      - { text: "Une insuffisance rénale aiguë", correct: true }
+      - { text: "Une constipation" }
+      - { text: "Une hypokaliémie" }
+    explanation: "Âge, IEC et diurétique : la filtration dépend des prostaglandines que l'AINS supprime. Le potassium risque de monter, et non de baisser."
+    sources: [rcp-ibuprofene]
+
+  - id: q-grossesse-gel
+    type: qru
+    tracks: [all]
+    stem: "Une femme enceinte de 30 semaines d'aménorrhée s'est tordu la cheville. Quel conseil donner ?"
+    options:
+      - { text: "Un gel de kétoprofène : sur la peau, il n'y a pas de risque" }
+      - { text: "Une seule prise d'ibuprofène" }
+      - { text: "Du paracétamol, et aucun AINS, même en gel", correct: true }
+      - { text: "Du célécoxib, sélectif donc sûr" }
+    explanation: "À partir de 24 semaines d'aménorrhée, les AINS sont contre-indiqués, quelles que soient la durée et la voie. Seule l'aspirine à faible dose, prescrite, fait exception."
+    sources: [ordre-ains-grossesse, rcp-ketum, rcp-aspirine]
+
+  - id: q-celecoxib-risque
+    type: calcul
+    tracks: [all]
+    stem: "Dans un essai de 3 ans, un évènement cardiovasculaire est survenu chez 3,0 % des patients sous célécoxib 800 mg par jour et chez 0,9 % des patients sous placebo. Combien d'évènements de plus cela fait-il pour 1 000 patients traités ?"
+    answer: "21"
+    explanation: "3,0 % − 0,9 % = 2,1 %, soit 21 évènements de plus pour 1 000 patients en 3 ans. Le risque relatif, 3,4, ne dit pas ce nombre à lui seul."
+    sources: [rcp-celecoxib]
+
+  - id: q-enfant-ibu
+    type: calcul
+    tracks: [all]
+    stem: "Un enfant de 18 kg reçoit de l'ibuprofène à 30 mg/kg par jour, en 3 prises. Combien de mg contient chaque prise ?"
+    answer: "180"
+    explanation: "30 × 18 = 540 mg par jour ; 540 ÷ 3 = 180 mg par prise, au-dessous du plafond de 400 mg."
+    sources: [has-enfant-2016]
+
+  - id: q-ci
+    type: qrm
+    tracks: [all]
+    stem: "Chez quels patients tout AINS est-il contre-indiqué ?"
+    options:
+      - { text: "Un patient qui a eu une crise d'asthme avec l'aspirine", correct: true }
+      - { text: "Un patient qui a une insuffisance cardiaque sévère", correct: true }
+      - { text: "Un patient qui a une arthrose du genou" }
+      - { text: "Un patient qui a saigné d'un ulcère sous kétoprofène", correct: true }
+    explanation: "L'arthrose est au contraire une indication de plusieurs AINS. Les trois autres situations sont des contre-indications communes à la classe."
+    sources: [ansm-ains-2013, rcp-ibuprofene]
+
+  - id: q-angor
+    type: qru
+    tracks: [all]
+    stem: "Un patient a eu un infarctus il y a deux ans. Quels AINS sont formellement contre-indiqués pour cette raison ?"
+    options:
+      - { text: "Le célécoxib et le diclofénac", correct: true }
+      - { text: "Aucun, si l'infarctus a plus d'un an" }
+      - { text: "L'ibuprofène et le naproxène" }
+      - { text: "Tous les AINS, aspirine à faible dose comprise" }
+    explanation: "Une maladie avérée des artères du cœur contre-indique les coxibs et le diclofénac. Les autres AINS demandent une évaluation approfondie. L'aspirine à faible dose, elle, fait souvent partie du traitement."
+    sources: [ansm-ains-2013]
+
+  - id: q-varicelle
+    type: qru
+    tracks: [all]
+    stem: "Un enfant de 4 ans a la varicelle et 39 °C. Quel médicament choisir pour l'inconfort ?"
+    options:
+      - { text: "Ibuprofène" }
+      - { text: "Aspirine" }
+      - { text: "Ibuprofène et aspirine en alternance" }
+      - { text: "Paracétamol", correct: true }
+    explanation: "Un AINS expose à des complications infectieuses graves de la varicelle, et l'aspirine au syndrome de Reye."
+    sources: [ansm-ains-infections, rcp-aspirine]
+
+  - id: q-aspirine-dent
+    type: qru
+    tracks: [all]
+    stem: "Un patient a pris 500 mg d'aspirine avant-hier et doit se faire arracher une dent aujourd'hui. Que prévoir ?"
+    options:
+      - { text: "Rien : la demi-vie de l'aspirine est de 20 minutes" }
+      - { text: "Un saignement plus long, car l'effet sur les plaquettes dure plusieurs jours", correct: true }
+      - { text: "Un saignement normal, car une seule dose ne suffit pas à agir sur les plaquettes" }
+    explanation: "L'aspirine a quitté le sang, mais son blocage est irréversible : les plaquettes exposées restent inactives."
+    sources: [rcp-aspirine]
+
+  - id: q-lithium
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une patiente sous lithium commence du naproxène pour une tendinite. Que risque-t-elle ?"
+    options:
+      - { text: "Une perte d'efficacité du lithium" }
+      - { text: "Une montée du taux de lithium jusqu'à la toxicité", correct: true }
+      - { text: "Aucune interaction, si elle boit de l'eau" }
+    explanation: "Les AINS font monter le taux de lithium dans le sang. L'association est à éviter ; sinon, on dose le lithium de près."
+    sources: [rcp-ibuprofene, rcp-ketoprofene]
+
+  - id: q-canal
+    type: qroc
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Quel vaisseau du fœtus un AINS peut-il fermer trop tôt ?"
+    answer: "canal artériel"
+    explanation: "Le canal artériel relie deux gros vaisseaux et évite les poumons. Sa fermeture avant la naissance fatigue le cœur du fœtus."
+    sources: [rcp-ketoprofene]
+
+  - id: q-abces
+    type: qru
+    tracks: [odontologie, medecine, pharmacie, infirmier]
+    stem: "Un patient prend de l'ibuprofène depuis 4 jours pour une dent infectée. Sa joue est rouge et de plus en plus gonflée. Que faire ?"
+    options:
+      - { text: "Ajouter un antibiotique et continuer l'ibuprofène" }
+      - { text: "Remplacer l'ibuprofène par du kétoprofène" }
+      - { text: "Arrêter l'AINS et le faire voir sans attendre", correct: true }
+      - { text: "Attendre la fin de la boîte" }
+    explanation: "L'infection s'étend. Un AINS peut en masquer les signes et exposer à une complication grave ; pour une infection dentaire, on préfère le paracétamol."
+    sources: [ansm-ains-infections]
+
+  - id: q-kine-gel
+    type: qru
+    tracks: [reeducation, pharmacie, medecine]
+    stem: "Un joueur de tennis a arrêté son gel de kétoprofène il y a 5 jours et part à la plage. Quel conseil donner ?"
+    options:
+      - { text: "Garder la zone couverte : le risque dure 2 semaines après l'arrêt", correct: true }
+      - { text: "Aucun : le traitement est terminé" }
+      - { text: "Mettre une crème solaire suffit" }
+    explanation: "Une réaction grave au soleil reste possible pendant les 2 semaines qui suivent l'arrêt."
+    sources: [rcp-ketum]
+
+  - id: q-enfant-plafond
+    type: calcul
+    tracks: [all]
+    stem: "Un adolescent de 48 kg doit recevoir de l'ibuprofène à 30 mg/kg par jour en 3 prises, sans dépasser 400 mg par prise. Combien de mg donner par prise ?"
+    answer: "400"
+    explanation: "30 × 48 = 1 440 mg par jour, soit 480 mg par prise. Le plafond est de 400 mg : c'est lui qui l'emporte."
+    sources: [has-enfant-2016]
+
+  - id: q-celecoxib-coeur
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une femme a une insuffisance cardiaque légère (classe II de la NYHA), sans maladie des artères. Quel AINS est déjà contre-indiqué à ce stade par son RCP ?"
+    options:
+      - { text: "Le célécoxib", correct: true }
+      - { text: "L'ibuprofène" }
+      - { text: "Aucun : il faut une insuffisance cardiaque sévère" }
+    explanation: "Le célécoxib est contre-indiqué de la classe II à la classe IV, l'ibuprofène dans la forme sévère. L'ibuprofène demande tout de même un examen approfondi avant d'être prescrit ici."
+    sources: [rcp-celecoxib, rcp-ibuprofene]
+
+  - id: q-aspirine-grossesse
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Une femme enceinte de 26 semaines d'aménorrhée prend 100 mg d'aspirine par jour, sur ordonnance de son obstétricien. Elle a lu que les AINS sont interdits. Que lui dire ?"
+    options:
+      - { text: "D'arrêter dès ce soir" }
+      - { text: "De la remplacer par de l'ibuprofène" }
+      - { text: "De ne pas l'arrêter seule : à faible dose et prescrite, elle n'est pas visée par l'interdiction", correct: true }
+    explanation: "La contre-indication à partir de 24 semaines concerne l'aspirine à plus de 100 mg par jour. Un arrêt se décide avec le prescripteur."
+    sources: [rcp-aspirine]
