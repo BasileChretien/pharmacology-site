@@ -1,0 +1,210 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: compagnon-sans-signe
+    type: qru
+    tracks: [all]
+    stem: "Léa a une infection à Chlamydia. Son compagnon « n'a rien » et refuse de consulter. Quelle phrase est juste ?"
+    options:
+      - { text: "S'il n'a aucun signe, il n'est pas infecté" }
+      - { text: "Il peut être infecté sans signe, et la réinfecter après son traitement", correct: true }
+      - { text: "Il suffit que Léa prenne deux fois la dose" }
+      - { text: "On peut attendre un écoulement pour le tester" }
+    explanation: "Beaucoup d'infections sont silencieuses. Tant qu'il n'est ni testé ni traité, l'infection peut revenir."
+    sources: [has-notif-2023, has-chlam-2025]
+
+  - id: ordonnance-absent
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une patiente demande une seconde ordonnance de doxycycline « au nom de mon ami, il est en déplacement ». Quelle réponse convient en France ?"
+    options:
+      - { text: "L'écrire : c'est le même antibiotique" }
+      - { text: "L'écrire s'il n'a pas d'allergie connue" }
+      - { text: "Prescrire une double quantité à la patiente" }
+      - { text: "Refuser, et organiser une consultation rapide pour lui, là où il est", correct: true }
+    explanation: "Le traitement d'un partenaire que l'on n'a pas vu n'a pas de cadre légal en France. On perdrait aussi l'occasion de chercher une allergie ou une autre IST."
+    sources: [has-notif-2023]
+
+  - id: gono-soir
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Gonocoque confirmé chez un homme de 30 ans, sans allergie ni autre traitement. Le test de Chlamydia sera connu demain, et il reviendra sûrement. Que fait-on aujourd'hui ?"
+    options:
+      - { text: "Un prélèvement pour culture", correct: true }
+      - { text: "Une injection de ceftriaxone 1 g dans le muscle", correct: true }
+      - { text: "Une injection de ceftriaxone sous la peau" }
+      - { text: "Le conseil de se protéger au moins 7 jours", correct: true }
+    explanation: "La doxycycline peut attendre le test de demain, puisqu'il reviendra. La voie sous-cutanée ne convient pas."
+    sources: [has-gono-2025]
+
+  - id: boite-iv
+    type: qru
+    tracks: [infirmier, pharmacie, medecine]
+    stem: "Vous avez reconstitué la ceftriaxone avec le solvant à la lidocaïne. Le médecin change d'avis et demande une injection dans la veine. Que faire ?"
+    options:
+      - { text: "Jeter cette préparation et en refaire une avec le solvant prévu pour la veine", correct: true }
+      - { text: "Injecter la même préparation, très lentement" }
+      - { text: "Diluer la même préparation dans 100 mL de sérum physiologique" }
+      - { text: "Injecter après avoir vérifié l'absence d'allergie" }
+    explanation: "Une solution qui contient de la lidocaïne ne doit jamais aller dans une veine, même diluée ou lente."
+    sources: [rcp-ceftriaxone-sandoz-im]
+
+  - id: apixaban-im
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient prend de l'apixaban à 7 h et à 19 h. Il a besoin d'une injection de ceftriaxone dans le muscle. À quelles heures est-elle possible ?"
+    options:
+      - { text: "8 h" }
+      - { text: "12 h", correct: true }
+      - { text: "17 h", correct: true }
+      - { text: "9 h 30" }
+    explanation: "Il faut au moins 4 heures après la prise du matin, donc à partir de 11 h, et rester dans les 12 heures avant la prise suivante. À 12 h et à 17 h, les deux conditions sont remplies."
+    sources: [has-gono-2025]
+
+  - id: herx-cas
+    type: qru
+    tracks: [infirmier, medecine, pharmacie, maieutique]
+    stem: "Cinq heures après une injection pour une syphilis secondaire, un homme de 28 ans a 38,7 °C, des frissons et mal à la tête. Il respire bien, n'a pas de plaque sur la peau, sa tension est normale. Quelle explication est la plus probable ?"
+    options:
+      - { text: "Une allergie à la pénicilline" }
+      - { text: "Un abcès de la fesse" }
+      - { text: "Une réaction due à la mort des bactéries", correct: true }
+      - { text: "Un échec du traitement" }
+    explanation: "C'est la réaction de Jarisch-Herxheimer, fréquente au début d'une syphilis récente. On donne du paracétamol et on surveille. Il ne faut pas noter « allergique » dans le dossier."
+    sources: [has-syph-2025]
+
+  - id: tardive-doses
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une femme de 45 ans, non enceinte et sans allergie, a une syphilis d'ancienneté inconnue, sans atteinte nerveuse. Chaque injection est de 2,4 millions d'unités. Combien de millions d'unités recevra-t-elle en tout ?"
+    answer: "7,2"
+    explanation: "Ancienneté inconnue : on traite comme une syphilis tardive, 3 injections à une semaine d'intervalle. 3 × 2,4 = 7,2 millions d'unités."
+    sources: [has-syph-2025]
+
+  - id: vdrl-lecture
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Après une syphilis bien traitée, le VDRL d'un patient est descendu à 2. Un an plus tard, dans le même laboratoire, il est à 16. Que conclure ?"
+    options:
+      - { text: "Une cicatrice de l'ancienne infection" }
+      - { text: "Une variation normale du test" }
+      - { text: "Un traitement trop court la première fois" }
+      - { text: "Une nouvelle infection, à traiter", correct: true }
+    explanation: "Le titre a été multiplié par 8. À partir de 4, on parle de réinfection et on traite de nouveau."
+    sources: [has-syph-2025]
+
+  - id: enceinte-chlam
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "À 24 semaines de grossesse, le test de Chlamydia est positif. Quel plan est le bon ?"
+    options:
+      - { text: "Doxycycline 7 jours, sans contrôle" }
+      - { text: "Attendre la naissance pour traiter" }
+      - { text: "Azithromycine 1 g en une fois, partenaire pris en charge, test 4 semaines après", correct: true }
+      - { text: "Ceftriaxone 1 g, puis test à 6 mois" }
+    explanation: "Au 2e trimestre, pas de doxycycline. La grossesse est une des rares situations où l'on vérifie la guérison."
+    sources: [has-chlam-2025]
+
+  - id: contact-ancien
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Le partenaire d'une personne infectée par Chlamydia vient vous voir. Leur dernier rapport date de 2 mois. Il n'a aucun signe et reviendra chercher ses résultats. Que faire ?"
+    options:
+      - { text: "Le tester, et traiter seulement si le test est positif", correct: true }
+      - { text: "Le traiter tout de suite sans test" }
+      - { text: "Ne rien faire : le contact est trop ancien" }
+      - { text: "Le tester seulement s'il a des signes un jour" }
+    explanation: "Il est dans la période des 6 mois, donc concerné. Le contact date de plus de 14 jours : le test est fiable, on attend son résultat."
+    sources: [has-chlam-2025]
+
+  - id: syph-partenaire-enceinte
+    type: qru
+    tracks: [medecine, maieutique, pharmacie]
+    stem: "Une femme enceinte a eu un rapport avec un homme qui a une syphilis secondaire. Sa prise de sang à elle est négative. Que faire ?"
+    options:
+      - { text: "Refaire la prise de sang à l'accouchement" }
+      - { text: "La traiter sans attendre par benzathine benzylpénicilline", correct: true }
+      - { text: "Lui donner de la doxycycline 14 jours" }
+      - { text: "La rassurer, le test est négatif" }
+    explanation: "Chez la femme enceinte exposée, on traite toujours : la prise de sang peut être négative au début, et le fœtus est en danger."
+    sources: [has-syph-2025]
+
+  - id: sf-limite
+    type: qru
+    tracks: [maieutique]
+    stem: "Vous recevez le compagnon d'une patiente traitée pour un gonocoque. Dans quel cas pouvez-vous lui prescrire vous-même le traitement ?"
+    options:
+      - { text: "Il a un écoulement depuis hier" }
+      - { text: "Il a une douleur d'un testicule" }
+      - { text: "Il a une syphilis associée" }
+      - { text: "Il n'a aucun signe", correct: true }
+    explanation: "Le droit de prescription de la sage-femme pour l'homme partenaire se limite aux infections sans signe à Chlamydia, au gonocoque et à Trichomonas."
+    sources: [csp-annexe-41-4]
+
+  - id: doxy-conseils
+    type: qrm
+    tracks: [all]
+    stem: "Un patient commence la doxycycline en juillet. Quels conseils sont justes ?"
+    options:
+      - { text: "La prendre avec un grand verre d'eau", correct: true }
+      - { text: "Protéger la peau du soleil", correct: true }
+      - { text: "La prendre juste avant de se coucher" }
+      - { text: "Éloigner la prise d'un comprimé de fer", correct: true }
+    explanation: "Le soir au lit, le comprimé peut rester dans l'œsophage et le brûler. Le fer réduit son passage dans le sang."
+    sources: [has-chlam-2025, rcp-doxycycline]
+
+  - id: levre-indolore
+    type: qru
+    tracks: [odontologie]
+    stem: "Un homme de 35 ans a une plaie de la lèvre, dure et sans douleur, depuis 3 semaines, avec un ganglion. Quelle conduite convient ?"
+    options:
+      - { text: "Amoxicilline 7 jours, puis contrôle" }
+      - { text: "Bain de bouche et contrôle dans un mois" }
+      - { text: "L'adresser rapidement à un médecin, sans antibiotique", correct: true }
+      - { text: "Prévenir sa compagne par téléphone" }
+    explanation: "Syphilis ou cancer : il faut un diagnostic. Un antibiotique à l'aveugle le brouillerait. Et prévenir l'entourage violerait le secret."
+    sources: [has-syph-2025]
+
+  - id: genou-chaud
+    type: qru
+    tracks: [reeducation]
+    stem: "Une femme de 24 ans vient pour une séance. Son genou a gonflé dans la nuit, elle a 38,6 °C et quelques boutons sur les doigts. Que faire ?"
+    options:
+      - { text: "Glace et mobilisation douce" }
+      - { text: "Reporter la séance d'une semaine" }
+      - { text: "Drainage et bande serrée" }
+      - { text: "Ne pas mobiliser, et l'adresser en urgence à un médecin", correct: true }
+    explanation: "Fièvre et articulation gonflée : c'est une infection jusqu'à preuve du contraire. Le gonocoque peut en être la cause."
+    sources: [has-gono-2025]
+
+  - id: periode-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Un homme a un chancre de syphilis depuis 6 semaines. On compte 4 semaines par mois. Sur combien de semaines en arrière cherche-t-on ses partenaires ?"
+    answer: "18"
+    explanation: "Syphilis primaire : 3 mois avant le début supposé, soit 12 semaines, plus les 6 semaines de signes. 12 + 6 = 18."
+    sources: [has-notif-2023, has-syph-2025]
+
+  - id: penicilline-choc
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un homme a un gonocoque. Il y a cinq ans, il a fait un choc allergique après une injection de pénicilline. Que faire ?"
+    options:
+      - { text: "Injecter la ceftriaxone et le surveiller 30 minutes" }
+      - { text: "Donner de l'azithromycine 1 g, sans autre avis" }
+      - { text: "Ne pas injecter la ceftriaxone, et demander au médecin un autre traitement", correct: true }
+      - { text: "Injecter une demi-dose de ceftriaxone" }
+    explanation: "Après une réaction grave à une pénicilline, le RCP contre-indique la ceftriaxone. La gentamicine est une solution, et l'allergologue précisera l'allergie."
+    sources: [rcp-ceftriaxone-sandoz-im, has-gono-2025]
+
+  - id: violence-couple
+    type: qru
+    tracks: [all]
+    stem: "Vous conseillez à une patiente de prévenir son conjoint. Elle répond tout bas : « S'il l'apprend, il va me frapper. » Que faites-vous ?"
+    options:
+      - { text: "Vous appelez le conjoint vous-même, pour expliquer calmement" }
+      - { text: "Vous insistez : la règle est la même pour tous" }
+      - { text: "Vous lui conseillez de dire que c'est une infection banale" }
+      - { text: "Vous n'insistez pas, vous la protégez et vous l'orientez vers de l'aide", correct: true }
+    explanation: "La sécurité passe avant la chaîne de transmission. Et le secret professionnel interdit d'appeler le conjoint."
+    sources: [has-notif-2023]

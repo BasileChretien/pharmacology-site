@@ -1,0 +1,210 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: midline-poche
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une poche de nutrition à 1 150 mOsm/L arrive pour un patient. Au bras droit, un cathéter ; le dossier indique « midline, posé il y a 2 jours ». Que faire ?"
+    options:
+      - { text: "Brancher : un midline est plus long qu'un cathéter court" }
+      - { text: "Ne pas brancher, et appeler le prescripteur", correct: true }
+      - { text: "Brancher à demi-vitesse" }
+      - { text: "Brancher après un rinçage de 20 mL" }
+    explanation: "Un midline finit dans une veine du bras. Au-dessus de 800 mOsm/L, il faut une voie centrale, quelle que soit la vitesse."
+    sources: [omedit-perf-2025]
+
+  - id: choix-6-semaines
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une femme de 50 ans, aux reins normaux, doit recevoir à domicile 6 semaines d'un antibiotique par la veine. Quelle voie est la plus adaptée ?"
+    options:
+      - { text: "Un cathéter court changé tous les 4 jours" }
+      - { text: "Un midline" }
+      - { text: "Un PICC", correct: true }
+      - { text: "Une perfusion sous la peau" }
+    explanation: "Un midline ne dépasse pas 28 jours. Six semaines, c'est trop long. Le PICC tient des semaines et permet le retour à la maison."
+    sources: [sf2h-2019]
+
+  - id: rein-choix
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme dont le rein ne filtre plus que 20 mL/min a besoin d'une perfusion de 2 jours, non irritante. Où piquer de préférence ?"
+    options:
+      - { text: "Au pli du coude, bras non dominant" }
+      - { text: "À la jambe" }
+      - { text: "Par un PICC" }
+      - { text: "Au dos de la main", correct: true }
+    explanation: "On épargne les veines de l'avant-bras et du bras, dont une fistule de dialyse pourrait avoir besoin."
+    sources: [sf2h-2019, kalma-2025]
+
+  - id: veinite-geste
+    type: qru
+    tracks: [infirmier, medecine, maieutique, pharmacie]
+    stem: "Troisième jour de perfusion. L'avant-bras est rouge et un cordon dur suit la veine, sans fièvre. La perfusion coule bien. Que faire en premier ?"
+    options:
+      - { text: "Retirer le cathéter", correct: true }
+      - { text: "Ralentir la perfusion et regarder demain" }
+      - { text: "Mettre une pommade antibiotique sous le pansement" }
+      - { text: "Rincer avec 20 mL pour nettoyer la veine" }
+    explanation: "C'est une veinite. Que la perfusion coule encore ne rassure pas : on retire, puis on choisit une autre voie si elle reste nécessaire."
+    sources: [sf2h-2019]
+
+  - id: rincer-ou-pas
+    type: qrm
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Dans quelles situations fait-on un rinçage pulsé ?"
+    options:
+      - { text: "Après un antibiotique passé en 30 minutes", correct: true }
+      - { text: "Après une prise de sang sur le cathéter", correct: true }
+      - { text: "Sur la ligne où passe la noradrénaline" }
+      - { text: "Avant une pause de quelques heures dans l'utilisation", correct: true }
+    explanation: "Sur une ligne de noradrénaline, le rinçage enverrait d'un coup la dose contenue dans le tuyau. La tension monterait brutalement."
+    sources: [sf2h-2019, hug-cva-2025]
+
+  - id: petite-seringue
+    type: qru
+    tracks: [infirmier, medecine, maieutique, pharmacie]
+    stem: "Pourquoi rincer avec une seringue de 10 mL ou plus, et non de 2 mL ?"
+    options:
+      - { text: "Une grosse seringue est plus stérile" }
+      - { text: "Une petite seringue laisse entrer de l'air" }
+      - { text: "Une petite seringue crée une pression plus forte, qui peut casser le cathéter", correct: true }
+      - { text: "Une petite seringue dilue moins le médicament" }
+    explanation: "À force égale du pouce, plus la seringue est étroite, plus la pression est haute."
+    sources: [sf2h-2019]
+
+  - id: pousse-frissons
+    type: qru
+    tracks: [all]
+    stem: "Un patient à domicile porte une chambre implantable. Dix minutes après le branchement de sa perfusion, il tremble et a 39 °C. Que faut-il faire d'abord ?"
+    options:
+      - { text: "Donner du paracétamol et finir la poche" }
+      - { text: "Arrêter la perfusion et appeler tout de suite", correct: true }
+      - { text: "Retirer l'aiguille et le laisser se reposer" }
+      - { text: "Passer la suite deux fois plus lentement" }
+    explanation: "Des frissons au branchement évoquent des germes envoyés du cathéter vers le sang. C'est une urgence."
+    sources: [kalma-2025, hug-cva-2025]
+
+  - id: retrait-air
+    type: qrm
+    tracks: [infirmier, medecine]
+    stem: "On retire un cathéter posé dans une veine du cou. Quels gestes limitent l'entrée d'air ?"
+    options:
+      - { text: "Allonger le patient, tête plus basse", correct: true }
+      - { text: "Lui demander de bloquer son souffle en poussant", correct: true }
+      - { text: "L'asseoir pour qu'il respire mieux" }
+      - { text: "Poser un pansement étanche à l'air", correct: true }
+    explanation: "Assis, la pression dans la veine du cou peut devenir plus basse que celle de l'air : l'air est aspiré."
+    sources: [benetti-2025, hug-cva-2025]
+
+  - id: sous-peau-debit
+    type: calcul
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Une dame doit recevoir 1 200 mL de sérum physiologique sous la peau en 16 heures. Quel est le débit, en mL par heure ?"
+    answer: "75"
+    explanation: "1 200 ÷ 16 = 75 mL par heure, soit 1,25 mL par minute. C'est sous la limite de 3 mL par minute et de 1,5 litre par endroit."
+    sources: [sf2h-2019]
+
+  - id: sous-peau-qui
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "À qui une perfusion sous la peau convient-elle le mieux ?"
+    options:
+      - { text: "Un homme en état de choc" }
+      - { text: "Une femme de 88 ans qui boit peu depuis 3 jours, tension normale", correct: true }
+      - { text: "Un homme en insuffisance cardiaque décompensée, œdèmes des jambes" }
+      - { text: "Une femme à qui l'on veut donner 4 g/L de potassium" }
+    explanation: "C'est une voie lente, pour une déshydratation légère ou modérée. Elle est contre-indiquée dans les trois autres cas."
+    sources: [sf2h-2019, omedit-perf-2025]
+
+  - id: glisse-marche
+    type: qru
+    tracks: [reeducation, infirmier]
+    stem: "Pendant un exercice, le PICC d'un patient s'est accroché. Il dépasse maintenant de 3 cm de plus. Que faire ?"
+    options:
+      - { text: "Le repousser doucement avec une compresse" }
+      - { text: "Continuer, et le noter à la fin" }
+      - { text: "Tirer pour le retirer" }
+      - { text: "Arrêter, le fixer tel quel et appeler l'infirmier", correct: true }
+    explanation: "Repousser ferait entrer des germes. Le bout n'est peut-être plus dans la veine cave : il ne doit plus servir avant un contrôle."
+    sources: [kalma-2025]
+
+  - id: hemorragie-voie
+    type: qru
+    tracks: [maieutique]
+    stem: "Hémorragie après un accouchement. La patiente a un cathéter de 24 G qui coule lentement. Que faut-il prévoir côté veine ?"
+    options:
+      - { text: "Le retirer, puis chercher mieux" }
+      - { text: "Attendre que la tension baisse" }
+      - { text: "Poser vite un second cathéter, plus large, en gardant le premier", correct: true }
+      - { text: "Demander un PICC" }
+    explanation: "24 G est très fin. On garde ce que l'on a, et on ajoute une voie large tant que les veines sont encore pleines."
+    sources: [sf2h-2019]
+
+  - id: dentiste-picc
+    type: qru
+    tracks: [odontologie]
+    stem: "Un patient porteur d'un PICC pour une nutrition vient pour un détartrage. Il a 38,5 °C et des frissons depuis le matin. Quelle conduite ?"
+    options:
+      - { text: "Reporter le soin et faire appeler son équipe tout de suite", correct: true }
+      - { text: "Donner de l'amoxicilline et détartrer" }
+      - { text: "Chercher un abcès dentaire avant d'appeler" }
+      - { text: "Détartrer, puis lui conseiller du paracétamol" }
+    explanation: "Fièvre et frissons avec une voie centrale : on pense d'abord au cathéter. Chaque heure compte."
+    sources: [kalma-2025]
+
+  - id: cas-yvonne
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme de 70 ans, aux reins normaux, a eu un curage des ganglions de l'aisselle gauche. Il doit recevoir 12 jours d'un antibiotique non irritant. Deux cathéters courts ont déjà échoué. Quelles décisions sont justes ?"
+    options:
+      - { text: "Choisir le bras droit", correct: true }
+      - { text: "Proposer un midline", correct: true }
+      - { text: "Poser un cathéter à la cheville" }
+      - { text: "Réévaluer chaque jour le passage aux comprimés", correct: true }
+    explanation: "Le bras du curage est évité, comme la jambe. Entre 6 et 14 jours, le midline convient. Et la meilleure voie est celle dont on n'a plus besoin."
+    sources: [sf2h-2019, hug-cva-2025, has-sfhh-2005]
+
+  - id: vesicant-gonfle
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Une chimiothérapie vésicante coule dans l'avant-bras. Le patient dit que ça brûle, et la peau gonfle. La perfusion est arrêtée. Que fait-on ensuite ?"
+    options:
+      - { text: "On retire le cathéter et on masse la zone" }
+      - { text: "On rince avec 10 mL de sérum physiologique" }
+      - { text: "On laisse le cathéter en place, on appelle, et on aspire par lui", correct: true }
+      - { text: "On met de la glace et on surveille une heure" }
+    explanation: "Le cathéter est le seul chemin pour reprendre du produit. Rincer en pousserait davantage sous la peau. Le froid ou le chaud dépend du produit."
+    sources: [clb-extravasation-2021]
+
+  - id: ca-resiste
+    type: qru
+    tracks: [infirmier, medecine, maieutique]
+    stem: "Vous rincez un PICC. La seringue de 10 mL résiste, et aucun sang ne revient. Le clamp est ouvert. Que faire ?"
+    options:
+      - { text: "Prendre une seringue de 2 mL, plus puissante" }
+      - { text: "Arrêter, ne pas forcer, et appeler", correct: true }
+      - { text: "Pousser plus fort, par à-coups" }
+      - { text: "Brancher la perfusion : elle passera avec le temps" }
+    explanation: "Bouchon ou bout déplacé : forcer peut casser le cathéter ou envoyer le caillot dans le sang."
+    sources: [hug-cva-2025, kalma-2025]
+
+  - id: apres-sang
+    type: qru
+    tracks: [infirmier, maieutique, medecine]
+    stem: "Une poche de sang vient de finir. Une seconde perfusion, de sérum physiologique, doit suivre sur la même voie. Que fait-on de la tubulure ?"
+    options:
+      - { text: "On la garde jusqu'à 4 jours" }
+      - { text: "On la garde 24 heures" }
+      - { text: "On la rince et on la garde" }
+      - { text: "On la change maintenant", correct: true }
+    explanation: "Après chaque poche de sang, la tubulure est changée : le sang qui reste nourrit les germes. Les lipides, eux, laissent 24 heures."
+    sources: [sf2h-2019]
+
+  - id: sous-peau-gouttes
+    type: calcul
+    tracks: [infirmier, medecine]
+    stem: "On passe 1 000 mL sous la peau en 10 heures, avec un perfuseur qui donne 20 gouttes par mL. Combien de gouttes par minute, arrondi à l'unité ?"
+    answer: "33"
+    explanation: "1 000 × 20 = 20 000 gouttes, en 10 × 60 = 600 minutes. 20 000 ÷ 600 = 33 gouttes par minute."
+    sources: [sf2h-2019]
