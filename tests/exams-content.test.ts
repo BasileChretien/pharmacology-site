@@ -38,9 +38,26 @@ describe('exam files', () => {
     for (const format of EXAM_FORMATS) expect(FORMATS[format].rules.length).toBeGreaterThan(0);
   });
 
+  it('says so when a validated answer is locked', () => {
+    for (const format of EXAM_FORMATS) {
+      const rules = FORMATS[format].rules.join(' ');
+      expect(/ne se change plus/.test(rules), format).toBe(FORMATS[format].progressive);
+    }
+  });
+
+  it('keeps what only the player knows out of the closed role sheet', () => {
+    const source = readFileSync(join(process.cwd(), 'src', 'components', 'MockExam.astro'), 'utf8');
+    expect(/<summary>([^<]*)<\/summary>/.exec(source)![1]).not.toContain('{');
+  });
+
   describe.each(files)('%s', (file) => {
     const exam = examSchema.parse(parse(readFileSync(join(EXAMS_DIR, file), 'utf8')));
     const items = exam.steps.flatMap((s) => s.items);
+
+    it('explains the marking of its multiple-choice questions', () => {
+      if (!items.some((item) => item.type === 'qrm')) return;
+      expect(FORMATS[exam.format].rules.join(' ')).toMatch(/indispensables ou inacceptables/);
+    });
 
     it('points to known tracks, programme entries and lessons', () => {
       expect(exam.tracks.filter((t) => t !== 'all' && !tracks.has(t))).toEqual([]);
