@@ -1,0 +1,166 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-nn-foie
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi espace-t-on souvent les doses chez un nouveau-né ?"
+    options:
+      - { text: "Son estomac est trop petit" }
+      - { text: "Il les élimine lentement", correct: true }
+      - { text: "Il n'a pas encore de récepteurs" }
+      - { text: "Ils agissent moins longtemps" }
+    explanation: "Foie et rein ne sont pas mûrs : la demi-vie s'allonge."
+    sources: [nouveau-ne-ruggiero-2019]
+
+  - id: q-nn-noe
+    type: qru
+    tracks: [all]
+    stem: "Un nourrisson reçoit une vitamine D de la pharmacie et un complément acheté en ligne. Que faire ?"
+    options:
+      - { text: "Continuer, la vitamine D n'est pas dangereuse" }
+      - { text: "Donner les deux un jour sur deux" }
+      - { text: "Garder le seul médicament prescrit et signaler le double apport", correct: true }
+      - { text: "Tout arrêter jusqu'à deux ans" }
+    explanation: "Le risque est le surdosage : trop de calcium, qui abîme les reins."
+    sources: [vitamine-d-2025]
+
+  - id: q-nn-k1
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Mère sous antiépileptique inducteur. Quelle vitamine K pour son bébé à terme ?"
+    options:
+      - { text: "Aucune" }
+      - { text: "Une seule dose par la bouche" }
+      - { text: "1 mg par injection", correct: true }
+      - { text: "Une dose seulement s'il saigne" }
+    explanation: "Il fait partie des bébés à risque d'hémorragie."
+    sources: [rcp-vitamine-k-nourrisson]
+
+  - id: q-nn-k2
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Prématuré de 1,5 kg. Vitamine K : 0,4 mg/kg, solution diluée à 2 mg/mL. Quel volume, en mL ?"
+    answer: "0,3"
+    explanation: "0,4 × 1,5 = 0,6 mg ; 0,6 / 2 = 0,3 mL. Sans dilution, à 10 mg/mL, il faudrait 0,06 mL : trop peu pour le mesurer juste."
+    sources: [rcp-vitamine-k-nourrisson]
+
+  - id: q-nn-caf
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Prématuré de 1,2 kg. Dose de charge : 20 mg/kg de citrate de caféine, solution à 25 mg/mL de citrate. Quel volume, en mL ? (arrondir au centième)"
+    answer: "0,96"
+    explanation: "20 × 1,2 = 24 mg ; 24 / 25 = 0,96 mL."
+    sources: [rcp-cafeine-citrate]
+
+  - id: q-nn-vrs
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Première saison de VRS, nourrisson de 6 kg. Quelle dose de nirsévimab ?"
+    options:
+      - { text: "50 mg" }
+      - { text: "100 mg", correct: true }
+      - { text: "105 mg" }
+      - { text: "200 mg" }
+    explanation: "100 mg dès 5 kg. Les 105 mg sont la dose du clesrovimab."
+    sources: [ema-beyfortus]
+
+  - id: q-nn-vrs2
+    type: qrm
+    tracks: [all]
+    stem: "Protéger un nouveau-né du VRS : quelles phrases sont justes ?"
+    options:
+      - { text: "On peut vacciner la mère pendant la grossesse", correct: true }
+      - { text: "On peut donner un anticorps au bébé", correct: true }
+      - { text: "L'anticorps protège toute la vie" }
+      - { text: "L'anticorps fait fabriquer des défenses au bébé" }
+    explanation: "L'anticorps est donné tout prêt et s'use en quelques mois."
+    sources: [ema-beyfortus, ema-abrysvo]
+
+  - id: q-nn-oeil
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Nouveau-né de 4 jours, pus abondant aux deux yeux. Que faire ?"
+    options:
+      - { text: "Laver au sérum physiologique et revoir dans trois jours" }
+      - { text: "Un collyre au corticoïde" }
+      - { text: "L'adresser à un médecin le jour même", correct: true }
+      - { text: "Un collyre antibiotique seul, sans avis" }
+    explanation: "Gonocoque et Chlamydia demandent un traitement général."
+    sources: [rcp-azyter]
+
+  - id: q-nn-emla
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Emla chez un nouveau-né à terme. Quelle consigne est juste ?"
+    options:
+      - { text: "2 g, deux heures, une fois par 24 heures" }
+      - { text: "1 g, une heure, toutes les 4 heures" }
+      - { text: "1 g au plus, une heure, une fois par 24 heures", correct: true }
+      - { text: "La même règle, même chez le prématuré" }
+    explanation: "Au-delà, le risque est la méthémoglobinémie."
+    sources: [rcp-emla]
+
+  - id: q-nn-exc
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Quel excipient recherche-t-on avant une injection à un nouveau-né ?"
+    options:
+      - { text: "L'alcool benzylique", correct: true }
+      - { text: "Le chlorure de sodium" }
+      - { text: "L'eau pour préparations injectables" }
+      - { text: "Le glucose" }
+    explanation: "Il peut provoquer une suffocation mortelle."
+    sources: [rcp-amiodarone-iv]
+
+  - id: q-nn-para
+    type: calcul
+    tracks: [all]
+    stem: "Paracétamol : 15 mg/kg par prise. Bébé de 4 kg. Quelle dose par prise, en mg ?"
+    answer: "60"
+    explanation: "15 × 4 = 60 mg, soit la graduation 4 kg de la pipette de son flacon."
+    sources: [rcp-doliprane-enfant]
+
+  - id: q-nn-hbs
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Mère porteuse du virus de l'hépatite B. Que reçoit le bébé ?"
+    options:
+      - { text: "L'immunoglobuline anti-HBs dès la naissance", correct: true }
+      - { text: "Le premier vaccin", correct: true }
+      - { text: "Un antiviral pendant un an" }
+      - { text: "Rien avant six mois" }
+    explanation: "Les deux injections se font à des endroits différents."
+    sources: [rcp-immunoglobuline-hbs]
+
+  - id: q-nn-piv
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Nouveau-né à terme de 3,2 kg. Paracétamol dans la veine : 7,5 mg/kg, solution à 10 mg/mL. Quel volume, en mL ?"
+    answer: "2,4"
+    explanation: "7,5 × 3,2 = 24 mg ; 24 / 10 = 2,4 mL. Donner 24 mL, en confondant mg et mL, serait dix fois trop."
+    sources: [rcp-paracetamol-iv]
+
+  - id: q-nn-ceft
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Né à 34 semaines, il a 3 semaines. Infection grave, pas d'ictère, pas de calcium dans la veine. Peut-on donner la ceftriaxone ?"
+    options:
+      - { text: "Oui, il a plus de 7 jours" }
+      - { text: "Oui, à demi-dose" }
+      - { text: "Non, son âge corrigé est de 37 semaines", correct: true }
+      - { text: "Oui, puisqu'il n'a pas d'ictère" }
+    explanation: "34 + 3 = 37 semaines : elle reste contre-indiquée chez l'ancien prématuré jusqu'à 41 semaines."
+    sources: [rcp-ceftriaxone]
+
+  - id: q-nn-vrs3
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Pendant la campagne, un bébé naît à terme 8 jours après le vaccin VRS de sa mère. Que faire ?"
+    options:
+      - { text: "Rien : il est protégé par sa mère" }
+      - { text: "Vacciner le bébé avec Abrysvo" }
+      - { text: "Revacciner la mère" }
+      - { text: "Lui donner l'anticorps", correct: true }
+    explanation: "Moins de 14 jours, c'est trop court pour que les anticorps de la mère le protègent sûrement."
+    sources: [ansm-vrs-2026]

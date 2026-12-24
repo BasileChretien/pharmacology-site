@@ -1,0 +1,142 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-iv-nora
+    type: qru
+    tracks: [all]
+    stem: "Cinq heures après le misoprostol : crampes, une protection toutes les deux heures, pas de fièvre. Que penser ?"
+    options:
+      - { text: "Hémorragie : le 15" }
+      - { text: "Échec : reprendre du misoprostol" }
+      - { text: "C'est attendu : antalgique, surveillance et limites d'alerte rappelées", correct: true }
+      - { text: "Infection : antibiotique" }
+    explanation: "L'alerte est à plus de deux protections par heure pendant deux heures, ou une fièvre."
+    sources: [rcp-mifegyne, has-ivg-2021]
+
+  - id: q-iv-ordre
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi commencer par la mifépristone ?"
+    options:
+      - { text: "Elle bloque la progestérone et rend l'utérus sensible au misoprostol", correct: true }
+      - { text: "Elle protège l'estomac du misoprostol" }
+      - { text: "Elle évite les saignements" }
+      - { text: "Elle confirme la grossesse" }
+    explanation: "Sans elle, la prostaglandine marche moins bien."
+    sources: [rcp-mifegyne, has-ivg-2021]
+
+  - id: q-iv-8sa
+    type: qru
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "Grossesse de 8 semaines d'aménorrhée. Après 200 mg de mifépristone, que recommande la HAS ?"
+    options:
+      - { text: "400 µg de misoprostol avalés" }
+      - { text: "800 µg de misoprostol contre la joue ou sous la langue", correct: true }
+      - { text: "800 µg de misoprostol dans le vagin" }
+      - { text: "1 mg de géméprost dans le vagin" }
+    explanation: "Après 7 semaines, la dose est de 800 µg. La HAS n'a pas retenu la voie vaginale."
+    sources: [has-ivg-2021]
+
+  - id: q-iv-ci
+    type: qrm
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "Quelles situations contre-indiquent la mifépristone ?"
+    options:
+      - { text: "Un asthme sévère mal contrôlé", correct: true }
+      - { text: "Une migraine avec aura" }
+      - { text: "Une insuffisance surrénale chronique", correct: true }
+      - { text: "Une grossesse extra-utérine suspectée", correct: true }
+    explanation: "La migraine avec aura n'est pas dans la liste du RCP : elle écarte l'œstrogène, pas la mifépristone."
+    sources: [rcp-mifegyne]
+
+  - id: q-iv-geu
+    type: qru
+    tracks: [all]
+    stem: "Test positif, douleur d'un seul côté, utérus vide à l'échographie. Elle demande une IVG médicamenteuse. Que faire ?"
+    options:
+      - { text: "Donner la mifépristone et revoir dans deux semaines" }
+      - { text: "Donner le misoprostol seul" }
+      - { text: "Suspendre et chercher en urgence une grossesse extra-utérine", correct: true }
+      - { text: "Doubler la dose de mifépristone" }
+    explanation: "Ces médicaments n'arrêtent pas une grossesse située hors de l'utérus."
+    sources: [rcp-mifegyne, rcp-gymiso]
+
+  - id: q-iv-saute
+    type: qru
+    tracks: [all]
+    stem: "« J'ai bien saigné, je ne viendrai pas au contrôle. » Que répondre ?"
+    options:
+      - { text: "Le saignement ne prouve pas la réussite, le contrôle est nécessaire", correct: true }
+      - { text: "C'est possible si le test urinaire du lendemain est négatif" }
+      - { text: "C'est possible si le saignement a duré cinq jours" }
+      - { text: "Le contrôle ne sert qu'à choisir une contraception" }
+    explanation: "Une grossesse qui continue après le misoprostol est exposée à un risque de malformations."
+    sources: [rcp-mifegyne, has-ivg-2021]
+
+  - id: q-iv-douleur
+    type: qru
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "Quand prévoir les antalgiques ?"
+    options:
+      - { text: "Seulement si elle rappelle pour douleur" }
+      - { text: "Seulement après 7 semaines" }
+      - { text: "Pour toutes, prescrits d'avance", correct: true }
+      - { text: "Jamais d'ibuprofène, qui annule le misoprostol" }
+    explanation: "La douleur est presque constante. L'ibuprofène ne diminue pas l'efficacité."
+    sources: [has-ivg-2021]
+
+  - id: q-iv-rif
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Femme sous rifampicine, 6 semaines d'aménorrhée. Quelle dose de mifépristone ?"
+    options:
+      - { text: "200 mg" }
+      - { text: "400 mg" }
+      - { text: "Aucune, elle est contre-indiquée" }
+      - { text: "600 mg", correct: true }
+    explanation: "L'inducteur fait chuter sa concentration : la dose forte est nécessaire."
+    sources: [rcp-mifegyne]
+
+  - id: q-iv-rh
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Rhésus négatif, IVG à 8 semaines. Quelle phrase est juste ?"
+    options:
+      - { text: "L'anti-D est contre-indiquée avant 12 semaines" }
+      - { text: "Le CNGOF ne la recommande plus avant 12 semaines, la HAS la demandait en 2021", correct: true }
+      - { text: "L'anti-D se fait un mois après" }
+      - { text: "Les deux textes la demandent" }
+    explanation: "Les textes diffèrent : on suit le protocole du service."
+    sources: [anti-d-cngof-2024, has-ivg-2021]
+
+  - id: q-iv-mineure
+    type: qru
+    tracks: [all]
+    stem: "Elle a 16 ans et ne veut pas prévenir ses parents. Que lui dire ?"
+    options:
+      - { text: "L'accord d'un parent est obligatoire" }
+      - { text: "Il faut attendre 48 heures de réflexion" }
+      - { text: "C'est possible, avec un majeur de son choix et un entretien psychosocial", correct: true }
+      - { text: "Seul un juge peut l'autoriser" }
+    explanation: "L'entretien est obligatoire pour une mineure, l'accord des parents ne l'est pas."
+    sources: [sp-ivg-2025]
+
+  - id: q-iv-choc
+    type: qru
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "Trois jours après le misoprostol : vomissements, diarrhée, cœur rapide, grande faiblesse. Température 37,1 °C. Que faire ?"
+    options:
+      - { text: "Effets habituels du misoprostol : attendre demain" }
+      - { text: "Appeler le 15 : une infection grave peut commencer sans fièvre", correct: true }
+      - { text: "Avancer le contrôle du 14e jour à la semaine prochaine" }
+      - { text: "Redonner une dose de misoprostol" }
+    explanation: "Les effets digestifs du misoprostol durent le jour même. De rares chocs infectieux ont été décrits, avec ou sans fièvre."
+    sources: [rcp-mifegyne, rcp-gymiso]
+
+  - id: q-iv-jours
+    type: calcul
+    tracks: [all]
+    stem: "Premier jour des dernières règles il y a 53 jours. À combien de semaines d'aménorrhée complètes est-elle ?"
+    answer: "7"
+    explanation: "53 = 7 × 7 + 4 : 7 semaines et 4 jours. Elle a passé 49 jours : le misoprostol est à 800 µg."
+    sources: [has-ivg-2021]

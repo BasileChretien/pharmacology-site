@@ -1,0 +1,170 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-cg-clara
+    type: qru
+    tracks: [all]
+    stem: "31 semaines, 170/112, mouches devant les yeux. Que faire ?"
+    options:
+      - { text: "Repos et contrôle dans une semaine" }
+      - { text: "Un médicament contre l'acidité" }
+      - { text: "Maternité immédiatement", correct: true }
+      - { text: "Un IEC à petite dose" }
+    explanation: "Tension sévère avec un signe neurologique : la convulsion menace."
+    sources: [hta-grossesse-sfhta-2015]
+
+  - id: q-cg-genou
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Sous magnésium, le réflexe du genou a disparu. Que faire ?"
+    options:
+      - { text: "Augmenter le débit" }
+      - { text: "Attendre le prochain contrôle" }
+      - { text: "Arrêter la perfusion, appeler, préparer le gluconate de calcium", correct: true }
+      - { text: "Donner du potassium" }
+    explanation: "C'est le premier signe d'un excès. La respiration est menacée ensuite."
+    sources: [rcp-magnesium-inj]
+
+  - id: q-cg-ordre
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Que surveille-t-on sous magnésium ?"
+    options:
+      - { text: "Le réflexe du genou", correct: true }
+      - { text: "La respiration", correct: true }
+      - { text: "Les urines", correct: true }
+      - { text: "La glycémie toutes les heures" }
+    explanation: "Le rein élimine le magnésium ; l'excès paralyse les muscles."
+    sources: [rcp-magnesium-inj]
+
+  - id: q-cg-calc
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Sulfate de magnésium à 15 % (150 mg/mL). Quel volume pour 4 g, en mL ? (arrondir au dixième)"
+    answer: "26,7"
+    explanation: "4 g = 4000 mg ; 4000 / 150 = 26,7 mL."
+    sources: [rcp-magnesium-inj]
+
+  - id: q-cg-calc2
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Atosiban : 100 µg/min, solution à 750 µg/mL. Quel débit, en mL/h ?"
+    answer: "8"
+    explanation: "100 × 60 = 6000 µg/h ; 6000 / 750 = 8 mL/h."
+    sources: [ema-tractocile]
+
+  - id: q-cg-asp
+    type: qru
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "12 SA, pré-éclampsie à la grossesse précédente. Que proposer ?"
+    options:
+      - { text: "Rien avant 28 SA" }
+      - { text: "Aspirine à petite dose tous les jours", correct: true }
+      - { text: "Aspirine 500 mg en cas de mal de tête" }
+      - { text: "Un régime sans sel" }
+    explanation: "75 à 160 mg, dès la fin du premier trimestre. La forte dose reste interdite dès 24 SA."
+    sources: [hta-grossesse-sfhta-2015, rcp-kardegic]
+
+  - id: q-cg-map
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Menace d'accouchement à 29 SA, bébé en forme. Quel est le but de la tocolyse ?"
+    options:
+      - { text: "Arriver au terme" }
+      - { text: "Éviter toute césarienne" }
+      - { text: "Gagner 48 heures pour le corticoïde", correct: true }
+      - { text: "Soigner une infection" }
+    explanation: "Seule, elle ne réduit pas la mortalité des bébés."
+    sources: [prematurite-cngof-2016, ema-tractocile]
+
+  - id: q-cg-stop
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Contractions à 30 SA, fièvre, utérus douloureux, liquide malodorant. Pourquoi pas d'atosiban ?"
+    options:
+      - { text: "Le terme est trop avancé" }
+      - { text: "Une infection de l'utérus est probable : on ne retient pas le bébé", correct: true }
+      - { text: "Il traverse le placenta" }
+      - { text: "Il donne de la fièvre" }
+    explanation: "La suspicion d'infection utérine est une contre-indication."
+    sources: [ema-tractocile]
+
+  - id: q-cg-rh
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "RhD négatif, bébé RhD positif né il y a 4 jours, anti-D oubliée. Que faire ?"
+    options:
+      - { text: "Trop tard, rien" }
+      - { text: "La donner à la mère sans attendre", correct: true }
+      - { text: "La donner au bébé" }
+      - { text: "Attendre la grossesse suivante" }
+    explanation: "Le délai idéal est 72 heures, mais on ne renonce pas après."
+    sources: [rcp-rhophylac]
+
+  - id: q-cg-iec
+    type: qru
+    tracks: [all]
+    stem: "Sous ramipril, elle se découvre enceinte. Que faire ?"
+    options:
+      - { text: "Continuer jusqu'à la première échographie" }
+      - { text: "Diviser la dose" }
+      - { text: "Le faire remplacer le jour même", correct: true }
+      - { text: "Passer au losartan" }
+    explanation: "IEC et sartans abîment le rein du bébé."
+    sources: [hta-grossesse-sfhta-2015, rcp-ramipril]
+
+  - id: q-cg-conv
+    type: qru
+    tracks: [all]
+    stem: "Enceinte de 35 semaines, elle convulse devant vous. Que faire ?"
+    options:
+      - { text: "Lui mettre quelque chose entre les dents" }
+      - { text: "Lui donner à boire du sucre" }
+      - { text: "La mettre sur le côté, protéger la tête, appeler le 15 ou le 112", correct: true }
+      - { text: "La maintenir de force sur le dos" }
+    explanation: "C'est peut-être une éclampsie. À l'hôpital, elle recevra du magnésium."
+    sources: [hta-grossesse-sfhta-2015]
+
+  - id: q-cg-qroc
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Complétez : l'antidote du magnésium est le gluconate de…"
+    answer: "calcium"
+    explanation: "1 g dans la veine."
+    sources: [rcp-magnesium-inj]
+
+  - id: q-cg-choix
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "30 SA, 168/112, cœur à 44 par minute, pas d'asthme. À l'hôpital, quel médicament dans la veine ?"
+    options:
+      - { text: "Le labétalol" }
+      - { text: "Le ramiprilate" }
+      - { text: "La nicardipine", correct: true }
+      - { text: "Le sulfate de magnésium seul" }
+    explanation: "Un cœur trop lent contre-indique le labétalol. Le magnésium prévient les convulsions, il ne traite pas la tension."
+    sources: [rcp-labetalol, rcp-loxen-iv, hta-grossesse-sfhta-2015]
+
+  - id: q-cg-dent
+    type: qru
+    tracks: [odontologie]
+    stem: "28 SA, aspirine 100 mg pour prévenir une pré-éclampsie, dent à extraire. Que faire ?"
+    options:
+      - { text: "Arrêter l'aspirine cinq jours avant" }
+      - { text: "Garder l'aspirine, comprimer et suturer, puis paracétamol", correct: true }
+      - { text: "Garder l'aspirine et donner de l'ibuprofène contre la douleur" }
+      - { text: "Remplacer l'aspirine par du paracétamol jusqu'à la naissance" }
+    explanation: "On arrête le saignement sur place. L'ibuprofène est interdit dès 24 SA."
+    sources: [odonto-grossesse-adf-2016, rcp-kardegic]
+
+  - id: q-cg-visage
+    type: qru
+    tracks: [reeducation, odontologie]
+    stem: "33 SA, visage gonflé depuis hier, mal de tête, barre au creux de l'estomac. Que faire ?"
+    options:
+      - { text: "Surélever les jambes et poursuivre" }
+      - { text: "Conseiller un avis dans la semaine" }
+      - { text: "Proposer un drainage des jambes" }
+      - { text: "Arrêter, et appeler la maternité maintenant", correct: true }
+    explanation: "Ces signes ensemble font craindre une pré-éclampsie sévère."
+    sources: [hta-grossesse-sfhta-2015]

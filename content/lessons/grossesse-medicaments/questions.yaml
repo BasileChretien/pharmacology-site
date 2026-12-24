@@ -1,0 +1,170 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-gm-mel
+    type: qru
+    tracks: [all]
+    stem: "Enceinte de deux mois, elle a arrêté seule son antiépileptique hier. Que faire ?"
+    options:
+      - { text: "Attendre le prochain rendez-vous, puisque la grossesse passe avant" }
+      - { text: "Remplacer par du valproate" }
+      - { text: "Joindre le neurologue le jour même : une crise menace la mère et le bébé", correct: true }
+      - { text: "Attendre 10 semaines pour reprendre" }
+    explanation: "Une maladie non traitée est aussi un danger. L'arrêt d'un traitement chronique se décide avec le prescripteur."
+    sources: [ansm-grossesse-2021, rcp-lamotrigine]
+
+  - id: q-gm-moment
+    type: qrm
+    tracks: [all]
+    stem: "Quelles associations sont justes ?"
+    options:
+      - { text: "Avant 10 semaines : malformations", correct: true }
+      - { text: "Dernier mois : malformations du cœur surtout" }
+      - { text: "Après le premier trimestre : fonction des organes", correct: true }
+      - { text: "Autour de la naissance : imprégnation puis manque", correct: true }
+    explanation: "Les organes sont formés tôt ; ensuite, c'est leur croissance et leur fonction qui souffrent."
+    sources: [ansm-grossesse-2021]
+
+  - id: q-gm-ains
+    type: qru
+    tracks: [all]
+    stem: "27 semaines d'aménorrhée, mal de dos. Que peut-elle prendre ?"
+    options:
+      - { text: "Ibuprofène 200 mg, une seule fois" }
+      - { text: "Un gel au diclofénac" }
+      - { text: "Du paracétamol, à la plus faible dose utile", correct: true }
+      - { text: "De l'aspirine 1 g" }
+    explanation: "Tous les AINS sont interdits dès 24 semaines, gels compris."
+    sources: [rcp-ibuprofene, ordre-ains-grossesse]
+
+  - id: q-gm-iec
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Femme sous ramipril, test de grossesse positif ce matin. Que faire ?"
+    options:
+      - { text: "Arrêter le ramipril et le remplacer sans attendre", correct: true }
+      - { text: "Le continuer jusqu'à 12 semaines" }
+      - { text: "Le remplacer par un sartan" }
+      - { text: "Diviser la dose par deux" }
+    explanation: "Les sartans ont le même danger. La tension reste à traiter."
+    sources: [rcp-ramipril]
+
+  - id: q-gm-iso
+    type: qru
+    tracks: [all]
+    stem: "Isotrétinoïne arrêtée hier. Quand peut-elle commencer une grossesse ?"
+    options:
+      - { text: "Tout de suite" }
+      - { text: "Après 7 jours" }
+      - { text: "Après 1 mois", correct: true }
+      - { text: "Après 2 ans" }
+    explanation: "La contraception continue un mois après l'arrêt."
+    sources: [rcp-curacne]
+
+  - id: q-gm-mot
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un RCP dit « déconseillé pendant la grossesse ». Elle en a pris une fois à 5 semaines. Que lui dire ?"
+    options:
+      - { text: "Que le danger est prouvé chez la femme" }
+      - { text: "Que « déconseillé » veut dire « sans danger »" }
+      - { text: "Que « déconseillé » et « contre-indiqué » sont synonymes" }
+      - { text: "Que l'on manque de données, et que l'on demande l'avis du CRPV", correct: true }
+    explanation: "« Déconseillé » correspond souvent à moins de 300 grossesses suivies. On date et on interroge."
+    sources: [ansm-grossesse-2021]
+
+  - id: q-gm-fol
+    type: qru
+    tracks: [all]
+    stem: "Quand commencer l'acide folique ?"
+    options:
+      - { text: "Au premier retard de règles" }
+      - { text: "Au moins 4 semaines avant la conception", correct: true }
+      - { text: "À la première échographie" }
+      - { text: "Au 6e mois" }
+    explanation: "Le tube neural se ferme avant que beaucoup de femmes se sachent enceintes."
+    sources: [rcp-acide-folique-04]
+
+  - id: q-gm-tsh
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Femme sous lévothyroxine, enceinte de 7 semaines. Que prévoir ?"
+    options:
+      - { text: "L'arrêt jusqu'à l'accouchement" }
+      - { text: "La même dose sans contrôle" }
+      - { text: "Une TSH maintenant puis chaque trimestre, la dose devra peut-être monter", correct: true }
+      - { text: "La moitié de la dose" }
+    explanation: "Les besoins augmentent. Le bébé a besoin d'une thyroïde maternelle équilibrée."
+    sources: [rcp-levothyroxine, costantine-2014]
+
+  - id: q-gm-nn
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Mère sous paroxétine jusqu'au terme. Que prévoit la maternité ?"
+    options:
+      - { text: "Un arrêt brutal la veille de l'accouchement" }
+      - { text: "Une surveillance du bébé, surtout les premières 24 heures", correct: true }
+      - { text: "Un transfert systématique en réanimation" }
+      - { text: "Rien, elle ne traverse pas le placenta" }
+    explanation: "Agitation, somnolence ou gêne respiratoire apparaissent le plus souvent avant 24 heures."
+    sources: [rcp-paroxetine]
+
+  - id: q-gm-dent
+    type: qru
+    tracks: [odontologie]
+    stem: "Abcès dentaire douloureux à 8 semaines d'aménorrhée. Que faire ?"
+    options:
+      - { text: "Attendre le deuxième trimestre" }
+      - { text: "Doxycycline et ibuprofène" }
+      - { text: "Soigner maintenant, anesthésie à l'articaïne", correct: true }
+      - { text: "Fluconazole en prévention" }
+    explanation: "Douleur et infection se traitent sans attendre, quel que soit le terme."
+    sources: [odonto-grossesse-adf-2016]
+
+  - id: q-gm-terme
+    type: qroc
+    tracks: [all]
+    stem: "Complétez : les AINS sont contre-indiqués à partir de … semaines d'aménorrhée (en chiffres)."
+    answer: "24"
+    explanation: "C'est le début du sixième mois."
+    sources: [rcp-ibuprofene]
+
+  - id: q-gm-vit
+    type: qroc
+    tracks: [all]
+    stem: "Complétez : la vitamine qui aide le tube neural à se fermer est l'acide…"
+    answer: "folique"
+    explanation: "C'est la vitamine B9."
+    sources: [rcp-acide-folique-04]
+
+  - id: q-gm-calc
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Valproate : 11 % de malformations, contre 3 % dans la population générale. Combien d'enfants atteints en plus pour 200 grossesses exposées ?"
+    answer: "16"
+    explanation: "11 - 3 = 8 % en plus ; 8 % de 200 = 16."
+    sources: [rcp-valproate-lp, ansm-grossesse-2021]
+
+  - id: q-gm-valb
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Femme bipolaire sous divalproate. Test de grossesse positif. Que prévoir ?"
+    options:
+      - { text: "Le garder à demi-dose jusqu'à 10 semaines" }
+      - { text: "Le garder si l'échographie est normale" }
+      - { text: "Voir un spécialiste tout de suite : il doit être arrêté et remplacé", correct: true }
+      - { text: "L'arrêter seule, puis attendre la fin de la grossesse" }
+    explanation: "Dans le trouble bipolaire, l'interdit n'a pas d'exception. L'arrêt se fait avec le spécialiste, à cause du risque de rechute."
+    sources: [rcp-depakote]
+
+  - id: q-gm-ltgr
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Elle a arrêté sa lamotrigine il y a trois semaines, sans autre antiépileptique, et veut la reprendre. Que prévoir ?"
+    options:
+      - { text: "Reprendre ce soir à la dose habituelle" }
+      - { text: "Appeler le neurologue : reprise par paliers, à cause du risque d'éruption grave", correct: true }
+      - { text: "Reprendre au double, la grossesse l'élimine plus vite" }
+      - { text: "Ne jamais la reprendre pendant la grossesse" }
+    explanation: "Au-delà de cinq demi-vies, il faut remonter les paliers. Un seul jour d'arrêt aurait permis une reprise simple."
+    sources: [rcp-lamotrigine]

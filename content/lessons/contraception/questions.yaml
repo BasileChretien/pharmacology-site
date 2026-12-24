@@ -1,0 +1,178 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-co-ines
+    type: qru
+    tracks: [all]
+    stem: "Femme de 36 ans, un paquet de cigarettes par jour, zigzags brillants avant ses maux de tête. Elle demande sa pilule combinée. Que faire ?"
+    options:
+      - { text: "La renouveler pour trois mois" }
+      - { text: "La remplacer par l'anneau vaginal" }
+      - { text: "La remplacer par une méthode sans œstrogène", correct: true }
+      - { text: "La remplacer par une pilule combinée moins dosée" }
+    explanation: "Aura, tabac et âge : l'œstrogène est contre-indiqué, quelle que soit la dose ou la voie."
+    sources: [contraception-cngof-2018, rcp-leeloo]
+
+  - id: q-co-meca
+    type: qrm
+    tracks: [all]
+    stem: "Comment les contraceptions agissent-elles ?"
+    options:
+      - { text: "Le progestatif épaissit la glaire du col", correct: true }
+      - { text: "La pilule combinée bloque l'ovulation", correct: true }
+      - { text: "Le DIU au cuivre libère un progestatif" }
+      - { text: "Le DIU au cuivre abîme les spermatozoïdes", correct: true }
+    explanation: "Le DIU au cuivre n'a aucune hormone."
+    sources: [rcp-leeloo, rcp-cerazette, contraception-cngof-2018]
+
+  - id: q-co-oubli1
+    type: qru
+    tracks: [all]
+    stem: "Pilule combinée, 3e comprimé de la plaquette, oubli de 20 heures. Rapport il y a deux jours. Que conseiller ?"
+    options:
+      - { text: "Attendre l'heure habituelle et ne rien changer" }
+      - { text: "Le prendre tout de suite, préservatif 7 jours, contraception d'urgence", correct: true }
+      - { text: "Arrêter la plaquette et attendre les règles" }
+      - { text: "Prendre un comprimé de plus pendant 7 jours" }
+    explanation: "La première semaine est la plus à risque : deux comprimés seulement ont suivi l'arrêt, trop peu pour rendormir l'ovaire."
+    sources: [rcp-leeloo, has-contraception-2020]
+
+  - id: q-co-delai
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Quel retard reste sans danger ?"
+    options:
+      - { text: "15 heures avec le désogestrel" }
+      - { text: "5 heures avec le lévonorgestrel seul, microdosé" }
+      - { text: "20 heures avec la drospirénone seule", correct: true }
+      - { text: "18 heures avec une pilule combinée au lévonorgestrel" }
+    explanation: "24 h pour la drospirénone seule, 12 h pour le désogestrel et la pilule combinée, 3 h pour le lévonorgestrel microdosé."
+    sources: [rcp-cerazette, rcp-slinda, rcp-leeloo, has-contraception-rapport-2019]
+
+  - id: q-co-carba
+    type: qru
+    tracks: [all]
+    stem: "Femme sous carbamazépine au long cours. Quelle contraception lui convient ?"
+    options:
+      - { text: "L'implant" }
+      - { text: "Le patch" }
+      - { text: "Le DIU au cuivre", correct: true }
+      - { text: "Le désogestrel" }
+    explanation: "L'inducteur détruit les hormones qui passent par le sang, implant compris."
+    sources: [contraception-cngof-2018, rcp-nexplanon]
+
+  - id: q-co-pp
+    type: qru
+    tracks: [all]
+    stem: "Trois semaines après l'accouchement, elle allaite et veut une pilule. Laquelle ?"
+    options:
+      - { text: "Lévonorgestrel et éthinylestradiol" }
+      - { text: "Désogestrel seul", correct: true }
+      - { text: "Drospirénone et éthinylestradiol" }
+      - { text: "Aucune avant six mois" }
+    explanation: "Un progestatif seul est possible dès les suites de couches. L'œstrogène attend 6 mois si elle allaite."
+    sources: [postpartum-cngof-2015, has-contraception-2020]
+
+  - id: q-co-caillot
+    type: qrm
+    tracks: [all]
+    stem: "Sous pilule combinée, quels signes imposent un avis médical en urgence ?"
+    options:
+      - { text: "Un essoufflement brusque", correct: true }
+      - { text: "Un seul mollet gonflé et chaud", correct: true }
+      - { text: "Une parole soudain difficile", correct: true }
+      - { text: "Un petit saignement au premier mois" }
+    explanation: "Le petit saignement du début est fréquent et sans danger. Les trois autres font craindre un caillot."
+    sources: [rcp-leeloo]
+
+  - id: q-co-anti
+    type: qru
+    tracks: [all]
+    stem: "Elle prend de l'amoxicilline pour une dent et une pilule combinée. Que lui dire ?"
+    options:
+      - { text: "Arrêter la pilule pendant l'antibiotique" }
+      - { text: "Doubler la pilule" }
+      - { text: "Ajouter 28 jours de préservatif dans tous les cas" }
+      - { text: "La pilule protège ; en cas de vomissement ou de forte diarrhée, faire comme pour un oubli", correct: true }
+    explanation: "L'amoxicilline n'est pas un inducteur. Seule la mauvaise absorption compte."
+    sources: [contraception-cngof-2018, rcp-leeloo]
+
+  - id: q-co-pose
+    type: qru
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "Règles très abondantes, cause vérifiée. Elle veut une contraception longue. Quel choix aide aussi les règles ?"
+    options:
+      - { text: "Le DIU au cuivre" }
+      - { text: "Le DIU au lévonorgestrel 52 mg", correct: true }
+      - { text: "Le préservatif externe" }
+      - { text: "La cape cervicale" }
+    explanation: "Le progestatif amincit la muqueuse. Le cuivre augmente plutôt les règles."
+    sources: [contraception-cngof-2018, rcp-mirena]
+
+  - id: q-co-prem
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Première pilule combinée, 20 ans, aucun facteur de risque. Laquelle en premier ?"
+    options:
+      - { text: "Désogestrel et éthinylestradiol" }
+      - { text: "Drospirénone et éthinylestradiol" }
+      - { text: "Gestodène et éthinylestradiol" }
+      - { text: "Lévonorgestrel et éthinylestradiol", correct: true }
+    explanation: "Son risque de caillot veineux est plus faible que celui des autres progestatifs proposés."
+    sources: [contraception-cngof-2018]
+
+  - id: q-co-ide
+    type: qru
+    tracks: [infirmier]
+    stem: "Quelle demande un infirmier peut-il satisfaire seul ?"
+    options:
+      - { text: "Prescrire une première pilule" }
+      - { text: "Renouveler pour un an une pilule prescrite il y a deux ans" }
+      - { text: "Renouveler pour six mois une pilule prescrite il y a huit mois", correct: true }
+      - { text: "Renouveler une deuxième fois la même ordonnance" }
+    explanation: "Ordonnance de moins d'un an, six mois au plus, une seule fois."
+    sources: [ide-arrete-2026]
+
+  - id: q-co-chir
+    type: qru
+    tracks: [all]
+    stem: "Opération des ligaments du genou prévue dans deux mois, avec plusieurs jours au lit, pilule combinée. Que faire ?"
+    options:
+      - { text: "Prévenir : arrêt au moins 4 semaines avant, avec une autre contraception", correct: true }
+      - { text: "La continuer jusqu'à l'opération, puis marcher tôt" }
+      - { text: "L'arrêter une semaine avant" }
+      - { text: "Passer au patch la semaine d'avant" }
+    explanation: "L'immobilité et l'œstrogène s'additionnent. Le patch contient aussi de l'œstrogène."
+    sources: [rcp-leeloo]
+
+  - id: q-co-abs
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Caillots veineux par an : 2 pour 10 000 femmes sans pilule, 6 pour 10 000 sous lévonorgestrel et œstrogène. Combien de caillots de plus chez 50 000 utilisatrices, en un an ?"
+    answer: "20"
+    explanation: "(6 - 2) × 5 = 20. Le risque est multiplié par trois, mais il reste rare."
+    sources: [rcp-leeloo]
+
+  - id: q-co-s2
+    type: qru
+    tracks: [all]
+    stem: "Pilule combinée, 11e comprimé oublié depuis 30 heures. Aucun rapport depuis une semaine. Que conseiller, selon la HAS ?"
+    options:
+      - { text: "Le prendre, et supprimer l'arrêt de 7 jours" }
+      - { text: "Le prendre, avec une contraception d'urgence" }
+      - { text: "Le prendre, préservatif 7 jours, arrêt habituel en fin de plaquette", correct: true }
+      - { text: "Le jeter, et continuer la plaquette" }
+    explanation: "Deuxième semaine, sans rapport récent : seul le préservatif s'ajoute. L'arrêt ne saute qu'en troisième semaine."
+    sources: [has-contraception-2020, rcp-leeloo]
+
+  - id: q-co-dias
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Chez qui la pilule combinée est-elle contre-indiquée ?"
+    options:
+      - { text: "Mère ayant fait une phlébite à 42 ans", correct: true }
+      - { text: "28 ans, migraine sans aura, aucun autre facteur" }
+      - { text: "38 ans, un paquet par jour", correct: true }
+      - { text: "Hypertension découverte à 30 ans", correct: true }
+    explanation: "Pour le CNGOF, un parent proche avec un caillot avant 50 ans, le tabac après 35 ans et l'hypertension l'écartent. La migraine simple, seule, la laisse possible."
+    sources: [contraception-cngof-2018, has-contraception-cv-2013]

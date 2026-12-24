@@ -1,0 +1,392 @@
+---
+title: "Accouchement : faire contracter l'utérus, arrêter une hémorragie, arrêter le lait"
+summary: "Prostaglandines, oxytocine, sulprostone, acide tranexamique et cabergoline : qui, quand, et ce qu'on surveille."
+level: cycle-2
+tracks: [all]
+curriculum: [mai-rx-femmes, mai-socle-pharmaco, med-r2c:330]
+review:
+  status: drafted
+sources:
+  - id: rcp-oxytocine
+    title: "Oxytocine Panpharma 5 UI/1 ml, solution injectable (oxytocine) : résumé des caractéristiques du produit, version du 8 janvier 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60613673/extrait"
+    accessed: 2026-12-23
+  - id: rcp-angusta
+    title: "Angusta 25 microgrammes, comprimé (misoprostol) : résumé des caractéristiques du produit, version du 9 août 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60213914/extrait"
+    accessed: 2026-12-23
+  - id: rcp-propess
+    title: "Propess 10 mg, système de diffusion vaginal (dinoprostone) : résumé des caractéristiques du produit, version du 12 juillet 2021"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60297517/extrait"
+    accessed: 2026-12-23
+  - id: rcp-pabal
+    title: "Pabal 100 microgrammes/ml, solution injectable (carbétocine) : résumé des caractéristiques du produit, version du 18 septembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62023123/extrait"
+    accessed: 2026-12-23
+  - id: rcp-nalador
+    title: "Nalador 500 microgrammes, lyophilisat pour usage parentéral (sulprostone) : résumé des caractéristiques du produit, version du 26 juillet 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61722693/extrait"
+    accessed: 2026-12-23
+  - id: rcp-cabergoline
+    title: "Dostinex 0,5 mg, comprimé (cabergoline) : résumé des caractéristiques du produit, version du 21 septembre 2022"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/69671845/extrait"
+    accessed: 2026-12-23
+  - id: hpp-cngof-2014
+    title: "Recommandations pour la pratique clinique : les hémorragies du post-partum, 2014"
+    publisher: "Collège national des gynécologues et obstétriciens français"
+    url: "https://cngof.fr/app/uploads/2025/11/Hemorragie202014_PP.pdf"
+    accessed: 2026-12-24
+  - id: postpartum-cngof-2015
+    title: "Recommandations pour la pratique clinique : post-partum, 2015"
+    publisher: "Collège national des gynécologues et obstétriciens français"
+    url: "https://cngof.fr/app/uploads/2025/11/Postpartum202015-RPC.pdf"
+    accessed: 2026-12-24
+  - id: woman-2017
+    title: "Effect of early tranexamic acid administration on mortality, hysterectomy, and other morbidities in women with post-partum haemorrhage (WOMAN), 2017 (résumé)"
+    publisher: "The Lancet"
+    url: "https://doi.org/10.1016/S0140-6736(17)30638-4"
+    accessed: 2026-12-24
+  - id: txa-cesarienne-cochrane-2024
+    title: "Tranexamic acid for preventing postpartum haemorrhage after caesarean section, 2024 (résumé)"
+    publisher: "Cochrane Database of Systematic Reviews"
+    url: "https://doi.org/10.1002/14651858.CD016278"
+    accessed: 2026-12-24
+  - id: csp-annexe-41-4
+    title: "Code de la santé publique, annexe 41-4 : médicaments et dispositifs médicaux que les sages-femmes peuvent prescrire (version en vigueur au 4 décembre 2026)"
+    publisher: "Légifrance ; texte conservé dans sources/text/mai-annexe-41-4.txt"
+    accessed: 2026-12-04
+updated: 2026-12-24
+---
+
+Salle de naissance, 3 h 20. Awa, 33 ans, personnage fictif, vient d'accoucher. Son fils crie. Le placenta est sorti, tout semble fini.
+
+La sage-femme pose la main sur son ventre : l'utérus est **mou**. Le sac de recueil se remplit. **400 mL. 500 mL.** Awa dit : « J'ai la tête qui tourne. »
+
+Un muscle doit se contracter, vite. **Comment le réveiller, et en combien de temps ?**
+
+## Un muscle qui ferme des vaisseaux
+
+L'utérus est un **muscle**. Il fait deux choses : pousser le bébé, puis **serrer les vaisseaux** ouverts par le départ du placenta. S'il ne se contracte pas, c'est l'**atonie** : la première cause d'**hémorragie du post-partum** (HPP), c'est-à-dire d'hémorragie après l'accouchement [[7]](#source-hpp-cngof-2014).
+
+<Explorer
+  title="Après le placenta"
+  task="Faites contracter l'utérus."
+  items={[
+    {
+      label: "Le muscle et les vaisseaux",
+      scene: "womb-clamp",
+      states: ["Utérus mou", "Utérus contracté"],
+      text: "Les vaisseaux traversent le muscle.",
+      off: "Rien ne les serre : ils saignent.",
+      on: "Le muscle les pince. Le saignement s'arrête.",
+    },
+  ]}
+/>
+
+Un **utérotonique** est un médicament qui fait contracter l'utérus. Il y en a deux familles :
+
+| Famille | Médicaments | Où ils agissent | Ce qu'ils font |
+| --- | --- | --- | --- |
+| **Ocytociques** | **oxytocine**, carbétocine | récepteur de l'oxytocine | contractions, surtout en fin de grossesse |
+| **Prostaglandines** | **misoprostol**, **dinoprostone**, **sulprostone** | récepteurs des prostaglandines | contractions, et **ouverture du col** |
+
+D'après [[1]](#source-rcp-oxytocine) [[4]](#source-rcp-pabal) [[2]](#source-rcp-angusta) [[3]](#source-rcp-propess) [[5]](#source-rcp-nalador).
+
+## Avant la naissance : déclencher ou renforcer
+
+### D'abord le col
+
+Un col fermé répond mal à l'oxytocine. On le note avec le **score de Bishop** : ouverture, longueur, fermeté et position du col, hauteur de la tête du bébé. Sous 7, il est « **défavorable** » : on le **mûrit** d'abord avec une prostaglandine [[2]](#source-rcp-angusta) [[1]](#source-rcp-oxytocine).
+
+| | **Misoprostol** (Angusta) | **Dinoprostone** (Propess) |
+| --- | --- | --- |
+| Voie | comprimé avalé | système dans le vagin |
+| Dose | **25 µg toutes les 2 h**, ou 50 µg toutes les 4 h ; **200 µg** maximum par 24 h | un seul, **24 h** au plus |
+| Dès | 37 semaines d'aménorrhée (SA) | 37 SA |
+| Si l'utérus s'emballe | **ne pas** donner la dose suivante | **retirer** le système tout de suite |
+| Avant l'oxytocine | attendre **4 h** | attendre **30 min** après le retrait |
+
+D'après [[2]](#source-rcp-angusta) [[3]](#source-rcp-propess).
+
+**Attention, les textes se contredisent** : le RCP (résumé des caractéristiques du produit) de l'oxytocine demande **6 heures** après une prostaglandine vaginale [[1]](#source-rcp-oxytocine) ; celui de Propess, 30 minutes [[3]](#source-rcp-propess). Le protocole du service tranche. Sans protocole, on suit le plus strict.
+
+**Utérus cicatriciel**, c'est-à-dire déjà opéré (césarienne, par exemple) : misoprostol et dinoprostone sont **contre-indiqués**. L'utérus peut se **rompre** [[2]](#source-rcp-angusta) [[3]](#source-rcp-propess).
+
+### Ensuite l'oxytocine
+
+<Explorer
+  title="L'oxytocine et son récepteur"
+  task="Branchez la perfusion."
+  items={[
+    {
+      label: "Récepteur de l'oxytocine",
+      scene: "receptor",
+      states: ["Sans oxytocine", "Avec oxytocine"],
+      text: "Le récepteur est sur le muscle de l'utérus.",
+      off: "Le muscle est au repos.",
+      on: "Il se contracte. Quand on arrête la perfusion, l'effet baisse vite.",
+    },
+  ]}
+/>
+
+| Règle | Pourquoi |
+| --- | --- |
+| **5 UI dans 500 mL**, à la **pompe** | un débit exact |
+| Départ à **1 à 4 mUI/min** ; on monte de 1 à 2, toutes les **20 min** au moins | laisser à l'utérus le temps de répondre |
+| Cible : **3 à 5 contractions en 10 min** | assez pour avancer, pas trop pour le bébé |
+| Maximum **20 mUI/min** | au-delà, danger sans gain |
+| Rythme du cœur du bébé **en continu** | voir s'il souffre |
+
+D'après [[1]](#source-rcp-oxytocine). mUI : millième d'unité internationale.
+
+**Régler la pompe.** 5 UI dans 500 mL, c'est **10 mUI par mL**. Pour 2 mUI/min : 2 × 60 = 120 mUI par heure, soit **12 mL/h**.
+
+**Pas d'oxytocine pendant le travail** si l'accouchement par voie basse est contre-indiqué (placenta devant le col, bébé en travers), si l'utérus reste contracté, si le bébé souffre sans être sur le point de naître, ou en cas de maladie de cœur ou de pré-éclampsie **sévère** [[1]](#source-rcp-oxytocine).
+
+<Explorer
+  title="Combien de contractions ?"
+  task="Montez le débit. Où s'arrêter ?"
+  variant="scale"
+  items={[
+    { label: "Trop peu", tick: "1-2", text: "Le travail n'avance pas. On augmente par petits pas, toutes les 20 minutes au moins." },
+    { label: "La cible", tick: "3 à 5 en 10 min", text: "On garde ce débit. Souvent, on peut le baisser." },
+    { label: "Trop", tick: "Plus de 5", text: "Entre deux contractions, le bébé ne récupère plus son oxygène. C'est une hypercinésie, aussi appelée tachysystolie. On ARRÊTE la perfusion tout de suite et on appelle." },
+  ]}
+/>
+
+**Pas pour gagner du temps.** Le déclenchement se fait pour une raison **médicale**, à l'hôpital. Plus on donne d'oxytocine pendant le travail, plus le risque d'**hémorragie** monte ensuite [[1]](#source-rcp-oxytocine) [[7]](#source-hpp-cngof-2014).
+
+**L'eau.** L'oxytocine ressemble à l'**ADH**, l'hormone qui retient l'eau. Trop longtemps, avec trop de perfusion : **sodium bas** (hyponatrémie), maux de tête, nausées, parfois convulsions [[1]](#source-rcp-oxytocine) [[4]](#source-rcp-pabal).
+
+<Verif
+  question="Sous oxytocine : 7 contractions en 10 minutes, le cœur du bébé ralentit. Premier geste ?"
+  options={["Arrêter la perfusion", "Baisser d'un palier dans 20 minutes", "Accélérer pour en finir"]}
+  correct={0}
+  explication="L'effet de l'oxytocine baisse vite après l'arrêt. On arrête, puis on appelle."
+/>
+
+## Juste après la naissance : prévenir l'hémorragie
+
+**Toutes les femmes** reçoivent une dose préventive : **oxytocine 5 ou 10 UI**, au dégagement des épaules ou juste après la naissance [[7]](#source-hpp-cngof-2014).
+
+- **Dans la veine, lentement**, ou dans le **muscle**. Combien de temps ? Le CNGOF (collège des gynécologues et obstétriciens) accepte au moins **1 minute**, et au moins **5 minutes** si le cœur est fragile [[7]](#source-hpp-cngof-2014). Le RCP, plus prudent, demande **5 minutes** pour toutes [[1]](#source-rcp-oxytocine).
+- Trop vite : la tension chute, le cœur s'accélère, parfois il manque d'oxygène [[1]](#source-rcp-oxytocine).
+
+**La carbétocine** agit plusieurs heures en **une seule** dose de 100 µg [[4]](#source-rcp-pabal). Le CNGOF garde l'oxytocine en référence [[7]](#source-hpp-cngof-2014). **Jamais avant la naissance** : on ne peut pas interrompre son effet. Pas de deuxième dose. Contre-indiquée aussi si le foie ou le rein est insuffisant, en cas d'épilepsie ou de maladie de cœur grave [[4]](#source-rcp-pabal).
+
+<Explorer
+  title="Un effet qu'on arrête, un effet qui dure"
+  task="Comparez les deux."
+  items={[
+    { label: "Oxytocine", text: "L'effet baisse dès l'arrêt de la perfusion. On peut donc l'employer pendant le travail." },
+    { label: "Carbétocine", text: "L'effet dure plusieurs heures. Le bébé doit être déjà né." },
+  ]}
+/>
+
+## L'hémorragie : une course de 30 minutes
+
+**Définition** : au moins **500 mL** de sang perdu, par voie basse ou par césarienne. **Sévère** : au moins **1000 mL**. L'hémorragie touche 5 à 10 femmes sur 100 [[7]](#source-hpp-cngof-2014). Entre 24 heures et 6 semaines, on parle d'hémorragie **secondaire** : souvent un reste de placenta ou une infection. Si le sang coule vite ou si la femme va mal, on agit **avant** 500 mL.
+
+**L'atonie n'est pas la seule cause.** Il reste un morceau de placenta ? Une plaie du col ou du vagin saigne (1 cas sur 5) ? Le sang coagule mal ? On cherche **en même temps** qu'on traite [[7]](#source-hpp-cngof-2014).
+
+<Explorer
+  title="Que fait-on, et quand ?"
+  task="Suivez l'horloge."
+  variant="scale"
+  items={[
+    { label: "On appelle tout le monde", tick: "0", text: "Sage-femme, obstétricien, anesthésiste, en même temps. On note l'heure : c'est le départ des 30 minutes. Sac de recueil, voie veineuse, prises de sang, perfusion, oxygène ; on la réchauffe." },
+    { label: "Vider, masser, injecter", tick: "Premières minutes", text: "Utérus vidé à la main, puis massé. Oxytocine 5 à 10 UI, lentement, puis 5 à 10 UI par heure pendant 2 heures." },
+    { label: "Ça saigne encore", tick: "30 min au plus tard", text: "On change de médicament : sulprostone à la pompe. L'oxytocine ne dépasse pas 40 UI au total." },
+    { label: "La sulprostone échoue", tick: "30 min plus tard", text: "Ballon dans l'utérus, embolisation (on bouche l'artère de l'intérieur) ou chirurgie. Transfusion et fibrinogène selon la gravité." },
+  ]}
+/>
+
+D'après [[7]](#source-hpp-cngof-2014) [[5]](#source-rcp-nalador).
+
+### La sulprostone, puissante et risquée
+
+- **500 µg dans 50 mL**, à la **pompe** : on commence à **10 mL/h** (100 µg/h), jusqu'à **50 mL/h** (500 µg/h) au plus. Quand le saignement cède, on revient à 10 mL/h. **Jamais en injection directe** : la pression monte d'un coup dans les poumons, et les artères du cœur peuvent se fermer.
+- **1500 µg** au maximum par 24 h.
+- **Contre-indiquée** notamment : maladie du **cœur**, hypertension **sévère**, **asthme sévère**, antécédent de caillot, épilepsie, utérus cicatriciel. **Mais** si la vie de la mère est en jeu, ces interdits deviennent **relatifs** : l'équipe décide.
+- Surveillance continue, matériel de réanimation à côté.
+
+D'après [[5]](#source-rcp-nalador). Le CNGOF la recommande devant une hémorragie grave ou qui persiste [[7]](#source-hpp-cngof-2014).
+
+**Le misoprostol n'est pas un recours** quand l'oxytocine a échoué [[7]](#source-hpp-cngof-2014).
+
+### L'acide tranexamique, contre la fonte du caillot
+
+Il n'agit pas sur le muscle. Il **protège le caillot** : voir [l'hémostase](../hemostase-antithrombotiques/).
+
+- L'essai **WOMAN** (20 060 femmes), contre placebo : **1 g** dans la veine réduit les morts **par saignement**, de 1,9 à 1,5 %. L'effet est plus net dans les **3 heures après la naissance** [[9]](#source-woman-2017). Il ne réduit pas l'ensemble « décès toutes causes ou ablation de l'utérus ».
+- Les recommandations françaises de **2014**, écrites avant cet essai, le gardaient pour les échecs de la sulprostone : 1 g, renouvelable une fois [[7]](#source-hpp-cngof-2014). Le protocole de votre service peut être plus récent.
+- En **prévention** pour toutes les césariennes : peu ou pas de bénéfice [[10]](#source-txa-cesarienne-cochrane-2024).
+
+<Explorer
+  title="Deux façons d'arrêter le sang"
+  task="Ajoutez l'acide tranexamique."
+  items={[
+    {
+      label: "Le caillot",
+      scene: "clot-hold",
+      states: ["Sans acide tranexamique", "Avec acide tranexamique"],
+      text: "Le corps dissout ses propres caillots.",
+      off: "Pendant l'hémorragie, il les dissout trop vite.",
+      on: "L'acide tranexamique bloque cette fonte. Il faut quand même contracter l'utérus.",
+    },
+  ]}
+/>
+
+<Verif
+  question="25 minutes d'oxytocine bien conduite, ça saigne encore. Et maintenant ?"
+  options={["Doubler l'oxytocine jusqu'à 80 UI", "Donner du misoprostol", "Passer à la sulprostone, à la pompe, si rien ne l'interdit"]}
+  correct={2}
+  explication="Le deuxième médicament doit commencer dans les 30 minutes. L'oxytocine ne dépasse pas 40 UI."
+/>
+
+## Ne pas allaiter : faut-il un comprimé ?
+
+**Pas d'office.** Sans tétée, la montée de lait finit par passer. Le CNGOF demande de **ne pas** prescrire systématiquement [[8]](#source-postpartum-cngof-2015).
+
+Si la femme, informée, en veut un : la **cabergoline**. Elle imite la **dopamine**, qui freine la **prolactine**, l'hormone du lait.
+
+| Situation | Dose de cabergoline |
+| --- | --- |
+| **Empêcher** la montée de lait | **1 mg en une prise**, dans les **24 heures** |
+| **Arrêter** un allaitement en route | **0,25 mg toutes les 12 h**, pendant 2 jours |
+
+D'après [[6]](#source-rcp-cabergoline).
+
+- **Effet à connaître** : la tension chute quand elle se lève.
+- **Rare mais grave** : hypertension, convulsions, AVC (accident vasculaire cérébral), infarctus, troubles psychiatriques. **Mal de tête violent, vue trouble, douleur dans la poitrine** : urgence.
+- **Pas en cas d'hypertension de la grossesse ou de pré-éclampsie**, sauf si le bénéfice l'emporte. Prudence si le cœur est malade.
+- **Contre-indiquée** avec un **neuroleptique**, y compris le métoclopramide contre les nausées : ils s'annulent. Et en cas d'antécédent de fibrose [[6]](#source-rcp-cabergoline).
+- La **bromocriptine** n'a plus sa place ici : effets graves possibles [[8]](#source-postpartum-cngof-2015).
+
+<Explorer
+  title="Freiner l'hormone du lait"
+  task="Donnez la cabergoline."
+  items={[
+    {
+      label: "Prolactine",
+      scene: "milk-brake",
+      states: ["Sans cabergoline", "Avec cabergoline"],
+      text: "Une glande du cerveau envoie la prolactine vers le sein.",
+      off: "La prolactine part : le sein fabrique du lait.",
+      on: "Le frein est serré : peu de prolactine, peu de lait.",
+    },
+  ]}
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
+
+- **Avant de déclencher** : terme, position du bébé, cicatrice, col, rythme cardiaque du bébé.
+- **Oxytocine et QT** : pas avec un médicament qui allonge le QT, sauf exception [[1]](#source-rcp-oxytocine). Voir [les troubles du rythme](../troubles-du-rythme/).
+- **Deux misoprostols, deux dosages** : **25 µg** pour déclencher, **200 ou 400 µg** pour l'[IVG](../ivg-medicamenteuse/). Une confusion multiplie la dose par 8 ou 16.
+- **Propess** se garde au **congélateur**, sorti juste avant la pose [[3]](#source-rcp-propess).
+- **AINS et aspirine** : arrêtés avant la dinoprostone [[3]](#source-rcp-propess).
+- **Insuffisance rénale sévère** (débit de filtration sous 15 mL/min) : pas d'Angusta [[2]](#source-rcp-angusta).
+
+<Explorer
+  title="Trois situations"
+  task="Que décidez-vous ?"
+  items={[
+    { label: "Césarienne il y a deux ans, col fermé", text: "Ni misoprostol ni dinoprostone. L'équipe discute une autre méthode ou une césarienne." },
+    { label: "HPP, asthme sévère, oxytocine inefficace", text: "Sulprostone contre-indiquée en principe. Ballon, embolisation ou chirurgie sans attendre. Si sa vie est en jeu, l'équipe pèse à nouveau." },
+    { label: "Cabergoline demandée, elle prend de l'halopéridol", text: "Contre-indiquée. On la rassure : sans tétée, le lait se tarit." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers">
+
+- **Oxytocine** : poche **étiquetée**, retournée plusieurs fois, à la **pompe**. Jamais en débit libre [[1]](#source-rcp-oxytocine).
+- **Sulprostone** : **seule** sur la pompe, scope branché, jamais en bolus [[5]](#source-rcp-nalador).
+- **Après une césarienne** : fermeté de l'utérus au moins toutes les **30 minutes**, pendant 2 heures, et saignements [[7]](#source-hpp-cngof-2014).
+- **Compter le sang** : sac, compresses pesées. À l'œil, on sous-estime.
+- **Cabergoline** : elle se lève doucement ; tension surveillée [[6]](#source-rcp-cabergoline).
+
+<Explorer
+  title="En salle de réveil"
+  task="Que faites-vous ?"
+  items={[
+    { label: "L'utérus est mou, la garniture est pleine", text: "Vous appelez à l'aide et vous massez l'utérus. Vous notez l'heure." },
+    { label: "Prescription : sulprostone en IV directe", text: "Vous refusez l'injection directe et vous rappelez le prescripteur : pompe seulement." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique">
+
+- **Vous prescrivez** les ocytociques et leurs analogues, et ce qui bloque la montée de lait [[11]](#source-csp-annexe-41-4). La **sulprostone** se décide avec l'obstétricien et l'anesthésiste.
+- **Prévention** : oxytocine 5 ou 10 UI, à **chaque** naissance [[7]](#source-hpp-cngof-2014).
+- **Trop de contractions** : arrêt de la perfusion, retrait du système vaginal, appel [[1]](#source-rcp-oxytocine) [[3]](#source-rcp-propess).
+- **HPP** : vous appelez **tous** les acteurs en même temps, dès le diagnostic [[7]](#source-hpp-cngof-2014).
+- **« Je n'allaiterai pas »** : vous informez, vous proposez, sans comprimé d'office [[8]](#source-postpartum-cngof-2015).
+
+<Explorer
+  title="En salle de naissance"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Elle a avalé 25 µg de misoprostol il y a une heure, elle a 6 contractions en 10 minutes", text: "Pas de dose suivante. Rythme cardiaque du bébé, appel au médecin." },
+    { label: "450 mL en 5 minutes", text: "Le débit compte plus que le seuil. Vous appelez maintenant." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie">
+
+- **Anémie après une hémorragie** : fatigue, malaise au fauteuil. Demandez comment s'est passé l'accouchement.
+- **Cabergoline** : elle se relève doucement du fauteuil [[6]](#source-rcp-cabergoline).
+- **Elle allaite ou non ?** Vos ordonnances en dépendent : voir [médicaments et allaitement](../allaitement-medicaments/).
+
+<Explorer
+  title="Au fauteuil"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Accouchement il y a deux semaines, très pâle", text: "Vous reportez ce qui n'est pas urgent et vous la dirigez vers son médecin ou sa sage-femme." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie, ergothérapie, orthophonie, podologie">
+
+- **Les premiers jours** : saignement qui **reprend**, caillots, malaise : elle appelle la maternité tout de suite. Malaise grave : **15 ou 112**.
+- **Premier lever** : assise d'abord, puis debout. Anémie et cabergoline font chuter la tension [[6]](#source-rcp-cabergoline).
+- **Seins tendus** sans allaitement : elle demande conseil à la sage-femme. Fièvre : le jour même.
+
+<Explorer
+  title="En séance"
+  task="Que faites-vous ?"
+  items={[
+    { label: "« Je trempe une protection en une demi-heure »", text: "Séance arrêtée, allongée. Appel au 15 ou au 112." },
+    { label: "Vertige au lever, elle a pris un comprimé pour le lait", text: "On la rallonge, on prend la tension. Puis avis de la sage-femme ou du médecin." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- L'utérus **contracté** pince les vaisseaux. **Mou**, il saigne.
+- **Col fermé** : prostaglandine. **Col prêt** : oxytocine à la pompe.
+- **Cible** : 3 à 5 contractions en 10 minutes. **Trop** : on arrête.
+- **Utérus cicatriciel** : ni misoprostol, ni dinoprostone pour déclencher.
+- **Prévention** : oxytocine 5 ou 10 UI, lente, à toute naissance.
+- **HPP** : 500 mL, ou moins si ça coule vite. **Tous appelés**, oxytocine, puis **sulprostone avant 30 minutes**.
+- **Sulprostone** : à la pompe, jamais en direct ; cœur malade, asthme sévère ou utérus cicatriciel : contre-indiquée, sauf si la vie est en jeu.
+- **Montée de lait** : pas de comprimé d'office ; cabergoline si elle le souhaite.
+
+**Et Awa ?** L'équipe arrive en deux minutes. L'utérus est vidé, massé. **10 UI d'oxytocine**, lentement. Sous la main de la sage-femme, il durcit. À 3 h 41, le sac ne se remplit plus : 700 mL. Personne n'a attendu de « voir si ça se calme ».
