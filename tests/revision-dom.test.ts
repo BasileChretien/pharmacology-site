@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 // The review page as a whole: what a sync may and may not do to the reader's place on it.
-import { beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { LINKED_KEY } from '../src/lib/account-dom';
 import type { DeckCard } from '../src/lib/queue';
-import { mountRevision } from '../src/lib/revision-dom';
+import { holdInPlace, mountRevision } from '../src/lib/revision-dom';
 import { newProgress, review } from '../src/lib/srs';
 import type { RemoteProgress } from '../src/lib/sync';
 import { DemoSyncClient } from '../src/lib/sync-demo';
@@ -42,6 +42,8 @@ beforeEach(async () => {
   await client.confirmLoginCode('eleve@exemple.fr', '123456');
 });
 
+afterEach(() => vi.restoreAllMocks());
+
 it('stays on the account when the first sync, slower than the sign-in, brings another card', async () => {
   localStorage.setItem(LINKED_KEY, 'demo-me');
   location.hash = '#access_token=a&token_type=bearer';
@@ -58,9 +60,34 @@ it('stays on the account when the first sync, slower than the sign-in, brings an
   expect(find('details').hasAttribute('open')).toBe(true);
   focus.mockClear();
 
+  // The reader is on the account, the card is above; the new card is 80 pixels taller.
+  const rect = (selector: string, top: () => number): void => {
+    vi.spyOn(find(selector), 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, top(), 300, 200));
+  };
+  rect('.carte', () => -400);
+  rect('.compte', () => (find('.recto').textContent === 'Question b' ? 80 : 0));
+  const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {});
+
   // Seen on another device a month ago: due now, so it comes before the new card.
   const month = new Date(Date.now() - 30 * 24 * 3600 * 1000);
   answer({ version: 1, cards: { 'l/b': review(newProgress(month), 'good', month) } });
   await vi.waitFor(() => expect(find('.recto').textContent).toBe('Question b'));
   expect(focus).not.toHaveBeenCalled();
+  expect(scrollBy).toHaveBeenCalledExactlyOnceWith({ top: 80, behavior: 'instant' });
+});
+
+it.each([
+  ['the reader still sees the top of the card', 100, 400],
+  ['the account is below the screen', -100, 5000],
+  ['the account is above the screen', -900, -300],
+])('does not scroll when %s', (_case, cardTop, boxTop) => {
+  const box = document.createElement('div');
+  const above = document.createElement('div');
+  let grown = 0;
+  vi.spyOn(above, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, cardTop, 300, 200));
+  vi.spyOn(box, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, boxTop + grown, 300, 200));
+  const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {});
+  holdInPlace(box, above, () => (grown = 80));
+  expect(grown).toBe(80);
+  expect(scrollBy).not.toHaveBeenCalled();
 });

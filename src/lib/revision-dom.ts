@@ -48,6 +48,24 @@ function readDeck(root: ParentNode): DeckCard[] {
   return Array.isArray(data) ? (data as DeckCard[]) : [];
 }
 
+/**
+ * Runs `change`, then scrolls by what `box` moved, so that a reader who is on it stays on it.
+ * Done here because some browsers, Safari for one, do not hold the page when a block above
+ * changes height. A reader who still sees the top of `above` is reading that: nothing scrolls.
+ */
+export function holdInPlace(box: HTMLElement | null, above: HTMLElement | null, change: () => void): void {
+  const before = box?.getBoundingClientRect();
+  const onBox =
+    before !== undefined &&
+    before.top < window.innerHeight &&
+    before.bottom > 0 &&
+    (above?.getBoundingClientRect().top ?? 0) < 0;
+  change();
+  if (!box || !onBox) return;
+  const moved = box.getBoundingClientRect().top - before.top;
+  if (moved !== 0) window.scrollBy({ top: moved, behavior: 'instant' });
+}
+
 export function mountRevision(root: HTMLElement): void {
   const find = <T extends HTMLElement>(selector: string): T | null => root.querySelector<T>(selector);
   const deck = readDeck(root);
@@ -300,8 +318,11 @@ export function mountRevision(root: HTMLElement): void {
         document.dispatchEvent(new Event(PROGRESS_EVENT));
         // A revealed card stays; counters and summary follow. The focus is not taken: the page
         // would jump to the card while the reader is elsewhere, on the account section for one.
-        if (current === null || !revealed) next(false);
-        else showSummary();
+        const shown = cardBox?.hidden ? emptyBox : cardBox;
+        holdInPlace(box, shown, () => {
+          if (current === null || !revealed) next(false);
+          else showSummary();
+        });
       },
     });
     if (back === null) return;
