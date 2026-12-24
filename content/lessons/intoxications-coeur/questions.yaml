@@ -1,0 +1,168 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: leo-dose
+    type: calcul
+    tracks: [all]
+    stem: "Une enfant de 16 kg a avalé 3 comprimés d'hydroxychloroquine à 200 mg. Quelle dose a-t-elle reçue, en mg/kg ?"
+    answer: "37,5"
+    explanation: "3 × 200 = 600 mg. 600 ÷ 16 = 37,5 mg/kg, au-dessus des 25 mg/kg toxiques. De toute façon, on appelle le 15 quelle que soit la dose."
+    sources: [rcp-hydroxychloroquine]
+
+  - id: attente-enfant
+    type: qru
+    tracks: [all]
+    stem: "Un enfant de 3 ans a peut-être avalé un comprimé d'hydroxychloroquine. Il joue. Quelle est la bonne conduite ?"
+    options:
+      - { text: "Le surveiller et appeler au premier vomissement" }
+      - { text: "Le conduire soi-même chez son médecin ce matin" }
+      - { text: "Appeler le 15 et garder la boîte", correct: true }
+      - { text: "Calculer la dose, et appeler si elle dépasse 25 mg/kg" }
+    explanation: "Le trouble du rythme peut être le premier signe. Toute prise impose une prise en charge par le SMUR."
+    sources: [rcp-hydroxychloroquine]
+
+  - id: sucre-tri
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Deux patients ont un pouls à 40 et une tension à 75/40. A : glycémie 2,9 g/L. B : glycémie 0,7 g/L. Ni l'un ni l'autre n'est diabétique. Quelle association est la plus probable ?"
+    options:
+      - { text: "A digoxine, B vérapamil" }
+      - { text: "A vérapamil, B propranolol", correct: true }
+      - { text: "A propranolol, B vérapamil" }
+      - { text: "A propranolol, B digoxine" }
+    explanation: "Le vérapamil ferme aussi le canal calcium du pancréas : l'insuline ne sort pas, le sucre monte. Un bêtabloquant laisse un sucre normal ou bas."
+    sources: [rcp-verapamil, rcp-propranolol]
+
+  - id: digoxine-choix
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Prise massive de digoxine, bloc complet, potassium à 6,7 mmol/L. Quels traitements conviennent ?"
+    options:
+      - { text: "Les anticorps antidigoxine", correct: true }
+      - { text: "Le chlorure de calcium dans la veine" }
+      - { text: "L'atropine en attendant", correct: true }
+      - { text: "L'hémodialyse pour retirer la digoxine" }
+    explanation: "Les Fab libèrent les pompes. L'atropine peut accélérer le cœur. Le calcium par la veine est contre-indiqué, et la digoxine cachée dans les tissus ne se dialyse pas."
+    sources: [srlf-2020, rcp-digoxine]
+
+  - id: digoxine-diuretique
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Mme P., 84 ans, prend la même dose de digoxine depuis 3 ans. On vient d'ajouter du furosémide. Elle a des nausées et un pouls irrégulier. Quelle explication d'abord ?"
+    options:
+      - { text: "Le furosémide fixe la digoxine dans l'intestin" }
+      - { text: "Une allergie à la digoxine" }
+      - { text: "Le potassium a baissé et la rend plus toxique", correct: true }
+      - { text: "La digoxine a perdu son effet" }
+    explanation: "Le diurétique fait perdre du potassium. La digoxine se fixe mieux sur la pompe : une dose habituelle devient toxique."
+    sources: [rcp-digoxine]
+
+  - id: chloroquine-critere
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme de 70 kg, 6 g d'hydroxychloroquine il y a une heure. Il parle. Tension 115/70, QRS 90 ms. Que fait l'équipe ?"
+    options:
+      - { text: "Charbon seul, puis surveillance simple" }
+      - { text: "Hémodialyse dès l'arrivée" }
+      - { text: "Trio si le QRS dépasse 120 ms" }
+      - { text: "Intubation, adrénaline et diazépam sans attendre", correct: true }
+    explanation: "La dose dépasse 4 g : un seul critère suffit. La dialyse n'aide pas."
+    sources: [srlf-2020, rcp-hydroxychloroquine]
+
+  - id: diazepam-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Intoxication grave à l'hydroxychloroquine chez un homme de 75 kg, intubé. On prescrit 2 mg/kg de diazépam en 30 minutes. Les ampoules contiennent 10 mg. Combien d'ampoules ?"
+    answer: "15"
+    explanation: "2 × 75 = 150 mg. 150 ÷ 10 = 15 ampoules. Une telle dose peut arrêter la respiration : elle ne se donne qu'avec la ventilation."
+    sources: [rcp-hydroxychloroquine]
+
+  - id: adrenaline-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adrénaline à 0,25 µg/kg/min chez un patient de 80 kg. La seringue contient 0,1 mg par mL. Quel débit en mL/h ?"
+    answer: "12"
+    explanation: "0,25 × 80 = 20 µg par minute, soit 1 200 µg par heure = 1,2 mg par heure. 1,2 ÷ 0,1 = 12 mL/h."
+    sources: [rcp-hydroxychloroquine]
+
+  - id: glucagon-stock
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Bêtabloquant en surdose. On prescrit un bolus de 8 mg de glucagon, puis 10 mg par heure pendant 6 heures. Une trousse contient 1 mg. Combien de trousses prévoir ?"
+    answer: "68"
+    explanation: "8 + (10 × 6) = 68 mg, donc 68 trousses de 1 mg. Le stock d'un service n'y suffit souvent pas : on appelle la pharmacie tout de suite."
+    sources: [srlf-2020, rcp-glucagon]
+
+  - id: insuline-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Surdose de vérapamil chez une femme de 60 kg. Insuline : 1 UI/kg/h. La seringue contient 500 UI dans 50 mL. Quel débit en mL/h ?"
+    answer: "6"
+    explanation: "60 UI par heure. La seringue contient 500 ÷ 50 = 10 UI par mL. 60 ÷ 10 = 6 mL/h."
+    sources: [srlf-2020]
+
+  - id: ecg-porte
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Surdose de flécaïnide, QRS à 170 ms, tension à 80/45. Quel premier traitement vise la porte bloquée ?"
+    options:
+      - { text: "Le glucagon" }
+      - { text: "Le bicarbonate de sodium à 8,4 %", correct: true }
+      - { text: "Le chlorure de calcium" }
+      - { text: "L'isoprénaline" }
+    explanation: "La flécaïnide bloque le canal sodium. Le sodium apporté en masse force le passage."
+    sources: [srlf-2020, rcp-flecainide]
+
+  - id: sotalol-torsade
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Surdose de sotalol : pouls à 40, QT très long, torsades répétées. Quelle mesure est adaptée ?"
+    options:
+      - { text: "Le glucagon seul" }
+      - { text: "Un autre bêtabloquant pour calmer le cœur" }
+      - { text: "Une émulsion lipidique en premier" }
+      - { text: "L'isoprénaline pour accélérer le cœur", correct: true }
+    explanation: "Un cœur rapide raccourcit le QT. Le glucagon ne vise pas le QT. Le sotalol n'est pas soluble dans le gras : l'émulsion n'aide pas."
+    sources: [srlf-2020, rcp-sotalol]
+
+  - id: bronches-qrm
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un enfant asthmatique a avalé plusieurs comprimés de propranolol. Que surveille-t-on ?"
+    options:
+      - { text: "Le pouls et la tension", correct: true }
+      - { text: "La respiration et les sifflements", correct: true }
+      - { text: "La glycémie", correct: true }
+      - { text: "La lithiémie" }
+    explanation: "Le propranolol ralentit le cœur, serre les bronches et peut faire baisser le sucre. La lithiémie ne concerne que le lithium."
+    sources: [rcp-propranolol]
+
+  - id: digoxine-tous
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 83 ans sous digoxine ne mange plus depuis 4 jours. Il a mal au cœur et dit voir jaune. Que faire ?"
+    options:
+      - { text: "Lui proposer des repas plus légers" }
+      - { text: "Prendre un avis chez l'ophtalmologue" }
+      - { text: "Appeler le 15, sans donner la prochaine dose", correct: true }
+      - { text: "Attendre la prise de sang du mois prochain" }
+    explanation: "Appétit perdu, nausées et vision jaune : la digoxine s'est peut-être accumulée. C'est une urgence, car le rythme du cœur peut se dérégler."
+    sources: [rcp-digoxine]
+  - id: fab-calcul
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Digoxinémie à 8 ng/mL chez une femme de 70 kg, sans arrêt du cœur. Avec la formule du consensus européen (demi-neutralisation, flacons de 40 mg), combien de flacons préparer ?"
+    answer: "3"
+    explanation: "8 × 70 × 0,005 = 2,8, arrondi au flacon supérieur : 3 flacons."
+    sources: [digoxine-intoxication-2023]
+  - id: digoxine-ecg-chronique
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Deux patients sous surveillance pour digoxine. A : 86 ans, traité, furosémide, potassium à 2,9. B : 30 ans, boîte avalée, potassium à 5,9. Quelle lecture est juste ?"
+    options:
+      - { text: "Chez A et B, le potassium est un simple détail" }
+      - { text: "Chez A, il aggrave ; chez B, il mesure la gravité", correct: true }
+      - { text: "Chez A, il protège ; chez B, il faut du calcium" }
+      - { text: "Chez A, il mesure la gravité ; chez B, il protège" }
+    explanation: "Bas, il laisse la place à la digoxine sur la pompe. Haut, il montre que beaucoup de pompes sont bloquées. Pas de calcium dans la veine."
+    sources: [rcp-digoxine, srlf-2020]

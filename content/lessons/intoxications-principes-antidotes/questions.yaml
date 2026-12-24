@@ -1,0 +1,181 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: appel-soeur
+    type: qru
+    tracks: [all]
+    stem: "Une femme a avalé volontairement deux boîtes de médicaments il y a 20 minutes. Elle parle normalement. Que fait son conjoint en premier ?"
+    options:
+      - { text: "Il lui donne un grand verre de lait" }
+      - { text: "Il la fait vomir, car la prise est récente" }
+      - { text: "Il attend un premier signe avant d'appeler" }
+      - { text: "Il appelle le 15 et garde les emballages", correct: true }
+    explanation: "Geste volontaire : le 15, même sans signe. Vomir ou boire expose à une fausse route, et le lait n'est pas un antidote."
+    sources: [centres-antipoison]
+
+  - id: lesionnels-q
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quels produits peuvent laisser un patient presque sans signe au début, puis détruire un organe ?"
+    options:
+      - { text: "Le paracétamol", correct: true }
+      - { text: "Le diazépam" }
+      - { text: "Le méthanol", correct: true }
+      - { text: "La morphine" }
+    explanation: "Paracétamol et méthanol sont lésionnels : les dégâts suivent, en retard. Le diazépam et la morphine dérèglent une fonction, vite, et tant qu'ils sont là."
+    sources: [srlf-2020]
+
+  - id: charbon-refus
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme de 70 kg, vu 30 minutes après la prise. Dans quel cas le charbon activé est-il adapté ?"
+    options:
+      - { text: "40 comprimés de lithium, patient bien éveillé" }
+      - { text: "5 g de vérapamil, patient bien éveillé", correct: true }
+      - { text: "5 g de vérapamil, patient qui ne répond plus, non intubé" }
+      - { text: "Un verre de déboucheur, patient bien éveillé" }
+    explanation: "Le lithium ne colle pas au charbon. Le patient inconscient risque la fausse route. Le déboucheur est caustique. Reste la dose toxique d'un produit capté, chez un patient éveillé."
+    sources: [srlf-2020, rcp-charbon]
+
+  - id: charbon-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un enfant de 14 kg, bien éveillé, vient d'avaler une dose toxique d'un produit que le charbon capte. La suspension contient 25 g de charbon pour 125 mL. Quel volume donner, en mL, à 1 g/kg ?"
+    answer: "70"
+    explanation: "1 g/kg × 14 kg = 14 g. La suspension contient 25 ÷ 125 = 0,2 g par mL. 14 ÷ 0,2 = 70 mL."
+    sources: [srlf-2020]
+
+  - id: dialyse-choix
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Quel paramètre explique le mieux qu'une dialyse nettoie le lithium et pas l'amitriptyline ?"
+    options:
+      - { text: "La biodisponibilité par la bouche" }
+      - { text: "La vitesse d'absorption dans l'intestin" }
+      - { text: "Le volume de distribution", correct: true }
+      - { text: "Le nombre de comprimés avalés" }
+    explanation: "0,8 L/kg pour le lithium, 16 L/kg pour l'amitriptyline. La machine ne lave que le sang : il faut qu'il en contienne assez. Le lithium est surtout dans les tissus, lui aussi, mais bien moins que l'amitriptyline."
+    sources: [rcp-lithium, rcp-amitriptyline, srlf-2020]
+
+  - id: concentration-calcul
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Un produit a un volume de distribution de 0,8 L/kg. Un patient de 75 kg en a 1 200 mg dans le corps. Une machine nettoie complètement 6 L de sang par heure. Combien de mg retire-t-elle la première heure, si la concentration ne change pas ?"
+    answer: "120"
+    explanation: "Volume : 0,8 × 75 = 60 L. Concentration : 1 200 ÷ 60 = 20 mg/L. En une heure : 20 × 6 = 120 mg, soit 10 % du total."
+    sources: [rcp-lithium]
+
+  - id: fomepizole-delai
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une patiente a bu du méthanol il y a 2 heures. Pourquoi commencer le fomépizole avant le résultat du dosage ?"
+    options:
+      - { text: "Parce qu'il remplace l'alcool déshydrogénase manquante" }
+      - { text: "Parce qu'il colle au méthanol dans l'intestin" }
+      - { text: "Parce qu'il empêche la fabrication des produits toxiques", correct: true }
+      - { text: "Parce qu'il répare la rétine déjà abîmée" }
+    explanation: "Le toxique vient de la transformation du méthanol. Bloquer l'enzyme n'aide que tant qu'il reste du méthanol à transformer."
+    sources: [rcp-fomepizole]
+
+  - id: flumazenil-ecg
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme de 40 ans, comateuse. À ses côtés : une boîte vide de lorazépam et une boîte vide d'amitriptyline. Le flumazénil ?"
+    options:
+      - { text: "Indiqué, car le lorazépam explique le coma" }
+      - { text: "Contre-indiqué, à cause de l'amitriptyline", correct: true }
+      - { text: "Indiqué à demi-dose, à cause de l'amitriptyline" }
+      - { text: "Indiqué seulement après du charbon" }
+    explanation: "Le tricyclique peut faire convulser. Le flumazénil retire le frein que la benzodiazépine apportait. On intube si besoin et on soutient."
+    sources: [srlf-2020]
+
+  - id: naloxone-reveil
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme intoxiqué à la méthadone s'est réveillé après 0,3 mg de naloxone. Trente minutes plus tard, il se rendort et respire 8 fois par minute. Quelle explication ?"
+    options:
+      - { text: "Une allergie à la naloxone" }
+      - { text: "Une nouvelle prise de méthadone, cachée" }
+      - { text: "Une résistance du récepteur à la naloxone" }
+      - { text: "La naloxone s'est épuisée avant la méthadone", correct: true }
+    explanation: "La naloxone agit 20 à 30 minutes. On reprend la titration, puis une perfusion continue."
+    sources: [srlf-2020]
+
+  - id: naloxone-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient a eu besoin de 6 doses de 0,04 mg de naloxone pour respirer. On passe à la perfusion : la moitié de la dose efficace par heure. La seringue contient 0,04 mg par mL. Quel débit en mL/h ?"
+    answer: "3"
+    explanation: "Dose efficace : 6 × 0,04 = 0,24 mg. La moitié : 0,12 mg par heure. 0,12 ÷ 0,04 = 3 mL/h."
+    sources: [srlf-2020]
+
+  - id: incendie-antidote
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une femme est sortie d'un appartement en feu, couverte de suie, inconsciente. Quel antidote l'équipe du SMUR donne-t-elle dès le doute ?"
+    options:
+      - { text: "La déféroxamine" }
+      - { text: "L'hydroxocobalamine", correct: true }
+      - { text: "Le fomépizole" }
+      - { text: "Le bleu de méthylène" }
+    explanation: "Les fumées d'incendie contiennent du cyanure et du monoxyde de carbone : l'oxygène se donne aussi, tout de suite. L'hydroxocobalamine transforme le cyanure en vitamine B12, et n'a pas de contre-indication."
+    sources: [ema-cyanokit]
+
+  - id: methemo-odonto
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Après une forte dose de prilocaïne, un patient devient gris-bleu. La saturation reste basse malgré l'oxygène. Que suspecter ?"
+    options:
+      - { text: "Une méthémoglobinémie", correct: true }
+      - { text: "Une hypoglycémie" }
+      - { text: "Une surdose de morphinique" }
+      - { text: "Un syndrome sérotoninergique" }
+    explanation: "L'hémoglobine abîmée ne porte plus l'oxygène : en donner plus ne suffit pas. L'antidote est le bleu de méthylène, sauf déficit en G6PD."
+    sources: [srlf-2020, ema-proveblue]
+
+  - id: mecanisme-piege
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Quels antidotes agissent en se liant au toxique lui-même ?"
+    options:
+      - { text: "L'idarucizumab", correct: true }
+      - { text: "Le glucagon" }
+      - { text: "L'hydroxocobalamine", correct: true }
+      - { text: "La déféroxamine", correct: true }
+    explanation: "Ces trois antidotes attrapent le dabigatran, le cyanure et le fer. Le glucagon, lui, contourne le bêtabloquant en passant par un autre récepteur."
+    sources: [ema-praxbind, ema-cyanokit, rcp-deferoxamine, srlf-2020]
+
+  - id: toxidrome-peau
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Agitation, pupilles larges, peau sèche et rouge, urines bloquées. Quel est ce syndrome ?"
+    options:
+      - { text: "Le syndrome sympathomimétique (adrénergique)" }
+      - { text: "Le syndrome opioïde" }
+      - { text: "Le syndrome cholinergique" }
+      - { text: "Le syndrome anticholinergique (atropinique)", correct: true }
+    explanation: "La peau sèche fait la différence avec la cocaïne et les amphétamines, où la peau est moite."
+    sources: [toxidromes-2025]
+
+  - id: paracetamol-decision
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme de 70 kg, 12 g de paracétamol en une prise à 8 h, heure sûre, foie sain. Dosage à 12 h : 190 mg/L. Il va bien. Que faire ?"
+    options:
+      - { text: "Refaire le dosage le lendemain, puis décider" }
+      - { text: "Commencer la N-acétylcystéine maintenant", correct: true }
+      - { text: "Attendre une hausse des enzymes du foie" }
+      - { text: "Donner du charbon toutes les 4 heures" }
+    explanation: "À la 4ᵉ heure, 190 mg/L est au-dessus de la ligne de 150. L'antidote se donne avant les signes. Le charbon ne remplace pas l'antidote, et l'heure est passée."
+    sources: [srlf-2020]
+  - id: qrs-cas
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme dans le coma. Pupilles larges, peau sèche, cœur rapide, QRS à 150 ms, tension à 80/50. Quel premier traitement spécifique ?"
+    options:
+      - { text: "Le flumazénil" }
+      - { text: "La naloxone" }
+      - { text: "Le bicarbonate de sodium à 8,4 %", correct: true }
+      - { text: "La N-acétylcystéine" }
+    explanation: "Signes anticholinergiques et QRS large : un tricyclique est probable. Le bicarbonate force le canal sodium. Le flumazénil pourrait la faire convulser."
+    sources: [srlf-2020]

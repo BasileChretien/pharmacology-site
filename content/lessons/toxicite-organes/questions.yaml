@@ -1,0 +1,149 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: costa-cas
+    type: qru
+    tracks: [all]
+    stem: "Homme de 74 ans, amiodarone depuis 2 ans. Toux sèche et essoufflement depuis 6 semaines. Pas de fièvre, chevilles fines, radiographie peu modifiée. Quelle suite ?"
+    options:
+      - { text: "Un antibiotique, puis on attend" }
+      - { text: "Un scanner et un appel au cardiologue", correct: true }
+      - { text: "Un sirop contre la toux et un contrôle dans 3 mois" }
+      - { text: "L'arrêt de l'amiodarone par le patient lui-même" }
+    explanation: "Une radiographie peu modifiée n'écarte rien. Le scanner cherche l'atteinte du poumon. L'arrêt se décide avec le cardiologue, car le rythme doit rester protégé."
+    sources: [rcp-amiodarone, poumon-2018]
+
+  - id: r-calcul
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "ALAT à 480 UI/L (limite normale 40). PAL à 360 UI/L (limite normale 120). Quel est le rapport R ?"
+    answer: "4"
+    explanation: "ALAT : 480 ÷ 40 = 12. PAL : 360 ÷ 120 = 3. R = 12 ÷ 3 = 4, donc une forme mixte."
+    sources: [dili-2022]
+
+  - id: foie-conduites
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Jaunisse 3 semaines après une cure d'amoxicilline-acide clavulanique. Quelles mesures conviennent ?"
+    options:
+      - { text: "Chercher une hépatite virale", correct: true }
+      - { text: "Faire une échographie des voies biliaires", correct: true }
+      - { text: "Redonner une dose pour confirmer" }
+      - { text: "Contrôler le TP", correct: true }
+    explanation: "On écarte les autres causes et on mesure la gravité. Redonner le médicament peut provoquer une hépatite foudroyante."
+    sources: [dili-2022]
+
+  - id: foie-urgence
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quatre patients ont une hépatite médicamenteuse. Lequel part en premier vers un centre de greffe ?"
+    options:
+      - { text: "ALAT à 40 fois la normale, TP à 95 %" }
+      - { text: "ALAT à 8 fois la normale, TP à 30 %, confusion", correct: true }
+      - { text: "PAL à 5 fois la normale, démangeaisons" }
+      - { text: "ALAT à 3 fois la normale, fatigue" }
+    explanation: "Le TP bas et la confusion disent que le foie ne travaille plus. Une ALAT très haute avec un TP normal est moins inquiétante."
+    sources: [dili-2022]
+
+  - id: rein-tri
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Femme de 76 ans, ramipril et furosémide. Gastro-entérite depuis 3 jours, ibuprofène pour des courbatures. Créatinine triplée. Quel mécanisme domine ?"
+    options:
+      - { text: "Une fausse alerte de la créatinine" }
+      - { text: "Une allergie du rein au ramipril" }
+      - { text: "Une chute de la pression dans le filtre", correct: true }
+      - { text: "Un dépôt de cristaux de furosémide" }
+    explanation: "Elle est déshydratée, l'IEC ouvre la sortie du filtre et l'AINS serre l'entrée. On suspend les trois et on remplit."
+    sources: [rein-2025]
+
+  - id: nephrite-ipp
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Oméprazole débuté il y a 6 semaines, dose habituelle. Créatinine passée de 70 à 210 µmol/L, sans déshydratation. Ni fièvre ni boutons. Une néphrite interstitielle est-elle possible ?"
+    options:
+      - { text: "Oui, car elle ne dépend pas de la dose et ses signes peuvent manquer", correct: true }
+      - { text: "Non, car il n'y a pas de boutons" }
+      - { text: "Non, car la dose est normale" }
+      - { text: "Non, car elle vient toujours en moins de 24 heures" }
+    explanation: "Elle vient souvent après quelques semaines, sans lien avec la dose. Fièvre et boutons peuvent manquer."
+    sources: [rein-2025]
+
+  - id: agranulo-cas
+    type: qru
+    tracks: [all]
+    stem: "Mme B., sous carbimazole depuis 6 semaines, a 38,6 °C et mal à la gorge un vendredi soir. Quelle conduite ?"
+    options:
+      - { text: "Pastilles et rendez-vous lundi" }
+      - { text: "Antibiotique, et bilan s'il échoue" }
+      - { text: "Paracétamol et surveillance de la température" }
+      - { text: "Numération ce soir, sans prendre la dose suivante", correct: true }
+    explanation: "Une agranulocytose peut tuer en quelques heures. Le paracétamol ferait baisser la fièvre sans rien régler."
+    sources: [rcp-carbimazole, agranulocytose-2020]
+
+  - id: pnn-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Globules blancs : 1,6 × 10⁹/L, dont 20 % de neutrophiles. Combien de neutrophiles, en × 10⁹/L ?"
+    answer: "0,32"
+    explanation: "1,6 × 0,20 = 0,32 × 10⁹/L, sous le seuil de 0,5. Avec de la fièvre, antibiotiques par la veine sans attendre."
+    sources: [agranulocytose-2020]
+
+  - id: quinine-boisson
+    type: qru
+    tracks: [all]
+    stem: "Un homme a fait une chute de plaquettes sous quinine il y a 5 ans. Il est guéri. Que peut-il boire ?"
+    options:
+      - { text: "Du tonic, car l'anticorps a disparu" }
+      - { text: "Du tonic, en petite quantité" }
+      - { text: "Du soda sans quinine", correct: true }
+      - { text: "Du tonic, s'il a mangé avant" }
+    explanation: "L'anticorps persiste des années. Une petite quantité de quinine suffit. On lui apprend à lire les étiquettes."
+    sources: [thrombopenie-2009]
+
+  - id: etudes-limites
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Un candidat médicament a passé toutes les études chez l'animal. Quelles affirmations sont vraies ?"
+    options:
+      - { text: "La première dose humaine sera bien en dessous de la NOAEL", correct: true }
+      - { text: "Une atteinte rare du foie est exclue" }
+      - { text: "Le test d'Ames a cherché des mutations", correct: true }
+      - { text: "Le risque pour le fœtus humain est nul" }
+    explanation: "Les études guident la dose et cherchent les dangers fréquents. Les effets rares, et le fœtus humain, restent à surveiller."
+    sources: [ich-m3, ich-s2, dili-2022]
+
+  - id: ames-lecture
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Test d'Ames : 25 colonies sans produit, 640 avec le produit. Que conclure ?"
+    options:
+      - { text: "Le produit tue les bactéries" }
+      - { text: "Le produit provoque des mutations", correct: true }
+      - { text: "Le produit nourrit les bactéries, sans autre sens" }
+      - { text: "Le produit donnera un cancer à tout patient" }
+    explanation: "Les bactéries ne poussent que si une mutation répare leur gène. C'est un signal sérieux, à confirmer par d'autres tests, et non la preuve d'un cancer chez tous."
+    sources: [ich-s2]
+
+  - id: qt-cas
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme de 70 ans sous sotalol et furosémide. Potassium à 3,0 mmol/L, QT long à l'ECG. Quelles mesures conviennent ?"
+    options:
+      - { text: "Corriger le potassium", correct: true }
+      - { text: "Ajouter du citalopram pour son anxiété" }
+      - { text: "Appeler avant de donner la prochaine dose de sotalol", correct: true }
+      - { text: "Augmenter le furosémide" }
+    explanation: "Le sotalol allonge le QT et le potassium bas l'aggrave. Le citalopram ajouterait un risque ; le furosémide ferait encore baisser le potassium."
+    sources: [rcp-sotalol, rcp-citalopram]
+  - id: plaquettes-cas
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Depuis 8 jours, une femme prend du cotrimoxazole. Points rouges sur les jambes, gencives qui saignent. Plaquettes à 9 × 10⁹/L, autres cellules normales. Quelle première mesure ?"
+    options:
+      - { text: "Continuer et recontrôler dans une semaine" }
+      - { text: "Diviser la dose par deux" }
+      - { text: "Attendre le dosage de l'anticorps pour décider" }
+      - { text: "Arrêter le cotrimoxazole et hospitaliser", correct: true }
+    explanation: "Une chute isolée des plaquettes sous cotrimoxazole fait suspecter une cause immune. On arrête sans attendre l'anticorps, dont le résultat est long. Les plaquettes remontent en quelques jours."
+    sources: [thrombopenie-2009]

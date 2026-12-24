@@ -1,0 +1,168 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: angoisse-aspirine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme de 78 ans, traité par aspirine à forte dose pour ses douleurs depuis 3 semaines. Il est confus, fiévreux à 38,2 °C, respire 30 fois par minute. Poumons normaux. Que doser en priorité ?"
+    options:
+      - { text: "La troponine" }
+      - { text: "La digoxine" }
+      - { text: "L'aspirine dans le sang", correct: true }
+      - { text: "Le paracétamol seul" }
+    explanation: "L'intoxication par prises répétées ressemble à une infection. Souffle rapide, fièvre et confusion sont des signes de l'aspirine."
+    sources: [rcp-aspegic]
+
+  - id: enfant-aspirine
+    type: calcul
+    tracks: [all]
+    stem: "Un enfant pèse 15 kg. À partir de combien de comprimés d'aspirine à 500 mg atteint-il la dose unique qui peut tuer, 100 mg/kg (nombre entier) ?"
+    answer: "3"
+    explanation: "15 × 100 = 1 500 mg. 1 500 ÷ 500 = 3 comprimés."
+    sources: [rcp-aspegic]
+
+  - id: aspirine-conduite
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Aspirine à 650 mg/L, oreilles qui sifflent, souffle rapide, patient éveillé. Quelles mesures conviennent ?"
+    options:
+      - { text: "Une perfusion de bicarbonate", correct: true }
+      - { text: "La correction du potassium", correct: true }
+      - { text: "Une forte sédation pour ralentir le souffle" }
+      - { text: "Un nouveau dosage quelques heures plus tard", correct: true }
+    explanation: "Le bicarbonate piège l'aspirine dans l'urine, si le potassium suit. Ralentir le souffle aggraverait l'acidose."
+    sources: [srlf-2020, rcp-aspegic]
+
+  - id: paracetamol-repete
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Une femme prend 7 g de paracétamol par jour depuis 4 jours pour une rage de dents. Son dosage est à 20 mg/L, et ses ALAT sont à 6 fois la normale. La N-acétylcystéine ?"
+    options:
+      - { text: "Non, 20 mg/L est très loin de 150" }
+      - { text: "Oui, car les prises sont répétées et le foie souffre", correct: true }
+      - { text: "Non, car il est trop tard au 4ᵉ jour" }
+      - { text: "Oui, si le taux remonte au contrôle" }
+    explanation: "Le nomogramme ne vaut que pour une prise unique à une heure connue. Prises répétées et ALAT hautes : on traite."
+    sources: [srlf-2020]
+
+  - id: nac-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une patiente de 62 kg reçoit la deuxième perfusion de N-acétylcystéine : 50 mg/kg en 4 heures. Le flacon contient 200 mg par mL. Quel volume prélever, en mL ?"
+    answer: "15,5"
+    explanation: "50 × 62 = 3 100 mg. 3 100 ÷ 200 = 15,5 mL, à diluer avant de perfuser."
+    sources: [rcp-nac]
+
+  - id: colchicine-hopital
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme a pris 20 comprimés de colchicine il y a 5 heures. Il va bien, il veut rentrer. Que lui répondre ?"
+    options:
+      - { text: "Rentrer si le bilan de la 5ᵉ heure est normal" }
+      - { text: "Attendre la 10ᵉ heure, puis sortir s'il n'a pas de diarrhée" }
+      - { text: "Rester jusqu'à demain matin, puis sortir s'il va bien" }
+      - { text: "Rester : le calme peut durer 10 heures et le pire vient au 2ᵉ ou 3ᵉ jour", correct: true }
+    explanation: "Une absence de signes à la 5ᵉ heure ne veut rien dire. Les défaillances d'organes viennent au 2ᵉ ou 3ᵉ jour."
+    sources: [rcp-colchicine]
+
+  - id: colchicine-jour
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Au 5ᵉ jour d'une intoxication à la colchicine, le patient a 39 °C. Quel examen est le plus urgent ?"
+    options:
+      - { text: "La numération des globules blancs", correct: true }
+      - { text: "Le dosage de la colchicine" }
+      - { text: "La radiographie du pied" }
+      - { text: "L'acide urique" }
+    explanation: "La moelle s'arrête quelques jours après. Fièvre et globules blancs effondrés : antibiotique en urgence."
+    sources: [rcp-colchicine]
+
+  - id: metformine-glycemie
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Diabétique sous metformine, vomissements depuis 3 jours. Souffle ample et rapide, confusion. Glycémie à 1,2 g/L. Quel dosage confirme le danger principal ?"
+    options:
+      - { text: "L'hémoglobine glyquée" }
+      - { text: "Le lactate", correct: true }
+      - { text: "La troponine" }
+      - { text: "L'insuline" }
+    explanation: "Son rein s'est arrêté, la metformine s'accumule : acidose lactique. La glycémie reste normale."
+    sources: [rcp-metformine]
+
+  - id: trou-calcul
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Homme confus. Acidose. Sodium 142, chlore 101, bicarbonate 9 mmol/L. Quel est le trou anionique, en mmol/L ?"
+    answer: "32"
+    explanation: "142 − (101 + 9) = 32, bien au-dessus de 16. Un acide caché : lactate, méthanol, éthylène glycol, aspirine, fer."
+    sources: [rcp-fomepizole]
+
+  - id: fer-enfant
+    type: calcul
+    tracks: [all]
+    stem: "Un enfant de 10 kg a avalé 7 comprimés contenant chacun 80 mg de fer. Quelle dose de fer a-t-il reçue, en mg/kg ?"
+    answer: "56"
+    explanation: "7 × 80 = 560 mg. 560 ÷ 10 = 56 mg/kg : bien au-dessus de 20, et tout près de 60. On appelle le 15 tout de suite."
+    sources: [rcp-tardyferon]
+
+  - id: deferoxamine-duree
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un enfant de 20 kg reçoit de la déféroxamine à 15 mg/kg par heure depuis 4 heures. Combien de mg peut-il encore recevoir avant le plafond de 80 mg/kg en 24 heures ?"
+    answer: "400"
+    explanation: "Plafond : 80 × 20 = 1 600 mg. Déjà reçu : 15 × 20 × 4 = 1 200 mg. Il reste 400 mg."
+    sources: [rcp-deferoxamine]
+
+  - id: methadone-enfant
+    type: qru
+    tracks: [all]
+    stem: "Un enfant de 3 ans a bu une gorgée du sirop de méthadone de son père il y a 30 minutes. Il court partout. Que fait-on ?"
+    options:
+      - { text: "On attend : la gorgée était petite" }
+      - { text: "On le couche et on revient dans une heure" }
+      - { text: "On appelle le 15 tout de suite", correct: true }
+      - { text: "On le fait vomir" }
+    explanation: "La méthadone peut tuer un enfant, et son effet sur le souffle vient tard. Coucher l'enfant cacherait la somnolence."
+    sources: [rcp-methadone]
+
+  - id: morphiniques-pieges
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quelles affirmations sont vraies ?"
+    options:
+      - { text: "Après retrait d'un patch de fentanyl, l'effet persiste plusieurs heures", correct: true }
+      - { text: "La naloxone lève vite et bien une surdose de buprénorphine" }
+      - { text: "La méthadone peut arrêter le souffle après le réveil par la naloxone", correct: true }
+      - { text: "La naloxone arrête les convulsions du tramadol" }
+    explanation: "La peau garde du fentanyl, et la méthadone dure plus que la naloxone. La buprénorphine résiste à la naloxone, et le diazépam traite les convulsions."
+    sources: [rcp-buprenorphine, rcp-methadone, rcp-fentanyl]
+
+  - id: gaz-aspirine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Aspirine en surdose il y a 2 heures. pH du sang 7,52, gaz carbonique bas, bicarbonate normal. Comment lire ce résultat ?"
+    options:
+      - { text: "Il respire trop : alcalose respiratoire, le stade du début", correct: true }
+      - { text: "Il a déjà une acidose métabolique installée" }
+      - { text: "Il respire trop peu, comme sous morphinique" }
+      - { text: "Il a trop vomi : le bicarbonate a monté" }
+    explanation: "Le cerveau commande de souffler plus : le gaz carbonique baisse et le pH monte. L'acidose métabolique vient ensuite."
+    sources: [rcp-aspegic]
+  - id: patch-cas
+    type: qru
+    tracks: [all]
+    stem: "Une patiente porte un patch de fentanyl et un coussin chauffant posé dessus. Elle est difficile à réveiller et respire 7 fois par minute. Que faire d'abord ?"
+    options:
+      - { text: "Baisser le chauffage du coussin et attendre" }
+      - { text: "Appeler le 15, retirer coussin et patch, surveiller le souffle", correct: true }
+      - { text: "La laisser dormir : le patch fait cet effet" }
+      - { text: "Couper le patch en deux" }
+    explanation: "La chaleur fait passer plus de fentanyl. Une fois le patch retiré, la peau en garde encore : le danger dure des heures."
+    sources: [rcp-fentanyl]
+  - id: fomepizole-qroc
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Complétez : l'antidote qui bloque l'alcool déshydrogénase, dans l'intoxication au méthanol, est le …"
+    answer: "fomépizole"
+    explanation: "Il empêche le foie de fabriquer les acides toxiques. On le donne dès le doute."
+    sources: [rcp-fomepizole]
