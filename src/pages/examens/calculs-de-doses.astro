@@ -1,0 +1,31 @@
+---
+import DoseDrill from '../../components/DoseDrill.astro';
+import Base from '../../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base
+  title="Calculs de doses sur prescription"
+  description="Des prescriptions fictives tirées au sort, à calculer puis à vérifier."
+>
+  <p class="eyebrow">Examens</p>
+  <h1>Calculs de doses sur prescription</h1>
+  <p class="lede">
+    En soins infirmiers, mettre en œuvre une prescription avec des calculs de doses est un acte
+    évalué obligatoire (UE B.3 du référentiel 2026). Ici, chaque série tire de nouveaux nombres.
+  </p>
+  <div class="prose">
+    <p>
+      Les médicaments sont <strong>fictifs</strong> : ces doses ne valent pour aucun produit réel.
+      Une prescription compte juste seulement si <strong>tous</strong> ses calculs le sont, comme
+      au lit du patient. Écrivez le nombre seul, sans unité.
+    </p>
+    <p>
+      La méthode est dans la leçon <a href={`${base}lecons/calcul-doses-debits/`}
+        >Calculs de doses et de débits</a
+      >.
+    </p>
+  </div>
+  <DoseDrill />
+</Base>

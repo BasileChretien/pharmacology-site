@@ -1,0 +1,32 @@
+---
+// Dose calculations on fictitious prescriptions, drawn at random in the browser.
+import { strings } from '../i18n';
+import { DRILL_KINDS } from '../lib/dose-drill';
+
+const s = strings.doseDrill;
+---
+
+<section class="calculs">
+  <form class="choix">
+    <fieldset>
+      <legend>{s.choose}</legend>
+      {
+        DRILL_KINDS.map((kind) => (
+          <label>
+            <input type="checkbox" name="types" value={kind} checked />
+            <span>{s.kinds[kind].title}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <p class="message" role="status"></p>
+    <button type="submit" class="btn primary">{s.start}</button>
+  </form>
+  <div class="serie" hidden></div>
+</section>
+
+<script>
+  import { mountDoseDrill } from '../lib/dose-drill-dom';
+
+  for (const box of document.querySelectorAll<HTMLElement>('section.calculs')) mountDoseDrill(box);
+</script>

@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import { tallyLabel, tallySentence, trackCoverage } from '../../lib/coverage';
 import { loadCurriculum, type Track } from '../../lib/curriculum';
 import { lessonRefs, visibleLessons } from '../../lib/lessons';
+import { examRefs, visibleExams } from '../../lib/mock-exams';
 
 export function getStaticPaths() {
   return loadCurriculum().tracks.map((track) => ({ params: { track: track.id }, props: { track } }));
@@ -16,7 +17,12 @@ interface Props {
 
 const { track } = Astro.props;
 const curriculum = loadCurriculum();
-const coverage = trackCoverage(track, curriculum.meta.shared_core, lessonRefs(await visibleLessons()));
+const exams = await visibleExams();
+const trackExams = exams.filter(({ exam }) => exam.tracks.some((t) => t === 'all' || t === track.id));
+const coverage = trackCoverage(track, curriculum.meta.shared_core, [
+  ...lessonRefs(await visibleLessons()),
+  ...examRefs(exams),
+]);
 const base = import.meta.env.BASE_URL;
 const percent = (covered: number, total: number): number =>
   total === 0 ? 0 : Math.round((100 * covered) / total);
@@ -37,15 +43,25 @@ const percent = (covered: number, total: number): number =>
       <dd>{tallyLabel(coverage.coreTally)}</dd>
     </div>
     <div>
-      <dt>Entrées du programme officiel avec une leçon</dt>
+      <dt>Entrées du programme officiel avec une leçon ou une épreuve</dt>
       <dd>{tallyLabel(coverage.programme)}</dd>
     </div>
   </dl>
   <p class="meta">
-    Une entrée est comptée dès qu'une leçon s'y rapporte : cela ne veut pas dire que tout son
+    Une entrée est comptée dès qu'une leçon ou une épreuve s'y rapporte : cela ne veut pas dire que tout son
     contenu est traité. Le total porte sur les entrées listées sur cette page, pas sur l'ensemble
     des textes officiels.
   </p>
+
+  <section>
+    <h2 id="examens">S'entraîner aux examens</h2>
+    <ul>
+      <li><a href={`${base}examens/calculs-de-doses/`}>Calculs de doses sur prescription</a></li>
+      {trackExams.map(({ slug, exam }) => (
+        <li><a href={`${base}examens/${slug}/`}>{exam.title}</a></li>
+      ))}
+    </ul>
+  </section>
 
   <section>
     <h2 id="tronc-commun">Tronc commun du premier cycle</h2>
@@ -103,7 +119,7 @@ const percent = (covered: number, total: number): number =>
                   <tr>
                     <th scope="col">Code</th>
                     <th scope="col">Intitulé</th>
-                    <th scope="col">Leçons</th>
+                    <th scope="col">Leçons et épreuves</th>
                   </tr>
                 </thead>
                 <tbody>

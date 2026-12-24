@@ -698,6 +698,250 @@ export const fr = {
         "Il ne contient pas 0, et il est tout entier au-dessus du seuil de {relevance} points : la différence est statistiquement significative et compte pour les patients, selon le seuil choisi.",
     },
   },
+  doseDrill: {
+    choose: 'Types de calcul',
+    chooseOne: 'Cochez au moins un type de calcul.',
+    start: 'Commencer la série',
+    kinds: {
+      injection: {
+        title: 'Une injection',
+        prescription:
+          'Médicament fictif A : {dose} mg en injection sous-cutanée, une fois. L\'ampoule contient {amount} mg dans {ampoule} mL.',
+        steps: {
+          volume: {
+            ask: 'Quel volume prélevez-vous, en mL ?',
+            solution:
+              '{amount} mg sont dans {ampoule} mL. Pour {dose} mg : {dose} × {ampoule} ÷ {amount} = {volume} mL. Il en faut moins qu\'une ampoule : c\'est logique, la dose est plus petite.',
+          },
+        },
+      },
+      tablets: {
+        title: 'Des comprimés',
+        prescription:
+          'Médicament fictif B : {grams} g par jour par la bouche, en {intakes} prises égales, pendant {days} jours. Les comprimés sont à {strength} mg, on peut les couper en deux, et la boîte en contient {box}.',
+        steps: {
+          perIntake: {
+            ask: 'Combien de mg à chaque prise ?',
+            solution:
+              '1 g = 1 000 mg. {grams} g par jour, partagés en {intakes} prises : {grams} × 1 000 ÷ {intakes} = {perIntake} mg.',
+          },
+          tablets: {
+            ask: 'Combien de comprimés à chaque prise ?',
+            solution:
+              'Un comprimé apporte {strength} mg. {perIntake} ÷ {strength} = {tablets}.',
+          },
+          total: {
+            ask: 'Combien de comprimés pour tout le traitement ?',
+            solution:
+              '{tablets} par prise × {intakes} prises × {days} jours = {total} comprimés.',
+          },
+          boxes: {
+            ask: 'Combien de boîtes entières faut-il ?',
+            solution:
+              '{total} ÷ {box}, arrondi à la boîte au-dessus : {boxes}.',
+          },
+        },
+      },
+      child: {
+        title: 'La dose d\'un enfant',
+        prescription:
+          'Médicament fictif C, solution buvable à {strength} mg/mL : {perKg} mg/kg par jour, en {intakes} prises égales. L\'enfant pèse {weight} kg.',
+        steps: {
+          daily: {
+            ask: 'Quelle dose par jour, en mg ?',
+            solution:
+              '{perKg} mg pour chaque kilo : {perKg} × {weight} = {daily} mg par jour.',
+          },
+          perIntake: {
+            ask: 'Quelle dose par prise, en mg ?',
+            solution:
+              '{daily} ÷ {intakes} prises = {perIntake} mg par prise.',
+          },
+          volume: {
+            ask: 'Quel volume par prise, en mL ?',
+            solution:
+              '1 mL apporte {strength} mg. Il faut {perIntake} mg : {perIntake} ÷ {strength} = {volume} mL.',
+          },
+        },
+      },
+      percent: {
+        title: 'Un pourcentage',
+        prescription:
+          'Électrolyte fictif D : {grams} g à ajouter dans une poche. Les ampoules contiennent {ampoule} mL à {percent} %.',
+        steps: {
+          inAmpoule: {
+            ask: 'Combien de grammes dans une ampoule ?',
+            solution:
+              '{percent} % veut dire {percent} g dans 100 mL. Dans {ampoule} mL : {percent} × {ampoule} ÷ 100 = {inAmpoule} g.',
+          },
+          volume: {
+            ask: 'Quel volume prélevez-vous, en mL ?',
+            solution:
+              '{percent} g sont dans 100 mL. Pour {grams} g : {grams} × 100 ÷ {percent} = {volume} mL.',
+          },
+          ampoules: {
+            ask: 'Combien d\'ampoules ouvrez-vous ?',
+            solution:
+              '{volume} ÷ {ampoule}, arrondi à l\'ampoule au-dessus : {ampoules}.',
+          },
+        },
+      },
+      powder: {
+        title: 'Une poudre à dissoudre',
+        prescription:
+          'Médicament fictif E : {dose} mg dans une poche, à passer en {minutes} minutes. Le flacon contient {vial} g de poudre. Une fois la poudre dissoute, la solution fait {solvent} mL en tout. La poche prête à passer contient {bag} mL en tout.',
+        steps: {
+          strength: {
+            ask: 'Combien de mg dans 1 mL de la solution du flacon ?',
+            solution:
+              '{vial} g = {vial} × 1 000 mg, dans {solvent} mL. On divise par {solvent} : {strength} mg dans 1 mL.',
+          },
+          volume: {
+            ask: 'Quel volume de solution prélevez-vous dans le flacon, en mL ?',
+            solution:
+              '1 mL apporte {strength} mg. Il faut {dose} mg : {dose} ÷ {strength} = {volume} mL.',
+          },
+          perHour: {
+            ask: 'Quel débit réglez-vous sur la pompe, en mL/h ?',
+            solution:
+              '{bag} mL passent en {minutes} minutes. Une heure fait 60 minutes : {bag} × 60 ÷ {minutes} = {perHour} mL/h.',
+          },
+        },
+      },
+      drip: {
+        title: 'Une perfusion au goutte-à-goutte',
+        prescription:
+          'Soluté : {bag} mL à passer en {hours} h. Le perfuseur donne 20 gouttes par mL.',
+        steps: {
+          perHour: {
+            ask: 'Quel débit, en mL/h, arrondi à l\'unité ?',
+            solution:
+              '{bag} ÷ {hours} ≈ {perHour} mL/h.',
+          },
+          drops: {
+            ask: 'Combien de gouttes par minute, arrondi à l\'unité ?',
+            solution:
+              'Nombre de gouttes : {bag} × 20. Nombre de minutes : {hours} × 60. Le premier divisé par le second : ≈ {drops} gouttes/min. On calcule avec {bag} mL, pas avec le débit déjà arrondi.',
+          },
+        },
+      },
+      remaining: {
+        title: 'Une perfusion en retard',
+        prescription:
+          'Soluté : {bag} mL à passer en {hours} h. Après {elapsed} h, la perfusion s\'arrête pendant {pause} h. Le médecin demande de finir à l\'heure prévue au départ, avec un débit plus rapide.',
+        steps: {
+          perHour: {
+            ask: 'Quel était le débit de départ, en mL/h ?',
+            solution:
+              '{bag} ÷ {hours} = {perHour} mL/h.',
+          },
+          left: {
+            ask: 'Quel volume reste-t-il dans la poche au moment de l\'arrêt, en mL ?',
+            solution:
+              '{perHour} × {elapsed} sont déjà passés. {bag} moins ce volume = {left} mL.',
+          },
+          newRate: {
+            ask: 'Quel nouveau débit, en mL/h ?',
+            solution:
+              'Temps restant : {hours} − {elapsed} − {pause} heures. {left} divisé par ce temps = {newRate} mL/h. On n\'accélère jamais une perfusion sans accord : certains produits ne le permettent pas.',
+          },
+        },
+      },
+      units: {
+        title: 'Des unités internationales',
+        prescription:
+          'Médicament fictif F : {daily} UI sur 24 h, à la seringue électrique. Le flacon contient 25 000 UI dans 5 mL. On met la dose des 24 heures dans la seringue, puis on complète à {syringe} mL avec du sérum physiologique. La seringue passe en 24 h.',
+        steps: {
+          drawn: {
+            ask: 'Quel volume prélevez-vous dans le flacon, en mL ?',
+            solution:
+              '25 000 ÷ 5 = 5 000 UI dans 1 mL. {daily} ÷ 5 000 = {drawn} mL.',
+          },
+          unitsPerHour: {
+            ask: 'Combien d\'UI par heure ?',
+            solution:
+              '{daily} ÷ 24 = {unitsPerHour} UI/h.',
+          },
+          flow: {
+            ask: 'Quel débit, en mL/h ?',
+            solution:
+              '{syringe} mL en 24 h : {syringe} ÷ 24 = {flow} mL/h.',
+          },
+        },
+      },
+      syringe: {
+        title: 'Une seringue électrique',
+        prescription:
+          'Médicament fictif G : {perHour} mg par heure. L\'ampoule contient {amount} mg dans {ampoule} mL. On met toute l\'ampoule dans la seringue, puis on complète à {final} mL.',
+        steps: {
+          added: {
+            ask: 'Quel volume de solvant ajoutez-vous, en mL ?',
+            solution:
+              '{final} mL en tout, dont {ampoule} viennent de l\'ampoule : {final} − {ampoule} = {added} mL.',
+          },
+          strength: {
+            ask: 'Quelle est la concentration dans la seringue, en mg/mL ?',
+            solution:
+              '{amount} mg dans {final} mL : {amount} ÷ {final} = {strength} mg dans 1 mL.',
+          },
+          flow: {
+            ask: 'Quel débit, en mL/h ?',
+            solution:
+              '1 mL apporte {strength} mg. Il faut {perHour} mg par heure : {perHour} ÷ {strength} = {flow} mL/h.',
+          },
+          hours: {
+            ask: 'Combien d\'heures dure la seringue ?',
+            solution:
+              '{final} mL à {flow} mL/h : {final} ÷ {flow} = {hours} h.',
+          },
+        },
+      },
+      microgram: {
+        title: 'Des microgrammes par kg et par minute',
+        prescription:
+          'Médicament fictif H : {perKgMin} µg/kg/min. Le patient pèse {weight} kg. La seringue contient {amount} mg dans {final} mL en tout.',
+        steps: {
+          mgPerHour: {
+            ask: 'Quelle dose par heure, en mg/h ?',
+            solution:
+              'Par minute : {perKgMin} × {weight} µg. Par heure : × 60. Puis ÷ 1 000 pour passer des µg aux mg. {perKgMin} × {weight} × 60 ÷ 1 000 = {mgPerHour} mg/h.',
+          },
+          strength: {
+            ask: 'Quelle est la concentration dans la seringue, en mg/mL ?',
+            solution:
+              '{amount} ÷ {final} = {strength} mg dans 1 mL.',
+          },
+          flow: {
+            ask: 'Quel débit, en mL/h ?',
+            solution:
+              '1 mL apporte {strength} mg. {mgPerHour} ÷ {strength} = {flow} mL/h.',
+          },
+        },
+      },
+    },
+    slips: {
+      right: 'Exact.',
+      'tenfold-high':
+        'Votre résultat est au moins 10 fois trop grand : une virgule ou une conversion. C\'est l\'erreur la plus dangereuse.',
+      'tenfold-low': 'Votre résultat est au moins 10 fois trop petit : une virgule ou une conversion.',
+      sixty: 'Il y a un facteur 60 : des heures et des minutes mélangées.',
+      other: 'Ce n\'est pas le bon résultat.',
+      unreadable: 'Saisissez seulement le nombre, sans unité ni texte.',
+    },
+    expected: 'Réponse attendue : {value}.',
+    counter: 'Prescription {n} sur {total}',
+    check: 'Valider',
+    next: 'Prescription suivante',
+    finish: 'Voir le bilan',
+    yourAnswer: 'Votre réponse',
+    answerAll: 'Répondez à toutes les questions de la prescription avant de valider.',
+    summary: '{right} prescriptions sans erreur sur {total}.',
+    summaryOne: '{right} prescription sans erreur sur {total}.',
+    allRight: 'Aucune erreur. Refaites la série : les nombres changent à chaque fois.',
+    toRedo: 'À retravailler',
+    again: 'Nouvelle série',
+    againMissed: 'Refaire les types manqués',
+  },
   explorer: {
     choose: 'Choisir',
     drugOff: 'Sans médicament',

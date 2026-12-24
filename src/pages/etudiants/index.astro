@@ -3,9 +3,10 @@ import Base from '../../layouts/Base.astro';
 import { loadCurriculum } from '../../lib/curriculum';
 import { tallyLabel, trackCoverage } from '../../lib/coverage';
 import { lessonRefs, visibleLessons } from '../../lib/lessons';
+import { examRefs, visibleExams } from '../../lib/mock-exams';
 
 const curriculum = loadCurriculum();
-const lessons = lessonRefs(await visibleLessons());
+const lessons = [...lessonRefs(await visibleLessons()), ...examRefs(await visibleExams())];
 const tracks = curriculum.tracks.map((track) => ({
   track,
   coverage: trackCoverage(track, curriculum.meta.shared_core, lessons),
@@ -28,7 +29,7 @@ const base = import.meta.env.BASE_URL;
             {track.frameworks.length} référentiels · {coverage.lessons.length} leçons
           </div>
           <div class="meta">
-            Programme officiel : {tallyLabel(coverage.programme)} entrées avec une leçon
+            Programme officiel : {tallyLabel(coverage.programme)} entrées avec une leçon ou une épreuve
           </div>
         </li>
       ))

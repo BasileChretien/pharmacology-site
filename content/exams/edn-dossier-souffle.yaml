@@ -1,0 +1,104 @@
+title: "EDN : dossier progressif, une toux de fumeur"
+summary: "Une femme de 68 ans qui fume et tousse. Huit questions, du souffle à l'urgence."
+format: dossier-progressif
+tracks: [medecine]
+curriculum: ["med-r2c:330"]
+minutes: 15
+lessons: [bpco, bronchodilatateurs-inhalateurs, benzodiazepines-sommeil]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "Une femme fictive de 68 ans fume un paquet par jour depuis quarante ans. Elle tousse le matin et s'essouffle en montant un étage. Elle n'a jamais eu d'asthme."
+  - "Spirométrie après bronchodilatateur : VEMS (volume expiré en une seconde) 1,4 L ; CVF (capacité vitale forcée) 2,5 L."
+steps:
+  - items:
+      - id: es-rapport
+        type: calcul
+        stem: "Que vaut le rapport VEMS/CVF ? Donnez deux décimales."
+        answer: "0,56"
+        explanation: "1,4 ÷ 2,5 = 0,56. Sous 0,7 après bronchodilatateur, l'obstruction est persistante : c'est une BPCO (bronchopneumopathie chronique obstructive)."
+        sources: ["bpco#bpco-splf-2021", "bpco#bpco-has-2019"]
+  - text: "Le diagnostic de BPCO est posé."
+    items:
+      - id: es-mesures
+        type: qrm
+        stem: "Que lui propose-t-on ?"
+        options:
+          - { text: "Une aide à l'arrêt du tabac", correct: true, mark: indispensable }
+          - { text: "Une réadaptation respiratoire", correct: true }
+          - { text: "Les vaccins contre la grippe et le pneumocoque", correct: true }
+          - { text: "Un corticoïde par la bouche, au long cours", mark: inacceptable }
+          - { text: "Un corticoïde inhalé seul" }
+        explanation: "L'arrêt du tabac est la seule mesure qui ralentit la chute du souffle. Le corticoïde n'est jamais donné seul par inhalation dans la BPCO, ni au long cours par la bouche."
+        sources: ["bpco#bpco-has-2019"]
+  - text: "Elle prend du tiotropium une fois par jour, avec un bon geste. Six mois plus tard, l'essoufflement la gêne toujours. Elle n'a fait aucune exacerbation."
+    items:
+      - id: es-ajout
+        type: qru
+        stem: "Quel ajout proposez-vous ?"
+        options:
+          - { text: "Un corticoïde inhalé" }
+          - { text: "Un bêta-2 de longue durée", correct: true }
+          - { text: "Un second anticholinergique de longue durée" }
+          - { text: "De la théophylline" }
+        explanation: "L'essoufflement appelle deux bronchodilatateurs longs, de deux classes différentes : deux anticholinergiques feraient double emploi. Le corticoïde inhalé se discute quand les exacerbations se répètent. La théophylline n'est pas recommandée si un traitement inhalé est possible."
+        sources: ["bpco#bpco-splf-2021"]
+  - text: "L'année suivante, elle fait deux exacerbations. Ses éosinophiles sont à 420 par microlitre. À la sortie de l'hôpital, elle vous montre son ordonnance."
+    items:
+      - id: es-ordonnance
+        type: zone
+        stem: "Pointez les deux lignes qui font double emploi."
+        options:
+          - { text: "Béclométasone, formotérol et glycopyrronium : 2 bouffées matin et soir", correct: true }
+          - { text: "Tiotropium : 1 inhalation le matin", correct: true }
+          - { text: "Salbutamol : 1 à 2 bouffées si gêne" }
+          - { text: "Substitut nicotinique : 1 patch par jour" }
+          - { text: "Paracétamol 1 g : si douleur, 3 g par jour au plus" }
+        explanation: "Le glycopyrronium et le tiotropium sont deux anticholinergiques. Ensemble, ils donnent surtout plus d'effets gênants : bouche sèche, rétention d'urine. Le salbutamol reste utile en secours."
+        sources: ["bpco#ema-trimbow", "bpco#rcp-tiotropium", "bpco#ema-anoro"]
+  - text: "Le double emploi est corrigé. En hiver, elle devient plus essoufflée. Depuis trois jours, ses crachats sont plus abondants et plus purulents. Elle parle bien. SpO₂ (saturation en oxygène) à 94 %. Aucune allergie."
+    items:
+      - id: es-diagnostics
+        type: qrp
+        stem: "Avant de conclure à une simple exacerbation, quels diagnostics écartez-vous ?"
+        options:
+          - { text: "Embolie pulmonaire", correct: true }
+          - { text: "Pneumonie", correct: true }
+          - { text: "Œdème pulmonaire d'origine cardiaque", correct: true }
+          - { text: "Asthme de l'enfance passé inaperçu" }
+          - { text: "Reflux gastro-œsophagien" }
+        explanation: "Ces trois maladies donnent aussi un essoufflement qui s'aggrave en quelques jours, et leur traitement est différent."
+        sources: ["bpco#bpco-exacerbation-has-2024"]
+      - id: es-antibiotique
+        type: qru
+        stem: "Ces diagnostics sont écartés. Que faites-vous côté antibiotique ?"
+        options:
+          - { text: "Aucun antibiotique : une exacerbation est le plus souvent virale" }
+          - { text: "Amoxicilline seule" }
+          - { text: "Amoxicilline-acide clavulanique", correct: true }
+          - { text: "Lévofloxacine" }
+        explanation: "La plupart des exacerbations sont virales, mais des crachats plus abondants et plus purulents depuis au moins 48 heures justifient l'antibiotique. Plus de 65 ans et deux exacerbations dans l'année sont des facteurs de risque : on ajoute l'acide clavulanique, 5 jours au plus. La lévofloxacine reste le dernier recours."
+        sources: ["bpco#bpco-exacerbation-has-2024"]
+  - text: "Le lendemain, son état s'aggrave. Aux urgences, elle est épuisée et sa SpO₂ est à 82 %."
+    items:
+      - id: es-oxygene
+        type: qru
+        stem: "Quelle SpO₂ visez-vous sous oxygène, en attendant les gaz du sang ?"
+        options:
+          - { text: "84 à 88 %" }
+          - { text: "88 à 92 %", correct: true }
+          - { text: "94 à 98 %" }
+          - { text: "98 à 100 %" }
+        explanation: "94 à 98 % est la cible habituelle d'un malade aigu. Mais dans la BPCO, trop d'oxygène peut faire monter le gaz carbonique. On ajuste ensuite selon les gaz du sang (oxygène, gaz carbonique et acidité, mesurés dans une artère)."
+        sources: ["bpco#oxygene-bts-2017"]
+      - id: es-urgence
+        type: qrm
+        stem: "Quels médicaments ont leur place, en plus de l'oxygène ?"
+        options:
+          - { text: "Un bronchodilatateur rapide, à doses répétées", correct: true }
+          - { text: "Un corticoïde par la bouche, en cure de cinq jours en général", correct: true }
+          - { text: "Un corticoïde par la bouche, poursuivi trois mois" }
+          - { text: "Une benzodiazépine, pour calmer l'essoufflement", mark: inacceptable }
+          - { text: "Un second anticholinergique de longue durée" }
+        explanation: "Le bronchodilatateur rapide est la base. La cure de corticoïde est courte, pour une exacerbation sévère. Une benzodiazépine freine le souffle."
+        sources: ["bpco#bpco-has-2019", "bpco#bpco-exacerbation-has-2024", "benzodiazepines-sommeil#rcp-oxazepam"]

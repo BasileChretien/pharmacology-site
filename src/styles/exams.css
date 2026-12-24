@@ -1,0 +1,177 @@
+/* Exam simulators: the paper, its clock, its correction, and the dose-calculation drill. */
+section.examen,
+section.calculs {
+  max-width: var(--measure);
+}
+
+.examen .chrono {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 0 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 2px solid var(--line-strong);
+  background: var(--bg);
+  text-align: right;
+  font: 650 1.2rem/1.4 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.examen .chrono.depasse {
+  border-color: var(--bad);
+  border-style: dashed;
+}
+
+.examen .alerte:empty {
+  display: none;
+}
+
+.examen .document {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+}
+
+.examen .document figcaption {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.examen .document p {
+  margin: 0.3rem 0;
+}
+
+.examen .role {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-s);
+}
+
+.examen .role dt {
+  margin-top: 0.75rem;
+  font-weight: 650;
+}
+
+.examen .role dd {
+  margin-left: 1rem;
+}
+
+.examen li.question .suite {
+  margin: 0 0 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.examen li.question .options.zones {
+  gap: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+}
+
+.examen li.question .options.zones label {
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+
+.examen li.question .options.zones label:last-child {
+  border-bottom: 0;
+}
+
+.examen li.question label:has(input:disabled) {
+  cursor: not-allowed;
+}
+
+.examen li.question .saisie.redaction {
+  max-width: none;
+}
+
+.examen textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.examen .modele {
+  white-space: pre-line;
+}
+
+.examen .grille {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+}
+
+.examen .grille label,
+.examen .sans-chrono,
+.calculs .choix label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.examen .grille input,
+.examen .sans-chrono input,
+.calculs .choix input {
+  flex: none;
+  margin-top: 0.3rem;
+}
+
+/* The status sentence of each question is enough: the frame only repeats it. */
+.examen .resultat:focus,
+.examen .enonce:focus,
+.calculs h3:focus {
+  outline: none;
+}
+
+.calculs .choix fieldset {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+
+.calculs form.prescription {
+  margin: 1.5rem 0;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.calculs .ordonnance {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+}
+
+.calculs .saisie {
+  display: grid;
+  gap: 0.3rem;
+  margin: 1rem 0 0.4rem;
+  font-weight: 600;
+}
+
+.calculs .saisie input {
+  max-width: 12rem;
+}
+
+.calculs .reponse {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--accent);
+}
+
+.calculs .reponse.fausse {
+  border-left-color: var(--warn-line);
+}

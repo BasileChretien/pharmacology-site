@@ -28,4 +28,5 @@ effects, prescribing, dispensing, administration) and the anticoagulants are dra
 | 13b. Proving a medicine | The life of a medicine and its proper use; clinical trials; critical appraisal; complementary medicine and non-drug treatments | med 321 to 323, 327, 328 | drafted |
 | 14. Last gaps | Treating a sexually transmitted infection and the partners; venous access; blood stem cells and transplantation | med 177, sdd 271; internat 59; mai-rx-partenaires; ide-b3 | drafted |
 
-After the lessons: the exam simulators of section 3.3 of [PLAN.md](PLAN.md).
+After the lessons: the exam simulators of section 3.3 of [PLAN.md](PLAN.md). Simulators 1 and 2
+(dose calculations, EDN papers) are drafted.
