@@ -185,7 +185,7 @@ export function mountRevision(root: HTMLElement): void {
     }
   }
 
-  function showCard(card: DeckCard): void {
+  function showCard(card: DeckCard, takeFocus: boolean): void {
     if (emptyBox) emptyBox.hidden = true;
     if (!cardBox) return;
     cardBox.hidden = false;
@@ -224,25 +224,26 @@ export function mountRevision(root: HTMLElement): void {
       const delay = cardBox.querySelector(`[data-rating="${rating}"] .delai`);
       if (delay) delay.textContent = formatDelay(new Date(preview[rating]).getTime() - now.getTime());
     }
-    setRevealed(false);
+    setRevealed(false, takeFocus);
   }
 
-  function setRevealed(value: boolean): void {
+  function setRevealed(value: boolean, takeFocus = true): void {
     revealed = value;
     const answer = cardBox?.querySelector<HTMLElement>('.reponse');
     const reveal = cardBox?.querySelector<HTMLElement>('.voir');
     if (answer) answer.hidden = !value;
     if (reveal) reveal.hidden = value;
-    (value ? answer?.querySelector<HTMLElement>('button') : reveal)?.focus();
+    if (takeFocus) (value ? answer?.querySelector<HTMLElement>('button') : reveal)?.focus();
   }
 
-  function next(): void {
+  /** Shows the next card. `takeFocus` is false when no action of the reader asked for it. */
+  function next(takeFocus = true): void {
     const q = queue();
     showCounts(q);
     showExam(q);
     showSummary();
     current = q.session[0] ?? null;
-    if (current) showCard(current);
+    if (current) showCard(current, takeFocus);
     else showEmpty(q);
   }
 
@@ -297,8 +298,9 @@ export function mountRevision(root: HTMLElement): void {
           say("La progression reçue n'a pas pu être enregistrée sur cet appareil.");
         }
         document.dispatchEvent(new Event(PROGRESS_EVENT));
-        // The card on screen stays; counters and summary follow.
-        if (current === null || !revealed) next();
+        // A revealed card stays; counters and summary follow. The focus is not taken: the page
+        // would jump to the card while the reader is elsewhere, on the account section for one.
+        if (current === null || !revealed) next(false);
         else showSummary();
       },
     });
@@ -339,7 +341,7 @@ export function mountRevision(root: HTMLElement): void {
   }
   if (trackSelect) {
     trackSelect.value = readSetting(TRACK_KEY);
-    trackSelect.addEventListener('change', next);
+    trackSelect.addEventListener('change', () => next());
   }
   if (lessonSelect) {
     // A lesson page links here with its own slug: the session then holds that lesson only.
@@ -349,7 +351,7 @@ export function mountRevision(root: HTMLElement): void {
       // The link asks for one lesson: the exam plan steps aside for this visit, and stays saved.
       if (modeSelect?.value === 'exam') modeSelect.value = 'guided';
     }
-    lessonSelect.addEventListener('change', next);
+    lessonSelect.addEventListener('change', () => next());
   }
 
   find('.exporter')?.addEventListener('click', () => {
