@@ -38,6 +38,14 @@ describe('lesson files', () => {
       readYaml(join(dir, 'questions.yaml')) ?? { questions: [] },
     ).questions;
 
+    it('links to other lessons by a relative address that exists', () => {
+      const text = readFileSync(join(dir, 'index.mdx'), 'utf8');
+      const targets = [...text.matchAll(/\]\(\.\.\/([^/)#]+)/g)].map((m) => m[1]);
+      expect(targets.filter((t) => !slugs.includes(t))).toEqual([]);
+      // A link that is neither "../slug/", an anchor, nor a web address leads nowhere.
+      expect(text.match(/\]\((?!\.\.\/|#|https?:|mailto:)[^)]*\)/g) ?? []).toEqual([]);
+    });
+
     it('references only ids that exist in the curriculum map', () => {
       expect(unknownRefs(lesson.curriculum, ids)).toEqual([]);
     });

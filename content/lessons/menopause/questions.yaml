@@ -1,0 +1,186 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-patch-seul
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 53 ans, utérus en place, patch d'estradiol sans autre hormone depuis deux ans. Quel risque ?"
+    options:
+      - { text: "Une ostéoporose" }
+      - { text: "Un cancer de l'endomètre", correct: true }
+      - { text: "Une hypothyroïdie" }
+      - { text: "Une grossesse extra-utérine" }
+    explanation: "Sans progestatif, la muqueuse de l'utérus s'épaissit. Le risque de cancer est multiplié par 2 à 12."
+    sources: [rcp-estradiol-patch]
+
+  - id: q-ci
+    type: qrm
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "Quelles situations contre-indiquent un traitement hormonal, d'après le RCP du patch ?"
+    options:
+      - { text: "Un cancer du sein guéri il y a huit ans", correct: true }
+      - { text: "Une embolie pulmonaire passée", correct: true }
+      - { text: "Un utérus retiré" }
+      - { text: "Un saignement vaginal inexpliqué", correct: true }
+    explanation: "Le sein peut récidiver, l'embolie aussi, et un saignement peut révéler un cancer. Utérus retiré : l'œstrogène seul est possible."
+    sources: [rcp-estradiol-patch]
+
+  - id: q-risque-absolu
+    type: calcul
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Le traitement combiné pris 5 ans dès 50 ans ajoute 8 cancers du sein pour 1 000 femmes. Pour combien de femmes traitées compte-t-on un cancer de plus ?"
+    answer: "125"
+    explanation: "1 000 ÷ 8 = 125. Sur ces 5 années, 1 femme traitée sur 125 a un cancer du sein qu'elle n'aurait pas eu."
+    sources: [rcp-estradiol-patch]
+
+  - id: q-tard
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Femme fictive de 68 ans, ménopause à 51 ans, jamais traitée. Elle demande un traitement hormonal. Que répondre ?"
+    options:
+      - { text: "Oui, par la peau seulement" }
+      - { text: "Oui, pour protéger son cœur" }
+      - { text: "Oui, avec la tibolone" }
+      - { text: "Non recommandé : il est trop tard pour commencer", correct: true }
+    explanation: "On ne débute pas plus de 10 ans après la ménopause. Et ce traitement ne se donne pas pour protéger le cœur."
+    sources: [has-thm-2025]
+
+  - id: q-mollet
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 54 ans, estradiol en comprimés depuis trois mois. Mollet gauche gonflé et douloureux. Que faire ?"
+    options:
+      - { text: "Avis médical immédiat, pas de massage", correct: true }
+      - { text: "Masser et surélever la jambe" }
+      - { text: "Attendre le rendez-vous annuel" }
+      - { text: "Ajouter de la progestérone" }
+    explanation: "Phlébite possible, surtout la première année. Si elle est confirmée, le traitement hormonal s'arrête."
+    sources: [rcp-estradiol-patch]
+
+  - id: q-secheresse
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Femme fictive de 60 ans. Seule plainte : rapports douloureux par sécheresse. Que proposer en premier ?"
+    options:
+      - { text: "Un patch d'estradiol" }
+      - { text: "Le fézolinétant" }
+      - { text: "Un lubrifiant ou un hydratant vaginal", correct: true }
+      - { text: "De la progestérone au coucher" }
+    explanation: "Si cela ne suffit pas, un œstrogène local à faible dose. Le fézolinétant ne traite que les bouffées."
+    sources: [has-thm-2025, ema-veoza]
+
+  - id: q-fluvoxamine
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Une femme fictive sous fluvoxamine demande le fézolinétant. Quel est le problème ?"
+    options:
+      - { text: "La fluvoxamine le fait détruire trop vite" }
+      - { text: "La fluvoxamine freine son élimination : contre-indiqué", correct: true }
+      - { text: "Aucun, on les associe librement" }
+      - { text: "Le fézolinétant annule la fluvoxamine" }
+    explanation: "La fluvoxamine bloque fortement le CYP1A2, l'enzyme qui élimine le fézolinétant."
+    sources: [ema-veoza]
+
+  - id: q-foie
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Fézolinétant : quels signes font arrêter et consulter vite ?"
+    options:
+      - { text: "Des urines foncées", correct: true }
+      - { text: "Une peau jaune", correct: true }
+      - { text: "Des nuits difficiles la première semaine" }
+      - { text: "Une grande fatigue avec démangeaisons", correct: true }
+    explanation: "Ces signes évoquent une atteinte du foie. Elle est en général réversible à l'arrêt."
+    sources: [ema-veoza]
+
+  - id: q-voie
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Sur quoi repose l'idée que l'estradiol par la peau donne moins de phlébites que le comprimé ?"
+    options:
+      - { text: "Sur les RCP, qui séparent les deux voies" }
+      - { text: "Sur de grands essais par tirage au sort" }
+      - { text: "Sur rien : aucune étude ne les compare" }
+      - { text: "Sur des études d'observation", correct: true }
+    explanation: "Les gynécologues préfèrent la peau sur la foi de ces études. Les RCP, eux, ne séparent pas les deux voies."
+    sources: [has-thm-2025]
+
+  - id: q-progestatif
+    type: qroc
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Comment s'appelle la muqueuse que le progestatif empêche de s'épaissir ?"
+    answer: "endomètre"
+    explanation: "C'est la muqueuse de l'utérus. Utérus retiré : le progestatif ne sert plus."
+    sources: [rcp-estradiol-patch, has-thm-2025]
+
+  - id: q-saignement
+    type: qru
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "Femme fictive de 57 ans, traitement continu depuis deux ans, saignements depuis dix jours. Que faire ?"
+    options:
+      - { text: "Chercher une cause dans l'utérus", correct: true }
+      - { text: "Rassurer, ce sont des règles" }
+      - { text: "Arrêter seulement le progestatif" }
+      - { text: "Augmenter l'estradiol" }
+    explanation: "Un saignement qui apparaît après les premiers mois peut révéler une maladie de l'utérus."
+    sources: [rcp-estradiol-patch]
+
+  - id: q-precoce
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Femme fictive de 36 ans, ovaires arrêtés, bilan fait, sans contre-indication. Quel choix ?"
+    options:
+      - { text: "Aucun traitement : elle est trop jeune" }
+      - { text: "Un traitement local seulement" }
+      - { text: "Un traitement hormonal à dose suffisante, sans pause annuelle", correct: true }
+      - { text: "Le dénosumab en premier" }
+    explanation: "L'hormone manque des années trop tôt. Il faut protéger l'os, et la pause annuelle n'est pas nécessaire."
+    sources: [has-thm-2025]
+
+  - id: q-hta-voie
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Femme fictive de 54 ans, utérus en place, ménopause il y a deux ans, bouffées invalidantes. Hypertension bien contrôlée, risque modéré pour le cœur. Quel traitement ?"
+    options:
+      - { text: "Estradiol en comprimé et progestérone" }
+      - { text: "Estradiol en patch et progestérone", correct: true }
+      - { text: "Estradiol en patch, seul" }
+      - { text: "Tibolone" }
+    explanation: "Hypertension : la voie orale est contre-indiquée. Utérus en place : il faut un progestatif."
+    sources: [has-thm-2025]
+
+  - id: q-carbamazepine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive bien soulagée par l'estradiol en comprimés. On ajoute la carbamazépine. Trois semaines plus tard, les bouffées reviennent. Pourquoi ?"
+    options:
+      - { text: "La carbamazépine bloque le récepteur de l'œstrogène" }
+      - { text: "Le foie détruit l'estradiol plus vite", correct: true }
+      - { text: "L'estradiol n'est plus absorbé" }
+      - { text: "La carbamazépine donne de la fièvre" }
+    explanation: "C'est un inducteur enzymatique. Un patch y est moins sensible, car il évite le premier passage par le foie."
+    sources: [rcp-estradiol-patch]
+
+  - id: q-genou
+    type: qru
+    tracks: [reeducation, odontologie, infirmier]
+    stem: "Femme fictive de 56 ans, estradiol en gel. Elle signale par hasard une prothèse de genou prévue dans deux mois. Que faire ?"
+    options:
+      - { text: "Rien : un gel ne compte pas" }
+      - { text: "Lui dire d'arrêter le gel ce soir" }
+      - { text: "Lui faire prévenir le chirurgien et le médecin sans attendre", correct: true }
+      - { text: "Attendre la veille de l'opération" }
+    explanation: "Avant une longue immobilisation prévue, on suspend 4 à 6 semaines avant. Le médecin décide de la date."
+    sources: [rcp-estradiol-patch]
+
+  - id: q-meningiome
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Femme fictive de 52 ans, nomégestrol depuis dix ans. Pourquoi revoir l'ordonnance ?"
+    options:
+      - { text: "Risque de fracture atypique" }
+      - { text: "Risque de méningiome", correct: true }
+      - { text: "Risque d'hypoglycémie" }
+      - { text: "Risque d'allergie à l'arachide" }
+    explanation: "Nomégestrol, chlormadinone et médrogestone n'ont plus de place à la ménopause."
+    sources: [has-thm-2025]

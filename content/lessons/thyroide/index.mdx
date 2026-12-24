@@ -1,0 +1,425 @@
+---
+title: "La thyroïde : remplacer l'hormone, ou la freiner"
+summary: "Lévothyroxine à jeun et TSH six semaines plus tard d'un côté ; antithyroïdien et fièvre qui fait courir au laboratoire de l'autre."
+level: cycle-2
+tracks: [all]
+curriculum: ["med-r2c:330", "pha-internat:40", pha-a-patho, pha-a-suivi, pha-a-etp, ide-b1, ide-b3, mai-socle-pharmaco, odo-g-pharmaco, odo-a-risque, kine-ue3, podo-116]
+review:
+  status: drafted
+sources:
+  - id: has-hypothyroidie-2022
+    title: "Prise en charge des hypothyroïdies chez l’adulte, recommandation"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2023-03/recommandation_prise_en_charge_des_hypothyroidies_chez_ladulte_mel.pdf"
+    accessed: 2026-12-23
+  - id: has-hyperthyroidie-2022
+    title: "Prise en charge des hyperthyroïdies chez l’adulte, recommandation"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2023-03/recommandation_prise_en_charge_des_hyperthyroidies_chez_ladulte_mel.pdf"
+    accessed: 2026-12-23
+  - id: rcp-levothyroxine
+    title: "L-Thyroxin Henning 100 microgrammes, comprimé (lévothyroxine) : résumé des caractéristiques du produit, version du 9 novembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62127264/extrait"
+    accessed: 2026-12-23
+  - id: rcp-carbimazole
+    title: "Néo-Mercazole 20 mg, comprimé (carbimazole) : résumé des caractéristiques du produit, version du 7 octobre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61451683/extrait"
+    accessed: 2026-12-23
+  - id: rcp-thiamazole
+    title: "Thyrozol 10 mg, comprimé (thiamazole) : résumé des caractéristiques du produit, version du 11 avril 2023"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/69969425/extrait"
+    accessed: 2026-12-23
+  - id: rcp-ptu
+    title: "Propylex 50 mg, comprimé (propylthiouracile) : résumé des caractéristiques du produit, version du 20 mars 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61397883/extrait"
+    accessed: 2026-12-23
+updated: 2026-12-23
+---
+
+Mme Roche, 41 ans, personnage fictif, a commencé un comprimé il y a trois semaines pour sa thyroïde. Jeudi, elle a mal à la gorge et 39 °C. « Une angine, c'est la saison. » Elle prend du paracétamol et attend lundi.
+
+Son comprimé a peut-être fait disparaître ses globules blancs. Attendre lundi peut la tuer. Quel est ce médicament ? Et que faut-il faire, là, tout de suite ?
+
+## Un thermostat dans le cou
+
+La **thyroïde** fabrique deux hormones : la **T4**, une réserve, et la **T3**, la forme active. Le foie et le rein changent la T4 en T3 [[3]](#source-rcp-levothyroxine). Elles règlent la vitesse du corps.
+
+Au-dessus, l'**hypophyse**, une petite glande sous le cerveau, écoute le sang. Pas assez d'hormone ? Elle envoie plus de **TSH** (thyréostimuline), le message qui dit « travaille ». Trop d'hormone ? Elle n'en envoie presque plus.
+
+<Explorer
+  title="La TSH dit le contraire"
+  task="Regardez les deux messages : celui qui descend, et la réponse de la thyroïde."
+  items={[
+    {
+      label: "La thyroïde trop lente",
+      scene: "thyroid-loop",
+      states: ["Avant le traitement", "Avec la lévothyroxine"],
+      text: "En haut l'hypophyse, en bas la thyroïde.",
+      off: "Peu d'hormone dans le sang : l'hypophyse envoie beaucoup de TSH. TSH haute = thyroïde trop lente.",
+      on: "Le comprimé apporte l'hormone. L'hypophyse est rassurée : la TSH redescend.",
+    },
+  ]}
+/>
+
+| | Trop peu : **hypothyroïdie** | Trop : **hyperthyroïdie** |
+| --- | --- | --- |
+| **TSH** | **haute** | **basse** |
+| **T4 libre** | basse, ou normale si la forme est légère (**fruste**) | haute, ou normale si la forme est fruste |
+| **Signes** | fatigue, froid, constipation, peau sèche, prise de poids modérée, humeur triste | palpitations, chaud, tremblements, perte de poids, diarrhée, nervosité |
+| **Cause fréquente** | maladie auto-immune de **Hashimoto**, ablation, iode radioactif | maladie de **Basedow**, ou **nodules**, des boules dans la glande qui travaillent toutes seules |
+| **Traitement** | **lévothyroxine** | **antithyroïdien**, iode radioactif ou chirurgie |
+
+Tableau d'après les deux recommandations de la HAS [[1]](#source-has-hypothyroidie-2022) [[2]](#source-has-hyperthyroidie-2022).
+
+- **On dose la TSH, seule**, d'abord [[1]](#source-has-hypothyroidie-2022). Le laboratoire ajoute la T4 libre sur le même tube si la TSH n'est pas normale : c'est le dosage **en cascade**.
+- **Exception** : quand l'hypophyse elle-même est malade, la TSH ne dit plus rien. On suit la T4 libre [[1]](#source-has-hypothyroidie-2022).
+- **Les valeurs normales** changent d'un laboratoire à l'autre : elles sont écrites à côté du résultat. Pour la TSH, la limite haute est souvent autour de **4 mUI/L** ; c'est là que la HAS place le début de la zone à discuter [[1]](#source-has-hypothyroidie-2022).
+- Dans la maladie de **Basedow**, un anticorps se fait passer pour la TSH et pousse la glande sans arrêt : l'**anticorps anti-récepteur de la TSH**. Le doser suffit souvent pour le diagnostic [[2]](#source-has-hyperthyroidie-2022).
+- La **biotine** (vitamine B8, dans certains compléments pour les cheveux) peut **fausser** le dosage, vers le haut comme vers le bas [[3]](#source-rcp-levothyroxine). On demande, et on prévient le laboratoire.
+
+<Verif
+  question="TSH à 0,02 (basse), T4 libre haute. Que se passe-t-il ?"
+  options={["Trop d'hormone : hyperthyroïdie", "Pas assez d'hormone : hypothyroïdie", "La thyroïde va bien"]}
+  correct={0}
+  explication="L'hypophyse se tait parce qu'il y a déjà trop d'hormone. La TSH va dans le sens inverse."
+/>
+
+## Remplacer : la lévothyroxine
+
+C'est la T4 elle-même. Le corps ne fait pas la différence avec la sienne [[3]](#source-rcp-levothyroxine). C'est donc un **remplacement**, le plus souvent **à vie**. À la bonne dose, elle ne fait que rendre ce qui manque : ses dangers sont ceux d'une dose mal réglée.
+
+### Traiter qui ?
+
+**Avant 65 ans**, tout part de deux dosages de TSH, à **6 à 12 semaines** d'écart [[1]](#source-has-hypothyroidie-2022) :
+
+| TSH (mUI/L) | T4 libre | Que fait-on ? |
+| --- | --- | --- |
+| au-dessus de **10** | basse (forme **avérée**) | on traite |
+| au-dessus de **10** | normale (forme **fruste**) | on traite aussi |
+| entre **4 et 10** | normale (fruste) | on **discute** : signes, anticorps **anti-TPO** (ils montrent que le corps attaque sa thyroïde), cœur malade, **goitre** (glande trop grosse) |
+| normale | | rien |
+
+- **Pourquoi deux dosages ?** Une TSH un peu haute redevient souvent normale toute seule.
+- Une TSH au-dessus de 10 avec une T4 basse n'a pas besoin d'attendre : la forme est avérée [[1]](#source-has-hypothyroidie-2022).
+- **Après 65 ans** : la TSH monte avec l'âge. Dès **60 ans**, la HAS propose une limite haute égale à la **dizaine de l'âge** : 7 entre 70 et 79 ans, **8** entre 80 et 89 ans [[1]](#source-has-hypothyroidie-2022). Si la T4 libre est normale, on traite au-dessus de **20** et on discute entre 10 et 20. Une T4 libre **basse** reste une hypothyroïdie avérée.
+
+<Verif
+  question="Femme fictive de 84 ans, sans plainte. TSH à 6,5, T4 libre normale. Que faites-vous ?"
+  options={["Pas de traitement, un contrôle dans quelques mois", "Lévothyroxine à 100 microgrammes", "Un antithyroïdien"]}
+  correct={0}
+  explication="Pour son âge, la limite haute proposée est 8. La traiter l'exposerait à un surdosage : trouble du rythme, os fragile."
+/>
+
+### Quelle dose ?
+
+La dose complète est de **1,6 microgramme par kilo et par jour** [[1]](#source-has-hypothyroidie-2022). Tout dépend du cœur.
+
+<Explorer
+  title="Partir vite ou doucement ?"
+  task="Choisissez la dose de départ avant de lire. Patients fictifs."
+  items={[
+    { label: "38 ans, thyroïde enlevée hier, 60 kg, cœur sain", text: "Dose complète d'emblée : 1,6 × 60, soit environ 100 microgrammes." },
+    { label: "58 ans, angine de poitrine", text: "Petite dose, 25 à 50 microgrammes, puis on monte lentement. Un cœur mal nourri supporte mal qu'on accélère le corps d'un coup." },
+    { label: "82 ans", text: "12,5 à 25 microgrammes, et une TSH visée plutôt haute pour l'âge, toujours au-dessus de 1." },
+    { label: "Insuffisance surrénale non traitée", text: "Pas de lévothyroxine d'abord. On donne l'hydrocortisone avant : sinon, on risque une crise surrénale, qui peut tuer." },
+  ]}
+/>
+
+**Marge étroite** : un petit écart de dose se sent. On compte en **microgrammes** ; écrire « mg » à la place serait mille fois trop.
+
+### Pourquoi attendre six semaines ?
+
+La demi-vie est d'environ **7 jours** [[3]](#source-rcp-levothyroxine). Il faut à peu près cinq demi-vies pour un nouvel équilibre, soit 5 semaines, et l'hypophyse met du temps à s'adapter.
+
+<Explorer
+  variant="scale"
+  title="Une dose changée aujourd'hui"
+  task="Avancez dans le temps. Quand la prise de sang dit-elle la vérité ?"
+  items={[
+    { label: "Trop tôt", tick: "1 sem.", text: "L'hormone n'a fait que la moitié du chemin. La TSH trompe." },
+    { label: "Encore trop tôt", tick: "3 sem.", text: "Près de 90 % du chemin pour l'hormone, mais l'hypophyse suit avec retard." },
+    { label: "Le bon moment", tick: "6-8 sem.", text: "On dose la TSH, et on adapte si besoin." },
+    { label: "Équilibré", tick: "1 an", text: "Après deux TSH normales à 3 mois d'écart, une TSH par an suffit." },
+  ]}
+/>
+
+<HalfLife title="Combien de temps pour un nouvel équilibre ?" />
+
+*Dans ce calculateur, regardez combien de demi-vies il faut pour que la courbe devienne plate. Le nombre est le même pour tous les médicaments ; ici, une demi-vie dure une semaine.*
+
+- On contrôle aussi 6 à 8 semaines après tout **changement de marque** [[1]](#source-has-hypothyroidie-2022). Un patient équilibré **garde la même**.
+- **Un comprimé oublié** n'a pas d'effet visible : la réserve est de plusieurs jours. On reprend le lendemain, sans doubler.
+
+### Le comprimé du matin
+
+**À jeun, avec de l'eau, 20 à 30 minutes avant le petit déjeuner**, tous les jours de la même façon [[1]](#source-has-hypothyroidie-2022). Avec un repas, il en passe nettement moins [[3]](#source-rcp-levothyroxine).
+
+<Explorer
+  title="Qu'est-ce qui l'empêche de passer ?"
+  task="Le patient prend aussi… Que conseillez-vous ?"
+  items={[
+    { label: "Fer, calcium, pansement gastrique", text: "Ils s'accrochent à l'hormone dans l'intestin. La lévothyroxine d'abord, eux 2 heures plus tard au moins." },
+    { label: "Résine (colestyramine), sévélamer", text: "Même mécanisme, plus fort : 4 à 5 heures d'écart." },
+    { label: "Oméprazole et autres IPP", text: "L'estomac est moins acide, l'hormone passe moins bien. L'écart ne suffit pas : TSH à contrôler au début et à l'arrêt." },
+    { label: "Café et petit déjeuner", text: "Ils attendent 20 à 30 minutes." },
+  ]}
+/>
+
+<Interaction title="Un inducteur enzymatique" task="Certains antiépileptiques et la rifampicine poussent le foie à détruire plus vite : on les appelle inducteurs enzymatiques. Que devient l'hormone ?" />
+
+D'autres liens à connaître [[3]](#source-rcp-levothyroxine) :
+
+- **Rifampicine, carbamazépine, phénytoïne, millepertuis** (inducteurs) : le foie détruit plus vite l'hormone, il en faut plus. TSH à contrôler.
+- **Pilule avec œstrogène, traitement de la ménopause** : l'œstrogène retient l'hormone dans le sang, sous une forme liée. Il peut en falloir plus.
+- **Warfarine** et autres antivitamines K : la lévothyroxine **augmente** leur effet. **INR** à contrôler.
+- **Antidiabétiques** : elle peut réduire leur effet. Glycémie à surveiller au début.
+
+**Des médicaments qui dérèglent la thyroïde elle-même** :
+
+- **Amiodarone** : riche en **iode**, elle peut dérégler la thyroïde **dans les deux sens**. TSH avant, puis régulièrement, et jusqu'à un an après l'arrêt [[1]](#source-has-hypothyroidie-2022). Voir [les troubles du rythme](../troubles-du-rythme/).
+- **Lithium** : TSH avant, à 3 mois, puis tous les 6 à 12 mois [[1]](#source-has-hypothyroidie-2022).
+
+**La TSH varie malgré une bonne dose ?** Avant d'augmenter : est-ce pris ? à jeun ? avec quoi ? Une maladie de l'intestin (maladie cœliaque, chirurgie de l'obésité) ? [[1]](#source-has-hypothyroidie-2022)
+
+### Trop, ce n'est pas mieux
+
+En excès, la lévothyroxine donne une **hyperthyroïdie** : palpitations, insomnie, tremblements, sueurs, et parfois une **angine de poitrine** [[3]](#source-rcp-levothyroxine). À long terme : trouble du rythme et **os fragile**, surtout après la ménopause.
+
+- **Elle ne fait pas maigrir** un corps qui n'en manque pas. À forte dose pour maigrir, elle peut tuer [[3]](#source-rcp-levothyroxine).
+- **Surdosage aigu** : le malaise peut venir **jusqu'à 6 jours** plus tard [[3]](#source-rcp-levothyroxine). Un patient bien le premier jour n'est pas tiré d'affaire. On surveille donc plusieurs jours. Charbon activé si c'est tôt (il retient le médicament dans l'intestin), bêtabloquant si le cœur s'emballe. Un antithyroïdien ne sert à rien : l'hormone est déjà là.
+- **Contre-indications** : hyperthyroïdie non traitée, insuffisance surrénale non traitée. Pas de début pendant un infarctus, ni pendant une inflammation aiguë du cœur (myocardite, pancardite) [[3]](#source-rcp-levothyroxine).
+
+<Verif
+  question="TSH à 12 chez une patiente fictive « bien traitée ». Elle a commencé du fer il y a deux mois, pris en même temps. Que faites-vous d'abord ?"
+  options={["Séparer les deux prises de 2 heures et recontrôler 6 à 8 semaines plus tard", "Doubler la dose de lévothyroxine", "Arrêter la lévothyroxine"]}
+  correct={0}
+  explication="Le fer bloque l'absorption. Si on double la dose, elle sera en surdosage le jour où le fer s'arrête."
+/>
+
+## Freiner : les antithyroïdiens
+
+**Carbimazole, thiamazole, propylthiouracile.** On les appelle **ATS** (antithyroïdiens de synthèse). Ils empêchent la thyroïde d'attacher l'iode et de **fabriquer** l'hormone [[4]](#source-rcp-carbimazole).
+
+**Pourquoi ce n'est pas immédiat** : ils ne vident pas la réserve. Il faut quelques semaines. En attendant, un **bêtabloquant**, de préférence le **propranolol**, calme le cœur et les tremblements ; il freine aussi le passage de T4 en T3 [[2]](#source-has-hyperthyroidie-2022).
+
+- Le **carbimazole** est changé en **thiamazole** dans le corps [[4]](#source-rcp-carbimazole). C'est le même médicament actif, mais 1 mg de l'un **ne vaut pas** 1 mg de l'autre. On ne remplace donc jamais une boîte par l'autre sans une nouvelle ordonnance [[5]](#source-rcp-thiamazole).
+- **En premier** : thiamazole ou carbimazole [[2]](#source-has-hyperthyroidie-2022).
+- Le **propylthiouracile (PTU)** peut détruire le **foie** [[6]](#source-rcp-ptu). On le garde pour deux cas : le **premier trimestre** de grossesse, ou une allergie **mineure** aux autres (une éruption). Après une agranulocytose, il est interdit lui aussi [[2]](#source-has-hyperthyroidie-2022).
+
+<Explorer
+  title="Un traitement de Basedow, du début à la fin"
+  task="Suivez les étapes. Que surveille-t-on, et quand ?"
+  items={[
+    { label: "Avant", text: "Numération des globules et bilan du foie. Contraception efficace si une grossesse est possible." },
+    { label: "Dose d'attaque", text: "Carbimazole, 20 à 60 mg par jour. Bêtabloquant si besoin. On montre la consigne de la fièvre." },
+    { label: "3 à 6 semaines", text: "On dose la T4 libre, pas la TSH : l'hypophyse, longtemps muette, met des semaines à se réveiller." },
+    { label: "T4 normale", text: "On baisse la dose (5 à 15 mg), ou on garde la forte dose en ajoutant de la lévothyroxine. Aucune des deux n'a montré qu'elle était meilleure. La seconde est contre-indiquée pendant la grossesse." },
+    { label: "12 à 18 mois", text: "On arrête si la TSH est normale et les anticorps du Basedow (anti-récepteurs de la TSH) négatifs. Puis on surveille : la maladie peut revenir." },
+  ]}
+/>
+
+### Fièvre ou angine : le jour même
+
+L'**agranulocytose** est la disparition des **polynucléaires neutrophiles**, les globules blancs qui tuent les microbes. Les RCP donnent **3 à 6 patients sur 1 000** pour le thiamazole [[5]](#source-rcp-thiamazole) et environ **7 sur 1 000** pour le carbimazole [[4]](#source-rcp-carbimazole). Elle arrive **brutalement** [[6]](#source-rcp-ptu), surtout dans les premières semaines.
+
+<Explorer
+  title="Plus de défense"
+  task="Passez d'un état à l'autre. Que manque-t-il dans le second ?"
+  items={[
+    {
+      label: "Le sang de Mme Roche",
+      scene: "white-cells",
+      states: ["Avant", "Agranulocytose"],
+      text: "Une goutte de sang. Les grandes cellules sont les globules blancs.",
+      off: "Ils sont là et patrouillent.",
+      on: "Il n'y en a plus. Les microbes, eux, se multiplient : la fièvre et l'angine en sont le premier signe.",
+    },
+  ]}
+/>
+
+**La consigne**, par écrit, dès la première boîte :
+
+1. **Fièvre, mal de gorge, ulcère dans la bouche** : j'**arrête** le comprimé.
+2. Je fais une **numération (NFS) en urgence**, le jour même.
+3. Je ne reprends le comprimé que si le médecin, résultat en main, me le dit.
+
+**Côté soignant.** Neutrophiles sous **800** par mm³ : arrêt **définitif** et plus jamais aucun antithyroïdien [[2]](#source-has-hyperthyroidie-2022). Avec de la fièvre : **hôpital**. Au-dessus de 800 mais sous la normale du laboratoire : la HAS ne donne pas de règle. Le médecin décide le jour même.
+
+**Une NFS normale la semaine dernière ne protège pas.** Les RCP demandent un contrôle **chaque semaine pendant 6 semaines** pour le carbimazole [[4]](#source-rcp-carbimazole), tous les **10 jours pendant 2 mois** pour le PTU [[6]](#source-rcp-ptu). La HAS note que les experts ne sont pas d'accord sur l'utilité de ce contrôle systématique [[2]](#source-has-hyperthyroidie-2022). La consigne de la fièvre, elle, est la même partout : HAS et RCP la donnent tous.
+
+**Trois autres alertes** :
+
+- **Foie** : yeux jaunes, urines foncées, démangeaisons. Arrêt et bilan. Le PTU est le plus dangereux [[6]](#source-rcp-ptu).
+- **Pancréatite** : douleur du ventre en barre. Arrêt, et contre-indication pour toujours au carbimazole et au thiamazole [[4]](#source-rcp-carbimazole).
+- **Un goitre qui grossit** : penser d'abord à une dose **trop forte** [[4]](#source-rcp-carbimazole). La TSH remonte et pousse la glande.
+
+Une simple éruption qui gratte ou des douleurs articulaires sont fréquentes au début et souvent sans gravité [[4]](#source-rcp-carbimazole). On en parle, on n'arrête pas seul.
+
+<Verif
+  question="Homme fictif, carbimazole depuis 4 semaines. Angine et 38,9 °C un samedi. NFS normale il y a 5 jours. Que fait-il ?"
+  options={["Il arrête le comprimé et fait une NFS aujourd'hui, aux urgences s'il le faut", "Il attend lundi, la NFS était normale", "Il prend un antibiotique et continue"]}
+  correct={0}
+  explication="La chute est brutale : la NFS de lundi dernier ne dit rien d'aujourd'hui."
+/>
+
+**Et Mme Roche ?** Son comprimé, c'était le **carbimazole**. Il fallait l'arrêter jeudi et faire la NFS jeudi. La lévothyroxine, elle, n'expose pas à ce danger : elle remplace une hormone que le corps connaît déjà.
+
+**Quand la thyroïde ralentit**, d'autres médicaments changent d'effet [[4]](#source-rcp-carbimazole) : la **digoxine** monte, et la dose de **bêtabloquant** peut devenir trop forte. Avec une **antivitamine K**, l'INR est à recontrôler de près [[6]](#source-rcp-ptu).
+
+## Quand le comprimé ne suffit pas
+
+**L'iode radioactif** (iode 131) : une gélule. La thyroïde avale l'iode, et il la détruit de l'intérieur. **La chirurgie** l'enlève. Dans les deux cas, le patient risque d'avoir ensuite besoin de lévothyroxine à vie.
+
+| | Iode radioactif | Chirurgie |
+| --- | --- | --- |
+| **Plutôt si** | nodules qui fabriquent trop d'hormone | goitre qui serre la gorge, doute de cancer, yeux atteints par le Basedow, grossesse souhaitée bientôt |
+| **Pas si** | **grossesse, allaitement** ; maladie des yeux active ; doute de cancer | état trop fragile |
+| **À savoir** | test de grossesse avant ; **pas de grossesse pendant 6 mois** ; ATS arrêté quelques jours avant | thyroïde calmée avant ; un nerf de la **voix** et les petites glandes qui règlent le **calcium** sont tout près et peuvent être abîmés |
+
+D'après la HAS [[2]](#source-has-hyperthyroidie-2022).
+
+- **Les yeux du Basedow** (**orbitopathie**) : ils sortent, piquent, voient parfois double. Le **tabac** les aggrave. Aider à arrêter est un vrai traitement [[2]](#source-has-hyperthyroidie-2022). Baisse de la vue ou des couleurs : urgence.
+- **Hyperthyroïdie passagère** : après une inflammation de la glande (**thyroïdite**), l'hormone déjà faite **fuit** dans le sang. Dans la forme de **De Quervain**, le cou fait mal. Un antithyroïdien n'y fait rien. Un bêtabloquant suffit en général [[2]](#source-has-hyperthyroidie-2022).
+
+<Verif
+  question="Pourquoi un antithyroïdien ne sert-il à rien quand la thyroïde enflammée laisse fuir son hormone ?"
+  options={["Il bloque la fabrication, pas la sortie de l'hormone déjà faite", "Il est détruit par l'inflammation", "Il augmente la TSH"]}
+  correct={0}
+  explication="La réserve se vide toute seule. On calme les signes en attendant."
+/>
+
+## Grossesse : deux règles opposées
+
+Sous **lévothyroxine**, on **monte** la dose. Sous **antithyroïdien**, on **baisse**, on change ou on arrête [[1]](#source-has-hypothyroidie-2022) [[2]](#source-has-hyperthyroidie-2022) [[4]](#source-rcp-carbimazole) [[5]](#source-rcp-thiamazole).
+
+<Explorer
+  title="Test positif ce matin"
+  task="Monter, baisser, changer ? Femmes fictives."
+  items={[
+    { label: "Sous lévothyroxine", text: "On augmente tout de suite de 20 à 30 % : par exemple deux comprimés de plus par semaine, 9 au lieu de 7. Le bébé dépend de l'hormone de sa mère au début." },
+    { label: "Sous carbimazole ou thiamazole", text: "Appel le jour même. Ils peuvent donner des malformations, surtout au premier trimestre. Le spécialiste décide : arrêt surveillé, ou relais par le PTU." },
+    { label: "Forte dose d'ATS et lévothyroxine ensemble", text: "Contre-indiqué. L'ATS traverse le placenta, la lévothyroxine très peu : le bébé serait en hypothyroïdie. On donne l'ATS seul, sans lévothyroxine, à la plus petite dose qui suffit." },
+    { label: "Après la naissance", text: "La lévothyroxine revient à la dose d'avant la grossesse. TSH 6 semaines plus tard." },
+  ]}
+/>
+
+- La femme sous lévothyroxine **reçoit cette consigne à l'avance**. Sans rendez-vous rapide, elle augmente **elle-même** en attendant [[1]](#source-has-hypothyroidie-2022). C'est l'une des rares fois où on le demande.
+- TSH toutes les **4 à 6 semaines** jusqu'à 22 semaines d'aménorrhée, puis une fois entre 30 et 34. But : ne pas dépasser **2,5** [[1]](#source-has-hypothyroidie-2022).
+- On ne dose pas la TSH de toutes les femmes enceintes, seulement de celles **à risque** : maladie de la thyroïde, diabète de type 1, plus de 35 ans, fausses couches… [[1]](#source-has-hypothyroidie-2022)
+- **Allaitement** : lévothyroxine, oui [[3]](#source-rcp-levothyroxine). Pour les ATS, les RCP **ne disent pas la même chose** : le thiamazole est possible jusqu'à **10 mg** par jour, avec une surveillance du bébé [[5]](#source-rcp-thiamazole) ; celui du carbimazole le déconseille [[4]](#source-rcp-carbimazole). Avis spécialisé.
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · une boîte, une consigne">
+
+- **Ne pas commencer** la lévothyroxine sans une TSH confirmée [[1]](#source-has-hypothyroidie-2022). « Fatigue » n'est pas un diagnostic.
+- **Fatigue qui persiste avec une TSH normale** : chercher ailleurs. Ajouter de la T3 (liothyronine) à la T4 est une exception, sur avis spécialisé, jamais si le cœur est malade ou en cas de projet de grossesse [[1]](#source-has-hypothyroidie-2022).
+- **Au comptoir, lévothyroxine** : même marque, à jeun, fer et calcium à distance, biotine, projet de grossesse.
+- **Au comptoir, antithyroïdien** : faire **répéter** la consigne de la fièvre. Un client sous carbimazole qui demande des pastilles pour la gorge ne repart pas avec : il va faire une NFS.
+
+<Explorer
+  title="TSH à 0,05 sous 125 microgrammes"
+  task="Que cherchez-vous ? Patiente fictive de 70 ans."
+  items={[
+    { label: "Sa balance", text: "Elle a perdu 12 kg cette année. La dose était faite pour l'ancien poids." },
+    { label: "Ses autres boîtes", text: "Le calcium a été arrêté il y a deux mois : l'hormone passe mieux." },
+    { label: "Son pouls", text: "Irrégulier. ECG : l'excès peut donner une fibrillation atriale." },
+    { label: "La suite", text: "On baisse la dose et on contrôle dans 6 à 8 semaines. On pense à l'os." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers · l'heure et la fièvre">
+
+- **Lévothyroxine à 6 h ou 7 h, seule**, avec de l'eau. Pas dans le pilulier du petit déjeuner avec le fer.
+- Dose en **microgrammes** : relire deux fois. Compter les comprimés : 75 microgrammes avec des comprimés de 25, c'est **trois**.
+- **Patient sous ATS et 38 °C** : on ne donne pas le comprimé, on appelle, NFS en urgence. Pas de paracétamol « pour voir » sans prévenir.
+- **Sous ATS**, prélever la NFS aux dates prévues et **lire** le résultat le jour même.
+- Palpitations, douleur dans la poitrine après une hausse de dose : ECG et appel.
+
+<Explorer
+  title="Tour de 7 heures"
+  task="Je donne, ou j'appelle ? Patients fictifs."
+  items={[
+    { label: "Lévothyroxine et fer au même moment", text: "La lévothyroxine maintenant, le fer 2 heures plus tard au moins. On fait corriger l'horaire." },
+    { label: "Carbimazole, 38,4 °C", text: "Je ne donne pas. J'appelle, NFS tout de suite." },
+    { label: "Lévothyroxine, à jeun pour un bloc", text: "Je suis la consigne de l'anesthésiste. Une dose sautée n'est pas grave : une demi-vie dure 7 jours." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · les premières semaines comptent">
+
+- **Projet de grossesse et lévothyroxine** : TSH avant, et consigne écrite « 9 comprimés au lieu de 7 ».
+- **Première consultation** : chercher les facteurs de risque avant de prescrire une TSH.
+- **Femme sous ATS** : contraception, et appel dès le retard de règles.
+- **Vomissements du début** : l'hormone de grossesse (**hCG**) agit un peu comme la TSH et peut faire **baisser** la TSH. Une TSH un peu basse au premier trimestre n'est pas forcément une maladie [[1]](#source-has-hypothyroidie-2022).
+- **Après la naissance** : palpitations puis grande fatigue ? Penser à la thyroïdite du post-partum, pas seulement au manque de sommeil.
+
+<Explorer
+  title="Que dites-vous ?"
+  task="Répondez avant de lire. Femmes fictives."
+  items={[
+    { label: "« Je prends du fer, et ma lévothyroxine »", text: "Lévothyroxine à jeun, fer 2 heures après au moins." },
+    { label: "« J'ai arrêté mon carbimazole toute seule, je suis enceinte »", text: "Avis spécialisé aujourd'hui. Une hyperthyroïdie non traitée est dangereuse aussi." },
+    { label: "« Je viens d'accoucher, je garde ma dose ? »", text: "Non : retour à la dose d'avant, TSH à 6 semaines." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · la bouche parle la première">
+
+- **Ulcère de la bouche, angine, gencives qui se nécrosent sous ATS** : le patient **arrête le comprimé**, NFS le jour même, avant tout soin. On appelle son médecin.
+- **Hyperthyroïdie non contrôlée** (tremblements, cœur rapide) : on reporte le soin non urgent et on demande l'avis du médecin, y compris pour l'anesthésique avec **adrénaline**, qui accélère elle aussi le cœur.
+- **Hypothyroïdie traitée et stable** : soins comme pour tous.
+- **Goût modifié** : décrit avec le PTU [[6]](#source-rcp-ptu).
+
+<Explorer
+  title="Au fauteuil"
+  task="Vous soignez, ou pas ? Patients fictifs."
+  items={[
+    { label: "Lévothyroxine depuis dix ans, TSH normale", text: "Oui, sans précaution spéciale." },
+    { label: "Carbimazole depuis un mois, deux aphtes profonds, 38,5 °C", text: "Non. Il arrête le comprimé, NFS en urgence, et vous joignez son médecin." },
+    { label: "Pouls à 120, mains qui tremblent, Basedow découvert hier", text: "On reporte et on joint le médecin." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Rééducation et podologie · le corps au ralenti, ou emballé">
+
+- **Hypothyroïdie** : fatigue, froid, lenteur. Elles s'améliorent avec le traitement, en quelques semaines.
+- **Hyperthyroïdie** : palpitations, perte de poids, tremblements. On prend le pouls avant et pendant, on raccourcit la séance, et on arrête si le cœur s'emballe.
+- **Os fragile** après des années d'excès d'hormone : attention aux chutes.
+- **Orthophoniste** : voix cassée après une opération de la thyroïde ? Un nerf de la gorge a pu être touché. La rééducation peut aider [[2]](#source-has-hyperthyroidie-2022).
+- **Pédicure-podologue** : une peau très sèche peut être un signe d'hypothyroïdie. Une plaie infectée avec de la fièvre **sous ATS** : arrêt du comprimé et NFS le jour même.
+
+<Explorer
+  title="Pendant la séance"
+  task="Que signalez-vous ? Patients fictifs."
+  items={[
+    { label: "Pouls à 130 au repos, dose augmentée il y a un mois", text: "Arrêt de la séance et avis médical le jour même." },
+    { label: "Mal à la gorge et frissons sous carbimazole", text: "Il arrête le comprimé et fait une NFS aujourd'hui." },
+    { label: "Fatigue après 10 jours de lévothyroxine", text: "C'est trop tôt pour juger. On adapte l'effort." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- La **TSH** va dans le sens inverse : haute = thyroïde lente.
+- **Lévothyroxine** : à jeun, 20 à 30 minutes avant de manger, loin du fer et du calcium.
+- **TSH 6 à 8 semaines** après chaque changement, puis une fois par an.
+- **Cœur malade ou grand âge** : on commence petit. **Après 65 ans**, une TSH un peu haute est souvent normale.
+- **Antithyroïdien et fièvre ou angine** : on arrête, **NFS le jour même**.
+- Les ATS agissent en **quelques semaines** ; le **propranolol** soulage en attendant.
+- **Grossesse** : lévothyroxine **+ 20 à 30 %** tout de suite ; carbimazole, avis immédiat ; jamais les deux ensemble.
+- **Iode radioactif** : jamais pendant la grossesse ni l'allaitement.

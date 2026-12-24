@@ -1,0 +1,249 @@
+---
+// Pictograms of the lessons on diabetes, the thyroid, bone and the menopause, drawn inside the
+// <svg> of Scene.astro. They hold no text. A square is sugar, a small round dot is a message made
+// by the body, a capsule is the medicine.
+// Every shape is a path built here, so the markup below holds one element.
+export const METABOLISM_SCENES = [
+  'insulin-door',
+  'meal-peak',
+  'basal-shape',
+  'basal-bolus',
+  'rotate-sites',
+  'pen-cloudy',
+  'sugar-rescue',
+  'glucagon-liver',
+  'beta-forced',
+  'beta-helped',
+  'liver-sugar',
+  'stomach-slow',
+  'thyroid-loop',
+  'white-cells',
+  'bone-remodel',
+  'bone-build',
+  'pill-upright',
+  'bone-rebound',
+  'estrogen-fall',
+  'womb-lining',
+  'skin-bypass',
+] as const;
+export type MetabolismSceneName = (typeof METABOLISM_SCENES)[number];
+
+import { arrow, box, capillary, drops, ellipse, pill, r, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+type Point = [number, number];
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const dots = (list: Point[], radius = 4): Shape[] => list.map(([x, y]) => shape('ion', disc(x, y, radius)));
+const sugar = (list: Point[]): Shape[] => list.map(([x, y]) => shape('substrate', box(x - 5, y - 5, 10, 10, 1.5)));
+
+// ---------------------------------------------------------------- The cell that insulin opens
+const DOOR: Shape[] = [
+  shape('hrt-muscle', box(-6, 84, 252, 72, 6)),
+  shape('target', 'M46 54h12v14q0 7 7 7h10q7 0 7 -7v-14h12v18q0 16 -16 16v14h-16v-14q-16 0 -16 -16z'),
+  shape('hrt-hollow', box(148, 82, 32, 24)),
+];
+const leaf = (x: number, w: number): Shape => shape('target', box(x, 80, w, 14, 4));
+
+// ---------------------------------------------------------------- Curves over a day
+const BOTTOM = 124;
+const AXES = shape('crs-axis', `M20 10V${BOTTOM}H232`);
+/** Height of a bump that starts at `from`, peaks after `rise` and fades over `fall`. */
+function bump(x: number, from: number, rise: number, fall: number, top: number): number {
+  if (x < from) return 0;
+  const t = x - from;
+  return t < rise ? top * Math.sin((Math.PI / 2) * (t / rise)) ** 2 : top * Math.exp(-(((t - rise) / fall) ** 2));
+}
+/** A curve drawn from the heights f(x), from x1 to x2. */
+function curve(c: string, f: (x: number) => number, x1 = 20, x2 = 230): Shape {
+  let d = '';
+  for (let x = x1; x <= x2; x += 3) d += `${d ? 'L' : 'M'}${x} ${r(BOTTOM - f(x))}`;
+  return shape(c, d);
+}
+const MEALS: Point[] = [[52, 138], [116, 138], [180, 138]];
+const threeMeals = (x: number, top: number): number => MEALS.reduce((sum, [m]) => sum + bump(x, m - 6, 12, 14, top), 0);
+
+// ---------------------------------------------------------------- The skin of the belly, from the front
+const BELLY: Shape[] = [shape('pain-skin', 'M46 -4Q30 60 44 154H196Q210 60 194 -4z'), shape('pain-fold', 'M116 76q4 8 8 0')];
+const marks = (list: Point[]): Shape[] => list.map(([x, y]) => shape('hem-at', disc(x, y, 3.2)));
+
+// ---------------------------------------------------------------- A gauge of sugar in the blood
+/** The tube, and its level at a height from the bottom. */
+const gauge = (x: number, level: number): Shape[] => [
+  shape('hrt-hollow', box(x, 12, 26, 122, 10)),
+  shape('substrate', box(x + 4, 130 - level, 18, level, 4)),
+  shape('crs-axis', `M${x + 32} 88h10M${x + 32} 44h10`),
+];
+
+// ---------------------------------------------------------------- The liver and the blood beside it
+const LIVER_SIDE: Shape[] = [
+  shape('hem-liver-cell', box(-8, 8, 126, 134, 14)),
+  shape('plasma', 'M150 -2H214V152H150z'),
+  shape('vessel-wall', 'M150 -2V152M214 -2V152'),
+  ...([[166, 24], [198, 58], [170, 92], [196, 128]] as Point[]).flatMap(([x, y]) => redCell(x, y)),
+];
+const STORE: Point[] = [[22, 40], [36, 40], [50, 40], [22, 54], [36, 54], [50, 54], [22, 68], [36, 68], [50, 68], [22, 82], [36, 82], [50, 82]];
+
+// ---------------------------------------------------------------- The cell that makes insulin
+const BETA: Shape[] = [shape('hrt-muscle', ellipse(84, 80, 62, 56)), shape('cell-nucleus', disc(70, 98, 17)), shape('target', 'M132 50h10v10q0 5 5 5h6q5 0 5 -5v-10h10v14q0 12 -12 12h-12q-12 0 -12 -12z')];
+const INSIDE: Point[] = [[52, 58], [70, 48], [90, 50], [106, 66], [110, 86], [104, 104], [84, 70], [48, 78]];
+const OUTSIDE: Point[] = [[164, 92], [180, 80], [190, 104], [174, 116], [206, 88], [210, 114], [194, 126]];
+
+// ---------------------------------------------------------------- The stomach
+const STOMACH: Shape[] = [shape('organ', 'M98 -4V30Q66 38 62 78Q60 126 108 128Q140 130 158 112L246 112V92L166 88Q174 36 136 30Q122 28 118 34V-4Z')];
+
+// ---------------------------------------------------------------- The gland of the brain and the thyroid
+const THYROID = shape('inf-gland', 'M58 108Q50 76 32 80Q16 86 20 112Q26 138 44 132Q54 128 60 120Q66 128 76 132Q94 138 100 112Q104 86 88 80Q70 76 62 108Z');
+const LOOP: Shape[] = [shape('inf-pituitary', 'M44 6H76V16Q82 34 60 38Q38 34 44 16Z')];
+const hormone = (list: Point[]): Shape[] => list.map(([x, y]) => shape('hem-at', disc(x, y, 5)));
+
+// ---------------------------------------------------------------- Bone and the cells on it
+/** Bone up to y = 90, with pits of the given depth at x = 70 and x = 170. */
+const bone = (depth: number, top = 90): Shape =>
+  shape('inf-bone', `M-4 ${top}H40Q48 ${top} 52 ${top + depth}Q70 ${top + depth + 6} 88 ${top + depth}Q92 ${top} 100 ${top}H140Q148 ${top} 152 ${top + depth}Q170 ${top + depth + 6} 188 ${top + depth}Q192 ${top} 200 ${top}H246V156H-4Z`);
+/** The cell that digs: large, with three nuclei and a ruffled foot. */
+const digger = (x: number, y: number): Shape[] => [
+  shape('inf-white', `M${x - 22} ${y}Q${x - 22} ${y - 34} ${x} ${y - 34}Q${x + 22} ${y - 34} ${x + 22} ${y}l-6 6l-5 -6l-5 6l-6 -6l-6 6l-5 -6l-5 6z`),
+  shape('cell-nucleus', `${disc(x - 10, y - 16, 4.5)}${disc(x, y - 23, 4.5)}${disc(x + 10, y - 16, 4.5)}`),
+];
+/** The cell that builds: small and square. */
+const builder = (x: number, y: number): Shape[] => [shape('epithelium', box(x - 9, y - 18, 18, 18, 4)), shape('cell-nucleus', disc(x, y - 9, 4))];
+
+// ---------------------------------------------------------------- The womb, cut open
+const WOMB: Shape[] = [shape('hrt-muscle', 'M40 22Q120 -6 200 22Q204 62 156 92Q142 104 142 154H98Q98 104 84 92Q36 62 40 22Z')];
+const lining = (half: number): Shape[] => [
+  shape('inf-cream', 'M70 40Q120 24 170 40Q166 62 128 88Q120 94 112 88Q74 62 70 40Z'),
+  shape('hrt-hollow', `M${120 - half} ${r(50 - half / 6)}Q120 ${r(44 - half / 8)} ${120 + half} ${r(50 - half / 6)}Q${r(120 + half * 0.7)} ${r(56 + half / 8)} 120 ${r(62 + half / 3)}Q${r(120 - half * 0.7)} ${r(56 + half / 8)} ${120 - half} ${r(50 - half / 6)}Z`),
+];
+
+// ---------------------------------------------------------------- By the gut or through the skin
+const BYPASS: Shape[] = [
+  shape('hem-liver-cell', box(86, 14, 70, 46, 14)),
+  ...capillary(104, 140, [[20, 114], [70, 130], [130, 116], [186, 130], [226, 114]]),
+];
+
+const cycles = (x: number): number => 52 + 22 * Math.sin((x - 20) / 7);
+
+const PICTURES: Record<MetabolismSceneName, Picture> = {
+  'insulin-door': {
+    base: DOOR,
+    off: [leaf(144, 40), ...sugar([[120, 26], [142, 44], [164, 26], [186, 46], [208, 28], [150, 66], [176, 68], [212, 64], [120, 62]])],
+    on: [...pill(57, 56), leaf(132, 16), leaf(180, 16), ...sugar([[186, 36], [150, 40], [164, 66], [164, 94], [150, 126], [178, 130], [204, 118], [120, 122]]), arrow(164, 104, 164, 136)],
+  },
+  'meal-peak': {
+    base: [AXES, ...sugar([[60, 138], [72, 138], [84, 138]])],
+    off: [curve('crs-curve', (x) => 22 + bump(x, 66, 40, 60, 78))],
+    on: [curve('crs-dash', (x) => 22 + bump(x, 66, 40, 60, 78)), curve('crs-curve', (x) => 22 + bump(x, 66, 30, 34, 26)), ...pill(22, 131)],
+  },
+  'basal-shape': {
+    base: [AXES, ...pill(26, 131)],
+    off: [curve('crs-curve', (x) => bump(x, 30, 60, 62, 84))],
+    on: [curve('crs-curve', (x) => 40 * (1 - Math.exp(-Math.max(0, x - 30) / 10)))],
+  },
+  'basal-bolus': {
+    base: [AXES, ...sugar(MEALS)],
+    off: [curve('crs-curve', () => 26)],
+    on: [curve('crs-dash', () => 26), curve('crs-curve', (x) => 26 + threeMeals(x, 58))],
+  },
+  'rotate-sites': {
+    base: BELLY,
+    off: [shape('inf-cream', ellipse(158, 84, 24, 19)), ...marks([[150, 78], [156, 84], [162, 78], [158, 90], [166, 88], [150, 90], [160, 96]])],
+    on: marks([[70, 40], [90, 40], [150, 40], [170, 40], [66, 62], [86, 62], [154, 62], [174, 62], [66, 84], [86, 84], [154, 84], [174, 84], [70, 106], [90, 106], [150, 106], [170, 106]]),
+  },
+  'pen-cloudy': {
+    base: [],
+    off: [shape('hrt-hollow', box(94, 8, 52, 126, 10)), shape('inf-cream', 'M96 102H144V124Q144 132 136 132H104Q96 132 96 124Z')],
+    on: [shape('inf-cream', box(94, 8, 52, 126, 10)), shape('arrow', 'M70 40Q50 72 70 104M60 98L70 104L74 92M170 104Q190 72 170 40M180 46L170 40L166 52')],
+  },
+  'sugar-rescue': {
+    base: [],
+    off: [...gauge(150, 24), ...drops([[60, 34], [84, 28], [44, 58]]), shape('crs-person', disc(66, 78, 26)), shape('pain-fold', 'M54 74h8M70 74h8M56 92q10 -8 20 0')],
+    on: [...gauge(150, 62), ...([[34, 66], [62, 66], [48, 42]] as Point[]).map(([x, y]) => shape('substrate', box(x, y, 22, 22, 3))), arrow(96, 74, 138, 74)],
+  },
+  'glucagon-liver': {
+    base: LIVER_SIDE,
+    off: [...sugar(STORE), ...sugar([[182, 40]])],
+    on: [...sugar(STORE.slice(6)), ...pill(78, 24), ...sugar([[182, 18], [170, 50], [186, 74], [200, 96], [178, 114]]), arrow(70, 66, 140, 66)],
+  },
+  'beta-forced': {
+    base: BETA,
+    off: dots(INSIDE),
+    on: [...pill(137, 38), ...dots(INSIDE.slice(5)), ...dots(OUTSIDE), arrow(130, 98, 156, 104)],
+  },
+  'beta-helped': {
+    base: [...BETA, ...sugar([[182, 24], [200, 40], [214, 22], [222, 48]])],
+    off: [...dots(INSIDE), ...dots(OUTSIDE.slice(0, 2))],
+    on: [...pill(137, 38), ...dots(INSIDE.slice(5)), ...dots(OUTSIDE), arrow(130, 98, 156, 104)],
+  },
+  'liver-sugar': {
+    base: LIVER_SIDE,
+    off: [...sugar([[30, 50], [56, 60], [40, 86], [78, 76]]), arrow(92, 48, 142, 48), arrow(92, 98, 142, 98), ...sugar([[182, 18], [170, 44], [196, 76], [180, 108], [172, 128], [190, 40]])],
+    on: [...pill(40, 38), ...sugar([[56, 80]]), arrow(104, 76, 142, 76), ...sugar([[182, 44], [184, 112]])],
+  },
+  'stomach-slow': {
+    base: STOMACH,
+    off: [...sugar([[92, 92], [112, 100], [128, 88], [180, 102], [198, 102], [216, 102]]), arrow(176, 72, 226, 72)],
+    on: [...pill(176, 60), ...sugar([[84, 60], [100, 54], [118, 62], [90, 78], [108, 82], [126, 80], [92, 98], [112, 104], [130, 98], [190, 102]])],
+  },
+  'thyroid-loop': {
+    base: LOOP,
+    off: [THYROID, arrow(60, 46, 60, 72), ...dots([[40, 50], [48, 62], [76, 50], [84, 64], [34, 66], [92, 50]], 3.4), ...hormone([[134, 104]]), arrow(150, 104, 222, 104)],
+    on: [THYROID, ...dots([[48, 54]], 3.4), ...pill(120, 40), ...hormone([[128, 78], [146, 92], [130, 106], [150, 116], [134, 128]]), arrow(166, 104, 222, 104)],
+  },
+  'white-cells': {
+    base: capillary(20, 128, [[24, 40], [60, 108], [96, 52], [150, 112], [196, 44], [222, 96], [30, 84]]),
+    off: ([[64, 62], [122, 92], [176, 74]] as Point[]).flatMap(([x, y]) => [shape('inf-white', disc(x, y, 16)), shape('cell-nucleus', `${disc(x - 6, y - 3, 5)}${disc(x + 2, y + 4, 5)}${disc(x + 7, y - 4, 4.5)}`)]),
+    on: ([[70, 72], [120, 84], [170, 76], [144, 48]] as Point[]).map(([x, y]) => shape('pain-toxic', box(x - 11, y - 5, 22, 10, 5))),
+  },
+  'bone-remodel': {
+    base: [],
+    off: [bone(20), ...digger(70, 104), ...digger(170, 104), ...builder(120, 90)],
+    on: [bone(6), ...pill(58, 108), ...pill(158, 108), ...builder(70, 96), ...builder(120, 90), ...digger(170, 90)],
+  },
+  'bone-build': {
+    base: [],
+    off: [bone(18, 104), ...builder(120, 104)],
+    on: [bone(0, 78), shape('arrow', 'M20 112H220'), ...[40, 66, 92, 118, 144, 170, 196].flatMap((x) => builder(x, 78)), ...pill(107, 30)],
+  },
+  'pill-upright': {
+    base: [],
+    off: [shape('crs-axis', 'M8 136H232'), shape('crs-person', disc(30, 96, 18)), shape('hrt-hollow', 'M50 86H164Q176 70 200 76Q226 86 218 112Q206 130 178 122Q168 118 164 104H50Z'), ...pill(96, 88), shape('pain-flame', 'M94 84q2 -14 10 -20q0 8 6 12q4 -8 8 -10q6 10 4 18z')],
+    on: [shape('crs-person', disc(110, 18, 16)), shape('hrt-hollow', 'M101 36H119V82Q142 84 146 106Q146 132 116 134Q88 134 86 112Q86 96 101 86Z'), ...pill(103, 104), ...drops([[110, 50], [110, 68], [110, 88]]), shape('inf-tube', 'M168 36H204L198 86H174Z'), ...drops([[180, 66], [192, 66], [186, 78]])],
+  },
+  'bone-rebound': {
+    base: [AXES, curve('crs-dash', () => 40)],
+    off: [curve('crs-curve', (x) => 40 - 28 * (1 - Math.exp(-(x - 20) / 8))), ...[24, 78, 132, 186].flatMap((x) => pill(x, 131))],
+    on: [curve('crs-curve', (x) => 40 - 28 * (1 - Math.exp(-(x - 20) / 8)) + bump(x, 126, 36, 44, 88)), ...[24, 78].flatMap((x) => pill(x, 131)), shape('pain-stop', 'M136 132l14 14M150 132l-14 14')],
+  },
+  'estrogen-fall': {
+    base: [AXES],
+    off: [curve('crs-curve', cycles)],
+    on: [curve('crs-curve', (x) => (x < 90 ? cycles(x) : 10 + (cycles(x) - 10) * Math.exp(-(x - 90) / 26)))],
+  },
+  'womb-lining': {
+    base: WOMB,
+    off: lining(16),
+    on: [...lining(42), ...pill(107, 116)],
+  },
+  'skin-bypass': {
+    base: BYPASS,
+    off: [...pill(12, 30), arrow(46, 37, 78, 37), arrow(120, 66, 120, 96), ...dots([[98, 26], [112, 42], [134, 26], [146, 44], [100, 48], [90, 120], [106, 128], [150, 124], [170, 114]])],
+    on: [shape('pain-patch', box(8, 66, 52, 14, 5)), arrow(34, 84, 34, 102), ...pill(44, 116), ...dots([[112, 42], [150, 124]])],
+  },
+};
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}

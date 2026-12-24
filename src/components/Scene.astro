@@ -3,7 +3,7 @@
 // drug on its way to a tissue (two cases to compare).
 // They hold no text. The words that say what each state shows come from the lesson, beside
 // the picture, so the picture itself is hidden from screen readers.
-// Shapes carry the meaning: capsule = drug, round dot = ion or a message of the body, square = substrate, diamond = protein.
+// Shapes carry the meaning: capsule = drug, round dot = ion, message of the body or small chemical group, square = substrate, diamond = protein.
 import '../styles/scene-core.css';
 import '../styles/scene-autonomic.css';
 import '../styles/scene-variability.css';
@@ -29,6 +29,7 @@ import SceneHemostasis, { HEMOSTASIS_SCENES, type HemostasisSceneName } from './
 import ScenePain, { PAIN_SCENES, type PainSceneName } from './ScenePain.astro';
 import SceneHeart, { HEART_SCENES, type HeartSceneName } from './SceneHeart.astro';
 import SceneHeartCare, { HEART_CARE_SCENES, type HeartCareSceneName } from './SceneHeartCare.astro';
+import SceneMetabolism, { METABOLISM_SCENES, type MetabolismSceneName } from './SceneMetabolism.astro';
 import SceneInflammation, { INFLAMMATION_SCENES, type InflammationSceneName } from './SceneInflammation.astro';
 import { arrow, box, capillary, ellipse, metabolite, pill, redCell, shape, square, type Picture, type Shape } from '../lib/scene-shapes';
 
@@ -55,14 +56,14 @@ export const SCENES = [
   'secretion',
   'enterohepatic',
 ] as const;
-export type SceneName = (typeof SCENES)[number] | AutonomicSceneName | AbsorptionSceneName | VariabilitySceneName | CourseSceneName | VigilanceSceneName | PrescribingSceneName | DispensingSceneName | AdministrationSceneName | HemostasisSceneName | PainSceneName | InflammationSceneName | HeartSceneName | HeartCareSceneName;
+export type SceneName = (typeof SCENES)[number] | AutonomicSceneName | AbsorptionSceneName | VariabilitySceneName | CourseSceneName | VigilanceSceneName | PrescribingSceneName | DispensingSceneName | AdministrationSceneName | HemostasisSceneName | PainSceneName | InflammationSceneName | HeartSceneName | HeartCareSceneName | MetabolismSceneName;
 
 interface Props {
   name: SceneName;
 }
 
 const { name } = Astro.props;
-const known: readonly string[] = [...SCENES, ...AUTONOMIC_SCENES, ...ABSORPTION_SCENES, ...VARIABILITY_SCENES, ...COURSE_SCENES, ...VIGILANCE_SCENES, ...PRESCRIBING_SCENES, ...DISPENSING_SCENES, ...ADMINISTRATION_SCENES, ...HEMOSTASIS_SCENES, ...PAIN_SCENES, ...INFLAMMATION_SCENES, ...HEART_SCENES, ...HEART_CARE_SCENES];
+const known: readonly string[] = [...SCENES, ...AUTONOMIC_SCENES, ...ABSORPTION_SCENES, ...VARIABILITY_SCENES, ...COURSE_SCENES, ...VIGILANCE_SCENES, ...PRESCRIBING_SCENES, ...DISPENSING_SCENES, ...ADMINISTRATION_SCENES, ...HEMOSTASIS_SCENES, ...PAIN_SCENES, ...INFLAMMATION_SCENES, ...HEART_SCENES, ...HEART_CARE_SCENES, ...METABOLISM_SCENES];
 if (!known.includes(name)) throw new Error(`Scene: unknown picture "${name}".`);
 // Every shape is a path built here, so the markup below holds one element per shape.
 const dot = (x: number, y: number): Shape => shape('ion', ellipse(x, y, 5, 5));
@@ -206,7 +207,7 @@ const PICTURES: Record<string, Picture> = {
   // A prodrug whose metabolite blocks: the capsule leaves the body's message through, its metabolite does not.
   'fate-prodrug-block': {
     base: [CYTOPLASM, ...bilayer(62, [[166, 188]]), ...receptor(57)],
-    off: [...pill(28, 24), dot(177, 32), ...signal(57)],
+    off: [...pill(28, 24), dot(177, 32), dot(222, 22), ...signal(57)],
     on: [...metabolite(164, 27), dot(134, 18), dot(222, 22)],
   },
   // An antagonist: the body's own message acts, then the medicine takes its place and stays silent.
@@ -451,4 +452,5 @@ const picture = fate ? fatePicture(fate) : name === 'phase-one' || name === 'pha
   <SceneInflammation name={name} />
   <SceneHeart name={name} />
   <SceneHeartCare name={name} />
+  <SceneMetabolism name={name} />
 </svg>

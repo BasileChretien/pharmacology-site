@@ -1,0 +1,206 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-choix-ic
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 68 ans, diabète de type 2 et insuffisance cardiaque. HbA1c à 6,8 % sous metformine, DFG à 65. Qu'ajoute-t-on ?"
+    options:
+      - { text: "Rien, l'HbA1c est au but" }
+      - { text: "Un sulfamide hypoglycémiant" }
+      - { text: "Une gliflozine", correct: true }
+      - { text: "Une insuline basale" }
+    explanation: "La gliflozine est indiquée pour le cœur, quelle que soit l'HbA1c."
+    sources: [has-dt2-2024]
+
+  - id: q-hypo-seul
+    type: qrm
+    tracks: [all]
+    stem: "Lesquels peuvent donner une hypoglycémie même pris seuls ?"
+    options:
+      - { text: "Le gliclazide", correct: true }
+      - { text: "La metformine" }
+      - { text: "Le répaglinide", correct: true }
+      - { text: "La sitagliptine" }
+    explanation: "Le gliclazide et le répaglinide font sortir l'insuline même si le sucre est bas."
+    sources: [has-dt2-synthese-2024]
+
+  - id: q-metfo-dose
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif sous metformine 1 000 mg trois fois par jour. Son DFG est tombé à 52 et reste stable. De combien de mg par jour faut-il au moins baisser la dose ?"
+    answer: "1000"
+    explanation: "Il prend 3 000 mg. Entre 45 et 59, le maximum est de 2 000 mg par jour : on baisse de 1 000 mg."
+    sources: [rcp-metformine]
+
+  - id: q-nnt
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Dans un essai fictif de trois ans, 6 % des patients sous placebo et 4 % sous traitement sont morts. Combien de patients faut-il traiter trois ans pour éviter un décès ?"
+    answer: "50"
+    explanation: "6 − 4 = 2 points. 100 ÷ 2 = 50. La baisse relative, 33 %, paraît plus grande. L'essai réel de l'empagliflozine donne un résultat proche : 45."
+    sources: [ema-jardiance]
+
+  - id: q-scanner
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Scanner avec produit iodé lundi à 10 h, patiente fictive sous metformine. Quand peut-elle la reprendre ?"
+    options:
+      - { text: "Lundi soir, avec un grand verre d'eau" }
+      - { text: "Mercredi 10 h au plus tôt, si la créatinine est stable", correct: true }
+      - { text: "Mardi matin, sans contrôle" }
+      - { text: "Mercredi 10 h, sans contrôle si elle a bien bu" }
+    explanation: "48 heures au moins, et le rein contrôlé : le produit iodé peut l'abîmer après coup."
+    sources: [rcp-metformine]
+
+  - id: q-euglycemique
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Femme fictive sous empagliflozine, opérée hier, à jeun. Elle vomit et respire vite. Glycémie à 1,8 g/L. Quel examen vient d'abord ?"
+    options:
+      - { text: "L'HbA1c" }
+      - { text: "Une bandelette urinaire à la recherche de sucre" }
+      - { text: "Aucun, la glycémie est rassurante" }
+      - { text: "Les corps cétoniques dans le sang", correct: true }
+    explanation: "Une gliflozine peut donner une acidocétose avec une glycémie peu élevée. Le sucre dans l'urine est toujours présent sous ce médicament : il n'apprend rien."
+    sources: [ema-jardiance]
+
+  - id: q-jour-maladie
+    type: qrm
+    tracks: [all]
+    stem: "Homme fictif, diarrhée abondante depuis deux jours, il ne mange plus. Que suspend-on pour un temps ?"
+    options:
+      - { text: "La metformine", correct: true }
+      - { text: "L'empagliflozine", correct: true }
+      - { text: "Le gliclazide", correct: true }
+      - { text: "L'insuline lente d'un diabète de type 1" }
+    explanation: "Metformine : acidose lactique. Gliflozine : déshydratation et acidocétose. Gliclazide sans repas : hypoglycémie. En type 1, l'insuline ne s'arrête jamais complètement."
+    sources: [rcp-metformine, ema-jardiance, rcp-gliclazide, crises-hyperglycemiques-2024]
+
+  - id: q-agee
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 87 ans, fragile, deux chutes. HbA1c à 6,2 % sous metformine et gliclazide, DFG à 50. Que propose-t-on ?"
+    options:
+      - { text: "Arrêter le gliclazide et revoir la glycémie", correct: true }
+      - { text: "Garder ce bon résultat" }
+      - { text: "Ajouter une gliflozine pour descendre encore" }
+      - { text: "Arrêter la metformine et doubler le gliclazide" }
+    explanation: "Son but est 8 % ou moins. À 6,2 % sous sulfamide, les chutes font penser à des hypoglycémies."
+    sources: [has-dt2-2024, rcp-gliclazide]
+
+  - id: q-revue-ordonnance
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 76 ans, DFG tombé à 27. Il prend metformine, sitagliptine 100 mg, gliclazide et atorvastatine. Que faut-il changer à cause du rein ?"
+    options:
+      - { text: "Arrêter la metformine", correct: true }
+      - { text: "Baisser la sitagliptine à 25 mg", correct: true }
+      - { text: "Arrêter le gliclazide", correct: true }
+      - { text: "Arrêter l'atorvastatine" }
+    explanation: "Sous 30, la metformine et le gliclazide sont contre-indiqués, et la sitagliptine passe à 25 mg."
+    sources: [rcp-metformine, ema-januvia, rcp-gliclazide]
+
+  - id: q-dentiste-gliclazide
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Extraction faite à 11 h. Patient fictif qui a pris son gliclazide ce matin et ne pourra pas mâcher ce soir. Quel est le bon conseil ?"
+    options:
+      - { text: "Rester à jeun jusqu'à demain" }
+      - { text: "Prendre un second gliclazide ce soir" }
+      - { text: "Manger mou ce soir et garder du sucre à portée de main", correct: true }
+      - { text: "Prendre de l'ibuprofène et se coucher tôt" }
+    explanation: "Le comprimé du matin agit encore : sans repas, le sucre peut chuter. L'ibuprofène augmenterait encore son effet."
+    sources: [rcp-gliclazide]
+
+  - id: q-allaitement
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Femme fictive, diabète de type 2, qui allaite. Quel traitement est possible sans restriction ?"
+    options:
+      - { text: "L'insuline asparte", correct: true }
+      - { text: "Le gliclazide" }
+      - { text: "L'empagliflozine" }
+      - { text: "Le sémaglutide" }
+    explanation: "Le gliclazide est contre-indiqué, l'empagliflozine et le sémaglutide ne doivent pas être utilisés pendant l'allaitement."
+    sources: [ema-novorapid, rcp-gliclazide, ema-jardiance, ema-ozempic]
+
+  - id: q-muguet
+    type: qru
+    tracks: [odontologie, medecine, pharmacie, infirmier]
+    stem: "Patient fictif sous gliclazide, muguet. Quel produit est contre-indiqué ?"
+    options:
+      - { text: "Le paracétamol" }
+      - { text: "Un bain de bouche au bicarbonate" }
+      - { text: "Le miconazole en gel buccal", correct: true }
+      - { text: "L'amoxicilline" }
+    explanation: "Le miconazole augmente l'effet du gliclazide, même appliqué dans la bouche."
+    sources: [rcp-gliclazide]
+
+  - id: q-sema-oubli
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sémaglutide prévu lundi, oublié. On est jeudi. Que fait la patiente fictive ?"
+    options:
+      - { text: "Elle saute la dose et attend lundi" }
+      - { text: "Elle injecte deux doses lundi" }
+      - { text: "Elle recommence à 0,25 mg" }
+      - { text: "Elle injecte aujourd'hui, puis reprend le lundi", correct: true }
+    explanation: "Trois jours de retard : on est dans les 5 jours, elle peut injecter. Au-delà, elle saute la dose."
+    sources: [ema-ozempic]
+
+  - id: q-gliptine-aglp1
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Patiente fictive sous metformine et sitagliptine. On veut commencer le sémaglutide. Que devient la sitagliptine ?"
+    options:
+      - { text: "On la double" }
+      - { text: "On l'arrête", correct: true }
+      - { text: "On la garde, les effets s'ajoutent" }
+      - { text: "On la prend un jour sur deux" }
+    explanation: "Les deux jouent sur le même message hormonal. L'association n'est pas recommandée."
+    sources: [has-dt2-2024]
+
+  - id: q-b12
+    type: qroc
+    tracks: [all]
+    stem: "Dix ans de metformine, fourmillements des pieds et anémie. Complétez : on dose la vitamine…"
+    answer: "B12"
+    explanation: "La metformine peut faire baisser la vitamine B12. Les fourmillements ne sont pas toujours dus au diabète."
+    sources: [rcp-metformine]
+
+  - id: q-acarbose
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif sous gliclazide et acarbose, glycémie à 0,58 g/L, conscient. Que donner ?"
+    options:
+      - { text: "Du glucose", correct: true }
+      - { text: "Trois morceaux de sucre de table" }
+      - { text: "Une tranche de pain" }
+      - { text: "Un édulcorant" }
+    explanation: "L'acarbose ralentit la digestion du sucre de table et du pain. Le glucose passe directement."
+    sources: [rcp-acarbose]
+
+  - id: q-projet
+    type: qrm
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Femme fictive de 33 ans, type 2, sous metformine et sémaglutide, HbA1c à 8,1 %. Elle veut un enfant. Quelles réponses sont justes ?"
+    options:
+      - { text: "Arrêter le sémaglutide au moins 2 mois avant", correct: true }
+      - { text: "Garder une contraception tant que l'HbA1c n'est pas descendue", correct: true }
+      - { text: "Demander l'avis du diabétologue, l'insuline est le traitement de choix", correct: true }
+      - { text: "Remplacer le sémaglutide par l'empagliflozine" }
+    explanation: "On vise une HbA1c de 6,5 % ou moins avant la conception. L'empagliflozine est à éviter pendant la grossesse."
+    sources: [has-dt2-2024, ema-ozempic, ema-jardiance]
+
+  - id: q-effort-sulfamide
+    type: qru
+    tracks: [reeducation, medecine, infirmier]
+    stem: "Quel patient fictif risque le plus une hypoglycémie pendant une heure de marche rapide ?"
+    options:
+      - { text: "Sous metformine seule" }
+      - { text: "Sous metformine et sitagliptine" }
+      - { text: "Sous gliclazide, qui a sauté le déjeuner", correct: true }
+      - { text: "Sous empagliflozine seule" }
+    explanation: "Le sulfamide fait sortir l'insuline même sans repas, et l'effort consomme du sucre."
+    sources: [rcp-gliclazide, has-dt2-synthese-2024]
