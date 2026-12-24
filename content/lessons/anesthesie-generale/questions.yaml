@@ -1,0 +1,170 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: curare
+    type: qru
+    tracks: [all]
+    stem: "Une seringue de rocuronium est injectée par erreur à un patient éveillé. Que vit-il ?"
+    options:
+      - { text: "Il s'endort et ne sent rien" }
+      - { text: "Il dort, mais respire encore seul" }
+      - { text: "Il est paralysé et conscient, et ne respire plus", correct: true }
+      - { text: "Il a seulement les jambes faibles" }
+    explanation: "Le curare ne touche pas la conscience. Il faut respirer à sa place et l'endormir."
+    sources: [rcp-rocuronium]
+
+  - id: famille
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Le frère d'un patient a fait une hyperthermie maligne. Quels produits éviter ?"
+    options:
+      - { text: "Le sévoflurane", correct: true }
+      - { text: "Le suxaméthonium", correct: true }
+      - { text: "Le propofol" }
+      - { text: "Le rocuronium" }
+    explanation: "Seuls les halogénés et le suxaméthonium déclenchent la crise."
+    sources: [sfar-hm-2013]
+
+  - id: hm-signe-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous sévoflurane, quel signe précoce fait craindre une hyperthermie maligne ?"
+    options:
+      - { text: "Un cœur qui ralentit" }
+      - { text: "Un CO2 expiré qui monte malgré une bonne ventilation", correct: true }
+      - { text: "Une tension un peu basse" }
+      - { text: "Des muscles anormalement mous" }
+    explanation: "Le muscle produit beaucoup de CO2. La fièvre peut arriver plus tard."
+    sources: [sfar-hm-2018]
+
+  - id: dantrolene
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Hyperthermie maligne, patient de 80 kg. Première dose de dantrolène : 2,5 mg/kg. Un flacon contient 20 mg. Combien de flacons ?"
+    answer: "10"
+    explanation: "2,5 × 80 = 200 mg. 200 ÷ 20 = 10 flacons. Il faut des bras pour les diluer."
+    sources: [sfar-hm-2018]
+
+  - id: jeune
+    type: qru
+    tracks: [all]
+    stem: "Opération à 10 h, sans facteur de risque particulier. À 7 h, la patiente boit un verre d'eau. Que faire ?"
+    options:
+      - { text: "Décaler l'opération à 13 h : il faut 6 heures" }
+      - { text: "Décaler l'opération à 11 h : il faut 4 heures" }
+      - { text: "Reporter au lendemain : rien ne se boit depuis minuit" }
+      - { text: "Rien : 3 heures, c'est permis. On note l'heure", correct: true }
+    explanation: "L'eau est permise jusqu'à 2 heures avant."
+    sources: [sfar-jeune-2017]
+
+  - id: traitements
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient coronarien et hypertendu, sans insuffisance cardiaque, opéré demain. En règle générale, quels traitements continue-t-on ?"
+    options:
+      - { text: "Le bisoprolol", correct: true }
+      - { text: "L'aspirine seule", correct: true }
+      - { text: "Le périndopril, jusqu'au matin même" }
+      - { text: "La statine", correct: true }
+    explanation: "Pris pour la tension, l'IEC s'arrête au moins 12 heures avant. L'anesthésiste confirme pour chacun."
+    sources: [sfar-coronarien, rcp-perindopril]
+
+  - id: gliflozine-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient sous dapagliflozine, opéré la veille. Il vomit, respire vite. Glycémie : 9 mmol/L. À quoi penser d'abord ?"
+    options:
+      - { text: "À un simple effet du propofol" }
+      - { text: "À une acidocétose avec glycémie presque normale", correct: true }
+      - { text: "À un reste de curare" }
+      - { text: "À une hyperthermie maligne tardive" }
+    explanation: "Sous gliflozine, l'acidocétose peut exister sans forte glycémie. On dose les corps cétoniques."
+    sources: [sfar-diabete-2025]
+
+  - id: sugammadex-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quel curare le sugammadex peut-il neutraliser ?"
+    options:
+      - { text: "L'atracurium" }
+      - { text: "Le suxaméthonium" }
+      - { text: "Le rocuronium", correct: true }
+      - { text: "Tous les curares" }
+    explanation: "Il enferme le rocuronium et le vécuronium. Pour l'atracurium : néostigmine et atropine."
+    sources: [ema-bridion]
+
+  - id: contraception
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Une patiente sous contraception orale a reçu du sugammadex ce matin. Quel conseil ?"
+    options:
+      - { text: "Faire comme pour un comprimé oublié", correct: true }
+      - { text: "Arrêter définitivement sa contraception" }
+      - { text: "Prendre une contraception d'urgence dans tous les cas" }
+      - { text: "Rien : il n'y a pas d'interaction" }
+    explanation: "Le sugammadex capte une partie des hormones : une injection équivaut à une prise oubliée."
+    sources: [ema-bridion]
+
+  - id: suxa
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Pourquoi éviter le suxaméthonium chez un grand brûlé en convalescence ?"
+    options:
+      - { text: "Il est détruit trop vite pour agir" }
+      - { text: "Il fait chuter le calcium du sang" }
+      - { text: "Il bloque la respiration plus longtemps que le rocuronium" }
+      - { text: "Il peut faire monter le potassium de façon dangereuse", correct: true }
+    explanation: "Le potassium sort du muscle. Le cœur peut s'arrêter."
+    sources: [rcp-suxamethonium]
+
+  - id: reversion
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quel médicament associe-t-on à la néostigmine pour éviter que le cœur ralentisse ?"
+    answer: "atropine"
+    explanation: "Elle bloque les effets de l'acétylcholine sur le cœur."
+    sources: [sfar-curares-2018, rcp-neostigmine]
+
+  - id: dentiste
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Une patiente prédisposée à l'hyperthermie maligne a besoin d'une extraction simple. Que penser de l'anesthésie locale ?"
+    options:
+      - { text: "Elle est contre-indiquée" }
+      - { text: "Elle demande du dantrolène avant l'injection" }
+      - { text: "Elle est possible", correct: true }
+      - { text: "Elle n'est possible que sans adrénaline" }
+    explanation: "Les anesthésiques locaux ne déclenchent pas la crise."
+    sources: [sfar-hm-2013]
+
+  - id: sortie
+    type: qrm
+    tracks: [all]
+    stem: "Opérée ce matin sous propofol, une patiente rentre ce soir. Quels conseils ?"
+    options:
+      - { text: "Ne pas conduire aujourd'hui", correct: true }
+      - { text: "Être accompagnée", correct: true }
+      - { text: "Prendre un somnifère pour récupérer" }
+      - { text: "Boire un verre d'alcool pour se détendre" }
+    explanation: "L'effet peut durer 12 heures. Alcool et somnifère s'y ajoutent."
+    sources: [rcp-propofol]
+
+  - id: propofol-dose
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme de 40 ans, 60 kg. Induction : propofol à 2 mg/kg, solution à 10 mg/mL. Quel volume, en mL ?"
+    answer: "12"
+    explanation: "2 × 60 = 120 mg. 120 ÷ 10 = 12 mL."
+    sources: [rcp-propofol]
+
+  - id: decurariser
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Fin d'opération sous atracurium. Au train-de-quatre, une seule réponse. Que faire pour lever le bloc ?"
+    options:
+      - { text: "Injecter le sugammadex à 16 mg/kg" }
+      - { text: "Injecter la néostigmine tout de suite" }
+      - { text: "Retirer la sonde : le bloc est modéré" }
+      - { text: "Continuer la ventilation et attendre les quatre réponses", correct: true }
+    explanation: "Le sugammadex ne capte pas l'atracurium. La néostigmine n'agit bien qu'une fois les quatre réponses revenues."
+    sources: [sfar-curares-2018, ema-bridion]

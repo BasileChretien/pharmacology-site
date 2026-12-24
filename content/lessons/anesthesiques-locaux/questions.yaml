@@ -1,0 +1,191 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+
+  - id: doigt
+    type: qru
+    tracks: [all]
+    stem: "Plaie du doigt à recoudre. Quel produit convient pour une infiltration ?"
+    options:
+      - { text: "Lidocaïne avec adrénaline, dose habituelle" }
+      - { text: "Lidocaïne avec adrénaline diluée de moitié" }
+      - { text: "Lidocaïne sans adrénaline", correct: true }
+      - { text: "Bupivacaïne avec adrénaline" }
+    explanation: "L'infiltration adrénalinée d'une extrémité est contre-indiquée, quelle que soit la dose : le bout du doigt risque de manquer de sang."
+    sources: [rcp-lidocaine-adrenaline]
+
+  - id: volume
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Lidocaïne à 20 mg/mL, sans adrénaline, en infiltration chez l'adulte. La dose maximale est de 200 mg. Quel volume maximal, en mL ?"
+    answer: "10"
+    explanation: "200 ÷ 20 = 10 mL. À 10 mg/mL, ce serait 20 mL : lisez toujours la concentration."
+    sources: [rcp-lidocaine-10]
+
+  - id: signes-q
+    type: qrm
+    tracks: [all]
+    stem: "Pendant un bloc nerveux, quels signes font penser à une intoxication par l'anesthésique ?"
+    options:
+      - { text: "Un goût de métal", correct: true }
+      - { text: "Des oreilles qui sifflent", correct: true }
+      - { text: "Une zone injectée qui ne sent plus la douleur" }
+      - { text: "Une parole pâteuse", correct: true }
+    explanation: "L'absence de douleur dans la zone est l'effet voulu. Les trois autres imposent d'arrêter d'injecter."
+    sources: [sfar-al-2016]
+
+  - id: conduite
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Convulsions deux minutes après un bloc à la bupivacaïne. Que fait-on ?"
+    options:
+      - { text: "On donne de l'oxygène", correct: true }
+      - { text: "On donne de l'amiodarone par précaution" }
+      - { text: "On donne une benzodiazépine si la crise dure", correct: true }
+      - { text: "On injecte l'émulsion lipidique à 20 %", correct: true }
+    explanation: "L'amiodarone aggrave l'effet de l'anesthésique sur le cœur. L'émulsion s'ajoute à la réanimation."
+    sources: [sfar-al-2016]
+
+  - id: pourcent-q
+    type: qru
+    tracks: [all]
+    stem: "Que contient 1 mL de lidocaïne à 2 % ?"
+    options:
+      - { text: "2 mg" }
+      - { text: "20 mg", correct: true }
+      - { text: "200 mg" }
+      - { text: "0,2 mg" }
+    explanation: "2 % : 2 g pour 100 mL, donc 20 mg par mL."
+    sources: [rcp-lidocaine-10]
+
+  - id: emla
+    type: qru
+    tracks: [all]
+    stem: "Enfant de 4 ans : la crème lidocaïne-prilocaïne est posée depuis 15 minutes. Il va être piqué. Que faire si le soin peut attendre ?"
+    options:
+      - { text: "Retirer la crème : l'effet est installé" }
+      - { text: "Ajouter une deuxième couche" }
+      - { text: "Retirer le pansement pour laisser sécher" }
+      - { text: "Attendre : il faut au moins une heure sous pansement fermé", correct: true }
+    explanation: "L'anesthésique traverse la peau lentement. Une deuxième couche augmente la dose sans gagner de temps."
+    sources: [rcp-emla]
+
+  - id: spray-q
+    type: qru
+    tracks: [reeducation, infirmier, medecine, pharmacie]
+    stem: "Un patient a reçu un spray de lidocaïne dans la gorge il y a 30 minutes. Il demande un verre d'eau. Que répondre ?"
+    options:
+      - { text: "Non : ni boire ni manger pendant 2 heures", correct: true }
+      - { text: "Oui, à petites gorgées" }
+      - { text: "Oui, mais avec un épaississant" }
+      - { text: "Oui, si l'eau est froide" }
+    explanation: "La gorge endormie protège mal les poumons."
+    sources: [rcp-lidocaine-nebuliseur]
+
+  - id: bloc-lever
+    type: qru
+    tracks: [reeducation, infirmier]
+    stem: "Patient opéré du genou ce matin sous bloc à la bupivacaïne. Il se sent bien et veut se lever seul. Quelle est la bonne attitude ?"
+    options:
+      - { text: "L'aider à marcher sans délai, puisqu'il n'a pas mal" }
+      - { text: "Tester d'abord la force et la sensibilité de la jambe", correct: true }
+      - { text: "Appliquer du chaud pour réveiller la jambe" }
+      - { text: "Attendre 1 heure, puis le laisser faire" }
+    explanation: "Le bloc peut durer jusqu'à 24 heures. Une jambe sans force ni sensation expose à la chute."
+    sources: [rcp-bupivacaine]
+
+  - id: amide-foie
+    type: qru
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Quel anesthésique local est inactivé surtout par les estérases du sang et des tissus ?"
+    options:
+      - { text: "La lidocaïne" }
+      - { text: "La bupivacaïne" }
+      - { text: "L'articaïne", correct: true }
+      - { text: "La mépivacaïne" }
+    explanation: "C'est un amide, mais 90 % sont inactivés par des estérases. Les trois autres dépendent surtout du foie."
+    sources: [rcp-articaine]
+
+  - id: adre
+    type: qrm
+    tracks: [all]
+    stem: "Que fait l'adrénaline ajoutée à un anesthésique local ?"
+    options:
+      - { text: "Elle prolonge l'effet", correct: true }
+      - { text: "Elle diminue le saignement", correct: true }
+      - { text: "Elle permet d'injecter sans aspirer" }
+      - { text: "Elle ralentit le passage dans le sang", correct: true }
+    explanation: "Le risque baisse sans disparaître : une injection dans un vaisseau reste dangereuse."
+    sources: [rcp-articaine, rcp-lidocaine-adrenaline]
+
+  - id: lipide-q
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Complétez : l'intoxication grave par anesthésique local se traite, en plus de la réanimation, par une émulsion… à 20 %."
+    answer: "lipidique"
+    explanation: "On l'injecte dans la veine. Son action la plus probable : capter l'anesthésique du sang."
+    sources: [sfar-al-2016]
+
+  - id: paracervical
+    type: qru
+    tracks: [maieutique, medecine]
+    stem: "Quel usage de la bupivacaïne est contre-indiqué pendant le travail ?"
+    options:
+      - { text: "La péridurale lombaire" }
+      - { text: "Le bloc paracervical", correct: true }
+      - { text: "La rachianesthésie pour césarienne" }
+      - { text: "L'infiltration de la peau" }
+    explanation: "C'est l'injection de chaque côté du col. La péridurale et la rachianesthésie restent possibles, à dose adaptée."
+    sources: [rcp-bupivacaine]
+
+  - id: nourrisson
+    type: qru
+    tracks: [infirmier, maieutique, medecine, pharmacie]
+    stem: "Nourrisson de 1 mois, né à terme. Deux prises de sang prévues le même jour. Combien d'applications de crème lidocaïne-prilocaïne au plus ?"
+    options:
+      - { text: "Une seule en 24 heures", correct: true }
+      - { text: "Deux, séparées de 4 heures" }
+      - { text: "Deux, séparées de 12 heures" }
+      - { text: "Trois" }
+    explanation: "Avant 3 mois : une application par 24 heures. À partir de 3 mois : deux au plus, séparées de 12 heures."
+    sources: [rcp-emla]
+
+  - id: enfant-dose
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Enfant de 20 kg. Dose maximale de lidocaïne selon la SFAR : 6 mg/kg. Solution à 10 mg/mL. Quel volume maximal, en mL ?"
+    answer: "12"
+    explanation: "20 × 6 = 120 mg, puis 120 ÷ 10 = 12 mL. On vise la plus petite dose efficace."
+    sources: [sfar-al-pediatrie-2019]
+
+  - id: cumul
+    type: calcul
+    tracks: [all]
+    stem: "Adulte : un spray a déjà apporté 80 mg de lidocaïne. Maximum pour une infiltration sans adrénaline : 200 mg. Combien de mg de lidocaïne peut-on encore injecter au plus ?"
+    answer: "120"
+    explanation: "200 - 80 = 120 mg : les doses d'un même anesthésique s'additionnent, quelle que soit la voie."
+    sources: [rcp-lidocaine-10, rcp-articaine]
+
+  - id: familles
+    type: qru
+    tracks: [medecine, pharmacie, odontologie, infirmier]
+    stem: "Une patiente a fait une vraie allergie à la tétracaïne. Quel anesthésique appartient à la même famille chimique et lui est contre-indiqué ?"
+    options:
+      - { text: "La lidocaïne" }
+      - { text: "La mépivacaïne" }
+      - { text: "La ropivacaïne" }
+      - { text: "La chloroprocaïne", correct: true }
+    explanation: "Tétracaïne et chloroprocaïne sont des esters. Les trois autres sont des amides."
+    sources: [rcp-chloroprocaine]
+
+  - id: rachi-jambes
+    type: qru
+    tracks: [infirmier, medecine, pharmacie, maieutique, reeducation]
+    stem: "Rachianesthésie ce matin. Ce soir, les jambes restent sans force et la patiente n'arrive pas à uriner. Que faire ?"
+    options:
+      - { text: "Attendre demain : la bupivacaïne dure 24 heures" }
+      - { text: "Appeler l'anesthésiste tout de suite", correct: true }
+      - { text: "La lever pour réveiller les jambes" }
+      - { text: "Poser une sonde urinaire et revoir les jambes au matin" }
+    explanation: "Des nerfs peuvent être comprimés, par un hématome par exemple. Le retard peut laisser des séquelles."
+    sources: [rcp-bupivacaine-rachi]

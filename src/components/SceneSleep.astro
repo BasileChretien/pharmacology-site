@@ -1,0 +1,218 @@
+---
+// Pictograms of the lessons on anaesthesia, sedation, drugs and the mouth, and foot care, drawn
+// inside the <svg> of Scene.astro. They hold no text. A capsule is the medicine; small discs are
+// its molecules or a messenger, as the caption of the scene says. Every shape is a path built here.
+export const SLEEP_SCENES = [
+  'nerve-fade',
+  'numb-depot',
+  'finger-end',
+  'lipid-catch',
+  'needle-check',
+  'tooth-numb',
+  'cartridge-row',
+  'three-levers',
+  'muscle-plug',
+  'curare-cage',
+  'muscle-fire',
+  'stomach-fast',
+  'mask-drop',
+  'small-steps',
+  'mouth-dry',
+  'gum-grow',
+  'jaw-bare',
+  'tongue-white',
+  'mouth-sore',
+  'corn-soften',
+  'wart-guard',
+  'foot-silent',
+] as const;
+export type SleepSceneName = (typeof SLEEP_SCENES)[number];
+
+import { arrow, box, capillary, ellipse, pill, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+type Point = [number, number];
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const cross = (x: number, y: number, k = 8): Shape => shape('pain-stop', `M${x - k} ${y - k}L${x + k} ${y + k}M${x + k} ${y - k}L${x - k} ${y + k}`);
+const dots = (list: Point[], c = 'drug', radius = 5): Shape[] => list.map(([x, y]) => shape(c, disc(x, y, radius)));
+const spark = (x: number, y: number): Shape => shape('pain-star', `M${x} ${y - 13}l4 9l9 4l-9 4l-4 9l-4 -9l-9 -4l9 -4z`);
+
+/** A syringe lying on its side, its needle to the left ending at (x, y); its liquid class is given. */
+const syringe = (x: number, y: number, liquid: string): Shape[] => [
+  shape('crs-axis', `M${x} ${y}H${x + 40}`),
+  shape('lumen', box(x + 40, y - 11, 70, 22, 3)),
+  shape(liquid, box(x + 41, y - 9, 40, 18, 1)),
+  shape('organ', box(x + 81, y - 9, 5, 18, 1)),
+  shape('organ', box(x + 86, y - 3, 34, 6)),
+];
+
+/** A tooth with its two roots, its crown up; (x, y) is the middle of the neck. */
+const tooth = (x: number, y: number, c = 'rx-tooth'): Shape =>
+  shape(c, `M${x - 20} ${y - 6}Q${x - 24} ${y - 34} ${x - 10} ${y - 32}Q${x} ${y - 26} ${x + 10} ${y - 32}Q${x + 24} ${y - 34} ${x + 20} ${y - 6}Q${x + 20} ${y + 30} ${x + 10} ${y + 44}Q${x + 4} ${y + 20} ${x} ${y + 14}Q${x - 4} ${y + 20} ${x - 10} ${y + 44}Q${x - 20} ${y + 30} ${x - 20} ${y - 6}Z`);
+
+/** A dental cartridge standing up. */
+const cartridge = (x: number, y: number): Shape[] => [
+  shape('lumen', box(x, y, 18, 46, 4)),
+  shape('birth-liquid', box(x + 2, y + 10, 14, 34, 2)),
+  shape('organ', box(x + 2, y + 4, 14, 7, 1)),
+  shape('organ', box(x + 5, y - 5, 8, 6, 1)),
+];
+
+/** The end of a nerve above, the muscle below, with its docking places. */
+const PLATE: Shape[] = [
+  shape('ans-axon', 'M96 -4V18Q60 22 58 44Q58 58 76 58H164Q182 58 182 44Q180 22 144 18V-4Z'),
+  shape('hrt-muscle', box(-6, 104, 252, 52, 4)),
+  ...[66, 120, 174].map((x) => shape('target', `M${x - 13} 104v-14h7q0 9 6 9t6 -9h7v14z`)),
+  shape('pain-fold', 'M-4 124H242M-4 140H242'),
+];
+
+/** A foot seen from the side, toes to the right. */
+const FOOT: Shape = shape('pain-skin', 'M40 -4V70Q30 104 36 126Q40 138 60 138H196Q222 138 224 122Q222 104 190 98Q130 84 104 52V-4Z');
+/** Skin seen in section, with its deep layer. */
+const SKIN: Shape[] = [shape('birth-tissue', box(-6, 84, 252, 72)), shape('pain-skin', box(-6, 66, 252, 24))];
+
+/** An open mouth seen from the front. */
+const MOUTH: Shape[] = [
+  shape('birth-tissue', ellipse(120, 76, 108, 70)),
+  shape('rx-heart', ellipse(120, 76, 88, 54)),
+  ...[-3, -2, -1, 0, 1, 2].map((k) => shape('rx-tooth', box(122 + k * 22, 26 + Math.abs(k + 0.5) * 3, 19, 20, 5))),
+];
+const tongue = (c: string): Shape => shape(c, 'M62 120Q58 74 120 72Q182 74 178 120Q150 134 120 134Q90 134 62 120Z');
+
+const head = (awake: boolean): Shape[] => [
+  shape('pain-skin', disc(112, 70, 50)),
+  ...(awake ? [shape('birth-egg', ellipse(94, 62, 9, 6)), shape('birth-egg', ellipse(130, 62, 9, 6)), shape('cell-nucleus', disc(94, 62, 3.5)), shape('cell-nucleus', disc(130, 62, 3.5))] : [shape('crs-curve', 'M86 62q7 7 14 0M124 62q7 7 14 0')]),
+];
+
+const gumLine = (rise: number): Shape =>
+  shape('birth-tissue', `M-4 156V${78 - rise}${[36, 92, 148, 204].map((x) => `L${x - 22} ${84 - rise}Q${x} ${96 - rise * 0.6} ${x + 22} ${84 - rise}Q${x + 28} ${66 - rise * 1.3} ${x + 34} ${84 - rise}`).join('')}V156Z`);
+
+const PICTURES: Record<SleepSceneName, Picture> = {
+  'nerve-fade': {
+    base: [shape('ans-axon', box(-6, 58, 252, 34, 6)), spark(24, 34)],
+    off: [arrow(16, 75, 70, 75), arrow(90, 75, 144, 75), arrow(164, 75, 226, 75)],
+    on: [arrow(16, 75, 70, 75), ...pill(107, 24), ...dots([[98, 50], [120, 48], [142, 50], [98, 100], [120, 102], [142, 100]]), shape('pain-stop', 'M100 60V90M120 60V90M140 60V90')],
+  },
+  'numb-depot': {
+    base: [shape('pain-skin', box(-6, -6, 252, 34)), shape('stroma', box(-6, 28, 252, 128)), shape('birth-liquid', ellipse(120, 62, 52, 22))],
+    off: [...capillary(98, 140, [[30, 112], [84, 126], [200, 114]]), ...dots([[92, 58], [140, 66], [60, 118], [116, 112], [150, 128], [180, 110], [218, 128]]), arrow(120, 82, 120, 104), arrow(188, 126, 226, 126)],
+    on: [...capillary(112, 124, []), ...dots([[84, 56], [102, 68], [120, 54], [138, 68], [156, 58], [120, 74]]), arrow(60, 96, 60, 110), arrow(60, 142, 60, 127), arrow(180, 96, 180, 110), arrow(180, 142, 180, 127)],
+  },
+  'finger-end': {
+    base: [shape('pain-skin', 'M-6 42H176Q222 42 222 76Q222 110 176 110H-6Z')],
+    off: [shape('birth-blood', 'M-6 58H168Q196 60 200 76Q196 92 168 94H-6V84H164Q182 84 186 76Q182 68 164 68H-6Z')],
+    on: [shape('birth-egg', 'M112 44H176Q220 44 220 76Q220 108 176 108H112Z'), shape('birth-blood', 'M-6 58H70L96 63L70 68H-6ZM-6 84H70L96 89L70 94H-6Z'), ...dots([[60, 76], [84, 76], [106, 76]]), arrow(96, 22, 96, 50), arrow(96, 132, 96, 102)],
+  },
+  'lipid-catch': {
+    base: [...capillary(8, 112, []), shape('ans-heart', 'M120 152Q82 134 84 126Q92 114 120 128Q148 114 156 126Q158 134 120 152Z')],
+    off: [...dots([[24, 34], [58, 74], [92, 34], [120, 92], [146, 50], [182, 86], [214, 40]]), arrow(120, 98, 120, 124)],
+    on: [...([[56, 60], [128, 48], [196, 70]] as Point[]).flatMap(([x, y]) => [shape('birth-egg', disc(x, y, 27)), ...dots([[x - 10, y - 8], [x + 9, y - 4], [x - 2, y + 11]])])],
+  },
+  'needle-check': {
+    base: [shape('stroma', box(-6, 28, 252, 128)), ...capillary(96, 138, [[40, 108], [150, 124], [210, 108]])],
+    off: [shape('crs-axis', 'M84 114L122 62'), shape('lumen', 'M114 56L130 68L174 10L158 -2Z'), shape('birth-blood', 'M116 57L129 67L150 39L137 29Z'), shape('birth-blood', disc(84, 116, 5))],
+    on: [shape('crs-axis', 'M84 78L122 26'), shape('lumen', 'M114 20L130 32L174 -26L158 -38Z'), shape('birth-liquid', 'M116 21L129 31L150 3L137 -7Z'), ...dots([[62, 80], [78, 88], [98, 86]])],
+  },
+  'tooth-numb': {
+    base: [shape('birth-tissue', box(-6, 66, 252, 90)), tooth(84, 66), shape('crs-curve', 'M84 112Q88 138 130 138H244')],
+    off: [spark(84, 22), arrow(140, 132, 214, 132)],
+    on: [...syringe(118, 100, 'birth-liquid'), ...dots([[98, 116], [112, 126], [98, 134], [128, 128]]), cross(170, 138, 7)],
+  },
+  'cartridge-row': {
+    base: [shape('crs-dash', 'M196 8V144')],
+    off: cartridge(18, 52),
+    on: [0, 1, 2, 3, 4, 5, 6].flatMap((k) => cartridge(12 + k * 26, 52)),
+  },
+  'three-levers': {
+    base: [],
+    off: [...head(true), shape('inf-gland', 'M52 154Q56 122 112 122Q168 122 172 154Z')],
+    on: [...head(false), shape('inf-gland', 'M52 154Q56 122 112 122Q168 122 172 154Z'), ...pill(196, 24), ...pill(196, 66), ...pill(196, 108), arrow(192, 31, 156, 48), arrow(192, 73, 166, 76), arrow(192, 115, 166, 124)],
+  },
+  'muscle-plug': {
+    base: PLATE,
+    off: [...dots([[66, 84], [120, 84], [174, 84], [92, 72], [148, 74]], 'ion', 5), arrow(214, 86, 214, 120)],
+    on: [...[66, 120, 174].flatMap((x) => pill(x - 13, 78)), ...dots([[40, 76], [94, 68], [146, 68], [204, 76]], 'ion', 5), cross(214, 104, 8)],
+  },
+  'curare-cage': {
+    base: PLATE,
+    off: [66, 120, 174].flatMap((x) => pill(x - 13, 78)),
+    on: [...([[12, 74], [204, 74]] as Point[]).flatMap(([x, y]) => [shape('birth-antibody', `M${x - 6} ${y - 8}H${x + 32}M${x - 6} ${y + 22}H${x + 32}M${x - 6} ${y - 8}V${y + 22}M${x + 32} ${y - 8}V${y + 22}`), ...pill(x, y)]), ...dots([[66, 84], [120, 84], [174, 84]], 'ion', 5)],
+  },
+  'muscle-fire': {
+    base: [shape('hrt-muscle', 'M-6 74Q120 -10 246 74Q120 158 -6 74Z')],
+    off: [...dots([[70, 62], [94, 84], [118, 56], [120, 96], [142, 74], [168, 88], [170, 60], [96, 58]], 'ion', 5), ...([[40, 24], [120, 0], [200, 24]] as Point[]).map(([x, y]) => shape('pain-flame', `M${x} ${y}q14 14 8 26q-8 8 -16 0q-6 -12 8 -26z`))],
+    on: [...pill(107, 67), ...dots([[76, 74], [166, 74]], 'ion', 5), shape('crs-curve', 'M60 74Q120 34 180 74Q120 114 60 74Z')],
+  },
+  'stomach-fast': {
+    base: [shape('stomach', 'M150 -4V34H168V-4Z'), shape('stomach', 'M150 30Q152 50 182 46Q216 46 210 86Q200 138 128 136Q74 134 48 116Q60 100 92 104Q138 102 142 70Q142 46 150 30Z')],
+    off: [shape('gut-stool', 'M196 72Q202 78 200 92Q188 126 128 126Q92 126 68 116Q100 110 128 106Q152 98 158 74Z'), arrow(180, 60, 160, 6)],
+    on: [shape('crs-curve', 'M174 66q12 24 -10 40t-44 14')],
+  },
+  'mask-drop': {
+    base: [],
+    off: [...head(true), shape('birth-liquid', 'M88 78H136Q140 112 112 112Q84 112 88 78Z'), shape('crs-curve', 'M112 112Q112 142 160 142H244')],
+    on: [...head(false), shape('crs-curve', 'M104 94h16'), shape('birth-liquid', 'M180 104H228Q232 138 204 138Q176 138 180 104Z'), shape('crs-curve', 'M204 138Q204 148 244 148'), arrow(144, 98, 172, 116)],
+  },
+  'small-steps': {
+    base: [shape('crs-axis', 'M20 8V138H232'), shape('crs-dash', 'M20 62H232')],
+    off: [shape('crs-curve', 'M20 138H52V18H224'), ...pill(24, 104)],
+    on: [shape('crs-curve', 'M20 138H48V116H88V96H128V78H168V66H224'), ...([[50, 122], [90, 102], [130, 84]] as Point[]).flatMap(([x, y]) => pill(x, y))],
+  },
+  'mouth-dry': {
+    base: MOUTH,
+    off: [tongue('hrt-muscle'), shape('birth-liquid', 'M44 104Q56 126 120 130Q184 126 196 104Q184 140 120 140Q56 140 44 104Z'), ...([[92, 92], [146, 92], [120, 108]] as Point[]).map(([x, y]) => shape('pain-drop', `M${x} ${y - 7}q6 8 0 12q-6 -4 0 -12z`))],
+    on: [tongue('birth-tissue'), shape('pain-crack', 'M120 78l-6 12l8 10l-6 12l6 14M92 88l6 10l-6 10M148 88l-6 10l6 10')],
+  },
+  'gum-grow': {
+    base: [tooth(36, 74), tooth(92, 74), tooth(148, 74), tooth(204, 74)],
+    off: [gumLine(0)],
+    on: [gumLine(26)],
+  },
+  'jaw-bare': {
+    base: [shape('birth-tissue', box(-6, 56, 252, 100)), shape('inf-bone', box(-6, 84, 252, 50)), tooth(36, 62), tooth(204, 62)],
+    off: [shape('birth-tissue', 'M84 50Q120 44 156 50V84H84Z')],
+    on: [shape('rx-heart', 'M88 52H152L142 116Q120 124 98 116Z'), shape('inf-bone', 'M102 78H138L134 112Q120 118 106 112Z'), shape('pain-crack', 'M112 84l6 10l-6 12M128 84l-4 12l6 8')],
+  },
+  'tongue-white': {
+    base: [...MOUTH, tongue('hrt-muscle')],
+    off: [],
+    on: ([[92, 98, 14, 8], [128, 90, 18, 9], [154, 108, 13, 8], [112, 118, 17, 7]] as [number, number, number, number][]).map(([x, y, a, b]) => shape('birth-egg', ellipse(x, y, a, b))),
+  },
+  'mouth-sore': {
+    base: [...MOUTH, tongue('hrt-muscle')],
+    off: [],
+    on: ([[82, 102, 13, 9], [158, 100, 14, 9], [120, 122, 15, 7], [44, 84, 8, 12]] as [number, number, number, number][]).flatMap(([x, y, a, b]) => [shape('birth-blood', ellipse(x, y, a, b)), shape('birth-egg', ellipse(x, y, a - 5, b - 4))]),
+  },
+  'corn-soften': {
+    base: SKIN,
+    off: [shape('birth-egg', 'M62 68Q76 34 120 34Q164 34 178 68Q150 74 134 88L120 112L106 88Q90 74 62 68Z'), arrow(120, -2, 120, 26)],
+    on: [shape('birth-egg', 'M92 68Q104 60 120 60Q136 60 148 68Q134 72 120 80Q106 72 92 68Z'), ...pill(107, 26), shape('crs-dash', 'M64 58l-10 -14M84 46l-6 -16M156 46l6 -16M176 58l10 -14')],
+  },
+  'wart-guard': {
+    base: [...SKIN, shape('birth-egg', 'M88 68q4 -20 14 -14q4 -14 18 -8q14 -8 18 8q12 -4 14 14q-10 26 -32 28q-24 -2 -32 -28z')],
+    off: [shape('birth-liquid', 'M30 66Q34 50 88 52Q120 26 152 52Q206 50 210 66Z'), shape('pain-flame', 'M52 14q14 14 8 26q-8 8 -16 0q-6 -12 8 -26z'), shape('pain-flame', 'M190 14q14 14 8 26q-8 8 -16 0q-6 -12 8 -26z')],
+    on: [shape('birth-liquid', 'M90 58Q94 34 120 34Q146 34 150 58Q136 40 120 40Q104 40 90 58Z'), shape('birth-antibody', 'M8 62H82M158 62H232')],
+  },
+  'foot-silent': {
+    base: [FOOT, shape('birth-blood', ellipse(170, 134, 17, 8)), shape('crs-curve', 'M168 124Q120 112 84 78Q72 60 72 -4')],
+    off: [spark(196, 80), arrow(122, 104, 88, 74), arrow(76, 58, 74, 12)],
+    on: [cross(104, 98, 9), shape('crs-dash', 'M72 40V-4')],
+  },
+};
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}

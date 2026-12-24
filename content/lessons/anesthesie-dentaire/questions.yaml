@@ -1,0 +1,166 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: choix
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Patient de 68 ans, angor stable, une carie à soigner. Quelle cartouche d'articaïne préférer ?"
+    options:
+      - { text: "1/100 000, dose habituelle" }
+      - { text: "1/200 000, dose la plus faible qui marche", correct: true }
+      - { text: "1/100 000, mais une demi-cartouche" }
+      - { text: "Aucune des deux : l'adrénaline est contre-indiquée" }
+    explanation: "La maladie est stable : le soin est possible. On préfère la cartouche deux fois moins riche en adrénaline."
+    sources: [rcp-articaine]
+
+  - id: cartouches
+    type: calcul
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Adulte de 60 kg. Articaïne : 7 mg/kg au plus. Une cartouche contient 68 mg. Combien de cartouches entières au maximum ?"
+    answer: "6"
+    explanation: "7 × 60 = 420 mg. 420 ÷ 68 = 6,2, donc 6 cartouches entières."
+    sources: [rcp-articaine]
+
+  - id: enfant
+    type: calcul
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Enfant de 25 kg. Geste simple : articaïne à 2 mg/kg. La solution est à 40 mg/mL. Quel volume injecter, en mL ? (Réponse à deux décimales.)"
+    answer: "1,25"
+    explanation: "2 × 25 = 50 mg. 50 ÷ 40 = 1,25 mL : moins d'une cartouche."
+    sources: [rcp-articaine]
+
+  - id: infarctus-q
+    type: qru
+    tracks: [all]
+    stem: "Une patiente a fait un infarctus il y a 2 mois. Elle veut faire remplacer une vieille couronne, sans douleur. Que proposer ?"
+    options:
+      - { text: "Le faire maintenant avec la cartouche à 1/100 000" }
+      - { text: "Le faire maintenant sans anesthésie" }
+      - { text: "Envisager de le reporter au-delà de 6 mois", correct: true }
+      - { text: "Arrêter le bêtabloquant la veille, puis le faire" }
+    explanation: "Rien ne presse. Une douleur ou une infection changerait la réponse, avec l'avis du cardiologue."
+    sources: [rcp-articaine]
+
+  - id: allergie
+    type: qru
+    tracks: [all]
+    stem: "« Je suis allergique : mon cœur s'est emballé deux minutes après la piqûre, puis c'est passé. » Quelle explication est la plus probable ?"
+    options:
+      - { text: "L'effet de l'adrénaline", correct: true }
+      - { text: "Une allergie à l'articaïne" }
+      - { text: "Un surdosage en articaïne" }
+      - { text: "Une infection de la gencive" }
+    explanation: "Pas d'urticaire, de gonflement ni de gêne pour respirer. Le RCP met en garde contre cette confusion."
+    sources: [rcp-articaine]
+
+  - id: interactions
+    type: qrm
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Quels traitements imposent de réduire l'adrénaline dentaire ?"
+    options:
+      - { text: "L'amitriptyline", correct: true }
+      - { text: "Le propranolol", correct: true }
+      - { text: "Le paracétamol" }
+      - { text: "L'entacapone", correct: true }
+    explanation: "Tous trois changent l'effet ou la destruction de l'adrénaline. Le paracétamol n'agit pas dessus."
+    sources: [rcp-articaine]
+
+  - id: sulfites-q
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Une patiente asthmatique est allergique aux sulfites. Quel composant pose problème dans l'articaïne adrénalinée ?"
+    options:
+      - { text: "L'articaïne elle-même" }
+      - { text: "Le chlorure de sodium" }
+      - { text: "L'eau pour injection" }
+      - { text: "Le conservateur de l'adrénaline", correct: true }
+    explanation: "Le métabisulfite protège l'adrénaline. Il peut déclencher un spasme des bronches."
+    sources: [rcp-articaine]
+
+  - id: sortie
+    type: qrm
+    tracks: [all]
+    stem: "Un enfant de 6 ans sort du cabinet, la lèvre endormie. Quels conseils donner aux parents ?"
+    options:
+      - { text: "Pas de chewing-gum", correct: true }
+      - { text: "Pas de repas avant le retour de la sensation", correct: true }
+      - { text: "Frotter la lèvre pour la réveiller" }
+      - { text: "Surveiller qu'il ne se mord pas", correct: true }
+    explanation: "Il peut se mordre profondément sans le sentir."
+    sources: [rcp-articaine]
+
+  - id: technique
+    type: qrm
+    tracks: [odontologie]
+    stem: "Quelles précautions pendant l'injection dentaire ?"
+    options:
+      - { text: "Aspirer avant d'injecter", correct: true }
+      - { text: "Injecter environ 1 mL par minute", correct: true }
+      - { text: "Garder le contact verbal", correct: true }
+      - { text: "Injecter plus vite si le patient a peur" }
+    explanation: "Une injection lente est moins douloureuse et moins dangereuse."
+    sources: [rcp-articaine]
+
+  - id: epilepsie
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Un patient fait encore plusieurs crises d'épilepsie par mois. Que penser de l'articaïne et de la mépivacaïne ?"
+    options:
+      - { text: "Seule la mépivacaïne est possible" }
+      - { text: "Seule l'articaïne est possible" }
+      - { text: "Les deux sont contre-indiquées tant que l'épilepsie n'est pas contrôlée", correct: true }
+      - { text: "Les deux sont possibles à demi-dose" }
+    explanation: "Tous les anesthésiques locaux peuvent faire convulser. On stabilise d'abord, ou on organise le soin en milieu spécialisé."
+    sources: [rcp-articaine, rcp-mepivacaine]
+
+  - id: deglut
+    type: qru
+    tracks: [reeducation, infirmier]
+    stem: "Rendez-vous chez le dentiste à 11 h, avec anesthésie. Une séance de déglutition est prévue à 13 h. Que faire ?"
+    options:
+      - { text: "La maintenir avec des aliments liquides" }
+      - { text: "La décaler jusqu'au retour de la sensation", correct: true }
+      - { text: "La maintenir en travaillant du côté non endormi" }
+      - { text: "La maintenir avec des aliments mixés" }
+    explanation: "La langue et la joue peuvent rester endormies 3 à 6 heures."
+    sources: [rcp-articaine]
+
+  - id: sans-adrenaline
+    type: qroc
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Quel anesthésique dentaire de cette leçon s'emploie sans vasoconstricteur ?"
+    answer: "mépivacaïne"
+    explanation: "Elle resserre un peu les vaisseaux d'elle-même, mais dure moins que l'articaïne adrénalinée."
+    sources: [rcp-mepivacaine]
+
+  - id: mepi-cartouches
+    type: calcul
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Adulte de 60 kg. Mépivacaïne à 30 mg/mL : 4,4 mg/kg au plus. Quel volume maximal, en mL ? (Réponse à une décimale.)"
+    answer: "8,8"
+    explanation: "4,4 × 60 = 264 mg. 264 ÷ 30 = 8,8 mL, soit environ 5 cartouches de 1,7 mL."
+    sources: [rcp-mepivacaine]
+
+  - id: bloc-av
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Patient avec un bloc auriculo-ventriculaire sévère, sans pacemaker. Le dentiste veut éviter l'adrénaline et pense à la mépivacaïne. Que répondre ?"
+    options:
+      - { text: "Bon choix : sans adrénaline, le cœur ne risque rien" }
+      - { text: "Possible, à demi-dose" }
+      - { text: "Possible, si l'injection est très lente" }
+      - { text: "Elle est contre-indiquée : avis du cardiologue d'abord", correct: true }
+    explanation: "Un anesthésique local freine aussi le signal électrique du cœur. Éviter l'adrénaline ne suffit pas."
+    sources: [rcp-mepivacaine]
+
+  - id: malaise-cas
+    type: qru
+    tracks: [all]
+    stem: "Trois minutes après l'injection dentaire, un patient sent un goût de métal, ses oreilles sifflent et il parle mal. Pas d'urticaire. Que faire ?"
+    options:
+      - { text: "Le rassurer et finir l'injection" }
+      - { text: "Arrêter, donner de l'oxygène, appeler le 15", correct: true }
+      - { text: "Injecter de l'adrénaline dans la cuisse" }
+      - { text: "Lui faire boire de l'eau sucrée" }
+    explanation: "Ces signes évoquent une intoxication par l'anesthésique local. Une convulsion peut suivre."
+    sources: [sfar-al-2016, rcp-articaine]

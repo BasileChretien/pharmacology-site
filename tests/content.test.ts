@@ -61,6 +61,17 @@ describe('lesson files', () => {
       expect(text.match(/\{\{[a-z][a-z0-9, -]*\}\}/g) ?? []).toEqual([]);
     });
 
+    it('has no table row cut off from its header by a blank line', () => {
+      const lines = readFileSync(join(dir, 'index.mdx'), 'utf8').split(/\r?\n/);
+      const orphans = lines.filter(
+        (line, i) =>
+          line.startsWith('|') &&
+          !(lines[i - 1] ?? '').startsWith('|') &&
+          !/^\|[\s:|-]+$/.test(lines[i + 1] ?? ''),
+      );
+      expect(orphans).toEqual([]);
+    });
+
     it('has no Markdown emphasis in cards and questions, which are shown as plain text', () => {
       const text = JSON.stringify([cards, questions]);
       expect(text.match(/\*[A-Za-zÀ-ÿ][^*"]*\*/g) ?? []).toEqual([]);

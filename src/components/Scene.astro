@@ -38,6 +38,7 @@ import SceneGerms, { GERMS_SCENES, type GermsSceneName } from './SceneGerms.astr
 import SceneMicrobes, { MICROBES_SCENES, type MicrobesSceneName } from './SceneMicrobes.astro';
 import SceneLungsGut, { LUNGS_GUT_SCENES, type LungsGutSceneName } from './SceneLungsGut.astro';
 import SceneBirth, { BIRTH_SCENES, type BirthSceneName } from './SceneBirth.astro';
+import SceneSleep, { SLEEP_SCENES, type SleepSceneName } from './SceneSleep.astro';
 import SceneInflammation, { INFLAMMATION_SCENES, type InflammationSceneName } from './SceneInflammation.astro';
 import { arrow, box, capillary, ellipse, metabolite, pill, redCell, shape, square, type Picture, type Shape } from '../lib/scene-shapes';
 
@@ -64,14 +65,14 @@ export const SCENES = [
   'secretion',
   'enterohepatic',
 ] as const;
-export type SceneName = (typeof SCENES)[number] | AutonomicSceneName | AbsorptionSceneName | VariabilitySceneName | CourseSceneName | VigilanceSceneName | PrescribingSceneName | DispensingSceneName | AdministrationSceneName | HemostasisSceneName | PainSceneName | InflammationSceneName | HeartSceneName | HeartCareSceneName | MetabolismSceneName | MindSceneName | BrainSceneName | GermsSceneName | MicrobesSceneName | LungsGutSceneName | BirthSceneName;
+export type SceneName = (typeof SCENES)[number] | AutonomicSceneName | AbsorptionSceneName | VariabilitySceneName | CourseSceneName | VigilanceSceneName | PrescribingSceneName | DispensingSceneName | AdministrationSceneName | HemostasisSceneName | PainSceneName | InflammationSceneName | HeartSceneName | HeartCareSceneName | MetabolismSceneName | MindSceneName | BrainSceneName | GermsSceneName | MicrobesSceneName | LungsGutSceneName | BirthSceneName | SleepSceneName;
 
 interface Props {
   name: SceneName;
 }
 
 const { name } = Astro.props;
-const known: readonly string[] = [...SCENES, ...AUTONOMIC_SCENES, ...ABSORPTION_SCENES, ...VARIABILITY_SCENES, ...COURSE_SCENES, ...VIGILANCE_SCENES, ...PRESCRIBING_SCENES, ...DISPENSING_SCENES, ...ADMINISTRATION_SCENES, ...HEMOSTASIS_SCENES, ...PAIN_SCENES, ...INFLAMMATION_SCENES, ...HEART_SCENES, ...HEART_CARE_SCENES, ...METABOLISM_SCENES, ...MIND_SCENES, ...BRAIN_SCENES, ...GERMS_SCENES, ...MICROBES_SCENES, ...LUNGS_GUT_SCENES, ...BIRTH_SCENES];
+const known: readonly string[] = [...SCENES, ...AUTONOMIC_SCENES, ...ABSORPTION_SCENES, ...VARIABILITY_SCENES, ...COURSE_SCENES, ...VIGILANCE_SCENES, ...PRESCRIBING_SCENES, ...DISPENSING_SCENES, ...ADMINISTRATION_SCENES, ...HEMOSTASIS_SCENES, ...PAIN_SCENES, ...INFLAMMATION_SCENES, ...HEART_SCENES, ...HEART_CARE_SCENES, ...METABOLISM_SCENES, ...MIND_SCENES, ...BRAIN_SCENES, ...GERMS_SCENES, ...MICROBES_SCENES, ...LUNGS_GUT_SCENES, ...BIRTH_SCENES, ...SLEEP_SCENES];
 if (!known.includes(name)) throw new Error(`Scene: unknown picture "${name}".`);
 // Every shape is a path built here, so the markup below holds one element per shape.
 const dot = (x: number, y: number): Shape => shape('ion', ellipse(x, y, 5, 5));
@@ -467,4 +468,5 @@ const picture = fate ? fatePicture(fate) : name === 'phase-one' || name === 'pha
   <SceneMicrobes name={name} />
   <SceneLungsGut name={name} />
   <SceneBirth name={name} />
+  <SceneSleep name={name} />
 </svg>

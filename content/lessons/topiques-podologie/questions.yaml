@@ -1,0 +1,162 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: coricide-comptoir
+    type: qru
+    tracks: [all]
+    stem: "Une femme veut un coricide pour son mari diabétique, qui « ne sent presque plus ses pieds ». Que répondre ?"
+    options:
+      - { text: "Oui, à condition de ne pas dépasser 5 jours" }
+      - { text: "Oui, s'il n'a pas mal pendant l'application" }
+      - { text: "Non : un podologue ou un médecin doit voir ce pied", correct: true }
+      - { text: "Oui, une fois par jour au lieu de deux" }
+    explanation: "Sans douleur pour l'alerter, l'acide peut creuser une plaie. Réduire la dose ou la durée ne rend pas le pied sensible."
+    sources: [iwgdf-2019-fr, rcp-coricide]
+
+  - id: plaie-jour
+    type: qru
+    tracks: [all]
+    stem: "Un homme diabétique découvre une ampoule ouverte au talon. Elle ne fait pas mal. Quand prévenir ?"
+    options:
+      - { text: "Le jour même", correct: true }
+      - { text: "Si elle devient douloureuse" }
+      - { text: "Au prochain renouvellement d'ordonnance" }
+      - { text: "Après un mois sans guérison" }
+    explanation: "Une plaie indolore sur un pied insensible s'aggrave en silence. On la signale le jour même, et on retire l'appui."
+    sources: [iwgdf-2019-fr]
+
+  - id: plaie-infectee
+    type: qrm
+    tracks: [all]
+    stem: "Quels signes font dire qu'une plaie du pied diabétique est infectée, s'il y en a au moins deux ?"
+    options:
+      - { text: "Du pus", correct: true }
+      - { text: "Une rougeur de plus de 0,5 cm autour", correct: true }
+      - { text: "Une corne épaisse à distance de la plaie" }
+      - { text: "Une chaleur locale", correct: true }
+    explanation: "S'y ajoutent le gonflement et la douleur. La corne montre un appui, pas une infection."
+    sources: [spilf-pied-2023]
+
+  - id: plaie-urgence
+    type: qru
+    tracks: [all]
+    stem: "Pied diabétique : la rougeur a doublé depuis hier et la personne a 38,6 °C. Que faire ?"
+    options:
+      - { text: "Mettre une crème antibiotique et surveiller 3 jours" }
+      - { text: "Changer de pansement et revoir la plaie lundi" }
+      - { text: "Faire tremper le pied dans un antiseptique" }
+      - { text: "L'adresser aux urgences", correct: true }
+    explanation: "Fièvre et rougeur qui s'étend vite : l'infection est grave. Une équipe entraînée doit la voir dans les 24 heures."
+    sources: [iwgdf-2019-fr, spilf-pied-2023]
+
+  - id: verrue-application
+    type: qrm
+    tracks: [all]
+    stem: "Quels gestes sont corrects pour traiter une verrue plantaire chez un adulte en bonne santé ?"
+    options:
+      - { text: "Limer doucement la corne", correct: true }
+      - { text: "Étaler le produit largement autour" }
+      - { text: "Protéger la peau saine avec un vernis", correct: true }
+      - { text: "Faire une pause de quelques jours si cela saigne", correct: true }
+    explanation: "L'acide brûle aussi la peau saine : il va sur la verrue seule."
+    sources: [rcp-verrufilm, rcp-duofilm]
+
+  - id: vernis-rythme
+    type: qru
+    tracks: [all]
+    stem: "Un patient met son vernis à l'amorolfine tous les jours. Que lui dire ?"
+    options:
+      - { text: "C'est le bon rythme pour un ongle de pied" }
+      - { text: "Une fois par semaine suffit : le rythme quotidien est celui du ciclopirox", correct: true }
+      - { text: "Il faut deux applications par jour" }
+      - { text: "Une fois par mois suffit pour un ongle de pied" }
+    explanation: "Les deux vernis se ressemblent, pas leur rythme."
+    sources: [rcp-amorolfine-pro, rcp-ciclopirox-vernis]
+
+  - id: ongle-epais
+    type: qru
+    tracks: [all]
+    stem: "Le gros orteil d'une joggeuse a un ongle épais et jaune. Quelle est la première étape ?"
+    options:
+      - { text: "La terbinafine par la bouche pendant 3 mois" }
+      - { text: "Un vernis antifongique pendant 9 mois" }
+      - { text: "Un prélèvement au laboratoire", correct: true }
+      - { text: "L'urée sous pansement fermé" }
+    explanation: "Un choc répété donne le même aspect. Sans champignon, l'antifongique ne sert à rien."
+    sources: [onychomycose-sfd-2007]
+
+  - id: creme-avk
+    type: qru
+    tracks: [all]
+    stem: "Un homme sous warfarine commence une crème à l'éconazole entre les orteils. Quelle précaution ?"
+    options:
+      - { text: "Aucune, une crème ne passe jamais dans le sang" }
+      - { text: "Arrêter la warfarine pendant la cure" }
+      - { text: "Espacer la crème et la warfarine de 2 heures" }
+      - { text: "Contrôler l'INR plus souvent", correct: true }
+    explanation: "L'éconazole peut augmenter l'effet de l'AVK, même par la peau."
+    sources: [rcp-econazole-creme]
+
+  - id: pansement-choix
+    type: qru
+    tracks: [infirmier, medecine, pharmacie, reeducation]
+    stem: "Une plaie chronique coule beaucoup. Quel pansement choisir ?"
+    options:
+      - { text: "Un alginate ou une hydrofibre", correct: true }
+      - { text: "Un hydrogel" }
+      - { text: "Un pansement vaseliné seul" }
+      - { text: "Un hydrogel et un hydrocolloïde ensemble" }
+    explanation: "Il faut absorber. L'hydrogel, lui, apporte de l'eau."
+    sources: [has-pansements-2011]
+
+  - id: podologue-liste
+    type: qrm
+    tracks: [reeducation, pharmacie, medecine]
+    stem: "Que peut prescrire un pédicure-podologue ?"
+    options:
+      - { text: "Un verrucide à l'acide salicylique, non listé", correct: true }
+      - { text: "Un vernis au ciclopirox, non listé", correct: true }
+      - { text: "Emla crème, inscrit sur la liste II" }
+      - { text: "La terbinafine en comprimé" }
+    explanation: "Sa liste ne contient que des produits externes, sans substance vénéneuse sauf exceptions."
+    sources: [podo-arrete-2008, rcp-emla, rcp-bifonazole-uree]
+
+  - id: cure-decharge
+    type: qroc
+    tracks: [all]
+    stem: "Complétez : devant une plaie sous le pied d'un diabétique, le premier traitement est de supprimer l'appui. On parle de mise en …"
+    answer: "décharge"
+    explanation: "Aucun pansement ne guérit une plaie sur laquelle on marche."
+    sources: [has-pansements-2011, iwgdf-2019-fr]
+
+  - id: verrue-enceinte
+    type: qru
+    tracks: [maieutique, pharmacie, medecine, reeducation]
+    stem: "Une femme enceinte a plusieurs grandes verrues au pied. Elle veut les traiter à l'acide salicylique. Que lui dire ?"
+    options:
+      - { text: "C'est sans risque, puisque c'est sur la peau" }
+      - { text: "Ce traitement n'est pas recommandé ici : l'exception vise une seule petite lésion", correct: true }
+      - { text: "C'est possible après le premier trimestre" }
+      - { text: "C'est possible si elle espace les applications" }
+    explanation: "Sur une grande surface, l'acide salicylique passe dans le sang."
+    sources: [rcp-duofilm, rcp-coricide]
+
+  - id: surface
+    type: calcul
+    tracks: [all]
+    stem: "Verrues groupées en deux plaques rectangulaires de 2 cm sur 1,5 cm chacune. Quelle surface totale à traiter, en cm² ?"
+    answer: "6"
+    explanation: "2 × 1,5 = 3 cm² par plaque, donc 6 cm² : au-dessus de la limite de 5 cm² de Duofilm. Avis médical."
+    sources: [rcp-duofilm]
+
+  - id: cor-verrue
+    type: qru
+    tracks: [all]
+    stem: "Sous le pied : une petite lésion entourée d'un anneau de corne, avec des points noirâtres au centre. Elle fait mal à la marche. À quoi penser d'abord ?"
+    options:
+      - { text: "Un cor" }
+      - { text: "Un durillon" }
+      - { text: "Une verrue", correct: true }
+      - { text: "Une mycose de la peau" }
+    explanation: "Les points noirâtres sont de petits vaisseaux. Le cor enfonce un cône de peau dure ; le durillon s'étale. Une lésion brune qui change se montre au médecin."
+    sources: [rcp-duofilm, rcp-kerafilm]
