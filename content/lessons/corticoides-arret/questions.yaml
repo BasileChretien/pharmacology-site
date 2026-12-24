@@ -1,0 +1,97 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-acth
+    type: qroc
+    tracks: [all]
+    stem: "Quelle hormone de l'hypophyse commande à la surrénale de fabriquer du cortisol ?"
+    answer: "ACTH"
+    explanation: "Le corticoïde du comprimé fait taire cette commande. Sans ACTH, la surrénale se met au repos."
+    sources: [ese-corticoides-2024]
+
+  - id: q-cure-courte
+    type: qru
+    tracks: [all]
+    stem: "Un adulte fictif a pris 40 mg de prednisone pendant 5 jours pour une crise d'asthme. Comment arrêter ?"
+    options:
+      - { text: "Par paliers de 1 mg par mois" }
+      - { text: "Sans palier", correct: true }
+      - { text: "Après un dosage du cortisol" }
+    explanation: "En 5 jours, la surrénale n'a pas eu le temps de s'endormir. Les deux textes sont d'accord."
+    sources: [ese-corticoides-2024, rcp-prednisone]
+
+  - id: q-dix-pourcent
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif passe à 9 mg de prednisone par jour, avec des comprimés de 5 mg et de 1 mg. Combien de comprimés prend-il en tout chaque matin, au minimum ?"
+    answer: "5"
+    explanation: "Un comprimé de 5 mg et quatre de 1 mg : 5 comprimés. Neuf comprimés de 1 mg feraient la même dose, mais on se trompe plus facilement."
+    sources: [rcp-prednisone]
+
+  - id: q-signes
+    type: qrm
+    tracks: [all]
+    stem: "Quels signes font craindre un manque de cortisol chez un patient qui baisse sa prednisone ?"
+    options:
+      - { text: "Des nausées", correct: true }
+      - { text: "Une tension basse", correct: true }
+      - { text: "Une tension haute" }
+      - { text: "Une perte de poids", correct: true }
+    explanation: "Le manque fait baisser la tension. Une tension haute évoque plutôt l'excès de corticoïde."
+    sources: [ese-corticoides-2024]
+
+  - id: q-urgence
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive a arrêté seule sa prednisone il y a une semaine, après un an. Elle vomit, elle est confuse, sa tension est à 70/40 mmHg. Que donner en premier ?"
+    options:
+      - { text: "Un antivomitif par la bouche" }
+      - { text: "Rien avant le résultat du cortisol" }
+      - { text: "De l'hydrocortisone par injection, et du sérum salé", correct: true }
+      - { text: "Un comprimé de prednisone" }
+    explanation: "C'est une insuffisance surrénale aiguë jusqu'à preuve du contraire. On traite avant le laboratoire, par la veine ou le muscle : le comprimé serait vomi."
+    sources: [ese-corticoides-2024]
+
+  - id: q-stress
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive prend 15 mg de prednisone par jour depuis un an. Elle a 38,5 °C et une angine ; elle mange et boit, sa tension est normale. Que prévoit la règle du petit stress ?"
+    options:
+      - { text: "Doubler la dose" }
+      - { text: "Garder 15 mg et surveiller", correct: true }
+      - { text: "Redescendre à 5 mg pour aider ses défenses" }
+    explanation: "À partir de 10 mg par jour, un petit stress est en général couvert. Si elle vomit ou si sa tension baisse, tout change : injection."
+    sources: [ese-corticoides-2024]
+
+  - id: q-cortisol-inter
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une patiente fictive sous 5 mg de prednisone a un cortisol du matin à 220 nmol/L. Que faire ?"
+    options:
+      - { text: "Garder la dose et redoser dans quelques semaines à quelques mois", correct: true }
+      - { text: "Arrêter aujourd'hui" }
+      - { text: "Passer à 20 mg" }
+    explanation: "Entre 150 et 300 nmol/L, la surrénale se réveille mais ne suffit peut-être pas encore."
+    sources: [ese-corticoides-2024]
+
+  - id: q-sevrage
+    type: qru
+    tracks: [medecine, pharmacie, reeducation]
+    stem: "Un homme fictif traité pour une polyarthrite passe de 25 à 15 mg de prednisone. Il a des courbatures et le moral bas, ses articulations sont normales, sa tension aussi. Quelle explication est la plus probable ?"
+    options:
+      - { text: "Une insuffisance surrénale aiguë" }
+      - { text: "Un syndrome de sevrage", correct: true }
+      - { text: "Un retour de sa polyarthrite" }
+    explanation: "15 mg couvrent les besoins du corps, et des articulations normales ne vont pas avec un retour de la maladie. Le corps réagit à une baisse rapide : on revient au palier d'avant et on ralentit."
+    sources: [ese-corticoides-2024]
+
+  - id: q-bloc
+    type: qru
+    tracks: [infirmier, medecine, maieutique, odontologie]
+    stem: "Un patient fictif sous 7,5 mg de prednisone depuis deux ans est à jeun pour une opération sous anesthésie générale. Que vérifier ?"
+    options:
+      - { text: "Qu'il ne prend plus rien depuis la veille" }
+      - { text: "Qu'une hydrocortisone injectable est prescrite", correct: true }
+      - { text: "Qu'il a pris 10 mg de prednisone la veille au soir" }
+    explanation: "Une opération sous anesthésie générale est un stress important : 100 mg d'hydrocortisone au début, puis 200 mg sur 24 heures."
+    sources: [ese-corticoides-2024]

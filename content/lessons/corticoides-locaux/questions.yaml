@@ -1,0 +1,97 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-grammes
+    type: calcul
+    tracks: [all]
+    stem: "Une zone fictive mesure 12 paumes d'adulte. On applique la crème une fois par jour. Combien de jours dure un tube de 30 g ?"
+    answer: "10"
+    explanation: "12 paumes ÷ 2 = 6 phalangettes, soit 6 × 0,5 = 3 g par jour. 30 ÷ 3 = 10 jours."
+    sources: [ftu-2025]
+
+  - id: q-force
+    type: qru
+    tracks: [all]
+    stem: "Laquelle de ces crèmes est la plus forte ?"
+    options:
+      - { text: "Butyrate d'hydrocortisone à 0,1 %" }
+      - { text: "Bétaméthasone à 0,1 %" }
+      - { text: "Clobétasol à 0,05 %", correct: true }
+    explanation: "La force dépend de la molécule, pas du pourcentage. Le clobétasol est du niveau le plus fort."
+    sources: [rcp-clobetasol, rcp-betamethasone-creme, rcp-hydrocortisone-creme]
+
+  - id: q-passage
+    type: qrm
+    tracks: [all]
+    stem: "Quelles situations augmentent le passage d'un dermocorticoïde dans le sang ?"
+    options:
+      - { text: "Une application sous une couche", correct: true }
+      - { text: "Une peau abîmée", correct: true }
+      - { text: "Une petite plaque du coude, peau non fendue, traitée 5 jours" }
+      - { text: "Une grande surface traitée des mois", correct: true }
+    explanation: "Fermer, abîmer, étendre et prolonger augmentent le passage."
+    sources: [rcp-hydrocortisone-creme]
+
+  - id: q-candidose
+    type: qroc
+    tracks: [all]
+    stem: "En un mot, quelle infection à champignon de la bouche peut donner un corticoïde inhalé ?"
+    answer: "candidose"
+    explanation: "On la prévient en se rinçant la bouche après chaque prise."
+    sources: [rcp-budesonide]
+
+  - id: q-asthme
+    type: qru
+    tracks: [all]
+    stem: "Un asthmatique fictif va bien depuis un mois et demande s'il peut garder son corticoïde inhalé « pour les crises ». Que répondre ?"
+    options:
+      - { text: "Non : seul, il se prend tous les jours et ne soulage pas la crise", correct: true }
+      - { text: "Oui, il agit en quelques minutes" }
+      - { text: "Oui, en doublant la dose pendant la crise" }
+    explanation: "S'il va bien, c'est en partie grâce au traitement de fond. La dose se revoit avec le médecin."
+    sources: [rcp-budesonide]
+
+  - id: q-genou
+    type: qru
+    tracks: [all]
+    stem: "Trois jours après une infiltration, le genou d'une patiente fictive est rouge, gonflé, très douloureux ; elle a 38,7 °C. Que faire ?"
+    options:
+      - { text: "Une nouvelle infiltration" }
+      - { text: "Du repos et un contrôle dans une semaine" }
+      - { text: "L'adresser en urgence", correct: true }
+    explanation: "Une infection de l'articulation est possible. On ne la traite ni par le repos, ni par un nouveau corticoïde."
+    sources: [rcp-triamcinolone]
+
+  - id: q-visage
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive met une crème de niveau fort sur son visage depuis un an. À chaque arrêt, la rougeur revient plus forte. Que lui proposer ?"
+    options:
+      - { text: "Continuer : la crème est la seule chose qui marche" }
+      - { text: "Tout arrêter ce soir, sans suivi" }
+      - { text: "Un sevrage progressif, suivi par un médecin", correct: true }
+    explanation: "C'est un rebond : la crème entretient la rougeur qu'elle semble calmer. Le sevrage est difficile et demande un suivi."
+    sources: [rcp-hydrocortisone-creme]
+
+  - id: q-cumul
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif est très fatigué et a la tension basse. Quels traitements récents faut-il chercher ?"
+    options:
+      - { text: "Une infiltration il y a 3 semaines", correct: true }
+      - { text: "Un inhalateur de corticoïde à forte dose", correct: true }
+      - { text: "Du paracétamol la semaine dernière" }
+      - { text: "Une crème très forte sur une grande surface", correct: true }
+    explanation: "Tout corticoïde, même local, peut freiner la surrénale. Le paracétamol ne le fait pas."
+    sources: [ese-corticoides-2024]
+
+  - id: q-corticophobie
+    type: qru
+    tracks: [pharmacie, medecine, infirmier, maieutique]
+    stem: "L'eczéma d'un enfant fictif ne s'améliore pas. Le tube de 30 g, prescrit pour deux semaines, est presque plein au bout d'un mois. Que faire d'abord ?"
+    options:
+      - { text: "Passer à un niveau plus fort" }
+      - { text: "Demander aux parents ce qu'ils craignent et montrer la quantité", correct: true }
+      - { text: "Arrêter le corticoïde" }
+    explanation: "Le traitement n'a pas échoué : il n'a pas été appliqué. La peur de la cortisone est une cause fréquente."
+    sources: [ftu-2025]

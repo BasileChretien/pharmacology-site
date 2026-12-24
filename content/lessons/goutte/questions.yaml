@@ -1,0 +1,119 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-enzyme
+    type: qroc
+    tracks: [all]
+    stem: "Quelle enzyme l'allopurinol et le fébuxostat bloquent-ils ?"
+    answer: "xanthine oxydase"
+    explanation: "Elle fabrique l'acide urique. C'est aussi elle qui détruit la mercaptopurine : d'où l'interaction."
+    sources: [rcp-allopurinol, rcp-febuxostat]
+
+  - id: q-premier-jour
+    type: calcul
+    tracks: [all]
+    stem: "Un patient fictif commence la colchicine : 1 mg, puis 0,5 mg une heure après. Combien de comprimés à 1 mg a-t-il pris en tout ?"
+    answer: "1,5"
+    explanation: "Un comprimé, puis un demi : 1,5 comprimé."
+    sources: [rcp-colchicine]
+
+  - id: q-antibiotique
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif prend de la colchicine tous les jours. Quel antibiotique n'est pas contre-indiqué ?"
+    options:
+      - { text: "Clarithromycine" }
+      - { text: "Pristinamycine" }
+      - { text: "Spiramycine", correct: true }
+      - { text: "Azithromycine" }
+    explanation: "La spiramycine est le seul macrolide sans cette contre-indication. Les autres font monter la colchicine, parfois jusqu'à la mort."
+    sources: [rcp-colchicine]
+
+  - id: q-diarrhee
+    type: qru
+    tracks: [all]
+    stem: "Au deuxième jour de colchicine, une patiente fictive a cinq selles liquides. Que faire ?"
+    options:
+      - { text: "Ajouter du lopéramide et continuer" }
+      - { text: "Ne pas prendre la dose suivante et appeler", correct: true }
+      - { text: "Continuer : la diarrhée montre que le médicament agit" }
+    explanation: "C'est le premier signe de surdosage. Un ralentisseur de l'intestin cacherait l'alerte et retarderait les autres signes."
+    sources: [rcp-colchicine, sfr-goutte-crise-2020]
+
+  - id: q-infection
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, reeducation]
+    stem: "Un homme fictif connu pour sa goutte a un genou rouge, très douloureux, et 39 °C avec des frissons. Que faire d'abord ?"
+    options:
+      - { text: "De la colchicine : sa goutte est déjà connue" }
+      - { text: "Une ponction, sans attendre, avant tout corticoïde", correct: true }
+      - { text: "Une injection de corticoïde dans le genou" }
+    explanation: "Une goutte connue ne protège pas d'une infection. L'analyse du liquide cherche des cristaux et un microbe."
+    sources: [eular-goutte-diagnostic-2020, rcp-triamcinolone]
+
+  - id: q-chiffre
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive a mal au genou quand elle monte les escaliers. Son acide urique est élevé. Peut-on dire qu'elle a la goutte ?"
+    options:
+      - { text: "Oui : l'acide urique le prouve" }
+      - { text: "Non : ce chiffre seul ne suffit pas", correct: true }
+      - { text: "Oui, si elle a plus de 60 ans" }
+    explanation: "Beaucoup de personnes ont un acide urique élevé sans goutte. La preuve est le cristal."
+    sources: [eular-goutte-diagnostic-2020]
+
+  - id: q-debut-fond
+    type: qrm
+    tracks: [all]
+    stem: "Comment bien débuter l'allopurinol ?"
+    options:
+      - { text: "À 100 mg par jour", correct: true }
+      - { text: "En pleine crise, pour aller plus vite" }
+      - { text: "Avec une petite dose de colchicine", correct: true }
+      - { text: "En prévenant que des crises restent possibles", correct: true }
+    explanation: "On commence après la crise, bas, avec une prévention d'au moins 6 mois."
+    sources: [rcp-allopurinol, sfr-goutte-fond-2020]
+
+  - id: q-cible
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un goutteux fictif prend 200 mg d'allopurinol. Son rein est normal, son uricémie est à 390 µmol/L. Le laboratoire note « normal ». Que faire ?"
+    options:
+      - { text: "Ne rien changer" }
+      - { text: "Arrêter : le but est atteint" }
+      - { text: "Augmenter la dose par paliers", correct: true }
+    explanation: "La cible d'un goutteux est sous 300 µmol/L, au moins sous 360. À 390, le stock ne fond pas assez."
+    sources: [sfr-goutte-fond-2020, rcp-allopurinol]
+
+  - id: q-peau
+    type: qru
+    tracks: [all]
+    stem: "Trois semaines après le début de l'allopurinol, un homme fictif a de la fièvre, une éruption et des plaies dans la bouche. Que faire ?"
+    options:
+      - { text: "Arrêter l'allopurinol et consulter en urgence", correct: true }
+      - { text: "Ajouter un antihistaminique et continuer" }
+      - { text: "Diviser la dose par deux" }
+    explanation: "Une réaction grave de la peau est possible : syndrome de Stevens-Johnson ou DRESS. Chaque prise de plus l'aggrave."
+    sources: [rcp-allopurinol]
+
+  - id: q-greffe
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quel médicament d'une greffée fictive interdit l'allopurinol ?"
+    options:
+      - { text: "La prednisone" }
+      - { text: "L'azathioprine", correct: true }
+      - { text: "Le tacrolimus" }
+    explanation: "L'allopurinol bloque l'enzyme qui détruit l'azathioprine. La moelle osseuse est détruite, l'infection peut être mortelle."
+    sources: [rcp-allopurinol]
+
+  - id: q-crise-terrain
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 84 ans, clairance à 22 mL/min, crise de goutte du genou, sans infection. Quel traitement est envisageable ?"
+    options:
+      - { text: "Colchicine à la dose habituelle" }
+      - { text: "Ibuprofène" }
+      - { text: "Un corticoïde, dans l'articulation ou par la bouche", correct: true }
+    explanation: "Sous 30 mL/min, la colchicine est contre-indiquée, et un AINS abîmerait le rein. Le corticoïde fait partie des trois choix de première ligne."
+    sources: [sfr-goutte-crise-2020, rcp-colchicine]

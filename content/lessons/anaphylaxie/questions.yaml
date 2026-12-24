@@ -1,0 +1,125 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-dose-enfant
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique, odontologie]
+    stem: "Un enfant fictif de 22 kg fait une anaphylaxie. Combien de mL d'adrénaline à 1 mg/mL dans le muscle ?"
+    answer: "0,22"
+    explanation: "0,01 × 22 = 0,22 mg. À 1 mg/mL, cela fait 0,22 mL, lus sur une seringue de 1 mL."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-dose-adulte
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique, odontologie]
+    stem: "Un adulte fictif de 85 kg fait une anaphylaxie. Selon les urgentistes (SFMU), combien de mg d'adrénaline injecter dans le muscle ?"
+    answer: "0,5"
+    explanation: "0,01 × 85 = 0,85 mg, mais le maximum est de 0,5 mg par injection."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-premier
+    type: qru
+    tracks: [all]
+    stem: "Un collégien fictif allergique à l'arachide a des plaques et siffle en respirant. Son stylo est dans son sac. Que faire d'abord ?"
+    options:
+      - { text: "Appeler ses parents pour avoir leur accord" }
+      - { text: "Lui faire prendre son antihistaminique et attendre" }
+      - { text: "Utiliser le stylo dans la cuisse, puis appeler le 15", correct: true }
+      - { text: "Le faire marcher jusqu'à l'infirmerie" }
+    explanation: "Chaque minute compte. Le stylo peut être utilisé par un témoin. Et on ne fait pas marcher un patient en anaphylaxie."
+    sources: [sfmu-anaphylaxie-2016, rcp-epipen]
+
+  - id: q-criteres
+    type: qrm
+    tracks: [all]
+    stem: "Quelles situations fictives correspondent à une anaphylaxie ?"
+    options:
+      - { text: "Plaques et voix rauque après une injection", correct: true }
+      - { text: "Quelques plaques isolées depuis deux jours" }
+      - { text: "Tension à 70/40 après une piqûre, allergie connue", correct: true }
+      - { text: "Vomissements répétés et sifflement après un œuf", correct: true }
+    explanation: "Les plaques isolées sont une urticaire. Les trois autres touchent la respiration ou la circulation."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-position
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive en anaphylaxie, enceinte de 8 mois, se sent partir. Quelle position ?"
+    options:
+      - { text: "Sur le côté gauche", correct: true }
+      - { text: "Debout, soutenue" }
+      - { text: "Assise, tête entre les genoux" }
+    explanation: "Sur le côté gauche, l'utérus ne comprime plus la grosse veine : le sang revient au cœur."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-voie
+    type: qru
+    tracks: [all]
+    stem: "Quelle est la voie recommandée pour la première dose d'adrénaline dans l'anaphylaxie ?"
+    options:
+      - { text: "La veine, en une fois" }
+      - { text: "Le muscle de la fesse" }
+      - { text: "Le muscle de la cuisse", correct: true }
+    explanation: "La cuisse est facile d'accès et sûre. La veine expose à de graves troubles du rythme : elle est réservée à une équipe entraînée."
+    sources: [sfmu-anaphylaxie-2016, rcp-epipen]
+
+  - id: q-sortie
+    type: qrm
+    tracks: [all]
+    stem: "Que reçoit un patient fictif avant de rentrer chez lui après une anaphylaxie ?"
+    options:
+      - { text: "Deux stylos d'adrénaline et une démonstration", correct: true }
+      - { text: "Un rendez-vous d'allergologie", correct: true }
+      - { text: "Une corticothérapie de six mois" }
+      - { text: "Une fiche écrite sur les signes et les gestes", correct: true }
+    explanation: "Le but est d'éviter la suivante et de savoir la traiter. Un corticoïde prolongé n'a pas de place ici."
+    sources: [has-anaphylaxie-2013]
+
+  - id: q-vagal
+    type: qru
+    tracks: [all]
+    stem: "Juste après une prise de sang, un homme fictif pâlit et transpire. Son pouls est lent, sa peau est normale, il respire bien. Allongé, il va mieux en deux minutes. Qu'est-ce que c'est, le plus probablement ?"
+    options:
+      - { text: "Une anaphylaxie qui commence" }
+      - { text: "Un malaise vagal", correct: true }
+      - { text: "Une urticaire" }
+    explanation: "Pouls lent, aucun allergène, retour rapide à la normale. On surveille quand même : au moindre signe de peau ou de respiration, on change d'avis."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-surveillance
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique, odontologie]
+    stem: "Choc anaphylactique fictif à 14 h, tous les signes ont disparu à 15 h. Jusqu'à quand le surveiller à l'hôpital, au moins ?"
+    options:
+      - { text: "16 h, s'il se sent bien" }
+      - { text: "20 h : six heures après le début" }
+      - { text: "3 h du matin : douze heures après la fin des signes", correct: true }
+    explanation: "Six heures après la fin des signes est le minimum. Une atteinte grave de la circulation demande 12 à 24 heures."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-dilution
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On dilue 1 mg d'adrénaline dans 20 mL. Combien de mL contiennent 50 µg ?"
+    answer: "1"
+    explanation: "1 mg = 1 000 µg. 1 000 ÷ 20 = 50 µg par mL. Cette petite dose dans la veine est réservée à une équipe entraînée."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-glucagon
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Quel médicament ajoute-t-on si l'adrénaline ne suffit pas chez un patient sous bêtabloquant ?"
+    answer: "glucagon"
+    explanation: "Il stimule le cœur par un autre récepteur que celui que le bêtabloquant occupe."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-repeter
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique, odontologie]
+    stem: "Sept minutes après 0,5 mg d'adrénaline dans le muscle, la tension d'un patient fictif reste à 70/40. Que faire ?"
+    options:
+      - { text: "Attendre une heure avant une nouvelle dose" }
+      - { text: "Répéter l'adrénaline et remplir par du sérum salé", correct: true }
+      - { text: "Passer à un corticoïde" }
+    explanation: "On répète après 5 à 10 minutes si la réponse est insuffisante, et on remplit rapidement : 20 mL/kg."
+    sources: [sfmu-anaphylaxie-2016]
