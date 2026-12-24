@@ -182,16 +182,20 @@ const base = import.meta.env.BASE_URL;
     <p class="a-corriger">
       Certaines réponses sont à corriger par vous : cochez leur grille plus haut, la note suit.
     </p>
-    <p>À relire :</p>
-    <ul>
-      {
-        lessons.map((lesson) => (
-          <li>
-            <a href={`${base}lecons/${lesson.slug}/`}>{lesson.title}</a>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      lessons.length > 0 && (
+        <>
+          <p>À relire :</p>
+          <ul>
+            {lessons.map((lesson) => (
+                <li>
+                  <a href={`${base}lecons/${lesson.slug}/`}>{lesson.title}</a>
+                </li>
+              ))}
+          </ul>
+        </>
+      )
+    }
     <button type="button" class="recommencer btn">Recommencer</button>
   </div>
 </section>
