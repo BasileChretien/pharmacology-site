@@ -1,0 +1,187 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-arret
+    type: qru
+    tracks: [all]
+    stem: "Un patient a reçu un stent il y a deux mois, après un infarctus. Il saigne un peu des gencives et veut arrêter ses deux antiagrégants. Que lui dire ?"
+    options:
+      - { text: "Arrêter l'aspirine et garder l'autre, qui est plus fort" }
+      - { text: "Arrêter les deux le temps que les gencives guérissent" }
+      - { text: "Ne rien arrêter et appeler son cardiologue", correct: true }
+      - { text: "Les prendre un jour sur deux" }
+    explanation: "Un arrêt trop tôt peut boucher le stent. Un saignement léger se surveille."
+    sources: [rcp-prasugrel, has-scc-2021]
+
+  - id: q-cible
+    type: qroc
+    tracks: [all]
+    stem: "Sur quel récepteur de la plaquette agissent le clopidogrel, le prasugrel et le ticagrélor ?"
+    answer: "P2Y12"
+    explanation: "C'est le récepteur de l'ADP. L'aspirine, elle, bloque une enzyme."
+    sources: [rcp-clopidogrel-almus, rcp-prasugrel, rcp-ticagrelor]
+
+  - id: q-promedicament
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Lesquels doivent être transformés dans le corps pour agir sur la plaquette ?"
+    options:
+      - { text: "Clopidogrel", correct: true }
+      - { text: "Ticagrélor" }
+      - { text: "Prasugrel", correct: true }
+      - { text: "Aspirine" }
+    explanation: "Le ticagrélor agit directement et l'aspirine bloque elle-même l'enzyme."
+    sources: [rcp-clopidogrel-almus, rcp-prasugrel, rcp-ticagrelor, rcp-aspirine75]
+
+  - id: q-ipp
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient prend aspirine et clopidogrel. Il a eu un ulcère. Quel protecteur de l'estomac gêne le moins le clopidogrel ?"
+    options:
+      - { text: "Pantoprazole", correct: true }
+      - { text: "Oméprazole" }
+      - { text: "Ésoméprazole" }
+      - { text: "Ils le gênent tous autant" }
+    explanation: "L'oméprazole et l'ésoméprazole freinent nettement le CYP2C19. L'effet du pantoprazole est moindre."
+    sources: [rcp-clopidogrel-almus]
+
+  - id: q-prasugrel
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Infarctus traité par angioplastie chez un homme de 62 ans, 80 kg, qui a eu un AVC ischémique il y a huit ans. Quel antiagrégant est contre-indiqué ?"
+    options:
+      - { text: "Aspirine" }
+      - { text: "Clopidogrel" }
+      - { text: "Ticagrélor" }
+      - { text: "Prasugrel", correct: true }
+    explanation: "Tout AVC ou AIT passé contre-indique le prasugrel. Le ticagrélor, lui, est contre-indiqué après un AVC hémorragique, pas après un AVC ischémique."
+    sources: [rcp-prasugrel, rcp-ticagrelor]
+
+  - id: q-charge
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Premier jour d'un infarctus : dose de charge de ticagrélor 180 mg le matin, puis 90 mg le soir. Ensuite 90 mg deux fois par jour. Combien de comprimés de 90 mg faut-il pour les 7 premiers jours ?"
+    answer: "15"
+    explanation: "Jour 1 : 2 + 1 = 3 comprimés. Jours 2 à 7 : 6 × 2 = 12. Total : 15."
+    sources: [rcp-ticagrelor]
+
+  - id: q-fa-stent
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient sous apixaban pour une fibrillation auriculaire vient de recevoir un stent. Il sort demain avec apixaban, aspirine et clopidogrel, « à poursuivre 12 mois ». Quelle remarque est juste ?"
+    options:
+      - { text: "Il faut remplacer l'apixaban par une antivitamine K" }
+      - { text: "Les trois ensemble ne devraient pas dépasser une semaine environ, sauf avis spécialisé", correct: true }
+      - { text: "Il faut arrêter l'apixaban tant que le stent est récent" }
+      - { text: "L'ordonnance est habituelle" }
+    explanation: "On garde l'anticoagulant et un seul antiagrégant. La triple association fait trop saigner."
+    sources: [has-scc-2021]
+
+  - id: q-oubli
+    type: qru
+    tracks: [all]
+    stem: "Un patient prend son clopidogrel à 8 h. À 23 h, il voit qu'il l'a oublié. Que faire ?"
+    options:
+      - { text: "Le prendre tout de suite" }
+      - { text: "Attendre 8 h le lendemain et prendre un seul comprimé", correct: true }
+      - { text: "En prendre deux le lendemain" }
+      - { text: "Prendre de l'aspirine 500 mg à la place" }
+    explanation: "Plus de 12 heures ont passé. On ne double jamais la dose."
+    sources: [rcp-clopidogrel-almus]
+
+  - id: q-essoufflement
+    type: qru
+    tracks: [all]
+    stem: "Dix jours après le début du ticagrélor, un patient se plaint d'un essoufflement léger, au repos, qui va et vient. Que faire d'abord ?"
+    options:
+      - { text: "Le rassurer sans l'examiner : c'est le ticagrélor" }
+      - { text: "Arrêter le ticagrélor" }
+      - { text: "Le faire examiner pour chercher une cause au cœur ou au poumon", correct: true }
+      - { text: "Doubler l'aspirine" }
+    explanation: "Le ticagrélor peut essouffler, mais une insuffisance cardiaque ou une embolie aussi. S'il étouffe ou ne peut plus parler, c'est le 15."
+    sources: [rcp-ticagrelor]
+
+  - id: q-primaire
+    type: qru
+    tracks: [all]
+    stem: "Dans la synthèse de 2023 sur des personnes sans maladie des artères, que faisait l'aspirine ?"
+    options:
+      - { text: "Moins d'accidents vasculaires, mais plus de saignements graves", correct: true }
+      - { text: "Moins d'accidents vasculaires et moins de saignements" }
+      - { text: "Aucun effet, ni bon ni mauvais" }
+      - { text: "Plus d'infarctus" }
+    explanation: "Accidents : 10 % de moins. Saignements dans le crâne : un tiers de plus. Autres saignements graves : deux tiers de plus."
+    sources: [aspirine-primaire-2023]
+
+  - id: q-ains
+    type: qrm
+    tracks: [all]
+    stem: "Un patient prend aspirine et ticagrélor. Que peut-on lui donner sans gêner ce traitement ni augmenter nettement le saignement ?"
+    options:
+      - { text: "Paracétamol pour un mal de dos", correct: true }
+      - { text: "Ibuprofène pour un mal de dos" }
+      - { text: "Clarithromycine pour une angine" }
+      - { text: "Aspirine 500 mg pour un mal de tête" }
+      - { text: "Amoxicilline, si un antibiotique est utile", correct: true }
+    explanation: "L'AINS et l'aspirine à forte dose font saigner. La clarithromycine fait monter le ticagrélor."
+    sources: [rcp-ticagrelor, rcp-aspirine75]
+
+  - id: q-saignement
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Saignement grave sous ticagrélor, dernière prise il y a 3 heures. Pourquoi la transfusion de plaquettes a-t-elle peu de chances d'aider ?"
+    options:
+      - { text: "Le ticagrélor détruit les plaquettes" }
+      - { text: "Le ticagrélor présent dans le sang freine aussi les plaquettes transfusées", correct: true }
+      - { text: "Les plaquettes transfusées n'ont pas de récepteur P2Y12" }
+      - { text: "Le ticagrélor bloque la fibrine" }
+    explanation: "Il se fixe et se décroche : tant qu'il circule, il atteint les plaquettes neuves."
+    sources: [rcp-ticagrelor]
+
+  - id: q-dent
+    type: qru
+    tracks: [odontologie]
+    stem: "Un patient sous aspirine et clopidogrel doit se faire arracher une prémolaire. Stent posé il y a trois mois. Que faire ?"
+    options:
+      - { text: "Arrêter le clopidogrel 7 jours avant" }
+      - { text: "Demander une prise de sang pour prédire le saignement" }
+      - { text: "Remplacer les deux par une héparine" }
+      - { text: "Extraire sans rien arrêter, avec suture et compression", correct: true }
+    explanation: "Arracher une dent est un geste à faible risque : on garde les deux. Aucun examen de sang ne prédit le saignement."
+    sources: [sfco-2015]
+
+  - id: q-preeclampsie
+    type: qru
+    tracks: [maieutique]
+    stem: "Une femme enceinte de 11 semaines a eu une prééclampsie à sa première grossesse. Que dit le texte français de 2015 ?"
+    options:
+      - { text: "Pas d'aspirine : elle est interdite toute la grossesse" }
+      - { text: "Aspirine à faible dose à commencer avant 20 semaines", correct: true }
+      - { text: "Aspirine à faible dose à commencer à 28 semaines" }
+      - { text: "Clopidogrel dès maintenant" }
+    explanation: "On commence avant 20 semaines, au mieux vers la fin du premier trimestre, et on poursuit au moins jusqu'à 35 semaines."
+    sources: [sfhta-grossesse-2015]
+
+  - id: q-infirmier
+    type: qru
+    tracks: [infirmier]
+    stem: "Un patient sous deux antiagrégants a des selles noires et le pouls à 115. La prise de 8 h l'attend. Que faire ?"
+    options:
+      - { text: "Donner la prise et noter dans le dossier" }
+      - { text: "Sauter la prise et le signaler à la relève" }
+      - { text: "Appeler le médecin tout de suite, avant de donner", correct: true }
+      - { text: "Donner la prise avec un repas" }
+    explanation: "Selles noires et pouls rapide : un saignement digestif est probable. La décision est médicale."
+    sources: [rcp-ticagrelor, rcp-aspirine75]
+
+  - id: q-podologue
+    type: qru
+    tracks: [reeducation]
+    stem: "Un patient sous aspirine vient pour un cor. Quelle conduite est juste ?"
+    options:
+      - { text: "Soigner sans arrêter, comprimer, vérifier que c'est sec", correct: true }
+      - { text: "Demander une semaine d'arrêt de l'aspirine" }
+      - { text: "Soigner seulement après une prise de sang de coagulation" }
+      - { text: "Demander au patient de sauter la prise du matin" }
+    explanation: "Le saignement dure un peu plus, mais se maîtrise en comprimant. L'arrêt, lui, expose à un accident."
+    sources: [rcp-aspirine75, has-scc-2021]

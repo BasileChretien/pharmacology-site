@@ -51,7 +51,7 @@ browser, at each change. Without JavaScript the reader keeps the picture and its
   part the calculation gives: volume to draw, dose by weight, percent, dilution, flow in mL/h,
   drops per minute, and mg/h to mL/h. Each mode starts on a worked example of the lesson.
 - `<Explorer title="…" task="…" items={[…]} />`: things to look at one by one. An item with a
-  `scene` (the names are listed in `Scene.astro`, `SceneAutonomic.astro`, `SceneAbsorption.astro`, `SceneVariability.astro`, `SceneCourse.astro`, `SceneVigilance.astro`, `ScenePrescribing.astro`, `SceneDispensing.astro`, `SceneAdministration.astro`, `SceneHemostasis.astro`, `ScenePain.astro`, `SceneInflammation.astro` and `SceneHeart.astro`) shows a pictogram with a switch between its
+  `scene` (the names are listed in `Scene.astro`, `SceneAutonomic.astro`, `SceneAbsorption.astro`, `SceneVariability.astro`, `SceneCourse.astro`, `SceneVigilance.astro`, `ScenePrescribing.astro`, `SceneDispensing.astro`, `SceneAdministration.astro`, `SceneHemostasis.astro`, `ScenePain.astro`, `SceneInflammation.astro`, `SceneHeart.astro` and `SceneHeartCare.astro`) shows a pictogram with a switch between its
   two states, and needs `off` and `on` sentences; `states` names the two states when they are
   not "without the drug" and "with the drug". `variant="scale"` lays the items along
   a scale, each with a `tick`. It works with CSS alone, up to eight items. With a single item
@@ -68,7 +68,7 @@ A site in another language translates the lessons and `src/i18n/fr.ts`, nothing 
   `src/i18n/fr.ts`. Templates use `{name}` placeholders, filled by `fill()`.
 - Formulas are TeX in the strings file, because symbols change with the language (CE50, EC50).
 - Numbers go through `numberFormatter(strings.locale)`: never `toFixed` into a text.
-- Pictograms hold no letters. Shapes carry the meaning: capsule for the drug, dot for an ion,
+- Pictograms hold no letters. Shapes carry the meaning: capsule for the drug, dot for an ion or a message of the body,
   square for a substrate, diamond for a protein.
 - Pictograms are drawn to be recognised, in the manner of a plain textbook plate: the digestive
   wall is a row of cells over a capillary with red cells, the intestine a coiled tube, the liver

@@ -1,0 +1,163 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-mecanisme
+    type: qru
+    tracks: [all]
+    stem: "Quel changement, à la surface de la cellule du foie, explique la baisse du LDL sous statine ?"
+    options:
+      - { text: "Moins de récepteurs du LDL" }
+      - { text: "Plus de récepteurs du LDL", correct: true }
+      - { text: "Moins de transporteurs du cholestérol NPC1L1" }
+      - { text: "Plus de PCSK9 accrochée aux récepteurs" }
+    explanation: "Le foie manque de cholestérol. Il sort des récepteurs pour en prendre dans le sang."
+    sources: [rcp-atorvastatine]
+
+  - id: q-enzyme
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quelle enzyme du foie est bloquée par les statines ? (nom usuel, avec son sigle)"
+    answer: "HMG-CoA réductase"
+    explanation: "Elle fabrique un précurseur du cholestérol, le mévalonate."
+    sources: [rcp-atorvastatine]
+
+  - id: q-objectif
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme de 58 ans a eu un infarctus il y a deux mois. Quel objectif de LDL viser ?"
+    options:
+      - { text: "Moins de 1,16 g/L" }
+      - { text: "Moins de 1,00 g/L" }
+      - { text: "Moins de 0,70 g/L" }
+      - { text: "Moins de 0,55 g/L", correct: true }
+    explanation: "Il est à très haut risque : moins de 0,55 g/L, avec au moins la moitié de moins qu'au départ."
+    sources: [lipides-2025]
+
+  - id: q-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Bilan fictif : cholestérol total 2,60 g/L, HDL 0,40 g/L, triglycérides 2,00 g/L. Quel est le LDL calculé par la formule de Friedewald, en g/L ?"
+    answer: "1,80"
+    explanation: "2,60 − 0,40 − 2,00 ÷ 5 = 1,80 g/L. La formule n'est plus valable au-dessus de 4 g/L de triglycérides."
+    sources: [lipides-2025]
+
+  - id: q-douleur
+    type: qru
+    tracks: [all]
+    stem: "Une femme sous atorvastatine a mal aux deux cuisses depuis trois semaines. Pas de fièvre, urines claires, force normale. Que faire ?"
+    options:
+      - { text: "Arrêter toute statine à vie" }
+      - { text: "Remplacer la statine par un fibrate" }
+      - { text: "Doser la CPK et chercher une autre cause ou une interaction", correct: true }
+      - { text: "La rassurer sans rien vérifier : les essais montrent que ce n'est jamais la statine" }
+    explanation: "La plupart des douleurs ne viennent pas de la statine. On vérifie avant de décider."
+    sources: [rcp-atorvastatine, ctt-muscle-2022]
+
+  - id: q-rhabdo
+    type: qrm
+    tracks: [all]
+    stem: "Quels signes imposent un avis le jour même sous statine ?"
+    options:
+      - { text: "Urines brunes", correct: true }
+      - { text: "Faiblesse : il ne se lève plus de sa chaise", correct: true }
+      - { text: "Douleurs musculaires avec fièvre et malaise", correct: true }
+      - { text: "Courbatures au lendemain d'un déménagement" }
+      - { text: "Une douleur d'une seule épaule quand il lève le bras" }
+    explanation: "Ces trois signes font craindre une rhabdomyolyse, qui peut abîmer le rein."
+    sources: [rcp-atorvastatine]
+
+  - id: q-interaction
+    type: qru
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Un patient sous simvastatine, allergique à la pénicilline, a une infection. Quel antibiotique est contre-indiqué avec sa statine ?"
+    options:
+      - { text: "La clarithromycine", correct: true }
+      - { text: "La doxycycline" }
+      - { text: "La fosfomycine" }
+      - { text: "La clindamycine" }
+    explanation: "La clarithromycine bloque le CYP3A4 et fait monter la simvastatine."
+    sources: [rcp-simvastatine]
+
+  - id: q-fusidique
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient sous atorvastatine doit prendre de l'acide fusidique en comprimés. Que faire de la statine ?"
+    options:
+      - { text: "La continuer à la même dose" }
+      - { text: "La prendre à douze heures d'intervalle" }
+      - { text: "L'arrêter, et la reprendre 7 jours après la fin de l'antibiotique", correct: true }
+      - { text: "La remplacer par de la simvastatine" }
+    explanation: "Des rhabdomyolyses, parfois mortelles, ont été rapportées. Espacer les prises ne protège pas."
+    sources: [rcp-atorvastatine]
+
+  - id: q-rein
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "La clairance d'une patiente est à 25 mL/min. Quelle statine est contre-indiquée ?"
+    options:
+      - { text: "L'atorvastatine" }
+      - { text: "La rosuvastatine", correct: true }
+      - { text: "Toutes" }
+      - { text: "Aucune" }
+    explanation: "La rosuvastatine est contre-indiquée sous 30 mL/min. L'atorvastatine ne demande pas d'adapter la dose."
+    sources: [rcp-rosuvastatine, rcp-atorvastatine]
+
+  - id: q-suite
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Après un infarctus, la statine à dose maximale est bien prise, mais le LDL reste à 0,80 g/L. Quel médicament ajouter d'abord ?"
+    options:
+      - { text: "Le fénofibrate" }
+      - { text: "La colestyramine" }
+      - { text: "L'évolocumab" }
+      - { text: "L'ézétimibe", correct: true }
+    explanation: "L'ézétimibe vient en deuxième. L'anti-PCSK9 est réservé à la troisième étape."
+    sources: [has-scc-2021]
+
+  - id: q-resine
+    type: qru
+    tracks: [pharmacie, infirmier, medecine]
+    stem: "Une patiente prend de la colestyramine à midi. À quelle heure peut-elle prendre sa lévothyroxine ?"
+    options:
+      - { text: "À midi, avec la résine" }
+      - { text: "À 11 h 45, juste avant" }
+      - { text: "À 14 h" }
+      - { text: "À 8 h", correct: true }
+    explanation: "Une à deux heures avant la résine, ou quatre heures après. À 11 h 45 ou à 14 h, la résine retient encore l'hormone."
+    sources: [rcp-questran]
+
+  - id: q-diabete
+    type: qru
+    tracks: [all]
+    stem: "Un patient veut arrêter sa statine car « elle donne le diabète ». Quelle réponse est juste ?"
+    options:
+      - { text: "Elle peut faire monter un peu la glycémie, mais le bénéfice l'emporte", correct: true }
+      - { text: "C'est faux, elle ne change jamais la glycémie" }
+      - { text: "C'est vrai, il faut l'arrêter dès que la glycémie monte" }
+      - { text: "C'est vrai, il faut la remplacer par un fibrate" }
+    explanation: "Dans un essai : 2,8 % de diabètes contre 2,3 % sous placebo, surtout chez des personnes proches du seuil."
+    sources: [rcp-rosuvastatine]
+
+  - id: q-sage-femme
+    type: qru
+    tracks: [maieutique]
+    stem: "Une femme de 36 ans sous rosuvastatine veut un enfant. Que lui conseiller ?"
+    options:
+      - { text: "Continuer, et arrêter dès que le test est positif" }
+      - { text: "Voir son médecin pour arrêter avant d'essayer", correct: true }
+      - { text: "Continuer pendant toute la grossesse" }
+      - { text: "Passer à la simvastatine, permise pendant la grossesse" }
+    explanation: "La statine est contre-indiquée pendant la grossesse, et chez une femme qui peut être enceinte sans contraception."
+    sources: [rcp-rosuvastatine]
+
+  - id: q-kine
+    type: qru
+    tracks: [reeducation]
+    stem: "Un patient sous statine a les mollets douloureux le lendemain d'une longue marche. Quelle conduite ?"
+    options:
+      - { text: "Lui dire d'arrêter sa statine" }
+      - { text: "Appeler le 15" }
+      - { text: "Penser à une courbature, adapter la séance, revoir dans quelques jours", correct: true }
+      - { text: "Demander une CPK le jour même" }
+    explanation: "La douleur suit un effort et touche le muscle qui a travaillé. L'effort fait aussi monter la CPK."
+    sources: [rcp-atorvastatine]

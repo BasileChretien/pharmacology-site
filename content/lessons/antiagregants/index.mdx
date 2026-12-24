@@ -1,0 +1,501 @@
+---
+title: "Les antiagrégants plaquettaires : un, deux, et jusqu'à quand"
+summary: "Aspirine, clopidogrel, ticagrélor, prasugrel : comment ils freinent la plaquette, pourquoi on les associe après un stent, et pourquoi on ne les arrête jamais seul."
+level: cycle-2
+tracks: [all]
+curriculum: ["med-r2c:330", "pha-internat:16", pha-a-patho, pha-a-suivi, ide-b1, ide-b3, mai-socle-pharmaco, odo-g-pharmaco, odo-a-risque, kine-ue3, podo-116]
+review:
+  status: drafted
+sources:
+  - id: rcp-aspirine75
+    title: "Acide acétylsalicylique Biogaran 75 mg, comprimé gastro-résistant (aspirine) : résumé des caractéristiques du produit, version du 10 août 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61143618/extrait"
+    accessed: 2026-12-23
+  - id: rcp-kardegic
+    title: "Kardégic 75 mg (acétylsalicylate de lysine) : résumé des caractéristiques du produit, version du 11 août 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64755969/extrait"
+    accessed: 2026-12-16
+  - id: rcp-clopidogrel-almus
+    title: "Clopidogrel Almus Pharma 75 mg, comprimé (clopidogrel) : résumé des caractéristiques du produit, version du 10 novembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68437921/extrait"
+    accessed: 2026-12-23
+  - id: rcp-ticagrelor
+    title: "Ticagrélor Biogaran 90 mg, comprimé (ticagrélor) : résumé des caractéristiques du produit, version du 29 janvier 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65532093/extrait"
+    accessed: 2026-12-23
+  - id: rcp-prasugrel
+    title: "Prasugrel BGR 10 mg, comprimé (prasugrel) : résumé des caractéristiques du produit, version du 21 août 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64503651/extrait"
+    accessed: 2026-12-23
+  - id: has-scc-2021
+    title: "Guide du parcours de soins, syndrome coronarien chronique, avril 2021"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/jcms/p_3279083/fr/guide-du-parcours-de-soins-syndrome-coronarien-chronique"
+    accessed: 2026-12-23
+  - id: esc-sca-critique-2024
+    title: "The evolving field of acute coronary syndrome management: a critical appraisal of the 2023 ESC guidelines, 2024"
+    publisher: "Journal of Clinical Medicine"
+    url: "https://doi.org/10.3390/jcm13071885"
+    accessed: 2026-12-23
+  - id: esc-sca-2024
+    title: "2023 ESC guidelines for the management of acute coronary syndromes (résumé), 2024"
+    publisher: "Clinical Cardiology"
+    url: "https://doi.org/10.1002/clc.24329"
+    accessed: 2026-12-23
+  - id: sfco-2015
+    title: "Gestion péri-opératoire des patients traités par antithrombotiques en chirurgie orale, juillet 2015 (copie ; édition officielle non comparée)"
+    publisher: "Société française de chirurgie orale"
+    url: "https://res-3.cloudinary.com/eugenol/image/upload/recommandations2015_bowhek.pdf"
+    accessed: 2026-12-23
+  - id: aspirine-primaire-2023
+    title: "Aspirin for the primary prevention of vascular ischemic events: an updated systematic review and meta-analysis, 2023 (résumé)"
+    publisher: "CJC Open"
+    url: "https://doi.org/10.1016/j.cjco.2023.08.011"
+    accessed: 2026-12-23
+  - id: eso-dapt-2021
+    title: "European Stroke Organisation expedited recommendation for the use of short-term dual antiplatelet therapy early after minor stroke and high-risk TIA, 2021 (résumé)"
+    publisher: "European Stroke Journal"
+    url: "https://doi.org/10.1177/23969873211000877"
+    accessed: 2026-12-23
+  - id: sfhta-grossesse-2015
+    title: "HTA et grossesse : consensus d'experts, décembre 2015"
+    publisher: "Société française d'hypertension artérielle"
+    url: "https://sfcardio.fr/wp-content/uploads/2025/02/HTA-et-grossesse-SFHTA.pdf"
+    accessed: 2026-12-23
+  - id: aspirine-preeclampsie-2024
+    title: "Aspirin at 75 to 81 mg daily for the prevention of preterm pre-eclampsia: systematic review and meta-analysis, 2024 (résumé)"
+    publisher: "Journal of Clinical Medicine"
+    url: "https://doi.org/10.3390/jcm13041022"
+    accessed: 2026-12-23
+  - id: ipp-2024
+    title: "Proton pump inhibitor for gastrointestinal bleeding in patients with myocardial infarction on dual-antiplatelet therapy, 2024 (résumé)"
+    publisher: "Journal of Epidemiology and Global Health"
+    url: "https://doi.org/10.1007/s44197-024-00267-9"
+    accessed: 2026-12-23
+updated: 2026-12-23
+---
+
+Un homme de 58 ans (patient fictif) a reçu un **stent** il y a six semaines, après un infarctus. C'est un petit treillis de métal qui tient ouverte une artère du cœur. On le pose avec un ballon : c'est l'**angioplastie**. Il prend de l'aspirine et du ticagrélor. Son dentiste doit lui arracher une molaire. Un ami lui dit : « Arrête tout une semaine avant, sinon tu vas saigner. » Il jette ses boîtes. Trois jours plus tard, sa poitrine se serre. Que s'est-il passé ? Réponse en fin de leçon.
+
+La plaquette et le caillot sont expliqués dans [l'hémostase et les antithrombotiques](../hemostase-antithrombotiques/). L'infarctus est dans [l'angor et l'infarctus](../angor-infarctus/).
+
+## Deux boutons sur la plaquette
+
+Quand une artère est blessée, la plaquette s'active et **appelle les autres**. Elle le fait par deux messages au moins :
+
+- le **thromboxane A2**, fabriqué par une enzyme, la **cyclo-oxygénase** (COX-1) ;
+- l'**ADP**, qui se fixe sur un récepteur, le **P2Y12**.
+
+L'**aspirine** coupe le premier message. Le **clopidogrel**, le **prasugrel** et le **ticagrélor** coupent le second : ce sont les **inhibiteurs de P2Y12**. Les deux boutons sont différents. Voilà pourquoi on peut associer l'aspirine à **un** inhibiteur de P2Y12, et jamais deux inhibiteurs de P2Y12 entre eux.
+
+Il existe aussi des antiagrégants **par la veine** : un inhibiteur de P2Y12, et les **anti-GP IIb/IIIa**, qui bloquent le lien entre deux plaquettes. Ils restent à l'hôpital, dans l'infarctus [[4]](#source-rcp-ticagrelor) [[3]](#source-rcp-clopidogrel-almus).
+
+<Explorer
+  title="Éteindre un message, puis l'autre"
+  task="Quelle cible pour quel médicament ?"
+  items={[
+    {
+      label: "Aspirine",
+      scene: "enzyme",
+      states: ["Sans aspirine", "Avec l'aspirine"],
+      text: "La cyclo-oxygénase de la plaquette.",
+      off: "Elle fabrique le message thromboxane A2.",
+      on: "Elle est bloquée pour toute la vie de la plaquette. Une plaquette n'en fabrique pas d'autre.",
+    },
+    {
+      label: "Inhibiteur de P2Y12",
+      scene: "receptor-blocked",
+      states: ["Avec l'ADP", "Avec le médicament"],
+      text: "Le récepteur P2Y12, à la surface de la plaquette.",
+      off: "L'ADP s'y fixe : la plaquette s'active.",
+      on: "Le médicament prend la place : l'ADP n'est plus entendu.",
+    },
+    {
+      label: "Le résultat",
+      scene: "hem-platelets",
+      states: ["Avant", "Sous antiagrégant"],
+      text: "Les plaquettes au bord de la blessure.",
+      off: "Elles se collent entre elles.",
+      on: "Elles se collent moins. Le caillot se forme moins bien, dans l'artère malade comme sur une coupure.",
+    },
+  ]}
+/>
+
+<Verif
+  question="Pourquoi associer aspirine et clopidogrel, mais pas clopidogrel et ticagrélor ?"
+  options={["Le clopidogrel et le ticagrélor visent la même cible : on ajoute du risque sans second mécanisme", "Le ticagrélor détruit le clopidogrel dans l'estomac", "L'aspirine empêche le clopidogrel de faire saigner"]}
+  correct={0}
+  explication="On associe deux mécanismes différents. L'association fait plus saigner, c'est son prix."
+/>
+
+## Les quatre médicaments
+
+Un **promédicament** est inactif quand on l'avale : le corps doit le transformer.
+
+| | Aspirine | Clopidogrel | Prasugrel | Ticagrélor |
+| --- | --- | --- | --- | --- |
+| **Cible** | COX-1 | P2Y12 | P2Y12 | P2Y12 |
+| **Promédicament ?** | Non | **Oui**, activé surtout par le CYP2C19 | **Oui** | Non |
+| **Blocage** | Irréversible | Irréversible | Irréversible | **Réversible** |
+| **Dose d'entretien** | 75 à 100 mg, 1 fois par jour | 75 mg, 1 fois par jour | 10 mg, 1 fois par jour | 90 mg, **2 fois** par jour |
+| **Première dose dans l'urgence** | Dose forte et forme rapide | 300 ou 600 mg | 60 mg | 180 mg |
+| **Force et régularité** | Ne se compare pas : autre cible | Variable d'un patient à l'autre | Plus fort que le clopidogrel | Plus fort que le clopidogrel |
+| **Arrêt avant une grosse opération, si le médecin le décide** | Le plus souvent, on la garde | **7 jours** | **7 jours** | **5 jours** |
+
+Sources : aspirine [[1]](#source-rcp-aspirine75) [[2]](#source-rcp-kardegic), clopidogrel [[3]](#source-rcp-clopidogrel-almus), prasugrel [[5]](#source-rcp-prasugrel), ticagrélor [[4]](#source-rcp-ticagrelor).
+
+### Pourquoi si peu d'aspirine ?
+
+La plaquette n'a pas de noyau : elle ne refabrique pas l'enzyme bloquée. De petites doses répétées suffisent donc à éteindre le message. Avec le **ticagrélor**, plus de 300 mg d'aspirine par jour est même déconseillé : il protégerait moins [[4]](#source-rcp-ticagrelor).
+
+### Pourquoi une « dose de charge » ?
+
+À la dose d'entretien, l'effet met plusieurs jours à s'installer. Dans un infarctus, on n'a pas ce temps. On donne donc d'emblée une dose forte, **une seule fois** : la **dose de charge**. Exception : chez une personne de plus de 75 ans traitée par thrombolyse, le clopidogrel se commence **sans** dose de charge [[3]](#source-rcp-clopidogrel-almus).
+
+### Pourquoi l'effet dure après l'arrêt
+
+Aspirine, clopidogrel et prasugrel abîment la plaquette **pour toujours**. Il faut attendre qu'elle soit remplacée. Une plaquette vit 7 à 10 jours environ [[3]](#source-rcp-clopidogrel-almus). Oublier un comprimé a donc peu d'effet ; arrêter une semaine enlève presque toute la protection.
+
+Le ticagrélor, lui, se **décroche**. Son effet tombe plus vite. Il se prend donc deux fois par jour.
+
+**Un oubli ?** Clopidogrel : moins de 12 heures après l'heure prévue, on le prend ; plus de 12 heures, on attend la prise suivante. Ticagrélor : on prend la dose suivante, à son heure. Dans tous les cas, on ne **double jamais** [[3]](#source-rcp-clopidogrel-almus) [[4]](#source-rcp-ticagrelor).
+
+<Explorer
+  title="Un comprimé oublié"
+  task="Que fait le patient ?"
+  items={[
+    { label: "Clopidogrel, oubli vu 5 heures après", text: "Moins de 12 heures : il le prend maintenant, et le suivant à l'heure habituelle." },
+    { label: "Clopidogrel, oubli vu 16 heures après", text: "Plus de 12 heures : il attend la prise suivante. Il ne double pas." },
+    { label: "Ticagrélor, dose du matin oubliée", text: "Il prend un seul comprimé, à l'heure de la dose suivante." },
+  ]}
+/>
+
+### Quand le clopidogrel marche mal
+
+Le clopidogrel doit être **activé** par le foie, surtout par l'enzyme **CYP2C19**. Deux cas où l'activation baisse [[3]](#source-rcp-clopidogrel-almus) :
+
+- **les gènes** : certaines personnes, dites **métaboliseurs lents**, activent mal le clopidogrel. L'effet est plus faible ;
+- **un autre médicament** : l'**oméprazole** et l'**ésoméprazole** freinent l'enzyme. L'association est **déconseillée**. Le pantoprazole et le lansoprazole la gênent moins.
+
+<Explorer
+  title="Activer ou non"
+  task="Que devient le clopidogrel avalé ?"
+  items={[
+    {
+      label: "Foie habituel",
+      scene: "fate-prodrug-block",
+      states: ["Avalé", "Après le foie"],
+      text: "Le comprimé n'agit pas tel quel.",
+      off: "La molécule est inactive : l'ADP agit toujours sur la plaquette.",
+      on: "Une petite partie devient active. Elle prend la place de l'ADP : la plaquette est bloquée.",
+    },
+    {
+      label: "Avec l'oméprazole",
+      scene: "level-lower",
+      states: ["Sans oméprazole", "Avec oméprazole"],
+      text: "La quantité de forme active dans le sang.",
+      off: "Elle est suffisante.",
+      on: "Elle baisse : la plaquette est moins freinée.",
+    },
+  ]}
+/>
+
+<Verif
+  question="Un patient sous clopidogrel a besoin de protéger son estomac. Que choisir ?"
+  options={["L'oméprazole", "Le pantoprazole", "L'ésoméprazole"]}
+  correct={1}
+  explication="Le pantoprazole diminue moins la forme active du clopidogrel."
+/>
+
+## Un seul antiagrégant, ou deux ?
+
+| Situation | Ce qu'on donne le plus souvent | Durée |
+| --- | --- | --- |
+| **Syndrome coronarien aigu** (infarctus, angor instable) | Aspirine **+** ticagrélor ou prasugrel ; clopidogrel si les deux sont impossibles [[7]](#source-esc-sca-critique-2024) | **12 mois** le plus souvent |
+| **Stent posé sans infarctus** | Aspirine **+** clopidogrel [[6]](#source-has-scc-2021) | **6 mois** ; 3 ou 1 si le risque de saigner est élevé |
+| **Ensuite, au long cours** | Un seul, en général l'**aspirine** [[6]](#source-has-scc-2021) | Sans limite prévue |
+| **AIT à haut risque ou petit AVC ischémique** (peu de signes), sans cause au cœur | Aspirine **+** clopidogrel, commencés dans les 24 heures [[3]](#source-rcp-clopidogrel-almus) [[11]](#source-eso-dapt-2021) | **21 jours**, puis un seul |
+| **AVC ischémique plus grave**, sans cause au cœur | **Un seul** antiagrégant ; le clopidogrel a cette indication [[3]](#source-rcp-clopidogrel-almus) | Au long cours |
+| **Artères des jambes malades** | Clopidogrel, ou aspirine [[6]](#source-has-scc-2021) | Au long cours |
+| **Aucune maladie des artères** | Le plus souvent, **rien** | — |
+
+Un **AIT** (accident ischémique transitoire) est un manque de sang bref dans le cerveau, dont les signes disparaissent.
+
+Avoir deux antiagrégants s'appelle la **bithérapie** (ou double antiagrégation, DAPT en anglais). La durée se **raccourcit** ou s'**allonge** selon deux risques : celui de boucher, celui de saigner [[6]](#source-has-scc-2021). Exemples : plus courte après un ulcère qui a saigné, plus longue après plusieurs infarctus. Dans les 30 premiers jours d'un syndrome coronarien aigu, on ne l'allège pas [[8]](#source-esc-sca-2024).
+
+<Explorer
+  title="Un an après le stent"
+  variant="scale"
+  task="Suivez le même patient fictif après son infarctus. À quel moment l'arrêt seul est-il le plus dangereux ?"
+  items={[
+    { tick: "Jour 1", label: "Rien ne recouvre encore le stent", text: "Le sang touche directement le treillis : les plaquettes s'y collent. C'est la période la plus dangereuse pour arrêter." },
+    { tick: "1 mois", label: "La paroi commence à le recouvrir", text: "Arrêter de soi-même peut encore boucher le stent d'un coup. On n'allège qu'avec le cardiologue." },
+    { tick: "6 mois", label: "On fait le point", text: "S'il saigne facilement, le cardiologue peut passer à un seul." },
+    { tick: "12 mois", label: "Un seul suffit, le plus souvent", text: "Le cardiologue arrête l'un des deux. L'autre continue." },
+  ]}
+/>
+
+### Prasugrel : pour qui, et surtout pas pour qui
+
+Le prasugrel est réservé au syndrome coronarien aigu **traité par angioplastie** [[5]](#source-rcp-prasugrel).
+
+- **Contre-indiqué** après un **AVC ou un AIT**, même ancien.
+- **75 ans ou plus** : en général déconseillé.
+- **Moins de 60 kg** : 5 mg au lieu de 10.
+
+### Et en cas de fibrillation auriculaire ?
+
+Le patient prend déjà un **anticoagulant**. Après un stent, il lui faudrait aussi deux antiagrégants, donc **trois** médicaments qui font saigner. On passe par étapes :
+
+1. **Les trois ensemble** (anticoagulant, aspirine, clopidogrel) : le moins longtemps possible, **une semaine au plus**, en général jusqu'à la sortie de l'hôpital. Plus longtemps seulement si le risque de boucher le stent est très haut, sur avis spécialisé.
+2. **Deux** : l'anticoagulant et **un** antiagrégant, le plus souvent le clopidogrel.
+3. **L'anticoagulant seul**, le plus souvent après la première année.
+
+L'anticoagulant oral **direct** est préféré à l'antivitamine K [[6]](#source-has-scc-2021) [[8]](#source-esc-sca-2024).
+
+### L'aspirine « pour prévenir », sans maladie
+
+Chez une personne qui n'a **aucune maladie des artères**, l'aspirine évite quelques accidents et provoque des saignements graves. Dans une synthèse de 14 essais et 167 587 personnes [[10]](#source-aspirine-primaire-2023) :
+
+- accidents du cœur et du cerveau : **10 % de moins** ;
+- saignement dans le crâne : **un tiers de plus** ;
+- autre saignement grave : **deux tiers de plus**.
+
+Ce sont des variations **relatives** : elles ne disent pas combien de personnes sont touchées. Le gain se paie en saignements. On ne la donne donc **pas à tout le monde**, et personne ne devrait la commencer seul.
+
+<Verif
+  question="Une femme de 55 ans, sans maladie connue, demande de l'aspirine « pour fluidifier le sang ». Que répondre ?"
+  options={["Oui, à petite dose elle est sans danger", "Oui, mais seulement l'hiver", "Non, pas sans avis médical : elle peut faire saigner plus qu'elle ne protège"]}
+  correct={2}
+  explication="Chez une personne sans maladie des artères, le bénéfice est petit et le saignement grave augmente."
+/>
+
+## Le prix à payer : le saignement
+
+Les bleus, le nez qui saigne, une coupure qui dure : fréquents, en général sans gravité. On **rassure**, sans arrêter le médicament.
+
+**Ce qui doit faire appeler le 15 :** selles **noires** et collantes, vomissement de sang, sang rouge dans les selles ou les urines, mal de tête brutal, faiblesse et pâleur.
+
+### Ce qui augmente le risque
+
+- L'**association** de deux antiagrégants, ou avec un **anticoagulant**.
+- Les **AINS** (ibuprofène, kétoprofène), même sans ordonnance. L'**ibuprofène** pose un second problème : pris en même temps, il peut empêcher l'aspirine d'agir sur la plaquette. C'est montré au laboratoire. Une prise isolée change sans doute peu de chose ; un usage régulier reste incertain, donc on l'évite [[1]](#source-rcp-aspirine75).
+- Certains **antidépresseurs** : les ISRS, comme la sertraline [[3]](#source-rcp-clopidogrel-almus).
+- L'âge, un ulcère ancien, un poids faible, une maladie du foie ou du rein.
+
+### Protéger l'estomac
+
+Un **inhibiteur de la pompe à protons** (IPP) réduit l'acide. Chez 100 556 Coréens traités par deux antiagrégants après un infarctus, ceux qui en prenaient ont eu **moins de saignements graves** du haut du tube digestif [[14]](#source-ipp-2024). Cette étude observe, elle ne tire pas au sort : elle ne prouve pas à elle seule. On discute donc un IPP chez un patient sous deux antiagrégants qui risque de saigner.
+
+### Quand ça saigne
+
+1. **Signe grave** (liste plus haut) : le **15**. **Comprimer**, si on peut.
+2. Le patient **n'arrête pas seul** : il appelle celui qui a prescrit. Pour un saignement grave, le médecin peut suspendre une prise, le temps d'y voir clair.
+3. Il n'y a **pas d'antidote**. Une transfusion de **plaquettes** peut aider sous clopidogrel ou prasugrel [[3]](#source-rcp-clopidogrel-almus) [[5]](#source-rcp-prasugrel). Sous **ticagrélor**, elle a **peu de chances de marcher** : le médicament qui circule bloque aussi les plaquettes neuves [[4]](#source-rcp-ticagrelor).
+
+<Explorer
+  title="Rassurer, appeler, ou le 15 ?"
+  task="Des patients fictifs sous aspirine et ticagrélor."
+  items={[
+    { label: "Un bleu au bras après un choc", text: "On rassure. On continue." },
+    { label: "Le nez saigne depuis 5 minutes", text: "Tête penchée en avant, on pince 10 minutes. S'il continue ensuite, on consulte." },
+    { label: "Selles noires depuis hier, vertige", text: "Saignement digestif probable : le 15." },
+    { label: "Mal de tête brutal, main maladroite", text: "Saignement ou AVC : le 15." },
+  ]}
+/>
+
+## Les autres effets, médicament par médicament
+
+| Médicament | À reconnaître |
+| --- | --- |
+| **Aspirine** | Mal à l'estomac, **ulcère** ; crise d'**asthme** chez les personnes sensibles aux AINS [[2]](#source-rcp-kardegic) |
+| **Clopidogrel** | Éruption ; très rarement, chute grave des plaquettes avec anémie (**PTT**, purpura thrombotique thrombopénique) : fièvre, confusion, taches rouges [[3]](#source-rcp-clopidogrel-almus) |
+| **Prasugrel** | Plus de saignements que le clopidogrel. Allergie **croisée** possible avec le clopidogrel [[5]](#source-rcp-prasugrel) |
+| **Ticagrélor** | **Essoufflement**, souvent léger et passager ; pouls lent ; acide urique et créatinine qui montent [[4]](#source-rcp-ticagrelor) |
+
+**L'essoufflement du ticagrélor** est un piège : il ressemble à une insuffisance cardiaque ou à une embolie. On examine **d'abord** le patient. Si tout est normal, on explique, et souvent cela passe sans arrêter [[4]](#source-rcp-ticagrelor).
+
+### Quand s'abstenir
+
+| Médicament | Contre-indications principales |
+| --- | --- |
+| **Aspirine à faible dose** | Ulcère en évolution, saignement, allergie ou asthme aux AINS, **clairance sous 30 mL/min**, insuffisance grave du foie, insuffisance cardiaque grave non contrôlée, **grossesse à partir de 24 semaines au-dessus de 100 mg par jour** [[2]](#source-rcp-kardegic) ; **méthotrexate** à plus de 15 ou 20 mg par semaine selon le produit [[1]](#source-rcp-aspirine75) [[2]](#source-rcp-kardegic) |
+| **Clopidogrel** | Saignement en cours, insuffisance grave du foie [[3]](#source-rcp-clopidogrel-almus) |
+| **Prasugrel** | Saignement en cours, **AVC ou AIT**, insuffisance grave du foie [[5]](#source-rcp-prasugrel) |
+| **Ticagrélor** | Saignement en cours, **saignement passé dans le crâne**, insuffisance grave du foie, inhibiteurs puissants du CYP3A4 (**clarithromycine**, kétoconazole, ritonavir) [[4]](#source-rcp-ticagrelor) |
+
+**Rein.** Le clopidogrel, le prasugrel et le ticagrélor ne demandent pas d'ajuster la dose. Mais le patient saigne plus facilement. Pour l'aspirine à faible dose, le résumé des caractéristiques du produit (RCP) la contre-indique sous 30 mL/min. Si vous la voyez prescrite à ce patient, **appelez le prescripteur** : c'est un choix qu'il doit confirmer.
+
+### Les autres interactions
+
+| Avec | Ce qui arrive | Que faire |
+| --- | --- | --- |
+| **Morphine** et autres opioïdes, dans l'infarctus | Les trois inhibiteurs de P2Y12 avalés arrivent plus tard et moins bien | Le médecin peut choisir un antiagrégant par la veine [[4]](#source-rcp-ticagrelor) [[3]](#source-rcp-clopidogrel-almus) [[5]](#source-rcp-prasugrel) |
+| **Ticagrélor** + **rifampicine** ou autre inducteur puissant du CYP3A4 | Le ticagrélor agit moins | Non recommandé [[4]](#source-rcp-ticagrelor) |
+| **Ticagrélor** + **digoxine** | La digoxine monte | Surveiller [[4]](#source-rcp-ticagrelor) |
+| **Ticagrélor** + **simvastatine** | La simvastatine monte : risque pour le muscle | Pas plus de 40 mg [[4]](#source-rcp-ticagrelor) |
+| **Clopidogrel** + **répaglinide** (antidiabétique) | Le répaglinide monte : hypoglycémie | Prudence, surveiller le sucre [[3]](#source-rcp-clopidogrel-almus) |
+
+<Explorer
+  title="Lequel éviter ?"
+  task="Pour chaque patient fictif, quel antiagrégant écarter ?"
+  items={[
+    { label: "AVC ischémique il y a dix ans", text: "Le prasugrel : contre-indiqué." },
+    { label: "Traité par clarithromycine", text: "Le ticagrélor : l'antibiotique ferait monter son taux. On change plutôt d'antibiotique." },
+    { label: "Asthme déclenché par l'ibuprofène", text: "L'aspirine. On demande l'avis du cardiologue pour la remplacer." },
+    { label: "82 ans, 50 kg", text: "Le prasugrel, déconseillé à cet âge. À 50 kg, il saignerait davantage." },
+  ]}
+/>
+
+## Ne jamais arrêter seul
+
+Arrêter trop tôt après un stent peut le **boucher d'un coup** : infarctus, décès [[5]](#source-rcp-prasugrel). Avant tout arrêt, une question : **qui a prescrit, pour quoi, et depuis quand ?** Et un appel à ce médecin : cardiologue après un stent, neurologue après un AVC.
+
+**Les gestes à petit risque** (dent arrachée, prise de sang, injection sous la peau) se font **sans arrêter** : on comprime plus longtemps.
+
+**Une grosse opération ?** Le chirurgien, l'anesthésiste et le cardiologue décident ensemble. Si on le peut, on **reporte** jusqu'à la fin des deux antiagrégants.
+
+<Verif
+  question="Stent posé il y a deux mois, opération de la hanche sans urgence prévue la semaine prochaine. Que faire d'abord ?"
+  options={["Arrêter les deux antiagrégants ce soir", "Appeler le cardiologue et discuter un report", "Remplacer les deux par de l'héparine"]}
+  correct={1}
+  explication="Le stent est récent. Une opération qui peut attendre attend. L'héparine n'agit pas sur la plaquette comme eux."
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · une date de fin sur l'ordonnance">
+
+- **Écrire la date de fin** de la bithérapie, et ce qu'on garde ensuite. Sans date, elle dure trop, ou s'arrête trop tôt.
+- **Changer de médicament** : la première dose de ticagrélor se prend **dans les 24 heures** qui suivent la dernière prise de l'autre inhibiteur de P2Y12 [[4]](#source-rcp-ticagrelor).
+- **Quand donner la charge de prasugrel ?** Infarctus sans sus-décalage, coronarographie prévue dans les 48 heures : **au moment de l'angioplastie**, pas avant. Donnée plus tôt, elle a fait saigner davantage [[5]](#source-rcp-prasugrel).
+- **Au comptoir** : ni ibuprofène, ni aspirine 500 mg contre la douleur. Le **paracétamol** convient. Attention aussi au ginkgo et aux compléments « pour la circulation » : demandez toujours ce qui est pris sans ordonnance.
+- L'aspirine **gastro-résistante** s'avale entière, 30 minutes avant le repas [[1]](#source-rcp-aspirine75). Le sachet se dissout dans l'eau : ce ne sont pas les mêmes conseils.
+
+<Explorer
+  title="Quatre ordonnances"
+  task="Délivrez-vous ? Les patients sont fictifs."
+  items={[
+    { label: "Aspirine 75 + ticagrélor 90 × 2, stent en novembre", text: "Oui. On vérifie que la date de fin est écrite." },
+    { label: "Clopidogrel + oméprazole", text: "On appelle : le pantoprazole gêne moins." },
+    { label: "Ticagrélor + clarithromycine", text: "Non. Contre-indiqué : on appelle pour un autre antibiotique." },
+    { label: "Prasugrel 10 mg, 54 kg", text: "On appelle : sous 60 kg, la dose est de 5 mg." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers · piquer, comprimer, surveiller">
+
+- **Prise de sang, injection** : on comprime **plus longtemps**, sans plier le bras, jusqu'à ce que ce soit sec. Une injection dans le **muscle** peut y laisser une poche de sang : on demande si une autre voie est possible.
+- Chaque jour : peau, gencives, urines, selles, point de ponction. Après une coronarographie, on surveille le **poignet ou l'aine** : gonflement, douleur, main froide.
+- **Avant un bloc** : on ne supprime jamais la prise « parce que le patient est à jeun ». On demande.
+- **Patient qui vomit** la dose après un stent récent : on appelle, on ne redonne pas de soi-même.
+- **À la sortie** : le patient sait dire pourquoi il en prend deux, jusqu'à quand, et qui appeler avant tout arrêt.
+
+<Explorer
+  title="Avant de donner le comprimé"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Bleu au point de piqûre", text: "On donne le comprimé, on note, on comprimera mieux." },
+    { label: "Selles noires ce matin", text: "On ne donne pas avant d'avoir appelé. Tension, pouls, tout de suite." },
+    { label: "Opération demain, rien d'écrit", text: "On appelle l'anesthésiste avant la prise." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · l'aspirine contre la prééclampsie">
+
+Ici, l'aspirine à faible dose sert à **prévenir la prééclampsie** : tension haute et atteinte des organes pendant la grossesse.
+
+- **Pour qui** (texte français de 2015) : les femmes qui ont **déjà eu** une prééclampsie [[12]](#source-sfhta-grossesse-2015). Des textes plus récents ou étrangers peuvent différer : suivez le protocole de votre maternité.
+- **Quand** : **avant 20 semaines** d'aménorrhée, au mieux à la fin du premier trimestre, jusqu'à **35 semaines** au moins [[12]](#source-sfhta-grossesse-2015).
+- **Dose** : 75 à 160 mg par jour dans ce texte [[12]](#source-sfhta-grossesse-2015). Une synthèse de 2024 ne montre **pas d'effet certain à 75-81 mg** ; l'effet a été montré à 150 mg [[13]](#source-aspirine-preeclampsie-2024).
+- **Le conflit à connaître** : le RCP **contre-indique** plus de 100 mg par jour à partir de 24 semaines [[2]](#source-rcp-kardegic). Une dose de 150 mg est donc une décision **médicale**, expliquée à la femme. À 24 semaines, la sage-femme ne baisse pas et n'arrête pas : elle vérifie que le médecin a choisi cette dose en le sachant, et jusqu'à quelle date.
+- **Allaitement** : déconseillé sous aspirine [[2]](#source-rcp-kardegic). La question se pose surtout si elle doit continuer après la naissance : avis médical.
+- **Péridurale** : l'anesthésiste doit connaître **tous** les antithrombotiques et l'heure de la dernière prise.
+- Clopidogrel : on préfère l'éviter pendant la grossesse [[3]](#source-rcp-clopidogrel-almus).
+
+<Explorer
+  title="Faible dose n'est pas dose d'antalgique"
+  task="Trois demandes fictives pendant la grossesse."
+  items={[
+    { label: "12 semaines, prééclampsie la fois d'avant", text: "Aspirine à faible dose à discuter avec le médecin dès maintenant." },
+    { label: "26 semaines, mal de tête, « j'ai de l'aspirine 500 »", text: "Non : dangereuse pour le bébé à cette dose. Et un mal de tête impose de prendre la tension." },
+    { label: "30 semaines, aspirine prescrite, « j'arrête ? »", text: "Pas seule. Elle se poursuit au moins jusqu'à 35 semaines, sauf avis du médecin." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · extraire sans arrêter">
+
+La règle de la Société française de chirurgie orale [[9]](#source-sfco-2015) :
+
+| Le patient prend | Geste à **faible** risque | Geste à **haut** risque |
+| --- | --- | --- |
+| **Un** antiagrégant | On **n'arrête pas** | On **n'arrête pas** |
+| **Deux** antiagrégants | On **n'arrête pas** | On demande **obligatoirement** l'avis du médecin prescripteur |
+
+**De quel côté tombe le geste ?** [[9]](#source-sfco-2015)
+
+- **Faible risque** : une dent arrachée, ou plusieurs dans **un même quart** de la bouche ; **un** implant ; un kyste de moins de 3 cm.
+- **Haut risque** : des dents arrachées dans **plusieurs quarts** ; une dent **incluse** ; des implants dans plusieurs quarts ; une greffe d'os ; un kyste de plus de 3 cm.
+
+- Aucune **prise de sang** ne prédit le saignement sous antiagrégant [[9]](#source-sfco-2015).
+- On prépare de quoi arrêter le sang **sur place** : compression, éponge à mettre dans l'alvéole, sutures. On garde le patient jusqu'à ce que ce soit sec.
+- **Le matin et en début de semaine**, pour pouvoir le revoir.
+- Douleur ensuite : **paracétamol**. Pas d'AINS.
+- Infection : pas de **clarithromycine** avec le ticagrélor.
+
+<Explorer
+  title="Au fauteuil"
+  task="Que faites-vous ? Les patients sont fictifs."
+  items={[
+    { label: "Aspirine seule, une dent à arracher", text: "On arrache, sans arrêter. Suture et compression." },
+    { label: "Aspirine et ticagrélor, une dent à arracher", text: "On extrait sans arrêter : c'est un geste à faible risque. Suture, compression, rendez-vous le matin." },
+    { label: "Aspirine et clopidogrel, kyste de 4 cm", text: "Haut risque : avis du prescripteur avant toute chose." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Rééducation et pédicurie-podologie · bleus, chutes, petites plaies">
+
+- **Bleus** : un massage appuyé en laisse. On allège la pression, on prévient le patient.
+- **Chute sur la tête** : avis médical **le jour même**, aux urgences, même s'il va bien. Un saignement peut venir plus tard. Prévenir les chutes fait donc partie du soin : chaussures, tapis, éclairage, équilibre.
+- **Mollet dur et très douloureux** après un effort : pensez à un saignement dans le muscle. On arrête la séance et on adresse au médecin le jour même.
+- **Essoufflement nouveau** sous ticagrélor : ce n'est pas forcément le médicament. On arrête la séance et on fait examiner le patient.
+- **Pédicure-podologue** : on soigne **sans faire arrêter**. On demande la liste des médicaments, on comprime plus longtemps, on vérifie que c'est sec avant de rechausser. Pour un geste plus sanglant (ongle à retirer), on appelle le médecin avant.
+
+<Explorer
+  title="Avant de commencer"
+  task="Deux antiagrégants, stent récent. Les patients sont fictifs."
+  items={[
+    { label: "Cor à enlever", text: "Oui. Geste doux, compression, pansement." },
+    { label: "« J'ai arrêté mes comprimés pour vous »", text: "On appelle le cardiologue tout de suite : c'est l'arrêt qui est dangereux." },
+    { label: "Tombé hier, mal de tête depuis", text: "Pas de séance : urgences." },
+  ]}
+/>
+
+</Bloc>
+
+## L'homme qui avait tout arrêté
+
+Six semaines après la pose, son stent n'était protégé que par ses comprimés. Le ticagrélor a cessé d'agir en quelques jours : des plaquettes ont pu **boucher le stent**. Poitrine qui se serre : c'est le **15**, tout de suite. La dent, elle, s'arrachait **sans rien arrêter**, avec une suture et une compression.
+
+## À retenir
+
+- Deux boutons : **COX-1** (aspirine) et **P2Y12** (clopidogrel, prasugrel, ticagrélor).
+- Syndrome coronarien aigu : deux antiagrégants, **12 mois** le plus souvent. Stent sans infarctus : **6 mois**. Ensuite **un seul**.
+- Clopidogrel : pas avec l'**oméprazole**. Ticagrélor : pas avec la **clarithromycine**. Prasugrel : jamais après un **AVC** ou un **AIT**.
+- **Pas d'AINS** en vente libre.
+- **Pas d'aspirine** préventive sans maladie des artères, sauf avis médical.
+- **Une** dent s'arrache **sans arrêter**.
+- Le patient n'arrête **jamais seul**. Il appelle celui qui a prescrit. Signe de saignement grave : le **15**.
