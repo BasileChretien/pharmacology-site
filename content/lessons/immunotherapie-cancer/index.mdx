@@ -1,0 +1,371 @@
+---
+title: "L'immunothérapie du cancer : lever le frein des défenses"
+summary: "Des anticorps qui relâchent les lymphocytes T contre la tumeur, parfois contre tout le corps ; et des cellules du patient, réarmées puis rendues."
+level: cycle-2
+tracks: [all]
+curriculum: [med-r2c:202, med-r2c:330, pha-internat:42, pha-internat:58, pha-a-suivi, pha-a-etp, core-pd, core-iatrogenie, ide-b3]
+review:
+  status: drafted
+sources:
+  - id: inca-ici-2025
+    title: "Prévention et gestion des effets indésirables des anticancéreux. Immunothérapies : inhibiteurs de points de contrôle immunitaire (janvier 2025)"
+    publisher: "Institut national du cancer"
+    url: "https://en-www.cancer.fr/content/download/106512/file/REFEIANTIK24_Immunotherapies_Inhibiteurs.pdf?version=1"
+    accessed: 2026-12-23
+  - id: ema-keytruda
+    title: "Keytruda (pembrolizumab) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/keytruda-epar-product-information_fr.pdf"
+    accessed: 2026-12-24
+  - id: ema-yervoy
+    title: "Yervoy (ipilimumab) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/yervoy-epar-product-information_fr.pdf"
+    accessed: 2026-12-24
+  - id: ema-kymriah
+    title: "Kymriah (tisagenlecleucel) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/kymriah-epar-product-information_fr.pdf"
+    accessed: 2026-12-24
+updated: 2026-12-24
+---
+
+**M. Caron**, 67 ans (personnage fictif), a un mélanome avancé. Il a reçu du **pembrolizumab** pendant six mois : la tumeur a fondu. Le traitement est **fini depuis deux mois**. Depuis dix jours, il est épuisé, il a des vertiges dès qu'il se lève, il vomit, il ne mange plus. « C'est la fatigue du cancer », dit sa fille. Son médecin lui trouve 85/50 de tension et une glycémie basse.
+
+Le médicament est arrêté. L'immunité, elle, continue.
+
+Avant de commencer : [les thérapies ciblées](../therapies-ciblees-hormonotherapie/) et [les médicaments qui freinent l'immunité](../immunosuppresseurs/). Ici, c'est l'inverse : on la **relâche**.
+
+## Un frein que la tumeur utilise
+
+Les **lymphocytes T** tuent les cellules anormales. Pour ne pas attaquer le corps, ils portent des **freins**, les **points de contrôle** :
+
+- **PD-1**, un frein à la surface du lymphocyte. Quand une cellule lui présente **PD-L1**, le lymphocyte s'arrête ;
+- **CTLA-4**, un autre frein, qui agit plus tôt, quand le lymphocyte s'active.
+
+Beaucoup de tumeurs se couvrent de PD-L1 : elles **appuient sur le frein**. Un **inhibiteur de point de contrôle** est un anticorps qui se place **entre** les deux. Le lymphocyte repart à l'attaque [[2]](#source-ema-keytruda) [[3]](#source-ema-yervoy).
+
+PD-1 et CTLA-4 sont des **récepteurs** du lymphocyte. PD-L1 est la **clé** (le **ligand**) qui actionne PD-1 ; PD-L2 en est une autre.
+
+| Cible | Médicaments, par exemple |
+| --- | --- |
+| **PD-1** | **pembrolizumab**, **nivolumab**, cémiplimab |
+| **PD-L1** | atézolizumab, avélumab, durvalumab |
+| **CTLA-4** | **ipilimumab**, trémélimumab |
+
+D'après [[1]](#source-inca-ici-2025).
+
+- **Où ?** Mélanome, poumon, rein, tête et cou, et d'autres. Parfois on cherche d'abord **PD-L1** sur la tumeur [[2]](#source-ema-keytruda).
+- **Comment ?** Une perfusion, par exemple 200 mg de pembrolizumab toutes les 3 semaines ou 400 mg toutes les 6 semaines [[2]](#source-ema-keytruda).
+- **Demi-vie** du pembrolizumab : environ **22 jours**. L'effet sur l'immunité dure **bien plus** [[2]](#source-ema-keytruda) [[1]](#source-inca-ici-2025).
+- **Deux ensemble** (ipilimumab + nivolumab) : plus d'effet, et **plus de dégâts** [[1]](#source-inca-ici-2025).
+
+<Explorer
+  title="Relâcher le frein"
+  task="Trouvez où se place l'anticorps."
+  items={[
+    { label: "Lymphocyte et tumeur", scene: "brake-release", states: ["Freiné", "Relâché"], off: "La tumeur se branche sur le lymphocyte, à gauche. Il ne bouge plus.", on: "L'anticorps s'est glissé entre les deux. Le lymphocyte attaque, la tumeur se fissure.", text: "Le médicament ne touche pas la tumeur. Il libère celui qui la tue." },
+  ]}
+/>
+
+<Verif
+  question="Comment le pembrolizumab agit-il sur la tumeur ?"
+  options={["Il casse son ADN", "Il coupe ses vaisseaux", "Il libère les lymphocytes T qui l'attaquent"]}
+  correct={2}
+  explication="C'est un anticorps contre PD-1, un frein du lymphocyte. Beaucoup de chimiothérapies abîment l'ADN ; le bévacizumab coupe les vaisseaux."
+/>
+
+## Le prix : l'immunité attaque le corps
+
+Un lymphocyte sans frein peut attaquer **n'importe quel organe**. On parle d'**effet indésirable immunomédié**. Il ressemble à une **maladie auto-immune**, pas à une toxicité de chimiothérapie [[1]](#source-inca-ici-2025).
+
+<Explorer
+  title="Une attaque qui déborde"
+  task="Comparez l'effet voulu et l'effet redouté."
+  items={[
+    { label: "La cible de l'attaque", scene: "body-fire", states: ["La tumeur", "Les organes"], off: "L'attaque vise la tumeur.", on: "Des foyers d'inflammation s'allument partout dans le corps.", text: "Peau, intestin, foie, poumon, glandes, cœur, nerfs, articulations : aucun organe n'est à l'abri." },
+  ]}
+/>
+
+**Trois règles à graver** [[1]](#source-inca-ici-2025) :
+
+1. **N'importe quand** : souvent dans les premiers mois, mais aussi **des mois après l'arrêt**.
+2. **N'importe où** : un signe nouveau et inexpliqué fait chercher un effet immunomédié.
+3. **Le patient ne se soigne pas seul** : il appelle, et montre sa **carte d'alerte**.
+
+| Organe | Ce que le patient ressent | Quand, le plus souvent |
+| --- | --- | --- |
+| **Peau** | boutons, démangeaisons | 3 à 6 semaines |
+| **Thyroïde** | cœur rapide, puis fatigue, frilosité, poids qui monte | 4 à 12 semaines |
+| **Intestin** | diarrhée, sang, douleur du ventre | 1 à 4 mois |
+| **Poumon** | toux, essoufflement, fièvre | 2 à 3 mois |
+| **Hypophyse** (la glande de commande) | **maux de tête**, fatigue profonde | 1 à 5 mois |
+| **Surrénale** | épuisement, tension basse, vomissements | 2 à 5 mois, ou **après l'arrêt** |
+| **Pancréas** | soif, urines abondantes, amaigrissement : **diabète** | 5 mois |
+| **Foie** | souvent **rien** : prise de sang | 1 à 15 semaines |
+| **Rein** | souvent **rien** : la créatinine monte | 3 à 4 mois |
+| **Articulations** | doigts, épaules raides et gonflés | 3 à 6 mois |
+| **Cœur** | essoufflement, douleur, malaise | **premier mois**, puis jusqu'à 3 mois |
+| **Muscles et nerfs** | faiblesse, paupières qui tombent, avaler difficile | 3 premiers mois |
+
+D'après [[1]](#source-inca-ici-2025). Ce sont des délais habituels : aucun n'est une limite.
+
+**Les plus fréquents** : fatigue, peau, diarrhée, thyroïde, articulations. **Les plus redoutés** : poumon, intestin, et surtout la **myocardite** (inflammation du cœur), rare (1 à 2 %) mais parfois mortelle [[1]](#source-inca-ici-2025).
+
+**Certains guérissent rarement** : thyroïde, surrénale, diabète. La glande est détruite. On donne l'hormone, souvent **à vie**, et l'immunothérapie peut souvent continuer.
+
+<Verif
+  question="Quatre mois après sa dernière perfusion de nivolumab, une patiente a une diarrhée avec du sang. Peut-on penser à l'immunothérapie ?"
+  options={["Non, le médicament est éliminé", "Oui, même à distance de l'arrêt", "Non, l'intestin n'est jamais touché"]}
+  correct={1}
+  explication="L'effet sur l'immunité survit au médicament. On cherche aussi une infection, mais on appelle l'oncologue sans attendre."
+/>
+
+## Avant la première perfusion : un point de départ
+
+Pour voir ce qui change, il faut savoir d'où l'on part [[1]](#source-inca-ici-2025) :
+
+- poids, peau, **saturation en oxygène**, selles habituelles ;
+- numération (le compte des cellules du sang), rein, foie, glycémie ;
+- **TSH** (thyroïde) et **cortisol à 8 heures** (surrénale) ;
+- hépatites B et C, VIH ;
+- électrocardiogramme et **troponine** (une protéine qui sort du cœur abîmé) ;
+- scanner du thorax.
+
+**On regarde aussi l'ordonnance** [[1]](#source-inca-ici-2025) :
+
+- **corticoïde** : sous **10 mg par jour** de prednisone, si possible, au départ. Il peut affaiblir l'effet ;
+- **inhibiteur de la pompe à protons (IPP) et AINS** : ils augmentent le risque pour le rein et l'intestin. Est-ce encore utile ?
+- **vaccins** : les inactivés et à ARN messager, oui. Les **vivants** : non recommandés.
+
+**Maladie auto-immune connue ?** Ce n'est **pas une contre-indication**, mais une poussée est à craindre : le spécialiste et l'oncologue suivent ensemble. **Greffe d'organe** : le **rejet** peut toucher jusqu'à la moitié des greffés [[1]](#source-inca-ici-2025).
+
+## Que faire quand cela arrive
+
+**Le grade décide.** On classe la gravité de 1 (gêne légère) à 4 (vie en danger).
+
+| Grade | Immunothérapie | Traitement |
+| --- | --- | --- |
+| **1** | on continue en général, sous surveillance | on traite la gêne |
+| **2** | **on suspend** | souvent un **corticoïde** : 0,5 à 1 mg/kg par jour de prednisone selon l'organe |
+| **3** (grave) | on suspend ; la reprise se discute | **hôpital**, corticoïde **par la veine** |
+| **4** (vie en danger) | on arrête, le plus souvent pour toujours | **soins intensifs**, corticoïde **par la veine** |
+
+D'après [[1]](#source-inca-ici-2025). **Exceptions** : les **glandes** se traitent surtout par l'hormone qui manque ; au moindre doute sur le **cœur** ou les **nerfs**, on suspend quel que soit le grade.
+
+**Le corticoïde** [[1]](#source-inca-ici-2025) :
+
+- **on cherche une infection** avant, sans retarder ;
+- pas de mieux en **2 à 3 jours** dans les formes graves : avis d'expert, second immunosuppresseur (infliximab dans la colite, par exemple) ;
+- **on descend lentement**, sur au moins **un mois**. Trop vite, l'inflammation repart ;
+- **20 mg par jour ou plus pendant 4 semaines** : on discute le cotrimoxazole, un antibiotique qui prévient la **pneumocystose**, une infection du poumon par un champignon.
+
+<Explorer
+  variant="scale"
+  title="Combien de selles, quelle conduite ?"
+  task="Montez les grades."
+  items={[
+    { label: "Moins de 4 selles de plus par jour que d'habitude", tick: "Grade 1", text: "Surveillance rapprochée. Boire, manger peu de fibres. Lopéramide possible, sur avis de l'équipe." },
+    { label: "4 à 6 selles de plus, ou grade 1 depuis plus de 15 jours", tick: "Grade 2", text: "On suspend l'immunothérapie. Corticoïde par la bouche." },
+    { label: "7 selles de plus ou davantage, ou fièvre", tick: "Grade 3 ou plus", text: "Hôpital. Corticoïde par la veine. Lopéramide interdit : il cache une perforation et l'aggrave." },
+  ]}
+/>
+
+### La thyroïde, en deux temps
+
+La glande attaquée se vide d'abord de son hormone, puis n'en fait plus [[1]](#source-inca-ici-2025) :
+
+1. **Trop d'hormone** (hyperthyroïdie), vers 4 à 6 semaines : cœur rapide, nervosité, ou rien. Si cela gêne, un **bêtabloquant**. Les antithyroïdiens ne servent à rien. On suspend l'immunothérapie seulement si c'est sévère.
+2. **Pas assez** (hypothyroïdie), vers 8 à 12 semaines : **lévothyroxine**. L'immunothérapie continue.
+
+**Avant la lévothyroxine, on vérifie le cortisol.** Si la surrénale manque aussi, on donne l'**hydrocortisone d'abord** : l'hormone thyroïdienne seule peut déclencher une crise. Voir [la thyroïde](../thyroide/).
+
+**Pourquoi la surrénale manque-t-elle ?** Deux pannes : la glande elle-même est détruite, ou bien l'**hypophyse**, qui la commande, est enflammée. Les maux de tête font penser à la seconde. Dans les deux cas, on donne de l'hydrocortisone.
+
+### Quatre urgences
+
+**Le cœur.** Essoufflement, douleur, palpitations, malaise, **ou faiblesse musculaire** dans les 3 mois : électrocardiogramme et troponine **le jour même**. Si la myocardite est probable : on suspend, hôpital sous surveillance du rythme, puis **méthylprednisolone** (un corticoïde) **500 à 1 000 mg par jour par la veine** pendant 3 à 5 jours si elle est confirmée [[1]](#source-inca-ici-2025).
+
+**Le poumon.** Toux ou essoufflement nouveau : scanner vite, on suspend pendant ce temps. Forme avec symptômes : prednisone **1 mg/kg par jour** ; forme grave : par la veine [[1]](#source-inca-ici-2025).
+
+**La surrénale.** Tension basse, vomissements, épuisement : **100 mg d'hydrocortisone** en injection **tout de suite**, avant le résultat du cortisol, et on perfuse. Plus tard : hydrocortisone chaque jour, carte d'urgence, ampoule injectable à la maison [[1]](#source-inca-ici-2025). Voir [l'arrêt des corticoïdes](../corticoides-arret/).
+
+**Le diabète.** Soif, urines, amaigrissement : **glycémie** immédiate. L'acidocétose peut survenir en quelques jours ; il faut de l'**insuline** [[1]](#source-inca-ici-2025) [[2]](#source-ema-keytruda).
+
+**Exemple (cas fictif).** Pneumopathie avec symptômes, homme de 70 kg. Prednisone 1 mg/kg par jour : **70 mg** par jour, puis descente sur 4 à 6 semaines au moins.
+
+<Verif
+  question="Diarrhée à 9 selles de plus par jour avec du sang, sous ipilimumab. Que ne donne-t-on pas ?"
+  options={["Un corticoïde par la veine", "Des perfusions d'eau et de sel", "Du lopéramide"]}
+  correct={2}
+  explication="C'est un grade 3 au moins. Le lopéramide est contre-indiqué : l'intestin enflammé peut se perforer."
+/>
+
+## Les cellules CAR-T : réarmer les siennes
+
+On prélève les **lymphocytes T du patient**. Au laboratoire, on leur ajoute un gène : il fabrique un récepteur artificiel, le **CAR**, qui reconnaît la tumeur. On les multiplie. Une **chimiothérapie** courte fait de la place, puis, **2 à 14 jours** après sa fin, on les **rend au même patient**, **une seule fois** [[4]](#source-ema-kymriah).
+
+**Exemple** : le **tisagenlecleucel** vise **CD19**, une marque des lymphocytes B. Il traite certaines leucémies et certains lymphomes [[4]](#source-ema-kymriah).
+
+<Explorer
+  title="De la veine à la veine"
+  task="Suivez la cellule."
+  items={[
+    { label: "Un lymphocyte transformé", scene: "cell-refit", states: ["Prélevé", "Rendu"], off: "Le lymphocyte vient du patient. Il ne reconnaît pas la tumeur.", on: "Il porte maintenant des récepteurs neufs. Il attaque la tumeur, qui se fissure.", text: "La poche porte l'identité du patient : elle ne peut servir à personne d'autre." },
+  ]}
+/>
+
+**Deux orages à surveiller** [[4]](#source-ema-kymriah) :
+
+| | **Relargage de cytokines** | **Toxicité pour le cerveau** |
+| --- | --- | --- |
+| **Ce qui se passe** | les cellules libèrent beaucoup de messagers de l'inflammation | le cerveau est touché par l'inflammation |
+| **Signes** | **fièvre élevée**, frissons, tension basse, manque d'oxygène | **confusion**, mots qui manquent, convulsions |
+| **Quand** | le plus souvent dans les **10 premiers jours**, vers le 3ᵉ | vers le **6ᵉ au 9ᵉ jour**, parfois jusqu'à **8 semaines** ou plus |
+| **Traitement** | **tocilizumab**, disponible **avant** la perfusion : il bloque le récepteur de l'**interleukine 6**, un de ces messagers ; parfois un corticoïde | selon le protocole du centre |
+
+D'après [[4]](#source-ema-kymriah).
+
+**Ensuite** [[4]](#source-ema-kymriah) :
+
+- rester à **moins de 2 heures** de l'hôpital pendant **4 semaines** au moins ;
+- **ne pas conduire** pendant **8 semaines** ;
+- **carte d'alerte** toujours sur soi ;
+- plus de lymphocytes B, les cellules qui préparent les **anticorps** : ils manquent, parfois longtemps. Infections à surveiller, et anticorps de donneurs (**immunoglobulines**) si besoin ;
+- **globules et plaquettes bas** pendant des semaines : fièvre et saignement se signalent aussitôt ;
+- **un autre cancer** peut apparaître : la surveillance dure **toute la vie** ;
+- pas de vaccin **vivant** avant le retour des défenses ;
+- **plus jamais** de don de sang, d'organe ou de cellules.
+
+**Fièvre après des CAR-T** : on ne la traite pas seul. Le centre décide du tocilizumab et d'un éventuel corticoïde, selon un protocole précis.
+
+## Grossesse et fertilité
+
+- **Inhibiteurs de points de contrôle** : non recommandés pendant la grossesse et l'allaitement. Chez la souris, bloquer ce frein augmente les pertes de fœtus [[2]](#source-ema-keytruda). **Contraception** pendant le traitement, puis **1 à 5 mois** selon le médicament [[1]](#source-inca-ici-2025) ; 4 mois après le pembrolizumab [[2]](#source-ema-keytruda).
+- **CAR-T** : non recommandées pendant la grossesse [[4]](#source-ema-kymriah).
+- **Fertilité** : on en parle avant. Voir [prévenir les effets d'une chimiothérapie](../chimiotherapie-effets-prevention/).
+
+## Quand appeler
+
+| Signe | Conduite |
+| --- | --- |
+| **Douleur dans la poitrine, malaise, essoufflement brutal** | **15 (112)** |
+| **Confusion, convulsion, grande faiblesse** | **15 (112)** ; après des CAR-T, on prévient **aussi** le centre |
+| **Tension basse, vomissements, épuisement** | **15 (112)** : la surrénale peut-être |
+| **Fièvre dans les semaines après des CAR-T** | centre spécialisé, **immédiatement** |
+| **Toux ou essoufflement nouveau** | équipe, **le jour même** |
+| **Diarrhée** | équipe, **le jour même** |
+| **Soif intense, urines abondantes** | glycémie **le jour même** |
+| **Maux de tête inhabituels, vision trouble** | équipe, **le jour même** |
+| **Boutons, démangeaisons** | équipe, sous 24 à 48 heures ; **aussitôt** si fièvre, cloques ou plaies |
+
+D'après [[1]](#source-inca-ici-2025) [[4]](#source-ema-kymriah).
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
+
+- **Demandez toujours** : « Avez-vous reçu une immunothérapie, même il y a un an ? » [[1]](#source-inca-ici-2025).
+- **Fatigue inexpliquée** : TSH, T4, cortisol à 8 heures, glycémie, sodium, troponine selon le tableau [[1]](#source-inca-ici-2025).
+- **Au comptoir** : diarrhée, toux ou boutons sous immunothérapie ne se conseillent pas, ils s'**adressent** [[1]](#source-inca-ici-2025).
+- **Relisez** l'inhibiteur de la pompe à protons, les AINS et tout corticoïde ajouté [[1]](#source-inca-ici-2025).
+
+<Explorer
+  title="Au cabinet et au comptoir"
+  task="Que proposez-vous ?"
+  items={[
+    { label: "Lopéramide demandé, carte « pembrolizumab »", text: "Pas de vente. Appel de l'équipe le jour même." },
+    { label: "Oméprazole pris depuis des années sans raison", text: "On en discute l'arrêt avant la première perfusion." },
+    { label: "TSH à 45 sous nivolumab", text: "Lévothyroxine. Vérifier d'abord la surrénale. Le nivolumab peut continuer." },
+    { label: "Fatigue musculaire et paupière tombante", text: "Urgence : muscles, nerfs et cœur. Électrocardiogramme et troponine aussitôt." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers">
+
+- **Avant chaque perfusion**, passez la liste : peau, selles, souffle, poids, tête, fatigue. Une réponse nouvelle : on appelle **avant** de brancher [[1]](#source-inca-ici-2025).
+- **On peut décaler** une perfusion : il n'y a pas d'urgence à injecter [[1]](#source-inca-ici-2025).
+- **CAR-T** : vérifiez l'identité sur la poche et le bracelet ; température, tension et état de conscience plusieurs fois par jour la première semaine [[4]](#source-ema-kymriah).
+
+<Explorer
+  title="Avant de brancher"
+  task="On perfuse ?"
+  items={[
+    { label: "« Je tousse depuis trois jours »", text: "Non. Saturation, puis appel du médecin." },
+    { label: "Rougeurs légères sur les bras, sans fièvre", text: "On montre au médecin, qui décide." },
+    { label: "Tocilizumab absent du service, CAR-T prévues ce matin", text: "On ne perfuse pas : il doit être là avant." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique">
+
+- **Contraception** : pendant, puis 1 à 5 mois selon le médicament [[1]](#source-inca-ici-2025).
+- **Grossesse sous immunothérapie** : appel de l'oncologue le jour même [[2]](#source-ema-keytruda).
+- **Fatigue et tension basse** chez une femme traitée récemment : pensez à l'**hypophyse** et à la **surrénale**, pas seulement à l'accouchement [[1]](#source-inca-ici-2025).
+
+<Explorer
+  title="Vos réflexes"
+  task="Répondez."
+  items={[
+    { label: "Pembrolizumab arrêté il y a 2 mois, projet d'enfant", text: "Encore 2 mois de contraception au moins, et l'avis de l'oncologue." },
+    { label: "Test positif sous nivolumab", text: "Appel de l'oncologue le jour même." },
+    { label: "Maux de tête et épuisement chez une ancienne patiente", text: "Cortisol et avis le jour même." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie">
+
+- **Bouche sèche, plaies, plaques blanches** : l'immunothérapie peut les provoquer. Écrivez à l'oncologue [[1]](#source-inca-ici-2025).
+- **AINS** : évitez-les, pour le rein et l'intestin [[1]](#source-inca-ici-2025).
+- **Corticoïde** : ne prescrivez pas une cure courte sans l'accord de l'oncologue [[1]](#source-inca-ici-2025).
+- **Patient sous hydrocortisone** depuis l'immunothérapie : sa surrénale ne répond plus au stress. Avant une extraction, appelez son endocrinologue. Voir [l'arrêt des corticoïdes](../corticoides-arret/).
+
+<Explorer
+  title="Au fauteuil"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Ibuprofène envisagé après une extraction", text: "Plutôt paracétamol." },
+    { label: "Plaies diffuses de la bouche et boutons", text: "Appel de l'oncologue aussitôt : la peau peut être touchée gravement." },
+    { label: "Extraction, patient sous hydrocortisone", text: "On appelle son endocrinologue avant : la dose peut devoir être augmentée." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie, ergothérapie, orthophonie, podologie">
+
+- **Kinésithérapie** : essoufflement nouveau, palpitations ou **faiblesse musculaire** : pas d'effort. Douleur dans la poitrine, malaise : **15 ou 112**. Sinon, appel de l'équipe **tout de suite**, avant la fin de la séance [[1]](#source-inca-ici-2025). L'activité physique régulière, elle, réduit la fatigue.
+- **Ergothérapie** : doigts gonflés et raides le matin : signalez-le dans la journée ; c'est peut-être une arthrite [[1]](#source-inca-ici-2025).
+- **Orthophonie** : voix qui faiblit, **fausses routes** nouvelles, paupières tombantes : **urgence**, muscles et nerfs peuvent être touchés [[1]](#source-inca-ici-2025). Après des CAR-T, un mot qui manque : **15**, et on prévient le centre **immédiatement** [[4]](#source-ema-kymriah).
+- **Podologie** : boutons ou décollements de la peau du pied : pas de soin, appel de l'équipe [[1]](#source-inca-ici-2025).
+
+<Explorer
+  title="En séance"
+  task="Quelle urgence ?"
+  items={[
+    { label: "Il ne monte plus un escalier depuis trois jours", text: "Pas d'effort. Appel de l'équipe tout de suite : cœur, muscle ou poumon." },
+    { label: "Épaules raides, deux mois après le début", text: "Signalement le jour même. Pas de corticoïde sans l'oncologue." },
+    { label: "CAR-T il y a 9 jours, elle cherche ses mots", text: "15 ou 112, et on prévient le centre." },
+    { label: "Cloques sur les pieds et fièvre", text: "15 ou 112." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- Un inhibiteur de point de contrôle **ne tue pas la tumeur** : il **relâche le frein** (PD-1, PD-L1, CTLA-4) du lymphocyte T.
+- Effets **immunomédiés** : n'importe quel organe, n'importe quand, **même des mois après l'arrêt**.
+- **Le patient ne se soigne pas seul.** Il appelle et montre sa carte.
+- **Grade 2 : on suspend. Grade 3 : hôpital et corticoïde par la veine**, puis descente sur un mois au moins.
+- **Diarrhée grave : pas de lopéramide.**
+- **Cœur, poumon, surrénale, diabète** : quatre urgences.
+- **CAR-T** : fièvre, on appelle le centre **immédiatement** ; confusion, le **15** aussi. Tocilizumab prêt avant.
+
+**Et M. Caron ?** Tension basse, vomissements, glycémie basse, épuisement : l'immunothérapie a peut-être détruit ses **surrénales**, deux mois après la dernière perfusion [[1]](#source-inca-ici-2025). Le médecin appelle le **15** et cherche aussi une infection. On prélève le cortisol, et on injecte **100 mg d'hydrocortisone** sans attendre le résultat. Deux jours plus tard, il est debout. Il prendra de l'hydrocortisone chaque jour, probablement à vie, avec une carte et une ampoule d'urgence. Sa tumeur, elle, n'a pas repris.

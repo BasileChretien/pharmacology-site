@@ -1,0 +1,178 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: epo-fer-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une patiente en insuffisance rénale chronique reçoit de la darbépoétine depuis trois mois, sans manquer d'injection. L'hémoglobine reste à 8,9 g/dL. Ferritine : 20 µg/L. Que faire d'abord ?"
+    options:
+      - { text: "Doubler la darbépoétine" }
+      - { text: "Corriger le manque de fer", correct: true }
+      - { text: "Changer de marque d'EPO" }
+      - { text: "Attendre trois mois de plus à la même dose" }
+    explanation: "L'ordre est donné, mais le matériau manque. On cherche aussi un saignement."
+    sources: [ema-aranesp]
+
+  - id: epo-regle-q
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous EPO, un patient passe de 9,8 à 12,3 g/dL en quatre semaines. Quelles propositions sont justes ?"
+    options:
+      - { text: "La montée est trop rapide", correct: true }
+      - { text: "On baisse la dose", correct: true }
+      - { text: "On vise 14 g/dL pour qu'il soit moins fatigué" }
+      - { text: "On contrôle la tension", correct: true }
+    explanation: "Il a gagné 2,5 g/dL en quatre semaines et dépasse 12. Caillots et hypertension menacent."
+    sources: [ema-aranesp]
+
+  - id: epo-tension-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Avant l'injection d'EPO, la tension est à 185/110, contrôlée deux fois. Que faites-vous ?"
+    options:
+      - { text: "Injecter la moitié de la dose" }
+      - { text: "Injecter puis reprendre la tension" }
+      - { text: "Ne pas injecter et appeler le médecin", correct: true }
+      - { text: "Injecter par la veine" }
+    explanation: "L'hypertension mal contrôlée est une contre-indication : crise hypertensive et convulsions sont possibles."
+    sources: [ema-aranesp]
+
+  - id: ferinj-dose-q
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Cas fictif. Femme de 42 kg. Carboxymaltose ferrique en perfusion, plafond par dose : 20 mg/kg, sans dépasser 1 000 mg. Le produit contient 50 mg de fer par mL. Quel volume maximal peut-elle recevoir en une perfusion, en mL ?"
+    answer: "16,8"
+    explanation: "42 × 20 = 840 mg, sous les 1 000 mg. 840 ÷ 50 = 16,8 mL."
+    sources: [rcp-ferinject]
+
+  - id: ferinj-besoin-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme de 78 kg, hémoglobine à 9 g/dL, manque de fer prouvé, fer oral inefficace. Son besoin total est de 2 000 mg. Comment donner le carboxymaltose ferrique ?"
+    options:
+      - { text: "2 000 mg en une perfusion" }
+      - { text: "1 560 mg, puis 440 mg le lendemain" }
+      - { text: "1 000 mg, puis 1 000 mg une semaine plus tard", correct: true }
+      - { text: "1 000 mg par jour, deux jours de suite" }
+    explanation: "20 mg/kg donneraient 1 560 mg, mais le plafond est de 1 000 mg par semaine."
+    sources: [rcp-ferinject]
+
+  - id: fer-tox-q
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Cas fictif. Un enfant de 16 kg a avalé 12 comprimés de fer à 80 mg. Quelle dose a-t-il reçue, en mg/kg ?"
+    answer: "60"
+    explanation: "12 × 80 = 960 mg ; 960 ÷ 16 = 60 mg/kg. Dès 20 mg/kg, le fer est toxique : 15 ou centre antipoison."
+    sources: [rcp-tardyferon]
+
+  - id: fer-conseil-q
+    type: qrm
+    tracks: [all]
+    stem: "Quels conseils donner avec un comprimé de sulfate ferreux ?"
+    options:
+      - { text: "L'avaler entier avec de l'eau", correct: true }
+      - { text: "Le ranger hors de portée des enfants", correct: true }
+      - { text: "Le sucer lentement s'il est difficile à avaler" }
+      - { text: "Des selles noires sont attendues", correct: true }
+    explanation: "Sucé ou croqué, il brûle la bouche et tache les dents. S'il est difficile à avaler, on change de forme."
+    sources: [rcp-tardyferon]
+
+  - id: fer-grossesse-q
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Femme enceinte de 10 semaines, ferritine à 14 µg/L, hémoglobine à 10,4 g/dL. Quel traitement ?"
+    options:
+      - { text: "Du carboxymaltose ferrique par la veine" }
+      - { text: "Une érythropoïétine" }
+      - { text: "Rien avant le deuxième trimestre" }
+      - { text: "Du fer par la bouche avec de l'acide folique", correct: true }
+    explanation: "Le fer par la veine est exclu au premier trimestre. La prise orale suffit le plus souvent."
+    sources: [rcp-ferinject, has-capital-sanguin-2022]
+
+  - id: gcsf-date-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "La chimiothérapie se termine jeudi à 15 h. Quand faire la première injection de filgrastim, au plus tôt ?"
+    options:
+      - { text: "Jeudi à 16 h" }
+      - { text: "Vendredi à 8 h" }
+      - { text: "Vendredi à 15 h", correct: true }
+      - { text: "Le jour où les neutrophiles seront au plus bas" }
+    explanation: "Il faut 24 heures au moins. Plus tôt, les cellules poussées à se diviser seraient détruites."
+    sources: [rcp-filgrastim]
+
+  - id: gcsf-rate-q
+    type: qru
+    tracks: [all]
+    stem: "Un homme sous filgrastim a une douleur brutale sous les côtes à gauche, qui va dans l'épaule gauche. Il est pâle. Que faire ?"
+    options:
+      - { text: "Donner du paracétamol : ce sont les os" }
+      - { text: "Appeler le 15 ou le 112", correct: true }
+      - { text: "Attendre la prise de sang de demain" }
+      - { text: "Sauter l'injection du soir et rappeler demain" }
+    explanation: "La rate, gonflée, peut se rompre et saigner."
+    sources: [rcp-filgrastim]
+
+  - id: neutro-hormone-q
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Complétez : le filgrastim imite le facteur qui stimule les neutrophiles, dont le sigle est ________."
+    answer: "G-CSF"
+    explanation: "Granulocyte colony-stimulating factor. Le pegfilgrastim en est la forme de longue durée."
+    sources: [rcp-filgrastim]
+
+  - id: romi-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Une patiente a arrêté le romiplostim il y a huit jours. Elle veut se faire extraire une dent demain. Que faut-il avant tout ?"
+    options:
+      - { text: "Reprendre le romiplostim le matin même" }
+      - { text: "Se fier aux plaquettes du mois dernier" }
+      - { text: "Un taux de plaquettes du jour", correct: true }
+      - { text: "Une ordonnance d'antibiotique préventif" }
+    explanation: "À l'arrêt, les plaquettes peuvent chuter en peu de temps."
+    sources: [ema-nplate]
+
+  - id: cas-colon
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Homme de 71 ans, sans chimiothérapie, hémoglobine à 9,5 g/dL, ferritine à 9 µg/L, tension à 170/100. Quelles propositions sont justes ?"
+    options:
+      - { text: "Commencer du fer", correct: true }
+      - { text: "Chercher un saignement du tube digestif", correct: true }
+      - { text: "Commencer une EPO sans attendre" }
+      - { text: "Traiter la tension", correct: true }
+    explanation: "Le manque de fer explique l'anémie. L'EPO n'a pas sa place ici, et la tension l'interdirait."
+    sources: [rcp-tardyferon, ema-aranesp]
+
+  - id: filgrastim-dose-q
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Cas fictif. Filgrastim : 5 µg/kg par jour. Patient de 72 kg. La seringue contient 0,6 mg par mL. Quel volume injecter chaque jour, en mL ?"
+    answer: "0,6"
+    explanation: "72 × 5 = 360 µg, soit 0,36 mg. 0,36 ÷ 0,6 = 0,6 mL. En pratique, l'équipe arrondit souvent à une seringue entière."
+    sources: [rcp-filgrastim]
+
+  - id: ferritine-inflammation-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Avant une prothèse de hanche, un patient atteint de polyarthrite a une hémoglobine à 11,2 g/dL, une ferritine à 180 µg/L et une saturation de la transferrine à 12 %. Que conclure ?"
+    options:
+      - { text: "La ferritine est haute : le fer ne manque pas" }
+      - { text: "Il faut une EPO sans fer" }
+      - { text: "Le fer manque : l'inflammation fait monter la ferritine", correct: true }
+      - { text: "Il est en surcharge en fer" }
+    explanation: "Avant une opération, un seul des deux critères suffit : ferritine sous 100 ou saturation sous 20 %."
+    sources: [has-capital-sanguin-2022]
+
+  - id: gcsf-fievre-q
+    type: qru
+    tracks: [all]
+    stem: "Neuf jours après sa chimiothérapie, une patiente sous filgrastim a mal au bassin et 38,6 °C. Quelle conduite ?"
+    options:
+      - { text: "Du paracétamol : le filgrastim explique les os et la fièvre" }
+      - { text: "Un arrêt du filgrastim et un contrôle dans deux jours" }
+      - { text: "Un appel immédiat du service", correct: true }
+      - { text: "Une seconde injection de filgrastim le même jour" }
+    explanation: "Les os font mal à cause du filgrastim, mais la fièvre se traite comme une neutropénie fébrile jusqu'à preuve du contraire."
+    sources: [rcp-filgrastim]

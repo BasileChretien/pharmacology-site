@@ -1,0 +1,549 @@
+---
+title: "La chimiothérapie classique : bloquer la division des cellules"
+summary: "Quatre façons de bloquer une cellule qui se divise, les globules qui chutent puis remontent, et un organe à protéger pour chaque médicament."
+level: cycle-2
+tracks: [all]
+curriculum: [med-r2c:330, med-r2c:sdd-254, pha-internat:42, pha-g-patho, pha-a-suivi, core-pd, core-iatrogenie, ide-b3]
+review:
+  status: drafted
+sources:
+  - id: rcp-doxorubicine
+    title: "Doxorubicine Accord 2 mg/ml, solution pour perfusion (doxorubicine) : résumé des caractéristiques du produit, version du 20 novembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62783375/extrait"
+    accessed: 2026-12-23
+  - id: rcp-cyclophosphamide
+    title: "Endoxan 500 mg, poudre pour solution injectable (cyclophosphamide) : résumé des caractéristiques du produit, version du 21 mai 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64635418/extrait"
+    accessed: 2026-12-23
+  - id: rcp-cisplatine
+    title: "Cisplatine Accord 1 mg/ml, solution à diluer pour perfusion (cisplatine) : résumé des caractéristiques du produit, version du 30 juin 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62426576/extrait"
+    accessed: 2026-12-23
+  - id: rcp-oxaliplatine
+    title: "Oxaliplatine Accord 5 mg/ml, solution à diluer pour perfusion (oxaliplatine) : résumé des caractéristiques du produit, version du 27 octobre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67228961/extrait"
+    accessed: 2026-12-23
+  - id: rcp-fluorouracile
+    title: "Fluorouracile Accord 50 mg/ml, solution à diluer pour perfusion (fluorouracile) : résumé des caractéristiques du produit, version du 15 juin 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65502207/extrait"
+    accessed: 2026-12-23
+  - id: rcp-capecitabine
+    title: "Capecitabine Biogaran 500 mg, comprimé pelliculé (capécitabine) : résumé des caractéristiques du produit, version du 4 septembre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61174695/extrait"
+    accessed: 2026-12-23
+  - id: rcp-methotrexate-inj
+    title: "Methotrexate Accord 25 mg/ml, solution injectable (méthotrexate) : résumé des caractéristiques du produit, version du 10 septembre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/63592711/extrait"
+    accessed: 2026-12-23
+  - id: rcp-vincristine
+    title: "Vincristine Hospira 2 mg/2 ml, solution injectable (vincristine) : résumé des caractéristiques du produit, version du 10 novembre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60219803/extrait"
+    accessed: 2026-12-23
+  - id: rcp-paclitaxel
+    title: "Paclitaxel Ahcl 6 mg/ml, solution à diluer pour perfusion (paclitaxel) : résumé des caractéristiques du produit, version du 6 janvier 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65394660/extrait"
+    accessed: 2026-12-23
+  - id: rcp-irinotecan
+    title: "Irinotecan Accord 20 mg/mL, solution à diluer pour perfusion (irinotécan) : résumé des caractéristiques du produit, version du 7 avril 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65484054/extrait"
+    accessed: 2026-12-23
+  - id: rcp-etoposide
+    title: "Etoposide Accord 20 mg/mL, solution à diluer pour perfusion (étoposide) : résumé des caractéristiques du produit, version du 22 octobre 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60815657/extrait"
+    accessed: 2026-12-23
+  - id: rcp-ifosfamide
+    title: "Holoxan 1000 mg, poudre pour solution injectable (ifosfamide) : résumé des caractéristiques du produit, version du 21 mai 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61848140/extrait"
+    accessed: 2026-12-23
+  - id: rcp-mesna
+    title: "Uromitexan 400 mg/4 mL, solution à diluer pour perfusion (mesna) : résumé des caractéristiques du produit, version du 21 mai 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/69566673/extrait"
+    accessed: 2026-12-23
+  - id: rcp-bleomycine
+    title: "Bleomycine Accord 15000 UI, poudre pour solution injectable / pour perfusion (bléomycine) : résumé des caractéristiques du produit, version du 12 mai 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60033389/extrait"
+    accessed: 2026-12-23
+  - id: rcp-folinate
+    title: "Folinate de calcium Aguettant 50 mg, poudre pour solution injectable (folinate de calcium) : résumé des caractéristiques du produit, version du 3 août 2018"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64937231/extrait"
+    accessed: 2026-12-23
+  - id: inca-has-dpd-2018
+    title: "Recherche d’un déficit en dihydropyrimidine déshydrogénase visant à prévenir certaines toxicités sévères associées aux traitements comportant du 5-fluorouracile ou de la capécitabine (décembre 2018)"
+    publisher: "Institut national du cancer et Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2018-12/recherche_dun_deficit_en_dihydropyrimidine_deshydrogenase_visant_a_prevenir_certaines_toxicites_severes_associees_aux_traite.pdf"
+    accessed: 2026-12-23
+  - id: ansm-dpd-2021
+    title: "Médicaments à base de 5-fluorouracile, capécitabine, tegafur et flucytosine : recherche du déficit en DPD (mis à jour le 13 septembre 2021)"
+    publisher: "ANSM"
+    url: "https://ansm.sante.fr/informations-de-securite/impression/2203"
+    accessed: 2026-12-23
+  - id: ema-fasturtec
+    title: "Fasturtec (rasburicase) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/fasturtec-epar-product-information_fr.pdf"
+    accessed: 2026-12-24
+updated: 2026-12-24
+---
+
+**Mme Renaud**, 52 ans (personnage fictif), a un cancer du sein. Hier, elle a reçu sa première **cure** (une séance, suivie d'un repos) : **doxorubicine** et **cyclophosphamide**. Ce matin, ses urines sont rouge orangé. « C'est du sang ? » Elle appelle la pharmacie.
+
+Un seul des deux médicaments colore l'urine. L'autre peut faire saigner la vessie. Il faut connaître les deux pour lui répondre.
+
+Avant de commencer : [les globules et leur chute sous un médicament](../effets-indesirables/), [les médicaments contre les vomissements](../antiemetiques/). La suite : [prévenir et surveiller les effets d'une chimiothérapie](../chimiotherapie-effets-prevention/), puis [les thérapies ciblées](../therapies-ciblees-hormonotherapie/).
+
+## Viser ce qui se divise
+
+Une cellule cancéreuse se divise sans contrôle. La **chimiothérapie classique** est faite de médicaments **cytotoxiques** : ils abîment une cellule surtout quand elle **se divise**.
+
+Leur défaut découle de leur action. Ils ne reconnaissent pas la tumeur : ils touchent **toutes** les cellules qui se divisent vite.
+
+| Tissu sain qui se divise vite | Ce que l'on voit |
+| --- | --- |
+| **Moelle osseuse** | globules blancs, plaquettes et globules rouges chutent |
+| **Bouche et intestin** | plaies de la bouche (**mucite**), diarrhée |
+| **Racine des cheveux** | **alopécie** : les cheveux tombent |
+| **Testicules et ovaires** | fertilité menacée, parfois pour toujours |
+| **Embryon** | malformations : **contraception** obligatoire |
+
+D'après [[1]](#source-rcp-doxorubicine) [[5]](#source-rcp-fluorouracile) [[2]](#source-rcp-cyclophosphamide).
+
+<Explorer
+  title="Une arme qui ne trie pas"
+  task="Comparez avant et après."
+  items={[
+    { label: "Tumeur et tissu sain", scene: "fast-cells", states: ["Avant", "Après"], off: "À gauche, des cellules de tumeur. À droite, un tissu sain qui se renouvelle vite.", on: "Le médicament touche les deux côtés. Des cellules disparaissent à gauche, mais aussi à droite.", text: "Le tissu sain peut se reconstruire entre deux cures. C'est ce délai que l'on attend." },
+  ]}
+/>
+
+## Quatre façons de bloquer la division
+
+Pour se diviser, une cellule **copie** son ADN, puis **répartit** les deux copies. Chaque famille bloque une étape.
+
+| Famille | Exemples | Cible | Effet sur la cellule |
+| --- | --- | --- | --- |
+| **Alkylants** et **sels de platine** | cyclophosphamide, ifosfamide ; **cisplatine**, oxaliplatine | l'**ADN** lui-même | ils s'y **accrochent** : l'ADN ne peut plus être copié |
+| **Antimétabolites** | **méthotrexate**, **5-fluorouracile** (5-FU), capécitabine | les **enzymes** qui fabriquent les briques de l'ADN (les **nucléotides**) | la copie s'arrête, faute de matériau |
+| **Intercalants** | **doxorubicine** (une **anthracycline**) | l'**ADN** : elle se glisse entre ses barreaux | plus de copie ni de lecture |
+| **Inhibiteurs de topoisomérase** | **irinotécan** (topoisomérase **I**), **étoposide** (**II**) | l'enzyme qui **détord** l'ADN en le coupant un instant | la coupure reste : l'ADN casse |
+| **Poisons du fuseau** | **vincristine**, **paclitaxel** | la **tubuline**, qui forme des câbles, les **microtubules** ; ensemble, ces câbles font le **fuseau** | les deux copies ne se séparent plus |
+
+D'après [[2]](#source-rcp-cyclophosphamide) [[4]](#source-rcp-oxaliplatine) [[7]](#source-rcp-methotrexate-inj) [[5]](#source-rcp-fluorouracile) [[1]](#source-rcp-doxorubicine) [[10]](#source-rcp-irinotecan) [[11]](#source-rcp-etoposide) [[8]](#source-rcp-vincristine) [[9]](#source-rcp-paclitaxel).
+
+- **Vincristine et paclitaxel** visent tous deux les câbles. La vincristine se fixe sur la tubuline et arrête la cellule en pleine division (en **métaphase**). Le paclitaxel **fige** les câbles déjà montés, qui ne se démontent plus [[8]](#source-rcp-vincristine) [[9]](#source-rcp-paclitaxel).
+- **Le moment compte pour certains.** L'étoposide agit surtout quand la cellule finit de copier son ADN ou s'apprête à se diviser (phases **S** tardive et **G2**) [[11]](#source-rcp-etoposide).
+- **Bléomycine** : elle **casse** les brins d'ADN [[14]](#source-rcp-bleomycine). On la range à part.
+
+<Explorer
+  title="Où chaque famille bloque"
+  task="Ouvrez une étape, puis donnez le médicament."
+  items={[
+    { label: "L'ADN est accroché", tick: "Alkylants, platines", scene: "dna-bridge", states: ["Copie possible", "ADN accroché"], off: "Les deux brins s'ouvrent. La copie avance.", on: "Le médicament forme un pont sur l'ADN. Les brins ne s'ouvrent plus : pas de copie.", text: "Cyclophosphamide, cisplatine, oxaliplatine." },
+    { label: "Les briques manquent", tick: "Antimétabolites", scene: "dna-brick", states: ["Briques en place", "Chantier arrêté"], off: "Les briques s'alignent une à une.", on: "Le médicament empêche la brique suivante d'arriver. La chaîne s'arrête.", text: "Méthotrexate, 5-fluorouracile, capécitabine." },
+    { label: "L'ADN reste cassé", tick: "Topoisomérase", scene: "dna-knot", states: ["ADN détordu", "Enzyme bloquée"], off: "L'enzyme a détordu l'ADN, puis est repartie. L'ADN est entier.", on: "Le médicament coince l'enzyme sur l'ADN ouvert. La coupure reste.", text: "Irinotécan, étoposide." },
+    { label: "Les copies ne se séparent plus", tick: "Fuseau", scene: "spindle-pull", states: ["Câbles tendus", "Câbles hors d'usage"], off: "Les câbles tirent une copie de chaque côté.", on: "Les câbles ne tirent plus. Les deux copies restent au milieu.", text: "Vincristine, paclitaxel." },
+  ]}
+/>
+
+<Verif
+  question="Quel médicament empêche la cellule de fabriquer les briques de son ADN ?"
+  options={["La vincristine", "Le cisplatine", "Le méthotrexate"]}
+  correct={2}
+  explication="C'est un antimétabolite. Le cisplatine s'accroche à l'ADN déjà fait ; la vincristine bloque les câbles."
+/>
+
+## Des cures, et un creux entre les deux
+
+**La dose** se calcule presque toujours en **mg par m²** de surface du corps, estimée d'après la taille et le poids.
+
+**Exemple (cas fictif).** Doxorubicine 60 mg/m², surface 1,7 m² : 60 × 1,7 = **102 mg**.
+
+**On donne des cures espacées**, souvent de 3 semaines. La doxorubicine revient toutes les 3 à 4 semaines [[1]](#source-rcp-doxorubicine) ; le cisplatine, toutes les 3 à 6 semaines [[3]](#source-rcp-cisplatine). Pourquoi attendre ? Pour laisser remonter les globules.
+
+| Médicament | Les neutrophiles au plus bas (**nadir**) | Retour |
+| --- | --- | --- |
+| **Doxorubicine** | 10ᵉ au 14ᵉ jour [[1]](#source-rcp-doxorubicine) | vers le 21ᵉ jour |
+| **5-fluorouracile** | 9ᵉ au 14ᵉ jour [[5]](#source-rcp-fluorouracile) | 21ᵉ au 28ᵉ jour |
+| **Étoposide** | 10ᵉ au 14ᵉ jour environ [[11]](#source-rcp-etoposide) | plus tard, selon les patients |
+
+D'autres médicaments ont un autre calendrier : on lit celui du protocole.
+
+**Les neutrophiles** sont les globules blancs qui tuent les bactéries. Une fièvre (**neutropénie fébrile**) pendant le creux est une **urgence** : [on la détaille ici](../chimiotherapie-effets-prevention/).
+
+<Explorer
+  title="Le creux et la remontée"
+  task="Comparez, puis dites quand la fièvre inquiète le plus."
+  items={[
+    { label: "Les neutrophiles après une cure", scene: "count-dip", states: ["Sans cure", "Après une cure"], off: "La courbe reste loin au-dessus du seuil en pointillés.", on: "Après le médicament, la courbe plonge sous le seuil, puis remonte.", text: "Le creux se situe souvent entre le 9e et le 14e jour." },
+    { label: "La tumeur, cure après cure", scene: "cycle-steps", states: ["Une seule cure", "Trois cures"], off: "La tumeur diminue, puis repousse.", on: "Chaque cure la fait redescendre avant qu'elle ait repoussé.", text: "Trop espacer laisse repousser. Trop rapprocher ne laisse pas les globules remonter." },
+  ]}
+/>
+
+**Pourquoi associer plusieurs médicaments ?** Pour frapper à plusieurs étapes, et pour ne pas additionner les mêmes dégâts sur un seul organe.
+
+**Avant chaque cure**, on vérifie : numération sanguine, rein, foie, état de la bouche. Avec le paclitaxel, par exemple, on n'injecte pas si les neutrophiles sont sous **1 500/mm³** ou les plaquettes sous **100 000/mm³** [[9]](#source-rcp-paclitaxel).
+
+## Un organe à protéger pour chaque médicament
+
+La chute des globules est commune à presque tous. Le reste est une **signature**.
+
+| Médicament | Organe | Ce que l'on fait |
+| --- | --- | --- |
+| **Doxorubicine** | **cœur** | échographie du cœur, **dose totale** comptée à vie |
+| **Cyclophosphamide, ifosfamide** | **vessie** | boire, **mesna** |
+| **Cisplatine** | **rein, oreille, nerfs** | perfusions d'eau salée, surveillance |
+| **Oxaliplatine** | **nerfs**, réveillés par le froid | éviter le froid |
+| **Vincristine** | **nerfs** et **intestin** | prévenir la constipation, **voie veineuse seulement** |
+| **Paclitaxel** | **nerfs**, allergie | corticoïde et antihistaminiques **avant** chaque perfusion (**prémédication**) |
+| **Bléomycine** | **poumon** | tests du souffle, dose totale limitée |
+| **Irinotécan** | **intestin** | lopéramide prêt à la maison |
+| **5-FU, capécitabine** | bouche, intestin, cœur, mains et pieds | **test DPD** avant |
+| **Méthotrexate** à forte dose | **rein**, moelle | eau, urines alcalines, **acide folinique** |
+
+D'après [[1]](#source-rcp-doxorubicine) [[2]](#source-rcp-cyclophosphamide) [[3]](#source-rcp-cisplatine) [[4]](#source-rcp-oxaliplatine) [[8]](#source-rcp-vincristine) [[9]](#source-rcp-paclitaxel) [[14]](#source-rcp-bleomycine) [[10]](#source-rcp-irinotecan) [[5]](#source-rcp-fluorouracile) [[7]](#source-rcp-methotrexate-inj).
+
+### Le cœur et la doxorubicine
+
+La doxorubicine peut affaiblir le cœur **des mois ou des années** après. Le risque dépend de la **dose cumulée** : tout ce que la personne a reçu dans sa vie [[1]](#source-rcp-doxorubicine).
+
+- Insuffisance cardiaque : environ **1 à 2 %** à 300 mg/m². Le risque monte ensuite.
+- **550 mg/m²** : dose totale à ne pas dépasser. Moins si le thorax a reçu des rayons, ou avec un autre médicament toxique pour le cœur.
+- **Toutes les anthracyclines comptent** : une autre reçue avant augmente aussi le risque.
+- On suit la **fraction d'éjection du ventricule gauche** (FEVG : la part de sang que le cœur chasse à chaque battement), et on arrête aux premiers signes d'altération.
+
+**Exemple (cas fictif).** 6 cures de 60 mg/m² font 6 × 60 = 360 mg/m². Une rechute dix ans après ? Il reste au plus 550 − 360 = **190 mg/m²**, soit 3 cures de 60 mg/m², sous réserve que le cœur aille bien.
+
+<Explorer
+  title="La dose de toute une vie"
+  task="Comparez deux cures et quatre cures."
+  items={[
+    { label: "Doses qui s'ajoutent", scene: "heart-total", states: ["Peu reçu", "Trop reçu"], off: "Deux doses. Le total reste sous la limite en pointillés.", on: "Les doses s'ajoutent et passent la limite. Le cœur se dilate et faiblit.", text: "Le compteur ne revient jamais à zéro, même après dix ans." },
+  ]}
+/>
+
+<Verif
+  question="Une patiente a reçu 300 mg/m² de doxorubicine il y a douze ans. Que fait-on de ce chiffre ?"
+  options={["On l'ajoute à toute nouvelle dose", "On l'oublie après cinq ans", "On le divise par deux"]}
+  correct={0}
+  explication="La dose cumulée compte toute la vie. C'est pourquoi elle doit figurer dans le dossier et sur les courriers."
+/>
+
+### La vessie : cyclophosphamide et ifosfamide
+
+Le foie active le cyclophosphamide [[2]](#source-rcp-cyclophosphamide). Un déchet toxique, l'**acroléine**, part ensuite dans l'urine et **brûle la vessie** : c'est la **cystite hémorragique**, avec du sang dans les urines.
+
+- Donner le cyclophosphamide **le matin**, et faire boire et uriner souvent [[2]](#source-rcp-cyclophosphamide).
+- **Mesna** : il neutralise ce déchet dans l'urine. Avec le cyclophosphamide : recommandé à partir de **600 mg/m² par jour**, avec ou sans hydratation forcée [[2]](#source-rcp-cyclophosphamide). Avec l'ifosfamide : **toujours** [[12]](#source-rcp-ifosfamide).
+- **Dose de mesna en injections** : 60 % de la dose du médicament, en trois fois égales, à l'heure 0, à la 4ᵉ et à la 8ᵉ heure. En perfusion continue, la dose est plus forte : on suit le protocole [[13]](#source-rcp-mesna).
+
+**Exemple (cas fictif).** Ifosfamide 2 000 mg. Mesna en injections : 60 % de 2 000 = 1 200 mg, soit **400 mg** trois fois.
+
+L'**ifosfamide** peut aussi troubler le **cerveau** (somnolence, confusion) et abîmer le rein [[12]](#source-rcp-ifosfamide).
+
+### Le rein : cisplatine et méthotrexate
+
+**Cisplatine** [[3]](#source-rcp-cisplatine) :
+
+- contre-indiqué si la **clairance** de la créatinine, qui mesure le travail du rein, est **sous 60 mL/min** ;
+- **1 à 2 litres** d'eau salée en 6 à 12 heures **avant**, et on continue 24 heures **après**. But : au moins **3 litres** d'urine par 24 heures ;
+- on dose le **magnésium** et le potassium, qui chutent ;
+- on évite un autre médicament toxique pour le rein ou l'oreille : aminosides, produits de contraste ;
+- oreilles qui **bourdonnent**, sons aigus perdus : on le signale avant la cure suivante.
+
+**Méthotrexate.** Il bloque la **dihydrofolate réductase**, l'enzyme qui active l'acide **folique**. L'acide **folinique**, lui, est **déjà activé** : la cellule saine s'en sert malgré le blocage. C'est le **sauvetage** [[7]](#source-rcp-methotrexate-inj) [[15]](#source-rcp-folinate).
+
+Une dose **de plus de 100 mg** en tout impose **toujours** ce sauvetage. Au-delà de **1 000 mg/m²**, on parle de forte dose. Trois temps [[7]](#source-rcp-methotrexate-inj) :
+
+1. **avant et pendant** : beaucoup d'eau par la veine, et du **bicarbonate** pour amener les urines à un **pH d'au moins 7**. Sinon, le méthotrexate précipite dans le rein ;
+2. **perfusion** du méthotrexate ;
+3. **12 à 24 heures après le début** : acide folinique.
+
+Les pièges :
+
+- Clairance **sous 20 mL/min** : pas de méthotrexate. Entre 20 et 50 : la moitié de la dose.
+- **Liquide dans le ventre ou autour du poumon** : il retient le médicament, qui ressort lentement. On le draine avant.
+- **AINS** (ibuprofène, kétoprofène) : **jamais** avant ou avec une forte dose.
+- **Il s'accumule** avec les pénicillines, la ciprofloxacine, certains inhibiteurs de la pompe à protons (oméprazole…). Le **cotrimoxazole** ajoute sa toxicité sur la moelle.
+
+**Le méthotrexate à petite dose** (polyarthrite, psoriasis) se prend **une fois par semaine**. Le prendre chaque jour par erreur peut tuer : voir [les effets des médicaments sur la bouche](../effets-indesirables-bouche/).
+
+<Explorer
+  title="Protéger le rein et la vessie"
+  task="Regardez ce que change la protection."
+  items={[
+    { label: "Cisplatine et rein", tick: "Eau", scene: "kidney-flood", states: ["Sans eau", "Avec beaucoup d'eau"], off: "Le médicament stagne dans le rein et l'abîme.", on: "L'eau entraîne le médicament vers l'urine.", text: "1 à 2 litres avant, et on poursuit 24 heures après." },
+    { label: "Cyclophosphamide et vessie", tick: "Mesna", scene: "bladder-guard", states: ["Sans mesna", "Avec mesna"], off: "Le déchet toxique attaque la paroi de la vessie.", on: "Le mesna entoure chaque molécule de déchet. La paroi est intacte.", text: "Trois doses : à l'heure 0, à la 4e et à la 8e." },
+  ]}
+/>
+
+<Verif
+  question="À quoi sert l'acide folinique après une forte dose de méthotrexate ?"
+  options={["À renforcer le méthotrexate", "À sauver les cellules saines", "À éviter les vomissements"]}
+  correct={1}
+  explication="Il est déjà activé : la cellule saine s'en sert malgré l'enzyme bloquée."
+/>
+
+### Les nerfs : vincristine, paclitaxel, platines
+
+La **neuropathie** commence au bout des doigts et des pieds : fourmis, engourdissement, boutons difficiles à fermer.
+
+- **Oxaliplatine** : décharges **au froid**, dès les premiers jours. Parfois (1 à 2 %) une sensation d'étouffer, la gorge serrée, alors que l'oxygène est normal et qu'on n'entend aucun sifflement : on perfuse ensuite en **6 heures** au lieu de 2 [[4]](#source-rcp-oxaliplatine). **Attention** : l'oxaliplatine donne aussi de **vraies allergies**. Urticaire, sifflement, tension ou oxygène qui baisse : on arrête la perfusion.
+- **Vincristine** : elle endort aussi l'intestin. On **prévient la constipation** [[8]](#source-rcp-vincristine). Les antifongiques azolés (itraconazole, voriconazole…) augmentent sa toxicité.
+- **Cisplatine** et **paclitaxel** : le patient décrit ses doigts et ses pieds avant chaque cure. Si la neuropathie est sévère, le paclitaxel est réduit de 20 % [[3]](#source-rcp-cisplatine) [[9]](#source-rcp-paclitaxel).
+
+<Explorer
+  title="Le froid et l'oxaliplatine"
+  task="Que change un gant ?"
+  items={[
+    { label: "Main près d'un objet froid", scene: "cold-tingle", states: ["Main nue", "Main gantée"], off: "Le froid déclenche des décharges au bout des doigts.", on: "Le gant isole : pas de décharge.", text: "Gants pour ouvrir le réfrigérateur, boissons à température ambiante." },
+  ]}
+/>
+
+**L'erreur qui tue : la vincristine dans le dos.** Elle se donne **uniquement dans une veine**. Injectée par ponction lombaire, près de la moelle épinière (voie **intrathécale**), elle est **mortelle** [[8]](#source-rcp-vincristine). Trois barrières :
+
+1. la **diluer dans une petite poche**, jamais dans une seringue qui ressemble à celle d'une ponction lombaire ;
+2. l'**étiqueter** : « voie intraveineuse uniquement » ;
+3. relire **patient, produit, voie** à deux avant d'injecter.
+
+**Hors de la veine, doxorubicine et vincristine détruisent la peau.** Brûlure ou gonflement au bras : on arrête aussitôt. La suite est dans [prévenir et surveiller](../chimiotherapie-effets-prevention/).
+
+### Le poumon et l'intestin
+
+- **Bléomycine** : atteinte du poumon chez environ **10 %** des patients, parfois une **fibrose** : le poumon durcit, sans retour. La dose totale est limitée, par exemple à **360 000 UI** pour un carcinome épidermoïde. Toute **toux sèche** ou tout essoufflement se signale. Avant une opération, prévenez l'**anesthésiste** : trop d'oxygène aggrave l'atteinte [[14]](#source-rcp-bleomycine).
+- **Irinotécan** : deux diarrhées à ne pas confondre [[10]](#source-rcp-irinotecan). Plus sévères si l'enzyme **UGT1A1** travaille peu (maladie de Gilbert) : on peut réduire la première dose.
+
+| Diarrhée sous irinotécan | Quand | Signes | Traitement |
+| --- | --- | --- | --- |
+| **Précoce** | pendant ou juste après | sueurs, crampes, salive, petites pupilles : trop d'**acétylcholine** | **atropine**, qui la bloque |
+| **Tardive** | **plus de 24 heures** après, vers le 5ᵉ jour | selles liquides, déshydratation | boire + **lopéramide** aussitôt |
+
+D'après [[10]](#source-rcp-irinotecan).
+
+Pour la tardive, le lopéramide se prend plus fort que d'habitude : **4 mg**, puis **2 mg toutes les 2 heures**. On arrête **12 heures après la dernière selle liquide**, et au plus tard **au bout de 48 heures**, même si la diarrhée continue. Jamais en prévention. Fièvre, ou diarrhée au-delà de 48 heures : hôpital [[10]](#source-rcp-irinotecan). **Attention :** ce schéma ne vaut **que** pour l'irinotécan.
+
+## 5-FU et capécitabine : tester avant de donner
+
+La **capécitabine** est du 5-FU en comprimé : le corps la transforme en 5-FU, davantage dans la tumeur [[6]](#source-rcp-capecitabine).
+
+Le 5-FU est détruit par une enzyme, la **DPD** (dihydropyrimidine déshydrogénase). Certaines personnes en manquent. Une dose normale devient alors une **surdose**, parfois mortelle [[16]](#source-inca-has-dpd-2018).
+
+**Le test** est obligatoire avant la première dose. On dose l'**uracile** dans le sang : la DPD le détruit aussi, donc il monte si elle manque.
+
+| Uracilémie | Ce qu'elle évoque | Part des patients | Conduite |
+| --- | --- | --- | --- |
+| **Moins de 16 ng/mL** | DPD normale | la plupart | dose habituelle |
+| **16 à moins de 150 ng/mL** | déficit **partiel** | 3 à 9 % | dose de départ **réduite** |
+| **150 ng/mL ou plus** | déficit **complet** | 0,01 à 0,5 % | **contre-indiqués** |
+
+D'après [[16]](#source-inca-has-dpd-2018) [[5]](#source-rcp-fluorouracile).
+
+- **L'ordonnance** porte la mention « **résultats uracilémie pris en compte** ». Le pharmacien la vérifie : sans elle, pas de délivrance [[17]](#source-ansm-dpd-2021).
+- **Un rein malade** peut faire monter l'uracile à tort [[6]](#source-rcp-capecitabine).
+- **Un test normal ne protège pas de tout** : on surveille quand même.
+- Les **crèmes** au 5-FU ne sont pas concernées [[17]](#source-ansm-dpd-2021).
+
+<Explorer
+  title="Quand l'enzyme manque"
+  task="Comparez à dose égale."
+  items={[
+    { label: "Même dose, deux patients", scene: "drug-drain", states: ["DPD normale", "DPD absente"], off: "Le 5-FU s'évacue à mesure qu'il arrive. Il en reste peu.", on: "L'évacuation est fermée. La même dose remplit le réservoir.", text: "C'est une surdose sans erreur de dose. Seul le test la prévoit." },
+  ]}
+/>
+
+**L'acide folinique, ici, renforce** : associé au 5-FU, il augmente l'effet **et** la toxicité [[5]](#source-rcp-fluorouracile). C'est l'inverse du méthotrexate.
+
+**Interaction mortelle : la brivudine**, un antiviral du zona vendu dans certains pays. Elle bloque la DPD. Il faut **au moins 4 semaines** entre la fin de la brivudine et le 5-FU [[5]](#source-rcp-fluorouracile).
+
+**Capécitabine à la maison** [[6]](#source-rcp-capecitabine) :
+
+- comprimés **entiers**, avec de l'eau, **dans les 30 minutes après un repas**, matin et soir ;
+- le plus souvent **14 jours de prise, puis 7 jours d'arrêt** ;
+- **dose oubliée** : on la saute, on ne double pas ;
+- **on arrête et on appelle le jour même** : 4 selles de plus que d'habitude par jour, ou des selles la nuit ; vomissements répétés ; plaies de la bouche qui empêchent de manger ; mains ou pieds rouges et **douloureux** (**syndrome mains-pieds**) ;
+- **appeler le 15 ou le 112** : douleur dans la poitrine. Le 5-FU peut fermer les artères du cœur [[5]](#source-rcp-fluorouracile) ;
+- **warfarine** : l'INR monte ; on le contrôle de près. **Phénytoïne** : sa concentration monte.
+
+<Verif
+  question="Uracilémie à 40 ng/mL avant une capécitabine. Que fait-on ?"
+  options={["On donne la dose normale", "On réduit la dose de départ", "On ne la donnera jamais"]}
+  correct={1}
+  explication="Entre 16 et 150 ng/mL, le déficit est partiel. L'oncologue réduit la dose de départ, puis l'adapte selon la tolérance."
+/>
+
+## Quand une tumeur fond trop vite
+
+Au début du traitement d'une leucémie ou d'un gros lymphome, la chimiothérapie peut tuer énormément de cellules en quelques jours. Elles libèrent **acide urique**, **potassium** et **phosphates**, et le **calcium** chute : c'est le **syndrome de lyse tumorale** [[18]](#source-ema-fasturtec). Le rein peut se bloquer, le cœur s'arrêter. On dose donc ces quatre produits et la créatinine.
+
+- **Prévention** : boire ou perfuser, **allopurinol**, qui freine la **fabrication** d'acide urique [[1]](#source-rcp-doxorubicine).
+- **Risque élevé** : la **rasburicase**, une enzyme qui détruit l'acide urique : 0,20 mg/kg par jour. **Contre-indiquée** en cas de déficit en **G6PD**, une enzyme qui protège les globules rouges : la rasburicase produit de l'eau oxygénée, et ils éclatent [[18]](#source-ema-fasturtec).
+
+<Explorer
+  title="La lyse tumorale"
+  task="Suivez ce que les cellules libèrent."
+  items={[
+    { label: "Tumeur et rein", scene: "cell-burst", states: ["Avant la cure", "Après la cure"], off: "La tumeur est entière. Le rein travaille.", on: "Les cellules éclatent. Leur contenu gagne le rein et y forme des cristaux.", text: "On protège le rein avant la première dose, pas après." },
+  ]}
+/>
+
+## Ce qui interdit ou fait attendre
+
+| Situation | Médicament | Conduite |
+| --- | --- | --- |
+| **Grossesse** | presque tous | contre-indiqués ou à éviter ; seule une équipe spécialisée peut en décider autrement |
+| **Allaitement** | tous | contre-indiqué |
+| **Neutrophiles ou plaquettes trop bas** | la plupart | on attend la remontée, sauf quand c'est la leucémie elle-même qui les fait baisser |
+| **Infection en cours** | tous | on la traite d'abord |
+| **Clairance sous 60 mL/min** | cisplatine | contre-indiqué |
+| **Clairance sous 30 mL/min** | oxaliplatine, capécitabine | contre-indiqués |
+| **Cœur défaillant**, infarctus récent | doxorubicine | contre-indiquée |
+| **Foie très malade** | doxorubicine | contre-indiquée. Vincristine : dose réduite |
+| **Vaccin vivant** | doxorubicine, vincristine, et les autres immunosuppresseurs | contre-indiqué pendant, et des mois après |
+
+D'après [[1]](#source-rcp-doxorubicine) [[3]](#source-rcp-cisplatine) [[4]](#source-rcp-oxaliplatine) [[6]](#source-rcp-capecitabine) [[8]](#source-rcp-vincristine) [[5]](#source-rcp-fluorouracile).
+
+
+**Contraception** : pendant le traitement, puis des mois. La durée change avec chaque médicament.
+
+| Médicament | Femme, après la dernière dose | Homme, après la dernière dose |
+| --- | --- | --- |
+| **Capécitabine, 5-FU** [[6]](#source-rcp-capecitabine) [[5]](#source-rcp-fluorouracile) | 6 mois | 3 mois |
+| **Cyclophosphamide** [[2]](#source-rcp-cyclophosphamide) | 6 mois au moins | 6 mois au moins |
+| **Méthotrexate** [[7]](#source-rcp-methotrexate-inj) | 6 mois au moins | 3 mois au moins |
+| **Irinotécan** [[10]](#source-rcp-irinotecan) | 6 mois | 3 mois |
+| **Bléomycine** [[14]](#source-rcp-bleomycine) | 6 mois | 3 mois |
+| **Étoposide, paclitaxel** [[11]](#source-rcp-etoposide) [[9]](#source-rcp-paclitaxel) | 6 mois | 6 mois |
+| **Ifosfamide** [[12]](#source-rcp-ifosfamide) | **12 mois** | 3 mois |
+| **Doxorubicine** [[1]](#source-rcp-doxorubicine) | 6 mois et 10 jours | 3 mois et 10 jours |
+| **Cisplatine** [[3]](#source-rcp-cisplatine) | 7 mois | 4 mois |
+| **Vincristine** [[8]](#source-rcp-vincristine) | 7 mois | 4 mois |
+| **Oxaliplatine** [[4]](#source-rcp-oxaliplatine) | **15 mois** | **12 mois** |
+
+**Fertilité** : on propose **avant** la première cure de conserver spermatozoïdes ou ovocytes : [on l'explique ici](../chimiotherapie-effets-prevention/).
+
+**Plus tard** : les alkylants et les anthracyclines peuvent, rarement, provoquer une **leucémie** des années après [[1]](#source-rcp-doxorubicine).
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
+
+- **Avant la première dose**, vérifiez l'organe exposé : fraction d'éjection (doxorubicine), clairance et audition (cisplatine), **uracilémie** (5-FU, capécitabine) [[1]](#source-rcp-doxorubicine) [[3]](#source-rcp-cisplatine) [[16]](#source-inca-has-dpd-2018).
+- **Notez la dose cumulée** d'anthracycline dans tous les courriers [[1]](#source-rcp-doxorubicine).
+- **À la délivrance de capécitabine** : mention « résultats uracilémie pris en compte », nombre de jours de prise et d'arrêt, warfarine ou phénytoïne associée [[17]](#source-ansm-dpd-2021) [[6]](#source-rcp-capecitabine).
+- **Méthotrexate à forte dose** : relisez toute l'ordonnance. Pas de cotrimoxazole, pas d'AINS, prudence avec les pénicillines et les inhibiteurs de la pompe à protons [[7]](#source-rcp-methotrexate-inj).
+
+<Explorer
+  title="Une ordonnance arrive"
+  task="Décidez, puis vérifiez."
+  items={[
+    { label: "Capécitabine, sans mention de l'uracilémie", text: "On ne délivre pas. On appelle le prescripteur." },
+    { label: "Capécitabine, clairance à 25 mL/min", text: "Contre-indiquée sous 30 mL/min. On appelle." },
+    { label: "Cisplatine et gentamicine le même jour", text: "Deux toxiques pour le rein et l'oreille. On cherche un autre antibiotique." },
+    { label: "Doxorubicine, 480 mg/m² déjà reçus", text: "Il reste 70 mg/m² au plus. L'oncologue et le cardiologue décident ensemble." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers">
+
+- **Vincristine** : poche étiquetée, voie veineuse seulement, double contrôle. Jamais dans la même salle qu'une ponction lombaire en cours [[8]](#source-rcp-vincristine).
+- **Cisplatine** : comptez les urines. Moins de **3 litres** par 24 heures : prévenez le médecin [[3]](#source-rcp-cisplatine).
+- **Cyclophosphamide, ifosfamide** : faites uriner souvent, regardez la couleur, donnez le mesna à l'heure [[13]](#source-rcp-mesna).
+- **Sous 5-FU, douleur dans la poitrine** : arrêtez la perfusion **tout de suite** et appelez [[5]](#source-rcp-fluorouracile).
+
+<Explorer
+  title="Au lit du patient"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Vincristine livrée en seringue, sans étiquette de voie", text: "On ne l'injecte pas. Retour à la pharmacie." },
+    { label: "Ifosfamide en cours, patient confus", text: "On arrête la perfusion et on appelle le médecin : le cerveau est peut-être touché." },
+    { label: "Paclitaxel, rougeur et souffle court à la 5e minute", text: "Allergie. On arrête, on appelle, on prépare l'adrénaline." },
+    { label: "Oxaliplatine, gorge serrée après une boisson glacée", text: "On mesure l'oxygène et la tension, on cherche urticaire et sifflement. Tout est normal : c'est le froid. On réchauffe et on prévient le médecin. Sinon : allergie, on arrête." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique">
+
+- **Demandez la contraception** à toute femme traitée ou dont le traitement s'est terminé récemment. Le délai va de 6 à **15 mois** selon le médicament [[6]](#source-rcp-capecitabine) [[4]](#source-rcp-oxaliplatine).
+- **Grossesse découverte sous traitement** : appel de l'oncologue le jour même [[1]](#source-rcp-doxorubicine).
+- **Allaitement** : contre-indiqué avec ces médicaments [[1]](#source-rcp-doxorubicine) [[5]](#source-rcp-fluorouracile).
+- **Ancienne patiente enceinte**, déjà traitée par une anthracycline : l'atteinte du cœur peut être tardive. Cherchez la dose totale reçue et transmettez-la à l'équipe [[1]](#source-rcp-doxorubicine).
+
+<Explorer
+  title="En consultation"
+  task="Quelle réponse ?"
+  items={[
+    { label: "Fin de l'oxaliplatine il y a 8 mois, projet d'enfant", text: "Trop tôt : 15 mois pour la femme. On en parle avec l'oncologue." },
+    { label: "Retard de règles sous capécitabine", text: "Test de grossesse le jour même. Positif : on appelle l'oncologue aussitôt." },
+    { label: "Doxorubicine à 15 ans, enceinte à 30", text: "On demande la dose totale reçue, et on la transmet au médecin qui suit la grossesse." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie">
+
+- **Soins avant la première cure** quand c'est possible. Pendant, on évite le creux du **9ᵉ au 14ᵉ jour** environ, et on demande une numération [[1]](#source-rcp-doxorubicine) [[5]](#source-rcp-fluorouracile).
+- **Méthotrexate à forte dose** : pas d'**AINS**, et l'**amoxicilline** freine sa sortie par le rein. Appelez l'équipe avant de prescrire [[7]](#source-rcp-methotrexate-inj).
+- **Vincristine** : un antifongique azolé (fluconazole, itraconazole) augmente sa toxicité [[8]](#source-rcp-vincristine).
+- **Plaies de la bouche sous capécitabine** qui empêchent de manger : le patient arrête et appelle son oncologue le jour même [[6]](#source-rcp-capecitabine).
+
+<Explorer
+  title="Au fauteuil"
+  task="On soigne ou on attend ?"
+  items={[
+    { label: "Extraction non urgente, 11e jour après la cure", text: "On attend. Les globules sont sans doute au plus bas." },
+    { label: "Même patient, abcès et 38,5 °C", text: "Urgence hospitalière : fièvre pendant le creux." },
+    { label: "Bilan bouche, chimiothérapie dans deux semaines", text: "Le bon moment pour soigner les foyers d'infection." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie, ergothérapie, orthophonie, podologie">
+
+- **Kinésithérapie** : après bléomycine, un essoufflement nouveau à l'effort se signale **le jour même**. Après doxorubicine, chevilles gonflées et souffle court aussi, même des années après [[14]](#source-rcp-bleomycine) [[1]](#source-rcp-doxorubicine).
+- **Ergothérapie** : boutons, clés, stylo difficiles sous oxaliplatine, vincristine ou paclitaxel : adaptez les gestes et écrivez à l'oncologue avant la cure suivante [[4]](#source-rcp-oxaliplatine) [[9]](#source-rcp-paclitaxel).
+- **Orthophonie** : sous cisplatine, la perte des sons **aigus** gêne la conversation. Signalez-la avant la cure suivante [[3]](#source-rcp-cisplatine).
+- **Podologie** : plante rouge et **douloureuse** sous capécitabine : pas de soin agressif. Le patient arrête et appelle l'oncologue le jour même [[6]](#source-rcp-capecitabine).
+
+<Explorer
+  title="Pendant la séance"
+  task="Que signaler, et quand ?"
+  items={[
+    { label: "Toux sèche, un mois après la bléomycine", text: "Appel de l'oncologue le jour même." },
+    { label: "Le patient trébuche, pieds engourdis", text: "Chaussures fermées, tapis retirés, courrier avant la cure suivante." },
+    { label: "Bain froid proposé, oxaliplatine il y a 3 jours", text: "Non : le froid déclenche les décharges." },
+    { label: "Douleur dans la poitrine sous capécitabine", text: "15 ou 112. Pas d'autre prise." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- La chimiothérapie classique touche **tout ce qui se divise vite** : tumeur, moelle, bouche, intestin, cheveux.
+- Quatre blocages : ADN **accroché**, briques **manquantes**, ADN **cassé**, copies **non séparées**.
+- Neutrophiles au plus bas vers le **9ᵉ au 14ᵉ jour** avec la doxorubicine, le 5-FU et l'étoposide.
+- **Doxorubicine** : cœur, 550 mg/m² au plus dans une vie. **Cisplatine** : rein, beaucoup d'eau. **Cyclophosphamide** : vessie, boire, et mesna à forte dose.
+- **Vincristine : dans une veine, jamais ailleurs.**
+- **5-FU et capécitabine** : pas de première dose sans **uracilémie**.
+- **Méthotrexate** au-dessus de 100 mg : **acide folinique** ensuite.
+
+**Et Mme Renaud ?** La doxorubicine est une solution **rouge**, et elle peut colorer les urines : c'est l'explication la plus probable au lendemain de la cure [[1]](#source-rcp-doxorubicine). Mais le cyclophosphamide peut faire saigner la vessie [[2]](#source-rcp-cyclophosphamide). On lui demande donc si elle **brûle** en urinant, si elle voit des **caillots**, si elle a de la **fièvre**. Rien de tout cela : elle boit davantage, et le pharmacien prévient l'équipe, qui peut demander une analyse d'urine. Si un seul de ces signes est là, ou si la couleur persiste, elle appelle l'équipe **aussitôt**.

@@ -1,0 +1,182 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: fievre-q
+    type: qru
+    tracks: [all]
+    stem: "Un patient a reçu une chimiothérapie il y a onze jours. Il a 38,7 °C et se sent plutôt bien. Que lui dites-vous ?"
+    options:
+      - { text: "De prendre du paracétamol et de rappeler demain" }
+      - { text: "D'attendre d'autres signes, comme une toux" }
+      - { text: "D'appeler son service maintenant", correct: true }
+      - { text: "De prendre rendez-vous chez son médecin cette semaine" }
+    explanation: "Sans neutrophiles, la fièvre peut être le seul signe. L'antibiotique se donne dans l'heure."
+    sources: [freres-2015]
+
+  - id: nf-seuil-q
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Complétez : on parle de neutropénie fébrile quand les neutrophiles sont sous ________ par mm³, ou vont y tomber. (un nombre)"
+    answer: "500"
+    explanation: "Avec une fièvre de plus de 38,5 °C, ou de plus de 38 °C deux fois à 2 heures d'intervalle."
+    sources: [freres-2015]
+
+  - id: mascc-q
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Cas fictif. Homme de 70 ans, cancer du poumon et BPCO. Il appelle de chez lui pour 38,9 °C, neuf jours après sa cure. Il est gêné de façon modérée, boit bien, n'est pas déshydraté. Tension : 125/75. Avec le tableau de la leçon, quel est son score MASCC ?"
+    answer: "18"
+    explanation: "Gêne modérée 3, tension 5, BPCO 0, tumeur solide 4, pas de déshydratation 3, hors de l'hôpital 3, plus de 60 ans 0 : 18. Sous 21, le risque est élevé : hôpital et antibiotique par la veine."
+    sources: [freres-2015]
+
+  - id: mascc-suite-q
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Neutropénie fébrile, score MASCC à 16. Que fait-on ?"
+    options:
+      - { text: "Deux paires d'hémocultures", correct: true }
+      - { text: "Un antibiotique par la veine dans l'heure", correct: true }
+      - { text: "Une hospitalisation", correct: true }
+      - { text: "Un retour à la maison avec des comprimés" }
+    explanation: "Le risque est élevé sous 21. Les comprimés ne se discutent qu'à partir de 21."
+    sources: [freres-2015]
+
+  - id: nausees-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un protocole associe du cisplatine et du 5-fluorouracile. Quelle prévention des nausées choisit-on dès la première cure ?"
+    options:
+      - { text: "Un seul médicament, celui du 5-fluorouracile" }
+      - { text: "Quatre médicaments, à cause du cisplatine", correct: true }
+      - { text: "Aucun, puis on adapte si le patient vomit" }
+      - { text: "Du métoclopramide à la demande" }
+    explanation: "Le plus émétisant commande. Le cisplatine est à haut risque : anti-NK1, sétron, corticoïde et olanzapine."
+    sources: [nvai-afsos-2024]
+
+  - id: anticipees-q
+    type: qru
+    tracks: [all]
+    stem: "À sa troisième cure, une patiente vomit dans l'ascenseur de l'hôpital, avant toute perfusion. De quoi s'agit-il ?"
+    options:
+      - { text: "De nausées aiguës" }
+      - { text: "De nausées retardées de la cure passée" }
+      - { text: "De nausées anticipées", correct: true }
+      - { text: "D'une allergie au produit" }
+    explanation: "Elles viennent du souvenir d'une cure mal vécue. D'où l'importance de la prévention dès la première."
+    sources: [nvai-afsos-2024]
+
+  - id: extravasation-q
+    type: qru
+    tracks: [medecine, infirmier]
+    stem: "Perfusion de doxorubicine. Le débit ralentit et la patiente dit que « ça brûle ». Quel est le premier geste ?"
+    options:
+      - { text: "Rincer la veine avec du sérum salé sous pression" }
+      - { text: "Retirer aussitôt l'aiguille et comprimer" }
+      - { text: "Arrêter la perfusion en laissant l'aiguille", correct: true }
+      - { text: "Ralentir le débit et surveiller dix minutes" }
+    explanation: "L'aiguille laissée en place sert à aspirer le produit. Rincer le pousserait plus loin."
+    sources: [clb-extravasation-2021]
+
+  - id: froid-chaud-q
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Extravasation : quelles associations sont justes ?"
+    options:
+      - { text: "Doxorubicine : froid", correct: true }
+      - { text: "Vincristine : chaud", correct: true }
+      - { text: "Oxaliplatine : froid" }
+      - { text: "Paclitaxel : froid", correct: true }
+    explanation: "Avec l'oxaliplatine, on ne met ni chaud ni froid."
+    sources: [clb-extravasation-2021]
+
+  - id: savene-q
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Cas fictif. Extravasation de doxorubicine. Dexrazoxane : 1 000 mg/m² les jours 1 et 2, puis 500 mg/m² le jour 3. Surface corporelle : 1,8 m². Quelle dose totale sur les trois jours, en mg ?"
+    answer: "4500"
+    explanation: "Total par m² : 1 000 + 1 000 + 500 = 2 500 mg/m². Fois 1,8 : 4 500 mg."
+    sources: [ema-savene]
+
+  - id: main-pied-q
+    type: qru
+    tracks: [all]
+    stem: "Une patiente sous capécitabine a les paumes rouges, gonflées et douloureuses. Elle peine à tenir son couteau. Que fait-elle ?"
+    options:
+      - { text: "Elle continue et met de la crème" }
+      - { text: "Elle prend un comprimé sur deux" }
+      - { text: "Elle arrête et appelle l'équipe le jour même", correct: true }
+      - { text: "Elle attend la consultation, dans douze jours" }
+    explanation: "Douleur et gêne : grade 2. On interrompt, et on reprend quand c'est revenu au grade 1."
+    sources: [rcp-capecitabine]
+
+  - id: manipulation-q
+    type: qrm
+    tracks: [all]
+    stem: "Un homme aide sa femme, sous capécitabine, à prendre ses comprimés. Quels conseils sont justes ?"
+    options:
+      - { text: "Mettre des gants pour toucher les comprimés", correct: true }
+      - { text: "Les donner entiers", correct: true }
+      - { text: "Rapporter les comprimés restants à la pharmacie", correct: true }
+      - { text: "Les écraser dans une compote si elle avale mal" }
+    explanation: "Écraser répand de la poudre et fausse la prise. Si elle n'avale plus, on appelle l'équipe."
+    sources: [rcp-capecitabine, rcp-cisplatine, rcp-cyclophosphamide]
+
+  - id: fertilite-q
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 31 ans commence une chimiothérapie dans une semaine. Il dit ne pas vouloir d'enfant. Que fait-on ?"
+    options:
+      - { text: "On respecte son choix et on n'en parle plus" }
+      - { text: "On en reparlera un an après le traitement" }
+      - { text: "On propose une conservation seulement si le produit est un alkylant" }
+      - { text: "On propose quand même une conservation de spermatozoïdes", correct: true }
+    explanation: "Elle est proposée d'office avant tout traitement. Les projets changent, et après, il est souvent trop tard."
+    sources: [inca-fertilite-2024]
+
+  - id: dentiste-q
+    type: qru
+    tracks: [odontologie]
+    stem: "Un patient sous chimiothérapie vous appelle : joue gonflée et 38,8 °C, dixième jour après la cure. Que faites-vous ?"
+    options:
+      - { text: "Vous le recevez demain pour extraire la dent" }
+      - { text: "Vous prescrivez de l'amoxicilline et le revoyez dans trois jours" }
+      - { text: "Vous l'adressez aussitôt à son service ou aux urgences", correct: true }
+      - { text: "Vous conseillez un bain de bouche et du paracétamol" }
+    explanation: "Fièvre pendant le creux : c'est une neutropénie fébrile jusqu'à preuve du contraire. Le premier antibiotique se donne à l'hôpital, dans l'heure."
+    sources: [has-atb-dentaire, freres-2015]
+
+  - id: cas-samedi
+    type: qrm
+    tracks: [all]
+    stem: "Samedi soir. Une patiente traitée il y a neuf jours a 38,4 °C, puis 38,3 °C deux heures plus tard. Quelles propositions sont justes ?"
+    options:
+      - { text: "Cela correspond à la fièvre de la définition", correct: true }
+      - { text: "Elle doit appeler ce soir", correct: true }
+      - { text: "Un antibiotique peut être nécessaire avant même de connaître le germe", correct: true }
+      - { text: "Une injection de G-CSF ce soir remplace l'antibiotique" }
+    explanation: "Plus de 38 °C deux fois à 2 heures d'intervalle : la définition est remplie si les neutrophiles sont bas. Le G-CSF ne traite pas l'infection."
+    sources: [freres-2015, rcp-filgrastim]
+
+  - id: ordre-extra-q
+    type: qru
+    tracks: [medecine, infirmier]
+    stem: "La perfusion de doxorubicine a fui sous la peau. Dans quel ordre agit-on ?"
+    options:
+      - { text: "Retirer l'aiguille, poser du froid, puis arrêter la perfusion" }
+      - { text: "Rincer la veine au sérum salé, puis appeler" }
+      - { text: "Arrêter, laisser l'aiguille, appeler, aspirer, puis retirer", correct: true }
+      - { text: "Ralentir le débit, puis réévaluer dans un quart d'heure" }
+    explanation: "L'aiguille reste d'abord en place : elle sert à aspirer le produit. Rincer pousserait le reste sous la peau."
+    sources: [clb-extravasation-2021]
+
+  - id: froid-repas-q
+    type: qru
+    tracks: [all]
+    stem: "Un patient a reçu hier de l'oxaliplatine. Il a des nausées et demande quoi manger. Quel conseil convient ?"
+    options:
+      - { text: "Des glaces et des boissons glacées, sans odeur" }
+      - { text: "Deux gros repas chauds par jour" }
+      - { text: "De petits repas à température ambiante, fractionnés", correct: true }
+      - { text: "Rien de solide jusqu'à la fin des nausées" }
+    explanation: "Les repas froids sentent moins, mais le froid réveille les décharges de l'oxaliplatine. La température ambiante convient."
+    sources: [nvai-afsos-2024, rcp-oxaliplatine]

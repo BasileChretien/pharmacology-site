@@ -1,0 +1,231 @@
+---
+// Pictograms of the lessons on cancer medicines and growth factors, drawn inside the <svg> of
+// Scene.astro: DNA, dividing cells, tumours, the organs that chemotherapy harms, the bone marrow.
+// They hold no text. A capsule is the medicine; small discs are its molecules, a hormone or a
+// messenger, as the caption of the scene says. Every shape is a path built here.
+export const CANCER_SCENES = [
+  'dna-bridge',
+  'dna-brick',
+  'dna-knot',
+  'spindle-pull',
+  'fast-cells',
+  'count-dip',
+  'cycle-steps',
+  'drug-drain',
+  'vein-leak',
+  'heart-total',
+  'kidney-flood',
+  'bladder-guard',
+  'cold-tingle',
+  'hand-red',
+  'hair-fall',
+  'fever-call',
+  'glove-wrap',
+  'tumour-feed',
+  'brake-release',
+  'body-fire',
+  'cell-refit',
+  'antibody-parcel',
+  'repair-two',
+  'cell-burst',
+  'marrow-red',
+  'marrow-white',
+  'iron-store',
+] as const;
+export type CancerSceneName = (typeof CANCER_SCENES)[number];
+
+import { arrow, box, capillary, ellipse, pill, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+type Point = [number, number];
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const cross = (x: number, y: number, k = 8): Shape => shape('pain-stop', `M${x - k} ${y - k}L${x + k} ${y + k}M${x + k} ${y - k}L${x - k} ${y + k}`);
+const tick = (x: number, y: number): Shape => shape('crs-curve', `M${x - 9} ${y}l7 8l13 -16`);
+const dots = (list: Point[], c = 'drug', radius = 5): Shape[] => list.map(([x, y]) => shape(c, disc(x, y, radius)));
+const AXES: Shape = shape('crs-axis', 'M18 6V138H232');
+
+/** A cell with its nucleus; a tumour cell is drawn in the colour of danger. */
+const cell = (x: number, y: number, radius: number, tumour = false): Shape[] => [
+  shape(tumour ? 'pain-flame' : 'organ', disc(x, y, radius)),
+  shape('cell-nucleus', disc(x, y, Math.round(radius * 0.5))),
+];
+/** An antibody: a Y whose arms point down, on its target. */
+const antibody = (x: number, y: number): Shape => shape('birth-antibody', `M${x} ${y - 13}V${y}L${x - 9} ${y + 10}M${x} ${y}L${x + 9} ${y + 10}`);
+/** A ladder of DNA lying across the picture: two rails and their rungs. */
+const rails = (top: number, bottom: number, from = 14, to = 226): Shape[] => [
+  shape('birth-antibody', `M${from} ${top}H${to}`),
+  shape('birth-antibody', `M${from} ${bottom}H${to}`),
+];
+const rungs = (xs: number[], top: number, bottom: number): Shape => shape('crs-axis', xs.map((x) => `M${x} ${top}V${bottom}`).join(''));
+/** A person: head and shoulders. */
+const person = (x: number, y: number, c = 'pain-skin', k = 1): Shape[] => [
+  shape(c, `M${x - 18 * k} ${y + 44 * k}Q${x - 18 * k} ${y + 16 * k} ${x} ${y + 16 * k}Q${x + 18 * k} ${y + 16 * k} ${x + 18 * k} ${y + 44 * k}Z`),
+  shape(c, disc(x, y, Math.round(11 * k))),
+];
+const flame = (x: number, y: number): Shape => shape('pain-flame', `M${x} ${y - 13}Q${x + 11} ${y - 1} ${x + 7} ${y + 8}Q${x} ${y + 15} ${x - 7} ${y + 8}Q${x - 11} ${y - 1} ${x} ${y - 13}Z`);
+const heart = (x: number, y: number, k = 1): Shape => shape('ans-heart', `M${x} ${y + 26 * k}Q${x - 34 * k} ${y + 4 * k} ${x - 28 * k} ${y - 14 * k}Q${x - 16 * k} ${y - 28 * k} ${x} ${y - 10 * k}Q${x + 16 * k} ${y - 28 * k} ${x + 28 * k} ${y - 14 * k}Q${x + 34 * k} ${y + 4 * k} ${x} ${y + 26 * k}Z`);
+const flake = (x: number, y: number, k = 14): Shape => shape('birth-antibody', `M${x} ${y - k}V${y + k}M${x - k} ${y - k / 2}L${x + k} ${y + k / 2}M${x + k} ${y - k / 2}L${x - k} ${y + k / 2}`);
+/** An open palm with its fingers up. */
+const palm = (x: number, c: string): Shape => shape(c, `M${x} 146V104L${x - 12} 82Q${x - 14} 72 ${x - 4} 76L${x + 8} 92V34Q${x + 14} 26 ${x + 20} 34V76H${x + 22}V22Q${x + 28} 14 ${x + 34} 22V76H${x + 36}V28Q${x + 42} 20 ${x + 48} 28V78H${x + 50}V44Q${x + 56} 36 ${x + 62} 44V146Z`);
+/** A piece of bone, cut open on its marrow. */
+const BONE: Shape[] = [
+  shape('organ', 'M-6 98H246V152H-6Z'),
+  shape('birth-tissue', box(-6, 108, 252, 34)),
+];
+const KIDNEY = (x: number): Shape => shape('birth-tissue', `M${x + 14} 18Q${x + 62} 10 ${x + 72} 62Q${x + 80} 128 ${x + 32} 138Q${x + 2} 142 ${x} 112Q${x} 98 ${x + 10} 88Q${x + 18} 78 ${x + 10} 66Q${x - 10} 26 ${x + 14} 18Z`);
+const cluster = (xs: Point[], radius = 12): Shape[] => xs.flatMap(([x, y]) => cell(x, y, radius, true));
+
+const PICTURES: Record<CancerSceneName, Picture> = {
+  'dna-bridge': {
+    base: [],
+    off: [...rails(54, 98, 14, 110), rungs([26, 46, 66, 86, 106], 54, 98), shape('birth-antibody', 'M110 54L190 20H228M110 98L190 132H228'), arrow(150, 70, 190, 70), arrow(150, 84, 190, 84)],
+    on: [...rails(54, 98), rungs([26, 46, 66, 146, 166, 186, 206], 54, 98), ...pill(94, 62), ...pill(94, 80), cross(222, 28, 9)],
+  },
+  'dna-brick': {
+    base: [...rails(120, 120), ...([[24, 92], [54, 92], [84, 92]] as Point[]).map(([x, y]) => shape('target', box(x, y, 24, 24, 3)))],
+    off: [shape('target', box(114, 92, 24, 24, 3)), shape('target', box(144, 92, 24, 24, 3)), shape('target', box(186, 34, 24, 24, 3)), arrow(196, 64, 184, 88)],
+    on: [...pill(112, 97), cross(170, 104, 11), shape('target', box(200, 34, 24, 24, 3)), shape('crs-dash', 'M150 92H226')],
+  },
+  'dna-knot': {
+    base: [...rails(56, 96, 14, 98), rungs([26, 46, 66, 86], 56, 96), ...rails(56, 96, 142, 226), rungs([154, 174, 194, 214], 56, 96)],
+    off: [...rails(56, 96, 98, 142), rungs([106, 120, 134], 56, 96), shape('substrate', disc(120, 26, 14)), tick(156, 26)],
+    on: [shape('substrate', disc(120, 76, 17)), ...pill(107, 69), cross(120, 26, 10)],
+  },
+  'spindle-pull': {
+    base: [shape('organ', ellipse(120, 76, 108, 66)), shape('target', disc(28, 76, 7)), shape('target', disc(212, 76, 7))],
+    off: [shape('crs-axis', 'M34 72L88 44M36 76H86M34 80L88 108M206 72L152 44M204 76H154M206 80L152 108'), ...([[92, 42], [92, 76], [92, 110], [148, 42], [148, 76], [148, 110]] as Point[]).map(([x, y]) => shape('cell-nucleus', ellipse(x, y, 6, 12))), arrow(84, 60, 62, 60), arrow(156, 60, 178, 60)],
+    on: [shape('crs-dash', 'M34 72L70 54M36 76H66M34 80L70 98M206 72L170 54M204 76H174M206 80L170 98'), ...([[112, 46], [112, 76], [112, 106], [128, 46], [128, 76], [128, 106]] as Point[]).map(([x, y]) => shape('cell-nucleus', ellipse(x, y, 6, 12))), ...pill(56, 30), ...pill(158, 30)],
+  },
+  'fast-cells': {
+    base: [shape('crs-axis', 'M120 10V142')],
+    off: [...cluster([[42, 50], [66, 44], [54, 72], [80, 70], [40, 94], [68, 98], [92, 94]]), ...([[152, 44], [178, 44], [204, 44], [152, 76], [178, 76], [204, 76], [152, 108], [178, 108], [204, 108]] as Point[]).flatMap(([x, y]) => cell(x, y, 12))],
+    on: [...cluster([[54, 72], [80, 70]]), ...([[42, 50], [66, 44], [40, 94], [68, 98], [92, 94]] as Point[]).map(([x, y]) => shape('crs-dash', disc(x, y, 12))), ...([[152, 44], [204, 44], [178, 76], [204, 76], [152, 108]] as Point[]).flatMap(([x, y]) => cell(x, y, 12)), ...([[178, 44], [152, 76], [178, 108], [204, 108]] as Point[]).map(([x, y]) => shape('crs-dash', disc(x, y, 12))), ...pill(107, 14)],
+  },
+  'count-dip': {
+    base: [AXES, shape('crs-dash', 'M18 104H232')],
+    off: [shape('crs-curve', 'M18 44Q70 36 120 44T228 42')],
+    on: [...pill(24, 20), shape('crs-curve', 'M18 44H44Q70 50 96 112Q112 134 130 118Q160 60 228 44'), flame(113, 84)],
+  },
+  'cycle-steps': {
+    base: [AXES],
+    off: [...pill(28, 14), shape('crs-curve', 'M18 34H42L60 80Q120 74 228 24')],
+    on: [...pill(28, 14), ...pill(84, 40), ...pill(140, 66), shape('crs-curve', 'M18 34H42L58 78L96 62L114 104L152 92L170 126L228 134')],
+  },
+  'drug-drain': {
+    base: [shape('lumen', box(70, 16, 100, 94, 10)), shape('organ', box(108, 110, 24, 14))],
+    off: [shape('birth-liquid', box(73, 82, 94, 25, 7)), ...dots([[92, 94], [120, 92], [148, 96]]), arrow(120, 128, 120, 150), arrow(120, 2, 120, 26)],
+    on: [shape('birth-liquid', box(73, 26, 94, 81, 7)), ...dots([[90, 42], [120, 38], [148, 46], [98, 66], [130, 64], [152, 74], [88, 92], [118, 90], [146, 96]]), cross(120, 136, 10), arrow(120, 2, 120, 26)],
+  },
+  'vein-leak': {
+    base: [shape('birth-tissue', box(-6, 70, 252, 86)), ...capillary(88, 122, [[30, 100], [214, 110]]), shape('lumen', box(140, 8, 70, 18, 3)), shape('drug', box(142, 10, 48, 14, 2))],
+    off: [shape('crs-axis', 'M142 24L108 104'), ...dots([[112, 106], [134, 100], [160, 108], [84, 104]])],
+    on: [shape('crs-axis', 'M142 24L84 78'), ...dots([[64, 78], [78, 84], [94, 80], [54, 84], [108, 78], [42, 78], [70, 132], [96, 136]]), flame(28, 52), flame(56, 46), cross(200, 48, 10)],
+  },
+  'heart-total': {
+    base: [shape('crs-axis', 'M18 6V138H156'), shape('crs-dash', 'M18 44H156')],
+    off: [shape('drug', box(32, 114, 22, 24, 2)), shape('drug', box(64, 92, 22, 46, 2)), heart(200, 74)],
+    on: [shape('drug', box(32, 114, 22, 24, 2)), shape('drug', box(64, 92, 22, 46, 2)), shape('drug', box(96, 66, 22, 72, 2)), shape('drug', box(128, 24, 22, 114, 2)), heart(200, 74, 1.25), shape('pain-crack', 'M200 60l-8 14l14 8l-8 14')],
+  },
+  'kidney-flood': {
+    base: [KIDNEY(100)],
+    off: [...dots([[118, 44], [134, 56], [150, 74], [140, 98], [124, 116], [156, 100], [146, 40]]), ...([[100, 78]] as Point[]).map(([x, y]) => shape('birth-liquid', disc(x, y, 5))), flame(206, 76)],
+    on: [shape('birth-liquid', 'M8 30Q60 34 104 74L98 88Q50 58 8 54Z'), arrow(24, 42, 74, 62), ...dots([[134, 60], [150, 96]]), shape('birth-liquid', 'M104 84Q70 110 66 150H84Q88 116 112 96Z'), ...dots([[76, 128], [80, 146]]), tick(210, 76)],
+  },
+  'bladder-guard': {
+    base: [shape('birth-tissue', 'M104 6V26Q56 36 58 84Q62 138 120 142Q178 138 182 84Q184 36 136 26V6Z'), shape('birth-liquid', 'M72 66H168Q174 128 120 130Q66 128 72 66Z')],
+    off: [...dots([[86, 82], [108, 92], [132, 80], [154, 90], [98, 112], [140, 112]], 'pain-flame', 6), shape('pain-crack', 'M64 70l10 10l-10 12M176 70l-10 10l10 12M108 138l12 -10l12 10')],
+    on: [...([[86, 82], [108, 92], [132, 80], [154, 90], [98, 112], [140, 112]] as Point[]).flatMap(([x, y]) => [shape('drug', disc(x, y, 9)), shape('pain-flame', disc(x, y, 4))]), tick(210, 60)],
+  },
+  'cold-tingle': {
+    base: [palm(40, 'pain-skin')],
+    off: [shape('birth-liquid', box(150, 50, 50, 90, 6)), flake(175, 94), shape('pain-crack', 'M46 20l-4 -14M70 10V-2M92 20l6 -12M26 66l-12 -6')],
+    on: [palm(40, 'birth-liquid'), shape('birth-liquid', box(150, 50, 50, 90, 6)), flake(175, 94), tick(128, 26)],
+  },
+  'hand-red': {
+    base: [],
+    off: [palm(86, 'pain-skin'), tick(200, 60)],
+    on: [palm(86, 'pain-skin'), shape('pain-flame', ellipse(118, 116, 24, 20)), ...dots([[100, 44], [114, 34], [128, 40], [142, 56]], 'pain-flame', 5), shape('pain-crack', 'M108 108l10 8l-6 10l12 6')],
+  },
+  'hair-fall': {
+    base: [shape('pain-skin', 'M120 40Q160 40 160 86Q158 126 120 132Q82 126 80 86Q80 40 120 40Z'), shape('crs-axis', 'M104 84v2M136 84v2M106 108q14 8 28 0')],
+    off: [shape('organ', 'M76 92Q62 20 120 16Q178 20 164 92L154 66Q120 46 86 66Z')],
+    on: [shape('crs-axis', 'M40 40q10 10 4 22M56 84q8 8 2 20M196 36q-10 10 -4 22M188 84q-8 8 -2 20M34 108q8 8 2 20M206 110q-8 8 -2 20')],
+  },
+  'fever-call': {
+    base: [shape('lumen', box(42, 6, 24, 112, 12)), shape('pain-flame', disc(54, 124, 18)), shape('crs-dash', 'M34 56H76')],
+    off: [shape('pain-flame', box(48, 74, 12, 40, 4)), shape('organ', box(148, 26, 58, 104, 9)), shape('lumen', box(155, 38, 44, 74, 3))],
+    on: [shape('pain-flame', box(48, 26, 12, 88, 4)), shape('organ', box(148, 26, 58, 104, 9)), shape('birth-liquid', box(155, 38, 44, 74, 3)), shape('crs-curve', 'M136 58Q124 76 136 96M122 46Q102 76 122 108M218 58Q230 76 218 96'), tick(178, 76)],
+  },
+  'glove-wrap': {
+    base: [],
+    off: [palm(40, 'pain-skin'), ...pill(56, 100), ...dots([[52, 124], [70, 90], [88, 122]], 'drug', 3), cross(180, 76, 12)],
+    on: [palm(40, 'birth-liquid'), shape('organ', box(34, 134, 74, 14, 5)), ...pill(56, 100), tick(180, 76)],
+  },
+  'tumour-feed': {
+    base: [],
+    off: [shape('birth-blood', 'M-6 18Q60 26 86 60L80 68Q52 40 -6 30ZM-6 134Q60 126 86 96L80 88Q52 114 -6 122ZM246 20Q180 26 154 60L160 68Q188 42 246 32ZM246 134Q180 126 154 96L160 88Q188 112 246 122Z'), ...cluster([[104, 62], [132, 58], [120, 82], [96, 88], [146, 84], [112, 106], [138, 108]], 14)],
+    on: [shape('birth-blood', 'M-6 18Q30 22 52 36L46 44Q24 34 -6 30ZM246 134Q210 130 188 118L194 110Q216 120 246 122Z'), ...cluster([[110, 70], [130, 70], [120, 88]], 12), antibody(72, 40), antibody(170, 106), cross(74, 76, 8), cross(170, 70, 8)],
+  },
+  'brake-release': {
+    base: [...cell(52, 84, 36), ...cell(192, 84, 34, true)],
+    off: [shape('target', 'M88 76h16v16h-16z'), shape('substrate', 'M108 76h48v16h-48z'), shape('pain-stop', 'M104 40H136M120 40V62')],
+    on: [shape('target', 'M88 76h16v16h-16z'), antibody(112, 62), shape('substrate', 'M140 76h18v16h-18z'), arrow(92, 112, 154, 112), arrow(92, 126, 154, 126), shape('pain-crack', 'M182 56l8 14l-10 10l14 12')],
+  },
+  'body-fire': {
+    base: [...person(120, 24, 'pain-skin', 2.4)],
+    off: [...cluster([[136, 94], [148, 104], [134, 110]], 9), arrow(60, 92, 118, 98)],
+    on: [flame(120, 60), flame(98, 84), flame(142, 84), flame(120, 112), flame(94, 118), flame(146, 118)],
+  },
+  'cell-refit': {
+    base: [arrow(92, 76, 134, 76)],
+    off: [...person(44, 40, 'pain-skin', 1.7), ...cell(182, 76, 28)],
+    on: [...cell(44, 76, 28), shape('target', 'M36 40h16v10h-16zM36 102h16v10h-16zM8 68h10v16h-10z'), ...cell(196, 76, 30, true), shape('pain-crack', 'M188 52l8 14l-10 10l14 12'), shape('target', 'M150 68h12v16h-12z')],
+  },
+  'antibody-parcel': {
+    base: [shape('pain-flame', 'M10 156V74Q10 44 60 44H180Q230 44 230 74V156Z'), shape('cell-nucleus', ellipse(120, 132, 46, 18)), shape('target', 'M107 34h7q0 10 6 10t6 -10h7v24h-26z')],
+    off: [antibody(56, 22), ...dots([[56, 4], [68, 10]], 'drug', 5), arrow(76, 20, 104, 24)],
+    on: [antibody(120, 24), arrow(120, 62, 120, 80), ...dots([[92, 92], [120, 90], [148, 92], [106, 106], [134, 106]], 'drug', 6), shape('pain-crack', 'M50 66l10 14l-10 12l14 14M188 66l-10 14l10 12l-14 14')],
+  },
+  'repair-two': {
+    base: [...rails(34, 62, 14, 104), ...rails(34, 62, 136, 226), rungs([26, 46, 66, 86, 154, 174, 194, 214], 34, 62)],
+    off: [shape('crs-axis', 'M80 132L112 72M160 132L128 72'), shape('substrate', disc(80, 134, 12)), shape('target', disc(160, 134, 12)), arrow(90, 116, 110, 78), arrow(150, 116, 130, 78), tick(120, 20)],
+    on: [shape('substrate', disc(80, 134, 12)), ...pill(67, 127), shape('crs-dash', disc(160, 134, 12)), cross(96, 98, 9), cross(144, 98, 9), shape('pain-crack', 'M112 26l12 14l-10 12l12 18')],
+  },
+  'cell-burst': {
+    base: [shape('birth-tissue', 'M186 40Q222 34 228 76Q230 122 200 128Q180 130 180 110Q180 100 188 92Q194 84 188 76Q172 46 186 40Z')],
+    off: [...cluster([[52, 52], [84, 46], [68, 78], [100, 76], [48, 104], [84, 108]], 15)],
+    on: [...([[52, 52], [84, 46], [68, 78], [48, 104]] as Point[]).map(([x, y]) => shape('crs-dash', disc(x, y, 15))), ...dots([[56, 48], [86, 52], [108, 56], [120, 78], [98, 92], [128, 98], [146, 74], [152, 92], [70, 108], [140, 56]], 'pain-flame', 5), arrow(150, 82, 180, 84), shape('crs-axis', 'M192 60l12 12M206 60l-12 12M200 100l12 12M212 100l-12 12')],
+  },
+  'marrow-red': {
+    base: BONE,
+    off: [...redCell(70, 124), ...redCell(160, 124), arrow(120, 96, 120, 74), ...redCell(120, 52), ...redCell(178, 40)],
+    on: [...dots([[30, 74], [30, 52], [30, 30]], 'drug', 6), arrow(30, 82, 30, 112), ...([[60, 124], [88, 124], [116, 124], [144, 124], [172, 124], [200, 124], [90, 60], [120, 52], [150, 62], [180, 48], [208, 62], [104, 34], [138, 30], [168, 24], [200, 30]] as Point[]).flatMap(([x, y]) => redCell(x, y)), arrow(140, 100, 140, 78)],
+  },
+  'marrow-white': {
+    base: BONE,
+    off: [...cell(90, 125, 9), arrow(120, 96, 120, 74), ...cell(150, 44, 12)],
+    on: [...dots([[30, 74], [30, 52], [30, 30]], 'drug', 6), arrow(30, 82, 30, 112), ...([[70, 125], [98, 125], [126, 125], [154, 125], [182, 125], [210, 125]] as Point[]).flatMap(([x, y]) => cell(x, y, 9)), ...([[92, 58], [126, 48], [160, 60], [194, 46], [110, 24], [146, 22], [180, 20]] as Point[]).flatMap(([x, y]) => cell(x, y, 11)), arrow(140, 98, 140, 78)],
+  },
+  'iron-store': {
+    base: [shape('lumen', box(24, 24, 78, 112, 8)), arrow(112, 80, 140, 80)],
+    off: [...dots([[48, 126], [78, 126]], 'ion', 6), shape('crs-dash', ellipse(186, 80, 34, 22)), shape('crs-dash', ellipse(186, 80, 15, 9))],
+    on: [...([[42, 124], [62, 124], [84, 124], [42, 104], [62, 104], [84, 104], [42, 84], [62, 84], [84, 84], [42, 64], [62, 64], [84, 64]] as Point[]).map(([x, y]) => shape('ion', disc(x, y, 7))), shape('red-cell', ellipse(186, 80, 36, 24)), shape('red-cell-core', ellipse(186, 80, 16, 9))],
+  },
+};
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}
