@@ -1,6 +1,6 @@
 // Shape of the authored exam simulators (content/exams/*.yaml). A source is written
-// "lesson-slug#source-id": it points to a source already listed in a lesson, so that an
-// exam states nothing that no lesson has sourced.
+// "lesson-slug#source-id": it points to a source already listed in a lesson. The
+// tests check that it exists, not that it supports the sentence.
 import { z } from 'astro/zod';
 import { ITEM_TYPES, isChoice } from './mock-exam';
 import { parseNumber } from './quiz';

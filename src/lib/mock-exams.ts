@@ -2,7 +2,7 @@
 // same publish gate as the lessons.
 import { getCollection } from 'astro:content';
 import type { LessonRef } from './coverage';
-import { allLessons, draftsVisible, type LessonBundle } from './lessons';
+import { allLessons, draftsVisible, visibleLessons, type LessonBundle } from './lessons';
 import type { Exam } from './mock-exam-schema';
 import { publishProblems } from './review';
 import type { Lesson } from './schemas';
@@ -14,6 +14,7 @@ export interface ExamBundle {
   exam: Exam;
   /** By "lesson-slug#source-id". */
   sources: Map<string, Source>;
+  /** Only those with a page: a draft has none in the public build. */
   lessons: { slug: string; title: string }[];
   problems: string[];
 }
@@ -23,7 +24,7 @@ function sourcesOf(lessons: readonly LessonBundle[]): Map<string, Source> {
 }
 
 export async function visibleExams(): Promise<ExamBundle[]> {
-  const [entries, lessons] = await Promise.all([getCollection('exams'), allLessons()]);
+  const [entries, lessons, open] = await Promise.all([getCollection('exams'), allLessons(), visibleLessons()]);
   const known = sourcesOf(lessons);
   const bundles = entries.map(({ id, data }): ExamBundle => {
     const items = data.steps.flatMap((step) => step.items);
@@ -33,7 +34,7 @@ export async function visibleExams(): Promise<ExamBundle[]> {
       exam: data,
       sources: new Map(used.map((ref) => [ref, known.get(ref)!])),
       lessons: data.lessons.flatMap((slug) => {
-        const lesson = lessons.find((l) => l.slug === slug);
+        const lesson = open.find((l) => l.slug === slug);
         return lesson ? [{ slug, title: lesson.entry.data.title }] : [];
       }),
       problems: publishProblems({ review: data.review, sources: used.map((id) => ({ id })) }, items),

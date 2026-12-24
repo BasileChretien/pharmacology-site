@@ -1,8 +1,11 @@
 ---
 import DoseDrill from '../../components/DoseDrill.astro';
 import Base from '../../layouts/Base.astro';
+import { visibleLessons } from '../../lib/lessons';
 
 const base = import.meta.env.BASE_URL;
+const METHOD = 'calcul-doses-debits';
+const hasMethod = (await visibleLessons()).some((lesson) => lesson.slug === METHOD);
 ---
 
 <Base
@@ -21,11 +24,13 @@ const base = import.meta.env.BASE_URL;
       Une prescription compte juste seulement si <strong>tous</strong> ses calculs le sont, comme
       au lit du patient. Écrivez le nombre seul, sans unité.
     </p>
-    <p>
-      La méthode est dans la leçon <a href={`${base}lecons/calcul-doses-debits/`}
-        >Calculs de doses et de débits</a
-      >.
-    </p>
+    {
+      hasMethod && (
+        <p>
+          La méthode est dans la leçon <a href={`${base}lecons/${METHOD}/`}>Calculs de doses et de débits</a>.
+        </p>
+      )
+    }
   </div>
   <DoseDrill />
 </Base>

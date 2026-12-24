@@ -138,10 +138,10 @@ of each lower tier of the same lesson is mastered; the guided path introduces
 | 7 | Scripted station, 8 minutes, one situation de départ | Medicine first | ECOS, 11 domains |
 
 As built: a paper is one file of `content/exams/`, read by `src/lib/mock-exam-schema.ts`. Every
-question cites a source of a lesson (`lesson-slug#source-id`), so a paper holds no fact that a lesson
-does not teach. Marking follows the rules published by the Centre national de gestion for the EDN
-(`src/lib/mock-exam.ts`). Dose calculations are drawn from tables of values that divide cleanly
-(`src/lib/dose-drill.ts`). Script concordance questions are left out: their marking needs the answers
+question cites a source of a lesson (`lesson-slug#source-id`); the tests check that the source exists,
+and only a reader can check that it supports the sentence. Marking follows the rules published by the Centre national de gestion for the EDN
+(`src/lib/mock-exam.ts`). Dose calculations are drawn from tables of values that divide cleanly, except
+the drip rates, which the question asks to round (`src/lib/dose-drill.ts`). Script concordance questions are left out: their marking needs the answers
 of a real panel of experts.
 
 ### 3.4 Studying for a local, current-year exam

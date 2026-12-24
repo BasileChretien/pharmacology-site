@@ -81,7 +81,7 @@ const base = import.meta.env.BASE_URL;
         exam.steps.flatMap((step) =>
           step.items.map((item, position) => (
             <li class="question" data-item={item.id} data-limit={tickLimit(item)}>
-              {position === 0 && step.text && <p class="suite">{step.text}</p>}
+              {position === 0 && step.text && <p class="suite" tabindex="-1">{step.text}</p>}
               <form>
                 <fieldset>
                   <legend>{item.stem}</legend>

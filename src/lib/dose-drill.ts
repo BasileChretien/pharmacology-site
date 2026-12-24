@@ -238,9 +238,8 @@ const close = (a: number, b: number): boolean => Math.abs(a - b) <= 0.02 * Math.
 export function slipOf(expected: number, typed: string): Slip {
   const value = parseNumber(typed);
   if (value === null) return 'unreadable';
-  const decimals = isTidy(expected, 0) ? 0 : isTidy(expected, 1) ? 1 : 2;
-  const tolerance = decimals === 0 ? 0 : 0.5 * 10 ** -decimals;
-  if (Math.abs(value - expected) <= tolerance + 1e-9) return 'right';
+  // Every expected value is exact, or an integer the question asks to round to: no tolerance.
+  if (Math.abs(value - expected) <= 1e-9) return 'right';
   if (value <= 0) return 'other';
   const ratio = value / expected;
   if ([10, 100, 1000].some((power) => close(ratio, power))) return 'tenfold-high';

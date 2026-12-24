@@ -161,6 +161,19 @@ describe('a progressive case', () => {
     expect(row('a').querySelector<HTMLElement>('.feedback')!.hidden).toBe(true);
   });
 
+  it('moves the focus to the new facts of the case when there are some', () => {
+    const box = page(true);
+    row('b').insertAdjacentHTML('afterbegin', '<p class="suite" tabindex="-1">Suite</p>');
+    mountMockExam(box);
+    one('.commencer').click();
+    tick('a', 1);
+    submit('a');
+    expect(document.activeElement!.className).toBe('suite');
+    tick('b', 0);
+    submit('b');
+    expect(document.activeElement!.tagName).toBe('INPUT');
+  });
+
   it('ends with the last question', () => {
     mountMockExam(page(true, ITEMS.slice(0, 1)));
     one('.commencer').click();

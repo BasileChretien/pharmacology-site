@@ -143,7 +143,8 @@ export function mountMockExam(box: HTMLElement, now: () => number = Date.now): v
     const next = rows[index + 1];
     if (!next) return finish();
     next.hidden = false;
-    next.querySelector<HTMLElement>('input, textarea')?.focus();
+    // New facts of the case come first: a screen reader would otherwise skip them.
+    next.querySelector<HTMLElement>('.suite, input, textarea')?.focus();
   }
 
   function runClock(): void {
