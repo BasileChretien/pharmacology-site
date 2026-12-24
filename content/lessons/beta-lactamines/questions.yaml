@@ -1,0 +1,150 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-cible
+    type: qru
+    tracks: [all]
+    stem: "Comment l'amoxicilline tue-t-elle la bactérie ?"
+    options:
+      - { text: "Elle casse son ADN" }
+      - { text: "Elle empêche la construction de sa paroi", correct: true }
+      - { text: "Elle bloque son ribosome" }
+      - { text: "Elle la prive de folates" }
+    explanation: "Elle bloque les PLP. La paroi cède."
+    sources: [rcp-amoxicilline]
+
+  - id: q-allergie-classe
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quelles histoires sont à très faible risque : on peut donner de l'amoxicilline sans test ?"
+    options:
+      - { text: "Diarrhée sous amoxicilline", correct: true }
+      - { text: "Urticaire il y a deux ans" }
+      - { text: "Boutons dans l'enfance, amoxicilline reprise sans problème l'an dernier", correct: true }
+      - { text: "Sa sœur est allergique, elle jamais", correct: true }
+    explanation: "L'urticaire récente est à risque élevé : avis d'allergologue."
+    sources: [spilf-allergie-2026]
+
+  - id: q-choc
+    type: qru
+    tracks: [all]
+    stem: "Choc sous amoxicilline il y a 15 ans. Que peut-on lui donner ce soir sans avis d'allergologue ?"
+    options:
+      - { text: "De la ceftriaxone" }
+      - { text: "De la cloxacilline" }
+      - { text: "Un antibiotique d'une autre famille", correct: true }
+      - { text: "De l'amoxicilline à petite dose" }
+    explanation: "Une réaction grave, même ancienne, ferme toute la famille avant l'avis spécialisé."
+    sources: [spilf-allergie-2026]
+
+  - id: q-croise
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Réaction non grave à l'amoxicilline. Quelles céphalosporines ont une chaîne latérale différente ?"
+    options:
+      - { text: "Céfazoline", correct: true }
+      - { text: "Ceftriaxone", correct: true }
+      - { text: "Céfalexine" }
+      - { text: "Céfaclor" }
+    explanation: "Céfalexine et céfaclor ont une chaîne proche de celle de l'amoxicilline."
+    sources: [spilf-allergie-2026]
+
+  - id: q-ceftri-nn
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Dans quels cas la ceftriaxone est-elle contre-indiquée ?"
+    options:
+      - { text: "Femme enceinte de 20 semaines" }
+      - { text: "Nouveau-né de 5 jours avec jaunisse", correct: true }
+      - { text: "Adulte, clairance à 40 mL/min" }
+      - { text: "Nouveau-né qui reçoit du calcium dans la veine", correct: true }
+    explanation: "Calcium : cristaux. Jaunisse du nouveau-né : la ceftriaxone libère la bilirubine."
+    sources: [rcp-ceftriaxone]
+
+  - id: q-rein
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Clairance à 18 mL/min. Laquelle garde sa dose habituelle ?"
+    options:
+      - { text: "Amoxicilline" }
+      - { text: "Céfixime" }
+      - { text: "Ceftriaxone", correct: true }
+      - { text: "Cloxacilline" }
+    explanation: "La ceftriaxone sort aussi par la bile. On la limite à 2 g sous 10 mL/min seulement."
+    sources: [rcp-amoxicilline, rcp-ceftriaxone, rcp-cefixime]
+
+  - id: q-listeria
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Complétez : dans une méningite où l'on craint Listeria, on ajoute à la ceftriaxone l'…"
+    answer: "amoxicilline"
+    explanation: "Les céphalosporines ne touchent pas Listeria."
+    sources: [rcp-ceftriaxone, rcp-amoxicilline]
+
+  - id: q-clox
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quand prend-on la cloxacilline par la bouche ?"
+    options:
+      - { text: "Au milieu du repas" }
+      - { text: "Au coucher, avec du lait" }
+      - { text: "À n'importe quelle heure" }
+      - { text: "Trente minutes avant le repas", correct: true }
+    explanation: "La nourriture gêne son absorption."
+    sources: [rcp-cloxacilline]
+
+  - id: q-mono
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adolescent fictif atteint de mononucléose, sous amoxicilline : éruption au 7e jour, sans gravité. Que conclure ?"
+    options:
+      - { text: "Allergie grave, plus jamais de bêta-lactamine" }
+      - { text: "Éruption fréquente dans ce contexte : on arrête, sans étiqueter « allergique » d'emblée", correct: true }
+      - { text: "Il faut doubler la dose" }
+      - { text: "C'est une varicelle" }
+    explanation: "Le RCP demande d'éviter l'amoxicilline en cas de mononucléose, à cause de cette éruption."
+    sources: [rcp-amoxicilline]
+
+  - id: q-clav
+    type: qru
+    tracks: [all]
+    stem: "Dans laquelle de ces infections l'acide clavulanique apporte-t-il quelque chose ?"
+    options:
+      - { text: "Angine à streptocoque" }
+      - { text: "Érysipèle simple de l'adulte" }
+      - { text: "Morsure de chien", correct: true }
+      - { text: "Otite purulente de l'adulte" }
+    explanation: "Une morsure apporte plusieurs bactéries, dont certaines fabriquent une bêta-lactamase. Dans les trois autres cas, la HAS choisit l'amoxicilline seule."
+    sources: [rcp-amoxclav, has-durees-2024]
+
+  - id: q-ml-enfant
+    type: calcul
+    tracks: [all]
+    stem: "Enfant fictif de 12 kg : amoxicilline 80 mg/kg par jour en deux prises. Le sirop contient 500 mg pour 5 mL. Combien de mL par prise ?"
+    answer: "4,8"
+    explanation: "12 × 80 = 960 mg par jour, soit 480 mg par prise. 480 ÷ 100 = 4,8 mL."
+    sources: [rcp-amoxicilline]
+
+  - id: q-valproate
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patiente fictive épileptique sous valproate. Le service veut commencer le méropénème. Que faire ?"
+    options:
+      - { text: "Doubler le valproate et commencer" }
+      - { text: "Donner les deux à deux heures d'écart" }
+      - { text: "Commencer, et doser le valproate dans une semaine" }
+      - { text: "Appeler le prescripteur : association déconseillée, chercher un autre antibiotique", correct: true }
+    explanation: "Le valproate chute de 60 à 100 % en deux jours environ. Un écart entre les prises n'y change rien."
+    sources: [rcp-meropeneme]
+
+  - id: q-peau-retard
+    type: qru
+    tracks: [all]
+    stem: "Dixième jour d'amoxicilline : fièvre, visage gonflé, bulles et bouche à vif. Que conclure ?"
+    options:
+      - { text: "Réaction grave : arrêt, urgences, et aucune bêta-lactamine avant l'avis de l'allergologue", correct: true }
+      - { text: "Éruption banale, puisqu'elle ne vient pas dans l'heure" }
+      - { text: "Mycose : on ajoute un antifongique" }
+      - { text: "Réaction sans gravité : on passe à la céfazoline" }
+    explanation: "Une réaction retardée peut être grave : bulles, muqueuses, fièvre, visage gonflé. Elle ferme toute la famille."
+    sources: [spilf-allergie-2026]

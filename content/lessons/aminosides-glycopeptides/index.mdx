@@ -1,0 +1,464 @@
+---
+title: "Aminosides, glycopeptides et réserve de l'hôpital"
+summary: "Gentamicine, vancomycine, linézolide, daptomycine : puissants, étroits de marge, surveillés au laboratoire."
+level: cycle-2
+tracks: [all]
+curriculum: [med-r2c:177, pha-internat:27, pha-internat:28]
+review:
+  status: drafted
+sources:
+  - id: ansm-aminosides-2011
+    title: "Mise au point sur le bon usage des aminosides administrés par voie injectable, mars 2011"
+    publisher: "ANSM (Afssaps)"
+    url: "https://ansm.sante.fr/uploads/2021/02/04/map-aminosides.pdf"
+    accessed: 2026-12-23
+  - id: rcp-gentamicine
+    title: "Gentamicine Panpharma 80 mg, solution injectable (gentamicine) : résumé des caractéristiques du produit, version du 29 mars 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67796693/extrait"
+    accessed: 2026-12-23
+  - id: rcp-amikacine
+    title: "Amikacine Viatris 500 mg, poudre injectable (amikacine) : résumé des caractéristiques du produit, version du 27 mai 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68502148/extrait"
+    accessed: 2026-12-23
+  - id: rcp-vancomycine
+    title: "Vancomycine Hikma 1 g, poudre pour perfusion (vancomycine) : résumé des caractéristiques du produit, version du 20 août 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68678566/extrait"
+    accessed: 2026-12-23
+  - id: rcp-teicoplanine
+    title: "Téicoplanine Viatris 400 mg, poudre injectable (téicoplanine) : résumé des caractéristiques du produit, version du 27 mai 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/63584166/extrait"
+    accessed: 2026-12-23
+  - id: rcp-linezolide
+    title: "Linézolide Arrow 600 mg, comprimé pelliculé (linézolide) : résumé des caractéristiques du produit, version du 6 mars 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61722572/extrait"
+    accessed: 2026-12-23
+  - id: rcp-daptomycine
+    title: "Daptomycine Accordpharma 500 mg, poudre injectable (daptomycine) : résumé des caractéristiques du produit, version du 10 novembre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65858420/extrait"
+    accessed: 2026-12-23
+  - id: spf-antibio-2025
+    title: "Antibiotiques et résistance bactérienne : bilan des données de 2025, bulletin du 17 novembre 2026"
+    publisher: "Santé publique France"
+    url: "https://www.santepubliquefrance.fr/sites/default/files/2026-11/bullnat_ratb_bilan_2025.pdf"
+    accessed: 2026-12-23
+  - id: spilf-ium-2026
+    title: "Info-antibio n° 109 : infections urinaires masculines, juin 2026"
+    publisher: "Société de pathologie infectieuse de langue française"
+    url: "https://www.infectiologie.com/UserFiles/File/spilf/atb/info-antibio/info-antibio-2026-06-ium.pdf"
+    accessed: 2026-12-23
+  - id: spilf-icd-2021
+    title: "Info-antibio n° 94 : infections à Clostridioides difficile, novembre 2021"
+    publisher: "Société de pathologie infectieuse de langue française"
+    url: "https://www.infectiologie.com/UserFiles/File/spilf/atb/info-antibio/info-antibio-2021-11-icd.pdf"
+    accessed: 2026-12-23
+updated: 2026-12-23
+---
+
+Service de médecine, 3 heures du matin. Yvonne, 81 ans, personnage fictif, est rouge du front à la poitrine. Elle se gratte. Sa tension est à 8.
+
+La perfusion de **vancomycine**, 1 gramme, a été posée il y a quinze minutes. Elle est presque finie.
+
+« Allergie à la vancomycine », écrit quelqu'un. Est-ce bien cela ?
+
+## Les aminosides : fort, et court
+
+**Gentamicine**, **amikacine**, tobramycine. Ils touchent surtout les **bacilles à Gram négatif** (*E. coli*, *Pseudomonas*), et le staphylocoque. **Rien** sur les anaérobies. Sur le streptocoque et l'entérocoque, ils ne servent qu'**avec** une bêta-lactamine, qui ouvre le mur et les laisse entrer.
+
+Ils se collent à la petite moitié du ribosome (**30S**). La machine **lit de travers** : elle fabrique des protéines **fausses**, qui abîment la bactérie. Ils **tuent** vite [[2]](#source-rcp-gentamicine).
+
+<Explorer
+  title="Une lecture fausse"
+  task="Ajoutez la gentamicine."
+  items={[
+    {
+      label: "Le ribosome",
+      scene: "ribosome-misread",
+      states: ["Sans antibiotique", "Avec la gentamicine"],
+      text: "Chaque perle est un morceau de protéine. Un carré est une erreur.",
+      off: "La chaîne est juste.",
+      on: "La chaîne est pleine d'erreurs. La protéine est inutile, et toxique pour la bactérie.",
+    },
+  ]}
+/>
+
+**Par la bouche, ils n'entrent pas** : veine, ou muscle à titre exceptionnel. **Jamais sous la peau** : ils y sont inefficaces et la peau meurt (nécrose) [[2]](#source-rcp-gentamicine) [[3]](#source-rcp-amikacine).
+
+### Une dose par jour
+
+Ils tuent d'autant plus que le **pic**, la concentration la plus haute, est élevé : on dit qu'ils sont **concentration-dépendants**. (Les bêta-lactamines, elles, sont **temps-dépendantes**.) But : un pic d'au moins **8 à 10 fois la CMI**, la plus petite concentration qui arrête la bactérie [[1]](#source-ansm-aminosides-2011). Et ils continuent d'agir après avoir disparu : c'est l'**effet post-antibiotique**. D'où la **dose unique journalière**. Une exception connue : l'**endocardite**, où l'on peut partager en deux ou trois injections [[2]](#source-rcp-gentamicine).
+
+<Explorer
+  title="Une grosse dose ou trois petites ?"
+  task="Le trait en pointillé est la CMI."
+  items={[
+    {
+      label: "Même quantité sur la journée",
+      scene: "peak-above",
+      states: ["Trois petites doses", "Une dose par jour"],
+      text: "Courbes de principe.",
+      off: "Le pic dépasse à peine le trait. Entre deux doses, la courbe ne redescend pas assez.",
+      on: "Pic haut : il tue. Creux bas : le rein et l'oreille se reposent.",
+    },
+  ]}
+/>
+
+**Deux avantages d'un coup** : plus efficace, et moins toxique, car l'oreille et le rein souffrent du temps passé avec un taux qui ne redescend pas.
+
+| | **Gentamicine** | **Amikacine** |
+| --- | --- | --- |
+| Dose par jour, en une fois | 3 à 8 mg/kg | 15 à 30 mg/kg |
+| Durée de la perfusion | **30 minutes** | **30 minutes** |
+| **Pic** visé, infection grave | 30 à 40 mg/L | 60 à 80 mg/L |
+| **Creux** (résiduelle), à ne pas dépasser | **0,5 mg/L** | **2,5 mg/L** |
+
+D'après [[1]](#source-ansm-aminosides-2011). **Le haut de la fourchette** : le début du traitement, l'infection grave, la bactérie peu sensible.
+
+**Exemple.** Homme fictif de 70 kg, 7 mg/kg de gentamicine : 70 × 7 = **490 mg**, une fois.
+
+### Quand doser ?
+
+Ici, **doser** veut dire : mesurer la concentration dans le sang.
+
+| Le malade | Pic | Creux (résiduelle) |
+| --- | --- | --- |
+| Trois jours au plus, état stable, rein normal | non | non |
+| **Infection grave** | **oui, après la première dose** | non, si c'est court et si le rein va bien |
+| **Rein malade** | selon la gravité | **oui**, avant de réinjecter |
+| **Plus de 5 jours** (rare) | selon la gravité | **oui**, après 48 heures de traitement |
+
+- **Le pic** se prélève **30 minutes après la fin** de la perfusion de 30 minutes. Il dit si la dose **suffit**.
+- **Le creux** se prélève juste **avant** la dose suivante. Il dit si le corps **évacue**.
+
+D'après [[1]](#source-ansm-aminosides-2011) [[2]](#source-rcp-gentamicine).
+
+<Explorer
+  variant="scale"
+  title="Le jour de la première dose"
+  task="Perfusion à 8 h. À quelle heure prélève-t-on ?"
+  items={[
+    { label: "Début de la perfusion", tick: "8 h", text: "On note l'heure exacte." },
+    { label: "Fin de la perfusion", tick: "8 h 30", text: "On rince la tubulure." },
+    { label: "Prise de sang : le pic", tick: "9 h", text: "30 minutes après la fin. Dans l'autre bras. L'heure est écrite sur le tube." },
+    { label: "Prise de sang : le creux", tick: "7 h 45, le lendemain", text: "Avant la dose suivante, si elle est prévue. Rein malade : on attend le résultat avant de réinjecter." },
+  ]}
+/>
+
+<Verif
+  question="Le pic est trop bas, le creux est bon. Que change-t-on ?"
+  options={["On espace les doses", "On augmente la dose", "On passe à deux doses par jour"]}
+  correct={1}
+  explication="Le pic règle la dose. Le creux règle l'intervalle."
+/>
+
+**Creux trop haut ?** On **espace**. On garde la même dose.
+
+**Et le rein malade ?** **La première dose ne change pas.** Puis on attend plus longtemps. Si le laboratoire ne peut pas doser, on suit la clairance [[2]](#source-rcp-gentamicine) :
+
+| Clairance | Délai entre deux doses |
+| --- | --- |
+| de 60 à 90 mL/min | 24 heures |
+| de 40 à 59 | 36 heures |
+| de 20 à 39 | 48 heures |
+| sous 20 | pas d'intervalle fixe : on ne réinjecte pas sans dosage |
+
+<CreatinineClearance
+  title="Quand réinjecter ?"
+  task="Cherchez le délai du tableau pour cette personne fictive de 80 ans."
+/>
+
+### Le rein et l'oreille
+
+- **Rein** : il souffre après **plusieurs jours**. En général, il **récupère**. On surveille la créatinine.
+- **Oreille** : bourdonnement, surdité, **vertige**, démarche instable. Souvent **définitif**.
+
+<Explorer
+  title="L'oreille interne"
+  task="Ajoutez un traitement trop long."
+  items={[
+    {
+      label: "L'audition et l'équilibre",
+      scene: "ear-ring",
+      states: ["Avant", "Après"],
+      text: "Le dessin montre le pavillon. L'atteinte est plus profonde, dans l'oreille interne.",
+      off: "Le son arrive.",
+      on: "Un bourdonnement que personne d'autre n'entend. Les cellules perdues ne repoussent pas.",
+    },
+  ]}
+/>
+
+**D'où la règle : 5 jours au plus.** Quelques infections, comme certaines endocardites, font exception, sur avis spécialisé. Le plus souvent, on arrête à **24-72 heures**, quand l'antibiogramme est là [[2]](#source-rcp-gentamicine) [[1]](#source-ansm-aminosides-2011).
+
+**Contre-indications** : **myasthénie** (les muscles se fatiguent car le message du nerf passe mal ; l'aminoside le bloque encore plus), **cirrhose** avancée (stades B et C du score de Child-Pugh, qui mesure la gravité), un **autre aminoside** en même temps, la voie sous la peau [[2]](#source-rcp-gentamicine) [[3]](#source-rcp-amikacine).
+
+**Presque toujours avec un autre antibiotique** : pour élargir, tuer plus vite, éviter la résistance. Exemple : choc sur infection urinaire, céphalosporine **plus** amikacine, **une fois** [[9]](#source-spilf-ium-2026).
+
+**Interactions** : tout ce qui abîme le **rein** (produit de contraste iodé, [diurétique de l'anse](../diuretiques/), vancomycine, ciclosporine, anti-inflammatoire) ou l'**oreille** (furosémide à forte dose, cisplatine) ; et les **curares** de l'anesthésie, qui durent plus [[2]](#source-rcp-gentamicine) [[3]](#source-rcp-amikacine).
+
+**Grossesse** : infection grave et sans autre choix. On contrôle ensuite l'**audition du bébé** [[2]](#source-rcp-gentamicine).
+
+<Verif
+  question="Patient myasthénique fictif, choc septique. Quel antibiotique est contre-indiqué ?"
+  options={["Céfotaxime", "Vancomycine", "Gentamicine"]}
+  correct={2}
+  explication="Elle bloque la transmission du nerf au muscle : il peut cesser de respirer."
+/>
+
+## Les glycopeptides : contre le staphylocoque résistant
+
+**Vancomycine**, **téicoplanine**. Seulement les **Gram positif** : staphylocoque doré, même **résistant à la méticilline (SARM)**, streptocoque, entérocoque. **Rien** sur *E. coli* : la molécule est trop grosse pour entrer.
+
+Elles visent aussi le **mur**, mais autrement que l'amoxicilline. L'amoxicilline bloque l'**ouvrier** : la PLP, l'enzyme qui assemble la paroi. La vancomycine **coiffe la brique**, un morceau de peptidoglycane, à son bout D-alanyl-D-alanine : l'ouvrier ne peut plus la poser [[4]](#source-rcp-vancomycine). Voilà pourquoi elle marche sur le SARM, qui a changé son ouvrier.
+
+<Explorer
+  title="La brique coiffée"
+  task="Ajoutez la vancomycine."
+  items={[
+    {
+      label: "Le mur",
+      scene: "wall-bricks",
+      states: ["Sans antibiotique", "Avec la vancomycine"],
+      text: "La gélule représente la vancomycine, qui se donne en réalité dans la veine.",
+      off: "La brique se pose.",
+      on: "Chaque brique est coiffée. Elle ne se pose plus.",
+    },
+  ]}
+/>
+
+**Le SARM en France, en 2025** : **11,5 %** des staphylocoques dorés des hôpitaux surveillés [[8]](#source-spf-antibio-2025). **Staphylocoque sensible ?** On revient à la **cloxacilline** ou à la céfazoline dès l'antibiogramme : c'est la désescalade.
+
+**Dose de vancomycine** : 15 à 20 mg/kg toutes les 8 à 12 heures, **dans la veine**. Malade grave : première dose de 25 à 30 mg/kg. Rein malade : **première dose entière**, puis on espace et on dose [[4]](#source-rcp-vancomycine).
+
+**Le dosage** : la **résiduelle** (le creux), prélevée juste avant une dose, quand le taux est devenu stable : **le deuxième jour**, avant la dose suivante. But : **10 à 20 mg/L** selon l'infection, souvent 15 à 20 [[4]](#source-rcp-vancomycine). Certains services passent la vancomycine **sans arrêt sur 24 heures** : il n'y a alors plus de creux, et le but est différent. On suit leur protocole. D'autres calculent l'**aire sous la courbe** (ASC), l'exposition totale de la journée.
+
+**La téicoplanine** : une fois par jour, veine **ou muscle**, après une **dose de charge** : 6 mg/kg toutes les 12 heures, trois fois. Les os et les valves du cœur demandent des doses plus fortes et plus de charges. Résiduelle : au moins **15 mg/L** avec la méthode la plus courante. Rein malade : on garde la charge, puis on **réduit** [[5]](#source-rcp-teicoplanine).
+
+### Lentement, toujours
+
+Passée trop vite, la vancomycine fait sortir l'**histamine** : rougeur du visage, du cou et du torse, démangeaisons, **tension qui chute**. C'est la réaction à la perfusion, ou **syndrome du cou rouge** (le RCP écrit aussi « homme rouge »). L'histamine sort **sans anticorps** : ce n'est pas une allergie. La cause principale est la **vitesse**.
+
+**Et si c'était une vraie anaphylaxie ?** Au lit du malade, on ne peut pas toujours trancher. **Gêne à respirer, voix qui change, malaise, ou tension basse qui ne remonte pas à l'arrêt : on traite comme une anaphylaxie**, [adrénaline](../anaphylaxie/) comprise. On discute la cause après.
+
+<Explorer
+  title="La vitesse fait la réaction"
+  task="Ralentissez la perfusion."
+  items={[
+    {
+      label: "Un gramme de vancomycine",
+      scene: "flush-slow",
+      states: ["En 15 minutes", "En 100 minutes"],
+      text: "À droite : la peau, puis la montre.",
+      off: "Trop d'un coup. L'histamine sort, la peau rougit, la tension tombe.",
+      on: "Peu à la fois. La réaction devient rare.",
+    },
+  ]}
+/>
+
+**Les trois chiffres** [[4]](#source-rcp-vancomycine) : **10 mg par minute au plus**, **60 minutes au moins** (on prend le plus long des deux), **diluée** dans au moins 100 mL pour 500 mg.
+
+**Calcul.** 1 000 mg ÷ 10 mg par minute = **100 minutes**, dans au moins **200 mL**.
+
+<Verif
+  question="Vancomycine 1 500 mg. Durée minimale ?"
+  options={["150 minutes", "60 minutes", "30 minutes"]}
+  correct={0}
+  explication="1 500 ÷ 10 = 150 minutes. C'est plus long que 60 : on garde 150."
+/>
+
+**Jamais dans le muscle** : nécrose [[4]](#source-rcp-vancomycine).
+
+**Autres effets** : **rein**, surtout avec un aminoside ; oreille ; veine irritée ; **globules blancs bas** si le traitement est long ; vraie allergie, plus rare. Une allergie grave à l'une peut toucher l'autre : prudence entre vancomycine et téicoplanine [[4]](#source-rcp-vancomycine) [[5]](#source-rcp-teicoplanine).
+
+**Et par la bouche ?** Elle passe **très peu** dans le sang. Elle reste dans l'intestin. C'est ce qu'on veut contre *Clostridioides difficile* : 125 mg quatre fois par jour, quand la **fidaxomicine**, l'autre choix, ne convient pas [[10]](#source-spilf-icd-2021). **Dans la veine, elle ne soigne pas cette diarrhée. Par la bouche, elle ne soigne pas le sang.**
+
+## Linézolide et daptomycine : la réserve
+
+Pour les Gram positif résistants, sur avis d'un infectiologue. Linézolide : pneumonie, peau. Daptomycine : peau, sang, valve droite du cœur.
+
+| | **Linézolide** | **Daptomycine** |
+| --- | --- | --- |
+| Voie | bouche (aussi bonne que la veine) : 600 mg × 2 par jour | veine, 1 fois par jour ; 4 à 6 mg/kg selon l'infection |
+| Cible | le ribosome | la membrane : elle fuit, la bactérie meurt |
+| **Le poumon** | oui | **non : elle n'y marche pas** |
+| **À surveiller** | **numération, une fois par semaine** (sang, plaquettes) ; vision | **CPK, une fois par semaine** (muscles) |
+| **Durée** | **28 jours au plus** : au-delà, nerfs et **vue** | selon l'infection |
+| **Piège** | c'est aussi un **IMAO** | avec une **statine** : muscles |
+
+D'après [[6]](#source-rcp-linezolide) [[7]](#source-rcp-daptomycine).
+
+**CPK** : une enzyme du muscle ; elle monte dans le sang quand le muscle souffre.
+
+**Linézolide, un IMAO caché** (inhibiteur de la monoamine oxydase). Il freine la destruction de la **sérotonine**, de l'adrénaline et de leurs proches [[6]](#source-rcp-linezolide) :
+
+- **contre-indiqué** avec un autre IMAO, et deux semaines après ;
+- **contre-indiqué aussi, sauf surveillance étroite** avec tension mesurée : [antidépresseurs](../antidepresseurs/) ISRS (inhibiteurs de la recapture de la sérotonine) et tricycliques, **triptans** (migraine), **adrénaline**, noradrénaline, pseudoéphédrine (rhume), bronchodilatateurs, dopamine, péthidine, buspirone.
+
+Deux dangers : la tension qui monte d'un coup, et le **syndrome sérotoninergique** (agitation, sueurs, secousses, fièvre).
+
+**Vomissements répétés, ventre douloureux, respiration rapide** sous linézolide : **acidose lactique**. Urgence. **Fièvre et essoufflement** sous daptomycine : **pneumopathie à éosinophiles**. Arrêt [[6]](#source-rcp-linezolide) [[7]](#source-rcp-daptomycine). Pas de grandes quantités de fromages vieux ou de charcuteries (tyramine).
+
+<Explorer
+  title="Le piège du linézolide"
+  task="Suivez la sérotonine."
+  items={[
+    {
+      label: "Entre deux neurones",
+      scene: "mao-cut",
+      states: ["Sans linézolide", "Avec le linézolide"],
+      text: "L'enzyme MAO découpe la sérotonine.",
+      off: "Elle fait le ménage.",
+      on: "Elle est bloquée. Si un antidépresseur retient déjà la sérotonine, il y en a trop.",
+    },
+  ]}
+/>
+
+<Verif
+  question="Pneumonie à SARM. Lequel est exclu ?"
+  options={["Linézolide", "Daptomycine", "Vancomycine"]}
+  correct={1}
+  explication="Elle n'est pas efficace dans les pneumonies."
+/>
+
+## Tout sur une page
+
+| | Touche | Concentration à mesurer | Autre surveillance | Rein malade | Toxique pour |
+| --- | --- | --- | --- | --- | --- |
+| **Gentamicine, amikacine** | Gram négatif, staphylocoque | pic, creux (voir plus haut) | créatinine, audition | espacer | rein, oreille |
+| **Vancomycine** | Gram positif, SARM | creux | créatinine, globules | espacer | rein, oreille ; rougeur si trop vite |
+| **Téicoplanine** | idem | creux | créatinine, globules | réduire après la charge | rein, oreille |
+| **Linézolide** | idem | non | numération, vision | même dose ; prudence sous 30 mL/min | sang, nerfs, vue |
+| **Daptomycine** | idem, pas le poumon | non | CPK | espacer sous 30 mL/min | muscles |
+
+D'après [[1]](#source-ansm-aminosides-2011) [[4]](#source-rcp-vancomycine) [[5]](#source-rcp-teicoplanine) [[6]](#source-rcp-linezolide) [[7]](#source-rcp-daptomycine).
+
+**Surdosage** d'aminoside ou de vancomycine : on arrête, on hydrate, on dose, on surveille le rein et l'audition. La dialyse retire l'aminoside [[2]](#source-rcp-gentamicine).
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine, pharmacie : prescrire et valider">
+
+**Avant un aminoside, quatre questions** : quel poids ? quelle clairance ? une myasthénie ? une **surdité** connue ?
+
+**Écrire** : « gentamicine 490 mg, **une fois**, en 30 minutes ; réévaluer demain ». La date de fin est sur l'ordonnance.
+
+**Vancomycine et pipéracilline-tazobactam, vancomycine et gentamicine** : le rein souffre plus. Créatinine rapprochée.
+
+**Résistances.** Contre les aminosides : des enzymes qui les modifient. Chez les entérocoques résistants à la vancomycine (**ERV**) : la brique change, la vancomycine ne s'y accroche plus.
+
+<Explorer
+  title="Trois résultats fictifs"
+  task="Que changez-vous ?"
+  items={[
+    { label: "Gentamicine : pic à 18 mg/L, choc", text: "Trop bas pour une infection grave. On augmente la dose suivante." },
+    { label: "Gentamicine : creux à 1,8 mg/L à la 24e heure", text: "Trop haut. On ne réinjecte pas. Nouveau dosage 24 heures plus tard." },
+    { label: "Vancomycine : résiduelle à 31 mg/L, créatinine doublée", text: "On saute la dose. On dose chaque jour. On cherche un autre produit toxique pour le rein." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Infirmier et IPA : l'heure et la vitesse">
+
+**Votre geste fait le résultat.** Un tube sans heure est un dosage inutile.
+
+- **Aminoside** : pompe ou régulateur, **30 minutes**. Jamais dans la même seringue ou poche qu'une bêta-lactamine ou la téicoplanine.
+- **Pic** : 30 minutes **après la fin**, au bras **opposé**.
+- **Vancomycine** : **pompe**. 10 mg par minute au plus. Une grosse veine : elle brûle.
+- **La résiduelle** : jamais prélevée sur la voie qui passe la vancomycine ; de préférence à l'autre bras.
+- **Rougeur, démangeaison** : **arrêter la perfusion**, garder la veine, prendre la tension, **appeler**. Reprise sur ordre médical, plus lentement, et **jamais plus vite que 10 mg par minute**.
+- **Gonflement de la gorge, sifflement, malaise, ou tension qui ne remonte pas** : on traite comme une **anaphylaxie**. Adrénaline.
+- **« J'ai des bourdonnements », « ça tourne »** : on ne passe pas la dose suivante, on appelle.
+
+<DoseCalc
+  title="Régler la pompe"
+  task="Une seringue fictive, une durée : trouvez le débit."
+  mode="flow"
+/>
+
+<Explorer
+  title="Rouge pendant la vancomycine"
+  task="Réaction à la vitesse ou allergie ?"
+  items={[
+    { label: "Visage et torse rouges, elle parle et respire bien", text: "Réaction à la perfusion. Arrêt, tension, appel. Puis plus lent." },
+    { label: "Voix rauque, sifflement, malaise", text: "Anaphylaxie. Arrêt, appel, adrénaline dans la cuisse." },
+    { label: "Bras gonflé et dur au point de piqûre", text: "Le liquide passe à côté. Arrêt, on retire, on signale." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Sage-femme : gentamicine et nouveau-né">
+
+- Vous ne prescrivez pas ces antibiotiques ; vous les **administrez** et vous les **surveillez**.
+- **Fièvre pendant le travail** : le médecin peut ajouter la gentamicine à l'amoxicilline. **Une dose par jour**, 30 minutes.
+- **Chez le nouveau-né**, le rein est immature : les doses sont **très espacées**. On vérifie à deux la dose et l'**intervalle**.
+- **Exposition pendant la grossesse** : on écrit au dossier, et on **contrôle l'audition** du bébé.
+- **Streptocoque B et allergie grave à la pénicilline** : la vancomycine est une option, sur décision médicale. Lentement.
+
+<Explorer
+  title="Un aminoside pour un nouveau-né fictif"
+  task="Que vérifie-t-on ?"
+  items={[
+    { label: "Le poids", text: "En grammes, du jour. Une virgule déplacée multiplie la dose par dix." },
+    { label: "L'intervalle", text: "36 heures n'est pas « chaque jour ». On écrit la date et l'heure de la prochaine." },
+    { label: "L'audition", text: "Test avant la sortie, noté dans le carnet." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Dentaire : le patient qui en a reçu">
+
+- Vous n'en prescrivez pas.
+- **Patient sous linézolide** : l'**adrénaline de l'anesthésique local** est dans la liste des associations contre-indiquées sauf surveillance étroite. Appel au médecin avant le geste [[6]](#source-rcp-linezolide).
+- **Allergie grave à la pénicilline, geste au bloc** : l'équipe choisit la prophylaxie ; si elle choisit la vancomycine, un gramme demande **100 minutes** : on la commence tôt.
+- **Bain de bouche ou pansement à la gentamicine** : non. Pas d'antibiotique local.
+
+<Explorer
+  title="Au fauteuil"
+  task="Que faites-vous ?"
+  items={[
+    { label: "« J'entends moins bien depuis l'hôpital »", text: "On demande quels antibiotiques. On l'adresse à l'ORL. On lui parle de face, lentement." },
+    { label: "Dialysé, prothèse de hanche infectée, sous téicoplanine", text: "Appel au service avant tout geste qui saigne." },
+    { label: "Sous linézolide depuis 3 semaines, gencives qui saignent", text: "Plaquettes basses ? Numération avant tout geste." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Rééducation, podologie, ergothérapie, orthophonie">
+
+- **Kinésithérapeute** : après un aminoside, un **vertige**, une marche les jambes écartées, pire **dans le noir** : l'oreille interne est touchée. On le signale au médecin.
+- **Sous daptomycine** : douleur musculaire nouvelle : on arrête l'effort, on appelle (CPK).
+- **Orthophoniste** : patient qui fait répéter après la réanimation : test d'audition.
+- **Podologue** : pied diabétique infecté sous linézolide : fourmillements **nouveaux** : à signaler, ce n'est pas forcément le diabète.
+- **Ergothérapeute** : veilleuse la nuit, barre, tapis retirés, pour celui qui a perdu l'équilibre.
+
+<Explorer
+  title="Le signe vous appelle"
+  task="Quel médicament ? Que faire ?"
+  items={[
+    { label: "Il titube dans le noir", text: "Aminoside. Signaler. Prévenir la chute." },
+    { label: "Mal aux cuisses, faiblesse", text: "Daptomycine, surtout avec une statine. Appel le jour même." },
+    { label: "« Les couleurs sont ternes »", text: "Linézolide, traitement long. Le nerf optique est peut-être touché. Appel le jour même." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- **Aminoside : une dose par jour, 30 minutes, 5 jours au plus.**
+- **Le pic règle la dose. Le creux règle l'intervalle.**
+- **Rein malade : première dose entière, puis on espace.**
+- **Myasthénie : pas d'aminoside.**
+- **Vancomycine : 10 mg par minute au plus, 60 minutes au moins.**
+- **Vancomycine par la bouche : pour *C. difficile*, et rien d'autre.**
+- **Linézolide** : sang chaque semaine, 28 jours, sérotonine. **Daptomycine** : CPK, pas le poumon.
+
+**Et Yvonne ?** Un gramme en quinze minutes : **67 mg par minute**, presque sept fois trop vite. L'infirmier arrête la perfusion et appelle le médecin. Elle respire bien, et la tension remonte en quelques minutes : le médecin conclut à une réaction de **vitesse**. La dose suivante passe en **100 minutes**, à la pompe. Dans le dossier, il écrit « réaction à une perfusion trop rapide », avec le débit, et **pas** « allergique » : ce mot la priverait d'un antibiotique utile. On déclare l'erreur, pour que la pompe devienne la règle.

@@ -1,0 +1,166 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-claire
+    type: qrm
+    tracks: [all]
+    stem: "Quels éléments augmentent le risque de rupture du tendon sous ciprofloxacine ?"
+    options:
+      - { text: "Corticoïde", correct: true }
+      - { text: "Âge de 25 ans" }
+      - { text: "Greffe de rein", correct: true }
+      - { text: "Âge de 75 ans", correct: true }
+    explanation: "Âge avancé, corticoïdes, rein malade et greffe sont les grands facteurs."
+    sources: [ansm-fq-2026]
+
+  - id: q-tendon
+    type: qru
+    tracks: [all]
+    stem: "Troisième jour de lévofloxacine, le talon tire. Que dites-vous ?"
+    options:
+      - { text: "« C'est normal, continuez »" }
+      - { text: "« Faites des étirements »" }
+      - { text: "« Prenez un anti-inflammatoire et finissez la boîte »" }
+      - { text: "« Arrêtez, reposez le pied, appelez votre médecin aujourd'hui »", correct: true }
+    explanation: "Il ne faut pas attendre la rupture."
+    sources: [ansm-fq-2026]
+
+  - id: q-fq-non
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Dans quels cas ne prescrit-on pas de fluoroquinolone ?"
+    options:
+      - { text: "Prévention de la diarrhée du voyageur", correct: true }
+      - { text: "Cystite simple, fosfomycine possible", correct: true }
+      - { text: "Prostatite à germe sensible" }
+      - { text: "Antécédent de tendinite due à cette famille", correct: true }
+    explanation: "La prostatite reste une vraie indication."
+    sources: [ansm-fq-2026]
+
+  - id: q-kalie
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous ramipril, on ajoute du cotrimoxazole. Quel examen dans les premiers jours ?"
+    options:
+      - { text: "Le calcium" }
+      - { text: "Les CPK" }
+      - { text: "Le potassium", correct: true }
+      - { text: "La TSH" }
+    explanation: "Le triméthoprime retient le potassium, l'IEC aussi."
+    sources: [rcp-cotrimoxazole]
+
+  - id: q-cotrim-ci
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quelles situations contre-indiquent le cotrimoxazole ?"
+    options:
+      - { text: "Hypertension" }
+      - { text: "Méthotrexate", correct: true }
+      - { text: "Déficit en G6PD", correct: true }
+      - { text: "Allergie au blé" }
+    explanation: "L'allergie au blé concerne le métronidazole et la nitrofurantoïne en comprimés ou gélules."
+    sources: [rcp-cotrimoxazole]
+
+  - id: q-nitro
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "À qui ne donne-t-on pas la nitrofurantoïne ?"
+    options:
+      - { text: "Femme de 80 ans, clairance à 35 mL/min", correct: true }
+      - { text: "Femme de 30 ans, clairance à 95 mL/min" }
+      - { text: "Femme en travail", correct: true }
+      - { text: "Femme qui la veut chaque soir en prévention", correct: true }
+    explanation: "Clairance sous 45, fin de grossesse et prévention : contre-indiquée."
+    sources: [rcp-nitrofurantoine]
+
+  - id: q-pyelo
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 28 ans : 39 °C, mal au dos à droite, brûlures. Que faire ?"
+    options:
+      - { text: "Fosfomycine, un sachet" }
+      - { text: "Bandelette seule et retour dans une semaine" }
+      - { text: "ECBU et antibiotique qui atteint le rein, le jour même", correct: true }
+      - { text: "Boire beaucoup, sans antibiotique" }
+    explanation: "La fosfomycine-trométamol soigne la vessie, pas le rein."
+    sources: [has-durees-2024, rcp-fosfomycine]
+
+  - id: q-cg
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 80 ans, 60 kg, créatinine 104 µmol/L. Clairance de Cockcroft = (140 − âge) × poids × 1,04 ÷ créatinine. Résultat, en mL/min ?"
+    answer: "36"
+    explanation: "60 × 60 × 1,04 ÷ 104 = 36. Sous 45 : la nitrofurantoïne est contre-indiquée."
+    sources: [rcp-nitrofurantoine]
+
+  - id: q-fer-cipro
+    type: qru
+    tracks: [all]
+    stem: "Comprimé de fer à 12 h. À quelle heure la ciprofloxacine est-elle mal placée ?"
+    options:
+      - { text: "10 h" }
+      - { text: "13 h", correct: true }
+      - { text: "16 h" }
+      - { text: "20 h" }
+    explanation: "Une à deux heures avant le fer, ou au moins quatre heures après. À 13 h, le fer retient la ciprofloxacine."
+    sources: [rcp-ciprofloxacine]
+
+  - id: q-metro
+    type: qru
+    tracks: [all]
+    stem: "Sous métronidazole, un patient fictif boit deux verres de vin : visage rouge, vomissements, cœur rapide. Comment l'expliquer ?"
+    options:
+      - { text: "Allergie au vin" }
+      - { text: "Surdosage de métronidazole" }
+      - { text: "Reprise de l'infection" }
+      - { text: "Effet antabuse", correct: true }
+    explanation: "L'alcool et le métronidazole ensemble provoquent cet effet. Pas d'alcool pendant, ni juste après."
+    sources: [rcp-metronidazole]
+
+  - id: q-piv
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Cystite simple. Patiente fictive qui a fait un choc à l'amoxicilline. Quel antibiotique est contre-indiqué ?"
+    options:
+      - { text: "Fosfomycine-trométamol" }
+      - { text: "Pivmécillinam", correct: true }
+      - { text: "Nitrofurantoïne" }
+      - { text: "Aucun des trois autres" }
+    explanation: "Le pivmécillinam est une pénicilline. Son nom ne le dit pas."
+    sources: [rcp-pivmecillinam, spilf-durees-2025]
+
+  - id: q-fq-recente
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Pyélonéphrite sans gravité. Elle a pris de la ciprofloxacine il y a trois mois. En attendant l'antibiogramme ?"
+    options:
+      - { text: "Ciprofloxacine, à dose double" }
+      - { text: "Fosfomycine, un sachet" }
+      - { text: "Céphalosporine injectable", correct: true }
+      - { text: "Nitrofurantoïne 7 jours" }
+    explanation: "Une quinolone dans les 6 mois : la bactérie risque d'y résister. La fosfomycine et la nitrofurantoïne soignent la vessie, pas le rein."
+    sources: [has-durees-2024, spilf-durees-2025]
+
+  - id: q-homme
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 55 ans : brûlures, 39 °C, douleur du bas-ventre. Quelle durée prévoir si c'est une prostatite aiguë ?"
+    options:
+      - { text: "Une dose" }
+      - { text: "5 jours" }
+      - { text: "7 jours" }
+      - { text: "14 jours", correct: true }
+    explanation: "La fièvre écarte la cystite, qui dure 7 jours chez l'homme. Prostatite aiguë : 14 jours."
+    sources: [spilf-ium-2026]
+
+  - id: q-enceinte
+    type: qru
+    tracks: [all]
+    stem: "Femme enceinte de 30 semaines : brûlures en urinant, pas de fièvre. Que faire ?"
+    options:
+      - { text: "ECBU, puis fosfomycine-trométamol sans attendre le résultat", correct: true }
+      - { text: "Nitrofurantoïne 7 jours" }
+      - { text: "Lévofloxacine 3 jours" }
+      - { text: "Rien tant qu'il n'y a pas de fièvre" }
+    explanation: "C'est le premier choix de la HAS pour la cystite de la femme enceinte. On adapte ensuite à l'antibiogramme."
+    sources: [has-durees-2024]
