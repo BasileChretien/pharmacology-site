@@ -60,7 +60,7 @@ it('stays on the account when the first sync, slower than the sign-in, brings an
 
   // Seen on another device a month ago: due now, so it comes before the new card.
   const month = new Date(Date.now() - 30 * 24 * 3600 * 1000);
-  answer({ version: 1, cards: { 'l/b': await review(newProgress(month), 'good', month) } });
+  answer({ version: 1, cards: { 'l/b': review(newProgress(month), 'good', month) } });
   await vi.waitFor(() => expect(find('.recto').textContent).toBe('Question b'));
   expect(focus).not.toHaveBeenCalled();
 });
