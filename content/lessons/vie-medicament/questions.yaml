@@ -1,0 +1,182 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: ordre-etapes
+    type: qru
+    tracks: [all]
+    stem: "Dans quel ordre se déroulent habituellement ces étapes ?"
+    options:
+      - { text: "Phase 1, études non cliniques, phase 3, phase 2, autorisation" }
+      - { text: "Études non cliniques, phase 1, phase 2, phase 3, autorisation", correct: true }
+      - { text: "Études non cliniques, phase 2, phase 1, autorisation, phase 3" }
+      - { text: "Phase 1, phase 2, autorisation, études non cliniques, phase 3" }
+    explanation: "Il faut d'abord assez d'informations non cliniques pour choisir la première dose humaine. Les essais de phase 3 servent en général de base à l'autorisation."
+    sources: [ich-e8-r1, ema-parcours]
+
+  - id: phase1-but
+    type: qrm
+    tracks: [all]
+    stem: "Que cherche-t-on surtout en phase 1 ?"
+    options:
+      - { text: "La tolérance de doses uniques puis répétées", correct: true }
+      - { text: "La façon dont le corps absorbe et élimine la molécule", correct: true }
+      - { text: "La preuve définitive de l'efficacité" }
+      - { text: "La fréquence des effets rares" }
+    explanation: "La phase 1 porte sur la tolérance et la pharmacocinétique, parfois sur les premiers signes d'activité. L'efficacité se confirme en phase 3, et les effets rares se voient surtout après l'autorisation."
+    sources: [ich-e8-r1]
+
+  - id: thalido-souris
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi teste-t-on aujourd'hui un médicament sur plusieurs espèces animales ?"
+    options:
+      - { text: "Pour diviser la durée du développement" }
+      - { text: "Parce que la souris est plus sensible que toutes les autres espèces" }
+      - { text: "Parce qu'une espèce peut être bien moins sensible qu'une autre à un même toxique", correct: true }
+      - { text: "Pour remplacer les essais chez l'être humain" }
+    explanation: "Le thalidomide a montré que la souris est moins sensible que le lapin ou le singe. Un seul animal rassurant ne suffit pas."
+    sources: [thalidomide-2015]
+
+  - id: categorie-essai
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un hôpital veut tester chez des malades un anticorps jamais utilisé en France. Que faut-il avant de commencer ?"
+    options:
+      - { text: "L'avis favorable d'un comité de protection des personnes, sans autorisation" }
+      - { text: "Une simple information de l'ANSM" }
+      - { text: "Une demande sur le portail européen, l'autorisation de l'ANSM et l'avis favorable d'un CPP", correct: true }
+      - { text: "L'avis de la Commission de la transparence" }
+    explanation: "Un anticorps est un médicament : l'essai suit le règlement européen. L'autorisation et l'avis du CPP sont tous deux nécessaires. La Commission de la transparence intervient après l'AMM, pour le remboursement."
+    sources: [ema-essais-ue, ansm-essais]
+
+  - id: cpp-questionnaire
+    type: qru
+    tracks: [reeducation, infirmier, maieutique, odontologie]
+    stem: "Vous voulez faire remplir à vos patients un questionnaire de qualité de vie, dans une recherche sur l'être humain de catégorie 3. Laquelle de ces règles s'applique ?"
+    options:
+      - { text: "Aucun avis n'est nécessaire, car il n'y a pas de risque" }
+      - { text: "L'ANSM doit autoriser le projet avant le début" }
+      - { text: "L'avis favorable d'un CPP est nécessaire, et l'ANSM est informée", correct: true }
+      - { text: "Seul l'accord oral des patients est nécessaire" }
+    explanation: "Les trois catégories passent par un comité de protection des personnes. Seule la catégorie 1 demande l'autorisation préalable de l'ANSM."
+    sources: [ansm-essais]
+
+  - id: consent-pression
+    type: qru
+    tracks: [all]
+    stem: "Un patient veut quitter un essai clinique. L'équipe a besoin de lui pour finir l'étude. Que doit-elle faire ?"
+    options:
+      - { text: "Lui rappeler qu'il a signé" }
+      - { text: "Lui demander d'attendre la fin de l'étude" }
+      - { text: "Respecter sa décision, sans faire pression sur lui", correct: true }
+      - { text: "Suspendre ses autres soins" }
+    explanation: "Le consentement est libre. Personne ne doit pousser un patient à entrer dans un essai, ni à y rester."
+    sources: [ich-e6-r3]
+
+  - id: ema-decide
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Dans la procédure européenne, qui signe l'autorisation de mise sur le marché ?"
+    options:
+      - { text: "L'Agence européenne des médicaments" }
+      - { text: "La Commission européenne", correct: true }
+      - { text: "La Commission de la transparence" }
+      - { text: "Chaque pays, pour son territoire" }
+    explanation: "L'agence évalue et recommande. La décision, valable dans toute l'Union, est prise par la Commission européenne."
+    sources: [ema-parcours]
+
+  - id: amm-meilleur
+    type: qru
+    tracks: [all]
+    stem: "Un médicament vient d'obtenir son AMM. Que peut-on en conclure ?"
+    options:
+      - { text: "Il est plus efficace que les traitements existants" }
+      - { text: "Il sera remboursé" }
+      - { text: "Ses bénéfices ont été jugés supérieurs à ses risques dans le groupe visé", correct: true }
+      - { text: "Tous ses effets indésirables sont connus" }
+    explanation: "L'AMM juge la balance bénéfice-risque. Le progrès par rapport à l'existant (ASMR) et le remboursement sont évalués ensuite, et la surveillance continue."
+    sources: [ema-parcours, has-doctrine-2023]
+
+  - id: smr-asmr-lire
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Un avis de la Commission de la transparence indique : SMR insuffisant. Quelles phrases sont exactes ?"
+    options:
+      - { text: "La Commission juge l'intérêt trop faible pour une prise en charge par la collectivité", correct: true }
+      - { text: "Le médicament est interdit à la vente" }
+      - { text: "Certains patients peuvent tout de même en tirer un bénéfice", correct: true }
+      - { text: "La Commission a elle-même décidé de ne pas le rembourser" }
+    explanation: "L'avis éclaire les ministres, qui décident. Un SMR insuffisant ne retire pas l'AMM et ne veut pas dire que personne n'en tire un bénéfice."
+    sources: [has-doctrine-2023]
+
+  - id: asmr-v
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Un nouveau comprimé agit exactement comme les médicaments déjà remboursés dans la même maladie. Quel niveau d'ASMR attendre, en chiffre romain ?"
+    answer: "V"
+    explanation: "De I (majeure) à V (inexistante)."
+    sources: [has-doctrine-2023]
+
+  - id: regle-3-calc
+    type: calcul
+    tracks: [all]
+    stem: "Un effet indésirable touche 1 personne sur 2 500. Avec la règle de trois, combien de personnes faut-il suivre, environ, pour avoir 95 % de chances d'en voir au moins un cas ?"
+    answer: "7500"
+    explanation: "3 divisé par la fréquence : 3 × 2 500 = 7 500 personnes."
+    sources: [phase4-2016]
+
+  - id: aucun-cas
+    type: qru
+    tracks: [all]
+    stem: "Dans un essai, 300 personnes ont pris un médicament. Aucune hépatite grave n'a été vue. Quelle conclusion est juste ?"
+    options:
+      - { text: "Le médicament ne provoque pas d'hépatite grave" }
+      - { text: "Une hépatite grave touche forcément moins d'une personne sur 10 000" }
+      - { text: "Un effet de l'ordre de 1 sur 1 000 a pu passer inaperçu", correct: true }
+      - { text: "L'essai n'apporte aucune information sur la tolérance" }
+    explanation: "Avec 300 personnes, on voit presque sûrement un effet de fréquence 1 sur 100. Pour 1 sur 1 000, il en faudrait environ 3 000. Ne rien voir n'est pas prouver l'absence."
+    sources: [phase4-2016]
+
+  - id: rofecoxib-pourquoi
+    type: qru
+    tracks: [all]
+    stem: "Le rofécoxib augmentait le risque d'infarctus. Pourquoi les déclarations spontanées repèrent-elles mal ce type d'effet ?"
+    options:
+      - { text: "Il était trop rare pour être vu : moins d'un cas sur 10 000" }
+      - { text: "L'infarctus est fréquent à cet âge, même sans médicament", correct: true }
+      - { text: "Les soignants n'avaient pas le droit de le déclarer" }
+      - { text: "Il n'apparaissait que des années après l'arrêt" }
+    explanation: "Un effet banal ne surprend pas. Il apparaît quand on compare un groupe traité et un groupe non traité."
+    sources: [rofecoxib-2026]
+
+  - id: cas-integre
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique, odontologie]
+    stem: "M. Roux (personnage fictif), 84 ans, reçoit un médicament autorisé depuis six mois, avec une ASMR IV. Il a une insuffisance rénale ; les essais excluaient ces malades. Quelles attitudes sont justes ?"
+    options:
+      - { text: "Se méfier davantage : il ne ressemble pas aux participants des essais", correct: true }
+      - { text: "Signaler un effet grave ou inattendu s'il survient", correct: true }
+      - { text: "Le rassurer : tous les effets rares sont connus après six mois" }
+      - { text: "Savoir que le progrès sur l'existant a été jugé mineur", correct: true }
+    explanation: "Le recul est faible, et ce patient était exclu des essais. L'ASMR IV signifie un progrès mineur. La surveillance et la déclaration complètent ce que les essais n'ont pas pu montrer."
+    sources: [phase4-2016, ema-parcours, has-doctrine-2023]
+
+  - id: reeduc-chute
+    type: qru
+    tracks: [reeducation]
+    stem: "Une patiente de 79 ans tombe trois fois en un mois. Elle ne s'est pas blessée. Elle prend depuis cinq semaines un nouveau médicament. Quelle est la bonne attitude ?"
+    options:
+      - { text: "Ne rien dire : les chutes sont normales à cet âge" }
+      - { text: "Lui dire d'arrêter le médicament tout de suite" }
+      - { text: "L'aider à prévenir son prescripteur le jour même, avec les dates", correct: true }
+      - { text: "Attendre la prochaine consultation, dans deux mois" }
+    explanation: "Un effet banal comme une chute passe facilement inaperçu. Les dates aident le prescripteur à faire le lien. La patiente n'arrête pas seule."
+    sources: [ema-parcours]
+
+  - id: zero-cas-calc
+    type: calcul
+    tracks: [all]
+    stem: "Un essai suit 1 500 personnes et ne voit aucun cas d'un effet grave. Avec la règle de trois lue à l'envers, l'effet peut encore toucher jusqu'à 1 personne sur combien, environ ?"
+    answer: "500"
+    explanation: "3 / 1 500 = 1 / 500. L'absence de cas ne prouve pas l'absence de risque."
+    sources: [phase4-2016]

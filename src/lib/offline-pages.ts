@@ -34,3 +34,9 @@ export function missingOfflinePages(
     .map((file) => file.slice(0, -PAGE_FILE.length) || base)
     .filter((address) => !stored.has(address));
 }
+
+/**
+ * Largest file kept for offline use. The review page holds every card of the site: over 2 MiB,
+ * the default limit, but about a sixth of that once compressed. The build fails above this size.
+ */
+export const OFFLINE_MAX_BYTES = 4 * 1024 * 1024;

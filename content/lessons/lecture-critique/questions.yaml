@@ -1,0 +1,190 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: type-etude
+    type: qru
+    tracks: [all]
+    stem: "On suit pendant 6 ans 5 000 utilisateurs d'un médicament et 5 000 non-utilisateurs, pour compter les fractures. De quelle étude s'agit-il ?"
+    options:
+      - { text: "Une étude cas-témoins" }
+      - { text: "Une étude de cohorte", correct: true }
+      - { text: "Un essai randomisé" }
+      - { text: "Une étude transversale" }
+    explanation: "On part de l'exposition et l'on suit les personnes. Personne n'a tiré le traitement au sort : ce n'est pas un essai."
+    sources: [designs-2018]
+
+  - id: mesure-ct
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Quelle mesure donne directement une étude cas-témoins ?"
+    options:
+      - { text: "Le risque de la maladie chez les exposés" }
+      - { text: "Le nombre de sujets à traiter" }
+      - { text: "L'odds ratio", correct: true }
+      - { text: "La fréquence de la maladie dans la population" }
+    explanation: "Le chercheur a choisi le nombre de cas et de témoins. Le risque réel n'est donc pas connu."
+    sources: [plans-essais-2024, designs-2018]
+
+  - id: confusion-cafe
+    type: qru
+    tracks: [all]
+    stem: "Une étude trouve plus de cancers du poumon chez les buveurs de café. Les buveurs de café fument davantage. Quelle est l'explication la plus probable ?"
+    options:
+      - { text: "Le café provoque le cancer du poumon" }
+      - { text: "Le cancer donne envie de café" }
+      - { text: "Le tabac est un facteur de confusion", correct: true }
+      - { text: "L'étude est trop petite" }
+    explanation: "Le tabac est lié au café et au cancer. Il crée un lien trompeur entre les deux."
+    sources: [pharmacoepi-2022]
+
+  - id: indication-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Dans une base de données, les malades sous corticoïde par voie intraveineuse meurent plus que ceux sous corticoïde oral. Quel problème chercher d'abord ?"
+    options:
+      - { text: "Un biais de mémoire" }
+      - { text: "Une confusion par l'indication : les plus graves reçoivent la voie intraveineuse", correct: true }
+      - { text: "Un biais de publication" }
+      - { text: "Une hétérogénéité trop forte" }
+    explanation: "La gravité explique à la fois le choix de la voie et la mortalité. Il faut comparer des malades de même gravité, ou tirer au sort."
+    sources: [pharmacoepi-2022]
+
+  - id: immortel-q
+    type: qru
+    tracks: [all]
+    stem: "« Les patients qui ont suivi au moins 10 séances vivent plus longtemps que les autres. » Le suivi commence au diagnostic. Quel biais est évident ?"
+    options:
+      - { text: "Le biais de mémoire" }
+      - { text: "Le biais de publication" }
+      - { text: "Le temps immortel : il fallait vivre assez longtemps pour faire 10 séances", correct: true }
+      - { text: "L'effet placebo" }
+    explanation: "Le groupe est défini par ce qui arrive après le début du suivi. Ceux qui meurent tôt sont rangés d'office dans l'autre groupe."
+    sources: [immortal-2025]
+
+  - id: immortel-corriger
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Dans l'étude du suvorexant, comment l'équipe a-t-elle réduit le biais de temps immortel ?"
+    options:
+      - { text: "En augmentant le nombre de malades" }
+      - { text: "En ajustant sur l'âge et la gravité" }
+      - { text: "En classant les malades selon ce qu'ils avaient reçu dans les 72 premières heures", correct: true }
+      - { text: "En retirant les malades qui ont fait un délirium" }
+    explanation: "Avec un départ plus proche pour les deux groupes, le hazard ratio est passé de 0,21 à 1,02."
+    sources: [immortal-2025]
+
+  - id: temps-hill
+    type: qru
+    tracks: [all]
+    stem: "Une étude interroge le même jour 2 000 personnes : celles qui prennent un somnifère sont plus souvent déprimées. Quel point de Hill, indispensable, manque ici ?"
+    options:
+      - { text: "La force du lien" }
+      - { text: "L'ordre dans le temps", correct: true }
+      - { text: "La plausibilité" }
+      - { text: "L'analogie" }
+    explanation: "Une photo à un instant donné ne dit pas ce qui est venu d'abord. La dépression a pu faire prendre le somnifère : c'est la causalité inverse."
+    sources: [hill-2005]
+
+  - id: forest-q
+    type: qru
+    tracks: [all]
+    stem: "Sur un graphique en forêt, le losange ne touche pas la ligne « aucune différence ». Que peut-on dire ?"
+    options:
+      - { text: "Toutes les études sont positives" }
+      - { text: "L'effet combiné est statistiquement significatif", correct: true }
+      - { text: "Les études sont homogènes" }
+      - { text: "Il n'y a pas de biais de publication" }
+    explanation: "Le losange donne l'effet combiné et son intervalle. L'homogénéité se lit avec l'I², et le biais de publication avec l'entonnoir."
+    sources: [meta-2018]
+
+  - id: i2-q
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Une méta-analyse de 9 essais a un I² de 12 %. Que signifie ce chiffre ?"
+    options:
+      - { text: "12 % des essais sont biaisés" }
+      - { text: "L'effet du traitement est de 12 %" }
+      - { text: "Les résultats des essais sont cohérents entre eux", correct: true }
+      - { text: "Il manque 12 % des essais" }
+    explanation: "Un I² inférieur à 25 % indique peu d'hétérogénéité. Il ne dit rien de la qualité des essais."
+    sources: [meta-2018]
+
+  - id: publi-q
+    type: qrm
+    tracks: [all]
+    stem: "Sur 74 essais d'antidépresseurs déposés à l'agence américaine, que montrait la comparaison avec les revues ?"
+    options:
+      - { text: "Presque tous les essais positifs étaient publiés", correct: true }
+      - { text: "La plupart des essais négatifs étaient absents ou présentés comme positifs", correct: true }
+      - { text: "Une fois tous les essais comptés, les antidépresseurs n'avaient plus d'effet" }
+      - { text: "L'effet moyen était surestimé dans les revues", correct: true }
+    explanation: "37 essais positifs sur 38 étaient publiés fidèlement, contre 3 sur 36 pour les autres. L'effet passait de 0,41 à 0,31 : plus petit, mais présent."
+    sources: [pubbias-2015]
+
+  - id: grade-q
+    type: qru
+    tracks: [all]
+    stem: "Une recommandation de la HAS s'appuie sur un petit essai randomisé et deux cohortes bien menées. Quel est son grade ?"
+    options:
+      - { text: "A" }
+      - { text: "B", correct: true }
+      - { text: "C" }
+      - { text: "Accord d'experts" }
+    explanation: "Essai de faible puissance et cohortes : niveau 2, présomption scientifique, grade B."
+    sources: [has-preuve-2013]
+
+  - id: grade-force-q
+    type: qru
+    tracks: [all]
+    stem: "Une recommandation porte la mention « accord d'experts ». Que faut-il comprendre ?"
+    options:
+      - { text: "Elle est sans valeur" }
+      - { text: "Elle s'appuie sur une méta-analyse" }
+      - { text: "Il n'y a pas d'étude suffisante ; elle peut tout de même être forte", correct: true }
+      - { text: "Elle est de niveau 1" }
+    explanation: "Le grade décrit la preuve disponible, pas l'importance de l'action. L'absence d'essai peut avoir une raison éthique ou technique."
+    sources: [has-preuve-2013]
+
+  - id: reeduc-serie
+    type: qru
+    tracks: [reeducation, infirmier, odontologie]
+    stem: "Un formateur montre 15 patients améliorés par sa technique. Il n'y a pas de groupe témoin. Quel est le niveau de preuve HAS ?"
+    options:
+      - { text: "Niveau 1" }
+      - { text: "Niveau 2" }
+      - { text: "Niveau 3" }
+      - { text: "Niveau 4", correct: true }
+    explanation: "C'est une série de cas. Elle peut donner une idée à tester, mais elle ne permet pas de savoir si les patients auraient guéri sans la technique."
+    sources: [has-preuve-2013, designs-2018]
+
+  - id: cas-antidep-gross
+    type: qrm
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Une étude cas-témoins interroge des mères après la naissance et trouve un lien entre un antidépresseur et une malformation. Quelles limites discuter ?"
+    options:
+      - { text: "Les mères d'enfants malades se souviennent peut-être mieux de leurs prises", correct: true }
+      - { text: "La dépression elle-même, ou le tabac, peut expliquer une partie du lien", correct: true }
+      - { text: "L'étude donne un risque absolu trop élevé" }
+      - { text: "L'odds ratio ne dit pas combien d'enfants de plus sont touchés", correct: true }
+    explanation: "Biais de mémoire, confusion, et absence de risque absolu : trois raisons de compléter avec une cohorte. L'étude cas-témoins ne donne pas de risque absolu."
+    sources: [pharmacoepi-2022, plans-essais-2024]
+
+  - id: cas-article
+    type: qrm
+    tracks: [all]
+    stem: "Un essai randomisé en double aveugle, payé par le fabricant : 18 % de perdus de vue sous traitement, 6 % sous placebo. Seuls les malades qui ont fini sont analysés. Quelles critiques sont justes ?"
+    options:
+      - { text: "Les départs inégaux peuvent créer un biais d'attrition", correct: true }
+      - { text: "L'analyse n'est pas en intention de traiter", correct: true }
+      - { text: "L'essai est frauduleux, puisque le fabricant l'a payé" }
+      - { text: "Le bénéfice est probablement surestimé si ceux qui allaient mal sont partis", correct: true }
+    explanation: "Trois fois plus de départs sous traitement : il faut savoir pourquoi. Le financement est une raison de vérifier, pas une preuve de fraude."
+    sources: [itt-2016, consort-2025, randomisation-2024]
+
+  - id: or-calc
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Étude cas-témoins inventée. Cas : 30 exposés, 70 non exposés. Témoins : 15 exposés, 85 non exposés. Quel est l'odds ratio, arrondi à une décimale ?"
+    answer: "2,4"
+    explanation: "(30 × 85) / (70 × 15) = 2 550 / 1 050 = 2,43, soit 2,4."
+    sources: [or-2021]

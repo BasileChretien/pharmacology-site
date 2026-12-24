@@ -1,0 +1,690 @@
+---
+title: "Les essais cliniques : comment on prouve qu'un traitement marche"
+summary: "Tirage au sort, aveugle, placebo, critère de jugement : chaque règle d'un essai répond à une façon précise de se tromper. Apprendre à les reconnaître, et à dire ce qui manque."
+level: cycle-2
+tracks: [all]
+curriculum: [med-r2c:323, pha-g-cycle]
+review:
+  status: drafted
+sources:
+  - id: cast-1991
+    title: "Mortality and morbidity in patients receiving encainide, flecainide, or placebo : the Cardiac Arrhythmia Suppression Trial, 1991 (résumé)"
+    publisher: "New England Journal of Medicine"
+    url: "https://doi.org/10.1056/NEJM199103213241201"
+    accessed: 2026-12-23
+  - id: ich-e9
+    title: "ICH E9 : principes statistiques des essais cliniques"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e-9-statistical-principles-clinical-trials-step-5_en.pdf"
+    accessed: 2026-12-23
+  - id: ich-e10
+    title: "ICH E10 : choix du groupe témoin dans les essais cliniques"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e-10-choice-control-group-clinical-trials-step-5_en.pdf"
+    accessed: 2026-12-23
+  - id: randomisation-2024
+    title: "Techniques for randomization and allocation for clinical trials (Miola et coll.)"
+    publisher: "J Vasc Bras, 2024 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11758574/"
+    accessed: 2026-12-23
+  - id: plans-essais-2024
+    title: "Overview of clinical study designs (Kim et coll.)"
+    publisher: "Clin Exp Emerg Med, 2024 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11009715/"
+    accessed: 2026-12-23
+  - id: consort-2025
+    title: "CONSORT 2025 statement: Updated guideline for reporting randomised trials (Hopewell et coll.)"
+    publisher: "PLoS Med, 2025 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11996237/"
+    accessed: 2026-12-23
+  - id: surrogate-2022
+    title: "Surrogate endpoints in trials: a call for better reporting (Ciani et coll.)"
+    publisher: "Trials, 2022 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9743760/"
+    accessed: 2026-12-23
+  - id: composite-2010
+    title: "Definition, reporting, and interpretation of composite outcomes in clinical trials: systematic review (Cordoba et coll.)"
+    publisher: "BMJ, 2010 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2923692/"
+    accessed: 2026-12-23
+  - id: noninf-2017
+    title: "Understanding the null hypothesis (H(0)) in non-inferiority trials (Mallat et coll.)"
+    publisher: "Crit Care, 2017 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5420100/"
+    accessed: 2026-12-23
+  - id: noninf-2016
+    title: "Non-inferiority trials: are they inferior? A systematic review of reporting in major medical journals (Rehal et coll.)"
+    publisher: "BMJ Open, 2016 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5073571/"
+    accessed: 2026-12-23
+  - id: ich-e6-r3
+    title: "ICH E6(R3) : bonnes pratiques cliniques"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e6-r3-guideline-good-clinical-practice-gcp-step-5_en.pdf"
+    accessed: 2026-12-23
+  - id: distraction-2021
+    title: "Effect of Distraction Intervention for Needle-Related Pain and Distress in Children: A Systematic Review and Meta-Analysis (Cho et coll.)"
+    publisher: "Int J Environ Res Public Health, 2021 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8430753/"
+    accessed: 2026-12-23
+  - id: placebo-2024
+    title: "Translating knowledge on placebo and nocebo effects into clinical practice (Caliskan et coll.)"
+    publisher: "Pain Rep, 2024 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10965200/"
+    accessed: 2026-12-23
+  - id: itt-2016
+    title: "Common pitfalls in statistical analysis: Intention-to-treat versus per-protocol analysis (Ranganathan et coll.)"
+    publisher: "Perspect Clin Res, 2016 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4936074/"
+    accessed: 2026-12-23
+  - id: bouche-2014
+    title: "Comparison of intervention effects in split-mouth and parallel-arm randomized controlled trials (Smaïl-Faugeron et coll.)"
+    publisher: "BMC Med Res Methodol, 2014 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4023173/"
+    accessed: 2026-12-24
+updated: 2026-12-24
+---
+
+Années 1980. Après un infarctus, certains malades ont des battements du cœur en trop, et ces malades
+meurent plus souvent. Deux médicaments, l'encaïnide et le flécaïnide, **font disparaître** ces
+battements. Le raisonnement semble évident : moins de battements en trop, donc moins de morts. On
+prescrit.
+
+Des médecins décident pourtant de vérifier. Ils tirent au sort entre le médicament et un placebo,
+chez 1 498 malades. Après dix mois de suivi en moyenne, voici les résultats [[1]](#source-cast-1991) :
+
+| | Médicament (755 malades) | Placebo (743 malades) |
+| --- | --- | --- |
+| Morts, toutes causes | **63** | **26** |
+| Dont morts par trouble du rythme | 43 | 16 |
+
+D'après [[1]](#source-cast-1991).
+
+Le tracé du cœur était plus beau, et les malades mouraient **plus**. Sans comparaison, personne ne
+l'aurait vu : chaque médecin aurait pensé que la maladie était grave.
+
+Cette histoire est **réelle**. C'est l'essai CAST. Gardez-la en tête : elle explique presque toutes
+les règles de cette leçon. Pour la place des essais dans le parcours d'un médicament, voyez
+[la vie d'un médicament](../vie-medicament/). Pour lire les chiffres, ce sera
+[les résultats d'un essai](../resultats-essai/).
+
+## Pourquoi il faut comparer
+
+Un malade prend un comprimé et va mieux. Pourquoi ? Au moins quatre réponses sont possibles :
+
+1. le **médicament** agit ;
+2. la maladie **guérit seule**, ou passe par un bon moment. On consulte souvent au pire moment : la
+   suite est donc souvent meilleure, même sans rien faire. C'est la **régression à la moyenne**
+   [[3]](#source-ich-e10) ;
+3. l'**attente** d'aller mieux et la relation de soin agissent : c'est l'[effet
+   placebo](../medecine-integrative/) [[13]](#source-placebo-2024) ;
+4. **autre chose** a changé en même temps : repos, autre traitement.
+
+« Avant / après » ne sépare pas ces réponses. Il faut un **groupe témoin** : des personnes semblables,
+suivies en même temps, qui ne reçoivent pas le médicament étudié. Et pour séparer l'effet du
+médicament de l'effet placebo, il faut un témoin qui reçoit un **placebo** : un témoin sans rien ne
+suffit pas.
+
+<Explorer
+  title="Avec et sans groupe témoin"
+  task="Ajoutez le groupe témoin et comparez les baisses."
+  items={[
+    {
+      label: "Une douleur avant et après traitement",
+      scene: "control-group",
+      states: ["Sans témoin", "Avec témoin"],
+      text: "Barre haute : la douleur au départ. Barre basse à côté : la douleur après.",
+      off: "Sans témoin : la douleur a baissé. On croit que c'est grâce au médicament.",
+      on: "Avec témoin (à droite) : elle baisse presque autant sans le médicament. L'effet propre du médicament est petit.",
+    },
+  ]}
+/>
+
+### Quatre biais, quatre protections
+
+Un **biais** est une erreur qui pousse le résultat **toujours du même côté**. Le hasard, lui, pousse
+dans tous les sens. Les règles d'un essai servent surtout à éviter quatre biais :
+
+| Biais | Ce qui se passe | Protection |
+| --- | --- | --- |
+| **Sélection** | Les deux groupes diffèrent dès le départ | Tirage au sort et assignation secrète |
+| **Réalisation** (ou performance) | On soigne mieux un groupe que l'autre | Aveugle |
+| **Évaluation** (ou détection) | On mesure autrement selon le groupe | Évaluateur en aveugle |
+| **Attrition** | Des malades quittent l'essai, plus dans un groupe que dans l'autre | Suivre tout le monde, et analyser tout le monde |
+
+D'après [[4]](#source-randomisation-2024) [[5]](#source-plans-essais-2024) [[14]](#source-itt-2016). Les sections suivantes reprennent ces
+protections une par une.
+
+### La question en quatre lettres
+
+Un essai répond à **une** question précise. On la résume par **PICO** [[12]](#source-distraction-2021) :
+
+| Lettre | Sens | Dans l'essai CAST |
+| --- | --- | --- |
+| **P** | Population | Après un infarctus, avec des battements en trop |
+| **I** | Intervention | Encaïnide ou flécaïnide |
+| **C** | Comparateur | Placebo |
+| **O** | *Outcome* : le critère mesuré | Les morts |
+
+D'après [[1]](#source-cast-1991) [[12]](#source-distraction-2021). Écrivez ces quatre lettres avant de lire un essai : la moitié du
+travail est faite.
+
+## Tirer au sort : la randomisation
+
+Comment former deux groupes **comparables** ? Si le médecin choisit, il donnera peut-être le nouveau
+traitement aux moins malades. On ne saura plus si la différence vient du traitement ou des malades.
+
+La **randomisation** est le tirage au sort. Chaque participant a une chance connue d'aller dans
+chaque groupe, et **personne ne choisit**. Son grand avantage : elle répartit au hasard aussi les
+facteurs qu'on **ne connaît pas** ou qu'on n'a pas mesurés [[4]](#source-randomisation-2024).
+
+Elle rend les groupes comparables **en moyenne**. Dans un petit essai, le hasard peut encore laisser une
+différence : on vérifie donc le tableau qui décrit les deux groupes au départ [[4]](#source-randomisation-2024).
+
+<Explorer
+  title="Deux groupes comparables ?"
+  task="Passez du choix au tirage au sort. Les malades graves sont en rouge."
+  items={[
+    {
+      label: "Former deux groupes",
+      scene: "coin-split",
+      states: ["Le médecin choisit", "Tirage au sort"],
+      text: "La ligne pointillée sépare les deux groupes.",
+      off: "Le médecin choisit : tous les malades graves sont du même côté. La comparaison est faussée d'avance.",
+      on: "Tirage au sort : les malades graves se répartissent des deux côtés.",
+    },
+  ]}
+/>
+
+| Façon de tirer au sort | Principe | Limite |
+| --- | --- | --- |
+| **Simple** | Comme à pile ou face | Groupes parfois inégaux si l'essai est petit |
+| **Par blocs** | Autant de A que de B dans chaque petit bloc de malades : AABB, puis BABA, puis ABBA… | On peut deviner le dernier du bloc, si l'essai est ouvert et les blocs petits |
+| **Stratifiée** | Un tirage séparé pour chaque sous-groupe important (diabète, centre…) | Plus complexe à organiser |
+
+D'après [[4]](#source-randomisation-2024).
+
+Attention aux faux tirages au sort : date de naissance paire, un jour sur deux, numéro de dossier.
+C'est **prévisible**, donc on peut tricher, même sans le vouloir [[4]](#source-randomisation-2024).
+
+### L'assignation secrète
+
+Le tirage ne suffit pas. Celui qui **inclut** le malade, c'est-à-dire qui le fait entrer dans l'essai,
+ne doit pas savoir **quel traitement vient ensuite**. Sinon il attendra « le bon tour » pour tel malade. C'est l'**assignation secrète**, ou
+clause d'ignorance (*allocation concealment*) : enveloppes opaques et numérotées préparées par
+quelqu'un d'extérieur, ou tirage centralisé [[4]](#source-randomisation-2024).
+
+<Explorer
+  title="Cacher la liste"
+  task="Fermez l'enveloppe."
+  items={[
+    {
+      label: "La liste du tirage au sort",
+      scene: "sealed-list",
+      states: ["Liste visible", "Enveloppe fermée"],
+      text: "À gauche, le soignant qui propose l'essai à un malade.",
+      off: "Liste visible : il sait quel traitement vient ensuite, et peut choisir qui inclure.",
+      on: "Enveloppe fermée : il inclut le malade d'abord, et découvre le traitement après.",
+    },
+  ]}
+/>
+
+**À ne pas confondre** : l'assignation secrète protège **avant** l'entrée dans l'essai ; l'aveugle
+protège **après**.
+
+<Verif
+  question="Dans un essai, le traitement dépend du jour : nouveau le lundi, ancien le mardi, et ainsi de suite. Quel est le principal défaut ?"
+  options={["Les groupes auront des tailles différentes", "On sait d'avance quel traitement recevra le malade, donc on peut choisir le jour", "Le placebo manque"]}
+  correct={1}
+  explication="L'attribution est prévisible. Un médecin peut faire venir un malade fragile le jour qui l'arrange. Ce n'est pas une vraie randomisation."
+/>
+
+## L'aveugle : ne pas savoir
+
+Savoir ce qu'on reçoit, ou ce qu'on donne, change beaucoup de choses : les soins ajoutés, l'attitude
+du malade, la façon de mesurer le résultat, la décision d'exclure un cas [[2]](#source-ich-e9). C'est vrai même
+quand tout le monde est honnête.
+
+| Nom | Qui ne sait pas ? |
+| --- | --- |
+| **Ouvert** | Tout le monde sait |
+| **Simple aveugle** | Le malade ne sait pas (ou, plus rarement, l'équipe) |
+| **Double aveugle** (double insu) | Ni le malade, ni l'équipe qui soigne et qui évalue |
+
+D'après [[2]](#source-ich-e9). Le double aveugle est la meilleure approche [[2]](#source-ich-e9).
+
+Pour cela, les traitements doivent être **impossibles à distinguer** : même aspect, même goût
+[[2]](#source-ich-e9). Et si l'on compare un comprimé et une injection ? On utilise un **double placebo**
+(*double dummy*) : chaque malade reçoit un comprimé **et** une injection, dont un seul est actif
+[[2]](#source-ich-e9).
+
+<Explorer
+  title="Rendre deux traitements semblables"
+  task="Mettez-les dans le même emballage."
+  items={[
+    {
+      label: "Le malade et l'évaluateur",
+      scene: "same-look",
+      states: ["Aspects différents", "Même aspect"],
+      text: "À gauche, le malade ; à droite, la personne qui mesure le résultat.",
+      off: "Aspects différents : chacun sait ce qui est donné, et cela influence ce qu'il ressent ou ce qu'il note.",
+      on: "Même aspect : ni l'un ni l'autre ne peut deviner. C'est le double aveugle.",
+    },
+  ]}
+/>
+
+Parfois l'aveugle est impossible : chirurgie, rééducation, psychothérapie. On garde alors au moins un
+**évaluateur** en aveugle, et un critère le plus **objectif** possible [[4]](#source-randomisation-2024). Une
+mort se compte sans discussion. Une douleur, non.
+
+<Verif
+  question="Un essai de kinésithérapie ne peut pas être en double aveugle. Quelle mesure limite le mieux le biais ?"
+  options={["Demander au kinésithérapeute qui traite de noter lui-même le résultat", "Renoncer au tirage au sort", "Faire mesurer la force par une personne qui ne sait pas quel traitement a été fait"]}
+  correct={2}
+  explication="L'évaluateur en aveugle garde une mesure honnête, même quand le malade et le soignant connaissent le traitement. Le tirage au sort reste possible."
+/>
+
+## À quoi compare-t-on ?
+
+| Témoin | Ce qu'on apprend | Quand ? |
+| --- | --- | --- |
+| **Placebo** : même aspect, sans substance active | Le médicament fait-il **quelque chose** ? | Pas de traitement efficace connu ; ou retard de traitement sans danger grave |
+| **Traitement de référence** (comparateur actif) | Fait-il **mieux**, ou **pas nettement moins bien**, que l'existant ? | Un bon traitement existe |
+| **Ajout** (*add-on*) : traitement habituel pour tous, plus médicament ou placebo | Apporte-t-il **un plus** ? | On ne peut pas retirer le traitement habituel |
+
+D'après [[3]](#source-ich-e10).
+
+Le comparateur doit être **honnête** : le bon médicament, à la bonne dose, pendant la bonne durée. Un
+ancien traitement donné trop faiblement fait paraître le nouveau meilleur qu'il n'est.
+
+### Le placebo est-il éthique ?
+
+Oui, s'il n'existe pas de traitement efficace. **Non, en général**, si un traitement disponible évite
+la mort ou un dommage **irréversible** [[3]](#source-ich-e10). Entre les deux, tout dépend du risque, de la durée
+et d'une information complète. Par exemple : un essai court contre placebo dans une hypertension
+légère peut s'accepter ; un essai long, ou chez des malades plus graves, probablement pas
+[[3]](#source-ich-e10).
+
+« Groupe placebo » ne veut pas dire « sans soins » : les traitements de confort et les soins habituels
+continuent [[3]](#source-ich-e10).
+
+<Verif
+  question="On veut tester un nouvel antibiotique dans la pneumonie grave. Un traitement efficace existe. Quel témoin choisir ?"
+  options={["L'antibiotique de référence", "Un placebo", "Aucun témoin"]}
+  correct={0}
+  explication="Laisser une pneumonie grave sous placebo exposerait à la mort, alors qu'un traitement existe. On compare au traitement de référence."
+/>
+
+## Les plans d'essai
+
+| Plan | Principe | Avantage | Limite |
+| --- | --- | --- | --- |
+| **Groupes parallèles** | Un groupe par traitement | Simple, court | Demande plus de malades |
+| **Croisé** (*crossover*) | Chaque malade reçoit **les deux**, l'un après l'autre, dans un ordre tiré au sort | Chacun est son propre témoin : **moins de malades** | Maladie **stable** seulement ; il faut une **période sans traitement** entre les deux |
+| **Factoriel** | Deux questions à la fois, avec **quatre groupes** : A seul, B seul, A et B, ni l'un ni l'autre | Deux essais en un | Suppose que A et B n'interagissent pas |
+
+D'après [[5]](#source-plans-essais-2024) [[2]](#source-ich-e9).
+
+La pause entre les deux périodes s'appelle le **sevrage** (*wash-out*) : elle laisse partir le premier
+médicament. Sans elle, le premier traitement agit encore pendant la seconde période : c'est l'**effet
+report** (*carry-over*) [[5]](#source-plans-essais-2024). Sa durée dépend de la [demi-vie](../clairance-demi-vie/).
+
+<Explorer
+  title="Parallèle ou croisé ?"
+  task="Changez de plan d'essai. Suivez une même personne de gauche à droite."
+  items={[
+    {
+      label: "Deux personnes, deux traitements",
+      scene: "cross-over",
+      states: ["Parallèle", "Croisé"],
+      text: "Chaque ligne est une personne, suivie dans le temps. Gélule : traitement A. Carré : traitement B.",
+      off: "Parallèle : chacune garde le même traitement jusqu'à la fin.",
+      on: "Croisé : chacune reçoit les deux, dans un ordre différent. La ligne pointillée marque la pause.",
+    },
+  ]}
+/>
+
+**Explicatif ou pragmatique ?** Un essai **explicatif** cherche si le traitement *peut* marcher, dans des
+conditions idéales. Il choisit ses malades et ses centres : il peut **surestimer** le bénéfice et
+**sous-estimer** les risques. Un essai **pragmatique** inclut largement,
+avec les soins de tous les jours : il montre ce que donne le traitement dans la vraie vie
+[[5]](#source-plans-essais-2024).
+
+## Le critère de jugement
+
+C'est ce qu'on compte ou qu'on mesure pour conclure.
+
+Il doit y avoir en général **un seul critère principal**, choisi **avant** l'essai et écrit dans le
+protocole. Il doit montrer un bénéfice **qui compte pour les malades** [[2]](#source-ich-e9). Les autres critères
+sont dits **secondaires**.
+
+Pourquoi un seul ? Si l'on regarde vingt critères, il est probable que l'un d'eux soit positif par
+hasard. On y revient dans
+[les résultats d'un essai](../resultats-essai/).
+
+### Critère clinique ou critère de substitution
+
+- **Critère clinique** : ce que la personne ressent, ce qu'elle peut faire, ou sa survie
+  [[7]](#source-surrogate-2022). Exemples : mort, douleur, fracture.
+- **Critère de substitution** : une mesure intermédiaire, souvent un chiffre de laboratoire, qui le
+  **remplace**. Exemples : tension
+  artérielle, cholestérol, taille d'une tumeur [[7]](#source-surrogate-2022).
+
+Le critère de substitution fait gagner du temps et de l'argent. Mais il peut **tromper**. En moyenne,
+les essais qui l'utilisent annoncent des bénéfices plus grands que les autres [[7]](#source-surrogate-2022). Deux exemples
+réels :
+
+| Médicament | Critère de substitution | Ce qui compte pour le malade |
+| --- | --- | --- |
+| **Encaïnide, flécaïnide** après un infarctus | Moins de battements en trop : **bon** | **Plus de morts** [[1]](#source-cast-1991) |
+| **Rosiglitazone** dans le diabète | Glycémie et HbA1c plus basses : **bon** | Pas moins d'accidents cardiovasculaires, et **plus d'insuffisance cardiaque**. Retirée en 2010 [[7]](#source-surrogate-2022) |
+
+L'HbA1c est le reflet de la glycémie des derniers mois.
+
+<Explorer
+  title="Un beau chiffre ne suffit pas"
+  task="Regardez d'abord la courbe, puis les personnes."
+  items={[
+    {
+      label: "Une mesure de laboratoire qui baisse",
+      scene: "surrogate-gap",
+      states: ["La mesure", "Les personnes"],
+      text: "Le même essai, regardé de deux façons.",
+      off: "La mesure : la courbe baisse sous traitement. Est-ce un bénéfice ? On ne sait pas encore.",
+      on: "Les personnes : à gauche, le groupe témoin ; à droite, le groupe traité. En rouge, celles qui ont un accident : autant des deux côtés. C'est cela qu'il fallait compter.",
+    },
+  ]}
+/>
+
+Un critère de substitution est solide si trois choses sont réunies [[2]](#source-ich-e9) : le lien est
+**logique** ; il **prédit** la maladie dans les études de population ; et, dans d'autres essais,
+l'améliorer a **vraiment** amélioré les malades. Et ce lien ne vaut pas forcément pour un médicament
+qui agit autrement [[2]](#source-ich-e9).
+
+### Le critère composite
+
+On compte ensemble plusieurs événements : « mort **ou** infarctus **ou** hospitalisation ». Il y a plus
+d'événements, donc il faut moins de malades [[8]](#source-composite-2010).
+
+**Le piège** : l'effet est souvent **le plus petit sur l'événement le plus grave**, et le plus grand sur
+le moins grave [[8]](#source-composite-2010). « Réduit les morts et les douleurs dans la poitrine » peut cacher
+« ne réduit que les douleurs ». Regardez toujours **chaque événement séparément**.
+
+<Explorer
+  title="Ouvrir un critère composite"
+  task="Une barre par groupe : à gauche sans le traitement, à droite avec."
+  items={[
+    {
+      label: "« Mort ou hospitalisation »",
+      scene: "mixed-outcome",
+      states: ["Tout ensemble", "Séparés"],
+      text: "La hauteur d'une barre est le nombre d'événements.",
+      off: "Tout ensemble : une belle baisse avec le traitement.",
+      on: "Séparés : en bas, les morts, presque aussi nombreuses des deux côtés. En haut, les hospitalisations : ce sont elles qui baissent.",
+    },
+  ]}
+/>
+
+<Verif
+  question="Un essai annonce une baisse d'un tiers du critère « mort, infarctus ou nouvelle hospitalisation ». Quelle question poser en premier ?"
+  options={["Combien a coûté l'essai ?", "Le médicament est-il facile à avaler ?", "Quelle est la baisse pour chacun des trois événements ?"]}
+  correct={2}
+  explication="La baisse peut venir seulement des hospitalisations. Sans le détail, on ne peut pas dire que le traitement évite des morts."
+/>
+
+## Supériorité, équivalence, non-infériorité
+
+| But de l'essai | Question | Exemple de situation |
+| --- | --- | --- |
+| **Supériorité** | Est-il **mieux** ? | Contre placebo ou référence |
+| **Non-infériorité** | N'est-il **pas nettement moins bon** ? | Même effet attendu, mais plus simple, moins cher ou mieux toléré |
+| **Équivalence** | N'est-il ni nettement moins bon, ni nettement meilleur ? | Deux formes qui doivent faire la même chose |
+
+D'après [[10]](#source-noninf-2016) [[9]](#source-noninf-2017) [[2]](#source-ich-e9).
+
+Dans un essai de non-infériorité, on fixe **avant** la **marge** : la plus grande perte d'efficacité
+qu'on accepte. Elle se justifie par la clinique, et doit être plus petite que l'effet connu du
+traitement de référence [[2]](#source-ich-e9).
+
+On regarde ensuite l'**intervalle de confiance** : l'éventail des différences compatibles avec les
+données de l'essai (expliqué dans [les résultats d'un essai](../resultats-essai/)). On conclut si **tout
+l'intervalle** reste du bon côté de la marge. Exemple inventé, avec une marge de **5 points** :
+
+| Différence de guérison (nouveau − ancien) | Intervalle de confiance | Conclusion |
+| --- | --- | --- |
+| −1 point | de −4 à +2 | **Non inférieur** : la pire perte possible, 4 points, est plus petite que 5 |
+| −3 points | de −7 à +1 | **Non démontré** : une perte de 7 points reste possible |
+
+Exemple fictif ; la règle suit [[2]](#source-ich-e9) [[9]](#source-noninf-2017).
+
+Un essai d'**équivalence** a **deux** marges, une de chaque côté : l'intervalle doit tenir entre les
+deux [[2]](#source-ich-e9).
+
+<Explorer
+  title="Rester au-dessus de la marge"
+  task="Le trait plein vertical : aucune différence. Le pointillé : la marge."
+  items={[
+    {
+      label: "Un essai de non-infériorité",
+      scene: "margin-line",
+      states: ["Non conclu", "Conclu"],
+      text: "Plus on va à gauche, plus le nouveau traitement est moins bon. Le trait vert est l'intervalle de confiance.",
+      off: "Non conclu : l'intervalle dépasse la marge. La perte d'efficacité pourrait être trop grande.",
+      on: "Conclu : tout l'intervalle est à droite de la marge. Le nouveau traitement n'est pas nettement moins bon.",
+    },
+  ]}
+/>
+
+**Un essai mal fait favorise la non-infériorité.** Quand beaucoup de malades arrêtent leur traitement,
+les deux groupes finissent par se ressembler, et l'on conclut à tort « pas moins bon » [[2]](#source-ich-e9). Il
+faut donc aussi être sûr que l'essai était **capable de voir** une différence, et que l'ancien
+traitement marchait bien chez ces malades-là [[3]](#source-ich-e10).
+
+**Le piège classique de l'examen** : un essai de **supériorité** qui ne trouve **pas de différence** ne prouve
+**pas** que les deux traitements se valent. Conclure « équivalent » dans ce cas est une faute
+[[2]](#source-ich-e9). Il a peut-être manqué de malades.
+
+## Avant de commencer : tout écrire
+
+- Le **nombre de sujets nécessaires** se calcule avant. Il dépend de la différence qu'on veut pouvoir
+  voir et des deux risques d'erreur acceptés [[2]](#source-ich-e9) : le risque **alpha** (croire à un effet qui
+  n'existe pas), en général **5 %** au plus ; le risque **bêta** (manquer un effet qui existe), en
+  général **10 à 20 %**.
+- La **puissance** est 100 % moins le risque bêta : elle vaut donc en général **80 à 90 %**. C'est la
+  probabilité de voir l'effet, s'il existe et s'il a la taille prévue.
+- L'essai est **enregistré** dans une base publique [[11]](#source-ich-e6-r3). On peut vérifier ensuite que le critère n'a pas changé
+  en route.
+- Le **consentement** de chaque participant est recueilli avant tout : voyez
+  [la vie d'un médicament](../vie-medicament/).
+
+### Combien de malades ? Un exemple
+
+On teste une hypothèse de départ, l'**hypothèse nulle** (H0) : « il n'y a pas de différence ». L'autre
+hypothèse (H1) dit : « il y en a une ». L'essai doit être assez grand pour rejeter H0 quand elle est
+fausse.
+
+Imaginons un événement qui touche **10 %** des malades du groupe témoin. Avec un alpha de 5 % et une
+puissance de 80 % :
+
+| Ce qu'on veut pouvoir voir | Malades par groupe, environ |
+| --- | --- |
+| Une baisse de 10 % à **5 %** | **430** |
+| Une baisse de 10 % à **8 %** | **3 200** |
+
+Calcul fait avec la formule usuelle pour deux pourcentages ; les éléments nécessaires suivent
+[[2]](#source-ich-e9). Deux idées à garder : plus la différence cherchée est **petite**, plus il faut de malades ;
+et plus l'événement est **rare**, plus il en faut aussi.
+
+<Explorer
+  title="Grand effet, petit effet"
+  task="Changez la taille de l'effet cherché."
+  items={[
+    {
+      label: "Combien de personnes ?",
+      scene: "trial-size",
+      states: ["Grand effet", "Petit effet"],
+      text: "Les deux barres du haut sont les risques des deux groupes. L'écart entre elles est l'effet cherché.",
+      off: "Grand effet : les barres sont très différentes. Peu de personnes suffisent pour le voir.",
+      on: "Petit effet : les barres se ressemblent. Il faut une foule pour le distinguer du hasard.",
+    },
+  ]}
+/>
+
+### Les malades qui partent, et les regards en cours de route
+
+Des malades arrêtent, changent d'avis, déménagent. Si on les efface, les deux groupes ne sont plus
+ceux du tirage au sort. On analyse donc **tous** les malades tirés au sort, dans leur groupe de départ :
+c'est l'**intention de traiter** [[14]](#source-itt-2016). Mais cette analyse ne remplace pas les données perdues :
+il faut **suivre** même ceux qui ont arrêté le traitement. La suite est dans
+[les résultats d'un essai](../resultats-essai/).
+
+Peut-on regarder les résultats avant la fin ? Oui, par une **analyse intermédiaire**, si elle est
+**prévue** dans le protocole. Regarder plusieurs fois augmente le risque de conclure par hasard : on
+corrige donc le seuil [[2]](#source-ich-e9). On peut alors arrêter tôt un essai dangereux, ou déjà concluant.
+
+### L'article final
+
+L'article final suit une liste de contrôle internationale, **CONSORT** : **30 points**, et un schéma
+qui dit combien de personnes sont entrées, sorties et analysées [[6]](#source-consort-2025).
+
+## Lire la méthode en sept questions
+
+1. Quelle est la question (PICO) ?
+2. Y a-t-il un vrai **tirage au sort** ? L'assignation était-elle **secrète** ?
+3. Qui était en **aveugle** ?
+4. Le **témoin** est-il le bon : un placebo alors qu'un traitement existe ?
+5. Le **critère principal** compte-t-il pour les malades ? Était-il fixé **avant** ?
+6. Combien de personnes ont été **perdues** en route ?
+7. Ces malades **ressemblent**-ils aux miens ?
+
+Si l'article ne répond pas à une question, écrivez « non précisé ». C'est aussi une information.
+
+La suite de la lecture est dans [la lecture critique](../lecture-critique/).
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
+
+- À l'examen, justifiez chaque choix : « la randomisation **rend les groupes comparables en moyenne**, y
+  compris pour les facteurs inconnus » [[4]](#source-randomisation-2024).
+- Ne dites pas « l'aveugle rend les groupes comparables » : c'est le rôle du tirage au sort. L'aveugle les **maintient**
+  comparables ensuite, et protège la mesure [[2]](#source-ich-e9).
+- Face à un visiteur ou une publicité, demandez le **critère principal**. Un pourcentage sur une
+  mesure de laboratoire n'est pas une vie sauvée [[7]](#source-surrogate-2022).
+- À la pharmacie de l'hôpital, l'aveugle dépend de vous : étiquetage par numéro, aspect identique.
+
+<Explorer
+  title="Trois situations"
+  items={[
+    { label: "« Aucune différence significative, donc équivalents. »", text: "Faux si l'essai cherchait une supériorité. L'équivalence se prouve avec une marge fixée avant." },
+    { label: "Un essai de cancer annonce une tumeur plus petite", text: "C'est un critère de substitution. Cherchez la survie et la qualité de vie." },
+    { label: "Le nouveau traitement est comparé à une dose trop faible de l'ancien", text: "La comparaison est injuste : l'ancien n'avait aucune chance. Vérifiez toujours la dose du comparateur." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers">
+
+- Ne cherchez pas à **deviner** le traitement, et ne partagez pas vos soupçons avec le malade ou l'évaluateur : vous
+  casseriez l'aveugle [[2]](#source-ich-e9).
+- Traitez **tous** les participants de la même façon : même temps passé, mêmes conseils.
+- Mesurez **comme le protocole le dit** : même position, même heure, même appareil.
+- Un événement indésirable se **note** et se **signale à l'équipe de l'essai**, même s'il vous semble
+  sans rapport. S'il est grave, tout de suite [[11]](#source-ich-e6-r3).
+- Une urgence ? La sécurité passe d'abord : appelez le médecin de l'essai. Il peut faire **lever
+  l'aveugle** si le traitement du malade en dépend [[2]](#source-ich-e9).
+- « Placebo » ne veut pas dire « sans soins ». La douleur se soigne chez tous [[3]](#source-ich-e10).
+
+<Explorer
+  title="Deux situations"
+  items={[
+    { label: "« Vous pouvez me dire si j'ai le vrai ? »", text: "Répondez : « Je ne le sais pas moi-même, et c'est voulu. Votre sécurité est suivie de la même façon. »" },
+    { label: "Le produit a un goût amer, vous pensez avoir compris", text: "Gardez-le pour vous, et dites-le seulement à l'équipe de recherche. C'est un défaut de l'aveugle à noter." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique">
+
+- Beaucoup d'essais **excluent** les femmes enceintes. Un résultat obtenu sans elles ne se transpose pas sans
+  réfléchir : voyez [médicaments et grossesse](../grossesse-medicaments/).
+- Pour une naissance, cherchez les critères qui comptent : santé de la mère **et** de l'enfant. La
+  concentration d'un médicament dans le sang n'en est pas un.
+- « Péridurale ou pas de péridurale ? » ne peut presque jamais être testé en aveugle : la femme et
+  l'équipe voient bien si la douleur disparaît. L'évaluateur, lui, peut l'être [[4]](#source-randomisation-2024).
+- Aucune pression pour participer, encore moins pendant le travail [[11]](#source-ich-e6-r3).
+
+<Explorer
+  title="Deux situations"
+  items={[
+    { label: "Critère composite « césarienne, forceps ou fièvre »", text: "Regardez chaque événement. La fièvre peut baisser seule, sans rien changer aux césariennes." },
+    { label: "On propose un essai à une femme en plein travail", text: "Son consentement doit être libre et éclairé. L'information se donne avant, pendant la grossesse, chaque fois que c'est possible." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie">
+
+- La bouche permet un plan particulier, l'essai **en bouche partagée** (*split-mouth*) : **un côté**
+  reçoit A, **l'autre** reçoit B. Chacun est son propre témoin. Attention si le produit **passe d'un
+  côté à l'autre** : la comparaison est faussée [[15]](#source-bouche-2014).
+- L'indice de plaque est un critère de **substitution**. La dent perdue ou la douleur sont des
+  critères cliniques [[7]](#source-surrogate-2022).
+- Un patient peut deviner un bain de bouche à son goût. Le placebo doit avoir le même [[2]](#source-ich-e9).
+
+<Explorer
+  title="Une situation"
+  items={[
+    { label: "« Ce dentifrice réduit les bactéries de 90 % »", text: "Réduit-il les caries ? Le nombre de bactéries est un critère de substitution. Demandez aussi : par rapport à quoi ?" },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie, ergothérapie, orthophonie, podologie">
+
+- Vos traitements peuvent rarement être en double aveugle, mais ils **peuvent** être tirés au sort, avec
+  un **évaluateur en aveugle** [[4]](#source-randomisation-2024).
+- Le bon témoin n'est pas toujours « rien » : comparez à **autant de temps** passé avec le patient.
+  Sinon vous mesurez l'attention, pas la technique.
+- Critère de substitution : un angle au goniomètre. Critère clinique : monter l'escalier, manger seul, parler au
+  téléphone [[7]](#source-surrogate-2022).
+- Un pédicure-podologue ou un ergothérapeute peut participer à un essai : même protocole, même geste
+  pour tous.
+
+<Explorer
+  title="Deux situations"
+  items={[
+    { label: "Les patients « ont tous progressé » après votre technique", text: "Beaucoup de blessures guérissent seules. Sans groupe témoin, vous ne pouvez pas dire que la technique en est la cause." },
+    { label: "Vous évaluez vos propres patients", text: "Vous connaissez leur traitement. Demandez à un collègue, qui ne le connaît pas, de faire la mesure." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- **Comparer** : sans groupe témoin, on confond l'effet du médicament, la guérison spontanée et
+  l'effet placebo.
+- **Quatre biais** : sélection, réalisation, évaluation, attrition.
+- **Randomiser** : rend les groupes comparables en moyenne, même pour ce qu'on ne connaît pas. L'**assignation
+  secrète** empêche de choisir qui entre.
+- **Aveugle** : protège les soins et la mesure, après l'entrée. Impossible ? Gardez un évaluateur en
+  aveugle.
+- **Placebo** : en général pas acceptable si un traitement connu évite la mort ou un dommage irréversible.
+- **Un critère principal**, clinique, fixé avant. Méfiance : critère de **substitution**, critère
+  **composite**.
+- **Non-infériorité** : une marge fixée avant, et tout l'intervalle du bon côté. « Pas de différence »
+  ne veut pas dire « équivalent ».
+- Alpha 5 % au plus, puissance 80 à 90 % : c'est l'usage. Petite différence ou événement rare : il faut
+  plus de malades.
+- **Intention de traiter** : on suit et on analyse tous ceux qui ont été tirés au sort.
+
+**Et l'essai CAST ?** Tout y est. Un **témoin** : sans lui, l'excès de morts serait resté invisible. Un
+**tirage au sort** : les deux groupes se ressemblaient. Un **vrai critère** : on a compté les morts,
+pas les battements sur un tracé. Le [flécaïnide](../troubles-du-rythme/) existe toujours, mais pas pour
+ces malades-là. Et la mesure qui rassurait tout le monde s'était révélée un mauvais critère de
+substitution.

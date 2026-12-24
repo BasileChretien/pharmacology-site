@@ -1,0 +1,210 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: ap-calc
+    type: calcul
+    tracks: [all]
+    stem: "M. Duval marche d'un bon pas 25 minutes, quatre fois par semaine. Combien de minutes lui manque-t-il pour atteindre le minimum recommandé d'activité modérée ?"
+    answer: "50"
+    explanation: "25 × 4 = 100 minutes ; le minimum est de 150. Deux marches de plus suffisent, sans oublier le renforcement musculaire."
+    sources: [has-aps-2022]
+
+  - id: apa-q
+    type: qrm
+    tracks: [medecine, pharmacie, reeducation]
+    stem: "Quelles conditions doivent être réunies pour prescrire une APA ?"
+    options:
+      - { text: "L'APA a montré un bénéfice dans la maladie du patient", correct: true }
+      - { text: "Le patient n'atteint pas le niveau d'activité recommandé", correct: true }
+      - { text: "Il ne peut pas augmenter son activité seul en sécurité", correct: true }
+      - { text: "Il a échoué à au moins deux médicaments" }
+    explanation: "Il faut aussi que le patient accepte. L'échec d'un médicament n'est pas exigé."
+    sources: [has-apa-2022]
+
+  - id: apa-prescripteur
+    type: qru
+    tracks: [infirmier, medecine, pharmacie, reeducation]
+    stem: "Un patient essoufflé et sédentaire demande de l'APA à son kinésithérapeute. Que peut faire ce dernier ?"
+    options:
+      - { text: "La prescrire lui-même" }
+      - { text: "Refuser : ce n'est pas son métier" }
+      - { text: "L'orienter vers son médecin, qui évalue et prescrit ; il pourra ensuite la dispenser", correct: true }
+      - { text: "L'inscrire sans évaluation dans un club de sport" }
+    explanation: "La prescription est médicale et suit une évaluation du risque. Le kinésithérapeute fait partie des professionnels qui dispensent l'APA."
+    sources: [has-apa-2022]
+
+  - id: effort-stop
+    type: qru
+    tracks: [all]
+    stem: "Pendant une séance de vélo, Mme Leroy (personnage fictif), 67 ans, ressent un serrement dans la poitrine. Que faire ?"
+    options:
+      - { text: "Diminuer la résistance et continuer" }
+      - { text: "Attendre la fin de la séance pour en parler" }
+      - { text: "Arrêter immédiatement et appeler le 15", correct: true }
+      - { text: "Lui faire boire de l'eau sucrée et reprendre" }
+    explanation: "Une douleur dans la poitrine à l'effort est une alerte cardiaque jusqu'à preuve du contraire."
+    sources: [has-apa-2022]
+
+  - id: dos-aigu
+    type: qru
+    tracks: [reeducation, medecine, pharmacie]
+    stem: "Un homme a mal au dos depuis 5 jours, sans signe de gravité. Il croit que des exercices intensifs le guériront plus vite. Que disent les revues ?"
+    options:
+      - { text: "Ils accélèrent nettement la guérison" }
+      - { text: "À ce stade, ils changent peu ou pas la douleur", correct: true }
+      - { text: "Ils sont dangereux chez tous les patients" }
+      - { text: "Ils ne servent jamais, même si la douleur dure" }
+    explanation: "Le résultat concerne le mal de dos aigu. Il ne s'applique pas au mal de dos chronique."
+    sources: [lombalgie-2020]
+
+  - id: enfant-piqure
+    type: qrm
+    tracks: [infirmier, medecine, pharmacie, maieutique, odontologie]
+    stem: "Une enfant de 6 ans doit avoir une prise de sang. Quelles attitudes diminuent sa douleur et sa peur ?"
+    options:
+      - { text: "La laisser assise contre son père", correct: true }
+      - { text: "Lui proposer une vidéo pendant le geste", correct: true }
+      - { text: "La tenir fermement à trois dès le début" }
+      - { text: "Lui montrer longuement l'aiguille pour l'habituer" }
+    explanation: "La distraction et la présence d'un parent aident. La contrainte et la vue de l'aiguille augmentent la peur du soin suivant."
+    sources: [distraction-2021, placebo-2024]
+
+  - id: nn-geste
+    type: qru
+    tracks: [maieutique, infirmier, medecine, pharmacie]
+    stem: "Une mère qui allaite est présente pour le prélèvement au talon de son nouveau-né. Quel moyen proposer d'abord ?"
+    options:
+      - { text: "Une dose de paracétamol donnée pendant le geste" }
+      - { text: "La tétée pendant le geste, si elle le souhaite", correct: true }
+      - { text: "Une crème anesthésiante posée juste avant le geste" }
+      - { text: "Une solution sucrée donnée juste après le geste" }
+    explanation: "La tétée fait un peu mieux que le peau contre peau, déjà efficace. La crème anesthésiante n'a pas montré d'effet au talon, même posée une heure avant. La solution sucrée se donne environ 2 minutes avant, pas après."
+    sources: [peau-2025, sucrose-2008, rcp-emla]
+
+  - id: creme-q
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "L'infirmière pose la crème anesthésiante, puis pique dix minutes plus tard. L'enfant a mal. Quelle est la cause la plus probable ?"
+    options:
+      - { text: "La crème est périmée" }
+      - { text: "Le délai était trop court", correct: true }
+      - { text: "La crème n'agit que sur les adultes" }
+      - { text: "La dose était trop forte" }
+    explanation: "La crème doit être posée bien avant le geste, sous un pansement fermé. L'heure de pose se prévoit et se note."
+    sources: [rcp-emla]
+
+  - id: dm-ou-med
+    type: qrm
+    tracks: [all]
+    stem: "Parmi ces produits, lesquels sont des dispositifs médicaux ?"
+    options:
+      - { text: "Une paire de béquilles", correct: true }
+      - { text: "Un stent", correct: true }
+      - { text: "Un comprimé d'amoxicilline" }
+      - { text: "Un tensiomètre", correct: true }
+    explanation: "Leur action principale est mécanique ou de mesure. L'amoxicilline agit de façon pharmacologique sur les bactéries."
+    sources: [ue-2017-745]
+
+  - id: dm-classe-q
+    type: qru
+    tracks: [medecine, pharmacie, odontologie, infirmier]
+    stem: "Dans quelle classe range-t-on une prothèse de hanche ?"
+    options:
+      - { text: "Classe I" }
+      - { text: "Classe IIa" }
+      - { text: "Classe IIb" }
+      - { text: "Classe III", correct: true }
+    explanation: "Elle reste dans le corps, longtemps, et son échec est grave : c'est le niveau de risque le plus élevé."
+    sources: [ansm-classes-dm]
+
+  - id: ce-q
+    type: qru
+    tracks: [medecine, pharmacie, reeducation]
+    stem: "Un vendeur affirme : « Cet appareil de stimulation porte le marquage CE, donc son efficacité est supérieure. » Que répondre ?"
+    options:
+      - { text: "C'est exact" }
+      - { text: "Le marquage CE atteste la conformité au règlement ; il ne le compare pas aux autres traitements", correct: true }
+      - { text: "Le marquage CE équivaut à une AMM" }
+      - { text: "Le marquage CE prouve seulement que l'appareil est remboursé" }
+    explanation: "Pour savoir s'il fait mieux, il faut un essai comparatif, avec un critère utile au patient."
+    sources: [ue-2017-745]
+
+  - id: mv-pompe
+    type: qru
+    tracks: [infirmier, medecine, pharmacie, maieutique]
+    stem: "Un moniteur n'a pas sonné lors d'une chute de l'oxygène. Une collègue s'en est aperçue à temps, et le patient va bien. Comment qualifier l'événement ?"
+    options:
+      - { text: "Ce n'est pas un incident, puisque le patient va bien" }
+      - { text: "C'est un incident bénin, à noter sans déclarer" }
+      - { text: "C'est un incident grave, à déclarer : il aurait pu entraîner un décès", correct: true }
+      - { text: "C'est un effet indésirable d'un médicament" }
+    explanation: "La gravité tient compte de ce qui aurait pu arriver. On retire l'appareil et on le garde pour expertise."
+    sources: [ansm-materiovigilance-2022]
+
+  - id: sf-dm-q
+    type: qrm
+    tracks: [maieutique]
+    stem: "Quels dispositifs figurent sur la liste que peut prescrire la sage-femme ?"
+    options:
+      - { text: "Un tire-lait", correct: true }
+      - { text: "Des bandelettes pour la glycémie", correct: true }
+      - { text: "Un fauteuil roulant" }
+      - { text: "Un pessaire", correct: true }
+    explanation: "La liste comprend aussi des dispositifs de contraception et de rééducation du périnée. Le fauteuil roulant n'y figure pas."
+    sources: [csp-annexe-41-4]
+
+  - id: odo-reeduc-implant
+    type: qru
+    tracks: [odontologie, reeducation]
+    stem: "Une attelle neuve se casse et blesse légèrement la main du patient. Après l'avoir soigné, que fait-on de l'attelle ?"
+    options:
+      - { text: "On la jette" }
+      - { text: "On la répare et on la rend au patient" }
+      - { text: "On la garde avec son emballage et son numéro, et on déclare l'incident", correct: true }
+      - { text: "On la renvoie au fabricant sans rien noter" }
+    explanation: "Le dispositif et son numéro permettent de chercher un défaut du lot. Déclarer peut protéger d'autres patients."
+    sources: [ansm-declarer, ansm-materiovigilance-2022]
+
+  - id: cas-bpco-apa
+    type: qrm
+    tracks: [all]
+    stem: "M. Kernel (personnage fictif), 64 ans, a une BPCO stable, est essoufflé à la marche et ne sort plus. Il accepte de bouger. Quelles propositions sont justes ?"
+    options:
+      - { text: "Une évaluation médicale, avec le risque pour le cœur, avant de commencer", correct: true }
+      - { text: "Un programme de 2 à 3 séances par semaine pendant 3 mois", correct: true }
+      - { text: "Arrêter ses inhalateurs quand il commence" }
+      - { text: "Des comptes rendus réguliers au médecin prescripteur", correct: true }
+    explanation: "L'activité s'ajoute aux médicaments. Une activité seul et sans évaluation ne serait pas sûre pour lui."
+    sources: [has-apa-2022, has-aps-2022]
+
+  - id: creme-calc
+    type: calcul
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "La prise de sang d'une enfant de 6 ans est prévue à 10 h 15. La crème anesthésiante doit rester 1 heure, et il faut 5 minutes pour l'enlever et installer l'enfant. Combien de minutes avant 10 h 15 faut-il la poser au plus tard ?"
+    answer: "65"
+    explanation: "60 + 5 = 65 minutes, soit à 9 h 10 au plus tard. On note l'heure de pose sur le pansement."
+    sources: [rcp-emla]
+
+  - id: effort-ci-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, reeducation]
+    stem: "Quatre patients veulent commencer la marche rapide hors rééducation. Lequel doit attendre ?"
+    options:
+      - { text: "Une femme de 60 ans, hypertension équilibrée par deux médicaments" }
+      - { text: "Un homme de 70 ans, insuffisance cardiaque, plus essoufflé et 4 kg de plus en une semaine", correct: true }
+      - { text: "Un homme de 55 ans, diabète de type 2 sans complication" }
+      - { text: "Une femme de 45 ans, dépression en cours de traitement" }
+    explanation: "Son insuffisance cardiaque est décompensée : contre-indication absolue tant qu'elle n'est pas stabilisée, et il doit voir un médecin rapidement."
+    sources: [has-aps-2022]
+
+  - id: implant-dent
+    type: qru
+    tracks: [odontologie]
+    stem: "Un implant dentaire de série se fracture ; il faut une nouvelle opération pour le retirer. Comment classer cet événement ?"
+    options:
+      - { text: "Une complication attendue, à noter dans le dossier seulement" }
+      - { text: "Un incident non grave, car la vie n'est pas en danger" }
+      - { text: "Un effet indésirable de médicament, à déclarer en pharmacovigilance" }
+      - { text: "Un incident à déclarer en matériovigilance, avec le numéro et les fragments gardés", correct: true }
+    explanation: "Le dispositif a échoué et impose une intervention. On déclare, on garde les morceaux, et l'identifiant permet de retrouver le lot."
+    sources: [ansm-materiovigilance-2022, ansm-declarer]

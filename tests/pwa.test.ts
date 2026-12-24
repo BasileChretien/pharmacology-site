@@ -130,6 +130,8 @@ describe('offline copy', () => {
     expect(scripts.build).toContain('scripts/check-offline.mjs');
     const config = readFileSync(join(root, 'astro.config.mjs'), 'utf8');
     expect(config).toMatch(/trailingSlash:\s*'always'/);
+    // The review page passed the default limit of 2 MiB and stopped the build.
+    expect(config).toContain('maximumFileSizeToCacheInBytes: OFFLINE_MAX_BYTES');
   });
 
   it('leaves out teacher downloads, SCORM pages and legacy font formats', () => {

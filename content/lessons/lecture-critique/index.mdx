@@ -1,0 +1,630 @@
+---
+title: "La lecture critique : biais, études d'observation, méta-analyses, niveaux de preuve"
+summary: "Un médicament « divise par cinq » un risque ; on recompte autrement, et l'effet disparaît. Reconnaître les biais, situer une étude, lire une méta-analyse, et savoir ce que vaut une recommandation."
+level: cycle-2
+tracks: [all]
+curriculum: [med-r2c:323, pha-g-cycle]
+review:
+  status: drafted
+sources:
+  - id: immortal-2025
+    title: "Immortal Time Bias in Cohort Studies: A Concept Simply Explained (Andrade)"
+    publisher: "Indian J Psychol Med, 2025 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12089111/"
+    accessed: 2026-12-23
+  - id: pharmacoepi-2022
+    title: "Core concepts in pharmacoepidemiology: Fundamentals of the cohort and case-control study designs (Pottegård et coll.)"
+    publisher: "Pharmacoepidemiol Drug Saf, 2022 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9545534/"
+    accessed: 2026-12-23
+  - id: designs-2018
+    title: "Study designs: Part 1 - An overview and classification (Ranganathan et coll.)"
+    publisher: "Perspect Clin Res, 2018 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6176693/"
+    accessed: 2026-12-23
+  - id: plans-essais-2024
+    title: "Overview of clinical study designs (Kim et coll.)"
+    publisher: "Clin Exp Emerg Med, 2024 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11009715/"
+    accessed: 2026-12-23
+  - id: adherer-2015
+    title: "The healthy user and healthy adherer bias: a nested case-control study among statin users in the Rotterdam Study (Hollestein et coll.)"
+    publisher: "Arch Public Health, 2015 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4582295/"
+    accessed: 2026-12-23
+  - id: hill-2005
+    title: "The Bradford Hill considerations on causality: a counterfactual perspective (Höfler et coll.)"
+    publisher: "Emerg Themes Epidemiol, 2005 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1291382/"
+    accessed: 2026-12-23
+  - id: meta-2018
+    title: "Introduction to systematic review and meta-analysis (Ahn et coll.)"
+    publisher: "Korean J Anesthesiol, 2018 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5903119/"
+    accessed: 2026-12-23
+  - id: prisma-2021
+    title: "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews (Page et coll.)"
+    publisher: "BMJ, 2021 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8005924/"
+    accessed: 2026-12-23
+  - id: pubbias-2015
+    title: "Does Publication Bias Inflate the Apparent Efficacy of Psychological Treatment for Major Depressive Disorder? A Systematic Review and Meta-Analysis of US National Institutes of Health-Funded Trials (Driessen et coll.)"
+    publisher: "PLoS One, 2015 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4589340/"
+    accessed: 2026-12-23
+  - id: has-preuve-2013
+    title: "Niveau de preuve et gradation des recommandations de bonne pratique : état des lieux, avril 2013"
+    publisher: "Haute Autorité de santé"
+    url: "https://has-sante.fr/upload/docs/application/pdf/2013-06/etat_des_lieux_niveau_preuve_gradation.pdf"
+    accessed: 2026-12-23
+  - id: consort-2025
+    title: "CONSORT 2025 statement: Updated guideline for reporting randomised trials (Hopewell et coll.)"
+    publisher: "PLoS Med, 2025 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11996237/"
+    accessed: 2026-12-23
+  - id: itt-2016
+    title: "Common pitfalls in statistical analysis: Intention-to-treat versus per-protocol analysis (Ranganathan et coll.)"
+    publisher: "Perspect Clin Res, 2016 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4936074/"
+    accessed: 2026-12-23
+  - id: randomisation-2024
+    title: "Techniques for randomization and allocation for clinical trials (Miola et coll.)"
+    publisher: "J Vasc Bras, 2024 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11758574/"
+    accessed: 2026-12-23
+  - id: or-2021
+    title: "Foundational Statistical Principles in Medical Research: A Tutorial on Odds Ratios, Relative Risk, Absolute Risk, and Number Needed to Treat (Monaghan et coll.)"
+    publisher: "Int J Environ Res Public Health, 2021 ; copie PubMed Central"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8198228/"
+    accessed: 2026-12-23
+updated: 2026-12-24
+---
+
+En réanimation, beaucoup de malades deviennent soudain confus et agités : c'est le **délirium**. Une
+équipe relit les dossiers de 2 054 malades. Ceux qui ont reçu du suvorexant, un médicament du sommeil,
+font **presque cinq fois moins** de délirium : **hazard ratio** (rapport des risques à chaque instant) de
+**0,21**, intervalle de confiance à 95 % de 0,16 à 0,27 [[1]](#source-immortal-2025).
+
+L'effet est énorme, l'intervalle étroit, le nombre de malades élevé. Faut-il en donner à tout le monde ?
+
+La même équipe recompte autrement, chez 1 255 de ces malades. Nouveau résultat : **1,02**, intervalle de
+0,65 à 1,59. **Plus d'effet démontré** [[1]](#source-immortal-2025).
+
+Personne n'a triché. Les malades sont réels, les calculs exacts. Qu'est-ce qui a changé ? Vous le saurez
+au milieu de cette leçon. Cette histoire est réelle.
+
+Il vaut mieux avoir lu avant [les essais cliniques](../essais-cliniques/) et
+[les résultats d'un essai](../resultats-essai/).
+
+## Le hasard et le biais
+
+Un résultat peut être faux de deux façons :
+
+| | **Hasard** | **Biais** |
+| --- | --- | --- |
+| Ce que c'est | Des variations dans tous les sens | Une erreur qui, dans cette étude, pousse **toujours du même côté** |
+| Avec une étude plus grande | Il **diminue** | Il **reste** |
+| Ce qui le montre | L'intervalle de confiance | La lecture de la **méthode** |
+| Image | Une balance qui tremble | Une balance mal réglée |
+
+Le piège est là : une étude immense et biaisée donne un résultat **très précis, et faux**. L'intervalle
+de confiance ne voit pas les biais. Et un biais peut jouer dans les deux sens : faire paraître un
+traitement meilleur qu'il n'est, ou pire.
+
+## Les grandes familles d'études
+
+Une seule question sépare tout : **qui a décidé du traitement ?** [[3]](#source-designs-2018)
+
+- **Le chercheur** : étude d'intervention, dont l'essai randomisé.
+- **La vie** (le médecin, le patient, les circonstances) : étude d'**observation**. On regarde, on ne
+  change rien.
+
+Parmi les études d'observation, on regarde le **sens** [[3]](#source-designs-2018) [[4]](#source-plans-essais-2024) :
+
+| Étude | On part de… | On cherche… | Points forts | Points faibles |
+| --- | --- | --- | --- | --- |
+| **Cohorte** | L'**exposition** : traités et non traités | Qui fera la maladie ? | Montre l'ordre dans le temps ; donne un **risque** | Longue et coûteuse si l'on suit les gens à partir d'aujourd'hui ; mal adaptée aux maladies rares |
+| **Cas-témoins** | La **maladie** : malades (cas) et non malades (témoins) | Qui avait été exposé ? | Rapide ; bonne pour une maladie **rare** | Donne seulement un **odds ratio** ; souvenirs inégaux |
+| **Transversale** | Une **photo** à un moment | Qui a quoi, aujourd'hui ? | Donne la **fréquence** d'une maladie | Ne dit pas ce qui est venu **avant** |
+| **Série de cas** | Quelques malades | On décrit | Donne l'alerte | **Pas de comparaison** |
+
+D'après [[3]](#source-designs-2018) [[4]](#source-plans-essais-2024). L'étude d'une exposition **rare** se fait, elle, mieux en
+cohorte.
+
+<Explorer
+  title="Dans quel sens regarde-t-on ?"
+  task="La gélule : l'exposition. Le disque rouge : la maladie."
+  items={[
+    {
+      label: "Cohorte ou cas-témoins",
+      scene: "look-direction",
+      states: ["Cohorte", "Cas-témoins"],
+      text: "Le personnage est le chercheur. La flèche montre le sens de sa recherche.",
+      off: "Cohorte : il part de l'exposition et attend de voir qui tombe malade.",
+      on: "Cas-témoins : il part de la maladie et remonte vers l'exposition passée.",
+    },
+  ]}
+/>
+
+« Prospectif » et « rétrospectif » prêtent à confusion : une cohorte peut être reconstruite à partir de
+dossiers anciens. Dites plutôt **d'où l'on part** [[3]](#source-designs-2018).
+
+### Calculer un odds ratio dans une étude cas-témoins
+
+Exemple inventé : 100 malades (cas) et 100 non malades (témoins). Combien avaient pris le médicament ?
+
+| | Exposés | Non exposés |
+| --- | --- | --- |
+| **Cas** | 40 | 60 |
+| **Témoins** | 20 | 80 |
+
+Exemple fictif.
+
+$$
+OR = \frac{40/60}{20/80} = \frac{40 \times 80}{60 \times 20} \approx 2{,}7
+$$
+
+La cote d'exposition est 2,7 fois plus élevée chez les malades. On **ne peut pas** calculer le risque de
+maladie : c'est le chercheur qui a choisi d'avoir 100 malades. Si la maladie est **rare**, cet odds ratio
+est proche du risque relatif [[14]](#source-or-2021).
+
+**Pourquoi des études d'observation**, si l'essai est plus solide ? Parce qu'un essai est parfois
+impossible (tester un toxique), trop petit pour un effet **rare**, ou loin de la **vraie vie**. Les deux
+se complètent.
+
+<Verif
+  question="On compare 200 enfants nés avec une malformation rare et 400 enfants sans malformation, et l'on demande aux mères ce qu'elles ont pris. De quelle étude s'agit-il ?"
+  options={["Une cohorte", "Une étude cas-témoins", "Un essai randomisé"]}
+  correct={1}
+  explication="On part de la maladie et l'on remonte vers l'exposition. C'est adapté à une maladie rare, mais le souvenir des mères peut différer entre les deux groupes."
+/>
+
+## Les principaux biais
+
+### Le facteur de confusion : une cause cachée
+
+On compare deux antidiabétiques. Le premier est surtout donné aux personnes **âgées**. L'âge augmente
+aussi le risque de maladie du cœur. Résultat : le premier médicament **semble** abîmer le cœur, alors que c'est
+l'**âge** [[2]](#source-pharmacoepi-2022).
+
+L'âge est ici un **facteur de confusion** : il est lié au traitement **et** à la maladie. Et il n'est pas
+une **étape** entre les deux : si un médicament fait monter la tension, et que la tension abîme le cœur,
+la tension n'est pas un facteur de confusion, c'est le chemin.
+
+Une cause cachée peut **créer** un lien, l'**exagérer**, ou au contraire le **masquer**.
+
+<Explorer
+  title="La cause cachée"
+  task="Faites apparaître ce qui manquait."
+  items={[
+    {
+      label: "Un lien trompeur",
+      scene: "hidden-cause",
+      states: ["Ce qu'on voit", "La cause cachée"],
+      text: "À gauche, le traitement. À droite, la maladie.",
+      off: "Ce qu'on voit : le traitement semble provoquer la maladie.",
+      on: "La cause cachée, en haut, agit sur les deux. Dans cet exemple, le lien direct n'existe pas.",
+    },
+  ]}
+/>
+
+En pharmacologie, une forme est partout : la **confusion par l'indication**. Les malades les plus
+graves reçoivent le traitement le plus fort. Ensuite, ils vont plus mal. Est-ce le traitement, ou la
+gravité ? L'inverse arrive aussi : on évite un traitement lourd chez les plus fragiles, et il paraît
+alors meilleur qu'il n'est.
+
+Que faire ?
+
+| Moment | Solution | Limite |
+| --- | --- | --- |
+| **Avant** | **Tirage au sort** | Pas toujours possible. C'est la seule qui gère aussi les facteurs **inconnus** [[13]](#source-randomisation-2024) |
+| **Avant** | **Comparer deux médicaments** donnés pour la même maladie (comparateur actif), chez de **nouveaux** utilisateurs | Il faut deux traitements semblables |
+| **Avant** | **Restreindre** (ne garder que les non-fumeurs) ou **apparier** (un témoin du même âge pour chaque cas) | Seulement pour les facteurs choisis |
+| **Après** | **Ajuster** par un calcul (âge, sexe, gravité…), analyser par groupes, ou utiliser un **score de propension** : la probabilité de recevoir le traitement, selon le profil du malade | Seulement pour ce qu'on a **mesuré** |
+
+D'après [[2]](#source-pharmacoepi-2022) [[13]](#source-randomisation-2024).
+
+Quand vous lisez « ajusté sur l'âge et le sexe », demandez : **et sur quoi d'autre aurait-il fallu ajuster ?**
+
+### Le temps immortel : la réponse de l'énigme
+
+Revenons au suvorexant. Au premier calcul, on a mis dans le groupe « traité » tous ceux qui en avaient
+reçu **à un moment** de leur séjour [[1]](#source-immortal-2025). Suivez deux malades (exemple inventé) :
+
+| Jour | M. A | M. B |
+| --- | --- | --- |
+| 1 | Entre en réanimation | Entre en réanimation |
+| 2 | Pas de délirium | **Délirium** |
+| 5 | Toujours pas de délirium : reçoit **son premier comprimé** | |
+| Classé | « **Traité** » | « **Non traité** » |
+
+Exemple fictif. Pour être classé « traité », M. A devait tenir **cinq jours sans délirium**. Ces cinq
+jours sont garantis sans événement : on les appelle **temps immortel**. On les a pourtant comptés comme
+un succès du médicament. M. B, lui, n'a pas eu le temps d'en recevoir. Le groupe traité gagne d'avance.
+
+La correction : rapprocher le **point de départ** des deux groupes. On a classé les malades selon ce
+qu'ils avaient reçu dans les **72 premières heures** [[1]](#source-immortal-2025). L'avantage a disparu.
+
+<Explorer
+  title="Le point de départ"
+  task="Chaque ligne est une personne. La gélule marque le début du traitement."
+  items={[
+    {
+      label: "D'où compter le temps ?",
+      scene: "late-start",
+      states: ["Avec temps immortel", "Départ commun"],
+      text: "En haut, la personne traitée ; en bas, la personne non traitée.",
+      off: "Avec temps immortel : les tirets, avant la gélule, sont une période où la personne traitée ne pouvait pas, par définition, avoir eu l'événement.",
+      on: "Départ commun : on ne compte le temps, pour les deux, qu'à partir de la ligne pointillée. Ce qui précède est écarté.",
+    },
+  ]}
+/>
+
+**Le signe d'alerte** : le groupe se définit par quelque chose qui arrive **après** le début du suivi.
+« Les patients qui ont reçu **au moins trois** séances vivent plus longtemps » : bien sûr, il fallait
+vivre assez pour en recevoir trois.
+
+### Les autres biais à connaître
+
+| Biais | Ce qui se passe | Exemple | Parade |
+| --- | --- | --- | --- |
+| **Sélection** | Les groupes ne se ressemblent pas dès le départ | Volontaires en meilleure forme que les autres | Tirage au sort ; **assignation secrète** (celui qui inclut ne connaît pas le prochain traitement) |
+| **Mémoire** (rappel) | Les malades cherchent plus dans leurs souvenirs | Mère d'un enfant malade qui se rappelle chaque comprimé | Registres, dossiers écrits **avant** la maladie |
+| **Mesure** (évaluation) | On mesure autrement selon le groupe | On examine mieux les patients traités | Évaluateur **en aveugle** : il ne sait pas qui a reçu quoi |
+| **Attrition** | Les départs ne sont pas les mêmes dans les deux groupes | Ceux qui supportent mal le traitement s'en vont | Suivi de tous ; **intention de traiter** (chacun reste dans son groupe de tirage au sort) |
+| **Patient en bonne santé** (*healthy user*) | Ceux qui prennent bien un traitement préventif peuvent aussi vivre plus sainement | Adhérents à un médicament du cholestérol | Comparateur actif |
+| **Publication** | Les études positives sont plus souvent publiées | Voir plus bas | Registres d'essais |
+
+D'après [[13]](#source-randomisation-2024) [[4]](#source-plans-essais-2024) [[2]](#source-pharmacoepi-2022) [[12]](#source-itt-2016) [[7]](#source-meta-2018) [[5]](#source-adherer-2015).
+
+Un dernier piège : la **causalité inverse**. C'est le début de la maladie, encore inconnue, qui fait
+prendre le médicament. Exemple : un antidouleur pris pour une douleur… causée par une tumeur pas encore
+trouvée. On croirait que l'antidouleur donne le cancer. Vérifiez toujours **ce qui est venu d'abord**.
+
+Le biais du patient en bonne santé est plausible, mais **pas toujours présent** : dans une étude aux
+Pays-Bas, les personnes sous statine ne vivaient pas plus sainement sur tous les points
+[[5]](#source-adherer-2015). Nommer un biais ne suffit pas : il faut dire **dans quel sens** il pousse, et s'il est
+**probable** ici.
+
+<Verif
+  question="Dans une étude, les patients qui prennent leur vitamine tous les jours pendant 5 ans meurent moins que ceux qui arrêtent. Quelle explication faut-il d'abord écarter ?"
+  options={["Les personnes régulières vivent peut-être plus sainement, et celles qui tombent malades arrêtent", "La vitamine agit après 5 ans", "Le hasard, car une étude longue est toujours fausse"]}
+  correct={0}
+  explication="Être régulier va souvent avec d'autres habitudes. Et tomber malade peut faire arrêter : l'ordre des événements est inversé. Aucun de ces deux points ne vient de la vitamine."
+/>
+
+## Association ou cause ?
+
+Deux choses qui vont ensemble ne sont pas forcément cause et effet. En 1965, Austin Bradford Hill a
+proposé **neuf** points pour en discuter [[6]](#source-hill-2005). En voici cinq :
+
+- **Ordre dans le temps** : la cause vient **avant**. C'est le seul point **indispensable**
+  [[6]](#source-hill-2005) ;
+- **force** du lien ;
+- **répétition** : d'autres équipes, d'autres méthodes trouvent la même chose ;
+- **effet-dose** : plus d'exposition, plus d'effet ;
+- **plausibilité** : un mécanisme l'explique.
+
+Les quatre autres : la **spécificité** (une cause, un effet), la **cohérence** avec ce qu'on sait, la
+preuve par l'**expérience**, et l'**analogie** avec un cas connu [[6]](#source-hill-2005).
+
+Ce n'est **pas une liste à cocher**. L'auteur lui-même ne le voulait pas [[6]](#source-hill-2005). Un lien faible
+peut être causal ; un mécanisme séduisant peut être faux, comme dans
+[l'essai CAST](../essais-cliniques/).
+
+Pour **un** patient et **un** effet indésirable, on raisonne autrement : c'est
+l'[imputabilité](../pharmacovigilance/).
+
+## La revue systématique et la méta-analyse
+
+Un seul essai suffit rarement pour trancher. On rassemble donc tout ce qui existe.
+
+- **Revue systématique** : on cherche **toutes** les études sur une question, avec une méthode écrite
+  d'avance et **reproductible**, et l'on juge leur qualité [[7]](#source-meta-2018).
+- **Méta-analyse** : on **combine par le calcul** les résultats de plusieurs études [[7]](#source-meta-2018). Il
+  n'y en a pas toujours une dans la revue.
+
+**PRISMA** est la liste de ce qu'une revue doit **écrire** : **27 points**, et un schéma du tri des
+articles [[8]](#source-prisma-2021). Pour un essai, la liste s'appelle **CONSORT** [[11]](#source-consort-2025). Ces listes
+rendent un article clair ; elles ne garantissent pas que l'étude soit bonne.
+
+### Lire un graphique en forêt
+
+Le ***forest plot*** met une étude par ligne : un point pour l'effet, un trait pour l'intervalle. Tout en
+bas, un **losange** : l'effet combiné. Sa largeur est son intervalle de confiance [[7]](#source-meta-2018).
+
+La ligne verticale veut dire « aucune différence » : **1** pour un rapport (RR, OR, HR), **0** pour une
+différence.
+
+<Explorer
+  title="Additionner les études"
+  task="Ajoutez le résultat combiné. La ligne pointillée : aucune différence."
+  items={[
+    {
+      label: "Quatre petites études",
+      scene: "forest-sum",
+      states: ["Études seules", "Résultat combiné"],
+      text: "À gauche de la ligne pointillée, le traitement fait mieux.",
+      off: "Études seules : trois intervalles sur quatre coupent la ligne. Prises une par une, ces trois études ne permettent pas de conclure.",
+      on: "Résultat combiné : le losange est étroit et ne touche plus la ligne. Ensemble, elles montrent un effet.",
+    },
+  ]}
+/>
+
+### L'hétérogénéité : a-t-on le droit d'additionner ?
+
+Si les études disent des choses trop différentes, leur moyenne n'a plus beaucoup de sens. L'**I²** mesure
+cela : la part des écarts entre études qui **ne s'explique pas par le hasard** [[7]](#source-meta-2018) :
+
+| I² | Lecture |
+| --- | --- |
+| moins de **25 %** | Études très cohérentes |
+| environ **50 %** | Hétérogénéité moyenne |
+| plus de **75 %** | Forte hétérogénéité : il faut comprendre pourquoi |
+
+D'après [[7]](#source-meta-2018).
+
+Ce sont des **repères**, pas des frontières. Un I² de 30 % est plutôt faible ; un I² de 65 %, plutôt
+élevé. Regardez aussi le graphique.
+
+Deux façons de combiner [[7]](#source-meta-2018) :
+
+- **modèle à effet fixe** : on suppose un seul vrai effet, le même partout. Les grandes études pèsent
+  très lourd ;
+- **modèle à effets aléatoires** : on admet que l'effet varie d'une étude à l'autre. Les petites études
+  pèsent davantage, et l'intervalle est souvent plus large.
+
+**Additionner de mauvaises études ne donne pas une bonne étude.** Si elles ont toutes le même biais, la
+méta-analyse le rend seulement plus précis.
+
+### Les études qu'on ne voit pas
+
+Aux États-Unis, 74 essais d'antidépresseurs avaient été déposés à l'agence du médicament. Que sont-ils
+devenus dans les revues ? [[9]](#source-pubbias-2015)
+
+| Jugement de l'agence | Nombre d'essais | Publiés fidèlement |
+| --- | --- | --- |
+| **Positif** | 38 | 37 |
+| **Négatif ou douteux** | 36 | **3** |
+
+D'après [[9]](#source-pubbias-2015). Les autres étaient restés inédits, ou présentés comme s'ils étaient positifs.
+
+En ne lisant que les revues, on **surestimait** l'effet : 0,41 au lieu de 0,31 sur une échelle
+standard [[9]](#source-pubbias-2015). Les antidépresseurs gardaient un effet, mais plus petit. Les psychothérapies
+ont le même problème [[9]](#source-pubbias-2015).
+
+C'est le **biais de publication**. Pour le chercher, on trace un graphique en **entonnoir** (*funnel
+plot*). De gauche à droite : l'**effet** trouvé. De bas en haut : la **précision**, donc les grandes
+études en haut et les petites en bas. On attend une forme **symétrique**. S'il manque un coin, on
+soupçonne des études absentes [[7]](#source-meta-2018). C'est un soupçon, pas une preuve : de petites études moins
+bien faites, ou des malades différents, donnent parfois la même image. Avec peu d'études, on ne voit rien.
+
+<Explorer
+  title="L'entonnoir troué"
+  task="Chaque point est une étude. En haut, les grandes ; en bas, les petites."
+  items={[
+    {
+      label: "Toutes les études, ou seulement les publiées ?",
+      scene: "funnel-gap",
+      states: ["Symétrique", "Il en manque"],
+      text: "La ligne pointillée dessine la forme attendue, comme un entonnoir renversé.",
+      off: "Symétrique : autant de petites études de chaque côté.",
+      on: "Il en manque : en bas à gauche, trois petites études n'ont pas été publiées. Le résultat moyen est décalé.",
+    },
+  ]}
+/>
+
+C'est une des raisons pour lesquelles les essais doivent être **enregistrés avant** de commencer
+[[11]](#source-consort-2025) : on peut alors demander ce que l'étude est devenue.
+
+<Verif
+  question="Une méta-analyse de 12 petites études trouve un effet net. I² = 82 %, et l'entonnoir est asymétrique. Quelle attitude ?"
+  options={["Conclure : une méta-analyse est toujours la meilleure preuve", "Être prudent : les études se contredisent, et des études négatives manquent peut-être", "Rejeter toutes les études"]}
+  correct={1}
+  explication="Une forte hétérogénéité demande une explication, et l'asymétrie fait craindre un biais de publication. L'effet réel est peut-être plus petit, ou différent selon les malades."
+/>
+
+## Niveaux de preuve et grades
+
+En France, la Haute Autorité de santé (HAS) range les études en **quatre niveaux**, puis donne une
+**lettre** à ses recommandations. Voici l'échelle décrite dans son document de 2013
+[[10]](#source-has-preuve-2013) :
+
+| Grade | Niveau | Études |
+| --- | --- | --- |
+| **A** : preuve scientifique établie | **1** | Essais randomisés de **forte puissance** ; méta-analyses d'essais randomisés |
+| **B** : présomption scientifique | **2** | Essais randomisés de **faible puissance** ; études comparatives non randomisées bien menées ; **cohortes** |
+| **C** : faible niveau de preuve | **3** | **Cas-témoins** |
+| | **4** | Études avec biais importants ; séries de cas ; études descriptives |
+| **Accord d'experts** (AE) | aucun | Pas d'étude suffisante : l'avis d'un groupe |
+
+D'après [[10]](#source-has-preuve-2013).
+
+<Explorer
+  title="Monter l'escalier des preuves"
+  task="Déplacez la feuille du bas vers le haut."
+  items={[
+    {
+      label: "Quatre marches, quatre niveaux",
+      scene: "proof-stairs",
+      states: ["Niveau 4", "Niveau 1"],
+      text: "Plus la marche est haute, plus le type d'étude protège contre les biais.",
+      off: "Niveau 4 : une série de cas. Elle alerte, elle ne prouve pas.",
+      on: "Niveau 1 : un grand essai randomisé, ou une méta-analyse de tels essais.",
+    },
+  ]}
+/>
+
+**Le grade n'est pas la force.** Une recommandation de grade C, ou fondée sur un accord d'experts, peut
+être **forte** [[10]](#source-has-preuve-2013). Parfois, l'essai n'existe pas pour une raison éthique ou technique :
+on ne va pas priver des malades d'un geste évident pour le « prouver ».
+
+**Le type d'étude ne suffit pas non plus.** Une grande cohorte soignée peut valoir mieux qu'un petit
+essai mal fait. D'autres systèmes, comme **GRADE**, jugent la confiance d'après cinq points : les biais,
+l'imprécision, l'incohérence, le caractère indirect et le biais de publication [[7]](#source-meta-2018).
+
+## Qui paie, qui signe ?
+
+L'article doit dire **qui a financé** l'étude, quel rôle ce financeur a joué, et les **liens
+d'intérêts** des auteurs [[11]](#source-consort-2025).
+
+Un lien d'intérêts **n'est pas une fraude**. Beaucoup d'essais sont payés par l'entreprise qui vend le
+médicament. C'est une raison de **vérifier** :
+
+- le comparateur est-il honnête, à la bonne dose ?
+- le critère principal est-il celui qui était prévu ?
+- la conclusion dit-elle la même chose que le tableau des résultats ?
+
+## Lire un article en dix minutes
+
+1. **Titre et résumé** : quelle question (**PICO** : population, intervention, comparateur, critère) ?
+   Quel type d'étude ?
+2. **Méthode** : comment les groupes ont-ils été formés ? Quel critère ? Fixé quand ?
+3. **Le schéma des participants** : combien de perdus ?
+4. **Le premier tableau** : les groupes se ressemblent-ils ?
+5. **Le résultat principal** : estimation, intervalle, valeur **absolue**.
+6. **Les effets indésirables**.
+7. **Les limites** : quel biais, dans quel sens ?
+8. **Mes patients** : ressemblent-ils à ceux-là ?
+9. **Le financement**.
+10. **Ma conclusion**, en une phrase, avant de lire celle des auteurs.
+
+### Un exemple, pas à pas
+
+Résumé **inventé** : « 600 adultes diabétiques ont été tirés au sort, en double aveugle, entre la
+gélule Z et un placebo, pendant 12 mois. Critère principal : l'HbA1c. Z l'a baissée de 0,6 point de plus
+que le placebo (IC 95 % de 0,4 à 0,8). Perdus de vue : 8 % dans chaque groupe. Infarctus : 4 sous Z, 6
+sous placebo. **Conclusion : Z protège le cœur.** Étude payée par le fabricant. »
+
+| Ce que je cherche | Ce que je trouve |
+| --- | --- |
+| Les groupes | Tirage au sort et double aveugle : bon point. L'assignation secrète n'est pas précisée |
+| Le comparateur | Un placebo, alors que d'autres traitements du diabète existent |
+| Le critère | L'HbA1c, un critère de **substitution** |
+| Le résultat | Net : l'intervalle est loin de 0 |
+| Les perdus | Peu, et autant des deux côtés |
+| Les infarctus | 4 contre 6 : trop peu pour conclure, et ce n'était pas le critère principal |
+| Ma phrase | « Z baisse l'HbA1c sur un an. **Rien ne montre qu'il protège le cœur.** » |
+
+Exemple fictif. La conclusion des auteurs dépasse leurs résultats : c'est ce qu'il faut chercher en
+premier.
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
+
+- Pour discuter un biais à l'examen, trois temps : **nommer**, **expliquer dans cette étude**, dire
+  **dans quel sens** il pousse le résultat.
+- « Randomisé » ne veut pas dire « niveau 1 » : un petit essai est de **niveau 2** [[10]](#source-has-preuve-2013).
+- Une étude cas-témoins donne un **odds ratio**. Elle ne donne directement ni un risque, ni un nombre de
+  sujets à traiter [[4]](#source-plans-essais-2024) [[14]](#source-or-2021).
+- Au comptoir, une brochure annonce « efficacité prouvée par une étude » ? Demandez l'article, le
+  comparateur, le critère et la valeur absolue.
+- À l'officine ou en équipe, préférez une recommandation ou une revue systématique à **un** article
+  isolé.
+
+<Explorer
+  title="Trois situations"
+  items={[
+    { label: "« Les patients opérés vivent plus longtemps que les non opérés »", text: "Confusion par l'indication : on n'opère pas les plus fragiles. Il faut comparer des patients aussi solides." },
+    { label: "« Les patients qui ont fini les six cures vivent plus longtemps »", text: "Temps immortel : il fallait vivre jusqu'à la sixième. Le groupe est défini par l'avenir." },
+    { label: "Recommandation « accord d'experts »", text: "Pas d'étude suffisante, mais un avis argumenté. Elle peut être forte, et elle peut changer." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Soins infirmiers">
+
+- Avant de changer une pratique, demandez : **recommandation** ou **habitude** ? Quel grade ?
+- Dans une étude, mesurez **tout le monde** de la même façon. Regarder mieux les patients traités crée
+  un biais de mesure.
+- « Depuis qu'on fait comme ça, on a moins d'escarres » : avant / après, sans témoin. Autre chose a peut-être changé en
+  même temps.
+- Pour un travail de fin d'études : revue systématique d'abord, essai ensuite, avis d'expert en dernier.
+
+<Explorer
+  title="Deux situations"
+  items={[
+    { label: "Une vidéo montre dix patients guéris par une crème", text: "Série de cas : pas de comparaison. On ne sait pas combien n'ont pas guéri, ni combien auraient guéri seuls." },
+    { label: "Deux études se contredisent", text: "Cherchez une revue systématique. Comparez aussi les malades et les doses : elles ne posent peut-être pas la même question." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique">
+
+- Pour les médicaments pendant la grossesse, il y a peu d'essais : on lit surtout des **cohortes** et des
+  **cas-témoins**.
+- Biais de **mémoire** : la mère d'un enfant malade cherche davantage. Un registre rempli **avant** la
+  naissance l'évite [[4]](#source-plans-essais-2024).
+- **Confusion par l'indication** : est-ce l'antidépresseur, ou la dépression ? La bonne comparaison :
+  des femmes dépressives **non traitées** ou traitées autrement [[2]](#source-pharmacoepi-2022).
+
+<Explorer
+  title="Deux situations"
+  items={[
+    { label: "« Les femmes sous fer accouchent plus tôt »", text: "Pourquoi en prenaient-elles ? L'anémie elle-même peut être en cause. C'est une confusion par l'indication." },
+    { label: "« L'étude portait sur 300 000 naissances, donc elle est sûre »", text: "Le nombre réduit le hasard, pas les biais. Regardez comment l'exposition a été mesurée." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie">
+
+- Maladie des gencives et maladie du cœur vont ensemble. Le **tabac** favorise les deux : c'est un
+  facteur de confusion à chercher en premier.
+- En odontologie, beaucoup d'études sont petites : une **méta-analyse** aide, si ses études se
+  ressemblent.
+- Une nouvelle technique essayée chez **vos** patients, sans témoin, est une série de cas : niveau 4
+  [[10]](#source-has-preuve-2013).
+
+<Explorer
+  title="Une situation"
+  items={[
+    { label: "« Ces implants tiennent dans 98 % des cas », selon le fabricant", text: "Chez qui, combien de temps, combien de perdus de vue ? Et par rapport à quel autre implant ?" },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie, ergothérapie, orthophonie, podologie">
+
+- « Les patients qui ont fait plus de séances vont mieux » : temps immortel, ou patients plus motivés ?
+  Regardez **comment** le groupe a été formé [[1]](#source-immortal-2025).
+- Peu d'essais ne veut pas dire « rien ne marche » : cela veut dire « on ne sait pas encore ».
+- Une recommandation de grade C peut être tout à fait utile, si rien de mieux n'existe
+  [[10]](#source-has-preuve-2013).
+- Votre propre suivi, écrit et mesuré, peut être le début d'une vraie étude.
+
+<Explorer
+  title="Deux situations"
+  items={[
+    { label: "Les plus assidus aux exercices tombent moins", text: "Peut-être parce qu'ils étaient déjà plus solides. Il faut un tirage au sort pour le savoir." },
+    { label: "Une méta-analyse avec I² de 90 %", text: "Les études sont très différentes : exercices, durée, patients. Cherchez l'étude qui ressemble à votre patient." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- **Hasard** : diminue avec le nombre. **Biais** : reste, et pousse toujours du même côté.
+- **Cohorte** : de l'exposition vers la maladie. **Cas-témoins** : de la maladie vers l'exposition.
+  **Transversale** : une photo.
+- **Facteur de confusion** : lié au traitement et à la maladie, sans être une étape entre les deux. Seul le **tirage au sort** gère les
+  inconnus.
+- **Temps immortel** : un groupe défini par un événement qui arrive après le début du suivi.
+- **Méta-analyse** : losange, **I²**, entonnoir. Elle ne corrige pas les biais des études.
+- **Biais de publication** : les résultats positifs se voient plus.
+- **HAS** : A = niveau 1, B = niveau 2, C = niveaux 3 et 4, sinon accord d'experts. Le grade n'est pas la
+  force.
+- Une association n'est pas une cause ; la cause vient toujours **avant**.
+
+**Et le suvorexant ?** Le premier résultat, 0,21, comparait des malades qui avaient « tenu » assez longtemps
+pour recevoir le médicament à tous les autres. Le second, 1,02 (intervalle de 0,65 à 1,59), les
+comparait depuis un départ plus proche. Cela ne prouve pas que le médicament est inutile : l'intervalle
+reste large. Mais **le premier chiffre était trompeur** : l'essentiel de l'effet venait de la façon de
+compter. Pour savoir, il faut un essai randomisé.

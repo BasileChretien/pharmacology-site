@@ -635,6 +635,69 @@ export const fr = {
       rate: 'Seringue de {syringe} mL à {strength} mg par mL, prescription de {perHour} mg par heure : le débit à régler est de {flow} mL par heure, et la seringue dure {duration}.',
     },
   },
+  riskGrid: {
+    points: '{value} pour 100',
+    controls: {
+      baseline: 'Risque sans traitement',
+      reduction: 'Réduction relative du risque',
+    },
+    readouts: {
+      outTreated: 'Risque avec traitement',
+      outRelative: 'Réduction relative (RRR)',
+      outAbsolute: 'Réduction absolue (RRA)',
+      outNnt: 'Nombre de sujets à traiter (NST)',
+    },
+    legend: {
+      event: "Disque plein : a l'événement malgré le traitement",
+      spared: "Disque épais et clair : l'événement est évité grâce au traitement",
+      free: "Petit cercle fin : n'aurait pas eu l'événement, même sans traitement",
+    },
+    formula: [
+      'RRA = R_{\\text{sans}} - R_{\\text{avec}}',
+      'RRR = \\frac{RRA}{R_{\\text{sans}}}',
+      'NST = \\frac{1}{RRA}',
+    ],
+    formulaNote:
+      "Essai inventé. Le nombre de sujets à traiter est arrondi à l'entier supérieur. Le dessin compte des personnes en moyenne : on ne sait jamais laquelle a évité l'événement.",
+    describe:
+      "100 personnes traitées. Événements sans traitement : {baseline}. Avec le traitement : {treated}. Événements évités : {spared}. Le risque baisse de {reduction} % en valeur relative, mais de {spared} pour 100 en valeur absolue. Pour les {unchanged} autres, le traitement ne change rien à cet événement. Il faut traiter {nnt} personnes pour en éviter un.",
+  },
+  trialInterval: {
+    points: '{value} points',
+    range: 'de {low} à {high}',
+    xAxis: "Baisse du risque sous traitement (points de pourcentage) ; à gauche de 0, le traitement fait moins bien",
+    controls: {
+      size: 'Personnes dans chaque groupe',
+      effect: 'Baisse observée',
+    },
+    readouts: {
+      outEffect: 'Baisse observée',
+      outInterval: 'Intervalle de confiance à 95 %',
+    },
+    legend: {
+      point: "Point : la baisse observée dans l'essai",
+      interval: 'Trait plein : intervalle de confiance à 95 %',
+      none: 'Tirets : 0, aucune différence',
+      relevance: 'Pointillés : 5 points, seuil choisi ici pour dire que la baisse compte pour les patients',
+    },
+    formula: [
+      'IC_{95} = d \\pm 1{,}96 \\times \\sqrt{\\frac{p_1(1-p_1)}{n} + \\frac{p_2(1-p_2)}{n}}',
+    ],
+    formulaNote:
+      "Essai inventé : l'événement touche 20 % des personnes du groupe témoin. d : différence observée ; p1 et p2 : risque dans chaque groupe ; n : personnes par groupe. Le seuil de 5 points est fictif : dans un vrai essai, il se discute maladie par maladie.",
+    describe:
+      "{size} personnes par groupe. L'événement touche {control} % des témoins et {treated} % des personnes traitées, soit {effect} points de moins. Intervalle de confiance à 95 % : de {low} à {high} points.",
+    verdicts: {
+      unsure:
+        "Il contient 0 : la différence n'est pas statistiquement significative. L'essai ne prouve pas l'effet, et il ne prouve pas non plus l'absence d'effet.",
+      small:
+        "Il ne contient pas 0 : la différence est statistiquement significative. Mais tout l'intervalle est sous {relevance} points : la baisse est trop petite pour compter, selon le seuil choisi.",
+      possible:
+        "Il ne contient pas 0 : la différence est statistiquement significative. Mais il passe de part et d'autre du seuil de {relevance} points : la baisse compte peut-être, ce n'est pas certain.",
+      relevant:
+        "Il ne contient pas 0, et il est tout entier au-dessus du seuil de {relevance} points : la différence est statistiquement significative et compte pour les patients, selon le seuil choisi.",
+    },
+  },
   explorer: {
     choose: 'Choisir',
     drugOff: 'Sans médicament',

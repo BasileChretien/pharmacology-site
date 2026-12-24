@@ -1,0 +1,61 @@
+---
+// 100 treated people: who has the event, who is spared, who would have had none anyway.
+// In MDX: <RiskGrid title="..." task="..." />
+import '../styles/diagrams.css';
+import { strings } from '../i18n';
+import { RISK_CONTROLS, RISK_DEFAULTS, RISK_FRAME, riskView } from '../lib/trial';
+import DiagramControls from './DiagramControls.astro';
+import DiagramFormula from './DiagramFormula.astro';
+
+interface Props {
+  title: string;
+  task?: string;
+}
+
+const { title, task } = Astro.props;
+const t = strings.riskGrid;
+const view = riskView(RISK_DEFAULTS, strings);
+const uid = `rg-${Math.random().toString(36).slice(2, 8)}`;
+const readouts = ['outTreated', 'outRelative', 'outAbsolute', 'outNnt'] as const;
+const KINDS = ['event', 'spared', 'free'] as const;
+---
+
+<section class="diagram" data-diagram="risk-grid">
+  <p class="bloc-label">{strings.diagram.label} · {strings.diagram.fictitious}</p>
+  <p class="diagram-title" id={`${uid}-title`}>{title}</p>
+  {task && <p class="task">{task}</p>}
+
+  <figure>
+    <svg
+      viewBox={`0 0 ${RISK_FRAME.width} ${RISK_FRAME.height}`}
+      role="img"
+      aria-labelledby={`${uid}-title`}
+      aria-describedby={`${uid}-state`}
+    >
+      {KINDS.map((kind) => <path class={`person ${kind}`} data-path={kind} d={view.paths[kind]} />)}
+    </svg>
+  </figure>
+
+  <ul class="legend" aria-label={strings.diagram.legend}>
+    {KINDS.map((kind) => <li><span class={`swatch person ${kind}`} aria-hidden="true"></span>{t.legend[kind]}</li>)}
+  </ul>
+
+  <dl class="readouts">
+    {readouts.map((key) => <div><dt>{t.readouts[key]}</dt><dd data-text={key}>{view.texts[key]}</dd></div>)}
+  </dl>
+
+  <p class="state" id={`${uid}-state`} data-description aria-live="polite">{view.description}</p>
+
+  <DiagramControls uid={uid} controls={RISK_CONTROLS} state={RISK_DEFAULTS} view={view} labels={t.controls} />
+  <DiagramFormula tex={t.formula} note={t.formulaNote} />
+</section>
+
+<script>
+  import { strings } from '../i18n';
+  import { mountDiagram } from '../lib/diagram-dom';
+  import { RISK_CONTROLS, RISK_DEFAULTS, riskView } from '../lib/trial';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-diagram="risk-grid"]')) {
+    mountDiagram(root, RISK_CONTROLS, RISK_DEFAULTS, (state) => riskView(state, strings));
+  }
+</script>

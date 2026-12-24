@@ -1,0 +1,186 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: base-calc
+    type: calcul
+    tracks: [all]
+    stem: "Un traitement réduit le risque de 25 % en valeur relative. Mme A. a un risque de 16 % sur 10 ans. Combien d'événements évite-t-il pour 100 personnes comme elle ?"
+    answer: "4"
+    explanation: "25 % de 16 = 4 pour 100. Chez une personne à 2 % de risque, il n'en éviterait que 0,5 pour 100."
+    sources: [arr-2016]
+
+  - id: nst-net
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Un traitement réduit le risque d'infarctus de 25 % en valeur relative. M. Blot (personnage fictif) a un risque de 8 % sur 5 ans. Combien de personnes comme lui traiter pendant 5 ans pour éviter un infarctus ?"
+    answer: "50"
+    explanation: "8 % × 0,25 = 2 points, soit 0,02. 1 / 0,02 = 50. Si le traitement cause une hémorragie grave pour 100 personnes traitées, on évite 2 infarctus pour 1 hémorragie."
+    sources: [arr-2016, nnt-2017]
+
+  - id: asmr-q
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un médicament a une ASMR IV. Que signifie cette note ?"
+    options:
+      - { text: "Un progrès modéré par rapport à l'existant" }
+      - { text: "Un progrès mineur par rapport à l'existant", correct: true }
+      - { text: "Une absence de progrès par rapport à l'existant" }
+      - { text: "Un intérêt insuffisant pour le remboursement" }
+    explanation: "L'échelle va de I (majeur) à V (inexistant) ; IV correspond à mineur. Le remboursement se juge avec le SMR."
+    sources: [has-doctrine-2023]
+
+  - id: dmp-phrase
+    type: qru
+    tracks: [all]
+    stem: "Un patient hésite entre deux traitements aussi efficaces. Quelle est la meilleure suite ?"
+    options:
+      - { text: "« Prenez le premier, je le prescris toujours. »" }
+      - { text: "« Je ne peux pas choisir pour vous. »" }
+      - { text: "« Le premier se prend chaque jour, le second demande une piqûre par mois. Qu'est-ce qui vous irait le mieux ? »", correct: true }
+      - { text: "« Revenez quand vous aurez décidé. »" }
+    explanation: "On compare ce qui diffère dans la vie de la personne, puis on demande ce qui compte pour elle."
+    sources: [sdm-2012]
+
+  - id: dmp-qrm
+    type: qrm
+    tracks: [all]
+    stem: "Quelles phrases décrivent bien la décision médicale partagée ?"
+    options:
+      - { text: "L'information circule dans les deux sens", correct: true }
+      - { text: "Ne pas traiter fait partie des options présentées", correct: true }
+      - { text: "Le patient doit décider seul après avoir été informé" }
+      - { text: "Une aide à la décision remplace la consultation" }
+    explanation: "Le choix est accepté par les deux. L'aide à la décision complète l'échange et ne le remplace pas."
+    sources: [has-dmp-2013, sdm-2012]
+
+  - id: hors-amm-q
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Un médecin prescrit hors AMM, sans cadre de prescription compassionnelle. Que doit-il faire ?"
+    options:
+      - { text: "Vérifier qu'aucun médicament approprié n'a l'AMM pour cette situation", correct: true }
+      - { text: "Informer le patient, y compris sur le remboursement", correct: true }
+      - { text: "Écrire « Prescription hors autorisation de mise sur le marché » sur l'ordonnance", correct: true }
+      - { text: "Demander l'accord écrit de l'ANSM pour ce patient" }
+    explanation: "Aucun accord individuel de l'ANSM n'est demandé dans ce cas. Le médecin engage sa responsabilité et justifie sa prescription dans le dossier."
+    sources: [onp-horsamm]
+
+  - id: hors-amm-pharma
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "À l'officine, une ordonnance « hors AMM » comporte une dose qui semble dangereuse. Le prescripteur, joint, ne donne pas d'explication convaincante. Que fait le pharmacien ?"
+    options:
+      - { text: "Il délivre : le prescripteur est seul responsable" }
+      - { text: "Il délivre la moitié de la dose" }
+      - { text: "Il refuse de délivrer, prévient le prescripteur et l'écrit sur l'ordonnance", correct: true }
+      - { text: "Il demande au patient de décider" }
+    explanation: "Sa responsabilité est engagée, hors AMM ou non. Il ne modifie pas la dose de lui-même."
+    sources: [onp-horsamm]
+
+  - id: demande-atb
+    type: qru
+    tracks: [all]
+    stem: "M. Roche (personnage fictif) tousse depuis trois jours, sans signe de gravité à l'examen. Il exige un antibiotique « comme l'an dernier ». Quelle est la meilleure première réponse du médecin ?"
+    options:
+      - { text: "« D'accord, mais prenez-le seulement trois jours. »" }
+      - { text: "« Non, c'est viral. Au revoir. »" }
+      - { text: "« Qu'est-ce qui vous fait penser qu'il vous en faut un ? »", correct: true }
+      - { text: "« Je vous l'écris, mais ce n'est pas recommandé. »" }
+    explanation: "On cherche d'abord la raison de la demande. L'explication, une autre solution et les signes qui doivent faire revenir viennent ensuite."
+    sources: [cnom-art8, expect-2016]
+
+  - id: differee-q
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Infections respiratoires : que montre la méta-analyse sur l'ordonnance différée, comparée à l'absence d'antibiotique ?"
+    options:
+      - { text: "Des symptômes plus forts dans les premiers jours" }
+      - { text: "Moins de nouvelles consultations, sans différence nette sur les symptômes des premiers jours", correct: true }
+      - { text: "Plus de complications graves" }
+      - { text: "Une guérison plus rapide de plusieurs jours" }
+    explanation: "13 % des patients reviennent, contre 17 % sans ordonnance. Les complications n'augmentent pas de façon démontrée."
+    sources: [delay-2021]
+
+  - id: refus-etapes
+    type: qrm
+    tracks: [all]
+    stem: "Mme Vidal (personnage fictif), 66 ans, lucide, refuse un traitement recommandé. Que doit faire le médecin ?"
+    options:
+      - { text: "Chercher la raison de son refus", correct: true }
+      - { text: "L'informer des conséquences et vérifier qu'elle a compris", correct: true }
+      - { text: "Arrêter de la suivre tant qu'elle refuse" }
+      - { text: "Noter la décision dans le dossier", correct: true }
+    explanation: "Le refus est un droit. Il n'interrompt ni l'explication, ni le suivi."
+    sources: [cnom-art36]
+
+  - id: refus-urgence
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme arrive inconscient, en choc hémorragique. On ne trouve sur lui ni papier ni directive, et aucun proche n'est joignable. Que fait le médecin ?"
+    options:
+      - { text: "Il attend l'accord d'un proche" }
+      - { text: "Il donne les soins nécessaires, puis explique dès que possible", correct: true }
+      - { text: "Il demande l'autorisation du procureur" }
+      - { text: "Il attend que le patient se réveille" }
+    explanation: "La personne ne peut pas s'exprimer et l'urgence est vitale. La consultation des proches cède devant l'urgence."
+    sources: [cnom-art36]
+
+  - id: refus-parents
+    type: qru
+    tracks: [maieutique, infirmier, medecine, pharmacie]
+    stem: "Des parents refusent un traitement important pour leur enfant. Il n'y a pas d'urgence, mais sa santé est menacée. Malgré plusieurs explications, ils maintiennent leur refus. Que fait le médecin ?"
+    options:
+      - { text: "Il respecte le refus, comme pour un adulte" }
+      - { text: "Il traite l'enfant sans le dire" }
+      - { text: "Il prévient le procureur", correct: true }
+      - { text: "Il met fin au suivi" }
+    explanation: "Le droit de refuser pour soi ne permet pas de mettre un enfant en danger. En cas de danger immédiat, le médecin donnerait d'abord les soins."
+    sources: [cnom-art36]
+
+  - id: inf-compote
+    type: qru
+    tracks: [infirmier]
+    stem: "M. Jamet (personnage fictif), 80 ans, lucide, refuse son comprimé du soir : « Il me donne le vertige. » Que fait l'infirmière ?"
+    options:
+      - { text: "Elle l'écrase dans la compote sans le dire" }
+      - { text: "Elle laisse le comprimé sur la table et coche « donné »" }
+      - { text: "Elle note sa raison, vérifie le vertige et prévient le prescripteur", correct: true }
+      - { text: "Elle lui dit qu'il n'a pas le choix" }
+    explanation: "Son refus contient une information : un effet indésirable possible. Le cacher dans la nourriture nie son droit de refuser."
+    sources: [cnom-art36]
+
+  - id: reeduc-but
+    type: qru
+    tracks: [reeducation, odontologie]
+    stem: "Un patient dit : « Je ferai ce que vous voulez, décidez. » Quelle réponse respecte le mieux la décision partagée ?"
+    options:
+      - { text: "« Très bien, je décide. »" }
+      - { text: "« Non, c'est à vous de choisir. »" }
+      - { text: "« Je vous dis ce que je conseille et pourquoi. Dites-moi si cela va avec ce qui compte pour vous. »", correct: true }
+      - { text: "« Alors nous ne faisons rien. »" }
+    explanation: "On accepte de guider, sans fermer la porte : le patient est informé, et peut encore dire ce qu'il préfère."
+    sources: [sdm-2012, has-dmp-2013]
+
+  - id: cas-antico
+    type: qrm
+    tracks: [all]
+    stem: "Mme Ferrand refuse un anticoagulant recommandé, car sa sœur a saigné. Quelles attitudes sont justes ?"
+    options:
+      - { text: "Lui demander ce qui s'est passé pour sa sœur", correct: true }
+      - { text: "Lui montrer son propre risque avec et sans traitement, en nombres sur 100", correct: true }
+      - { text: "Lui dire que sans traitement elle aura forcément une attaque" }
+      - { text: "Lui laisser du temps et fixer un nouveau rendez-vous", correct: true }
+    explanation: "Exagérer le danger n'est pas informer. La peur vient d'une histoire réelle : c'est de là qu'il faut partir."
+    sources: [cnom-art36, sdm-2012, arr-2016]
+
+  - id: directives-q
+    type: qru
+    tracks: [all]
+    stem: "Mme Lang (personnage fictif), 81 ans, ne peut plus parler après un AVC. Son état est stable. Ses directives anticipées, signées l'an dernier, refusent une alimentation par sonde. Sa fille en demande une. Que retenir ?"
+    options:
+      - { text: "La demande de la fille passe avant le texte" }
+      - { text: "Le texte ne vaut plus rien, puisqu'elle est malade" }
+      - { text: "Le texte s'impose au médecin, sauf s'il est manifestement inapproprié, après une procédure à plusieurs", correct: true }
+      - { text: "Le médecin choisit seul entre la fille et le texte" }
+    explanation: "Il n'y a pas d'urgence vitale. Les directives disent la volonté de Mme Lang. On écoute la fille et on lui explique, mais elle ne décide pas à la place de sa mère."
+    sources: [cnom-art371]

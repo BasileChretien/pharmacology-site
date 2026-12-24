@@ -1,0 +1,194 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: calc-rra
+    type: calcul
+    tracks: [all]
+    stem: "Un événement touche 12 % des témoins et 9 % des personnes traitées. Quelle est la réduction absolue du risque, en points de pourcentage ?"
+    answer: "3"
+    explanation: "12 − 9 = 3 points. La réduction relative serait de 3 / 12 = 25 %."
+    sources: [arr-2016]
+
+  - id: calc-nst
+    type: calcul
+    tracks: [all]
+    stem: "Sur 3 ans, 45 malades sur 300 ont l'événement sans traitement, et 30 sur 300 avec. Quel est le nombre de sujets à traiter pendant 3 ans pour éviter un événement ?"
+    answer: "20"
+    explanation: "Risques : 15 % et 10 %. Réduction absolue : 5 points, soit 0,05. NST : 1 / 0,05 = 20."
+    sources: [arr-2016, nnt-2017]
+
+  - id: calc-rrr
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Même essai : 15 % d'événements sans traitement, 10 % avec. Quelle est la réduction relative du risque, en pourcentage, arrondie à l'unité ?"
+    answer: "33"
+    explanation: "5 points divisés par 15 = 0,33, soit 33 %."
+    sources: [arr-2016]
+
+  - id: relatif-journal
+    type: qru
+    tracks: [all]
+    stem: "« Ce traitement réduit le risque de 40 %. » Quelle information manque le plus pour juger son intérêt ?"
+    options:
+      - { text: "La valeur de P" }
+      - { text: "Le risque des personnes non traitées", correct: true }
+      - { text: "Le mécanisme d'action du traitement" }
+      - { text: "Le nombre de pays où l'essai a eu lieu" }
+    explanation: "Sans le risque de base, on ne peut pas calculer la réduction absolue. Moins 40 % peut représenter 20 personnes sur 100, ou une sur 1 000."
+    sources: [arr-2016]
+
+  - id: nst-transporter
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un traitement a une réduction relative de 25 % chez tous. Chez des malades à 20 % de risque, le NST est de 20. Quel est-il chez des personnes à 4 % de risque, sur la même durée ?"
+    options:
+      - { text: "20" }
+      - { text: "25" }
+      - { text: "100", correct: true }
+      - { text: "4" }
+    explanation: "Réduction absolue : 25 % de 4 points, soit 1 point. NST : 1 / 0,01 = 100. Quand le risque de base baisse, le NST monte."
+    sources: [arr-2016, nnt-2017]
+
+  - id: ic-rr
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Quels résultats sont statistiquement significatifs au seuil de 5 % ?"
+    options:
+      - { text: "RR 0,70, IC 95 % de 0,55 à 0,90", correct: true }
+      - { text: "RR 0,60, IC 95 % de 0,30 à 1,20" }
+      - { text: "Différence de 4 points, IC 95 % de 1 à 7", correct: true }
+      - { text: "Différence de 9 points, IC 95 % de −2 à 20" }
+    explanation: "Pour un rapport, l'intervalle ne doit pas contenir 1. Pour une différence, il ne doit pas contenir 0. La taille de l'effet ne suffit pas."
+    sources: [pvalue-2016, or-2021]
+
+  - id: p-definition
+    type: qru
+    tracks: [all]
+    stem: "Un essai trouve P = 0,04. Quelle phrase est exacte ?"
+    options:
+      - { text: "Il y a 4 % de chances que le résultat soit dû au hasard" }
+      - { text: "Le traitement a 96 % de chances d'être efficace" }
+      - { text: "Si le traitement ne faisait rien, une différence au moins aussi grande arriverait dans 4 % des essais semblables", correct: true }
+      - { text: "L'effet est petit, car P est proche de 0,05" }
+    explanation: "P se calcule en supposant que le traitement ne fait rien. Il ne donne ni la probabilité de cette hypothèse, ni la taille de l'effet."
+    sources: [pvalue-2016]
+
+  - id: dexa-bronchio
+    type: qru
+    tracks: [all]
+    stem: "Dans la bronchiolite, la dexaméthasone change le taux d'hospitalisation de −1,3 point, IC 95 % de −9,2 à +6,5. Que conclure ?"
+    options:
+      - { text: "Elle réduit les hospitalisations" }
+      - { text: "Il est prouvé qu'elle n'a aucun effet" }
+      - { text: "Cet essai ne permet pas de conclure : un bénéfice comme un effet nuisible restent possibles", correct: true }
+      - { text: "Elle augmente les hospitalisations" }
+    explanation: "L'intervalle contient 0, mais il est large. Il est compatible avec 9 hospitalisations évitées sur 100 comme avec 6 de plus."
+    sources: [ic-2015]
+
+  - id: stat-clin
+    type: qru
+    tracks: [all]
+    stem: "Un sirop raccourcit un rhume de 7 jours à 6 jours et 22 heures (P inférieur à 0,001, 12 000 personnes). Quelle est la meilleure lecture ?"
+    options:
+      - { text: "L'effet est important, car P est très petit" }
+      - { text: "Le résultat est dû au hasard" }
+      - { text: "La différence est significative, mais trop petite pour changer la vie des malades", correct: true }
+      - { text: "L'essai est trop petit pour conclure" }
+    explanation: "Deux heures de moins : c'est statistiquement significatif, grâce au grand nombre de personnes, mais pas pertinent pour les malades."
+    sources: [clinsig-2021, pvalue-2016]
+
+  - id: itt-choix
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, reeducation]
+    stem: "Mme Lenoir (personnage fictif) est tirée au sort dans le groupe « exercices ». Elle n'en fait aucun. Dans quel groupe l'analyse-t-on, en intention de traiter ?"
+    options:
+      - { text: "Dans le groupe « exercices »", correct: true }
+      - { text: "Dans le groupe témoin" }
+      - { text: "Dans aucun groupe" }
+      - { text: "Dans un troisième groupe, à part" }
+    explanation: "On garde le groupe du tirage au sort, quoi qu'il se passe ensuite. C'est ce qui garde les groupes comparables."
+    sources: [itt-2016]
+
+  - id: itt-pp-lire
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un essai : pas de différence en intention de traiter, grande différence per protocole. Quelle conclusion est la plus prudente ?"
+    options:
+      - { text: "Le traitement marche : l'analyse per protocole est plus juste" }
+      - { text: "Le bénéfice n'est pas démontré ; ceux qui ont suivi le protocole sont peut-être différents des autres", correct: true }
+      - { text: "Les deux analyses se valent : on retient la moyenne des deux" }
+      - { text: "Le tirage au sort a échoué" }
+    explanation: "Le per protocole casse la comparabilité du tirage au sort et tend à exagérer l'effet. L'intention de traiter reste l'analyse de référence."
+    sources: [itt-2016]
+
+  - id: sousgroupe-q
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Un essai négatif annonce un bénéfice chez les seuls fumeurs. Quels éléments rendraient ce résultat plus crédible ?"
+    options:
+      - { text: "L'analyse des fumeurs était prévue avant l'essai", correct: true }
+      - { text: "Le test d'interaction est significatif", correct: true }
+      - { text: "P vaut 0,04 chez les fumeurs et 0,20 chez les non-fumeurs" }
+      - { text: "Le sous-groupe a été choisi après avoir vu les résultats" }
+    explanation: "Deux P différents ne prouvent pas une différence entre sous-groupes. Un sous-groupe choisi après coup est souvent un faux positif."
+    sources: [subgroup-2021]
+
+  - id: hr-lire
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "HR de rechute : 1,30, IC 95 % de 1,05 à 1,61, nouveau traitement contre ancien. Que conclure ?"
+    options:
+      - { text: "Le nouveau traitement réduit les rechutes" }
+      - { text: "Aucune différence significative" }
+      - { text: "Le risque de rechute est plus élevé avec le nouveau traitement", correct: true }
+      - { text: "Les malades rechutent 1,30 mois plus tôt" }
+    explanation: "Le HR est supérieur à 1 et l'intervalle ne contient pas 1. Un HR n'est pas une durée."
+    sources: [cox-2003]
+
+  - id: nnh-calc
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Un médicament provoque une hémorragie chez 3,5 % des traités, contre 1,5 % des témoins, sur un an. Combien de personnes traiter pendant un an pour causer une hémorragie de plus ?"
+    answer: "50"
+    explanation: "Augmentation absolue : 2 points, soit 0,02. 1 / 0,02 = 50 : c'est le nombre de sujets pour nuire."
+    sources: [nnt-2017]
+
+  - id: cas-balance
+    type: qrm
+    tracks: [all]
+    stem: "Sur 5 ans, un traitement évite un infarctus pour 40 personnes traitées, et cause une hémorragie grave pour 200 personnes traitées (chiffres inventés). Quelles phrases sont justes ?"
+    options:
+      - { text: "Pour 200 personnes traitées, il évite environ 5 infarctus et cause environ 1 hémorragie grave", correct: true }
+      - { text: "Le bénéfice est cinq fois plus petit que le risque" }
+      - { text: "Chez une personne à faible risque d'infarctus, le nombre à traiter pour en éviter un sera plus grand", correct: true }
+      - { text: "La gravité des deux événements compte aussi dans la décision", correct: true }
+    explanation: "200 / 40 = 5 infarctus évités pour 1 hémorragie. Mais cette balance dépend du risque de base de chacun et de la gravité de chaque événement."
+    sources: [nnt-2017, arr-2016]
+
+  - id: nst-arrondi
+    type: calcul
+    tracks: [all]
+    stem: "Sur 1 an, un risque passe de 10 % à 7 %. Quel est le nombre de sujets à traiter pendant 1 an, arrondi selon l'usage ?"
+    answer: "34"
+    explanation: "RRA : 3 points, soit 0,03. 1 / 0,03 = 33,3. On arrondit vers le haut : 34."
+    sources: [arr-2016, nnt-2017]
+
+  - id: km-calc
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Dix personnes sont suivies. Au mois 3, une rechute. Au mois 5, une personne quitte l'essai sans rechute. Au mois 8, une rechute. Quelle est la part estimée sans rechute après le mois 8, en pourcentage, arrondie à l'unité ?"
+    answer: "79"
+    explanation: "Mois 3 : 9/10 = 90 %. La personne partie au mois 5 est censurée : il en reste 8 à suivre. Mois 8 : 90 % × 7/8 = 78,75 %, soit 79 %."
+    sources: [survie-2021]
+
+  - id: petit-essai
+    type: qru
+    tracks: [all]
+    stem: "Un essai de 24 personnes trouve 12 points de baisse, IC 95 % de −35 à +11. Quelle phrase est juste ?"
+    options:
+      - { text: "Le traitement est inefficace" }
+      - { text: "Le traitement réduit le risque de 12 points, c'est démontré" }
+      - { text: "Le traitement est dangereux, car l'intervalle va jusqu'à +11" }
+      - { text: "L'essai manque de puissance : un grand bénéfice comme un danger restent possibles", correct: true }
+    explanation: "Peu de personnes, donc un intervalle très large. Il contient 0 : la différence n'est pas démontrée, et l'absence d'effet non plus."
+    sources: [pvalue-2016, ich-e9]
