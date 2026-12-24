@@ -1,0 +1,217 @@
+---
+// Pictograms of the lessons on the diseases of the nervous system, drawn inside the <svg> of Scene.astro.
+// They hold no text. A round dot is a message sent by a nerve cell, a capsule is the medicine,
+// a square is another molecule.
+// Every shape is a path built here, so the markup below holds one element.
+export const BRAIN_SCENES = [
+  'brain-storm',
+  'sodium-gate',
+  'dose-climb',
+  'side-safety',
+  'cheek-syringe',
+  'head-throb',
+  'headache-days',
+  'cgrp-catch',
+  'dopamine-dry',
+  'dopa-ticket',
+  'on-off-window',
+  'meat-door',
+  'decline-shift',
+  'myelin-sheath',
+  'relapse-steps',
+  'lymph-door',
+] as const;
+export type BrainSceneName = (typeof BRAIN_SCENES)[number];
+
+import { arrow, box, ellipse, pill, r, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+type Point = [number, number];
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const message = (list: Point[], radius = 4.5): Shape[] => list.map(([x, y]) => shape('hem-at', disc(x, y, radius)));
+const ions = (list: Point[]): Shape[] => list.map(([x, y]) => shape('ion', disc(x, y, 4)));
+const cross = (x: number, y: number, k = 8): Shape => shape('pain-stop', `M${x - k} ${y - k}L${x + k} ${y + k}M${x + k} ${y - k}L${x - k} ${y + k}`);
+const flame = (x: number, y: number): Shape => shape('pain-flame', `M${x} ${y}q4 -22 14 -30q0 12 9 18q4 -10 10 -14q6 16 2 26z`);
+const HEAD: Shape = shape('pain-skin', 'M60 154V126Q26 106 30 62Q36 8 104 6Q172 6 176 58L192 86L176 92V112Q174 124 146 122V154Z');
+
+// ---------------------------------------------------------------- Curves over time
+const BOTTOM = 124;
+const AXES = shape('crs-axis', `M20 10V${BOTTOM}H232`);
+function curve(c: string, f: (x: number) => number, x1 = 20, x2 = 230): Shape {
+  let d = '';
+  for (let x = x1; x <= x2; x += 2) d += `${d ? 'L' : 'M'}${x} ${r(BOTTOM - f(x))}`;
+  return shape(c, d);
+}
+const bars = (heights: number[]): Shape[] => heights.map((h, k) => shape('target', box(28 + k * 34, BOTTOM - h, 22, h, 2)));
+const EVERY_TWO_HOURS = [24, 90, 156];
+const hump = (x: number, width: number, height: number): number =>
+  EVERY_TWO_HOURS.reduce((sum, t) => sum + (x < t ? 0 : height * ((x - t) / width) * Math.exp(1 - (x - t) / width)), 0);
+
+// ---------------------------------------------------------------- The recording of the brain
+const TRACES = [34, 74, 114];
+const calm = (y: number): string => `M10 ${y}${Array.from({ length: 22 }, (_, k) => `q2.5 ${k % 2 ? 5 : -5} 5 0q2.5 ${k % 2 ? -3 : 3} 5 0`).join('')}`;
+const storm = (y: number): string => `M10 ${y}h22${Array.from({ length: 16 }, () => 'l3 -17l4 32l3 -15h2').join('')}`;
+
+// ---------------------------------------------------------------- A sodium door in the wall of a nerve cell
+const WALL: Shape[] = [shape('hrt-muscle', box(-6, 66, 252, 30, 4)), shape('target', box(92, 58, 20, 46, 5)), shape('target', box(128, 58, 20, 46, 5))];
+
+// ---------------------------------------------------------------- A person on the floor
+const FLOOR: Shape = shape('crs-axis', 'M6 140H234');
+
+// ---------------------------------------------------------------- A calendar of four weeks
+const month = (taken: number[], painful: number[]): Shape[] =>
+  Array.from({ length: 28 }, (_, k) => {
+    const x = 26 + (k % 7) * 28;
+    const y = 12 + Math.floor(k / 7) * 33;
+    return [
+      shape('hrt-hollow', box(x, y, 24, 28, 4)),
+      ...(painful.includes(k) ? [shape('pain-flame', `M${x + 5} ${y + 13}q2 -8 7 -10q0 4 3 6q1 -3 3 -5q3 6 1 9z`)] : []),
+      ...(taken.includes(k) ? [shape('drug', box(x + 5, y + 17, 14, 7, 3.5))] : []),
+    ];
+  }).flat();
+
+// ---------------------------------------------------------------- A nerve and its sheath
+const AXON: Shape[] = [shape('hrt-muscle', box(-6, 70, 252, 12, 5))];
+const sheath = (list: number[]): Shape[] => list.map((x) => shape('inf-bone', box(x, 58, 48, 36, 12)));
+
+// ---------------------------------------------------------------- The wall of a brain vessel
+const VESSEL: Shape[] = [shape('hrt-muscle', box(-6, 84, 252, 72, 4)), ...[0, 1, 3, 4].map((k) => shape('organ', box(2 + k * 48, 68, 44, 14, 6)))];
+const lymph = (list: Point[]): Shape[] => list.flatMap(([x, y]) => [shape('ion', disc(x, y, 10)), shape('target', disc(x, y, 5.5))]);
+
+// ---------------------------------------------------------------- Two nerve cells and the gap
+const SYNAPSE: Shape[] = [
+  shape('hrt-muscle', 'M92 -4V24Q40 30 40 62Q40 82 62 82H178Q200 82 200 62Q200 30 148 24V-4Z'),
+  shape('hrt-muscle', box(20, 122, 200, 40, 10)),
+  ...[76, 120, 164].map((x) => shape('target', `M${x - 9} 114h5q0 6 4 6q4 0 4 -6h5v14h-18z`)),
+];
+
+const PICTURES: Record<BrainSceneName, Picture> = {
+  'brain-storm': {
+    base: [],
+    off: TRACES.map((y) => shape('crs-curve', calm(y))),
+    on: TRACES.map((y) => shape('crs-curve', storm(y))),
+  },
+  'sodium-gate': {
+    base: [...WALL],
+    off: [...ions([[40, 22], [66, 40], [120, 18], [180, 26], [206, 44], [120, 44], [120, 76], [110, 118], [132, 126], [88, 130], [156, 118]]), arrow(120, 88, 120, 112)],
+    on: [...pill(107, 74), ...ions([[40, 22], [66, 40], [96, 20], [120, 34], [146, 20], [180, 26], [206, 44], [120, 52], [60, 128]])],
+  },
+  'dose-climb': {
+    base: [AXES],
+    off: [...bars([92, 92, 92, 92, 92, 92]), ...[[60, 14], [104, 22], [150, 12], [190, 20]].map(([x, y]) => shape('wheal', ellipse(x, y, 11, 6)))],
+    on: bars([12, 12, 26, 26, 52, 92]),
+  },
+  'side-safety': {
+    base: [FLOOR],
+    off: [
+      shape('crs-person', disc(38, 122, 12)),
+      shape('hrt-muscle', box(52, 112, 88, 24, 10)),
+      shape('hrt-muscle', box(134, 116, 84, 16, 8)),
+      shape('crs-axis', 'M74 108L62 88M112 108L124 86M168 112L160 92M200 112L212 94'),
+      shape('hrt-hollow', box(8, 60, 30, 34, 3)),
+      flame(66, 60),
+    ],
+    on: [
+      shape('crs-person', disc(48, 118, 12)),
+      shape('hrt-muscle', 'M62 136Q60 106 82 104H142Q156 106 156 124V136Z'),
+      shape('hrt-muscle', 'M146 136V118L184 96L196 108L170 126L214 128V138Z'),
+      shape('hrt-muscle', 'M84 112L62 128L70 138L98 124Z'),
+      shape('organ', box(28, 131, 32, 9, 4)),
+    ],
+  },
+  'cheek-syringe': {
+    base: [HEAD, shape('pain-fold', 'M172 100H146Q136 100 132 94')],
+    off: [flame(82, 70)],
+    on: [
+      shape('hrt-hollow', 'M150 104L160 92L222 126L212 140Z'),
+      shape('drug', 'M154 104L160 96L192 114L186 122Z'),
+      shape('crs-axis', 'M217 133L236 144'),
+      ...message([[138, 104], [128, 98], [120, 88], [114, 74], [104, 62]], 3.6),
+    ],
+  },
+  'head-throb': {
+    base: [shape('hrt-muscle', box(-6, 116, 252, 40, 4))],
+    off: [shape('vessel-wall', box(-6, 22, 252, 72, 6)), shape('lumen', box(-6, 32, 252, 52, 4)), ...message([[44, 106], [80, 110], [116, 104], [152, 110], [188, 105]]), flame(104, 148)],
+    on: [shape('vessel-wall', box(-6, 34, 252, 48, 6)), shape('lumen', box(-6, 46, 252, 24, 4)), ...pill(58, 92), ...message([[150, 104]])],
+  },
+  'headache-days': {
+    base: [],
+    off: month([2, 9, 17, 23], [2, 9, 17, 23]),
+    on: month([1, 2, 4, 6, 8, 9, 11, 13, 14, 16, 18, 20, 22, 23, 25, 27], [1, 2, 4, 5, 6, 8, 9, 11, 13, 14, 16, 18, 19, 20, 22, 23, 25, 27]),
+  },
+  'cgrp-catch': {
+    base: [shape('hrt-muscle', box(20, 118, 200, 44, 10)), ...[70, 120, 170].map((x) => shape('target', `M${x - 14} 100h7q0 9 7 9q7 0 7 -9h7v24h-28z`))],
+    off: [...message([[70, 100], [120, 100], [170, 100], [52, 44], [104, 30], [150, 56], [196, 36]], 7), flame(104, 148)],
+    on: [
+      ...message([[52, 44], [120, 30], [188, 44]], 7),
+      ...[52, 120, 188].map((x, k) => shape('inf-antibody', `M${x} ${[88, 74, 88][k]}v-18M${x} ${[70, 56, 70][k]}l-13 -16M${x} ${[70, 56, 70][k]}l13 -16`)),
+    ],
+  },
+  'dopamine-dry': {
+    base: SYNAPSE,
+    off: message([[96, 50], [120, 102]]),
+    on: [...message([[74, 48], [90, 42], [106, 50], [124, 42], [140, 50], [76, 104], [100, 98], [120, 106], [142, 98], [164, 105]]), ...pill(200, 8)],
+  },
+  'dopa-ticket': {
+    base: [shape('hrt-muscle', box(150, -6, 96, 162, 8)), ...[0, 1, 3, 4].map((k) => shape('organ', box(136, 2 + k * 30, 14, 27, 5)))],
+    off: [...pill(20, 20), ...pill(20, 54), ...pill(20, 88), arrow(52, 27, 84, 27), arrow(52, 95, 84, 95), ...message([[98, 20], [110, 34], [98, 92], [112, 100], [92, 106], [108, 14]]), arrow(52, 61, 128, 72), ...message([[182, 74]])],
+    on: [
+      ...pill(20, 20),
+      ...pill(20, 54),
+      ...pill(20, 88),
+      shape('substrate', box(66, 116, 20, 20, 3)),
+      shape('substrate', box(94, 116, 20, 20, 3)),
+      arrow(52, 27, 128, 66),
+      arrow(52, 61, 128, 74),
+      arrow(52, 95, 128, 82),
+      ...message([[176, 40], [200, 58], [182, 78], [208, 92], [180, 112]]),
+    ],
+  },
+  'on-off-window': {
+    base: [AXES, shape('crs-dash', 'M20 48H230M20 100H230'), ...EVERY_TWO_HOURS.flatMap((x) => pill(x - 6, 131))],
+    off: [curve('crs-curve', (x) => 52 + 10 * Math.sin((x - 34) / 10.5))],
+    on: [curve('crs-curve', (x) => 4 + hump(x, 14, 94))],
+  },
+  'meat-door': {
+    base: [shape('hrt-muscle', box(-6, 96, 252, 60, 6)), shape('organ', box(-6, 82, 96, 16, 5)), shape('organ', box(150, 82, 96, 16, 5))],
+    off: [...pill(72, 24), ...pill(140, 30), arrow(120, 54, 120, 118), ...pill(107, 124)],
+    on: [...pill(24, 30), ...pill(190, 26), ...[[98, 62], [122, 60], [110, 40], [134, 38], [108, 84], [126, 84], [112, 112], [134, 122]].map(([x, y]) => shape('substrate', box(x - 8, y - 8, 16, 16, 3)))],
+  },
+  'decline-shift': {
+    base: [AXES],
+    off: [curve('crs-curve', (x) => 100 - ((x - 20) / 210) * 78)],
+    on: [curve('crs-dash', (x) => 100 - ((x - 20) / 210) * 78), curve('crs-curve', (x) => 100 - ((x - 20) / 210) * 78 + 13 * Math.exp(-(((x - 78) / 40) ** 2)))],
+  },
+  'myelin-sheath': {
+    base: AXON,
+    off: [...sheath([2, 58, 134, 190]), arrow(14, 34, 226, 34)],
+    on: [...sheath([2, 190]), shape('inf-bone', 'M64 58q8 6 4 14l-6 -4zM98 94q-2 -10 8 -12l2 8zM148 58l12 4l-6 8zM136 94l4 -12l10 8z'), arrow(14, 34, 70, 34), cross(96, 34)],
+  },
+  'relapse-steps': {
+    base: [AXES],
+    off: [curve('crs-curve', (x) => [44, 88, 130, 172, 206].reduce((h, t, k) => h + (x < t ? 0 : 7 + 32 * Math.exp(-((x - t) / 8)) * (k + 1 > 0 ? 1 : 0)), 12))],
+    on: [curve('crs-curve', (x) => [120].reduce((h, t) => h + (x < t ? 0 : 6 + 32 * Math.exp(-((x - t) / 8))), 12)), ...pill(24, 131), ...pill(84, 131), ...pill(144, 131), ...pill(200, 131)],
+  },
+  'lymph-door': {
+    base: VESSEL,
+    off: [...lymph([[30, 36], [76, 28], [120, 50], [168, 32], [112, 104], [142, 122], [86, 130]]), arrow(120, 62, 120, 86), flame(180, 136)],
+    on: [...lymph([[30, 36], [70, 26], [120, 48], [168, 30], [208, 44]]), ...pill(107, 68)],
+  },
+};
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}

@@ -1,0 +1,166 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-poussee
+    type: qru
+    tracks: [all]
+    stem: "Que fait la méthylprednisolone dans une poussée de SEP ?"
+    options:
+      - { text: "Elle empêche les poussées suivantes" }
+      - { text: "Elle ralentit la montée du handicap" }
+      - { text: "Elle remplace le traitement de fond pendant un an" }
+      - { text: "Elle fait partir les signes plus vite", correct: true }
+    explanation: "Elle ne change pas l'histoire de la maladie."
+    sources: [rcp-methylprednisolone-1g]
+
+  - id: q-lemp
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous natalizumab, qu'est-ce qui augmente le risque de LEMP ?"
+    options:
+      - { text: "Des anticorps anti-virus JC", correct: true }
+      - { text: "Un vaccin contre la grippe" }
+      - { text: "Plus de deux ans de traitement", correct: true }
+      - { text: "Un immunosuppresseur pris auparavant", correct: true }
+    explanation: "Les trois ensemble : le risque est nettement plus élevé."
+    sources: [ema-tysabri]
+
+  - id: q-signe-lemp
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif sous natalizumab depuis trois ans. Depuis trois semaines, il cherche ses mots et change de caractère. Que fait-on ?"
+    options:
+      - { text: "On appelle le neurologue aujourd'hui, IRM", correct: true }
+      - { text: "On attend la perfusion du mois prochain" }
+      - { text: "On traite une poussée par méthylprednisolone" }
+      - { text: "On cherche d'abord une dépression, pendant un mois" }
+    explanation: "LEMP possible. Le traitement est suspendu dans le doute."
+    sources: [ema-tysabri]
+
+  - id: q-fingolimod
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Pourquoi garde-t-on le patient six heures après sa première gélule de fingolimod ?"
+    options:
+      - { text: "Pour une réaction allergique retardée" }
+      - { text: "Pour un œdème de la macula" }
+      - { text: "Pour un cœur qui ralentit", correct: true }
+      - { text: "Pour une chute des lymphocytes" }
+    explanation: "Pouls, tension et ECG."
+    sources: [ema-gilenya]
+
+  - id: q-grossesse
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Femme fictive de 27 ans, SEP, projet de grossesse dans six mois. Quel traitement de fond est contre-indiqué ?"
+    options:
+      - { text: "Le glatiramère" }
+      - { text: "Le tériflunomide", correct: true }
+      - { text: "Aucun" }
+      - { text: "L'interféron bêta" }
+    explanation: "Il reste des mois dans le corps après l'arrêt."
+    sources: [ema-aubagio, rcp-glatiramere, ema-avonex]
+
+  - id: q-interferon
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Chez quel patient fictif l'interféron bêta est-il contre-indiqué ?"
+    options:
+      - { text: "Un homme qui a une dépression sévère", correct: true }
+      - { text: "Une femme migraineuse" }
+      - { text: "Un homme hypertendu traité" }
+      - { text: "Une femme qui a de l'eczéma" }
+    explanation: "Il peut aggraver la dépression et les idées suicidaires."
+    sources: [ema-avonex]
+
+  - id: q-vaccin
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive qui va commencer l'ofatumumab. Il lui manque le vaccin de la rougeole (vivant). Que fait-on ?"
+    options:
+      - { text: "On vaccine une semaine avant" }
+      - { text: "On vaccine un mois après le début" }
+      - { text: "On y renonce : ce vaccin est interdit dans la SEP" }
+      - { text: "On vaccine au moins 4 semaines avant", correct: true }
+    explanation: "Pendant le traitement, les vaccins vivants sont déconseillés."
+    sources: [ema-kesimpta]
+
+  - id: q-baclofene
+    type: qrm
+    tracks: [all]
+    stem: "Baclofène : quelles affirmations sont justes ?"
+    options:
+      - { text: "Il ne faut pas l'arrêter d'un coup", correct: true }
+      - { text: "Il traite les poussées" }
+      - { text: "Il peut rendre une jambe trop molle", correct: true }
+      - { text: "Il stimule les récepteurs de la dopamine" }
+    explanation: "Il stimule GABA-B dans la moelle. Il traite la raideur, pas la maladie."
+    sources: [rcp-baclofene-neuro]
+
+  - id: q-fampridine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, reeducation]
+    stem: "Homme fictif, SEP, marche lente, épilepsie ancienne. Peut-on donner de la fampridine ?"
+    options:
+      - { text: "Oui : la crise est ancienne" }
+      - { text: "Oui, sous antiépileptique" }
+      - { text: "Non : elle peut provoquer une crise", correct: true }
+      - { text: "Oui, à demi-dose" }
+    explanation: "L'épilepsie est une contre-indication, et la cimétidine aussi."
+    sources: [ema-fampyra]
+
+  - id: q-anticd20
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quel dépistage est nécessaire avant l'ocrélizumab ?"
+    options:
+      - { text: "Les anticorps anti-virus JC" }
+      - { text: "L'hépatite B", correct: true }
+      - { text: "L'œdème de la macula" }
+      - { text: "L'ECG de six heures" }
+    explanation: "Les anti-CD20 peuvent réveiller le virus, avec une hépatite grave."
+    sources: [ema-ocrevus]
+
+  - id: q-lymphocytes
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive sous diméthylfumarate. Lymphocytes : 0,4 G/L en janvier, 0,42 en avril, 0,38 en août. Que fait-on ?"
+    options:
+      - { text: "On continue et on contrôle dans trois mois" }
+      - { text: "On arrête le traitement", correct: true }
+      - { text: "On double la dose" }
+      - { text: "On ajoute un corticoïde" }
+    explanation: "Moins de 0,5 G/L pendant plus de 6 mois : arrêt, car le risque de LEMP monte."
+    sources: [ema-tecfidera]
+
+  - id: q-reaction-perfusion
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Perfusion d'ocrélizumab. Le patient fictif a mal à la tête, sans autre signe. Que faites-vous ?"
+    options:
+      - { text: "Je divise le débit par deux, au moins 30 minutes", correct: true }
+      - { text: "J'arrête définitivement le traitement" }
+      - { text: "J'accélère pour finir plus tôt" }
+      - { text: "Je ne change rien et je note" }
+    explanation: "Réaction légère. L'arrêt définitif est pour la réaction qui menace la vie."
+    sources: [ema-ocrevus]
+
+  - id: q-debit-reaction
+    type: calcul
+    tracks: [infirmier, pharmacie, medecine]
+    stem: "La perfusion d'ocrélizumab passe à 120 mL/h quand survient une réaction légère. Quel nouveau débit, en mL/h ?"
+    answer: "60"
+    explanation: "120 / 2 = 60 mL/h, gardés au moins 30 minutes, puis on remonte si c'est bien toléré."
+    sources: [ema-ocrevus]
+
+  - id: q-pseudo-poussee
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive, SEP connue. Depuis hier : 38,6 °C, brûlures en urinant, et sa jambe gauche, touchée l'an dernier, est de nouveau faible. Que fait-on d'abord ?"
+    options:
+      - { text: "Perfusion de méthylprednisolone" }
+      - { text: "Changement du traitement de fond" }
+      - { text: "IRM en urgence pour une LEMP" }
+      - { text: "Examen des urines et traitement de l'infection", correct: true }
+    explanation: "La fièvre réveille d'anciens signes. Le corticoïde peut masquer l'infection."
+    sources: [rcp-methylprednisolone-1g]
