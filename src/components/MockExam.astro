@@ -59,10 +59,11 @@ const base = import.meta.env.BASE_URL;
       {
         exam.role && (
           <details class="role">
-            <summary>Fiche de la personne qui joue : {exam.role.who}</summary>
+            <summary>Fiche de la personne qui joue</summary>
             <p class="meta">
               Ne la lisez pas si vous passez l'épreuve. Répondez seulement à ce qui est demandé.
             </p>
+            <p>{exam.role.who}</p>
             <dl>
               {exam.role.says.map((line) => (
                 <>
@@ -182,16 +183,20 @@ const base = import.meta.env.BASE_URL;
     <p class="a-corriger">
       Certaines réponses sont à corriger par vous : cochez leur grille plus haut, la note suit.
     </p>
-    <p>À relire :</p>
-    <ul>
-      {
-        lessons.map((lesson) => (
-          <li>
-            <a href={`${base}lecons/${lesson.slug}/`}>{lesson.title}</a>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      lessons.length > 0 && (
+        <>
+          <p>À relire :</p>
+          <ul>
+            {lessons.map((lesson) => (
+                <li>
+                  <a href={`${base}lecons/${lesson.slug}/`}>{lesson.title}</a>
+                </li>
+              ))}
+          </ul>
+        </>
+      )
+    }
     <button type="button" class="recommencer btn">Recommencer</button>
   </div>
 </section>

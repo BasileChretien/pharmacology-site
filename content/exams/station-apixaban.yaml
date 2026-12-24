@@ -1,0 +1,65 @@
+title: "Station : expliquer un anticoagulant"
+summary: "Huit minutes pour expliquer l'apixaban à un patient qui rentre chez lui."
+format: station
+tracks: [medecine]
+curriculum: ["med-r2c:sdd-248", "med-r2c:330"]
+minutes: 8
+lessons: [anticoagulants-oraux-directs, troubles-du-rythme, paracetamol]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "Vous êtes interne en cardiologie. M. H., 71 ans, sort aujourd'hui. Il a une fibrillation auriculaire et commence l'apixaban, 5 mg deux fois par jour. Son rein est normal."
+  - "Vous avez huit minutes pour lui expliquer son traitement et vérifier qu'il a compris. Vous n'avez pas à l'examiner."
+role:
+  who: "M. H., 71 ans, retraité, vit seul. Il est inquiet mais poli. Il ne parle du mal de dos que si on lui demande ce qu'il prend d'autre."
+  says:
+    - { ask: "Au début", answer: "« Je me sens bien. Je ne vois pas pourquoi je prendrais ça toute ma vie. »" }
+    - { ask: "Si on lui demande ses autres médicaments", answer: "« De l'ibuprofène de ma pharmacie, quand mon dos me fait mal. Deux ou trois fois par semaine. »" }
+    - { ask: "S'il n'a pas eu d'explication sur les oublis", answer: "« Et si j'oublie le soir, je prends les deux le matin ? »" }
+    - { ask: "Vers la fin", answer: "« Mon voisin fait une prise de sang tous les mois avec le sien. Et moi ? »" }
+steps:
+  - items:
+      - id: sa-but
+        type: redaction
+        points: 4
+        stem: "Expliquer à quoi sert le médicament"
+        criteria:
+          - { text: "Demande ce qu'il sait ou ce qui l'inquiète", points: 1 }
+          - { text: "Explique que le cœur irrégulier peut former un caillot qui part au cerveau", points: 2 }
+          - { text: "Répond à « toute ma vie » : se sentir bien ne protège pas, le risque dure", points: 1 }
+        model: "« Votre cœur bat de façon irrégulière. Le sang y stagne, un caillot peut se former et partir au cerveau. L'apixaban empêche ce caillot. Vous ne sentirez pas s'il marche, ni s'il manque. Le risque ne disparaît pas quand vous vous sentez bien : c'est un traitement au long cours, et nous en reparlerons à chaque visite. »"
+        explanation: "Un patient qui ne sent rien arrête facilement. Le but du traitement se dit en premier."
+        sources: ["troubles-du-rythme#esc-fa-2024", "anticoagulants-oraux-directs#ema-eliquis"]
+      - id: sa-prise
+        type: redaction
+        points: 5
+        stem: "Expliquer la prise et l'oubli"
+        criteria:
+          - { text: "Un comprimé le matin et un le soir, tous les jours", points: 1 }
+          - { text: "Ne jamais arrêter seul : la protection baisse vite", points: 2 }
+          - { text: "Oubli du matin : dès que possible, au besoin avec celui du soir. Oubli du soir : le soir même seulement, jamais deux le lendemain matin", points: 2 }
+        model: "« Un comprimé le matin, un le soir. N'arrêtez jamais seul : la protection baisse vite. Si vous oubliez le matin, prenez-le dès que vous y pensez, même avec celui du soir. Si vous oubliez le soir et que vous y pensez avant de dormir, prenez-le. Le lendemain matin, prenez seulement celui du matin, jamais deux. »"
+        explanation: "La demi-vie est courte : c'est pourquoi l'oubli compte."
+        sources: ["anticoagulants-oraux-directs#ema-eliquis"]
+      - id: sa-risques
+        type: redaction
+        points: 6
+        stem: "Repérer le danger et donner les signes d'alerte"
+        criteria:
+          - { text: "Demande les autres médicaments, y compris sans ordonnance", points: 2 }
+          - { text: "Fait arrêter l'ibuprofène et propose le paracétamol", points: 2 }
+          - { text: "Donne les signes graves : selles noires, mal de tête brutal, choc sur la tête, saignement qui ne s'arrête pas", points: 2 }
+        model: "« Prenez-vous autre chose, même acheté sans ordonnance ? » Puis : « L'ibuprofène et l'apixaban font saigner ensemble. Pour le dos, prenez du paracétamol, et parlons-en avant tout nouveau médicament. Appelez le 15 pour des selles noires, un mal de tête brutal, un choc sur la tête ou un saignement qui ne s'arrête pas. »"
+        explanation: "L'ibuprofène ne figure sur aucune ordonnance : si on ne demande pas, on ne le saura pas."
+        sources: ["anticoagulants-oraux-directs#ema-eliquis", "paracetamol#rcp-doliprane"]
+      - id: sa-suivi
+        type: redaction
+        points: 5
+        stem: "Expliquer le suivi et vérifier"
+        criteria:
+          - { text: "Pas d'INR ; mais une prise de sang pour le rein", points: 2 }
+          - { text: "Prévenir le dentiste et tout soignant", points: 1 }
+          - { text: "Fait redire l'essentiel avec ses mots", points: 2 }
+        model: "« Pas de prise de sang tous les mois comme votre voisin : son médicament est différent. Nous surveillerons votre rein, régulièrement. Dites à votre dentiste et à tout soignant que vous prenez ce médicament. Pour vérifier que j'ai été clair : que ferez-vous si vous oubliez le comprimé du soir ? »"
+        explanation: "« Vous avez compris ? » appelle toujours un oui. Faire redire montre ce qui est vraiment compris."
+        sources: ["anticoagulants-oraux-directs#ema-eliquis"]

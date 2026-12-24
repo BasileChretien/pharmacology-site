@@ -1,0 +1,65 @@
+title: "Ordonnance : une contraception après la naissance"
+summary: "Trois semaines après l'accouchement, une mère qui allaite veut une contraception. Choisir, prescrire, expliquer."
+format: ordonnance
+tracks: [maieutique]
+curriculum: [mai-rx-femmes]
+minutes: 15
+lessons: [contraception, prescription-ordonnance]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "Mme D., personnage fictif, 29 ans, a accouché il y a trois semaines. Elle allaite, et donne aussi un biberon le soir. Sa tension est à 118/74. Elle a eu une phlébite il y a deux ans, sous pilule combinée ; elle est guérie. Son médecin a organisé la prévention des caillots après la naissance. Il est d'accord pour un progestatif seul."
+  - "Elle ne veut ni implant ni dispositif intra-utérin. « Je veux une pilule, comme avant. »"
+steps:
+  - items:
+      - id: os-combinee
+        type: qrm
+        points: 4
+        stem: "Pourquoi ne pas représcrire sa pilule combinée ?"
+        options:
+          - { text: "Elle a accouché depuis moins de six semaines", correct: true }
+          - { text: "Elle allaite un enfant de moins de six mois", correct: true }
+          - { text: "Elle a déjà eu un caillot dans une veine", correct: true }
+          - { text: "Elle donne aussi un biberon" }
+          - { text: "Une pilule combinée protège mal pendant l'allaitement" }
+        explanation: "L'œstrogène augmente le risque de caillot, déjà élevé après une naissance. L'antécédent de phlébite l'interdit pour la suite aussi, pas seulement pour quelques semaines."
+        sources: ["contraception#postpartum-cngof-2015", "contraception#has-contraception-2020", "contraception#rcp-leeloo"]
+      - id: os-mama
+        type: qru
+        points: 2
+        stem: "Elle demande si l'allaitement suffit à la protéger. Que répondez-vous ?"
+        options:
+          - { text: "Oui, jusqu'au sevrage" }
+          - { text: "Oui, tant que ses règles ne sont pas revenues" }
+          - { text: "Non : il faudrait un allaitement exclusif, jour et nuit", correct: true }
+          - { text: "Non : l'allaitement ne protège jamais" }
+        explanation: "Trois conditions ensemble : moins de six mois, pas de règles, allaitement exclusif jour et nuit. Le biberon du soir fait perdre la troisième."
+        sources: ["contraception#contraception-cngof-2018"]
+      - { id: os-choix, type: qroc, points: 2, stem: "Quel progestatif seul, pris tous les jours sans arrêt, à 75 microgrammes, pouvez-vous prescrire ?", answer: "désogestrel", accept: ["desogestrel", "le désogestrel"], partial: ["cerazette", "progestatif"], explanation: "Un progestatif seul est possible tout de suite après la naissance, même en allaitant.", sources: ["contraception#postpartum-cngof-2015", "contraception#rcp-cerazette"] }
+  - text: "Elle accepte le désogestrel."
+    items:
+      - id: os-ordonnance
+        type: redaction
+        points: 8
+        stem: "Rédigez l'ordonnance pour trois mois, sans vos coordonnées."
+        criteria:
+          - { text: "Date du jour ; nom, prénom, sexe et date de naissance de la patiente", points: 2 }
+          - { text: "Désogestrel en DCI (nom de la substance), 75 microgrammes, comprimé, voie orale", points: 2 }
+          - { text: "1 comprimé par jour, à la même heure, sans arrêt entre deux plaquettes, dès aujourd'hui", points: 2 }
+          - { text: "Durée : trois mois", points: 1 }
+          - { text: "Signature juste sous la dernière ligne", points: 1 }
+        model: "Le [date du jour]. Mme [prénom] D., sexe féminin, née le [date].\nDésogestrel 75 microgrammes, comprimé, voie orale : à commencer aujourd'hui. 1 comprimé par jour, à la même heure, tous les jours, sans arrêt entre deux plaquettes, pendant 3 mois.\nSignature, juste sous la dernière ligne."
+        explanation: "Au 21e jour après la naissance, on commence sans attendre : elle peut être enceinte avant le retour des règles. Plus tard, on écarterait d'abord une grossesse, et on ajouterait un préservatif pendant 7 jours."
+        sources: ["prescription-ordonnance#cnom-art34", "contraception#rcp-cerazette", "contraception#postpartum-cngof-2015", "contraception#contraception-cngof-2018"]
+      - id: os-conseils
+        type: qrm
+        points: 4
+        stem: "Que lui expliquez-vous ?"
+        options:
+          - { text: "Des saignements irréguliers, ou plus de règles du tout, sont attendus", correct: true }
+          - { text: "Un retard de moins de 12 heures est rattrapable sans autre précaution", correct: true }
+          - { text: "Après 12 heures de retard : un préservatif pendant 7 jours", correct: true }
+          - { text: "Elle s'arrête sept jours entre deux plaquettes" }
+          - { text: "Un vomissement deux heures après la prise n'oblige à rien" }
+        explanation: "Le désogestrel se prend sans pause. Un vomissement dans les 3 à 4 heures qui suivent équivaut à un oubli. Si un rapport a eu lieu dans les cinq jours avant l'oubli, une contraception d'urgence se discute."
+        sources: ["contraception#rcp-cerazette", "contraception#has-contraception-2020"]

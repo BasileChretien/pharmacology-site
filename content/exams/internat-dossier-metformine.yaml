@@ -1,0 +1,78 @@
+title: "Internat : dossier biologique, une gastro-entérite qui tourne mal"
+summary: "Un homme diabétique vomit depuis trois jours. Le bilan, le calcul, le traitement, et ce qu'il aurait fallu lui dire."
+format: dossier-therapeutique
+tracks: [pharmacie]
+curriculum: [pha-a-dossiers, pha-a-connaissances]
+minutes: 36
+lessons: [intoxications-antalgiques-metaboliques, antidiabetiques]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "M. R., personnage fictif, 70 ans, a un diabète de type 2. Il prend de la metformine (1 g trois fois par jour) et du ramipril. Depuis trois jours, il a une diarrhée et des vomissements. Il a continué tous ses médicaments."
+  - "Il arrive aux urgences somnolent. Il respire vite et profondément. Son corps est froid, sa tension est à 82/45."
+documents:
+  - title: "Bilan à l'arrivée (sang artériel et veineux)"
+    lines: ["pH : 7,12 (7,35 à 7,45)", "Lactate : 11 mmol/L (moins de 2)", "Bicarbonate : 9 mmol/L (22 à 26)", "Sodium : 138 mmol/L (135 à 145)", "Chlore : 99 mmol/L (98 à 107)", "Potassium : 6,2 mmol/L (3,5 à 5)", "Créatinine : 610 µmol/L (60 à 105) ; elle était à 92 il y a deux mois", "Glycémie : 6,8 mmol/L"]
+steps:
+  - items:
+      - { id: im-trou, type: calcul, points: 8, stem: "Quel est le trou anionique, en mmol/L, sans compter le potassium ? Il est normal jusqu'à 16 environ.", answer: "30", explanation: "Sodium − (chlore + bicarbonate) = 138 − (99 + 9) = 30 mmol/L. Il est très élevé : un acide s'est accumulé dans le sang.", sources: ["intoxications-antalgiques-metaboliques#rcp-fomepizole"] }
+      - id: im-diagnostic
+        type: redaction
+        points: 12
+        stem: "Interprétez le bilan et nommez le diagnostic."
+        criteria:
+          - { text: "Acidose : pH et bicarbonate bas", points: 3 }
+          - { text: "Trou anionique élevé, avec un lactate élevé", points: 3 }
+          - { text: "Insuffisance rénale aiguë, récente", points: 2 }
+          - { text: "Acidose lactique liée à l'accumulation de la metformine", points: 4 }
+        model: "Le pH et le bicarbonate sont effondrés : c'est une acidose métabolique. Le trou anionique est à 30, bien au-dessus de la normale, et le lactate à 11 mmol/L : c'est une acidose lactique (pH sous 7,35 et lactate au-dessus de 5). La créatinine est passée de 92 à 610 en deux mois : le rein s'est arrêté récemment.\nChez un patient qui prend 3 g de metformine par jour, l'accumulation de metformine est la cause à retenir. La tension très basse et le rein arrêté aggravent aussi l'acidose."
+        explanation: "La respiration ample et rapide est une défense : le patient élimine du gaz carbonique pour compenser l'acide."
+        sources: ["intoxications-antalgiques-metaboliques#rcp-metformine"]
+      - id: im-chaine
+        type: redaction
+        points: 12
+        stem: "Racontez la suite d'événements qui mène de la diarrhée à ce bilan."
+        criteria:
+          - { text: "La diarrhée et les vomissements déshydratent", points: 3 }
+          - { text: "Le rein reçoit moins de sang ; quand l'eau manque, le ramipril peut l'abîmer aussi", points: 3 }
+          - { text: "La metformine s'élimine par le rein : elle s'accumule", points: 3 }
+          - { text: "L'acide lactique monte et n'est plus assez éliminé", points: 3 }
+        model: "Trois jours de diarrhée et de vomissements : il perd de l'eau, sa tension baisse, le rein reçoit moins de sang. Quand l'eau manque, le ramipril peut aussi abîmer le rein. Le rein s'arrête.\nLa metformine sort par le rein. Il a continué à en prendre : elle s'accumule. L'acide lactique monte, et le corps ne l'élimine plus assez."
+        explanation: "Chaque maillon aurait pu être coupé tôt : un appel au premier jour aurait suffi."
+        sources: ["intoxications-antalgiques-metaboliques#rcp-metformine", "antidiabetiques#rcp-metformine", "antidiabetiques#rcp-ramipril"]
+      - id: im-glycemie
+        type: qru
+        points: 6
+        stem: "La glycémie est à 6,8 mmol/L. Que faut-il en penser ?"
+        options:
+          - { text: "Elle écarte une accumulation : le sucre serait effondré" }
+          - { text: "Elle n'écarte rien : la metformine en excès la laisse souvent normale", correct: true }
+          - { text: "Elle montre que le diabète n'est pas en cause dans cet épisode" }
+          - { text: "Elle impose de donner du glucose avant tout autre geste" }
+        explanation: "La metformine ne force pas le pancréas. Même après une très forte prise, l'hypoglycémie est rare."
+        sources: ["intoxications-antalgiques-metaboliques#rcp-metformine"]
+      - id: im-traitement
+        type: redaction
+        points: 10
+        stem: "Quel est le traitement le plus efficace ? Pourquoi ? Faut-il attendre le dosage de la metformine ?"
+        criteria:
+          - { text: "L'hémodialyse, en réanimation", points: 4 }
+          - { text: "Elle retire la metformine et l'acide lactique", points: 3 }
+          - { text: "Sans attendre le dosage", points: 2 }
+          - { text: "Arrêt de la metformine et du ramipril", points: 1 }
+        model: "L'hémodialyse, en réanimation. Elle retire à la fois la metformine et l'acide lactique. On n'attend pas le dosage de la metformine : le tableau suffit. La metformine et le ramipril sont arrêtés."
+        explanation: "Le potassium à 6,2 mmol/L et le rein arrêté sont deux raisons de plus de dialyser. Un électrocardiogramme et le soutien de la tension se font en même temps."
+        sources: ["intoxications-antalgiques-metaboliques#rcp-metformine", "intoxications-antalgiques-metaboliques#srlf-2020"]
+      - id: im-conseil
+        type: redaction
+        points: 12
+        stem: "Quel conseil, donné à la pharmacie avec la metformine, aurait pu éviter cela ? Écrivez-le comme vous le diriez au patient."
+        criteria:
+          - { text: "Vomissements, diarrhée ou forte fièvre : ne pas prendre la dose suivante de metformine", points: 3 }
+          - { text: "Appeler un médecin tout de suite", points: 3 }
+          - { text: "Lui parler aussi du ramipril : le médecin décide de le suspendre", points: 2 }
+          - { text: "Nommer des signes : crampes, grande fatigue, souffle court", points: 2 }
+          - { text: "Dit avec des mots simples, et vérifié auprès du patient", points: 2 }
+        model: "« Si vous vomissez, si vous avez une forte diarrhée ou une forte fièvre, ne prenez pas la metformine suivante et appelez un médecin tout de suite. Votre corps manque d'eau, et ce médicament peut s'accumuler. Dites-lui aussi que vous prenez du ramipril : il décidera s'il faut le suspendre. Des crampes, une très grande fatigue, le souffle court : c'est une urgence, faites le 15. Pouvez-vous me redire ce que vous feriez ? »"
+        explanation: "« Arrêtez-le tant que vous êtes malade » compte aussi. Demander au patient de redire le conseil montre ce qu'il a compris."
+        sources: ["intoxications-antalgiques-metaboliques#rcp-metformine", "antidiabetiques#rcp-metformine", "antidiabetiques#rcp-ramipril"]

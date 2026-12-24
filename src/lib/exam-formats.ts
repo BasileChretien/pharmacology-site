@@ -9,10 +9,14 @@ interface FormatInfo {
   rules: string[];
 }
 
-const EDN_MARKING =
-  'Cotation des EDN. Une seule réponse possible : tout ou rien. Plusieurs réponses : une erreur (bonne réponse oubliée, ou mauvaise cochée) laisse la moitié du point, deux erreurs un cinquième, trois erreurs rien. Nombre de réponses annoncé : chaque bonne réponse compte à parts égales. Réponse courte : une réponse incomplète peut valoir la moitié. Certaines propositions sont indispensables ou inacceptables : une seule faute sur elles met la question à zéro.';
+const MARKING =
+  'Une seule réponse possible : tout ou rien. Plusieurs réponses : une erreur (bonne réponse oubliée, ou mauvaise cochée) laisse la moitié du point, deux erreurs un cinquième, trois erreurs rien. Nombre de réponses annoncé : chaque bonne réponse compte à parts égales. Réponse courte : une réponse incomplète peut valoir la moitié. Certaines propositions sont indispensables ou inacceptables : une seule faute sur elles met la question à zéro.';
+const EDN_MARKING = `Cotation des EDN. ${MARKING}`;
+const SITE_MARKING = `Questions à choix, cotées ici comme aux EDN. ${MARKING}`;
+const LOCKED = 'Les questions arrivent une par une. Une réponse validée ne se change plus.';
 const SELF_MARKING =
   "Vous écrivez votre réponse, puis vous la corrigez vous-même : cochez dans la grille ce qui s'y trouve vraiment. La grille est celle du site, pas celle d'un jury.";
+const WHOLE_PAPER = "À l'examen, le sujet entier est sous vos yeux : lisez-le d'abord.";
 
 export const FORMATS: Record<ExamFormat, FormatInfo> = {
   'questions-isolees': {
@@ -23,50 +27,58 @@ export const FORMATS: Record<ExamFormat, FormatInfo> = {
   'dossier-progressif': {
     label: 'Dossier progressif',
     progressive: true,
-    rules: ['Les questions arrivent une par une. Une réponse validée ne se change plus.', EDN_MARKING],
+    rules: [LOCKED, EDN_MARKING],
   },
   exercice: {
     label: "Exercice d'application",
-    progressive: false,
+    progressive: true,
     rules: [
       "À l'internat en pharmacie, cinq exercices sont à faire en 2 heures, notés chacun sur 40 points.",
+      LOCKED,
+      WHOLE_PAPER,
       'Donnez les nombres seuls, sans unité.',
+      SITE_MARKING,
     ],
   },
   'dossier-therapeutique': {
     label: 'Dossier thérapeutique et biologique',
-    progressive: false,
+    progressive: true,
     rules: [
       "À l'internat en pharmacie, cinq dossiers sont à faire en 3 heures, notés chacun sur 60 points.",
+      LOCKED,
+      WHOLE_PAPER,
       SELF_MARKING,
+      SITE_MARKING,
     ],
   },
   dispensation: {
     label: 'Dispensation et suivi pharmaceutique',
-    progressive: false,
+    progressive: true,
     rules: [
       'Entraînement au certificat de synthèse et aux EPOS. Leur forme exacte dépend de votre faculté.',
+      LOCKED,
       SELF_MARKING,
+      SITE_MARKING,
     ],
   },
   'lecture-critique': {
     label: "Lecture critique d'article",
     progressive: true,
     rules: [
-      'Aux EDN, chaque article donne 13 à 17 questions en 1 h 30. Ici, un résumé fictif et moins de questions.',
-      'Les questions arrivent une par une. Une réponse validée ne se change plus.',
+      'Aux EDN, chaque article donne 13 à 17 questions en 1 h 30. Ici, vous lisez seulement un résumé, et il est fictif.',
+      LOCKED,
       EDN_MARKING,
     ],
   },
   ordonnance: {
     label: "Rédaction d'une ordonnance",
-    progressive: false,
-    rules: ["La forme de l'épreuve dépend de votre faculté ou de votre école.", SELF_MARKING],
+    progressive: true,
+    rules: ["La forme de l'épreuve dépend de votre faculté ou de votre école.", LOCKED, SELF_MARKING, SITE_MARKING],
   },
   consultation: {
     label: 'Consultation avec prescription',
-    progressive: false,
-    rules: ["La forme de l'épreuve dépend de votre établissement.", SELF_MARKING],
+    progressive: true,
+    rules: ["La forme de l'épreuve dépend de votre établissement.", LOCKED, SELF_MARKING, SITE_MARKING],
   },
   station: {
     label: 'Station de 8 minutes',

@@ -1,0 +1,74 @@
+title: "Ordonnance : une infection dentaire avec fièvre"
+summary: "Une joue gonflée, une bouche qui s'ouvre mal. Décider, prescrire, surveiller."
+format: ordonnance
+tracks: [odontologie]
+curriculum: [odo-g-pharmaco, odo-a-risque]
+minutes: 15
+lessons: [bon-usage-antibiotiques, prescription-ordonnance, ains, paracetamol]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "M. K., personnage fictif, 34 ans, 72 kg, a mal à une molaire du bas depuis quatre jours. Sa joue est gonflée. Il a 38,6 °C et n'ouvre la bouche qu'à moitié."
+  - "Il avale et respire bien. Son cou est souple. La dent reste accessible au fauteuil. Il n'a pas d'autre maladie, pas d'allergie, et ne prend aucun médicament."
+steps:
+  - items:
+      - id: or-decision
+        type: qru
+        points: 3
+        stem: "Que décidez-vous ?"
+        options:
+          - { text: "Un antibiotique seul, et le soin quand la joue aura dégonflé" }
+          - { text: "Le soin de la dent seul : pas d'antibiotique pour une dent" }
+          - { text: "Le drainage aujourd'hui, et un antibiotique", correct: true }
+          - { text: "Un antibiotique local, posé dans la gencive" }
+        explanation: "La fièvre, la joue gonflée et la bouche qui s'ouvre mal montrent que l'infection s'étend : l'antibiotique s'ajoute au geste. Il ne le remplace jamais. Pas d'antibiotique local dans la bouche."
+        sources: ["bon-usage-antibiotiques#has-dentaire-2026"]
+      - id: or-ains
+        type: qru
+        points: 2
+        stem: "Il demande de l'ibuprofène, « qui marche mieux ». Que répondez-vous ?"
+        options:
+          - { text: "D'accord, puisque l'antibiotique couvre l'infection" }
+          - { text: "D'accord, mais trois jours au plus" }
+          - { text: "Non : le paracétamol est préféré quand une dent est infectée", correct: true }
+          - { text: "Non : l'ibuprofène est contre-indiqué avec l'amoxicilline" }
+        explanation: "Un anti-inflammatoire peut cacher une infection qui s'étend. Des infections graves ont été décrites même quand un antibiotique était donné."
+        sources: ["ains#ansm-ains-infections"]
+  - text: "Vous drainez. Vous choisissez l'amoxicilline et le paracétamol."
+    items:
+      - id: or-ordonnance
+        type: redaction
+        points: 10
+        stem: "Rédigez l'ordonnance, sans vos coordonnées."
+        criteria:
+          - { text: "Date du jour ; nom, prénom, sexe et date de naissance du patient", points: 2 }
+          - { text: "Amoxicilline en DCI, avec dosage, forme et voie orale", points: 2 }
+          - { text: "1 g trois fois par jour, pendant 3 jours", points: 2 }
+          - { text: "Paracétamol en DCI, avec dosage, forme et voie orale", points: 1 }
+          - { text: "Paracétamol : 1 g par prise, 4 heures au moins entre deux prises, 3 g par jour au plus, avec une durée", points: 2 }
+          - { text: "Signature juste sous la dernière ligne", points: 1 }
+        model: "Le [date du jour]. M. [prénom] K., sexe masculin, né le [date].\n1. Amoxicilline 1 g, comprimé, voie orale : 1 comprimé matin, midi et soir, pendant 3 jours.\n2. Paracétamol 1 g, comprimé, voie orale : 1 comprimé si douleur ou fièvre, au moins 4 heures entre deux prises, 3 comprimés par jour au plus, pendant 3 jours.\nSignature, juste sous la dernière ligne."
+        explanation: "Votre en-tête porte le reste : nom, qualité, identifiant, adresse, téléphone et adresse électronique."
+        sources: ["prescription-ordonnance#cnom-art34", "bon-usage-antibiotiques#has-dentaire-2026", "paracetamol#rcp-doliprane"]
+      - id: or-suite
+        type: qrm
+        points: 3
+        stem: "Que prévoyez-vous ensuite ?"
+        options:
+          - { text: "Le rappeler ou le revoir à 48-72 heures", correct: true }
+          - { text: "Lui dire d'appeler le 15 si son cou gonfle, s'il avale mal ou respire mal", correct: true, mark: indispensable }
+          - { text: "Prolonger l'antibiotique à 7 jours d'emblée, par sécurité" }
+          - { text: "Terminer le soin de la dent", correct: true }
+        explanation: "Trois jours suffisent quand le geste est fait et que le patient va mieux. Un cou qui gonfle peut gêner la respiration. Si vous n'aviez pas pu drainer, il fallait l'adresser à l'hôpital le jour même."
+        sources: ["bon-usage-antibiotiques#has-dentaire-2026"]
+      - id: or-allergie
+        type: qru
+        points: 2
+        stem: "Et s'il avait une allergie vraie aux pénicillines ?"
+        options:
+          - { text: "Clarithromycine, 500 mg deux fois par jour, 3 jours", correct: true }
+          - { text: "Amoxicilline-acide clavulanique, 3 jours" }
+          - { text: "Aucun antibiotique : le drainage suffirait" }
+          - { text: "Amoxicilline à demi-dose, sous surveillance" }
+        explanation: "L'amoxicilline-acide clavulanique reste une pénicilline. Avant la clarithromycine, on relit les autres médicaments : elle a beaucoup d'interactions."
+        sources: ["bon-usage-antibiotiques#has-dentaire-2026", "bon-usage-antibiotiques#rcp-clarithromycine"]
