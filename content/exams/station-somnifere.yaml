@@ -1,0 +1,70 @@
+title: "Station : arrêter un somnifère"
+summary: "Huit minutes avec une femme qui prend de la zopiclone depuis quatre ans et vient pour un renouvellement."
+format: station
+tracks: [medecine]
+curriculum: ["med-r2c:sdd-256", "med-r2c:77"]
+minutes: 8
+lessons: [benzodiazepines-sommeil]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "Vous êtes médecin généraliste. Mme O., 68 ans, demande le renouvellement de sa zopiclone, 7,5 mg chaque soir. Elle la prend depuis quatre ans."
+  - "Vous avez huit minutes pour ouvrir la discussion sur l'arrêt et proposer un plan."
+role:
+  who: "Mme O., 68 ans, retraitée. Elle tient à son comprimé. Elle ne parle de sa chute que si on lui demande."
+  says:
+    - { ask: "Au début", answer: "« Juste mon renouvellement, docteur. Sans lui, je ne dors pas du tout. »" }
+    - { ask: "Si on parle d'arrêt", answer: "« J'ai arrêté d'un coup une fois. Trois nuits horribles. J'en ai besoin, c'est la preuve. »" }
+    - { ask: "Si on lui demande si elle est tombée, ou ses oublis", answer: "« Je suis tombée en allant aux toilettes, la nuit, le mois dernier. Rien de cassé. »" }
+    - { ask: "Si on lui demande l'alcool, les autres médicaments, le moral", answer: "« Pas d'alcool. Rien d'autre. Le moral va bien. »" }
+    - { ask: "Si on lui demande si elle ronfle ou si elle conduit", answer: "« Je ne ronfle pas. Je conduis le matin, pour le marché. »" }
+    - { ask: "Si on l'interroge sur ses habitudes", answer: "« Je fais une sieste de deux heures, et un café après le dîner. »" }
+steps:
+  - items:
+      - id: ss-ecoute
+        type: redaction
+        points: 5
+        stem: "Explorer, sans juger"
+        criteria:
+          - { text: "Demande ce qu'elle attend du médicament et ce qu'elle craint", points: 1 }
+          - { text: "Cherche chutes, oublis, somnolence dans la journée", points: 2 }
+          - { text: "Cherche alcool, autres médicaments du sommeil, dépression, apnée du sommeil", points: 1 }
+          - { text: "Demande ses habitudes de sommeil", points: 1 }
+        model: "« Racontez-moi vos nuits. Que craignez-vous si l'on change ? Êtes-vous tombée, avez-vous des oublis, dormez-vous le jour ? Prenez-vous autre chose, de l'alcool le soir ? Comment va le moral ? »"
+        explanation: "La chute est l'information la plus utile de l'entretien. Elle ne viendra pas seule."
+        sources: ["benzodiazepines-sommeil#has-arret-bzd-2015", "benzodiazepines-sommeil#has-bzd-insomnie-2024"]
+      - id: ss-expliquer
+        type: redaction
+        points: 5
+        stem: "Expliquer le risque et l'effet rebond"
+        criteria:
+          - { text: "Relie la chute au médicament", points: 2 }
+          - { text: "Dit que le traitement est prévu pour quatre semaines au plus, et que sa dose est le double de celle conseillée après 65 ans", points: 1 }
+          - { text: "Explique le rebond : l'insomnie revient plus fort à l'arrêt brutal, puis passe", points: 2 }
+        model: "« Ce comprimé a pu jouer un rôle dans votre chute. Il est prévu pour quatre semaines au plus, et à votre âge la dose conseillée est la moitié de la vôtre. Il faut aussi attendre douze heures avant de conduire. Vos trois mauvaises nuits s'expliquent : quand on l'arrête d'un coup, l'insomnie revient plus fort, puis elle passe. Ce n'est pas la preuve que vous en avez besoin. »"
+        explanation: "Confondre le rebond et le besoin fait reprendre le comprimé pour des années."
+        sources: ["benzodiazepines-sommeil#rcp-zopiclone", "benzodiazepines-sommeil#has-bzd-insomnie-2024"]
+      - id: ss-plan
+        type: redaction
+        points: 6
+        stem: "Proposer un plan"
+        criteria:
+          - { text: "Demande son accord ; pas d'arrêt brutal", points: 1 }
+          - { text: "Descente par paliers, par exemple un quart de comprimé à la fois", points: 2 }
+          - { text: "Règles de sommeil adaptées à ses réponses : sieste plus courte, pas de café le soir", points: 1 }
+          - { text: "Propose la thérapie cognitivo-comportementale, pas un autre somnifère", points: 2 }
+        model: "« Seriez-vous d'accord pour essayer de baisser ? On retire un quart de comprimé, on attend deux semaines, puis un autre quart. Si c'est trop dur, on reste au même palier. En même temps : une sieste d'une heure au plus, avant 16 heures, et plus de café le soir. Je ne remplace pas ce comprimé par un autre : une thérapie du sommeil marche mieux dans la durée, je vous explique où la suivre. »"
+        explanation: "Baisser est déjà une réussite, même sans arriver à zéro. La durée d'un palier n'est pas fixée par les recommandations : on l'adapte."
+        sources: ["benzodiazepines-sommeil#has-arret-bzd-2015", "benzodiazepines-sommeil#has-bzd-insomnie-2024", "benzodiazepines-sommeil#sftg-insomnie-2006"]
+      - id: ss-conclure
+        type: redaction
+        points: 4
+        stem: "Conclure"
+        criteria:
+          - { text: "Renouvelle pour 28 jours au plus, sans la laisser sans traitement", points: 1 }
+          - { text: "Dit quand appeler : confusion, hallucinations ; le 15 pour une convulsion", points: 1 }
+          - { text: "Fixe un prochain rendez-vous", points: 1 }
+          - { text: "Fait redire la première étape", points: 1 }
+        model: "« Voici l'ordonnance pour 28 jours, avec la première marche écrite. Appelez-moi tout de suite en cas de confusion ou d'hallucinations. Pour une convulsion, vos proches font le 15. On se revoit dans deux semaines. Pour vérifier que j'ai été clair : que prenez-vous ce soir ? »"
+        explanation: "Refuser l'ordonnance ce jour-là reviendrait à un arrêt brutal."
+        sources: ["benzodiazepines-sommeil#rcp-zopiclone", "benzodiazepines-sommeil#has-arret-bzd-2015"]

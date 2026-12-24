@@ -13,6 +13,8 @@ const EDN_MARKING =
   'Cotation des EDN. Une seule réponse possible : tout ou rien. Plusieurs réponses : une erreur (bonne réponse oubliée, ou mauvaise cochée) laisse la moitié du point, deux erreurs un cinquième, trois erreurs rien. Nombre de réponses annoncé : chaque bonne réponse compte à parts égales. Réponse courte : une réponse incomplète peut valoir la moitié. Certaines propositions sont indispensables ou inacceptables : une seule faute sur elles met la question à zéro.';
 const SELF_MARKING =
   "Vous écrivez votre réponse, puis vous la corrigez vous-même : cochez dans la grille ce qui s'y trouve vraiment. La grille est celle du site, pas celle d'un jury.";
+const ONE_BY_ONE =
+  "Ici, les questions arrivent une par une, pour ne pas dévoiler les réponses. À l'examen, le sujet entier est sous vos yeux : lisez-le d'abord.";
 
 export const FORMATS: Record<ExamFormat, FormatInfo> = {
   'questions-isolees': {
@@ -27,23 +29,25 @@ export const FORMATS: Record<ExamFormat, FormatInfo> = {
   },
   exercice: {
     label: "Exercice d'application",
-    progressive: false,
+    progressive: true,
     rules: [
       "À l'internat en pharmacie, cinq exercices sont à faire en 2 heures, notés chacun sur 40 points.",
+      ONE_BY_ONE,
       'Donnez les nombres seuls, sans unité.',
     ],
   },
   'dossier-therapeutique': {
     label: 'Dossier thérapeutique et biologique',
-    progressive: false,
+    progressive: true,
     rules: [
       "À l'internat en pharmacie, cinq dossiers sont à faire en 3 heures, notés chacun sur 60 points.",
+      ONE_BY_ONE,
       SELF_MARKING,
     ],
   },
   dispensation: {
     label: 'Dispensation et suivi pharmaceutique',
-    progressive: false,
+    progressive: true,
     rules: [
       'Entraînement au certificat de synthèse et aux EPOS. Leur forme exacte dépend de votre faculté.',
       SELF_MARKING,
@@ -60,12 +64,12 @@ export const FORMATS: Record<ExamFormat, FormatInfo> = {
   },
   ordonnance: {
     label: "Rédaction d'une ordonnance",
-    progressive: false,
+    progressive: true,
     rules: ["La forme de l'épreuve dépend de votre faculté ou de votre école.", SELF_MARKING],
   },
   consultation: {
     label: 'Consultation avec prescription',
-    progressive: false,
+    progressive: true,
     rules: ["La forme de l'épreuve dépend de votre établissement.", SELF_MARKING],
   },
   station: {

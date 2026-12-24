@@ -1,0 +1,128 @@
+title: "Lecture critique : un essai contre la migraine"
+summary: "Un résumé d'essai fictif de 400 patients. Quatorze questions sur la méthode, les chiffres et la conclusion."
+format: lecture-critique
+tracks: [medecine, pharmacie]
+curriculum: ["med-r2c:323", pha-a-connaissances]
+minutes: 30
+lessons: [essais-cliniques, resultats-essai, lecture-critique]
+review: { status: drafted }
+updated: 2026-12-24
+intro: ["Le médicament X, l'essai et tous les chiffres sont fictifs."]
+documents:
+  - title: "Le médicament X réduit le handicap de la migraine : essai randomisé"
+    lines:
+      - "Introduction. La migraine est fréquente. Un traitement de fond de référence existe."
+      - "Méthodes. Essai randomisé, en double aveugle, dans 12 centres français. Adultes de 18 à 55 ans, 4 à 14 jours de migraine par mois. Femmes enceintes et patients cardiaques exclus. Tirage au sort par un serveur central. X une fois par jour, ou un placebo d'aspect identique, pendant 6 mois."
+      - "Critère principal : proportion de patients dont le nombre de jours de migraine baisse d'au moins la moitié (« répondeurs »), au 6e mois. Critères secondaires : 11, dont la qualité de vie. Calcul du nombre de sujets : 200 par groupe, puissance de 90 %, risque alpha de 5 %. Analyse en intention de traiter."
+      - "Résultats. 400 patients tirés au sort : 200 sous X, 200 sous placebo. Répondeurs : 90 sous X (45 %), 60 sous placebo (30 %) ; intervalle de confiance à 95 % de la différence : de 5,6 à 24,4 ; P = 0,002. Jours de migraine en moins par mois, en moyenne : 3,1 sous X, 2,2 sous placebo. Arrêts pour effet indésirable : 24 sous X (12 %), 8 sous placebo (4 %). Chez les femmes de moins de 30 ans, analyse décidée après l'essai : 60 % de répondeurs sous X, 28 % sous placebo."
+      - "Conclusion des auteurs. X est très efficace, surtout chez la femme jeune. Il doit devenir le traitement de première intention."
+steps:
+  - items:
+      - id: lc-pico
+        type: qru
+        stem: "Quel est le critère de jugement principal ?"
+        options:
+          - { text: "Le nombre moyen de jours de migraine en moins par mois" }
+          - { text: "La proportion de patients dont les jours de migraine baissent d'au moins la moitié, au 6e mois", correct: true }
+          - { text: "La qualité de vie au 6e mois" }
+          - { text: "La proportion d'arrêts pour effet indésirable" }
+        explanation: "Il est annoncé dans les méthodes, avec son moment de mesure. L'essai a été calculé pour répondre à cette seule question."
+        sources: ["essais-cliniques#ich-e9"]
+      - id: lc-serveur
+        type: qrm
+        stem: "Le tirage au sort passe par un serveur central. À quoi cela sert-il ?"
+        options:
+          - { text: "Celui qui inclut le patient ne peut pas connaître d'avance le prochain traitement", correct: true }
+          - { text: "Cela limite le biais de sélection", correct: true }
+          - { text: "Cela garantit que le patient ignore son traitement pendant l'essai" }
+          - { text: "Cela rend l'échantillon représentatif de tous les migraineux" }
+        explanation: "C'est l'assignation secrète : elle protège avant l'entrée dans l'essai. L'aveugle protège après. La représentativité dépend des critères d'entrée."
+        sources: ["essais-cliniques#randomisation-2024"]
+      - id: lc-aveugle
+        type: qroc
+        stem: "Quel procédé, ici, permet le double aveugle ? Un mot."
+        answer: "placebo"
+        accept: ["le placebo", "un placebo", "placebo identique"]
+        explanation: "Un placebo d'aspect identique : ni le patient ni l'équipe ne savent qui reçoit X."
+        sources: ["essais-cliniques#ich-e9"]
+  - text: "Passons aux chiffres du critère principal."
+    items:
+      - { id: lc-rra, type: calcul, stem: "De combien de points de pourcentage la proportion de répondeurs augmente-t-elle avec X ?", answer: "15", explanation: "45 − 30 = 15 points. C'est la différence absolue.", sources: ["resultats-essai#arr-2016"] }
+      - { id: lc-rr, type: calcul, stem: "Quel est le rapport des deux proportions, X sur placebo ? Une décimale.", answer: "1,5", explanation: "45 ÷ 30 = 1,5. Une publicité dirait « 50 % de répondeurs en plus » : c'est vrai, mais relatif.", sources: ["resultats-essai#or-2021", "resultats-essai#arr-2016"] }
+      - { id: lc-nst, type: calcul, stem: "Combien de patients faut-il traiter pendant 6 mois pour obtenir un répondeur de plus ? Arrondissez à l'entier au-dessus.", answer: "7", explanation: "1 ÷ 0,15 = 6,7, arrondi vers le haut : 7.", sources: ["resultats-essai#arr-2016", "resultats-essai#nnt-2017"] }
+      - { id: lc-nnh, type: calcul, stem: "Combien de patients faut-il traiter pendant 6 mois pour provoquer un arrêt pour effet indésirable de plus ? Arrondissez vers le haut.", answer: "13", explanation: "12 − 4 = 8 points. 1 ÷ 0,08 = 12,5, soit 13. Bénéfice et dommage se lisent ensemble : un répondeur de plus pour 7, un arrêt de plus pour 13.", sources: ["resultats-essai#nnt-2017"] }
+      - id: lc-ic
+        type: qrm
+        stem: "L'intervalle de confiance à 95 % de la différence va de 5,6 à 24,4 points, et P = 0,002. Que peut-on dire ?"
+        options:
+          - { text: "La différence est statistiquement significative au seuil de 5 %", correct: true }
+          - { text: "Un gain de 6 points comme un gain de 24 points restent compatibles avec les données", correct: true }
+          - { text: "Il y a 0,2 % de chances que le résultat soit dû au hasard" }
+          - { text: "Un P aussi petit prouve que l'effet est grand" }
+          - { text: "Pour une différence, la valeur « aucun effet » est 0", correct: true }
+        explanation: "P se calcule en supposant que X ne fait rien : il ne donne pas la probabilité que le hasard explique tout. Et un petit P peut accompagner un petit effet."
+        sources: ["resultats-essai#pvalue-2016", "resultats-essai#or-2021"]
+  - text: "Voyons maintenant ce que les auteurs en font."
+    items:
+      - id: lc-itt
+        type: qru
+        stem: "24 patients ont arrêté X à cause d'un effet indésirable. Dans l'analyse en intention de traiter, que fait-on d'eux ?"
+        options:
+          - { text: "On les retire de l'analyse" }
+          - { text: "On les compte dans le groupe placebo" }
+          - { text: "On les garde dans le groupe X", correct: true }
+          - { text: "On les remplace par de nouveaux patients" }
+        explanation: "Chacun est analysé dans le groupe du tirage au sort. Les retirer rendrait X plus beau qu'il n'est."
+        sources: ["resultats-essai#itt-2016"]
+      - id: lc-sousgroupe
+        type: qrm
+        stem: "« Surtout chez la femme jeune. » Pourquoi ce résultat est-il fragile ?"
+        options:
+          - { text: "L'analyse a été décidée après l'essai", correct: true }
+          - { text: "Aucun test d'interaction n'est donné (il dirait si l'effet diffère vraiment d'un groupe à l'autre)", correct: true }
+          - { text: "Plus on fait d'analyses, plus un faux positif est probable", correct: true }
+          - { text: "Le tirage au sort interdit toute analyse en sous-groupe" }
+          - { text: "Le groupe contient des femmes, alors que la migraine touche aussi les hommes" }
+        explanation: "Une analyse en sous-groupe est possible, mais elle est crédible si elle est prévue avant, sur une caractéristique présente au départ, avec un test d'interaction positif."
+        sources: ["resultats-essai#subgroup-2021", "resultats-essai#pvalue-2016"]
+      - id: lc-comparateur
+        type: qru
+        stem: "« Il doit devenir le traitement de première intention. » Quelle est la principale objection ?"
+        options:
+          - { text: "Le nombre de centres est trop faible" }
+          - { text: "X n'a pas été comparé au traitement de référence", correct: true }
+          - { text: "Le critère principal est une proportion, pas une moyenne" }
+          - { text: "Trop de patients ont arrêté X pour conclure" }
+        explanation: "L'essai montre que X fait mieux que le placebo. Il ne dit pas s'il fait mieux, ou aussi bien, que ce que l'on donne déjà. Une proportion est un critère valable, et les arrêts sont comptés dans l'analyse en intention de traiter."
+        sources: ["essais-cliniques#ich-e10"]
+      - id: lc-pertinence
+        type: qru
+        stem: "Sous X, les patients ont en moyenne 0,9 jour de migraine en moins par mois que sous placebo. Comment lire ce chiffre ?"
+        options:
+          - { text: "Il est sans intérêt, puisque le critère principal est significatif" }
+          - { text: "Il prouve que X est inefficace" }
+          - { text: "Il aide à juger si l'effet compte pour les patients, à côté du critère principal", correct: true }
+          - { text: "Il contredit la différence entre les proportions de répondeurs" }
+        explanation: "Significatif ne veut pas dire important pour les patients. « Très efficace » se discute : environ un jour de moins par mois, avec trois fois plus d'arrêts pour effet indésirable."
+        sources: ["resultats-essai#clinsig-2021"]
+      - id: lc-titre
+        type: qru
+        stem: "Le titre dit que X « réduit le handicap de la migraine ». Que faut-il en penser ?"
+        options:
+          - { text: "C'est démontré, puisque les répondeurs sont plus nombreux" }
+          - { text: "C'est démontré par la baisse du nombre de jours de migraine" }
+          - { text: "Le résumé ne donne aucun résultat sur le handicap", correct: true }
+          - { text: "C'est faux : le handicap a augmenté sous X" }
+        explanation: "L'essai compte des jours de migraine. Il annonce la qualité de vie parmi 11 critères secondaires, sans donner de résultat. Un titre peut promettre plus que ce qui a été mesuré."
+        sources: ["essais-cliniques#ich-e9", "resultats-essai#clinsig-2021"]
+      - id: lc-transpose
+        type: qrm
+        stem: "À quels patients ce résultat ne s'applique-t-il pas directement ?"
+        options:
+          - { text: "Une femme enceinte", correct: true }
+          - { text: "Un homme de 68 ans", correct: true }
+          - { text: "Une femme de 40 ans avec 8 jours de migraine par mois" }
+          - { text: "Un homme de 50 ans qui a fait un infarctus", correct: true }
+          - { text: "Une femme de 30 ans avec 2 jours de migraine par mois", correct: true }
+        explanation: "On compare le patient aux critères d'entrée : 18 à 55 ans, 4 à 14 jours par mois, ni grossesse ni maladie du cœur."
+        sources: ["essais-cliniques#plans-essais-2024"]

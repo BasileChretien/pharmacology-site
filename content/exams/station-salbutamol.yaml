@@ -1,0 +1,70 @@
+title: "Station au comptoir : encore un spray bleu"
+summary: "Huit minutes à la pharmacie avec un jeune homme asthmatique qui vide un flacon de salbutamol par mois."
+format: station
+tracks: [pharmacie]
+curriculum: [pha-a-etp, pha-a-suivi, "pha-internat:19"]
+minutes: 8
+lessons: [asthme, bronchodilatateurs-inhalateurs]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "Vous êtes pharmacien d'officine. M. N., 24 ans, présente une ordonnance valable : salbutamol 100 µg en spray, et béclométasone en spray deux fois par jour. Il dit : « Seulement le bleu, s'il vous plaît. »"
+  - "Le Dossier Pharmaceutique montre quatre flacons de salbutamol en quatre mois, et aucune béclométasone. Vous avez huit minutes."
+role:
+  who: "M. N., 24 ans, livreur à vélo. Pressé, souriant. Il parle de ses nuits et du tabac seulement si on lui demande."
+  says:
+    - { ask: "Au début", answer: "« L'autre ne me fait rien. Le bleu, lui, marche tout de suite. »" }
+    - { ask: "Si on lui demande ses symptômes", answer: "« Je siffle presque tous les jours. Je me réveille une ou deux fois par semaine. »" }
+    - { ask: "Si on lui demande combien de bouffées", answer: "« Six ou huit par jour. Plus quand il fait froid. »" }
+    - { ask: "Si on lui demande s'il fume", answer: "« Quelques cigarettes, le soir. »" }
+    - { ask: "Si on lui demande s'il est essoufflé maintenant", answer: "« Là, non, ça va. »" }
+    - { ask: "Si on lui demande de montrer son geste", answer: "Il appuie, puis inspire deux secondes trop tard." }
+steps:
+  - items:
+      - id: st-evaluer
+        type: redaction
+        points: 6
+        stem: "Évaluer"
+        criteria:
+          - { text: "Vérifie qu'il n'est pas en crise maintenant", points: 1 }
+          - { text: "Demande les symptômes de jour et les réveils la nuit", points: 2 }
+          - { text: "Demande combien de fois il prend le spray de secours", points: 1 }
+          - { text: "Demande pourquoi il ne prend pas la béclométasone", points: 1 }
+          - { text: "Demande s'il fume", points: 1 }
+        model: "« Respirez-vous bien, là ? Combien de fois sifflez-vous par semaine ? L'asthme vous réveille-t-il ? Combien de bouffées de bleu par jour ? L'autre spray, qu'est-ce qui vous gêne avec lui ? Fumez-vous ? »"
+        explanation: "Des signes presque chaque jour et des réveils : l'asthme n'est pas contrôlé."
+        sources: ["asthme#asthme-splf-2021", "asthme#asthme-severe-splf-2026"]
+      - id: st-expliquer
+        type: redaction
+        points: 5
+        stem: "Expliquer les deux sprays"
+        criteria:
+          - { text: "Le bleu ouvre la bronche, il ne soigne pas l'inflammation", points: 2 }
+          - { text: "Le corticoïde inhalé agit en jours ou en semaines : ne rien sentir est normal", points: 2 }
+          - { text: "Dit le danger, sans menacer : un flacon par mois sans traitement de fond expose à une crise mortelle", points: 1 }
+        model: "« Le bleu ouvre la bronche pour quelques heures. Il ne soigne pas ce qui la ferme. L'autre calme l'inflammation, mais en jours ou en semaines : ne rien sentir sur le moment est normal. Vider un bleu par mois sans l'autre, c'est ce qui expose aux crises les plus graves. »"
+        explanation: "Il compare deux médicaments qui n'ont pas le même travail. Le lui dire répond à son objection."
+        sources: ["asthme#asthme-splf-2021", "asthme#rcp-beclometasone"]
+      - id: st-geste
+        type: redaction
+        points: 5
+        stem: "Corriger le geste"
+        criteria:
+          - { text: "Fait montrer le geste ; explique : agiter, inspirer lentement et profondément, appuyer au début de l'inspiration", points: 2 }
+          - { text: "Propose une chambre d'inhalation, car il accorde mal la main et le souffle", points: 2 }
+          - { text: "Rincer la bouche et recracher après la béclométasone", points: 1 }
+        model: "« Montrez-moi comment vous faites. Vous appuyez avant d'inspirer : le produit reste dans la bouche. Agitez, puis inspirez lentement en appuyant au début. Avec cette chambre, vous n'avez plus à viser le bon moment. Après la béclométasone, rincez et recrachez, pour éviter le muguet. »"
+        explanation: "Un médicament mal inhalé n'a pas échoué : il n'est pas arrivé dans les bronches."
+        sources: ["asthme#inhalateurs-cespharm-2016", "bronchodilatateurs-inhalateurs#inhalateurs-cespharm-2016", "asthme#rcp-beclometasone"]
+      - id: st-conclure
+        type: redaction
+        points: 4
+        stem: "Conclure"
+        criteria:
+          - { text: "Délivre les deux sprays : ne refuse pas le secours", points: 1 }
+          - { text: "L'oriente vers son médecin sans tarder et le prévient avec son accord", points: 1 }
+          - { text: "Dit quand appeler le 15, un seul signe suffit : le spray ne soulage pas vite, ou il parle par mots isolés", points: 1 }
+          - { text: "Fait redire et propose un point dans les semaines qui suivent", points: 1 }
+        model: "« Je vous donne les deux. Le matin et le soir, celui-ci, même quand tout va bien. Voyez votre médecin cette semaine ; puis-je l'appeler ? Si le bleu ne soulage pas, ou si vous ne pouvez plus finir vos phrases : le 15, et du bleu dans la chambre en attendant. Demandez à votre médecin un plan écrit. Pour vérifier : lequel prenez-vous ce soir ? Revenez me montrer votre geste dans deux semaines. »"
+        explanation: "Refuser le salbutamol le laisserait sans rien en pleine crise."
+        sources: ["asthme#asthme-splf-2021", "asthme#inhalateurs-cespharm-2016"]

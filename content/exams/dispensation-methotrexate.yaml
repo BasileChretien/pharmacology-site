@@ -1,0 +1,93 @@
+title: "Dispensation : une ordonnance de cotrimoxazole"
+summary: "Une femme traitée pour une polyarthrite apporte une ordonnance d'antibiotique. Faut-il la délivrer ?"
+format: dispensation
+tracks: [pharmacie]
+curriculum: [pha-a-disp1, pha-a-disp2, pha-a-connaissances]
+minutes: 20
+lessons: [dispensation, quinolones-sulfamides, effets-indesirables-bouche, prescription-ordonnance]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "Mme V., personnage fictif, 66 ans, entre dans votre pharmacie un vendredi à 18 h. Elle a une infection urinaire, sans fièvre ni douleur du dos. Le médecin de garde l'a vue il y a une heure."
+  - "Le Dossier Pharmaceutique montre du méthotrexate, délivré chaque mois pour une polyarthrite."
+documents:
+  - title: "Ordonnance du jour (extrait)"
+    lines: ["Sulfaméthoxazole-triméthoprime 800 mg/160 mg, comprimé, voie orale", "1 comprimé matin et soir pendant 3 jours", "Date, identité de la patiente, identité du prescripteur, téléphone et signature : présents"]
+  - title: "Dossier Pharmaceutique, trois derniers mois"
+    lines: ["Méthotrexate 2,5 mg, comprimé : 6 comprimés en une prise par semaine, le lundi", "Acide folique 5 mg", "Paracétamol 1 g"]
+steps:
+  - items:
+      - id: dm-forme
+        type: qrm
+        points: 2
+        stem: "Que vérifiez-vous en premier sur cette ordonnance ?"
+        options:
+          - { text: "L'identité de la patiente et la validité de l'ordonnance", correct: true }
+          - { text: "La qualification du prescripteur pour ce médicament", correct: true }
+          - { text: "La présence d'un diagnostic écrit en toutes lettres" }
+          - { text: "Que l'ordonnance est sur papier sécurisé" }
+        explanation: "Le diagnostic ne figure pas parmi les mentions que l'ordonnance doit porter. Le pharmacien vérifie aussi que le prescripteur a le droit de prescrire ce médicament. Le papier sécurisé concerne les stupéfiants et leurs assimilés."
+        sources: ["dispensation#onp-bpd", "prescription-ordonnance#cnom-art34", "dispensation#md-stup-prescription"]
+      - { id: dm-dose, type: calcul, points: 2, stem: "Quelle dose de méthotrexate prend-elle par semaine, en mg ?", answer: "15", explanation: "6 × 2,5 = 15 mg, une seule fois par semaine.", sources: ["effets-indesirables-bouche#rcp-methotrexate"] }
+      - id: dm-probleme
+        type: qru
+        points: 4
+        stem: "Quel est le problème principal ?"
+        options:
+          - { text: "L'acide folique et l'antibiotique sont contre-indiqués ensemble" }
+          - { text: "Le cotrimoxazole est contre-indiqué avec le méthotrexate", correct: true }
+          - { text: "Le cotrimoxazole est contre-indiqué après 65 ans" }
+          - { text: "La dose de cotrimoxazole est deux fois trop forte" }
+        explanation: "L'association est contre-indiquée : le méthotrexate devient plus toxique pour le sang."
+        sources: ["quinolones-sulfamides#rcp-cotrimoxazole"]
+  - text: "Vous retenez l'interaction entre le cotrimoxazole et le méthotrexate."
+    items:
+      - id: dm-conduite
+        type: qrm
+        points: 4
+        stem: "Que faites-vous ?"
+        options:
+          - { text: "Ne pas délivrer le cotrimoxazole", correct: true, mark: indispensable }
+          - { text: "Appeler le prescripteur tout de suite", correct: true, mark: indispensable }
+          - { text: "Délivrer, en conseillant de sauter le méthotrexate de lundi", mark: inacceptable }
+          - { text: "Choisir vous-même un autre antibiotique, et prévenir le médecin lundi" }
+          - { text: "Écrire le refus sur l'ordonnance", correct: true }
+        explanation: "On refuse quand la santé du patient l'exige, on informe aussitôt le prescripteur et on l'écrit. Changer de médicament demande son accord, sauf urgence dans l'intérêt du patient."
+        sources: ["dispensation#onp-bpd", "dispensation#onp-listes"]
+      - id: dm-appel
+        type: redaction
+        points: 5
+        stem: "Écrivez ce que vous dites au médecin, en quatre phrases au plus."
+        criteria:
+          - { text: "Se présenter et nommer la patiente", points: 1 }
+          - { text: "Dire qu'elle prend du méthotrexate, avec la dose par semaine", points: 1 }
+          - { text: "Dire que l'association est contre-indiquée, et pourquoi", points: 2 }
+          - { text: "Demander un autre antibiotique", points: 1 }
+        model: "« Bonjour docteur, je suis la pharmacienne de Mme V., que vous venez de voir pour une infection urinaire. Elle prend 15 mg de méthotrexate par semaine. Le cotrimoxazole est contre-indiqué avec ce médicament : il peut rendre le méthotrexate toxique pour le sang. Pouvez-vous prescrire un autre antibiotique ? »"
+        explanation: "Un problème, une raison, une demande : le médecin peut décider en une minute."
+        sources: ["quinolones-sulfamides#rcp-cotrimoxazole", "dispensation#onp-bpd"]
+      - { id: dm-ip, type: qroc, points: 1, stem: "Vous mettez par écrit l'analyse et l'appel. Comment s'appelle cet écrit ?", answer: "intervention pharmaceutique", accept: ["une intervention pharmaceutique", "l'intervention pharmaceutique"], partial: ["intervention"], explanation: "Elle garde la trace du problème et de sa solution. Elle peut être transmise au prescripteur.", sources: ["dispensation#onp-bpd"] }
+  - text: "Le médecin prescrit un autre antibiotique. En partant, Mme V. dit : « Au fait, j'ai deux petites plaies dans la bouche depuis hier. »"
+    items:
+      - id: dm-plaies
+        type: qru
+        points: 4
+        stem: "Que lui dites-vous ?"
+        options:
+          - { text: "« C'est banal : un bain de bouche suffit »" }
+          - { text: "« Parlez-en à votre rhumatologue au prochain rendez-vous »" }
+          - { text: "« Ne prenez pas le méthotrexate suivant, et on appelle un médecin aujourd'hui »", correct: true }
+          - { text: "« Doublez l'acide folique pendant une semaine »" }
+        explanation: "Une plaie de la bouche sous méthotrexate peut annoncer une atteinte de la moelle osseuse. Il faut une prise de sang sans attendre. Un bain de bouche cacherait l'alarme, et l'acide folique ne remplace pas l'arrêt. Demandez aussi si elle a de la fièvre (c'est alors une urgence), des bleus, et si elle a pris le méthotrexate tous les jours par erreur."
+        sources: ["effets-indesirables-bouche#rcp-methotrexate"]
+      - id: dm-jour
+        type: redaction
+        points: 4
+        stem: "Quel est le piège le plus grave dans la façon de prendre le méthotrexate ? Comment l'évitez-vous à chaque délivrance ?"
+        criteria:
+          - { text: "Le prendre chaque jour au lieu d'une fois par semaine", points: 2 }
+          - { text: "Écrire le jour de la semaine en toutes lettres", points: 1 }
+          - { text: "Faire redire le jour par la patiente", points: 1 }
+        model: "Le prendre tous les jours : cette erreur peut arrêter la moelle osseuse et tuer. À chaque délivrance, j'écris le jour de prise en toutes lettres (« lundi »), et je demande à la patiente de me le redire."
+        explanation: "Une question simple suffit : « Quel jour le prenez-vous ? »"
+        sources: ["effets-indesirables-bouche#rcp-methotrexate"]

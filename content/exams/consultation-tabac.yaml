@@ -1,0 +1,76 @@
+title: "Consultation infirmière : arrêter de fumer"
+summary: "Un fumeur veut arrêter. Mesurer sa dépendance, prescrire des substituts, prévoir la suite."
+format: consultation
+tracks: [infirmier]
+curriculum: [ide-prescription, ide-b1]
+minutes: 15
+lessons: [sevrage-tabagique, prescription-ordonnance]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "M. S., personnage fictif, 48 ans, fume 20 cigarettes par jour. Il allume la première quatre minutes après le réveil. Il n'a pas de maladie du cœur et ne prend aucun médicament. Il porte une prothèse dentaire complète. Il veut arrêter lundi."
+  - "Repère du test court de Fagerström. Première cigarette : moins de 5 minutes après le réveil, 3 points ; de 6 à 30 minutes, 2 points ; de 31 à 60 minutes, 1 point. De 11 à 20 cigarettes par jour, 1 point ; de 21 à 30, 2 points ; au-delà, 3 points. Le total va de 0 à 6 ; à partir de 4, la dépendance est forte."
+steps:
+  - items:
+      - { id: ct-score, type: calcul, points: 2, stem: "Quel est son score au test court de Fagerström ?", answer: "4", explanation: "3 points pour le réveil et 1 point pour 20 cigarettes : 4 sur 6. La dépendance est forte.", sources: ["sevrage-tabagique#has-tabac-2014"] }
+      - id: ct-choix
+        type: qru
+        points: 3
+        stem: "Quel traitement proposez-vous ?"
+        options:
+          - { text: "Un patch de 7 mg seul" }
+          - { text: "Un patch de 21 mg et des pastilles", correct: true }
+          - { text: "Un patch de 21 mg et des gommes" }
+          - { text: "Des pastilles seules" }
+        explanation: "Pour 20 cigarettes, on commence à 21 mg par 24 heures. Un patch et une forme rapide marchent mieux qu'une seule forme. La gomme est difficile à mâcher avec sa prothèse."
+        sources: ["sevrage-tabagique#has-tabac-2014", "sevrage-tabagique#rcp-nicotine-patch", "sevrage-tabagique#rcp-nicotine-gomme"]
+      - id: ct-droit
+        type: qru
+        points: 2
+        stem: "Pouvez-vous rédiger vous-même cette ordonnance ?"
+        options:
+          - { text: "Non, un médecin doit la signer" }
+          - { text: "Oui : les substituts nicotiniques sont sur la liste des infirmiers", correct: true }
+          - { text: "Oui, mais seulement si vous êtes en pratique avancée" }
+          - { text: "Oui, mais seulement pour la forme rapide" }
+        explanation: "La liste des infirmiers comprend les substituts nicotiniques, patch et formes rapides. La varénicline et le bupropion, deux autres médicaments de l'arrêt du tabac, n'en font pas partie."
+        sources: ["sevrage-tabagique#ide-arrete-2026"]
+  - text: "Vous choisissez le patch de 21 mg par 24 heures et des pastilles."
+    items:
+      - id: ct-ordonnance
+        type: redaction
+        points: 6
+        stem: "Rédigez la ligne du patch, avec ses conseils de pose."
+        criteria:
+          - { text: "Nicotine en DCI (nom de la substance), 21 mg par 24 heures, dispositif transdermique (patch)", points: 2 }
+          - { text: "Un patch par jour, sur la peau", points: 1 }
+          - { text: "Une durée écrite, avec une visite prévue avant la fin", points: 1 }
+          - { text: "Retirer l'ancien, coller le nouveau ailleurs, sur une peau sèche", points: 2 }
+        model: "Nicotine 21 mg/24 heures, dispositif transdermique : 1 patch par jour, le matin. Retirer l'ancien, coller le nouveau à un autre endroit, sur une peau sèche. Pendant 4 semaines ; visite chaque semaine au début.\nLa suite (21, puis 14, puis 7 mg) se décide aux visites. Le traitement dure au moins trois mois."
+        explanation: "La date, l'identité du patient et la vôtre, et la signature restent obligatoires."
+        sources: ["sevrage-tabagique#rcp-nicotine-patch", "prescription-ordonnance#cnom-art34"]
+  - text: "Il revient une semaine plus tard. Il est irritable, dort mal, et fume encore cinq cigarettes par jour. « Fumer avec un patch, c'est dangereux, non ? Je l'enlève ? »"
+    items:
+      - id: ct-reponse
+        type: qrm
+        points: 4
+        stem: "Que lui répondez-vous ?"
+        options:
+          - { text: "Gardez le patch", correct: true, mark: indispensable }
+          - { text: "Ces signes montrent un manque de nicotine", correct: true }
+          - { text: "On ajoute de la nicotine : plus de pastilles, ou un petit patch de plus", correct: true }
+          - { text: "Le patch ne marche pas chez vous, on arrête tout" }
+          - { text: "Attendez la fin du mois avant de changer quoi que ce soit" }
+        explanation: "Fumer sous patch signifie le plus souvent que la dose est trop faible. Ce n'est pas un danger immédiat, c'est un réglage. Attendre ou tout arrêter le ferait reprendre."
+        sources: ["sevrage-tabagique#has-tabac-2014"]
+      - id: ct-trop
+        type: qru
+        points: 3
+        stem: "Quel tableau ferait penser, au contraire, à trop de nicotine ?"
+        options:
+          - { text: "Faim et envie de sucre" }
+          - { text: "Nausées et cœur qui bat vite", correct: true }
+          - { text: "Colère et mauvais sommeil" }
+          - { text: "Envie de fumer et agitation" }
+        explanation: "On retire alors le patch, ou l'un des deux s'il en porte deux, on prend le pouls et la tension, et on appelle le médecin. La faim et la colère sont des signes de manque."
+        sources: ["sevrage-tabagique#rcp-nicotine-patch", "sevrage-tabagique#has-tabac-2014"]

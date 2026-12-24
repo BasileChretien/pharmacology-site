@@ -1,0 +1,80 @@
+title: "Dispensation : une ordonnance de morphine"
+summary: "Lire la forme, compter les gélules, repérer ce qui manque, et parler au patient."
+format: dispensation
+tracks: [pharmacie]
+curriculum: [pha-a-disp1, pha-a-disp2, pha-a-connaissances, "pha-internat:8"]
+minutes: 20
+lessons: [stupefiants-assimiles, dispensation, opioides]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "M. T., personnage fictif, 61 ans, est traité pour un cancer. Il vient avec cette ordonnance. Nous sommes le 9 mars. Sa précédente ordonnance est terminée."
+  - "On admet que ce médicament n'est pas soumis au fractionnement."
+documents:
+  - title: "Ordonnance numérique avec QR code, datée du 2 mars"
+    lines: ["Morphine à libération prolongée, gélule de SOIXANTE milligrammes, voie orale", "UNE gélule matin et soir, soit DEUX prises par jour, pendant VINGT-HUIT jours", "Rien d'autre n'est prescrit."]
+steps:
+  - items:
+      - id: do-forme
+        type: qrm
+        points: 4
+        stem: "Que peut-on dire de la forme de cette ordonnance ?"
+        options:
+          - { text: "Le support convient", correct: true }
+          - { text: "La durée prescrite est permise", correct: true }
+          - { text: "Le nombre d'unités, de prises et le dosage sont écrits comme il faut", correct: true }
+          - { text: "Il manque le nom du pharmacien, obligatoire pour toute morphine" }
+          - { text: "Une ordonnance papier sécurisée était obligatoire" }
+        explanation: "L'ordonnance numérique est le support normal. Le papier sécurisé la remplace quand elle est impossible, et le prescripteur écrit pourquoi. La durée maximale est de 28 jours. Le nom du pharmacien concerne la buprénorphine à haut dosage, la méthadone et le méthylphénidate."
+        sources: ["stupefiants-assimiles#md-stup-prescription"]
+      - { id: do-jours, type: calcul, points: 4, stem: "Il se présente sept jours après la date de l'ordonnance. Pour combien de jours pouvez-vous délivrer ?", answer: "21", explanation: "Le délai pour tout recevoir est de trois jours. Au-delà, on délivre seulement la durée qui reste : 28 − 7 = 21 jours.", sources: ["stupefiants-assimiles#md-stup-delivrance"] }
+      - { id: do-gelules, type: calcul, points: 3, stem: "Combien de gélules cela fait-il ?", answer: "42", explanation: "2 gélules par jour × 21 jours = 42 gélules.", sources: ["stupefiants-assimiles#md-stup-delivrance"] }
+      - id: do-manque
+        type: redaction
+        points: 5
+        stem: "Deux médicaments contre la douleur ou ses suites manquent sur cette ordonnance. Lesquels, pourquoi, et que faites-vous ?"
+        criteria:
+          - { text: "Un laxatif", points: 1 }
+          - { text: "La constipation est constante et ne s'atténue pas avec le temps", points: 1 }
+          - { text: "Une morphine à libération immédiate pour les accès douloureux", points: 2 }
+          - { text: "Appeler le prescripteur pour les demander", points: 1 }
+        model: "Un laxatif : la constipation des opioïdes ne passe pas avec le temps, il se donne dès le premier jour. Et une morphine à libération immédiate : c'est l'interdose, pour les accès douloureux entre deux prises. J'appelle le prescripteur."
+        explanation: "Demander aussi s'il faut un kit de naloxone est une bonne question. Sans interdose, un patient qui a mal prend parfois une gélule LP de plus : elle agit trop tard, puis trop longtemps."
+        sources: ["opioides#rcp-skenan", "opioides#has-opioides-2022", "opioides#rcp-oramorph"]
+      - { id: do-interdose, type: calcul, points: 3, stem: "À 10 % de la dose de fond par jour, combien de mg fait l'interdose ? Donnez le résultat du calcul, avant tout arrondi.", answer: "12", explanation: "Dose de fond : 60 × 2 = 120 mg par jour. 10 % de 120 = 12 mg, en pratique 10 mg.", sources: ["opioides#rcp-skenan"] }
+  - text: "Le médecin envoie une ordonnance pour le laxatif et la morphine à libération immédiate, sans changer la première. Vous remettez les médicaments à M. T."
+    items:
+      - id: do-conseils
+        type: qrm
+        points: 4
+        stem: "Quels conseils lui donnez-vous ?"
+        options:
+          - { text: "Avaler la gélule LP sans la croquer ni l'écraser", correct: true }
+          - { text: "Laisser une heure entre deux interdoses, et appeler si quatre de suite ne suffisent pas", correct: true }
+          - { text: "Arrêter le laxatif dès que les selles sont normales" }
+          - { text: "Doubler la gélule du soir si la journée a été dure", mark: inacceptable }
+          - { text: "Appeler s'il prend plus de trois ou quatre interdoses chaque jour", correct: true }
+        explanation: "Il ne conduit pas en début de traitement ni après une hausse de dose. Le laxatif continue autant que la morphine. Écrasée, la gélule libère toute la dose d'un coup. Trop d'interdoses chaque jour veut dire que la dose de fond est trop faible : le médecin l'augmente."
+        sources: ["opioides#rcp-skenan", "opioides#has-opioides-2022"]
+      - id: do-surdose
+        type: qrm
+        points: 3
+        stem: "Quels signes de surdose apprenez-vous à sa femme ?"
+        options:
+          - { text: "Il s'endort en parlant", correct: true }
+          - { text: "Il respire moins de dix fois par minute", correct: true }
+          - { text: "Il est constipé depuis trois jours" }
+          - { text: "Ses pupilles sont très grandes" }
+        explanation: "Sous opioïde, les pupilles sont petites. La constipation est un effet attendu, pas une surdose. Ces signes imposent le 15, sans attendre la prise suivante."
+        sources: ["opioides#rcp-skenan", "opioides#rcp-oramorph"]
+      - id: do-registre
+        type: qru
+        points: 2
+        stem: "Combien de temps gardez-vous la copie de l'ordonnance ?"
+        options:
+          - { text: "Un an" }
+          - { text: "Trois ans", correct: true }
+          - { text: "Dix ans" }
+          - { text: "Trente ans" }
+        explanation: "La copie se garde trois ans. L'ordonnancier et le registre comptable des stupéfiants se gardent dix ans."
+        sources: ["dispensation#md-stup-delivrance", "dispensation#md-stup-registre", "dispensation#md-stup-comptable"]

@@ -1,0 +1,36 @@
+title: "Internat : exercice de pharmacocinétique"
+summary: "Un médicament fictif donné dans la veine puis par la bouche. Du volume de distribution à la dose d'entretien."
+format: exercice
+tracks: [pharmacie]
+curriculum: [pha-a-exos1, pha-a-exos2]
+minutes: 24
+lessons: [clairance-demi-vie, absorption-biodisponibilite]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "Un volontaire fictif reçoit 500 mg d'un médicament fictif, en une injection rapide dans la veine. On suppose un seul compartiment et une élimination d'ordre 1. Le logarithme des concentrations donne une droite."
+  - "Une semaine plus tard, il avale 500 mg du même médicament. L'aire sous la courbe (ASC) mesurée après la prise orale est de 69 mg·h/L."
+documents:
+  - title: "Concentrations dans le plasma après l'injection"
+    lines: ["À l'origine (droite prolongée jusqu'à 0 h) : 20 mg/L", "À 4 h : 10 mg/L", "À 8 h : 5 mg/L", "À 12 h : 2,5 mg/L"]
+steps:
+  - items:
+      - { id: ip-vd, type: calcul, points: 5, stem: "Quel est le volume de distribution, en litres ?", answer: "25", explanation: "Volume = dose ÷ concentration à l'origine = 500 ÷ 20 = 25 L.", sources: ["clairance-demi-vie#sp-vd"] }
+      - { id: ip-demi, type: calcul, points: 4, stem: "Quelle est la demi-vie, en heures ?", answer: "4", explanation: "La concentration passe de 20 à 10 mg/L en 4 heures, puis de 10 à 5 en 4 heures : elle est divisée par deux toutes les 4 heures.", sources: ["clairance-demi-vie#cnpm-parametres"] }
+      - { id: ip-cl, type: calcul, points: 6, stem: "Quelle est la clairance totale, en L/h, arrondie à une décimale ?", answer: "4,3", explanation: "Demi-vie = 0,693 × volume ÷ clairance. Donc clairance = 0,693 × 25 ÷ 4 = 4,33, soit 4,3 L/h.", sources: ["clairance-demi-vie#cnpm-parametres", "clairance-demi-vie#sp-half-life"] }
+      - { id: ip-asc, type: calcul, points: 5, stem: "Quelle est l'ASC après l'injection, en mg·h/L, arrondie à l'unité ? Prenez une clairance de 4,33 L/h (la valeur moins arrondie).", answer: "115", explanation: "Clairance = dose ÷ ASC dans la veine. Donc ASC = 500 ÷ 4,33 = 115 mg·h/L.", sources: ["clairance-demi-vie#cnpm-parametres"] }
+      - { id: ip-f, type: calcul, points: 5, stem: "L'ASC est de 115 mg·h/L après l'injection et de 69 après la prise orale. Quelle est la biodisponibilité orale absolue ? Donnez une décimale, entre 0 et 1.", answer: "0,6", explanation: "Les deux doses sont égales : F = ASC orale ÷ ASC dans la veine = 69 ÷ 115 = 0,6.", sources: ["absorption-biodisponibilite#cnpm-parametres"] }
+      - { id: ip-entretien, type: calcul, points: 6, stem: "On vise une concentration moyenne de 3 mg/L à l'équilibre, par la bouche, toutes les 8 heures. Quelle dose par prise, en mg, arrondie à l'unité ? Prenez une clairance de 4,33 L/h et F = 0,6.", answer: "173", explanation: "Dose = clairance × concentration × intervalle ÷ F = 4,33 × 3 × 8 ÷ 0,6 = 173 mg.", sources: ["clairance-demi-vie#sp-clearance", "clairance-demi-vie#sp-steady-state"] }
+      - { id: ip-equilibre, type: calcul, points: 4, stem: "Au bout de combien d'heures retient-on que l'équilibre est atteint, avec cinq demi-vies ?", answer: "20", explanation: "5 × 4 = 20 heures. Augmenter la dose ne raccourcirait pas ce délai.", sources: ["clairance-demi-vie#cnpm-parametres", "clairance-demi-vie#sp-steady-state"] }
+      - id: ip-rein
+        type: qrm
+        points: 5
+        stem: "Sa clairance totale est divisée par deux. Le volume de distribution et la dose ne changent pas. Quelles propositions sont exactes ?"
+        options:
+          - { text: "La demi-vie passe à 8 heures", correct: true }
+          - { text: "La concentration moyenne à l'équilibre double", correct: true }
+          - { text: "Le nouvel équilibre demande environ 40 heures", correct: true }
+          - { text: "La dose de charge est à réduire" }
+          - { text: "La biodisponibilité orale double" }
+        explanation: "Demi-vie = 0,693 × volume ÷ clairance : clairance deux fois plus petite, demi-vie deux fois plus longue, et cinq demi-vies font 40 heures. Concentration moyenne = dose × F ÷ (clairance × intervalle) : elle double. La dose de charge ne dépend que du volume et de la concentration visée. La biodisponibilité dépend de l'absorption et du premier passage. Rien, dans l'énoncé, ne dit qu'ils changent."
+        sources: ["clairance-demi-vie#cnpm-parametres", "clairance-demi-vie#cnpm-posologie", "clairance-demi-vie#sp-vd"]

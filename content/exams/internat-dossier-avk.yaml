@@ -1,0 +1,90 @@
+title: "Internat : dossier thérapeutique, un INR qui s'envole"
+summary: "Une femme sous warfarine, des bleus, un INR à 7,4. Six questions à rédiger."
+format: dossier-therapeutique
+tracks: [pharmacie]
+curriculum: [pha-a-dossiers, pha-a-connaissances, "pha-internat:16"]
+minutes: 36
+lessons: [antivitamines-k, anticoagulants-oraux-directs]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "Mme B., personnage fictif, 73 ans, 64 kg, prend de la warfarine depuis trois ans pour une fibrillation auriculaire sans maladie des valves. Son INR cible est de 2,5 (entre 2 et 3) ; il était à 2,6 il y a trois semaines."
+  - "Elle consulte pour des bleus apparus sans coup. Ses gencives saignent un peu au brossage. Elle n'a ni mal de tête, ni sang dans les selles ou les urines. Son ventre est souple, ses muscles ne sont ni tendus ni douloureux. Tension : 134/78, pouls : 76."
+  - "Il y a huit jours, on lui a donné un gel buccal de miconazole pour un muguet."
+documents:
+  - title: "Bilan du jour"
+    lines: ["INR : 7,4", "Hémoglobine : 128 g/L (valeurs du laboratoire : 120 à 160)", "Plaquettes : 230 × 10⁹/L (150 à 400)", "Créatinine : 78 µmol/L (45 à 84)", "ALAT : 24 UI/L (moins de 35)"]
+steps:
+  - items:
+      - id: ia-analyse
+        type: redaction
+        points: 10
+        stem: "Commentez le bilan et l'examen. Le saignement est-il grave ?"
+        criteria:
+          - { text: "INR très au-dessus de la cible : surdosage", points: 3 }
+          - { text: "Hémoglobine et plaquettes normales", points: 2 }
+          - { text: "Saignements mineurs, de la peau et des gencives", points: 2 }
+          - { text: "Pas de signe de gravité : ni tête, ni ventre, ni muscle profond, tension normale", points: 3 }
+        model: "L'INR à 7,4 signe un surdosage en antivitamine K, pour une cible de 2 à 3. L'hémoglobine et les plaquettes sont normales : pas de saignement abondant, pas de manque de plaquettes.\nLes bleus et les gencives sont des saignements mineurs. Rien n'évoque une hémorragie grave : pas de mal de tête, pas de saignement digestif, pas de douleur musculaire profonde, tension normale."
+        explanation: "La gravité se juge sur le lieu et l'effet du saignement, pas sur le chiffre de l'INR."
+        sources: ["antivitamines-k#rcp-coumadine", "antivitamines-k#has-avk-2008"]
+      - id: ia-cause
+        type: redaction
+        points: 10
+        stem: "Quelle est la cause la plus probable ? Expliquez, et dites ce que prévoit le résumé des caractéristiques du produit."
+        criteria:
+          - { text: "Le miconazole, même en gel buccal", points: 4 }
+          - { text: "Il fait monter l'effet de la warfarine", points: 2 }
+          - { text: "L'association est contre-indiquée", points: 4 }
+        model: "Le miconazole. Le gel est posé dans la bouche, mais il augmente quand même l'effet de la warfarine et peut provoquer des hémorragies imprévisibles. L'association est contre-indiquée, y compris sous cette forme."
+        explanation: "« C'est seulement un gel » est le piège : la forme locale ne protège pas de cette interaction."
+        sources: ["antivitamines-k#rcp-coumadine"]
+      - id: ia-conduite
+        type: redaction
+        points: 12
+        stem: "Quelle conduite proposez-vous aujourd'hui ? Donnez les traitements et la surveillance."
+        criteria:
+          - { text: "Arrêter le miconazole", points: 3 }
+          - { text: "Sauter une prise de warfarine (ou l'arrêter, selon la HAS de 2008)", points: 2 }
+          - { text: "Vitamine K par la bouche, à petite dose (1 à 2 mg)", points: 3 }
+          - { text: "Pas de concentré de complexe prothrombinique", points: 1 }
+          - { text: "Contrôler l'INR le lendemain, au plus tard à 48 heures", points: 2 }
+          - { text: "Dire quels signes imposent d'appeler le 15", points: 1 }
+        model: "Arrêter le miconazole. Sauter une prise de warfarine et donner 2 mg de vitamine K par la bouche : c'est la conduite des recommandations de 2024 pour un INR entre 6 et 10. La HAS, en 2008, arrêtait la warfarine et donnait 1 à 2 mg. Contrôler l'INR dès le lendemain, puis adapter la dose de warfarine.\nLe concentré de complexe prothrombinique est réservé aux hémorragies graves. Lui dire d'appeler le 15 devant un mal de tête inhabituel, un malaise, des selles noires, un saignement qui ne s'arrête pas."
+        explanation: "Trop de vitamine K rendrait la patiente résistante à la warfarine pendant des jours : on corrige sans tout annuler."
+        sources: ["antivitamines-k#sfmu-2024", "antivitamines-k#has-avk-2008"]
+      - id: ia-chute
+        type: redaction
+        points: 8
+        stem: "Le soir même, sa fille appelle : Mme B. est tombée et s'est cogné la tête. Elle va bien. Que répondez-vous, et pourquoi ?"
+        criteria:
+          - { text: "Hôpital sans attendre, même si elle va bien", points: 4 }
+          - { text: "Scanner cérébral : tout de suite au moindre signe neurologique, sinon dans les 4 à 6 heures", points: 2 }
+          - { text: "Surveillance d'au moins 24 heures", points: 2 }
+        model: "Elle va à l'hôpital maintenant, même sans signe. Sous antivitamine K, un choc sur la tête demande un scanner cérébral (tout de suite au moindre signe neurologique, sinon dans les 4 à 6 heures) et une surveillance d'au moins 24 heures : un saignement dans le crâne peut se révéler plus tard."
+        explanation: "Aller bien après le choc n'écarte pas un saignement. Son INR très haut rend l'appel plus urgent : on le signale à l'hôpital."
+        sources: ["antivitamines-k#has-avk-2008"]
+      - id: ia-mecanisme
+        type: redaction
+        points: 10
+        stem: "Expliquez le mécanisme de la warfarine, et pourquoi l'INR met des jours à changer après une modification de dose."
+        criteria:
+          - { text: "Elle bloque la VKORC1, l'enzyme qui recycle la vitamine K", points: 3 }
+          - { text: "Le foie fabrique moins de facteurs II, VII, IX et X actifs", points: 3 }
+          - { text: "Les protéines C et S baissent aussi", points: 1 }
+          - { text: "Les facteurs déjà présents circulent encore, chacun avec sa demi-vie", points: 3 }
+        model: "La warfarine bloque la VKORC1, l'enzyme qui remet la vitamine K sous sa forme active. Le foie produit moins de facteurs II, VII, IX et X actifs, et moins de protéines C et S.\nElle ne touche pas les facteurs déjà présents. Il faut attendre qu'ils disparaissent : 6 heures de demi-vie pour le facteur VII, 2 à 3 jours pour les facteurs II et X. L'INR change donc avec retard."
+        explanation: "Ce retard explique aussi l'héparine donnée en même temps, au début du traitement d'une thrombose."
+        sources: ["antivitamines-k#rcp-coumadine", "antivitamines-k#revue-aarts-2026"]
+      - id: ia-relais
+        type: redaction
+        points: 10
+        stem: "Le scanner est normal, les saignements ont cessé. Son médecin veut remplacer la warfarine par l'apixaban. Quand le commencer, à quelle dose, et que faut-il suivre ensuite ?"
+        criteria:
+          - { text: "Arrêter la warfarine et commencer quand l'INR est inférieur à 2", points: 4 }
+          - { text: "5 mg deux fois par jour, car elle n'a aucun critère de réduction", points: 3 }
+          - { text: "Suivre le rein, les saignements et les médicaments associés", points: 2 }
+          - { text: "L'INR ne mesure pas l'effet de l'apixaban", points: 1 }
+        model: "On arrête la warfarine et on commence l'apixaban quand l'INR est inférieur à 2. La dose est de 5 mg deux fois par jour : il faudrait au moins deux critères parmi 80 ans ou plus, 60 kg ou moins et créatinine de 133 µmol/L ou plus pour la réduire. Elle n'en a aucun. Sa clairance est d'environ 57 mL/min : entre 15 et 29, elle aurait suffi à elle seule à réduire la dose.\nOn suit ensuite la fonction rénale, les signes de saignement et les médicaments associés. L'INR ne sert plus."
+        explanation: "Prévenez la patiente : elle n'aura plus de contrôle d'INR, et c'est normal. Comptez 1 point sur 3 pour la dose donnée sans la raison."
+        sources: ["anticoagulants-oraux-directs#ema-eliquis", "anticoagulants-oraux-directs#ema-xarelto"]

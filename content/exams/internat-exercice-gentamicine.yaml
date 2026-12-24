@@ -1,0 +1,53 @@
+title: "Internat : exercice sur un aminoside"
+summary: "Une dose de gentamicine à calculer, à préparer, à doser dans le sang et à espacer."
+format: exercice
+tracks: [pharmacie]
+curriculum: [pha-a-exos1, pha-a-exos2, "pha-internat:24"]
+minutes: 24
+lessons: [aminosides-glycopeptides, anticoagulants-oraux-directs]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "Une femme fictive de 78 ans, 60 kg, est hospitalisée pour une infection grave. Sa créatinine est à 110 µmol/L, stable depuis des mois. Elle reçoit de la gentamicine : 7 mg/kg, en une perfusion de 30 minutes."
+  - "Formule de Cockcroft et Gault : (140 − âge) × poids × k ÷ créatinine, avec k = 1,04 chez la femme."
+steps:
+  - items:
+      - { id: ig-cockcroft, type: calcul, points: 5, stem: "Quelle est sa clairance de la créatinine, en mL/min, arrondie à l'unité ?", answer: "35", explanation: "(140 − 78) × 60 × 1,04 ÷ 110 = 35 mL/min.", sources: ["anticoagulants-oraux-directs#ema-pradaxa"] }
+      - { id: ig-dose, type: calcul, points: 4, stem: "Quelle est la première dose, en mg ?", answer: "420", explanation: "7 × 60 = 420 mg. On ne réduit pas la première dose quand le rein est malade : c'est le pic qui tue la bactérie.", sources: ["aminosides-glycopeptides#ansm-aminosides-2011", "aminosides-glycopeptides#rcp-gentamicine"] }
+      - { id: ig-volume, type: calcul, points: 5, stem: "Les ampoules fictives contiennent 80 mg dans 2 mL. Quel volume prélève-t-on, en mL ?", answer: "10,5", explanation: "420 × 2 ÷ 80 = 10,5 mL. Il faut ouvrir six ampoules : cinq n'en donnent que 400 mg.", sources: ["aminosides-glycopeptides#rcp-gentamicine"] }
+      - { id: ig-debit, type: calcul, points: 4, stem: "La poche prête à passer contient 100 mL en tout. Quel débit, en mL/h, pour la passer en 30 minutes ?", answer: "200", explanation: "100 mL en une demi-heure : 100 ÷ 0,5 = 200 mL/h.", sources: ["aminosides-glycopeptides#rcp-gentamicine"] }
+      - id: ig-pic
+        type: qru
+        points: 4
+        stem: "La perfusion passe de 10 h à 10 h 30. À quelle heure prélève-t-on le pic ?"
+        options:
+          - { text: "10 h 30" }
+          - { text: "11 h", correct: true }
+          - { text: "12 h 30" }
+          - { text: "Juste avant la dose suivante" }
+        explanation: "Trente minutes après la fin d'une perfusion de trente minutes. La zone visée, 30 à 40 mg/L, vaut pour ce moment précis : prélevé à 10 h 30, le chiffre ne s'y comparerait pas. Avant la dose suivante, on mesure le creux."
+        sources: ["aminosides-glycopeptides#ansm-aminosides-2011"]
+      - id: ig-resultats
+        type: qru
+        points: 6
+        stem: "Le pic est à 34 mg/L. Vingt-quatre heures après la dose, la concentration est encore à 1,4 mg/L. Que propose-t-on ?"
+        options:
+          - { text: "Baisser la dose et garder 24 heures d'intervalle" }
+          - { text: "Attendre, doser à nouveau, puis redonner la même dose", correct: true }
+          - { text: "Donner la même dose tout de suite" }
+          - { text: "Partager la dose de la journée en trois" }
+        explanation: "Le pic est dans la zone visée (30 à 40 mg/L). Le creux dépasse 0,5 mg/L : l'élimination est trop lente, et le rein et l'oreille sont exposés. On espace : avec une clairance de 35 mL/min, l'intervalle attendu est de 48 heures. Baisser la dose ferait perdre le pic."
+        sources: ["aminosides-glycopeptides#ansm-aminosides-2011"]
+      - { id: ig-cible, type: qroc, points: 4, stem: "Sur quelle sous-unité du ribosome bactérien la gentamicine se fixe-t-elle ?", answer: "30S", accept: ["la 30S", "sous-unité 30S", "la sous-unité 30S", "30 S"], partial: ["la petite", "petite sous-unité"], explanation: "Elle se fixe sur la sous-unité 30S : la bactérie fabrique des protéines fausses.", sources: ["aminosides-glycopeptides#rcp-gentamicine"] }
+      - id: ig-surveillance
+        type: qrm
+        points: 8
+        stem: "Quelles propositions sur la suite du traitement sont exactes ?"
+        options:
+          - { text: "On suit la créatinine", correct: true, mark: indispensable }
+          - { text: "On cherche des vertiges ou une baisse de l'audition", correct: true }
+          - { text: "Dans la plupart des infections, on ne dépasse pas cinq jours", correct: true }
+          - { text: "Une surdité disparaît en général après l'arrêt" }
+          - { text: "On peut continuer par la voie sous-cutanée" }
+        explanation: "Plus le traitement dure, plus il abîme le rein et l'oreille. L'atteinte du rein récupère souvent, celle de l'oreille interne est souvent définitive. La voie sous-cutanée est contre-indiquée : inefficace, et elle nécrose la peau."
+        sources: ["aminosides-glycopeptides#rcp-gentamicine", "aminosides-glycopeptides#ansm-aminosides-2011"]
