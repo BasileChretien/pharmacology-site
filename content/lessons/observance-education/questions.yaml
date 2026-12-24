@@ -1,0 +1,190 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: hta-resistante
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Hôpital, premier jour. Un homme reçoit enfin ses quatre antihypertenseurs, donnés par l'infirmier. Le soir : 88/50, malaise. Chez lui, il était à 170. Quelle explication d'abord ?"
+    options:
+      - { text: "Chez lui, il n'en prenait qu'une partie", correct: true }
+      - { text: "Une allergie à l'un des quatre" }
+      - { text: "L'air de l'hôpital fait baisser la tension" }
+      - { text: "Une erreur du tensiomètre de la maison" }
+    explanation: "Les doses ont été montées pour un traitement qui n'était pas pris. Le jour où tout est donné, c'est trop. L'infirmier prévient le médecin, qui allège et en parle avec lui."
+    sources: [oms-observance-2003]
+
+  - id: mpr-calcul
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "En 180 jours, une patiente a reçu 4 boîtes de 28 jours et 1 boîte de 14 jours. Quel est le MPR, en % ?"
+    answer: "70"
+    explanation: "4 × 28 + 14 = 126 jours délivrés. 126 ÷ 180 = 0,70, soit 70 %. Sous 80 %, on lui demande ce qui gêne."
+    sources: [mesures-2015]
+
+  - id: cause-aide
+    type: qru
+    tracks: [all]
+    stem: "Femme de 71 ans, polyarthrite des mains. Elle « oublie » ses comprimés un jour sur deux. En regardant, vous voyez qu'elle n'arrive pas à percer la plaquette. Quelle aide d'abord ?"
+    options:
+      - { text: "Une alarme sur son téléphone" }
+      - { text: "Une explication sur l'importance de prendre le traitement tous les jours" }
+      - { text: "Voir avec la pharmacie un emballage qu'elle peut ouvrir", correct: true }
+      - { text: "Une dose double les jours où elle y arrive" }
+    explanation: "Ce n'est pas la mémoire, ce sont les mains. L'aide répond à la cause. La pharmacie vérifie aussi que les comprimés supportent de changer d'emballage."
+    sources: [oms-observance-2003, has-pa-2014]
+
+  - id: question-ouverte
+    type: qru
+    tracks: [all]
+    stem: "Quelle question donne la réponse la plus fiable ?"
+    options:
+      - { text: "« Avez-vous bien pris votre traitement ces derniers temps ? »" }
+      - { text: "« Combien de fois avez-vous oublié en un an ? »" }
+      - { text: "« Beaucoup de gens en manquent. Et vous, combien sur les 7 derniers jours ? »", correct: true }
+      - { text: "« Pourquoi oubliez-vous certaines prises ? »" }
+    explanation: "On normalise, on demande un nombre, sur une période courte. Un an, on ne s'en souvient pas ; « pourquoi » accuse ; « bien pris » souffle le oui."
+    sources: [mesures-2015]
+
+  - id: mesures-qrm
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Quelles affirmations sur les mesures de l'observance sont justes ?"
+    options:
+      - { text: "Le bouchon électronique donne l'heure des ouvertures", correct: true }
+      - { text: "Un compte juste des comprimés ne prouve pas qu'ils ont été avalés", correct: true }
+      - { text: "Une boîte achetée est une boîte prise" }
+      - { text: "Un dosage correct peut ne refléter que les derniers jours", correct: true }
+    explanation: "Acheter n'est pas avaler. Chaque mesure a un angle mort : on en croise deux."
+    sources: [mesures-2015]
+
+  - id: teachback-cas
+    type: qru
+    tracks: [all]
+    stem: "Vous venez d'expliquer un inhalateur. La patiente dit « oui oui, j'ai compris ». Que faites-vous ?"
+    options:
+      - { text: "Vous lui demandez si elle a des questions" }
+      - { text: "Vous lui demandez de vous montrer comment elle fera ce soir", correct: true }
+      - { text: "Vous lui réexpliquez une seconde fois, plus lentement" }
+      - { text: "Vous lui donnez un schéma à relire chez elle" }
+    explanation: "Seule la démonstration montre ce qui est passé. Si elle se trompe, vous expliquez autrement, puis elle remontre."
+    sources: [teachback-2020]
+
+  - id: etp-reconnaitre
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Quels éléments distinguent une ETP d'un simple conseil ?"
+    options:
+      - { text: "Un bilan de départ centré sur la personne", correct: true }
+      - { text: "Des objectifs choisis avec elle", correct: true }
+      - { text: "Une évaluation à la fin", correct: true }
+      - { text: "Une explication complète du médicament le jour de l'achat" }
+    explanation: "Bien expliquer, c'est informer. L'ETP part de la personne, bâtit un programme avec elle et regarde ce qu'elle sait faire."
+    sources: [has-etp-2007]
+
+  - id: autosoins
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme de 26 ans, diabète de type 1 découvert hier. Laquelle de ces compétences passe en premier ?"
+    options:
+      - { text: "Parler de sa maladie à ses collègues" }
+      - { text: "Comprendre l'histoire de l'insuline" }
+      - { text: "Reconnaître et traiter une hypoglycémie", correct: true }
+      - { text: "Choisir une nouvelle activité sportive" }
+    explanation: "C'est une compétence de sécurité : elle protège la vie. Les autres peuvent attendre les séances suivantes."
+    sources: [has-etp-2007]
+
+  - id: ado
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Garçon de 15 ans, épilepsie. Ses parents répondent à toutes les questions. Il regarde ses chaussures. Que faites-vous ?"
+    options:
+      - { text: "Vous lui posez vos questions devant ses parents" }
+      - { text: "Vous proposez un moment seul avec lui", correct: true }
+      - { text: "Vous donnez aux parents un pilulier à surveiller" }
+      - { text: "Vous lui remettez une brochure à lire plus tard" }
+    explanation: "C'est son traitement. Seul, il dira peut-être ce qui gêne : les sorties, la fatigue, le regard des autres."
+    sources: [oms-observance-2003]
+
+  - id: pilulier-cas
+    type: qru
+    tracks: [all]
+    stem: "Pour lequel de ces patients un pilulier est-il la bonne aide ?"
+    options:
+      - { text: "Homme de 60 ans persuadé que son médicament l'empoisonne" }
+      - { text: "Femme de 75 ans, quatre médicaments stables, oublis du week-end, mains agiles", correct: true }
+      - { text: "Homme sous antivitamine K dont la dose change chaque semaine" }
+      - { text: "Femme qui n'a jamais acheté le traitement prescrit" }
+    explanation: "Oubli, traitement stable, capacité à s'en servir : les trois conditions. Les autres ont une peur, une dose mobile ou n'ont pas commencé."
+    sources: [has-pa-2014, pilulier-2015]
+
+  - id: kine-arret
+    type: qru
+    tracks: [reeducation]
+    stem: "En séance, une patiente traitée pour une fibrillation atriale dit avoir arrêté l'apixaban depuis deux jours : « j'avais un petit bleu au bras ». Que faites-vous ?"
+    options:
+      - { text: "Vous lui dites d'en reprendre deux ce soir" }
+      - { text: "Vous respectez son choix sans en parler" }
+      - { text: "Vous appelez le prescripteur tout de suite, avec elle", correct: true }
+      - { text: "Vous notez l'information pour le prochain bilan" }
+    explanation: "En deux jours, elle n'est presque plus protégée contre l'AVC. C'est urgent, mais la reprise et la dose se décident avec le prescripteur."
+    sources: [oms-observance-2003, ema-eliquis]
+
+  - id: dentiste-anticoag
+    type: qru
+    tracks: [odontologie]
+    stem: "Avant une extraction, un patient annonce fièrement qu'il a arrêté seul son anticoagulant depuis trois jours. Quelle est la bonne suite ?"
+    options:
+      - { text: "Vous le félicitez et vous extrayez la dent" }
+      - { text: "Vous appelez le médecin avant tout geste, pour la reprise et le plan", correct: true }
+      - { text: "Vous lui donnez deux comprimés d'avance" }
+      - { text: "Vous reportez de six mois, sans prévenir personne" }
+    explanation: "L'arrêt sans avis expose à un caillot. On rétablit la protection avec le médecin, puis on programme le soin."
+    sources: [ema-eliquis]
+
+  - id: sage-femme-arret
+    type: qru
+    tracks: [maieutique]
+    stem: "Enceinte de 7 semaines, une femme asthmatique a jeté son corticoïde inhalé « pour protéger le bébé ». Elle siffle un peu. Que faites-vous ?"
+    options:
+      - { text: "Vous approuvez : moins de médicaments, c'est mieux" }
+      - { text: "Vous lui dites que c'est irresponsable" }
+      - { text: "Vous écoutez sa peur, vous expliquez le risque de l'asthme mal soigné, avis médical le jour même", correct: true }
+      - { text: "Vous attendez le deuxième trimestre" }
+    explanation: "Un asthme mal contrôlé menace la mère et l'enfant plus que le traitement inhalé. On part de sa peur, sans juger."
+    sources: [oms-observance-2003]
+
+  - id: effet-genant
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme de 52 ans : « Depuis le bêtabloquant, j'ai des troubles de l'érection. J'en prends un sur deux. » Quelle réponse aide le plus ?"
+    options:
+      - { text: "« C'est un effet connu, il passera sans doute. Continuez. »" }
+      - { text: "« Alors arrêtez-le dès aujourd'hui. »" }
+      - { text: "« Mettez une alarme pour ne plus en oublier. »" }
+      - { text: "« Merci de me le dire. Il existe d'autres traitements, voyons lequel. »", correct: true }
+    explanation: "Il n'oublie pas : il évite un effet. On cherche une autre solution avec le médecin, sans arrêt brusque."
+    sources: [oms-observance-2003]
+
+  - id: automed-cas
+    type: qru
+    tracks: [all]
+    stem: "Femme de 66 ans sous apixaban. Mal de dents : elle a acheté de l'ibuprofène et en prend depuis deux jours. Que faites-vous ?"
+    options:
+      - { text: "Vous lui dites de le prendre pendant les repas" }
+      - { text: "Vous lui dites d'arrêter l'ibuprofène, et vous appelez son médecin ou la pharmacie pour un autre antalgique", correct: true }
+      - { text: "Vous lui dites d'arrêter l'apixaban le temps du traitement" }
+      - { text: "Vous ne dites rien : il est vendu sans ordonnance" }
+    explanation: "Ibuprofène et anticoagulant ensemble font saigner. Vendu sans ordonnance ne veut pas dire sans danger. L'apixaban, lui, ne s'arrête pas seul."
+    sources: [automed-dents-2025, ema-eliquis]
+
+  - id: oubli-apixaban-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Apixaban à 8 h et 20 h. À 15 h, le patient s'aperçoit qu'il a oublié celui de 8 h. Que lui dit-on ?"
+    options:
+      - { text: "Le sauter, et reprendre à 20 h" }
+      - { text: "Le prendre maintenant, puis celui de 20 h à l'heure habituelle", correct: true }
+      - { text: "Attendre demain 8 h pour repartir du bon pied" }
+      - { text: "En prendre deux maintenant" }
+    explanation: "La dose du matin se prend dès qu'on s'en aperçoit. Celle du soir reste à 20 h. Sauter laisserait 24 heures presque sans protection."
+    sources: [ema-eliquis]

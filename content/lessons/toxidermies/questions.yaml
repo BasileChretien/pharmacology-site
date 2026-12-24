@@ -1,0 +1,202 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: sjs-cas
+    type: qru
+    tracks: [all]
+    stem: "Femme de 29 ans, lamotrigine depuis 16 jours. Taches rouge sombre et douloureuses, 39 °C, lèvres en croûtes, yeux rouges. Quelle est la première décision ?"
+    options:
+      - { text: "Un antihistaminique et un contrôle dans 48 heures" }
+      - { text: "Baisser la lamotrigine de moitié" }
+      - { text: "Appeler le 15, sans prendre la dose suivante", correct: true }
+      - { text: "Une crème corticoïde sur les taches et les lèvres" }
+    explanation: "Douleur, fièvre, deux muqueuses, délai de 16 jours : Stevens-Johnson probable. L'équipe médicale remplacera l'antiépileptique aussitôt."
+    sources: [pnds-lyell-2018, rcp-lamotrigine]
+
+  - id: benin-cas
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Homme de 40 ans, 8e jour d'amoxicilline. Taches rouges qui grattent, 37,3 °C, bouche et yeux normaux, peau solide. Quel diagnostic ?"
+    options:
+      - { text: "Un exanthème maculopapuleux", correct: true }
+      - { text: "Une épidermolyse staphylococcique" }
+      - { text: "Un érythème pigmenté fixe" }
+      - { text: "Une PEAG" }
+    explanation: "Délai de 4 à 12 jours, démangeaisons, aucun signe d'alarme. On demande un avis et on surveille fièvre, douleur et muqueuses."
+    sources: [retardee-2022]
+
+  - id: dress-cas
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Quels éléments orientent vers un DRESS plutôt que vers un exanthème bénin ?"
+    options:
+      - { text: "Un visage gonflé", correct: true }
+      - { text: "Des éosinophiles très hauts", correct: true }
+      - { text: "Des transaminases à 6 fois la normale", correct: true }
+      - { text: "Des démangeaisons" }
+    explanation: "Les démangeaisons existent dans les deux. Le visage gonflé, les éosinophiles et le foie signent l'atteinte générale."
+    sources: [scar-2021]
+
+  - id: remplissage
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Lyell : 60 kg, 40 % de peau décollée. Avec la formule 1,5 mL × % × kg, quel volume le premier jour, en mL ?"
+    answer: "3600"
+    explanation: "1,5 × 40 × 60 = 3 600 mL. C'est un point de départ : on ajuste selon l'urine et l'état du patient."
+    sources: [pnds-lyell-2018]
+
+  - id: surface-nom
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Nécrolyse épidermique, peau décollée ou décollable sur 18 % du corps. Quel nom ?"
+    options:
+      - { text: "Syndrome de Stevens-Johnson" }
+      - { text: "Forme intermédiaire", correct: true }
+      - { text: "Syndrome de Lyell" }
+      - { text: "DRESS" }
+    explanation: "Moins de 10 % : Stevens-Johnson. De 10 à 29 % : forme intermédiaire. 30 % et plus : Lyell."
+    sources: [pnds-lyell-2018]
+
+  - id: coupable-date
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Lyell chez un homme de 70 ans. Il prend allopurinol depuis 9 ans, lamotrigine depuis 7 mois, cotrimoxazole depuis 12 jours, et a pris un comprimé d'amoxicilline hier. Quel suspect d'abord ?"
+    options:
+      - { text: "L'allopurinol" }
+      - { text: "La lamotrigine" }
+      - { text: "Le cotrimoxazole", correct: true }
+      - { text: "L'amoxicilline" }
+    explanation: "Délai de 4 à 28 jours et médicament à haut risque : le cotrimoxazole. Allopurinol et lamotrigine sont à haut risque, mais surtout au début. Une amoxicilline prise la veille arrive trop tard pour être la cause."
+    sources: [pnds-lyell-2018]
+
+  - id: peag-conduite
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Deux jours après de la pristinamycine : peau rouge des plis, centaines de points blancs, 38,6 °C, muqueuses normales. Quelle conduite ?"
+    options:
+      - { text: "Arrêter la pristinamycine et adresser à l'hôpital", correct: true }
+      - { text: "Ajouter un second antibiotique contre le pus" }
+      - { text: "Poursuivre en doublant l'hydratation" }
+      - { text: "Percer les pustules" }
+    explanation: "PEAG probable. Le pus est stérile : un antibiotique de plus ne sert à rien. Elle guérit en moins de deux semaines après l'arrêt."
+    sources: [pustulose-2023, scar-primer-2024]
+
+  - id: fixe-herpes
+    type: qru
+    tracks: [medecine, pharmacie, maieutique, odontologie]
+    stem: "Plaque violette de la vulve, trois fois en un an, chaque fois le lendemain d'un comprimé pour les règles. Qu'est-ce qui oriente vers un érythème pigmenté fixe plutôt qu'un herpès ?"
+    options:
+      - { text: "La plaque revient au même endroit" }
+      - { text: "Elle est sur une muqueuse" }
+      - { text: "Elle suit chaque prise du même médicament et laisse une tache brune", correct: true }
+      - { text: "Elle guérit seule" }
+    explanation: "Les deux reviennent au même endroit et guérissent seuls. Le lien avec la prise et la trace brune font la différence."
+    sources: [eruption-fixe-2021]
+
+  - id: soleil-qrm
+    type: qrm
+    tracks: [all]
+    stem: "Départ en août. Quels traitements demandent une protection contre le soleil ?"
+    options:
+      - { text: "Doxycycline contre le paludisme", correct: true }
+      - { text: "Gel de kétoprofène arrêté il y a 5 jours", correct: true }
+      - { text: "Paracétamol" }
+      - { text: "Amiodarone", correct: true }
+    explanation: "Le risque du gel de kétoprofène dure deux semaines après l'arrêt. Vêtements, ombre, crème 50 ou plus contre UVB et UVA."
+    sources: [photo-2021, rcp-doxycycline, rcp-ketum]
+
+  - id: hla-interpretation
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Homme d'origine chinoise Han, HLA-B*15:02 négatif. On commence la carbamazépine. Que lui dit-on ?"
+    options:
+      - { text: "Il ne peut plus avoir de réaction de la peau" }
+      - { text: "Le risque est faible, pas nul : au premier bouton, il appelle", correct: true }
+      - { text: "Il ne risque plus que le DRESS" }
+      - { text: "Il peut attendre une semaine avant d'appeler pour une éruption" }
+    explanation: "Le test écarte l'essentiel du Stevens-Johnson lié à ce gène, pas toutes les réactions. Le Stevens-Johnson reste possible, le DRESS aussi."
+    sources: [scar-primer-2024, rcp-carbamazepine]
+
+  - id: reprise
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Deux ans après un Stevens-Johnson au cotrimoxazole, une patiente a une cystite. Quel médicament est interdit ?"
+    options:
+      - { text: "La fosfomycine" }
+      - { text: "Le pivmécillinam" }
+      - { text: "Un autre sulfamide antibiotique", correct: true }
+      - { text: "La nitrofurantoïne" }
+    explanation: "Ni le coupable, ni ses proches cousins : sulfamides antibiotiques et sulfasalazine. C'est écrit sur sa carte d'allergie."
+    sources: [scar-primer-2024, pnds-lyell-2018]
+
+  - id: infirmier-dose
+    type: qru
+    tracks: [infirmier]
+    stem: "7 h 50. Taches nouvelles sur le ventre, 37,8 °C. Le cotrimoxazole est prévu à 8 h. Que faites-vous ?"
+    options:
+      - { text: "Vous donnez la dose et vous le notez" }
+      - { text: "Vous donnez la moitié de la dose" }
+      - { text: "Vous ne donnez pas la dose et vous appelez le médecin maintenant", correct: true }
+      - { text: "Vous donnez un antihistaminique, puis la dose" }
+    explanation: "Avec ce médicament, une manifestation de la peau impose l'arrêt. On regarde aussi la bouche et les yeux."
+    sources: [rcp-cotrimoxazole]
+
+  - id: dentiste-bouche
+    type: qru
+    tracks: [odontologie]
+    stem: "Femme de 50 ans adressée pour « aphtes ». Bouche à vif, lèvres en croûtes, yeux rouges, 39 °C. Allopurinol depuis 3 semaines. Que faites-vous ?"
+    options:
+      - { text: "Un bain de bouche et un rendez-vous dans une semaine" }
+      - { text: "Un antifongique" }
+      - { text: "Vous appelez le 15", correct: true }
+      - { text: "Une biopsie de la lèvre au cabinet" }
+    explanation: "Plusieurs muqueuses, fièvre, médicament à risque récent : la bouche peut précéder la peau. Aucun soin ne doit retarder l'appel."
+    sources: [pnds-lyell-2018]
+
+  - id: podo-kine
+    type: qru
+    tracks: [reeducation]
+    stem: "Il a commencé l'allopurinol il y a 15 jours. Quelques taches sur les jambes, pas de fièvre, bouche et yeux normaux. Que lui dites-vous ?"
+    options:
+      - { text: "Ne plus en prendre et voir son médecin aujourd'hui", correct: true }
+      - { text: "Continuer jusqu'au rendez-vous du mois prochain" }
+      - { text: "Mettre une crème et continuer" }
+      - { text: "Prendre une demi-dose" }
+    explanation: "Sous allopurinol, toute éruption fait arrêter tout de suite. Une fièvre ou une muqueuse touchée changerait la réponse : le 15."
+    sources: [rcp-allopurinol, pnds-lyell-2018]
+
+  - id: sage-femme-eruption
+    type: qru
+    tracks: [maieutique]
+    stem: "Six jours après l'accouchement, cotrimoxazole depuis 5 jours. Éruption douloureuse, 39 °C, brûlure de la bouche et de la vulve. Que faites-vous ?"
+    options:
+      - { text: "Vous pensez à un muguet et vous donnez un antifongique" }
+      - { text: "Vous appelez le 15 et le cotrimoxazole n'est plus pris", correct: true }
+      - { text: "Vous changez d'antibiotique et vous la revoyez dans trois jours" }
+      - { text: "Vous demandez un prélèvement à la recherche d'un herpès, à domicile" }
+    explanation: "Douleur, fièvre et deux muqueuses sous un sulfamide récent : Stevens-Johnson possible. Chaque heure compte."
+    sources: [pnds-lyell-2018]
+
+  - id: remplacer-carbamazepine
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "DRESS sous carbamazépine. Il faut un autre antiépileptique dès aujourd'hui. Lequel de ces choix expose le moins à une réaction croisée ?"
+    options:
+      - { text: "L'oxcarbazépine" }
+      - { text: "La phénytoïne" }
+      - { text: "Le lévétiracétam", correct: true }
+      - { text: "Le phénobarbital" }
+    explanation: "Les trois autres sont des aromatiques, cousins de la carbamazépine. Le lévétiracétam appartient à une autre famille."
+    sources: [rcp-carbamazepine]
+
+  - id: qui-ressemble
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Enfant de 3 ans, fièvre, peau rouge et douloureuse qui pèle finement autour de la bouche et du nez. L'intérieur de la bouche et les yeux sont normaux. Aucun médicament. À quoi penser d'abord ?"
+    options:
+      - { text: "Un syndrome de Lyell" }
+      - { text: "Une épidermolyse staphylococcique", correct: true }
+      - { text: "Un DRESS" }
+      - { text: "Une PEAG" }
+    explanation: "Peau qui pèle très en surface, autour des orifices, muqueuses intactes : c'est une toxine du staphylocoque. Urgence aussi, mais traitée par antibiotique."
+    sources: [pnds-lyell-2018]
