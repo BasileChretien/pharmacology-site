@@ -1,0 +1,150 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-bi-porte
+    type: qru
+    tracks: [all]
+    stem: "Le tiotropium ouvre la bronche en :"
+    options:
+      - { text: "activant le récepteur bêta-2" }
+      - { text: "bloquant le récepteur muscarinique", correct: true }
+      - { text: "détruisant l'acétylcholine" }
+      - { text: "freinant l'inflammation" }
+    explanation: "L'acétylcholine serre la bronche. Le tiotropium occupe son récepteur."
+    sources: [rcp-tiotropium]
+
+  - id: q-bi-crise
+    type: qru
+    tracks: [all]
+    stem: "Quel médicament prendre pendant une crise d'asthme ?"
+    options:
+      - { text: "Tiotropium" }
+      - { text: "Salmétérol" }
+      - { text: "Béclométasone" }
+      - { text: "Salbutamol", correct: true }
+    explanation: "C'est le seul des quatre qui agit en quelques minutes."
+    sources: [rcp-salbutamol, rcp-salmeterol, rcp-tiotropium]
+
+  - id: q-bi-lucien
+    type: qru
+    tracks: [all]
+    stem: "Un patient souffle dans son inhalateur à poudre, puis inspire doucement. Que se passe-t-il ?"
+    options:
+      - { text: "La poudre est perdue ou mouillée, et l'inspiration est trop faible", correct: true }
+      - { text: "Rien de grave : la poudre fond dans l'air" }
+      - { text: "La dose reçue est trop forte" }
+      - { text: "La dose arrive, mais plus tard" }
+    explanation: "Il faut vider ses poumons loin de l'appareil, puis inspirer fort."
+    sources: [inhalateurs-omedit-2026, inhalateurs-cespharm-2016]
+
+  - id: q-bi-geste
+    type: qrm
+    tracks: [all]
+    stem: "Spray sans chambre. Quels gestes sont justes ?"
+    options:
+      - { text: "Agiter avant", correct: true }
+      - { text: "Inspirer le plus vite possible" }
+      - { text: "Appuyer au début de l'inspiration", correct: true }
+      - { text: "Retenir son souffle ensuite", correct: true }
+    explanation: "L'inspiration est lente avec un spray. Elle est forte avec une poudre."
+    sources: [inhalateurs-cespharm-2016, rcp-salbutamol]
+
+  - id: q-bi-chambre
+    type: qru
+    tracks: [all]
+    stem: "Quatre bouffées sont prescrites avec une chambre d'inhalation. Comment faire ?"
+    options:
+      - { text: "Quatre bouffées d'un coup, puis respirer une fois" }
+      - { text: "Deux par deux, sans respirer entre les deux" }
+      - { text: "Une bouffée, plusieurs respirations, puis on recommence", correct: true }
+      - { text: "Une bouffée par heure" }
+    explanation: "Plusieurs bouffées à la fois font partie des erreurs relevées."
+    sources: [inhalateurs-omedit-2026, inhalateurs-cespharm-2016]
+
+  - id: q-bi-alerte
+    type: qrm
+    tracks: [all]
+    stem: "Quels signes montrent que l'asthme est mal contrôlé, ou qu'il s'aggrave ?"
+    options:
+      - { text: "Salbutamol plus de deux fois par semaine", correct: true }
+      - { text: "Effet qui dure moins de 3 heures", correct: true }
+      - { text: "Léger tremblement après la bouffée" }
+      - { text: "Soulagement qui tarde", correct: true }
+    explanation: "Le tremblement est un effet attendu. Un soulagement qui tarde est une urgence."
+    sources: [rcp-salbutamol]
+
+  - id: q-bi-calc
+    type: calcul
+    tracks: [all]
+    stem: "Un spray neuf contient 200 bouffées. Une personne fictive en prend 8 par jour. En combien de jours est-il vide ?"
+    answer: "25"
+    explanation: "200 ÷ 8 = 25 jours : plus d'un flacon par mois. C'est un signe d'alerte."
+    sources: [rcp-salbutamol]
+
+  - id: q-bi-theo
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient sous théophylline. On ajoute de la ciprofloxacine. Trois jours après : vomissements, cœur rapide. Que penser ?"
+    options:
+      - { text: "Allergie à la ciprofloxacine" }
+      - { text: "Surdosage en théophylline", correct: true }
+      - { text: "Baisse du niveau de théophylline" }
+      - { text: "Effet banal de l'antibiotique" }
+    explanation: "La ciprofloxacine freine la destruction de la théophylline. Dosage en urgence : les convulsions sont possibles."
+    sources: [rcp-theophylline]
+
+  - id: q-bi-vessie
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Homme de 78 ans, tiotropium depuis une semaine. Ventre tendu, il n'urine plus. Quelle cause évoquer d'abord ?"
+    options:
+      - { text: "Déshydratation" }
+      - { text: "Infection des bronches" }
+      - { text: "Potassium bas" }
+      - { text: "Rétention d'urine due à l'anticholinergique", correct: true }
+    explanation: "La vessie a besoin d'acétylcholine pour se vider. Une grosse prostate augmente le risque."
+    sources: [rcp-tiotropium]
+
+  - id: q-bi-collyre
+    type: qru
+    tracks: [all]
+    stem: "Asthmatique équilibré. Il siffle depuis une semaine. Quel nouveau produit suspecter ?"
+    options:
+      - { text: "Un collyre au timolol", correct: true }
+      - { text: "Un collyre au sérum physiologique" }
+      - { text: "Du paracétamol" }
+      - { text: "De la vitamine D" }
+    explanation: "Le timolol est un bêtabloquant. Même en gouttes, il passe dans le sang."
+    sources: [rcp-timolol]
+
+  - id: q-bi-acr
+    type: qroc
+    tracks: [all]
+    stem: "Dans l'asthme, un bêta-2 de longue durée d'action s'associe toujours à un … inhalé. Complétez."
+    answer: "corticoïde"
+    explanation: "Seul, il soulage sans traiter l'inflammation, et le risque de crise grave augmente."
+    sources: [asthme-splf-2021]
+
+  - id: q-bi-dent
+    type: qru
+    tracks: [odontologie, reeducation, maieutique]
+    stem: "Pendant votre soin, un patient asthmatique siffle, mais parle bien. Que faire d'abord ?"
+    options:
+      - { text: "Finir vite le soin" }
+      - { text: "L'allonger, jambes relevées" }
+      - { text: "Arrêter, l'asseoir, lui donner son salbutamol", correct: true }
+      - { text: "Attendre 30 minutes sans rien donner" }
+    explanation: "Pas de soulagement rapide, ou il ne peut plus parler : le 15."
+    sources: [rcp-salbutamol]
+
+  - id: q-bi-choix
+    type: qru
+    tracks: [all]
+    stem: "Enfant de 7 ans, asthmatique. Quel appareil préférer ?"
+    options:
+      - { text: "Spray seul, sans chambre" }
+      - { text: "Gélule à percer" }
+      - { text: "Nébuliseur tous les jours" }
+      - { text: "Spray avec chambre d'inhalation et embout buccal", correct: true }
+    explanation: "À cet âge, accorder la main et le souffle est rarement possible. La chambre règle le problème."
+    sources: [asthme-enfant-sp2a-2024]

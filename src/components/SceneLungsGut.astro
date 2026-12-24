@@ -1,0 +1,233 @@
+---
+// Pictograms of the lessons on the bronchi, the stomach, vomiting and the bowel, drawn inside
+// the <svg> of Scene.astro. They hold no text. A capsule is the medicine and drops are water.
+// Small discs are particles: acid, salts, a messenger (histamine, serotonin), an opioid or an
+// inhaled mist, as the caption of the scene says. Every shape is a path built here.
+export const LUNGS_GUT_SCENES = [
+  'puff-hand',
+  'puff-chamber',
+  'powder-breath',
+  'mouth-rinse',
+  'airway-swollen',
+  'airway-relief-only',
+  'rescue-count',
+  'air-sacs',
+  'breath-two-ways',
+  'acid-pump',
+  'acid-messenger',
+  'acid-raft',
+  'acid-rebound',
+  'stomach-germ',
+  'vomit-doors',
+  'serotonin-nerve',
+  'boat-ear',
+  'gut-bulk',
+  'gut-water',
+  'gut-oil',
+  'gut-push',
+  'gut-opioid',
+  'gut-leak',
+  'gut-slow',
+  'salt-sugar-door',
+  'gut-cramp',
+] as const;
+export type LungsGutSceneName = (typeof LUNGS_GUT_SCENES)[number];
+
+import { arrow, box, ellipse, pill, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+type Point = [number, number];
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const cross = (x: number, y: number, k = 8): Shape => shape('pain-stop', `M${x - k} ${y - k}L${x + k} ${y + k}M${x + k} ${y - k}L${x - k} ${y + k}`);
+const beads = (list: Point[], radius = 5): Shape[] => list.map(([x, y]) => shape('ion', disc(x, y, radius)));
+const drop = (x: number, y: number, k = 1): Shape => shape('gut-drop', `M${x} ${y}q${7 * k} ${10 * k} ${7 * k} ${15 * k}a${7 * k} ${7 * k} 0 0 1 ${-14 * k} 0q0 ${-5 * k} ${7 * k} ${-15 * k}z`);
+const mist = (list: Point[], c = 'drug'): Shape[] => list.map(([x, y]) => shape(c, disc(x, y, 3.4)));
+
+// ---------------------------------------------------------------- Head and lungs
+/** A face in profile, open mouth to the left, with the windpipe and the two lungs under it. */
+const CHEST: Shape[] = [
+  shape('pain-skin', 'M112 8Q160 2 164 40Q164 58 152 66V80H128V70H112Q106 70 106 62L104 54H112V46H104L98 40L106 30Q104 12 112 8Z'),
+  shape('pain-lung', 'M134 80V98Q128 92 118 92Q92 100 88 136Q90 148 106 146Q126 144 132 126ZM146 80V98Q152 92 162 92Q188 100 192 136Q190 148 174 146Q154 144 148 126Z'),
+  shape('crs-axis', 'M140 62V104M140 104L120 122M140 104L160 122'),
+];
+const IN_LUNGS: Point[] = [[108, 116], [118, 128], [104, 134], [122, 112], [160, 112], [170, 126], [178, 136], [158, 130]];
+const IN_MOUTH: Point[] = [[116, 48], [122, 52], [128, 48], [124, 44], [132, 54], [136, 62]];
+const canister = (x: number, y: number): Shape[] => [shape('inf-bone', box(x + 14, y, 16, 26, 4)), shape('organ', `M${x + 10} ${y + 16}h24v24h-34v-12h10z`)];
+const puffer = canister(62, 28).map((s) => ({ ...s }));
+
+// ---------------------------------------------------------------- A bronchus seen in section
+/** Muscle ring, lining and free passage; the free passage is what the air can use. */
+const ring = (cx: number, muscle: number, passage: number): Shape[] => [
+  shape('hrt-muscle', disc(cx, 74, muscle)),
+  shape('pain-skin', disc(cx, 74, muscle - 11)),
+  shape('lumen', disc(cx, 74, passage)),
+];
+const phlegm = (cx: number): Shape => shape('gut-slime', `M${cx - 14} 78q14 14 28 0q-4 16 -14 16t-14 -16z`);
+
+// ---------------------------------------------------------------- Stomach and stomach lining
+const STOMACH: Shape[] = [shape('hrt-muscle', 'M92 -4V26Q92 40 76 46Q42 62 50 104Q62 148 122 142Q178 136 200 104L226 112L230 94L206 84Q196 60 196 48Q190 18 156 20Q126 22 118 34V-4Z'), shape('lumen', 'M100 -4V30Q98 46 80 54Q54 68 60 100Q70 138 122 132Q172 128 196 94Q186 62 186 48Q180 28 156 30Q130 32 110 48V-4Z')];
+const ACID = 'M58 86Q60 136 122 132Q172 128 196 94Q190 88 188 82Z';
+/** The lining: a row of cells, the inside of the stomach above. */
+const LINING: Shape[] = [shape('lumen', box(-4, -4, 248, 80)), shape('stroma', box(-4, 134, 248, 24)), ...[0, 1, 2].map((k) => shape('epithelium', box(6 + k * 78, 72, 72, 66, 10))), ...[0, 1, 2].map((k) => shape('cell-nucleus', ellipse(42 + k * 78, 120, 9, 7)))];
+const PUMPS: Shape[] = [0, 1, 2].map((k) => shape('target', box(32 + k * 78, 62, 20, 26, 5)));
+const rod = (x: number, y: number): Shape[] => [shape('organ', box(x, y, 26, 11, 5)), shape('crs-curve', `M${x + 26} ${y + 5}q5 -7 9 0t9 0`)];
+
+// ---------------------------------------------------------------- Bowel, cut along its length
+const TUBE: Shape[] = [shape('hrt-muscle', box(-8, 22, 256, 106, 12)), shape('lumen', box(-8, 40, 256, 70, 8))];
+const stool = (x: number, y: number, w: number, h: number): Shape => shape('gut-stool', ellipse(x, y, w, h));
+const pellets = (list: Point[]): Shape[] => list.map(([x, y]) => stool(x, y, 12, 10));
+/** The wall squeezed at some places: the muscle bulges into the tube. */
+const squeeze = (xs: number[], depth: number): Shape[] => xs.flatMap((x) => [shape('hrt-muscle', `M${x - 22} 38Q${x} ${38 + 2 * depth} ${x + 22} 38Z`), shape('hrt-muscle', `M${x - 22} 112Q${x} ${112 - 2 * depth} ${x + 22} 112Z`)]);
+const nerve = (x: number, y: number): Shape[] => [shape('target', disc(x, y, 9)), shape('crs-curve', `M${x + 9} ${y}H${x + 40}M${x - 9} ${y}H${x - 40}`)];
+
+const curve = (list: Point[]): Shape => shape('crs-curve', list.map(([x, y], k) => `${k ? 'L' : 'M'}${x} ${y}`).join(''));
+
+const PICTURES: Record<LungsGutSceneName, Picture> = {
+  'puff-hand': {
+    base: [...CHEST, ...puffer],
+    off: mist([...IN_MOUTH, [110, 52], [92, 58], [96, 48]]),
+    on: mist(IN_LUNGS),
+  },
+  'puff-chamber': {
+    base: CHEST,
+    off: [...puffer, ...mist([...IN_MOUTH, [110, 52], [118, 124]])],
+    on: [...canister(-4, 28), shape('hrt-hollow', 'M32 40H74Q90 42 104 52V60Q90 70 74 70H32Z'), ...mist([[48, 50], [60, 60], [74, 54], [88, 56]]), ...mist(IN_LUNGS)],
+  },
+  'powder-breath': {
+    base: [...CHEST, shape('organ', disc(76, 58, 22)), shape('lumen', disc(76, 58, 9))],
+    off: [arrow(96, 26, 40, 26), ...mist([[46, 44], [36, 56], [44, 74], [30, 68], [22, 50]])],
+    on: [arrow(20, 58, 50, 58), arrow(40, 26, 96, 26), ...mist(IN_LUNGS)],
+  },
+  'mouth-rinse': {
+    base: [shape('pain-skin', 'M50 30Q120 -8 190 30Q214 76 190 122Q120 160 50 122Q26 76 50 30Z'), shape('lumen', 'M66 66Q120 44 174 66Q178 116 120 118Q62 116 66 66Z'), shape('organ', ellipse(120, 102, 38, 14))],
+    off: ([[96, 98], [112, 106], [128, 96], [142, 104], [84, 82], [156, 80], [120, 74]] as Point[]).map(([x, y]) => shape('inf-bone', disc(x, y, 6))),
+    on: [drop(92, 70), drop(120, 64), drop(148, 70), shape('hrt-hollow', 'M200 96h32l-5 44h-22z'), shape('gut-drop', 'M202 112h28l-3 26h-22z')],
+  },
+  'airway-swollen': {
+    base: [],
+    off: [...ring(120, 66, 15), phlegm(120)],
+    on: [...ring(120, 66, 44), ...pill(28, 18)],
+  },
+  'airway-relief-only': {
+    base: [],
+    off: [...ring(120, 50, 9), phlegm(120), arrow(40, 74, 64, 74), arrow(200, 74, 176, 74)],
+    on: [...ring(120, 68, 26), phlegm(120), arrow(44, 74, 24, 74), arrow(196, 74, 216, 74), ...pill(20, 14)],
+  },
+  'rescue-count': {
+    base: [],
+    off: canister(98, 48),
+    on: ([[6, 14], [66, 14], [126, 14], [186, 14], [6, 84], [66, 84], [126, 84], [186, 84]] as Point[]).flatMap(([x, y]) => canister(x, y)),
+  },
+  'air-sacs': {
+    base: [shape('crs-axis', 'M120 -4V34')],
+    off: ([[96, 50], [120, 44], [144, 50], [82, 74], [106, 72], [132, 72], [158, 74], [92, 98], [118, 98], [146, 98], [106, 120], [132, 120]] as Point[]).map(([x, y]) => shape('pain-lung', disc(x, y, 15))),
+    on: [shape('pain-lung', 'M120 34Q66 28 62 80Q60 134 118 138Q180 138 180 82Q178 28 120 34Z'), shape('pain-lung', 'M62 80q22 -6 26 8M180 86q-20 -8 -26 6M116 138q-2 -20 8 -24')],
+  },
+  'breath-two-ways': {
+    base: [],
+    off: [...ring(120, 50, 13), arrow(40, 74, 64, 74), arrow(200, 74, 176, 74)],
+    on: [...ring(120, 66, 40), ...pill(12, 20), ...pill(202, 20), arrow(26, 40, 58, 58), arrow(214, 40, 182, 58)],
+  },
+  'acid-pump': {
+    base: [...LINING, ...PUMPS],
+    off: [...[42, 120, 198].map((x) => arrow(x, 58, x, 26)), ...beads([[22, 34], [62, 20], [84, 40], [100, 16], [142, 36], [160, 16], [178, 40], [222, 26]])],
+    on: [...beads([[62, 20], [160, 30]]), ...pill(29, 46), ...pill(107, 46), ...pill(185, 46)],
+  },
+  'acid-messenger': {
+    base: [...LINING, ...PUMPS, ...[42, 120, 198].map((x) => shape('target', `M${x - 14} 142v-10h6q0 7 8 7t8 -7h6v10z`))],
+    off: [...[42, 120, 198].map((x) => shape('substrate', disc(x, 132, 6))), ...[42, 120, 198].map((x) => arrow(x, 58, x, 26)), ...beads([[22, 34], [62, 20], [84, 40], [142, 36], [160, 16], [222, 26]])],
+    on: [...[42, 120, 198].flatMap((x) => pill(x - 13, 124)), arrow(120, 58, 120, 36), ...beads([[84, 26], [160, 30], [142, 14]])],
+  },
+  'acid-raft': {
+    base: STOMACH,
+    off: [shape('gut-acid', ACID), arrow(104, 70, 104, 10)],
+    on: [shape('gut-acid', ACID), shape('gut-raft', 'M62 74Q124 88 190 70L194 84Q124 104 58 90Z')],
+  },
+  'acid-rebound': {
+    base: [shape('crs-axis', 'M20 8V130H234'), shape('crs-dash', 'M20 74H234')],
+    off: [curve([[20, 74], [60, 74], [74, 108], [100, 116], [230, 116]]), ...pill(130, 92)],
+    on: [curve([[20, 74], [50, 74], [62, 110], [118, 116], [132, 90], [148, 44], [164, 38], [188, 60], [212, 73], [232, 74]]), ...pill(76, 92)],
+  },
+  'stomach-germ': {
+    base: [shape('gut-slime', box(-4, 44, 248, 34)), shape('stroma', box(-4, 126, 248, 32))],
+    off: [shape('epithelium', 'M-4 74H88L104 118H136L152 74H244V130H-4Z'), ...rod(20, 56), ...rod(62, 48), ...rod(160, 54), ...rod(202, 62), ...beads([[108, 92], [124, 84], [118, 60], [40, 20], [180, 18], [130, 26]])],
+    on: [shape('epithelium', 'M-4 74H244V130H-4Z'), ...pill(40, 16), shape('target', disc(120, 23, 9)), shape('substrate', box(158, 14, 18, 18, 3)), cross(48, 60, 6), cross(118, 60, 6), cross(190, 60, 6)],
+  },
+  'vomit-doors': {
+    base: [shape('organ', disc(120, 74, 30)), ...([[24, 24], [216, 24], [24, 124], [216, 124]] as Point[]).map(([x, y]) => shape('substrate', disc(x, y, 14)))],
+    off: [arrow(40, 34, 90, 58), arrow(200, 34, 150, 58), arrow(40, 114, 90, 90), arrow(200, 114, 150, 90), shape('gut-alarm', disc(120, 74, 14))],
+    on: [arrow(200, 34, 150, 58), arrow(40, 114, 90, 90), arrow(200, 114, 150, 90), shape('crs-dash', 'M40 34L90 58'), ...pill(52, 38), shape('gut-alarm', disc(120, 74, 8))],
+  },
+  'serotonin-nerve': {
+    base: [shape('lumen', box(-4, -4, 248, 44)), ...[0, 1, 2, 3, 4].map((k) => shape('epithelium', box(2 + k * 48, 36, 44, 46, 8))), shape('stroma', box(-4, 82, 248, 76)), shape('crs-curve', 'M20 142H232'), ...[60, 120, 180].map((x) => shape('target', `M${x - 14} 142v-14h6q0 9 8 9t8 -9h6v14z`))],
+    off: [...([[60, 128], [120, 128], [180, 128], [40, 98], [92, 100], [150, 96], [206, 102]] as Point[]).map(([x, y]) => shape('substrate', disc(x, y, 6))), arrow(196, 142, 236, 142)],
+    on: [...([[40, 98], [92, 100], [150, 96], [206, 102]] as Point[]).map(([x, y]) => shape('substrate', disc(x, y, 6))), ...pill(47, 118), ...pill(107, 118), ...pill(167, 118)],
+  },
+  'boat-ear': {
+    base: [shape('gut-drop', 'M-4 116Q20 104 44 116T92 116T140 116T188 116T244 116V156H-4Z'), shape('organ', 'M54 94H186L166 120H76Z'), shape('crs-axis', 'M120 94V34')],
+    off: [shape('inf-cloth', 'M124 36L168 82H124Z'), shape('gut-alarm', disc(206, 34, 14))],
+    on: [shape('inf-cloth', 'M124 36L168 82H124Z'), ...pill(192, 26)],
+  },
+  'gut-bulk': {
+    base: TUBE,
+    off: pellets([[46, 98], [96, 98], [150, 98]]),
+    on: [stool(104, 76, 74, 29), drop(68, 64, 0.8), drop(104, 62, 0.8), drop(140, 64, 0.8), arrow(190, 76, 232, 76)],
+  },
+  'gut-water': {
+    base: TUBE,
+    off: pellets([[46, 98], [96, 98], [150, 98]]),
+    on: [stool(110, 88, 70, 20), ...pill(98, 81), ...([36, 84, 136, 188] as number[]).map((x) => arrow(x, 24, x, 56)), drop(60, 46), drop(110, 44), drop(162, 46), arrow(196, 90, 234, 90)],
+  },
+  'gut-oil': {
+    base: TUBE,
+    off: [stool(110, 80, 60, 28)],
+    on: [shape('gut-raft', box(-8, 40, 256, 9)), shape('gut-raft', box(-8, 101, 256, 9)), stool(110, 75, 60, 25), arrow(180, 75, 232, 75)],
+  },
+  'gut-push': {
+    base: TUBE,
+    off: [stool(110, 82, 40, 24)],
+    on: [...squeeze([44], 26), ...pill(31, 5), stool(128, 78, 40, 24), arrow(180, 78, 232, 78)],
+  },
+  'gut-opioid': {
+    base: [...TUBE, ...nerve(120, 118)],
+    off: [shape('toxic', disc(120, 118, 5)), ...pellets([[46, 90], [96, 86], [150, 90]])],
+    on: [...pill(107, 111), ...squeeze([40], 24), stool(124, 74, 40, 22), arrow(174, 74, 232, 74), shape('toxic', disc(160, 12, 5)), shape('toxic', disc(84, 12, 5))],
+  },
+  'gut-leak': {
+    base: TUBE,
+    off: [...([30, 72, 114, 156, 198] as number[]).map((x) => arrow(x, 24, x, 56)), ...([[50, 60], [92, 72], [134, 60], [176, 74], [70, 84], [156, 86], [214, 66], [114, 86]] as Point[]).map(([x, y]) => drop(x, y)), arrow(20, 98, 226, 98)],
+    on: [arrow(114, 24, 114, 56), drop(92, 72), drop(156, 78), ...pill(24, 24), ...pill(190, 24)],
+  },
+  'gut-slow': {
+    base: TUBE,
+    off: [...squeeze([40, 130], 20), drop(84, 60), drop(178, 62), arrow(70, 96, 112, 96), arrow(160, 96, 228, 96)],
+    on: [stool(90, 80, 44, 20), ...pill(180, 24), arrow(196, 76, 214, 76), ...([60, 120] as number[]).map((x) => arrow(x, 60, x, 26))],
+  },
+  'salt-sugar-door': {
+    base: [shape('lumen', box(-4, -4, 248, 70)), ...[0, 2].map((k) => shape('epithelium', box(6 + k * 78, 62, 72, 66, 10))), shape('epithelium', box(84, 62, 24, 66, 8)), shape('epithelium', box(132, 62, 24, 66, 8)), shape('plasma', box(-4, 130, 248, 28))],
+    off: [shape('transporter', box(108, 62, 24, 20, 4)), drop(48, 20), drop(90, 26), drop(160, 18), drop(204, 26)],
+    on: [shape('substrate', box(111, 28, 18, 18, 3)), ...beads([[104, 16], [136, 16]], 7), arrow(120, 50, 120, 124), drop(94, 132, 0.8), drop(146, 132, 0.8), drop(72, 132, 0.8), drop(204, 26)],
+  },
+  'gut-cramp': {
+    base: TUBE,
+    off: [...squeeze([120], 33), stool(48, 76, 28, 18), shape('pain-flame', 'M120 2l8 14h-6l6 14l-16 -18h7l-7 -10z')],
+    on: [stool(60, 76, 28, 18), ...pill(107, 4), arrow(100, 76, 226, 76)],
+  },
+};
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}

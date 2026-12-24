@@ -1,0 +1,178 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-di-noe
+    type: qru
+    tracks: [all]
+    stem: "Nourrisson de 8 mois avec diarrhée. On lui donne de l'eau et du soda. Pourquoi se déshydrate-t-il ?"
+    options:
+      - { text: "Il boit trop" }
+      - { text: "Il manque du sel, dans la bonne proportion avec le sucre", correct: true }
+      - { text: "L'eau est trop froide" }
+      - { text: "Le lait empêche l'eau d'entrer" }
+    explanation: "Sel et sucre entrent ensemble et l'eau les suit."
+    sources: [rehydratation-gfhgnp-2022, rdp-sro-2020]
+
+  - id: q-di-signes
+    type: qrm
+    tracks: [all]
+    stem: "Quels signes font craindre une déshydratation chez l'enfant ?"
+    options:
+      - { text: "Pleurs sans larmes", correct: true }
+      - { text: "Yeux creux", correct: true }
+      - { text: "Nez qui coule" }
+      - { text: "Très peu de couches mouillées", correct: true }
+    explanation: "Aucun signe ne suffit seul. Trois ensemble : hôpital."
+    sources: [rehydratation-gfhgnp-2022, rehydratation-oms-msf-2025]
+
+  - id: q-di-sang
+    type: qru
+    tracks: [all]
+    stem: "Adulte : 39 °C, selles avec du sang. Quel conseil ?"
+    options:
+      - { text: "Lopéramide, 2 gélules" }
+      - { text: "Racécadotril, 3 fois par jour" }
+      - { text: "Attendre 7 jours" }
+      - { text: "Boire, et médecin le jour même, sans lopéramide ni racécadotril", correct: true }
+    explanation: "Fièvre et sang : l'intestin est envahi. Il ne faut pas garder le germe à l'intérieur."
+    sources: [rcp-loperamide, rcp-racecadotril]
+
+  - id: q-di-calc
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Racécadotril 1,5 mg/kg par prise. Enfant fictif de 18 kg. Quelle dose théorique par prise, en mg ?"
+    answer: "27"
+    explanation: "1,5 × 18 = 27 mg. En pratique, on donne un sachet de 30 mg : il vaut pour toute la tranche de 13 à 27 kg."
+    sources: [rcp-racecadotril-enfant]
+
+  - id: q-di-mec
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quelle phrase est juste ?"
+    options:
+      - { text: "Le lopéramide ralentit l'intestin, le racécadotril réduit la sécrétion d'eau", correct: true }
+      - { text: "Le lopéramide tue les bactéries" }
+      - { text: "Le racécadotril absorbe les gaz" }
+      - { text: "Les deux remplacent la réhydratation" }
+    explanation: "Aucun ne remplace la solution de réhydratation."
+    sources: [rcp-loperamide, rcp-racecadotril]
+
+  - id: q-di-iec
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient sous ramipril. On envisage du racécadotril. Quel risque ?"
+    options:
+      - { text: "Potassium trop bas" }
+      - { text: "Constipation sévère" }
+      - { text: "Angiœdème", correct: true }
+      - { text: "Convulsions" }
+    explanation: "Les deux augmentent la bradykinine. On évite l'association."
+    sources: [rcp-racecadotril]
+
+  - id: q-di-atb
+    type: qru
+    tracks: [all]
+    stem: "Sous antibiotique depuis 5 jours : dix selles liquides par jour, 38,7 °C. Que faire ?"
+    options:
+      - { text: "Lopéramide et repos" }
+      - { text: "Médecin le jour même, pas de lopéramide", correct: true }
+      - { text: "Doubler l'antibiotique" }
+      - { text: "Un antispasmodique et attendre" }
+    explanation: "Une colite à Clostridioides difficile est possible : on évite tout ralentisseur."
+    sources: [rcp-loperamide, spilf-icd-2021]
+
+  - id: q-di-enfant
+    type: qru
+    tracks: [all]
+    stem: "Enfant de 3 ans, diarrhée, joue et boit. Quel traitement est essentiel ?"
+    options:
+      - { text: "Lopéramide" }
+      - { text: "Jeûne de 24 heures" }
+      - { text: "Antiémétique" }
+      - { text: "Solution de réhydratation, et repas habituels", correct: true }
+    explanation: "Le lopéramide en gélule est contre-indiqué avant 8 ans."
+    sources: [rehydratation-gfhgnp-2022, rcp-loperamide]
+
+  - id: q-di-prep
+    type: qru
+    tracks: [all]
+    stem: "Un parent verse un sachet de SRO dans deux fois trop d'eau « pour que ça dure ». Que lui dire ?"
+    options:
+      - { text: "Refaire : la quantité d'eau de la boîte est à respecter", correct: true }
+      - { text: "C'est mieux, c'est moins salé" }
+      - { text: "Ajouter du sucre pour compenser" }
+      - { text: "Ajouter une pincée de sel" }
+    explanation: "Un sachet dans 200 mL, sans rien ajouter."
+    sources: [rdp-sro-2020]
+
+  - id: q-di-spasme
+    type: qru
+    tracks: [all]
+    stem: "Douleur du ventre fixe depuis 6 heures, 38,5 °C, ventre dur. Donner du phloroglucinol ?"
+    options:
+      - { text: "Oui, 2 comprimés" }
+      - { text: "Oui, 6 comprimés d'un coup" }
+      - { text: "Non : ce n'est pas une simple crampe, avis médical urgent", correct: true }
+      - { text: "Oui, avec du lopéramide" }
+    explanation: "Un antispasmodique soulage des spasmes. Il ne doit pas retarder un diagnostic."
+    sources: [rcp-phloroglucinol]
+
+  - id: q-di-mater
+    type: qru
+    tracks: [maieutique, medecine, infirmier, pharmacie]
+    stem: "Enceinte de 5 mois, diarrhée sans fièvre depuis ce matin. Que proposer d'abord ?"
+    options:
+      - { text: "Racécadotril" }
+      - { text: "Boire, solution de réhydratation si besoin", correct: true }
+      - { text: "Diosmectite" }
+      - { text: "Lopéramide d'office" }
+    explanation: "Racécadotril et diosmectite sont à éviter. Avec de la fièvre : consultation le jour même."
+    sources: [rcp-racecadotril, rcp-diosmectite]
+
+  - id: q-di-reed
+    type: qru
+    tracks: [reeducation, odontologie, maieutique, infirmier]
+    stem: "Personne de 82 ans, diarrhée depuis deux jours, confuse, vertiges debout. Que faire ?"
+    options:
+      - { text: "Séance habituelle" }
+      - { text: "Lui conseiller moins de boisson" }
+      - { text: "Revoir la semaine prochaine" }
+      - { text: "Pas d'effort, avis médical le jour même", correct: true }
+    explanation: "Confusion et vertiges font craindre une déshydratation. Ses médicaments sont peut-être à revoir."
+    sources: [rcp-loperamide, has-hta-2016]
+
+  - id: q-di-fievre
+    type: qru
+    tracks: [all]
+    stem: "Adulte : diarrhée et 39,5 °C, sans sang visible. Il demande du lopéramide. Que répondre ?"
+    options:
+      - { text: "Oui, puisqu'il n'y a pas de sang" }
+      - { text: "Non : une forte fièvre suffit à s'abstenir, médecin le jour même", correct: true }
+      - { text: "Oui, à demi-dose" }
+      - { text: "Non, plutôt du racécadotril" }
+    explanation: "La fièvre fait craindre un germe invasif. Le racécadotril est exclu aussi."
+    sources: [rcp-loperamide, rcp-racecadotril]
+
+  - id: q-di-lope-e
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Enfant de 10 ans, diarrhée sans fièvre ni sang. Quelle première dose de lopéramide 2 mg ?"
+    options:
+      - { text: "Aucune : interdit avant 15 ans" }
+      - { text: "2 gélules" }
+      - { text: "4 gélules" }
+      - { text: "1 gélule", correct: true }
+    explanation: "1 gélule d'abord, puis 1 après chaque selle liquide, 6 au plus par jour. La réhydratation reste l'essentiel."
+    sources: [rcp-loperamide]
+
+  - id: q-di-medic
+    type: qrm
+    tracks: [all]
+    stem: "Diarrhée abondante depuis deux jours. Quels traitements habituels imposent un appel au médecin le jour même ?"
+    options:
+      - { text: "Metformine", correct: true }
+      - { text: "Diurétique avec un IEC", correct: true }
+      - { text: "Lithium", correct: true }
+      - { text: "Collyre de larmes artificielles" }
+    explanation: "La perte d'eau et de sel les rend dangereux : rein, acidose lactique, surdosage en lithium."
+    sources: [rcp-metformine, has-hta-2016, rcp-lithium-lp]

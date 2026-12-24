@@ -1,0 +1,166 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-la-marthe
+    type: qru
+    tracks: [all]
+    stem: "Sous morphine depuis trois semaines, sans laxatif. Pas de vraie selle depuis 9 jours, fuites liquides. Que penser ?"
+    options:
+      - { text: "Gastro-entérite" }
+      - { text: "Allergie à la morphine" }
+      - { text: "Fécalome avec fausse diarrhée", correct: true }
+      - { text: "Surdosage en laxatif" }
+    explanation: "Le liquide passe autour du bouchon. Un ralentisseur aggraverait tout."
+    sources: [constipation-snfcp-2017]
+
+  - id: q-la-prem
+    type: qru
+    tracks: [all]
+    stem: "Constipation simple de l'adulte, les habitudes n'ont pas suffi. Que proposer ?"
+    options:
+      - { text: "Macrogol le matin", correct: true }
+      - { text: "Bisacodyl chaque soir" }
+      - { text: "Lavement au phosphate" }
+      - { text: "Naloxégol" }
+    explanation: "Les osmotiques et les fibres viennent en premier."
+    sources: [constipation-snfcp-2017, rcp-macrogol]
+
+  - id: q-la-opi
+    type: qru
+    tracks: [all]
+    stem: "On commence de la morphine. Quand commencer le laxatif ?"
+    options:
+      - { text: "Après une semaine" }
+      - { text: "Au troisième jour sans selle" }
+      - { text: "Seulement après 70 ans" }
+      - { text: "Le premier jour", correct: true }
+    explanation: "L'intestin ne s'habitue pas à l'opioïde : le laxatif est systématique."
+    sources: [has-opioides-2022, constipation-snfcp-2017]
+
+  - id: q-la-assoc
+    type: qrm
+    tracks: [all]
+    stem: "Quelles associations famille et mécanisme sont justes ?"
+    options:
+      - { text: "Macrogol : garde l'eau", correct: true }
+      - { text: "Ispaghul : augmente le volume", correct: true }
+      - { text: "Paraffine : fait contracter le côlon" }
+      - { text: "Bisacodyl : stimule la paroi", correct: true }
+    explanation: "La paraffine lubrifie : la selle glisse."
+    sources: [rcp-macrogol, rcp-ispaghul, rcp-paraffine, rcp-bisacodyl]
+
+  - id: q-la-paraf
+    type: qru
+    tracks: [all]
+    stem: "Patient de 80 ans qui fait des fausses routes. Quel laxatif éviter ?"
+    options:
+      - { text: "Macrogol" }
+      - { text: "Paraffine", correct: true }
+      - { text: "Lactulose" }
+      - { text: "Suppositoire" }
+    explanation: "L'huile inhalée abîme le poumon. Attention aussi au macrogol si ses boissons sont épaissies à l'amidon : elles redeviennent liquides."
+    sources: [rcp-paraffine, rcp-macrogol]
+
+  - id: q-la-delai
+    type: qru
+    tracks: [all]
+    stem: "Macrogol pris hier matin, pas de selle ce matin. Ventre souple, aucune douleur. Que conseiller ?"
+    options:
+      - { text: "Tripler la dose" }
+      - { text: "Ajouter bisacodyl et lavement" }
+      - { text: "Continuer : l'effet vient en 24 à 48 heures", correct: true }
+      - { text: "Arrêter, c'est un échec" }
+    explanation: "On juge après deux jours."
+    sources: [rcp-macrogol]
+
+  - id: q-la-occ
+    type: qru
+    tracks: [all]
+    stem: "Ventre dur et gonflé, vomissements, ni selle ni gaz depuis hier. Que faire ?"
+    options:
+      - { text: "Macrogol, 2 sachets" }
+      - { text: "Lavement" }
+      - { text: "Ispaghul" }
+      - { text: "Le 15", correct: true }
+    explanation: "Occlusion possible : tout laxatif est contre-indiqué."
+    sources: [rcp-macrogol, rcp-bisacodyl]
+
+  - id: q-la-k
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, reeducation]
+    stem: "Bisacodyl tous les jours depuis six mois : crampes, fatigue, palpitations. Quel ion doser d'abord ?"
+    options:
+      - { text: "Potassium", correct: true }
+      - { text: "Fer" }
+      - { text: "Zinc" }
+      - { text: "Iode" }
+    explanation: "Il part avec les selles liquides. Trop bas, il allonge le QT et favorise les torsades de pointes."
+    sources: [rcp-bisacodyl]
+
+  - id: q-la-perip
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Constipation sous opioïde, laxatifs bien pris sans effet, pas d'occlusion. Quel médicament déplace l'opioïde dans l'intestin sans supprimer l'antalgie ?"
+    options:
+      - { text: "Naloxone en injection" }
+      - { text: "Lopéramide" }
+      - { text: "Naloxégol", correct: true }
+      - { text: "Prucalopride" }
+    explanation: "Il passe très peu dans le cerveau."
+    sources: [ema-naloxegol, ema-methylnaltrexone]
+
+  - id: q-la-gross
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Enceinte de 6 mois, constipée sous fer. Quel laxatif d'abord ?"
+    options:
+      - { text: "Bisacodyl" }
+      - { text: "Macrogol", correct: true }
+      - { text: "Paraffine pendant trois mois" }
+      - { text: "Lavement au phosphate" }
+    explanation: "Le bisacodyl est déconseillé pendant la grossesse."
+    sources: [constipation-snfcp-2017, rcp-bisacodyl]
+
+  - id: q-la-dent
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Codéine prescrite après une chirurgie de la bouche. Que manque-t-il sur l'ordonnance ?"
+    options:
+      - { text: "Un antiacide" }
+      - { text: "Un antihistaminique" }
+      - { text: "Un antibiotique, d'office" }
+      - { text: "Un laxatif osmotique", correct: true }
+    explanation: "Toute ordonnance d'opioïde comporte un laxatif."
+    sources: [has-opioides-2022, constipation-snfcp-2017]
+
+  - id: q-la-qroc
+    type: qroc
+    tracks: [all]
+    stem: "Une masse de selles dures, bloquée dans le rectum, s'appelle un … Complétez."
+    answer: "fécalome"
+    explanation: "On le cherche par le toucher rectal."
+    sources: [constipation-snfcp-2017]
+
+  - id: q-la-clari
+    type: qru
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Patient sous morphine et naloxégol, avec une infection dentaire. Quel antibiotique est contre-indiqué à cause du naloxégol ?"
+    options:
+      - { text: "Amoxicilline" }
+      - { text: "Clarithromycine", correct: true }
+      - { text: "Métronidazole" }
+      - { text: "Clindamycine" }
+    explanation: "Elle inhibe fortement le CYP3A4 : le taux de naloxégol monte."
+    sources: [ema-naloxegol]
+
+  - id: q-la-epais
+    type: qru
+    tracks: [reeducation, infirmier, medecine, pharmacie]
+    stem: "Après un AVC, un patient boit des liquides épaissis à l'amidon. On y verse son sachet de macrogol. Quel danger ?"
+    options:
+      - { text: "La boisson durcit et bouche l'œsophage" }
+      - { text: "Le macrogol perd tout effet" }
+      - { text: "La boisson redevient liquide : fausse route", correct: true }
+      - { text: "Le potassium monte" }
+    explanation: "Le macrogol annule l'effet de l'amidon. On appelle le prescripteur ou le pharmacien pour changer l'un des deux."
+    sources: [rcp-macrogol]

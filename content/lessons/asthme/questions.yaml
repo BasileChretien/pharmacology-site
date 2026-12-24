@@ -1,0 +1,170 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-as2-malik
+    type: qru
+    tracks: [all]
+    stem: "Un flacon de salbutamol par mois, aucun traitement de fond. Quelle phrase est juste ?"
+    options:
+      - { text: "L'asthme est contrôlé, puisque le spray soulage" }
+      - { text: "Il faut passer au salmétérol seul" }
+      - { text: "Il faut arrêter le salbutamol" }
+      - { text: "C'est un double facteur de risque de décès par asthme", correct: true }
+    explanation: "L'inflammation n'est pas traitée. Il faut un corticoïde inhalé, et garder un secours."
+    sources: [asthme-splf-2021]
+
+  - id: q-as2-palier
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adulte, asthme non contrôlé sous béclométasone à faible dose. Prise et geste vérifiés. Quelle étape ?"
+    options:
+      - { text: "Tripler la béclométasone" }
+      - { text: "Ajouter un bêta-2 de longue durée, dans la même association", correct: true }
+      - { text: "Prednisolone tous les jours" }
+      - { text: "Remplacer par le salmétérol seul" }
+    explanation: "C'est le palier 3. La faible dose apporte déjà l'essentiel du bénéfice."
+    sources: [asthme-splf-2021]
+
+  - id: q-as2-avant
+    type: qrm
+    tracks: [all]
+    stem: "Asthme mal contrôlé. Que vérifier avant d'augmenter ?"
+    options:
+      - { text: "Le geste", correct: true }
+      - { text: "La prise réelle", correct: true }
+      - { text: "Le tabac et les autres causes", correct: true }
+      - { text: "Le taux de cholestérol" }
+    explanation: "Un traitement mal pris n'a pas échoué : il n'a pas été essayé."
+    sources: [asthme-splf-2021]
+
+  - id: q-as2-enfcalc
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Crise d'asthme. Enfant fictif de 24 kg. Combien de bouffées de salbutamol 100 µg par série ?"
+    answer: "12"
+    explanation: "1 bouffée pour 2 kg : 24 ÷ 2 = 12, entre 4 et 15."
+    sources: [asthme-enfant-sp2a-2024]
+
+  - id: q-as2-pred
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Crise d'asthme. Adulte fictif de 90 kg, prednisolone 1 mg/kg par jour. Dose à prescrire, en mg par jour ?"
+    answer: "60"
+    explanation: "Le calcul donne 90 mg, mais le maximum est de 60 mg par jour."
+    sources: [asthme-splf-2021]
+
+  - id: q-as2-signes
+    type: qrm
+    tracks: [all]
+    stem: "Adulte en crise d'asthme. Quels signes imposent d'appeler le 15 ?"
+    options:
+      - { text: "Mots isolés", correct: true }
+      - { text: "SpO₂ à 96 %" }
+      - { text: "Fréquence respiratoire à 32 par minute", correct: true }
+      - { text: "SpO₂ à 89 %", correct: true }
+    explanation: "Détresse : parole par mots, plus de 25 respirations par minute, SpO₂ sous 92 %."
+    sources: [asthme-splf-2021]
+
+  - id: q-as2-monte
+    type: qru
+    tracks: [all]
+    stem: "Enfant de 7 ans sous montélukast depuis deux semaines : cauchemars, colères nouvelles. Que faire ?"
+    options:
+      - { text: "Donner le comprimé le matin" }
+      - { text: "Attendre la prochaine consultation" }
+      - { text: "Appeler le médecin le jour même : effet connu, traitement à réévaluer", correct: true }
+      - { text: "Doubler la dose" }
+    explanation: "Les effets psychiques sont décrits à tout âge."
+    sources: [rcp-montelukast]
+
+  - id: q-as2-gross
+    type: qru
+    tracks: [all]
+    stem: "Enceinte de 3 mois, asthme bien contrôlé sous corticoïde inhalé et formotérol. Que conseiller ?"
+    options:
+      - { text: "Continuer, à la même dose", correct: true }
+      - { text: "Garder le formotérol seul" }
+      - { text: "Arrêter jusqu'au deuxième trimestre" }
+      - { text: "Remplacer par du tiotropium" }
+    explanation: "Le risque vient de l'asthme mal contrôlé."
+    sources: [asthme-splf-2021]
+
+  - id: q-as2-bouche
+    type: qru
+    tracks: [all]
+    stem: "Plaques blanches dans la bouche sous corticoïde inhalé. Quelle prévention ?"
+    options:
+      - { text: "Prendre le spray à jeun" }
+      - { text: "Arrêter le corticoïde" }
+      - { text: "Se brosser les dents avant la prise" }
+      - { text: "Rincer la bouche et recracher après chaque prise", correct: true }
+    explanation: "On soigne le muguet, on garde le traitement de fond."
+    sources: [rcp-beclometasone, rcp-budesonide-formoterol]
+
+  - id: q-as2-cible
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Quelle biothérapie bloque le récepteur de l'IL-5 ?"
+    options:
+      - { text: "Omalizumab" }
+      - { text: "Tézépélumab" }
+      - { text: "Benralizumab", correct: true }
+      - { text: "Mépolizumab" }
+    explanation: "Le mépolizumab vise l'IL-5 elle-même, l'omalizumab les IgE, le tézépélumab la TSLP."
+    sources: [asthme-severe-splf-2026]
+
+  - id: q-as2-inter
+    type: qru
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Patient sous budésonide-formotérol. Quel antibiotique éviter ?"
+    options:
+      - { text: "Amoxicilline" }
+      - { text: "Clarithromycine", correct: true }
+      - { text: "Phénoxyméthylpénicilline" }
+      - { text: "Céfixime" }
+    explanation: "Elle freine le CYP3A4 : le budésonide s'accumule."
+    sources: [rcp-budesonide-formoterol]
+
+  - id: q-as2-silence
+    type: qru
+    tracks: [infirmier, medecine, pharmacie, reeducation]
+    stem: "Pendant une crise grave, les sifflements disparaissent. Le patient somnole. Que comprendre ?"
+    options:
+      - { text: "La crise est finie" }
+      - { text: "Le salbutamol a trop agi" }
+      - { text: "Il faut le laisser dormir" }
+      - { text: "Il s'épuise : appel immédiat", correct: true }
+    explanation: "Presque plus d'air ne passe. La somnolence est un signe de détresse."
+    sources: [asthme-splf-2021]
+
+  - id: q-as2-qroc
+    type: qroc
+    tracks: [all]
+    stem: "À l'issue de sa consultation, le patient asthmatique repart avec un plan d'… écrit. Complétez."
+    answer: "action"
+    explanation: "Il dit comment reconnaître la crise, que prendre et quand appeler."
+    sources: [asthme-splf-2021]
+
+  - id: q-as2-grille
+    type: qru
+    tracks: [all]
+    stem: "Depuis un mois : gêne trois fois par semaine, deux réveils la nuit, spray de secours trois fois par semaine, sport abandonné. Que conclure ?"
+    options:
+      - { text: "Asthme contrôlé" }
+      - { text: "Asthme partiellement contrôlé" }
+      - { text: "Asthme non contrôlé", correct: true }
+      - { text: "Crise en cours : le 15" }
+    explanation: "Les quatre réponses sont dans la zone d'alerte. On vérifie la prise et le geste, puis on revoit le traitement."
+    sources: [asthme-enfant-sp2a-2024]
+
+  - id: q-as2-classe
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adulte en crise d'asthme : parole gênée, 23 respirations par minute, SpO₂ 93 %. Comment la classer ?"
+    options:
+      - { text: "Non grave" }
+      - { text: "Grave, sans signe de détresse", correct: true }
+      - { text: "Détresse respiratoire" }
+      - { text: "On ne peut pas la classer sans radiographie" }
+    explanation: "Plus de 20 par minute et SpO₂ sous 94 % : grave. La détresse commence à plus de 25 par minute, ou sous 92 %."
+    sources: [asthme-splf-2021]

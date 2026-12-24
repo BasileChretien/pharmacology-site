@@ -1,0 +1,158 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-ae-ines
+    type: qru
+    tracks: [all]
+    stem: "Jeune femme sous métoclopramide : cou en arrière, mâchoire bloquée, elle est consciente. Quel diagnostic ?"
+    options:
+      - { text: "Crise d'épilepsie" }
+      - { text: "Tétanos" }
+      - { text: "Dystonie aiguë due au médicament", correct: true }
+      - { text: "Crise d'angoisse" }
+    explanation: "Elle touche surtout les jeunes. On arrête, on appelle : un traitement la calme."
+    sources: [rcp-metoclopramide]
+
+  - id: q-ae-calc
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Métoclopramide : maximum 0,5 mg/kg par jour, sans dépasser 30 mg. Patiente fictive de 48 kg, 3 prises par jour. Dose maximale par prise, en mg ?"
+    answer: "8"
+    explanation: "0,5 × 48 = 24 mg par jour, moins que 30 mg. 24 ÷ 3 = 8 mg par prise."
+    sources: [rcp-metoclopramide]
+
+  - id: q-ae-rein
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Métoclopramide, 30 mg par jour prévus. Clairance de la créatinine à 40 mL/min. Dose par jour à donner, en mg ?"
+    answer: "15"
+    explanation: "Entre 15 et 60 mL/min, on diminue de moitié."
+    sources: [rcp-metoclopramide]
+
+  - id: q-ae-park
+    type: qru
+    tracks: [all]
+    stem: "Patient parkinsonien sous lévodopa, qui vomit. Quel médicament refuser ?"
+    options:
+      - { text: "Dompéridone, cœur et QT normaux" }
+      - { text: "Solution de réhydratation" }
+      - { text: "Ondansétron, sans apomorphine" }
+      - { text: "Métoclopramide", correct: true }
+    explanation: "Il bloque la dopamine dans le cerveau : le patient se fige."
+    sources: [rcp-metoclopramide]
+
+  - id: q-ae-domp
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Quelles situations interdisent la dompéridone ?"
+    options:
+      - { text: "QT long", correct: true }
+      - { text: "Insuffisance cardiaque", correct: true }
+      - { text: "Migraine" }
+      - { text: "Prise de clarithromycine", correct: true }
+    explanation: "Le cœur est le danger. Les inhibiteurs puissants du CYP3A4 font monter son niveau."
+    sources: [rcp-domperidone]
+
+  - id: q-ae-cis
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Cisplatine demain. Quelle prévention est complète ?"
+    options:
+      - { text: "Métoclopramide seul" }
+      - { text: "Aprépitant, ondansétron, dexaméthasone, olanzapine", correct: true }
+      - { text: "Ondansétron seul" }
+      - { text: "Rien, puis on avise" }
+    explanation: "Risque de plus de 90 % : on bloque plusieurs routes à la fois."
+    sources: [nvai-afsos-2024]
+
+  - id: q-ae-j3
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une patiente vomit au jour 3 de sa cure, alors qu'une prévention était prescrite. Quelle est la première question à poser ?"
+    options:
+      - { text: "Les médicaments prévus ont-ils été pris, au bon moment ?", correct: true }
+      - { text: "Faut-il arrêter la chimiothérapie ?" }
+      - { text: "Peut-on doubler le même médicament ?" }
+      - { text: "Le patient a-t-il voyagé ?" }
+    explanation: "Ensuite : une autre cause ? Puis on ajoute une autre classe."
+    sources: [nvai-afsos-2024]
+
+  - id: q-ae-voy
+    type: qru
+    tracks: [all]
+    stem: "Traversée demain à 8 heures. Quand coller le patch de scopolamine ?"
+    options:
+      - { text: "En montant à bord" }
+      - { text: "Trois jours avant" }
+      - { text: "La veille au soir", correct: true }
+      - { text: "Dès la première nausée" }
+    explanation: "Il faut 6 à 12 heures. Un seul patch, pour 72 heures."
+    sources: [rcp-scopolamine]
+
+  - id: q-ae-gross
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Grossesse de 8 semaines. Nausées malgré les mesures simples, sans perte de poids. Quel médicament proposer d'abord ?"
+    options:
+      - { text: "Ondansétron" }
+      - { text: "Scopolamine" }
+      - { text: "Aprépitant" }
+      - { text: "Doxylamine et pyridoxine", correct: true }
+    explanation: "Elle se prend tous les jours et donne sommeil. L'ondansétron est à éviter au premier trimestre."
+    sources: [rcp-ondansetron, rcp-doxylamine-pyridoxine]
+
+  - id: q-ae-contra
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Patiente sous pilule, trois jours d'aprépitant. Que lui dire ?"
+    options:
+      - { text: "Doubler la pilule trois jours" }
+      - { text: "Ajouter une contraception non hormonale, pendant et 2 mois après", correct: true }
+      - { text: "Rien : pas d'interaction" }
+      - { text: "Arrêter la pilule" }
+    explanation: "L'aprépitant modifie la destruction des hormones."
+    sources: [ema-aprepitant]
+
+  - id: q-ae-enf
+    type: qru
+    tracks: [all]
+    stem: "Enfant de 3 ans, gastro-entérite, vomit depuis ce matin, joue encore. Que donner ?"
+    options:
+      - { text: "Une solution de réhydratation, en petites quantités", correct: true }
+      - { text: "Du métoclopramide" }
+      - { text: "De la dompéridone" }
+      - { text: "De l'ondansétron" }
+    explanation: "Aucun antiémétique n'est recommandé à la maison."
+    sources: [rehydratation-gfhgnp-2022]
+
+  - id: q-ae-torti
+    type: qru
+    tracks: [reeducation, odontologie, infirmier]
+    stem: "Torticolis brutal chez un homme de 20 ans. Il a pris « quelque chose contre les vomissements » ce matin. Que faire ?"
+    options:
+      - { text: "Manipuler le cou" }
+      - { text: "Appliquer du chaud et revoir demain" }
+      - { text: "Étirements doux" }
+      - { text: "Ne pas manipuler, médecin tout de suite", correct: true }
+    explanation: "Une dystonie aiguë est possible."
+    sources: [rcp-metoclopramide]
+
+  - id: q-ae-qroc
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "L'ondansétron bloque un récepteur d'un messager de l'intestin : la … Complétez."
+    answer: "sérotonine"
+    explanation: "C'est le récepteur 5-HT3."
+    sources: [rcp-ondansetron]
+
+  - id: q-ae-qt
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Ondansétron prévu. Potassium à 2,9 mmol/L après trois jours de diarrhée. Que faire ?"
+    options:
+      - { text: "Donner l'ondansétron, le potassium attendra" }
+      - { text: "Corriger d'abord le potassium", correct: true }
+      - { text: "Remplacer par la dompéridone" }
+      - { text: "Doubler la dose d'ondansétron" }
+    explanation: "Un potassium bas et un QT allongé exposent à un trouble du rythme grave. La dompéridone serait contre-indiquée."
+    sources: [rcp-ondansetron, rcp-domperidone]
