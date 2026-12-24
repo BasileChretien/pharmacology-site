@@ -1,0 +1,219 @@
+---
+// Pictograms of the lessons on tuberculosis, viruses, fungi, parasites and antiseptics, drawn
+// inside the <svg> of Scene.astro. They hold no text. A rod is a bacterium, a disc with spikes
+// is a virus, a capsule is the medicine. Every shape is a path built here.
+export const MICROBES_SCENES = [
+  'tb-team',
+  'tb-sleep',
+  'orange-tears',
+  'eye-colour',
+  'virus-copy',
+  'virus-key',
+  'virus-release',
+  'hiv-copy',
+  'hiv-paste',
+  'hiv-cut',
+  'viral-load',
+  'fungus-hole',
+  'fungus-chain',
+  'fungus-wall',
+  'nail-grow',
+  'malaria-cycle',
+  'malaria-days',
+  'heme-toxic',
+  'worm-grip',
+  'mite-eggs',
+  'laundry',
+  'skin-dry',
+  'no-mix',
+  'clean-first',
+] as const;
+export type MicrobesSceneName = (typeof MICROBES_SCENES)[number];
+
+import { arrow, box, ellipse, metabolite, pill, r, shape, type Picture, type Shape } from '../lib/scene-shapes';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+type Point = [number, number];
+const disc = (cx: number, cy: number, radius: number): string => ellipse(cx, cy, radius, radius);
+const cross = (x: number, y: number, k = 8): Shape => shape('pain-stop', `M${x - k} ${y - k}L${x + k} ${y + k}M${x + k} ${y - k}L${x - k} ${y + k}`);
+const beads = (list: Point[], radius = 6): Shape[] => list.map(([x, y]) => shape('ion', disc(x, y, radius)));
+
+// ---------------------------------------------------------------- Germs
+const rod = (x: number, y: number): Shape[] => [shape('organ', box(x, y, 34, 16, 8))];
+const tough = (x: number, y: number): Shape[] => [...rod(x, y), shape('target', box(x + 12, y - 2, 10, 20, 2))];
+const broken = (x: number, y: number): Shape[] => [shape('organ', `M${x + 8} ${y}h6l-4 5l5 5l-4 6h-3a8 8 0 0 1 0 -16z`), shape('organ', `M${x + 26} ${y + 3}h4a8 8 0 0 1 0 16h-7l4 -6l-5 -5z`)];
+const small = (x: number, y: number): Shape[] => [shape('organ', box(x, y, 20, 9, 4))];
+const virus = (cx: number, cy: number, radius = 11): Shape[] => {
+  const spikes = Array.from({ length: 8 }, (_, k) => {
+    const [cos, sin] = [Math.cos((k * Math.PI) / 4), Math.sin((k * Math.PI) / 4)];
+    return `M${r(cx + radius * cos)} ${r(cy + radius * sin)}L${r(cx + (radius + 6) * cos)} ${r(cy + (radius + 6) * sin)}`;
+  });
+  return [shape('crs-axis', spikes.join('')), shape('substrate', disc(cx, cy, radius))];
+};
+const triangle = (x: number, y: number): Shape => shape('substrate', `M${x} ${y + 15}L${x + 9} ${y}L${x + 18} ${y + 15}Z`);
+const diamond = (x: number, y: number): Shape => shape('ion', `M${x} ${y + 9}L${x + 9} ${y}L${x + 18} ${y + 9}L${x + 9} ${y + 18}Z`);
+
+// ---------------------------------------------------------------- Backgrounds
+const CELL: Shape[] = [shape('hrt-muscle', box(-6, 90, 252, 66, 10))];
+const NUCLEUS: Shape[] = [shape('hrt-muscle', ellipse(150, 78, 86, 66)), shape('lumen', ellipse(150, 78, 74, 54))];
+const SKIN: Shape[] = [shape('pain-skin', 'M-4 84H244V156H-4Z')];
+const LUNG: Shape[] = [shape('pain-lung', 'M112 12V62Q100 60 96 48Q60 54 40 104Q32 142 50 144Q92 142 108 118Q114 100 112 62M128 12V62Q140 60 144 48Q180 54 200 104Q208 142 190 144Q148 142 132 118Q126 100 128 62')];
+const wave = (x1: number, x2: number, y: number, height = 7, step = 9): string => {
+  let d = '';
+  for (let x = x1; x <= x2; x += 3) d += `${d ? 'L' : 'M'}${x} ${r(y + height * Math.sin((x - x1) / step))}`;
+  return d;
+};
+const drop = (c: string, x: number, y: number): Shape => shape(c, `M${x} ${y}q14 20 14 30a14 14 0 0 1 -28 0q0 -10 14 -30z`);
+const STEROLS = Array.from({ length: 12 }, (_, k) => 6 + k * 20);
+const membrane = (skip: number[]): Shape[] => STEROLS.filter((_, k) => !skip.includes(k)).flatMap((x) => [shape('inf-bone', disc(x + 5, 66, 6)), shape('crs-axis', `M${x + 5} 72V92`), shape('inf-bone', disc(x + 5, 98, 6))]);
+const redCell = (x: number, y: number, radius = 24): Shape[] => [shape('organ', disc(x, y, radius))];
+const seed = (list: Point[]): Shape[] => list.map(([x, y]) => shape('ion', ellipse(x, y, 5, 4)));
+const worm = (x: number, y: number): Shape => shape('crs-curve', `M${x} ${y}q10 -16 20 0t20 0t20 0`);
+const mite = (x: number, y: number): Shape[] => [shape('crs-axis', `M${x - 8} ${y - 6}l-6 -6M${x + 8} ${y - 6}l6 -6M${x - 8} ${y + 6}l-6 6M${x + 8} ${y + 6}l6 6`), shape('organ', ellipse(x, y, 11, 8))];
+const bottle = (x: number, c: string): Shape[] => [shape('hrt-hollow', `M${x + 14} 26h16v14q14 6 14 22v66q0 8 -8 8h-28q-8 0 -8 -8v-66q0 -16 14 -22z`), shape(c, box(x + 5, 78, 34, 52, 5))];
+const TOE: Shape[] = [shape('pain-skin', 'M-4 34H120Q206 34 212 84Q210 130 130 134H-4Z')];
+const NAIL = 'M116 42H176Q204 48 202 74Q190 82 116 80Q104 62 116 42Z';
+
+// ---------------------------------------------------------------- A quantity over time
+const AXES: Shape[] = [shape('crs-axis', 'M20 10V124H232'), shape('crs-dash', 'M20 100H230')];
+const TRIP: Shape[] = [shape('crs-axis', 'M10 104H234'), shape('substrate', box(16, 60, 78, 44, 4)), shape('crs-tick', Array.from({ length: 5 }, (_, k) => `M${94 + k * 34} 98V110`).join(''))];
+
+const PICTURES: Record<MicrobesSceneName, Picture> = {
+  'tb-team': {
+    base: [],
+    off: [...pill(107, 10), ...broken(20, 36), ...broken(176, 32), ...broken(40, 110), ...tough(76, 64), ...tough(130, 60), ...tough(84, 104), ...tough(150, 100)],
+    on: [...pill(62, 10), triangle(108, 9), diamond(146, 8), shape('target', disc(184, 17, 8)), ...broken(20, 44), ...broken(176, 46), ...broken(40, 110), ...broken(100, 60), ...broken(154, 104)],
+  },
+  'tb-sleep': {
+    base: LUNG,
+    off: [...Array.from({ length: 10 }, (_, k) => shape('inf-white', disc(r(70 + 21 * Math.cos((k * Math.PI) / 5)), r(100 + 21 * Math.sin((k * Math.PI) / 5)), 6))), ...small(60, 96)],
+    on: ([[52, 84], [76, 70], [58, 110], [84, 96], [70, 126], [146, 76], [168, 92], [150, 108], [176, 120]] as Point[]).flatMap(([x, y]) => small(x, y)),
+  },
+  'orange-tears': {
+    base: [shape('hrt-hollow', 'M20 62Q70 18 120 62Q70 106 20 62Z')],
+    off: [shape('target', disc(70, 62, 20)), drop('inf-bone', 70, 104), shape('hrt-hollow', 'M156 30H222L214 140H164Z'), shape('inf-bone', 'M160 78H218L213 136H165Z')],
+    on: [shape('target', disc(70, 62, 20)), drop('drug', 70, 104), shape('hrt-hollow', 'M156 30H222L214 140H164Z'), shape('drug', 'M160 78H218L213 136H165Z')],
+  },
+  'eye-colour': {
+    base: [shape('hrt-hollow', 'M50 44Q120 -14 190 44Q120 102 50 44Z'), shape('target', disc(120, 44, 24)), shape('lumen', disc(120, 44, 10))],
+    off: [shape('red-cell', disc(84, 122, 20)), shape('sign-green', disc(156, 122, 20))],
+    on: [shape('inf-rest', disc(84, 122, 20)), shape('inf-rest', disc(156, 122, 20))],
+  },
+  'virus-copy': {
+    base: CELL,
+    off: [...virus(30, 40), ...virus(76, 26), ...virus(122, 44), ...virus(168, 24), ...virus(212, 46), shape('inf-dna', wave(60, 180, 122)), arrow(92, 98, 92, 62), arrow(146, 98, 146, 58)],
+    on: [...virus(168, 34), shape('inf-dna', wave(60, 104, 122)), ...pill(106, 115), cross(150, 122)],
+  },
+  'virus-key': {
+    base: [shape('hrt-muscle', box(8, 14, 224, 126, 34))],
+    off: [...pill(40, 44), arrow(74, 51, 106, 51), ...pill(114, 44), shape('inf-dna', wave(44, 196, 108))],
+    on: [...virus(196, 44, 13), ...pill(40, 44), arrow(74, 51, 106, 51), ...metabolite(114, 44), arrow(132, 64, 132, 88), shape('inf-dna', wave(44, 114, 108)), ...metabolite(114, 101), cross(168, 108)],
+  },
+  'virus-release': {
+    base: CELL,
+    off: [...virus(40, 36), ...virus(120, 24), ...virus(200, 38), arrow(40, 88, 40, 58), arrow(120, 88, 120, 46), arrow(200, 88, 200, 60)],
+    on: [...[36, 78, 120, 162, 204].flatMap((x) => virus(x, 74)), ...pill(44, 40), ...pill(130, 40)],
+  },
+  'hiv-copy': {
+    base: [shape('crs-axis', wave(8, 232, 104))],
+    off: [shape('hrt-muscle', ellipse(150, 80, 34, 40)), shape('inf-dna', wave(8, 146, 66)), arrow(186, 60, 222, 60)],
+    on: [shape('hrt-muscle', ellipse(80, 80, 34, 40)), shape('inf-dna', wave(8, 68, 66)), ...pill(70, 58), cross(128, 66)],
+  },
+  'hiv-paste': {
+    base: NUCLEUS,
+    off: [shape('inf-dna', wave(86, 122, 84)), shape('inf-dna', wave(178, 214, 84)), shape('crs-curve', wave(126, 174, 84)), arrow(28, 40, 120, 70)],
+    on: [shape('inf-dna', wave(86, 214, 84)), shape('crs-curve', wave(8, 52, 26)), ...pill(56, 42), cross(98, 50)],
+  },
+  'hiv-cut': {
+    base: [],
+    off: [...[14, 72, 130, 188].map((x) => shape('inf-bone', box(x, 98, 40, 18, 5))), shape('hrt-muscle', 'M96 22a26 26 0 1 1 -2 40L120 44Z'), arrow(120, 72, 120, 92)],
+    on: [shape('inf-bone', box(14, 98, 214, 18, 5)), shape('hrt-muscle', 'M96 22a26 26 0 1 1 -2 40L120 44Z'), ...pill(88, 36), cross(120, 84, 6)],
+  },
+  'viral-load': {
+    base: AXES,
+    off: [shape('crs-curve', 'M20 40Q60 30 100 38T170 34T230 38'), ...virus(120, 66, 9), ...virus(176, 62, 9), ...virus(64, 68, 9)],
+    on: [shape('crs-curve', 'M20 36C50 40 60 96 110 112S190 116 230 116'), ...[26, 66, 106, 146, 186].flatMap((x) => pill(x, 131))],
+  },
+  'fungus-hole': {
+    base: [],
+    off: [...membrane([]), ...beads([[40, 126], [84, 134], [128, 122], [170, 134], [212, 124]])],
+    on: [...membrane([5, 6]), shape('drug', box(102, 58, 9, 48, 4)), shape('drug', box(129, 58, 9, 48, 4)), ...beads([[40, 126], [120, 122], [120, 82], [120, 44], [98, 24], [142, 22]]), arrow(120, 36, 120, 14)],
+  },
+  'fungus-chain': {
+    base: [shape('substrate', box(12, 66, 26, 26, 4)), arrow(46, 79, 78, 79), shape('substrate', disc(98, 79, 14))],
+    off: [arrow(120, 79, 156, 79), shape('inf-bone', disc(190, 62, 9)), shape('crs-axis', 'M190 71V92'), shape('inf-bone', disc(190, 98, 9))],
+    on: [...pill(124, 72), cross(176, 79), shape('substrate', disc(98, 44, 14)), shape('substrate', disc(98, 114, 14))],
+  },
+  'fungus-wall': {
+    base: [shape('hrt-muscle', disc(120, 78, 44)), shape('lumen', disc(120, 78, 14))],
+    off: Array.from({ length: 18 }, (_, k) => shape('inf-bone', disc(r(120 + 57 * Math.cos((k * Math.PI) / 9)), r(78 + 57 * Math.sin((k * Math.PI) / 9)), 9))),
+    on: [...Array.from({ length: 18 }, (_, k) => k).filter((k) => ![0, 1, 2, 9, 10, 16, 17].includes(k)).map((k) => shape('inf-bone', disc(r(120 + 57 * Math.cos((k * Math.PI) / 9)), r(78 + 57 * Math.sin((k * Math.PI) / 9)), 9))), ...pill(190, 72), ...pill(24, 72), ...beads([[172, 58], [178, 98]], 5)],
+  },
+  'nail-grow': {
+    base: [...TOE],
+    off: [shape('pain-flame', NAIL), shape('pain-crack', 'M140 46L150 58L142 68L156 78M178 48L170 60L180 70')],
+    on: [shape('inf-nail', NAIL), shape('pain-flame', 'M184 44Q204 50 202 74Q196 78 184 79Z'), arrow(124, 104, 176, 104)],
+  },
+  'malaria-cycle': {
+    base: [],
+    off: [shape('organ', 'M14 44Q60 14 150 30Q222 40 228 66Q206 92 150 94Q110 128 60 126Q12 122 14 44Z'), ...seed([[60, 62], [76, 78], [92, 60], [64, 92], [110, 76], [138, 58], [156, 70]])],
+    on: [...([[42, 42], [104, 34], [168, 46], [66, 104], [132, 98], [198, 106]] as Point[]).flatMap(([x, y]) => redCell(x, y)), ...seed([[36, 38], [48, 48], [110, 30], [126, 102], [138, 92], [192, 102], [204, 112]])],
+  },
+  'malaria-days': {
+    base: TRIP,
+    off: [...pill(18, 40), ...pill(56, 40), ...pill(96, 80)],
+    on: [...pill(18, 40), ...pill(56, 40), ...[96, 130, 164, 198].flatMap((x) => pill(x, 80))],
+  },
+  'heme-toxic': {
+    base: [shape('organ', disc(120, 76, 64))],
+    off: [shape('ion', ellipse(120, 76, 30, 24)), shape('inf-nucleus', disc(112, 72, 7))],
+    on: [shape('ion', 'M98 58L116 56L108 74L120 84L104 96Q86 88 90 70Z'), shape('ion', 'M132 60Q152 66 150 82Q144 98 128 98L134 84L124 74Z'), ...pill(107, 22), arrow(120, 40, 120, 54)],
+  },
+  'worm-grip': {
+    base: [shape('hrt-muscle', box(-6, 14, 252, 122, 12)), shape('lumen', box(-6, 34, 252, 82, 8))],
+    off: [worm(16, 52), worm(92, 70), worm(162, 52), worm(46, 98), worm(130, 102)],
+    on: [shape('crs-curve', 'M96 62h52M60 96h52M152 96h40'), ...pill(24, 60), ...pill(26, 92), arrow(196, 76, 234, 76)],
+  },
+  'mite-eggs': {
+    base: [...SKIN, shape('lumen', 'M30 84V112H204V126H16V84Z')],
+    off: [...mite(178, 118).slice(1), cross(178, 118), ...seed([[60, 119], [82, 119], [104, 119], [126, 119]]), ...pill(107, 44)],
+    on: [cross(60, 119, 5), cross(88, 119, 5), cross(116, 119, 5), ...pill(76, 44), ...pill(136, 44)],
+  },
+  laundry: {
+    base: [],
+    off: [shape('inf-cloth', 'M20 112Q50 60 96 74Q140 40 176 78Q216 84 222 112V132H20Z'), ...mite(76, 98), ...mite(130, 88), ...mite(180, 106)],
+    on: [shape('hrt-hollow', box(56, 8, 128, 134, 8)), shape('crs-axis', 'M56 36H184'), shape('hrt-hollow', disc(120, 88, 42)), shape('inf-cloth', 'M86 100Q104 74 124 90Q142 76 154 100Q142 124 120 122Q96 122 86 100Z'), shape('pain-flame', disc(76, 22, 6)), cross(120, 102, 7)],
+  },
+  'skin-dry': {
+    base: SKIN,
+    off: [shape('substrate', 'M50 84Q120 52 190 84Z'), ...rod(66, 86), ...rod(120, 92), ...rod(166, 88)],
+    on: [...broken(58, 88), ...broken(110, 90), ...broken(164, 88), shape('hrt-hollow', disc(120, 38, 26)), shape('crs-axis', 'M120 22V38L132 46')],
+  },
+  'no-mix': {
+    base: bottle(36, 'pain-flame'),
+    off: [...bottle(156, 'substrate'), shape('crs-axis', 'M96 92H146M121 67V117'), cross(121, 28, 12)],
+    on: [shape('pain-skin', box(130, 98, 104, 40, 8)), arrow(90, 92, 126, 110), ...broken(160, 106)],
+  },
+  'clean-first': {
+    base: [shape('pain-skin', 'M-4 84H76Q90 124 120 124T164 84H244V156H-4Z')],
+    off: [shape('organ', 'M80 86H160Q150 120 120 120T80 86Z'), ...rod(94, 90), ...rod(112, 104).slice(0, 1), drop('pain-flame', 120, 14), cross(120, 72, 7)],
+    on: [shape('organ', 'M88 110Q104 122 120 122T152 110Q138 118 120 118T88 110Z'), drop('pain-flame', 120, 14), arrow(120, 62, 120, 104), ...broken(186, 60)],
+  },
+};
+
+const picture = (PICTURES as Record<string, Picture>)[name];
+---
+
+{
+  picture && (
+    <>
+      {picture.base.map((s) => <path class={s.c} d={s.d} />)}
+      <g class="s-off">{picture.off.map((s) => <path class={s.c} d={s.d} />)}</g>
+      <g class="s-on">{picture.on.map((s) => <path class={s.c} d={s.d} />)}</g>
+    </>
+  )
+}

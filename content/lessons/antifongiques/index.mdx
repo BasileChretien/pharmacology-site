@@ -1,0 +1,503 @@
+---
+title: "Les antifongiques : du pied d'athlète à la candidémie"
+summary: "Une membrane, une paroi : les points faibles du champignon. Sur la peau, une crème suffit souvent. Par la bouche, l'ordonnance entière compte."
+level: cycle-2
+tracks: [all]
+curriculum: [med-r2c:177, pha-internat:33, mai-rx-femmes, mai-rx-nouveau-nes, ipa-rx-urgences, podo-prescription]
+review:
+  status: drafted
+sources:
+  - id: rcp-fluconazole-150
+    title: "Fluconazole Arrow Lab 150 mg, gélule (fluconazole) : résumé des caractéristiques du produit, version du 21 août 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67860651/extrait"
+    accessed: 2026-12-23
+  - id: rcp-fluconazole
+    title: "Fluconazole Arrow Lab 200 mg, gélule (fluconazole) : résumé des caractéristiques du produit, version du 21 août 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61527330/extrait"
+    accessed: 2026-12-23
+  - id: rcp-itraconazole
+    title: "Sporanox 100 mg, gélule (itraconazole) : résumé des caractéristiques du produit, version du 22 octobre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62469613/extrait"
+    accessed: 2026-12-23
+  - id: ema-voriconazole
+    title: "Vfend (voriconazole) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/vfend-epar-product-information_fr.pdf"
+    accessed: 2026-12-23
+  - id: rcp-caspofungine
+    title: "Caspofungine Hikma 50 mg, poudre pour perfusion (caspofungine) : résumé des caractéristiques du produit, version du 12 novembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65358970/extrait"
+    accessed: 2026-12-23
+  - id: rcp-amphotericine-b
+    title: "Ambisome 50 mg, poudre pour perfusion (amphotéricine B liposomale) : résumé des caractéristiques du produit, version du 22 août 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65964911/extrait"
+    accessed: 2026-12-23
+  - id: rcp-amphotericine-orale
+    title: "Fungizone 10 %, suspension buvable (amphotéricine B) : résumé des caractéristiques du produit, version du 10 avril 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64346723/extrait"
+    accessed: 2026-12-23
+  - id: rcp-terbinafine
+    title: "Terbinafine Almus 250 mg, comprimé (terbinafine) : résumé des caractéristiques du produit, version du 12 novembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64309326/extrait"
+    accessed: 2026-12-23
+  - id: rcp-amorolfine
+    title: "Amorolfine Biogaran Conseil 5 %, vernis à ongles (amorolfine) : résumé des caractéristiques du produit, version du 26 septembre 2023"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65413922/extrait"
+    accessed: 2026-12-23
+  - id: rcp-econazole
+    title: "Éconazole Arrow 1 %, crème (éconazole) : résumé des caractéristiques du produit, version du 8 mars 2022"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62098492/extrait"
+    accessed: 2026-12-23
+  - id: rcp-fenticonazole
+    title: "Lomexin 600 mg, capsule vaginale (fenticonazole) : résumé des caractéristiques du produit, version du 19 février 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/69960586/extrait"
+    accessed: 2026-12-23
+  - id: rcp-miconazole-buccal
+    title: "Daktarin 2 %, gel buccal (miconazole) : résumé des caractéristiques du produit, version du 6 novembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/69184289/extrait"
+    accessed: 2026-12-23
+  - id: csp-annexe-41-4
+    title: "Code de la santé publique, annexe 41-4 : médicaments et dispositifs médicaux que les sages-femmes peuvent prescrire (version en vigueur au 4 décembre 2026)"
+    publisher: "Légifrance ; texte conservé dans sources/text/mai-annexe-41-4.txt"
+    accessed: 2026-12-04
+  - id: ipa-arrete-2025
+    title: "Arrêté du 25 avril 2025 modifiant l'arrêté du 18 juillet 2018 fixant les listes permettant l'exercice infirmier en pratique avancée (NOR TSSH2512327A, version initiale)"
+    publisher: "Journal officiel du 30 avril 2025, Légifrance"
+    url: "https://www.legifrance.gouv.fr/eli/arrete/2025/4/25/TSSH2512327A/jo/texte"
+    accessed: 2026-12-09
+  - id: podo-arrete-2008
+    title: "Arrêté du 30 juillet 2008 fixant la liste des topiques à usage externe et des pansements pouvant être prescrits par les pédicures-podologues (NOR SJSH0815179A, version en vigueur au 4 décembre 2026)"
+    publisher: "Légifrance ; texte conservé dans sources/text/podo-prescription-2008.txt"
+    accessed: 2026-12-04
+  - id: onychomycose-sfd-2007
+    title: "Onychomycoses : modalités de diagnostic et prise en charge, 2007"
+    publisher: "Société française de dermatologie"
+    url: "https://www.sfdermato.org/upload/recommandations/onychomycoses-ea897f8482d176d93ec53661dbea2561.pdf"
+    accessed: 2026-12-23
+  - id: candidemie-ecmm-2023
+    title: "Guideline adherence and survival of patients with candidaemia in Europe: results from the ECMM Candida III multinational European observational cohort study (résumé)"
+    publisher: "The Lancet Infectious Diseases, 2023"
+    url: "https://pubmed.ncbi.nlm.nih.gov/37254300/"
+    accessed: 2026-12-23
+updated: 2026-12-23
+---
+
+Paul, 71 ans, personnage fictif, porte un dentier. Sa bouche brûle : des plaques blanches. C'est un **muguet**. Un ami lui donne un gel : **miconazole**. « C'est juste un gel, ça ne passe pas dans le sang. »
+
+Paul prend aussi de la **warfarine**, un [antivitamine K](../antivitamines-k/).
+
+Dix jours plus tard, il saigne du nez sans s'arrêter. Son INR est à 9.
+
+Un gel dans la bouche, un nez qui saigne. Quel est le lien ?
+
+## Qui sont ces champignons ?
+
+| Type | Exemples | Où |
+| --- | --- | --- |
+| **Levures** | ***Candida*** | bouche, vagin, plis ; dans le sang chez les plus fragiles |
+| **Dermatophytes** | *Trichophyton* | peau, ongles, cheveux : ils mangent la **kératine** |
+| **Moisissures** | ***Aspergillus*** | poumon, si les défenses sont basses |
+
+Un champignon n'est pas une bactérie : nos antibiotiques ne sont pas faits pour lui. En tuant les bactéries de la bouche ou du vagin, ils peuvent même laisser la place libre à *Candida*. Voir [le bon usage des antibiotiques](../bon-usage-antibiotiques/).
+
+## Deux structures à viser, trois façons d'attaquer
+
+Nos cellules ont du cholestérol dans leur membrane. Le champignon a de l'**ergostérol**. Et il a, autour, une **paroi**, que nos cellules n'ont pas.
+
+<Explorer
+  title="Trois façons d'attaquer un champignon"
+  task="Ouvrez chaque cible, puis ajoutez le médicament."
+  items={[
+    {
+      label: "Percer la membrane : amphotéricine B",
+      scene: "fungus-hole",
+      states: ["Sans médicament", "Avec l'amphotéricine B"],
+      text: "Elle se colle à l'ergostérol.",
+      off: "La membrane est fermée.",
+      on: "Un trou se forme. Le contenu fuit.",
+    },
+    {
+      label: "Ne plus fabriquer l'ergostérol : azolés, terbinafine",
+      scene: "fungus-chain",
+      states: ["Sans médicament", "Avec le médicament"],
+      text: "L'ergostérol se fabrique en plusieurs étapes. La terbinafine en bloque une au début, les azolés une plus loin.",
+      off: "La chaîne va jusqu'au bout.",
+      on: "Elle s'arrête. La membrane manque d'ergostérol : elle ne fait plus son travail.",
+    },
+    {
+      label: "Casser la paroi : caspofungine",
+      scene: "fungus-wall",
+      states: ["Sans médicament", "Avec la caspofungine"],
+      text: "Elle bloque la fabrication du bêta-glucane, le ciment de la paroi.",
+      off: "La paroi tient.",
+      on: "Elle se rompt.",
+    },
+  ]}
+/>
+
+| Famille | Cible | Médicaments |
+| --- | --- | --- |
+| **Azolés** | la **14-alpha-déméthylase**, une enzyme de la chaîne de l'ergostérol | fluconazole, itraconazole, voriconazole ; éconazole, miconazole, fenticonazole en local |
+| **Allylamine** | une autre enzyme, la **squalène époxydase** | terbinafine |
+| **Polyène** | l'ergostérol lui-même | amphotéricine B |
+| **Échinocandine** | le bêta-1,3-glucane de la paroi | caspofungine |
+
+D'après [[2]](#source-rcp-fluconazole) [[8]](#source-rcp-terbinafine) [[6]](#source-rcp-amphotericine-b) [[5]](#source-rcp-caspofungine).
+
+**L'enzyme visée par les azolés est un cytochrome P450 du champignon.** Notre foie a des cytochromes qui lui ressemblent. Un azolé avalé en freine aussi quelques-uns : de là viennent ses interactions.
+
+### Quel médicament pour quel champignon ?
+
+| | ***Candida*** | ***Aspergillus*** | **Dermatophytes** |
+| --- | --- | --- | --- |
+| **Fluconazole** | oui, sauf *C. krusei* et *C. auris* (**résistants**) ; *C. glabrata* est moins sensible | non | pas le choix de cette leçon |
+| **Itraconazole** | selon l'espèce | oui | oui, si la crème ne suffit pas |
+| **Voriconazole** | oui, même des *Candida* résistants au fluconazole | **oui** | non |
+| **Caspofungine** | **oui** | si les autres ont échoué | non |
+| **Amphotéricine B liposomale** | oui | si le voriconazole a échoué | non |
+| **Terbinafine** par la bouche | non : elle ne se prend pas pour cela | non | **oui** |
+
+D'après les indications des RCP [[2]](#source-rcp-fluconazole) [[3]](#source-rcp-itraconazole) [[4]](#source-ema-voriconazole) [[5]](#source-rcp-caspofungine) [[6]](#source-rcp-amphotericine-b) [[8]](#source-rcp-terbinafine). Le nom exact de la levure, donné par le laboratoire, change donc le traitement.
+
+<Verif
+  question="Quel médicament s'attaque à la paroi du champignon ?"
+  options={["Le fluconazole", "La terbinafine", "La caspofungine"]}
+  correct={2}
+  explication="Les deux premiers bloquent la fabrication de l'ergostérol, dans la membrane."
+/>
+
+## La peau et les plis
+
+**Une crème suffit le plus souvent.** Éconazole : **2 ou 3 fois par jour, 2 à 4 semaines**. On déborde un peu, on masse, et on continue jusqu'à la fin prévue, même si la peau semble guérie [[10]](#source-rcp-econazole).
+
+**Un pli qui macère**, c'est une peau blanche, molle et mouillée. La crème d'éconazole n'est prévue que pour les plis **non macérés** [[10]](#source-rcp-econazole). On sèche d'abord, et l'on demande un avis : une autre forme peut convenir mieux.
+
+**Le reste du traitement, c'est sécher.** Un champignon aime le chaud et l'humide. On sèche entre les orteils, on change de chaussettes, on aère.
+
+**Savon** : si le champignon est un *Candida*, pas de savon à pH **acide** : l'acidité l'aide à pousser [[10]](#source-rcp-econazole).
+
+**Sur de grandes surfaces, sous une couche ou un pansement fermé**, la crème passe dans le sang. Avec un antivitamine K : **INR** rapproché [[10]](#source-rcp-econazole).
+
+<Explorer
+  title="Une crème, ou un comprimé ?"
+  task="Triez."
+  items={[
+    { label: "Entre deux orteils, ça gratte et ça pèle, la peau est sèche", text: "Crème, 2 à 4 semaines. Et bien sécher après la douche." },
+    { label: "Entre deux orteils, la peau est blanche et mouillée", text: "Pli macéré. On sèche, on aère, et l'on demande un avis avant de choisir le produit." },
+    { label: "Plante du pied entière, épaisse, depuis des années", text: "Souvent un comprimé en plus : avis médical." },
+    { label: "Cheveux qui cassent chez un enfant", text: "Teigne : une mycose du cuir chevelu. La crème seule ne suffit pas, il faut un médicament par la bouche. Médecin, prélèvement." },
+    { label: "Plis de l'aine rouges, qui reviennent", text: "Avis médical : est-ce bien une mycose, et pourquoi revient-elle ?" },
+    { label: "Tache ronde qui s'étend sous un corticoïde", text: "Un corticoïde peut aggraver une infection de la peau. Avis médical." },
+  ]}
+/>
+
+## Les ongles : des mois
+
+Un ongle épais et jaune n'est pas toujours une mycose. **On prélève avant de traiter** : un laboratoire examine l'ongle, puis cultive le champignon. La Société française de dermatologie le demande avant **tout** traitement, même un vernis (texte de 2007, le dernier que nous ayons trouvé) [[16]](#source-onychomycose-sfd-2007).
+
+| Atteinte | Traitement | Durée |
+| --- | --- | --- |
+| **Un ou deux ongles**, atteints du côté du bord libre (celui que l'on coupe) | **vernis d'amorolfine**, une fois par semaine | jusqu'à la repousse : environ **6 mois** pour une main, **9 à 12 mois** pour un pied |
+| **Plus de deux ongles**, ou **base** de l'ongle touchée (près de la peau), même pour un seul | **terbinafine 250 mg** par jour, par la bouche | mains **6 semaines**, pieds environ **3 mois**, parfois 6 mois ou plus |
+
+D'après [[9]](#source-rcp-amorolfine) [[8]](#source-rcp-terbinafine).
+
+**Le vernis tient si l'on prépare l'ongle** : on lime la partie malade, on dégraisse, on pose. Une lime pour l'ongle malade, une autre pour les sains.
+
+**On arrête la terbinafine avant de voir l'ongle guéri.** C'est normal : elle reste dans la kératine, et l'ongle sain pousse lentement, depuis la base.
+
+<Explorer
+  title="L'ongle qui repousse"
+  task="Comparez le début et la fin."
+  items={[
+    {
+      label: "Le gros orteil",
+      scene: "nail-grow",
+      states: ["Au début", "Des mois plus tard"],
+      text: "L'ongle pousse depuis la base.",
+      off: "L'ongle est épais et jaune.",
+      on: "Un ongle sain pousse et chasse l'ancien.",
+    },
+  ]}
+/>
+
+### La terbinafine par la bouche
+
+- **Avant** : bilan du **foie**. Foie malade : **contre-indiquée** [[8]](#source-rcp-terbinafine).
+- **Rein** : clairance de la créatinine sous 30 mL/min, contre-indiquée ; sous 50 mL/min, non recommandée [[8]](#source-rcp-terbinafine).
+- **Le goût disparaît** parfois, pour des semaines. On le dit avant.
+- **On arrête et on appelle le jour même** : nausées qui durent, urines foncées, yeux jaunes (le foie) ; fièvre et mal de gorge (les globules blancs ont pu chuter) ; éruption.
+- **Elle bloque le CYP2D6**, une enzyme du foie. Or c'est elle qui rend actifs la **codéine**, le **tramadol** et le **tamoxifène** (cancer du sein). La douleur risque de ne plus être calmée ; le tamoxifène peut perdre de son efficacité. Associations **déconseillées** [[8]](#source-rcp-terbinafine).
+- **Allaitement** : déconseillé [[8]](#source-rcp-terbinafine).
+
+<Verif
+  question="Elle prend du tamoxifène et de la terbinafine par la bouche. Quel risque ?"
+  options={["Le tamoxifène devient toxique pour le rein", "Le tamoxifène risque d'être moins efficace", "La terbinafine ne marche plus"]}
+  correct={1}
+  explication="Il faut le CYP2D6 pour activer le tamoxifène, et la terbinafine le bloque. Le vernis, lui, ne pose pas ce problème."
+/>
+
+## Le vagin et la bouche
+
+**Vaginite à *Candida*** : démangeaison, pertes blanches épaisses. Traitement **local d'abord** : **fenticonazole**, une capsule de 600 mg au coucher, une fois ; on peut recommencer 3 jours après [[11]](#source-rcp-fenticonazole).
+
+- la capsule **abîme le préservatif** et le diaphragme en latex ;
+- pas de fenticonazole si **allergie à l'arachide ou au soja** ;
+- savon **neutre ou alcalin**, pas de douche vaginale.
+
+**Fluconazole 150 mg, une gélule, une seule fois, par la bouche** : si le traitement local n'est pas possible. **Quatre épisodes ou plus par an** : 150 mg à J1, J4 et J7, puis une fois par semaine pendant 6 mois [[1]](#source-rcp-fluconazole-150).
+
+**Muguet** :
+
+| Traitement | Comment | Durée |
+| --- | --- | --- |
+| **Amphotéricine B**, suspension à 10 % | en **bain de bouche**, 3 ou 4 fois par jour, entre les repas ; elle ne passe presque pas dans le sang | 15 à 21 jours, même si la bouche semble guérie avant |
+| **Miconazole**, gel buccal | adulte : 2,5 mL, 4 fois par jour, après les repas ; on garde le gel en bouche le plus longtemps possible | jusqu'à la guérison, **puis encore 1 semaine** au moins |
+| **Fluconazole**, par la bouche | 200 à 400 mg le premier jour, puis 100 à 200 mg par jour | 7 à 21 jours |
+
+D'après [[7]](#source-rcp-amphotericine-orale) [[12]](#source-rcp-miconazole-buccal) [[2]](#source-rcp-fluconazole). L'amphotéricine B peut aussi s'**avaler**, pour traiter les *Candida* du tube digestif : l'ordonnance dit lequel des deux.
+
+**Le dentier (prothèse amovible) est un nid à *Candida*** : on l'enlève la nuit, on le brosse chaque jour. Sous gel de miconazole, on le brosse **avec le gel** [[12]](#source-rcp-miconazole-buccal).
+
+<Explorer
+  title="Trois bouches, trois causes"
+  task="Pourquoi un muguet ?"
+  items={[
+    { label: "Corticoïde inhalé", text: "On se rince la bouche après chaque prise." },
+    { label: "Antibiotique depuis 10 jours", text: "Les bactéries sont parties, la levure a pris la place." },
+    { label: "30 ans, aucune cause", text: "Avis médical : on cherche ce qui affaiblit ses défenses. Un diabète ? Le VIH ?" },
+  ]}
+/>
+
+## Les azolés et les autres médicaments
+
+### Quand l'azolé fait monter l'autre
+
+Voilà l'histoire de Paul. Un gel gardé en bouche finit par être **avalé**. Une partie passe dans le sang, et le **miconazole** freine dans le foie la destruction d'autres médicaments. La **warfarine** s'accumule, l'INR s'envole. Des saignements ont été **mortels** [[12]](#source-rcp-miconazole-buccal).
+
+**Miconazole dans la bouche et antivitamine K : contre-indiqué** [[12]](#source-rcp-miconazole-buccal). Même un gel. Avec un **sulfamide hypoglycémiant** (diabète) aussi : l'hypoglycémie peut aller jusqu'au coma.
+
+<Interaction
+  title="L'azolé bloque l'enzyme"
+  task="Ajoutez l'inhibiteur et regardez monter l'autre médicament (fictif)."
+  kind="inhibitor"
+/>
+
+| Azolé | Enzymes qu'il freine | L'autre médicament **monte** : exemples |
+| --- | --- | --- |
+| **Fluconazole** | CYP2C19 (fort), **CYP2C9** et CYP3A4 (moyen) | **warfarine** (CYP2C9) : INR rapproché ; simvastatine, atorvastatine : muscles. **Contre-indiqués** : érythromycine, pimozide, quinidine (cœur) |
+| **Itraconazole** | **CYP3A4** (fort), P-gp | **Contre-indiqués** : simvastatine (muscles), dabigatran et ticagrélor (saignement), dérivés de l'ergot de seigle (artères qui se ferment) |
+| **Voriconazole** | CYP2C19, CYP2C9, **CYP3A4** | **Contre-indiqués** : pimozide, ivabradine (cœur) |
+| **Miconazole** (bouche) | le métabolisme du foie | **Contre-indiqués** : **antivitamine K**, sulfamide hypoglycémiant |
+
+D'après [[2]](#source-rcp-fluconazole) [[3]](#source-rcp-itraconazole) [[4]](#source-ema-voriconazole) [[12]](#source-rcp-miconazole-buccal). Une **enzyme freinée** détruit moins : le médicament s'accumule. La **P-gp** est une pompe qui rejette certains médicaments.
+
+### Quand un autre médicament fait chuter l'azolé
+
+C'est l'inverse. **Rifampicine, carbamazépine, millepertuis** sont des **inducteurs** : ils font fabriquer plus d'enzymes. Le **voriconazole** est détruit trop vite, et l'infection n'est plus traitée : **contre-indiqués** ensemble [[4]](#source-ema-voriconazole).
+
+### Ce que chacun a de particulier
+
+- **Fluconazole** : il part par le **rein**. Clairance de 50 mL/min ou moins : première dose entière, puis **moitié** de la dose habituelle. Une dose unique ne change pas [[2]](#source-rcp-fluconazole).
+- **Itraconazole** : il diminue la force du cœur (**effet inotrope négatif**). **Contre-indiqué en insuffisance cardiaque**, sauf infection qui met la vie en jeu [[3]](#source-rcp-itraconazole). La gélule a besoin de l'**acidité** de l'estomac : juste après un repas, 2 heures avant ou après un antiacide. Sous inhibiteur de la pompe à protons : avec une boisson acide, comme un cola classique.
+- **Voriconazole** : **vue** troublée, peau **brûlée par le soleil**, cancer de la peau. Certaines personnes ont un CYP2C19 lent et le gardent plus longtemps [[4]](#source-ema-voriconazole).
+- **Fluconazole et voriconazole** allongent le **QT** et peuvent toucher le foie [[2]](#source-rcp-fluconazole) [[4]](#source-ema-voriconazole). L'itraconazole, lui, fait monter d'autres médicaments qui l'allongent [[3]](#source-rcp-itraconazole). Avant de les associer : liste des médicaments, **potassium**, électrocardiogramme si le risque existe.
+
+<Explorer
+  title="Le QT"
+  task="Regardez ce que fait un azolé avec un autre médicament à risque."
+  items={[
+    {
+      label: "L'électrocardiogramme",
+      scene: "qt-long",
+      states: ["QT normal", "QT allongé"],
+      text: "Le QT est le temps que met le cœur à se recharger (repolarisation) entre deux battements.",
+      off: "Il se recharge à temps.",
+      on: "Trop lent : une arythmie grave peut partir. Malaise : 15.",
+    },
+  ]}
+/>
+
+<Verif
+  question="Insuffisance cardiaque, mycose des ongles. Quel médicament éviter en premier ?"
+  options={["Le vernis d'amorolfine", "L'itraconazole", "L'éconazole en crème"]}
+  correct={1}
+  explication="L'itraconazole affaiblit le cœur. Pour des ongles, on ne prend pas ce risque."
+/>
+
+## Dans le sang : l'urgence
+
+***Candida* dans le sang** (**candidémie**) : une infection grave, chez une personne fragile. Tout se passe à l'hôpital, avec un infectiologue.
+
+**Dans quel ordre ?**
+
+1. **D'abord une échinocandine**, comme la **caspofungine**. Dans une grande étude européenne, les patients traités d'emblée par une échinocandine mouraient moins. C'est une association observée, pas une preuve [[17]](#source-candidemie-ecmm-2023).
+2. **Le laboratoire nomme la levure** et teste les médicaments. On refait des hémocultures (cultures du sang).
+3. **Le patient va mieux et les cultures sont négatives** : un traitement par la bouche devient possible, souvent le **fluconazole**, si la levure y est sensible [[5]](#source-rcp-caspofungine) [[2]](#source-rcp-fluconazole).
+4. **On s'arrête 2 semaines après la première hémoculture négative**, à condition que les signes aient aussi disparu [[2]](#source-rcp-fluconazole).
+
+| Médicament | Dose de l'adulte | À surveiller |
+| --- | --- | --- |
+| **Caspofungine**, perfusion d'environ 1 heure | 70 mg le premier jour, puis **50 mg** une fois par jour ; 70 mg par jour au-dessus de 80 kg ; 35 mg si le foie est modérément malade | foie, allergie |
+| **Fluconazole**, perfusion ou bouche | 800 mg le premier jour, puis 400 mg une fois par jour | rein, foie, QT |
+| **Amphotéricine B liposomale**, perfusion de 30 à 60 minutes | **3 mg/kg**, une fois par jour ; dans la candidémie, surtout si le rein est déjà abîmé | **rein**, **potassium**, magnésium, allergie aux premières doses |
+
+D'après [[5]](#source-rcp-caspofungine) [[2]](#source-rcp-fluconazole) [[6]](#source-rcp-amphotericine-b).
+
+***Aspergillus* dans le poumon** (**aspergillose invasive**), chez une personne aux défenses très basses : le **voriconazole**. En perfusion : 6 mg/kg deux fois par jour le premier jour, puis 4 mg/kg deux fois par jour. On surveille le foie, la **vue** et le QT [[4]](#source-ema-voriconazole). Échec ou intolérance : amphotéricine B liposomale [[6]](#source-rcp-amphotericine-b).
+
+**Liposomale ou non ?** Un **liposome** est une minuscule bulle de graisse qui transporte le médicament. L'amphotéricine B dans des liposomes abîme moins le rein. Les deux ne se remplacent **pas** : la dose n'est pas la même. On lit l'étiquette deux fois.
+
+<Explorer
+  title="Au lit du patient"
+  task="Quelle surveillance ?"
+  items={[
+    { label: "Amphotéricine B, premier jour", text: "Première dose lente, sous surveillance. Frissons, fièvre, chute de tension : on arrête et on appelle." },
+    { label: "Amphotéricine B, cinquième jour", text: "Créatinine et potassium : le rein perd le potassium." },
+    { label: "Voriconazole", text: "Vision floue après la prise : pas de volant. Peau couverte dehors." },
+  ]}
+/>
+
+## Grossesse, allaitement, surdosage
+
+- **Enceinte** : on préfère le **local**. Fluconazole par la bouche : plus de fausses couches observées, malformations décrites à fortes doses prolongées. On évite [[2]](#source-rcp-fluconazole). Itraconazole : contre-indiqué, sauf infection qui met la vie en jeu. Voriconazole : non, sauf bénéfice majeur, avec une contraception efficace.
+- **Allaitement** : fluconazole 150 mg, une dose : possible. Terbinafine par la bouche : déconseillée.
+- **Un oubli** : on prend dès qu'on y pense, sauf si la prise suivante est proche. Jamais deux doses ensemble.
+- **Trop de comprimés** : centre antipoison ; malaise : **15**.
+
+<Explorer
+  title="Qui appelle, et quand ?"
+  task="Triez."
+  items={[
+    { label: "Crème qui pique un peu", text: "Fréquent au début. Si la peau gonfle : on arrête, avis." },
+    { label: "Yeux jaunes sous terbinafine", text: "Arrêt, appel le jour même." },
+    { label: "Nez qui saigne, warfarine et gel de miconazole", text: "On ne prend ni la warfarine ni le gel avant l'avis. Appel tout de suite, INR en urgence. Le saignement ne s'arrête pas : 15." },
+    { label: "Pas mieux après 2 semaines de crème", text: "Est-ce bien un champignon ? Avis, prélèvement." },
+  ]}
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine, pharmacie : prélever, puis relire">
+
+- **Ongle** : pas de terbinafine par la bouche sans prélèvement et sans bilan du foie [[8]](#source-rcp-terbinafine).
+- **Vaginite sans ordonnance** : on oriente si enceinte, plus de 60 ans, plus de 2 épisodes en 6 mois, fièvre, douleur du ventre, saignement [[11]](#source-rcp-fenticonazole).
+- **Un azolé par la bouche ? Cinq questions** : un **antivitamine K** (saignement), une **statine** (muscles), un médicament qui **allonge le QT** (arythmie), la **colchicine** (surdosage), un **corticoïde** même inhalé (il passe dans tout le corps) ? Un oui : on appelle, on change l'un des deux, ou l'on surveille [[2]](#source-rcp-fluconazole) [[3]](#source-rcp-itraconazole).
+- **Candidémie** : échinocandine d'abord ; puis le nom de la levure ; puis, si tout va bien, le relais par la bouche.
+
+<Explorer
+  title="Au comptoir"
+  task="Que voyez-vous ?"
+  items={[
+    { label: "Gel de miconazole et warfarine", text: "Contre-indiqué. On ne délivre pas. On appelle, et l'on propose l'amphotéricine B en bain de bouche." },
+    { label: "Fluconazole 150 mg « pour ma femme, enceinte »", text: "Non. Traitement local, et avis de sage-femme ou de médecin." },
+    { label: "Terbinafine et tramadol", text: "Le tramadol risque de ne plus calmer. Appel : autre antalgique." },
+    { label: "Simvastatine, itraconazole", text: "Contre-indiqué : la statine s'accumule et attaque les muscles. Appel avant de délivrer." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Infirmier et IPA : les plis, la bouche, la perfusion">
+
+- **Plis d'une personne alitée** : laver, **sécher en tamponnant**, puis crème en fine couche **sur une peau sèche**. Pli blanc et mouillé : avis avant la crème [[10]](#source-rcp-econazole).
+- **Soin de bouche** : dentier enlevé, brossé. Bain de bouche d'amphotéricine B **en dehors des repas** [[7]](#source-rcp-amphotericine-orale).
+- **IPA aux urgences** : l'**éconazole** est dans votre liste [[14]](#source-ipa-arrete-2025).
+- **Amphotéricine B liposomale** : perfusion de **30 à 60 minutes**, dans du **glucose à 5 %**. **Jamais de sérum salé** : elle précipite. Ligne rincée au glucose. Créatinine, potassium, magnésium [[6]](#source-rcp-amphotericine-b).
+- **Pendant la première perfusion** : frissons, fièvre, gêne à respirer, tension qui chute : on **arrête**, on appelle, on garde la voie veineuse. Voir [l'anaphylaxie](../anaphylaxie/).
+- **Deux boîtes, deux doses** : liposomale ou non ? On lit l'étiquette en entier avant de préparer.
+
+<DoseCalc
+  mode="flow"
+  title="Régler la perfusion"
+  task="Un volume, une durée : lisez le débit."
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Sage-femme : la mycose vaginale, le muguet du bébé">
+
+**Vous pouvez prescrire** [[13]](#source-csp-annexe-41-4) : chez la femme, un antifongique **local** pour les vulvo-vaginites ; chez le nouveau-né, un antifongique **local**.
+
+- **Enceinte** : traitement **local**, sous surveillance médicale pour le fenticonazole [[11]](#source-rcp-fenticonazole). Le fluconazole par la bouche n'est pas dans votre liste.
+- **Latex** : préservatif et diaphragme ne protègent plus avec la capsule [[11]](#source-rcp-fenticonazole).
+- **Muguet du nourrisson** : on regarde aussi les seins. Mamelon rouge, qui brûle : avis.
+- **Gel de miconazole** : pas avant **4 mois**, et pas avant **5 à 6 mois** pour un bébé né prématuré : il peut **s'étouffer** [[12]](#source-rcp-miconazole-buccal). Ensuite, en petites touches, avec un doigt propre, jamais au fond de la gorge. **Jamais sur le mamelon** d'une femme qui allaite.
+- **Avant 4 mois** : on appelle le médecin ou le pharmacien pour choisir le produit. L'amphotéricine B en suspension contient de l'alcool benzylique et du benzoate, à peser chez un nouveau-né [[7]](#source-rcp-amphotericine-orale).
+
+<Explorer
+  title="Trois situations fictives"
+  task="Que faites-vous ?"
+  items={[
+    { label: "24 semaines, pertes blanches, démangeaison", text: "Traitement local. Pertes grises qui sentent : ce n'est pas une mycose." },
+    { label: "Bébé de 3 semaines, plaques blanches", text: "Pas le gel de miconazole : trop jeune. Appel du médecin ou du pharmacien pour choisir le produit. On regarde aussi les seins." },
+    { label: "Cinquième mycose de l'année", text: "Médecin : prélèvement, recherche d'une cause, traitement d'entretien." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Dentaire : le muguet et l'INR">
+
+- **Avant un gel de miconazole, une question : « Prenez-vous un anticoagulant ? »** Antivitamine K : **contre-indiqué**. Sulfamide pour le diabète : contre-indiqué aussi [[12]](#source-rcp-miconazole-buccal).
+- **Chez lui, plutôt** : la suspension d'**amphotéricine B** en bain de bouche, 3 ou 4 fois par jour, 15 à 21 jours. Elle ne passe presque pas dans le sang [[7]](#source-rcp-amphotericine-orale).
+- **Rougeur sous la prothèse** (stomatite prothétique) : sans hygiène de la prothèse, tout revient. Brossée chaque jour, hors de la bouche la nuit [[12]](#source-rcp-miconazole-buccal).
+- **Muguet sans cause visible** : on adresse au médecin.
+
+<Explorer
+  title="Au fauteuil"
+  task="Quel traitement ?"
+  items={[
+    { label: "Paul, warfarine, avant le gel", text: "Pas de miconazole. Amphotéricine B en bains de bouche. Prothèse brossée, retirée la nuit." },
+    { label: "Paul revient avec le gel d'un ami", text: "Il l'arrête. Il appelle son médecin le jour même pour un INR." },
+    { label: "Asthme, corticoïde inhalé", text: "Amphotéricine B, et rinçage après chaque bouffée." },
+    { label: "Chimiothérapie, déglutition douloureuse", text: "Œsophage touché ? Oncologue le jour même." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Podologie, kinésithérapie, ergothérapie, orthophonie">
+
+- **Pédicure-podologue** : vous pouvez **prescrire des antifongiques locaux**, sauf ceux classés parmi les substances vénéneuses [[15]](#source-podo-arrete-2008). Vous fraisez l'ongle avant le vernis : il pénètre mieux. **Plusieurs ongles, base touchée, diabète** : médecin, prélèvement.
+- **On ne met pas** la même lime, ni la même serviette, sur l'ongle malade et sur l'ongle sain.
+- **Kinésithérapeute** : au bassin et sous la douche, le patient porte des claquettes, puis sèche bien ses pieds. Lésion qui suinte : avis avant le bassin.
+- **Orthophoniste** : plaques blanches et déglutition douloureuse : le patient appelle le médecin **le jour même**.
+- **Ergothérapeute** : enfile-chaussette, éponge à long manche : un pied que l'on atteint est un pied que l'on sèche.
+
+<Explorer
+  title="Ce pied"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Un ongle, bord jaune, mycose confirmée", text: "Limer, dégraisser, vernis chaque semaine. Des mois." },
+    { label: "Six ongles, diabète", text: "Médecin et prélèvement. On soigne la peau entre les orteils : c'est une porte d'entrée." },
+    { label: "Peau fendue, jambe rouge et chaude, fièvre", text: "Ce n'est plus une mycose : infection de la peau. Médecin aujourd'hui." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- **Membrane** : azolés, terbinafine, amphotéricine B. **Paroi** : caspofungine.
+- **Peau** : crème, **2 à 4 semaines**, sécher.
+- **Ongle** : prélever. Vernis si 1 ou 2 ongles et base saine ; sinon terbinafine, **foie d'abord**.
+- **Vagin** : local d'abord. Enceinte : **local**.
+- **Miconazole dans la bouche et antivitamine K : jamais.**
+- **Azolés** : ils freinent les cytochromes, et d'autres médicaments s'accumulent. Un inducteur fait l'inverse.
+- **Itraconazole** : pas en insuffisance cardiaque.
+- ***Candida* dans le sang** : échinocandine d'abord, 2 semaines après la première culture négative.
+- **Amphotéricine B** : rein et potassium.
+
+**Et Paul ?** Le miconazole du gel, avalé jour après jour, avait fait s'accumuler la warfarine. À l'hôpital, on arrête le gel et la warfarine, on donne de la **vitamine K**, on contrôle l'INR le lendemain (la conduite est dans [les antivitamines K](../antivitamines-k/)). De l'amphotéricine B en bains de bouche, un dentier brossé et retiré la nuit : le muguet guérit en trois semaines. « Ce n'est qu'un gel » était la phrase de trop.

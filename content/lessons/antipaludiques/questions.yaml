@@ -1,0 +1,170 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-pl-fievre
+    type: qru
+    tracks: [all]
+    stem: "39 °C, courbatures, retour du Mali il y a 3 semaines, comprimés bien pris. Que faire ?"
+    options:
+      - { text: "Du paracétamol, et une prise de sang si la fièvre dure 3 jours" }
+      - { text: "Un test de la grippe, et rien de plus s'il est positif" }
+      - { text: "Une prise de sang en urgence, le jour même", correct: true }
+      - { text: "Reprendre le comprimé de prévention" }
+    explanation: "La prévention ne protège pas à 100 %."
+    sources: [spilf-palu-2017]
+
+  - id: q-pl-arret
+    type: qru
+    tracks: [all]
+    stem: "Retour du Cameroun ce matin, sous atovaquone-proguanil. Que dire ?"
+    options:
+      - { text: "On arrête à l'aéroport" }
+      - { text: "Encore 7 jours", correct: true }
+      - { text: "Encore 28 jours" }
+      - { text: "Encore 3 mois" }
+    explanation: "Il agit aussi dans le foie : une semaine suffit."
+    sources: [voyageurs-2025, rcp-atovaquone]
+
+  - id: q-pl-calc
+    type: calcul
+    tracks: [pharmacie, medecine, infirmier]
+    stem: "Séjour de 14 jours au Bénin, sous atovaquone-proguanil, commencé la veille du départ. Combien de comprimés délivrer pour toute la prévention ?"
+    answer: "22"
+    explanation: "1 + 14 + 7 = 22."
+    sources: [voyageurs-2025, rcp-atovaquone]
+
+  - id: q-pl-artes
+    type: calcul
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Paludisme grave, adulte fictif de 65 kg. Artésunate, 2,4 mg/kg ; solution reconstituée à 10 mg/mL. Quel volume injecter pour une dose, en mL ?"
+    answer: "15,6"
+    explanation: "2,4 × 65 = 156 mg. 156 ÷ 10 = 15,6 mL. Un flacon en donne 11 mL : il en faut deux."
+    sources: [ema-artesunate]
+
+  - id: q-pl-grave
+    type: qrm
+    tracks: [all]
+    stem: "Quels signes font parler de paludisme grave ?"
+    options:
+      - { text: "Somnolence, confusion", correct: true }
+      - { text: "Yeux jaunes", correct: true }
+      - { text: "Mal de tête isolé" }
+      - { text: "Tension effondrée", correct: true }
+    explanation: "Un seul suffit : 15."
+    sources: [spilf-palu-2017]
+
+  - id: q-pl-repas
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Arténimol-pipéraquine : pourquoi à jeun ?"
+    options:
+      - { text: "Le repas le détruit dans l'estomac" }
+      - { text: "Le repas l'empêche de passer dans le sang" }
+      - { text: "Le repas fait vomir le comprimé" }
+      - { text: "Le repas le fait trop monter dans le sang", correct: true }
+    explanation: "Trop haut, il allonge le QT et menace le rythme du cœur. À jeun : trois heures avant et trois heures après."
+    sources: [ema-artenimol]
+
+  - id: q-pl-enfant
+    type: qru
+    tracks: [all]
+    stem: "Enfant de 5 ans, séjour au Congo. Quelle prévention par la bouche est contre-indiquée ?"
+    options:
+      - { text: "La doxycycline", correct: true }
+      - { text: "L'atovaquone-proguanil pour enfant" }
+      - { text: "Aucune : seule la dose change" }
+      - { text: "Toutes : la moustiquaire suffit à cet âge" }
+    explanation: "Pas avant 8 ans : elle colore les dents."
+    sources: [voyageurs-2025]
+
+  - id: q-pl-psy
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Complétez : l'antipaludique que l'on refuse à une personne qui a eu une dépression est la …"
+    answer: "méfloquine"
+    explanation: "Idées noires et psychoses ont été décrites."
+    sources: [rcp-mefloquine]
+
+  - id: q-pl-qt
+    type: qrm
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Avec l'arténimol-pipéraquine, quels médicaments font craindre une arythmie ?"
+    options:
+      - { text: "L'amiodarone", correct: true }
+      - { text: "La clarithromycine", correct: true }
+      - { text: "Le paracétamol" }
+      - { text: "L'halopéridol", correct: true }
+    explanation: "Tous trois peuvent allonger le QT."
+    sources: [ema-artenimol]
+
+  - id: q-pl-anemie
+    type: qru
+    tracks: [all]
+    stem: "Douze jours après un paludisme grave guéri par l'artésunate : pâle, essoufflé, urines foncées. Que penser ?"
+    options:
+      - { text: "Fatigue normale après une infection : repos" }
+      - { text: "Anémie retardée : prise de sang le jour même", correct: true }
+      - { text: "Manque de fer : comprimés de fer et contrôle dans un mois" }
+      - { text: "Infection urinaire : bandelette, puis antibiotique" }
+    explanation: "On contrôle le sang chaque semaine pendant 4 semaines."
+    sources: [ema-artesunate]
+
+  - id: q-pl-enceinte
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Enceinte de 28 semaines, fièvre, retour du Ghana. Où ?"
+    options:
+      - { text: "Au laboratoire demain matin, puis à la maison" }
+      - { text: "Chez son médecin, dans les deux jours" }
+      - { text: "À l'hôpital, tout de suite", correct: true }
+      - { text: "À la maison, avec un test rapide de pharmacie" }
+    explanation: "Le paludisme est plus grave pendant la grossesse, pour elle et pour l'enfant."
+    sources: [spilf-palu-2017]
+
+  - id: q-pl-karim
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Accès non grave à P. falciparum, adulte de 70 kg, sans autre traitement, électrocardiogramme normal. Il prenait de l'atovaquone-proguanil en prévention. Quel traitement ?"
+    options:
+      - { text: "Atovaquone-proguanil, à dose plus forte" }
+      - { text: "Chloroquine, 3 jours" }
+      - { text: "Un ACT, 3 jours", correct: true }
+      - { text: "Méfloquine, une dose par semaine" }
+    explanation: "Un ACT est le premier choix. On évite le médicament qui n'a pas protégé, et la chloroquine n'est pas indiquée contre P. falciparum."
+    sources: [spilf-palu-2017]
+
+  - id: q-pl-orient
+    type: qru
+    tracks: [medecine, infirmier, pharmacie]
+    stem: "Paludisme à P. falciparum. Le patient parle normalement et ne vomit pas. Parasitémie : 3 %. Où le soigner ?"
+    options:
+      - { text: "À la maison, avec un ACT et un contrôle au 3e jour" }
+      - { text: "À l'hôpital, sous surveillance", correct: true }
+      - { text: "À la maison, si un proche reste avec lui" }
+      - { text: "Il peut attendre un second test demain" }
+    explanation: "À la maison, il faut moins de 2 %. Au-dessus de 4 %, avis du réanimateur. Entre les deux : hôpital."
+    sources: [spilf-palu-2017]
+
+  - id: q-pl-vivax
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Paludisme à P. vivax, adulte de 60 kg. Que faut-il pour éviter une rechute ?"
+    options:
+      - { text: "Doser la G6PD", correct: true }
+      - { text: "Donner de la primaquine après le traitement de l'accès", correct: true }
+      - { text: "Prolonger l'atovaquone-proguanil pendant un an" }
+      - { text: "Doubler la dose d'ACT" }
+    explanation: "Les hypnozoïtes dorment dans le foie. Seule la primaquine les élimine ici ; si la G6PD manque, elle détruit les globules rouges."
+    sources: [rcp-primaquine, spilf-palu-2017]
+
+  - id: q-pl-negatif
+    type: qru
+    tracks: [all]
+    stem: "Retour du Togo il y a 12 jours, 39 °C. Le premier test de paludisme est négatif. Que faire ?"
+    options:
+      - { text: "Conclure que ce n'est pas un paludisme" }
+      - { text: "Reprendre le comprimé de prévention" }
+      - { text: "Refaire le test dans une semaine" }
+      - { text: "Refaire le test 12 à 24 heures plus tard", correct: true }
+    explanation: "Au début, les parasites peuvent être trop rares pour être vus."
+    sources: [spilf-palu-2017]

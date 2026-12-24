@@ -1,0 +1,166 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-as-nadia
+    type: qrm
+    tracks: [all]
+    stem: "Dakin puis Bétadine sur une plaie pleine de terre, pansement posé aussitôt. Quelles erreurs ?"
+    options:
+      - { text: "La terre est restée", correct: true }
+      - { text: "Deux produits de suite", correct: true }
+      - { text: "Le Dakin n'était pas dilué" }
+      - { text: "Un pansement fermé sur des produits mouillés", correct: true }
+    explanation: "La terre gêne l'antiseptique, les deux produits peuvent s'annuler, et enfermés encore mouillés ils brûlent. Le Dakin, lui, s'emploie sans dilution."
+    sources: [ripa-antiseptiques-2026, rcp-povidone-dermique, rcp-dakin]
+
+  - id: q-as-ordre
+    type: qru
+    tracks: [all]
+    stem: "Plaie du genou. Quel ordre ?"
+    options:
+      - { text: "Antiseptique, savon, rinçage, pansement" }
+      - { text: "Savon, rinçage, antiseptique, pansement aussitôt" }
+      - { text: "Savon, rinçage, séchage, antiseptique, attendre, pansement", correct: true }
+      - { text: "Savon, antiseptique sans rincer, pansement" }
+    explanation: "Le savon laissé sous l'antiseptique peut le gêner."
+    sources: [ripa-antiseptiques-2026]
+
+  - id: q-as-bebe
+    type: qru
+    tracks: [all]
+    stem: "Nourrisson de 7 mois. Quel produit est contre-indiqué ?"
+    options:
+      - { text: "La povidone iodée", correct: true }
+      - { text: "Le Dakin" }
+      - { text: "La Biseptine" }
+      - { text: "L'eau et le savon" }
+    explanation: "Pas avant un an."
+    sources: [rcp-povidone-dermique]
+
+  - id: q-as-iode
+    type: qru
+    tracks: [all]
+    stem: "« Je suis allergique à l'iode du scanner. » Que penser de la povidone iodée ?"
+    options:
+      - { text: "Contre-indiquée pour cette raison" }
+      - { text: "Possible seulement sous forme alcoolique" }
+      - { text: "Possible seulement après un test cutané" }
+      - { text: "Possible, après avoir précisé l'histoire", correct: true }
+    explanation: "Le RCP le dit : pas de réaction croisée. Seule une allergie à la povidone elle-même l'interdit."
+    sources: [rcp-povidone-dermique]
+
+  - id: q-as-bistouri
+    type: qru
+    tracks: [all]
+    stem: "Antiseptique alcoolisé, puis bistouri électrique. Le geste qui évite la brûlure ?"
+    options:
+      - { text: "Essuyer la peau, puis commencer aussitôt" }
+      - { text: "Attendre que la peau et les champs soient secs", correct: true }
+      - { text: "Couvrir la zone d'un champ mouillé" }
+      - { text: "Rincer à l'alcool, puis commencer" }
+    explanation: "Le produit restant peut prendre feu."
+    sources: [rcp-povidone-alcoolique]
+
+  - id: q-as-oeil
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi éloigner la chlorhexidine de l'œil ?"
+    options:
+      - { text: "Elle y perd son effet au contact des larmes" }
+      - { text: "Elle dérègle la thyroïde en passant par l'œil" }
+      - { text: "Elle peut léser gravement la cornée", correct: true }
+      - { text: "Elle bouche le canal des larmes" }
+    explanation: "Certaines lésions ont demandé une greffe."
+    sources: [rcp-chlorhexidine-alcoolique]
+
+  - id: q-as-enceinte
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Enceinte de 7 mois, brûlure à soigner chaque jour pendant 3 semaines. Quel produit écarter ?"
+    options:
+      - { text: "L'eau et le savon" }
+      - { text: "La povidone iodée", correct: true }
+      - { text: "Le sérum physiologique" }
+      - { text: "Le Dakin" }
+    explanation: "Pas d'usage prolongé aux 2e et 3e trimestres."
+    sources: [rcp-povidone-dermique]
+
+  - id: q-as-calc
+    type: calcul
+    tracks: [infirmier, medecine, pharmacie, reeducation]
+    stem: "Laver une plaie : 250 mL de Bétadine dermique diluée au dixième. Combien de mL de sérum physiologique stérile faut-il ajouter à la Bétadine ?"
+    answer: "225"
+    explanation: "Un dixième de 250 mL : 25 mL de Bétadine. Le reste, 225 mL, est du sérum physiologique stérile."
+    sources: [rcp-povidone-dermique]
+
+  - id: q-as-ide
+    type: qru
+    tracks: [infirmier]
+    stem: "Laquelle de ces plaies entre dans la prescription infirmière d'un antiseptique à large spectre ?"
+    options:
+      - { text: "Pied diabétique" }
+      - { text: "Ulcère ancien de deux mois" }
+      - { text: "Plaie opératoire d'il y a trois semaines" }
+      - { text: "Brûlure d'hier", correct: true }
+    explanation: "Cinq premiers jours, brûlure ou plaie traumatique souillée, hors pied diabétique."
+    sources: [ide-arrete-2026]
+
+  - id: q-as-muq
+    type: qrm
+    tracks: [all]
+    stem: "Lesquels sont contre-indiqués sur une muqueuse ?"
+    options:
+      - { text: "Biseptine", correct: true }
+      - { text: "Chlorhexidine alcoolique", correct: true }
+      - { text: "Dakin" }
+      - { text: "Alcool modifié", correct: true }
+    explanation: "Le Dakin peut s'employer sur les muqueuses."
+    sources: [rcp-chlorhexidine-aqueuse, rcp-chlorhexidine-alcoolique, rcp-dakin, rcp-alcool-modifie]
+
+  - id: q-as-infect
+    type: qru
+    tracks: [all]
+    stem: "Plaie rouge, chaude, qui s'étend, fièvre. L'antiseptique suffit-il ?"
+    options:
+      - { text: "Oui, en doublant les passages" }
+      - { text: "Oui, sous pansement fermé" }
+      - { text: "Non : avis médical le jour même", correct: true }
+      - { text: "Oui, si l'on change de produit" }
+    explanation: "Il pénètre peu et ne guérit pas une infection installée."
+    sources: [ripa-antiseptiques-2026]
+
+  - id: q-as-dentifrice
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Bain de bouche à la chlorhexidine après une extraction. Quel ordre conseiller ?"
+    options:
+      - { text: "Bain de bouche, puis brossage aussitôt" }
+      - { text: "Brossage, puis bain de bouche sans rincer" }
+      - { text: "Brossage, rinçage à l'eau, courte attente, puis bain de bouche", correct: true }
+      - { text: "Bain de bouche dilué de moitié, puis dentifrice" }
+    explanation: "Le dentifrice inactive la chlorhexidine. La solution s'emploie pure."
+    sources: [rcp-chlorhexidine-bouche]
+
+  - id: q-as-choix
+    type: qru
+    tracks: [all]
+    stem: "Enfant de 9 mois, petite plaie de la main, déjà lavée et rincée. Quel produit choisir ?"
+    options:
+      - { text: "La Bétadine dermique" }
+      - { text: "L'alcool à 70 % modifié" }
+      - { text: "Le Dakin", correct: true }
+      - { text: "La Bétadine alcoolique" }
+    explanation: "L'iode est contre-indiqué avant 1 an, l'alcool modifié avant 30 mois. Le Dakin convient, sans dilution : on laisse sécher avant de couvrir."
+    sources: [rcp-povidone-dermique, rcp-alcool-modifie, rcp-dakin, repia-antiseptiques-2025]
+
+  - id: q-as-allergie
+    type: qru
+    tracks: [all]
+    stem: "Deux minutes après l'application de Biseptine : plaques rouges qui grattent partout, voix rauque, malaise. Que penser ?"
+    options:
+      - { text: "Irritation banale : rincer et attendre" }
+      - { text: "Allergie à l'iode du flacon" }
+      - { text: "Effet normal du séchage" }
+      - { text: "Allergie grave à la chlorhexidine : on arrête, 15", correct: true }
+    explanation: "La chlorhexidine peut donner un choc anaphylactique. La Biseptine ne contient pas d'iode. On l'écrit dans le dossier."
+    sources: [rcp-chlorhexidine-aqueuse]

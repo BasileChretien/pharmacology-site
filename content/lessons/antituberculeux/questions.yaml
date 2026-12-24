@@ -1,0 +1,174 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-tb-seul
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif traité depuis 3 semaines ne prend plus que la rifampicine : « les autres me donnent la nausée ». Quel est le principal danger ?"
+    options:
+      - { text: "La rifampicine devient toxique pour l'œil" }
+      - { text: "La rifampicine s'accumule, car elle n'est plus détruite" }
+      - { text: "Des bacilles résistants à la rifampicine se multiplient", correct: true }
+      - { text: "Le foie est plus exposé qu'avec les quatre médicaments" }
+    explanation: "Un médicament seul laisse la place aux bacilles qui lui résistent."
+    sources: [rcp-rifampicine]
+
+  - id: q-tb-calendrier
+    type: qru
+    tracks: [all]
+    stem: "Tuberculose du poumon, bacille sensible, évolution simple. Quel schéma ?"
+    options:
+      - { text: "Quatre médicaments 2 mois, puis deux médicaments 4 mois", correct: true }
+      - { text: "Deux médicaments 6 mois" }
+      - { text: "Quatre médicaments 6 mois" }
+      - { text: "Quatre médicaments 2 mois, puis isoniazide seul 4 mois" }
+    explanation: "L'entretien associe la rifampicine et l'isoniazide."
+    sources: [tb-reco-2025]
+
+  - id: q-tb-rif
+    type: qrm
+    tracks: [all]
+    stem: "Sous rifampicine, que dites-vous au patient ?"
+    options:
+      - { text: "Vos larmes et vos urines vont devenir orange", correct: true }
+      - { text: "Prenez-la un jour sur deux si vous êtes fatigué" }
+      - { text: "Votre contraception hormonale ne protège plus assez", correct: true }
+      - { text: "Montrez la liste de tous vos médicaments", correct: true }
+    explanation: "Elle colore les liquides du corps et fait détruire beaucoup de médicaments, dont les hormones. Prise un jour sur deux, elle expose à un syndrome pseudo-grippal et à une chute des plaquettes."
+    sources: [rcp-rifampicine]
+
+  - id: q-tb-vue
+    type: qru
+    tracks: [all]
+    stem: "Cinquième semaine, quadrithérapie. « Je distingue mal le rouge du vert. » Que faire ?"
+    options:
+      - { text: "Attendre le contrôle des 2 mois" }
+      - { text: "Ajouter de la vitamine B6" }
+      - { text: "Arrêter la rifampicine" }
+      - { text: "Arrêter l'éthambutol et appeler le jour même", correct: true }
+    explanation: "Névrite optique possible. Après l'arrêt, les troubles disparaissent d'habitude en quelques mois."
+    sources: [rcp-ethambutol]
+
+  - id: q-tb-foie
+    type: qru
+    tracks: [all]
+    stem: "Vomissements depuis deux jours, urines brunes, yeux jaunes, sous quadrithérapie. Votre lecture ?"
+    options:
+      - { text: "L'orange attendu de la rifampicine" }
+      - { text: "Une atteinte du foie : on ne prend plus rien et on appelle le jour même", correct: true }
+      - { text: "Une crise de goutte" }
+      - { text: "Une gastro-entérite : on continue" }
+    explanation: "L'orange de la rifampicine est isolé, sans jaunisse ni vomissement."
+    sources: [rcp-isoniazide, rcp-rifampicine]
+
+  - id: q-tb-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adulte fictif de 72 kg. Dose quotidienne de pyrazinamide à 25 mg/kg, en mg ?"
+    answer: "1800"
+    explanation: "25 × 72 = 1 800 mg."
+    sources: [tb-reco-2025]
+
+  - id: q-tb-calcul-r
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adulte fictif de 48 kg. Dose quotidienne de rifampicine à 10 mg/kg, en mg ?"
+    answer: "480"
+    explanation: "10 × 48 = 480 mg."
+    sources: [tb-reco-2025]
+
+  - id: q-tb-latente
+    type: qrm
+    tracks: [all]
+    stem: "Infection tuberculeuse latente : quelles phrases sont vraies ?"
+    options:
+      - { text: "Elle fait tousser" }
+      - { text: "Elle n'est pas contagieuse", correct: true }
+      - { text: "On élimine d'abord une tuberculose maladie", correct: true }
+      - { text: "Un ou deux médicaments peuvent suffire", correct: true }
+    explanation: "Peu de bacilles, contenus par les défenses : le risque de résistance est faible."
+    sources: [hcsp-itl-2019]
+
+  - id: q-tb-aod
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient fictif sous apixaban doit commencer la rifampicine. Le risque ?"
+    options:
+      - { text: "Une hémorragie, car l'apixaban monte" }
+      - { text: "Un caillot, car l'apixaban baisse", correct: true }
+      - { text: "Aucun, l'apixaban part par le rein" }
+      - { text: "Une crise de goutte, car l'acide urique monte" }
+    explanation: "La rifampicine est un inducteur : le taux d'apixaban baisse. Le rein n'en élimine qu'une partie. L'association est déconseillée : on change d'anticoagulant."
+    sources: [rcp-rifampicine]
+
+  - id: q-tb-isolement
+    type: qru
+    tracks: [infirmier, medecine, reeducation, odontologie]
+    stem: "Tuberculose du poumon sans caverne, peu étendue. Combien de temps au moins garder les précautions respiratoires après le début du traitement ?"
+    options:
+      - { text: "2 jours" }
+      - { text: "7 jours" }
+      - { text: "14 jours", correct: true }
+      - { text: "6 mois" }
+    explanation: "30 jours en cas de caverne, de bacilles très nombreux ou de lésions étendues."
+    sources: [tb-precautions-2025]
+
+  - id: q-tb-inh-res
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "L'antibiogramme montre une résistance à l'isoniazide seul. Que propose la recommandation de 2025 ?"
+    options:
+      - { text: "Doubler l'isoniazide" }
+      - { text: "Continuer les trois autres sans rien ajouter pendant 12 mois" }
+      - { text: "Passer à la rifampicine seule" }
+      - { text: "Remplacer l'isoniazide par une fluoroquinolone pendant 6 mois", correct: true }
+    explanation: "La fluoroquinolone et la rifampicine durent 6 mois ; l'éthambutol et le pyrazinamide, 2 mois."
+    sources: [tb-reco-2025]
+
+  - id: q-tb-enceinte
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Une femme fictive enceinte a une tuberculose. Lequel est contre-indiqué par son RCP pendant la grossesse ?"
+    options:
+      - { text: "L'isoniazide" }
+      - { text: "Le pyrazinamide", correct: true }
+      - { text: "La rifampicine" }
+      - { text: "L'éthambutol" }
+    explanation: "L'équipe spécialisée décide. La tuberculose, elle, se traite pendant la grossesse."
+    sources: [rcp-pyrazinamide, rcp-isoniazide, rcp-ethambutol, rcp-rifampicine]
+
+  - id: q-tb-corti
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient fictif prend de l'hydrocortisone tous les jours, car ses surrénales ne fonctionnent plus. Il commence la rifampicine. Que prévoir ?"
+    options:
+      - { text: "Une surveillance et une dose d'hydrocortisone adaptée, car son taux baisse", correct: true }
+      - { text: "Une dose d'hydrocortisone diminuée, car son taux monte" }
+      - { text: "Rien : ces deux médicaments ne se croisent pas" }
+      - { text: "L'arrêt de l'hydrocortisone pendant les six mois" }
+    explanation: "La rifampicine accélère la destruction des corticoïdes. À l'arrêt de la rifampicine, on revoit la dose dans l'autre sens."
+    sources: [rcp-rifampicine]
+
+  - id: q-tb-alat
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Troisième semaine de quadrithérapie. Transaminases à 2 fois la normale. Le patient fictif mange bien et n'a aucun signe. Que fait-on ?"
+    options:
+      - { text: "On arrête tout et on appelle le 15" }
+      - { text: "On arrête seulement la rifampicine" }
+      - { text: "On continue, on refait le dosage et le médecin juge", correct: true }
+      - { text: "On ne surveille plus : c'est sans importance" }
+    explanation: "Sous 3 fois la normale et sans signe, le RCP ne demande pas d'arrêt d'office. L'évolution et l'état du patient décident."
+    sources: [rcp-isoniazide]
+
+  - id: q-tb-m2
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Après 2 mois de traitement bien pris, le bacille pousse encore dans la culture. Il est sensible à tout. Que propose la recommandation de 2025 ?"
+    options:
+      - { text: "Arrêter à 4 mois au total" }
+      - { text: "Remplacer la rifampicine par une fluoroquinolone" }
+      - { text: "Garder les quatre médicaments 9 mois" }
+      - { text: "Prolonger la phase à deux médicaments, 9 mois au total", correct: true }
+    explanation: "Deux mois de quadrithérapie, puis sept mois de bithérapie."
+    sources: [tb-reco-2025]

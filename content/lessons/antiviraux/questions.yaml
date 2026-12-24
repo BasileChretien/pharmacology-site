@@ -1,0 +1,178 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-av-role
+    type: qru
+    tracks: [all]
+    stem: "Après un zona guéri sous valaciclovir, où est le virus ?"
+    options:
+      - { text: "Il a été détruit partout" }
+      - { text: "Il dort encore dans les nerfs", correct: true }
+      - { text: "Il circule encore dans le sang" }
+      - { text: "Il ne reste que dans la peau" }
+    explanation: "L'antiviral bloque la copie. Le virus endormi ne se copie pas : il y échappe."
+    sources: [rcp-valaciclovir]
+
+  - id: q-av-clef
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Pourquoi l'aciclovir épargne-t-il les cellules saines ?"
+    options:
+      - { text: "Il n'y entre pas" }
+      - { text: "Elles le rejettent aussitôt vers le sang" }
+      - { text: "Elles n'ont pas l'enzyme virale qui l'active", correct: true }
+      - { text: "Il est détruit dans l'intestin" }
+    explanation: "La thymidine kinase du virus fait la première étape de l'activation."
+    sources: [rcp-valaciclovir]
+
+  - id: q-av-confus
+    type: qru
+    tracks: [all]
+    stem: "Une dame fictive de 84 ans, troisième jour de valaciclovir, voit des animaux dans sa chambre. Que faire ?"
+    options:
+      - { text: "Donner la moitié de la dose suivante et attendre demain" }
+      - { text: "Poursuivre : le zona fait délirer" }
+      - { text: "Penser à une démence et prendre rendez-vous à la consultation mémoire" }
+      - { text: "Suspendre la dose suivante et appeler le jour même", correct: true }
+    explanation: "Accumulation possible (rein, manque d'eau). Le médecin écarte aussi une encéphalite."
+    sources: [rcp-valaciclovir]
+
+  - id: q-av-rein
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Zona, clairance à 40 mL/min. Quelle dose de valaciclovir ?"
+    options:
+      - { text: "1 000 mg trois fois par jour" }
+      - { text: "1 000 mg deux fois par jour", correct: true }
+      - { text: "2 000 mg deux fois par jour" }
+      - { text: "500 mg une fois par jour" }
+    explanation: "Entre 30 et 49 mL/min : deux prises au lieu de trois."
+    sources: [rcp-valaciclovir]
+
+  - id: q-av-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Encéphalite herpétique, adulte fictif de 65 kg, rein normal. Dose d'aciclovir par perfusion à 10 mg/kg, en mg ?"
+    answer: "650"
+    explanation: "10 × 65 = 650 mg, toutes les 8 heures."
+    sources: [rcp-aciclovir-iv]
+
+  - id: q-av-volume
+    type: calcul
+    tracks: [infirmier, pharmacie, medecine]
+    stem: "Une dose de 650 mg d'aciclovir, diluée à 5 mg/mL au plus. Quel volume minimal, en mL ?"
+    answer: "130"
+    explanation: "650 / 5 = 130 mL, en une heure au moins."
+    sources: [rcp-aciclovir-iv]
+
+  - id: q-av-osel
+    type: qrm
+    tracks: [all]
+    stem: "Épidémie de grippe. Pour qui l'oseltamivir est-il recommandé ?"
+    options:
+      - { text: "Une femme enceinte grippée depuis hier", correct: true }
+      - { text: "Un étudiant en bonne santé, grippé depuis 4 jours" }
+      - { text: "Un patient hospitalisé hier soir, au premier jour d'une grippe grave", correct: true }
+      - { text: "Une personne de 80 ans grippée depuis ce matin", correct: true }
+    explanation: "Personnes à risque et formes graves. On n'attend pas le test."
+    sources: [has-ct-tamiflu-2026, ema-oseltamivir]
+
+  - id: q-av-pax
+    type: qrm
+    tracks: [all]
+    stem: "Avant de donner Paxlovid, quels médicaments font dire « contre-indiqué » ?"
+    options:
+      - { text: "La colchicine", correct: true }
+      - { text: "La simvastatine", correct: true }
+      - { text: "Le paracétamol" }
+      - { text: "Le millepertuis", correct: true }
+    explanation: "La colchicine et la simvastatine s'accumulent. Le millepertuis est un inducteur : le corps détruit l'antiviral plus vite."
+    sources: [ema-nirmatrelvir]
+
+  - id: q-av-riton
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Complétez : dans Paxlovid, le médicament qui bloque le CYP3A est le …"
+    answer: "ritonavir"
+    explanation: "Le nirmatrelvir attaque le virus ; le ritonavir le fait durer."
+    sources: [ema-nirmatrelvir]
+
+  - id: q-av-nirs
+    type: qru
+    tracks: [maieutique, infirmier, medecine, pharmacie]
+    stem: "Un bébé fictif de 6,1 kg, première saison du VRS. Nirsévimab ?"
+    options:
+      - { text: "50 mg" }
+      - { text: "100 mg, une fois", correct: true }
+      - { text: "100 mg chaque mois" }
+      - { text: "Rien : il faut un vaccin" }
+    explanation: "100 mg à partir de 5 kg, une seule injection."
+    sources: [ema-nirsevimab]
+
+  - id: q-av-labial
+    type: qru
+    tracks: [odontologie, pharmacie, medecine]
+    stem: "Bouton de fièvre qui commence à picoter, rein normal. Combien de temps le valaciclovir à 2 000 mg deux fois par jour ?"
+    options:
+      - { text: "1 jour", correct: true }
+      - { text: "5 jours" }
+      - { text: "7 jours" }
+      - { text: "Jusqu'à la chute de la croûte" }
+    explanation: "Deux prises à 12 heures d'écart, et c'est fini."
+    sources: [rcp-valaciclovir]
+
+  - id: q-av-valgan
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Greffé fictif sous valganciclovir, 38,6 °C. Quel examen presse le plus ?"
+    options:
+      - { text: "Le dosage du valganciclovir" }
+      - { text: "La clairance seule" }
+      - { text: "La numération des globules", correct: true }
+      - { text: "Un nouveau test du CMV, à la prochaine consultation" }
+    explanation: "Les globules blancs peuvent s'effondrer."
+    sources: [rcp-valganciclovir]
+
+  - id: q-av-zona-kine
+    type: qru
+    tracks: [reeducation, odontologie, infirmier, maieutique]
+    stem: "Douleur en demi-ceinture depuis 2 jours, puis vésicules ce matin. Le bon délai pour voir un médecin ?"
+    options:
+      - { text: "La semaine prochaine" }
+      - { text: "Aujourd'hui", correct: true }
+      - { text: "Après la chute des croûtes" }
+      - { text: "Dans quatre jours, si cela persiste" }
+    explanation: "Le traitement commence dans les 72 heures après l'éruption."
+    sources: [rcp-valaciclovir]
+
+  - id: q-av-ordo
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Covid-19 au deuxième jour, 71 ans, personnage fictif. Ordonnance : apixaban 5 mg deux fois par jour, simvastatine, paracétamol. On envisage le Paxlovid. Que faut-il régler avant la première prise ?"
+    options:
+      - { text: "La simvastatine : l'association est contre-indiquée", correct: true }
+      - { text: "L'apixaban : son taux monte, la dose est à revoir", correct: true }
+      - { text: "Le paracétamol : l'association est contre-indiquée" }
+      - { text: "Le rein : la dose de nirmatrelvir en dépend", correct: true }
+    explanation: "Le ritonavir bloque le CYP3A et la P-gp. C'est le médecin qui suspend, réduit ou renonce."
+    sources: [ema-nirmatrelvir]
+
+  - id: q-av-debit
+    type: calcul
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Une poche de 100 mL contient 500 mg d'aciclovir. Elle doit passer en une heure au moins. Quel débit maximal, en mL/h ?"
+    answer: "100"
+    explanation: "100 mL en 1 heure : 100 mL/h. À 5 mg/mL, on est juste à la concentration maximale."
+    sources: [rcp-aciclovir-iv]
+
+  - id: q-av-dent-rein
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Un bouton de fièvre commence à picoter. La clairance de ce patient fictif est à 40 mL/min. Quelle dose de valaciclovir, sur un jour ?"
+    options:
+      - { text: "2 000 mg deux fois" }
+      - { text: "1 000 mg deux fois", correct: true }
+      - { text: "1 000 mg trois fois" }
+      - { text: "500 mg une fois" }
+    explanation: "Entre 30 et 49 mL/min, la dose est réduite de moitié."
+    sources: [rcp-valaciclovir]

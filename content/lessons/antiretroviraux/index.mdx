@@ -1,0 +1,431 @@
+---
+title: "Les antirétroviraux : traiter le VIH"
+summary: "Un comprimé par jour bloque le virus à deux ou trois endroits. Le reste se joue sur la prise et les interactions."
+level: cycle-2
+tracks: [all]
+curriculum: [pha-internat:31, mai-socle-infectieux]
+review:
+  status: drafted
+sources:
+  - id: has-vih-2024
+    title: "Initiation d'un premier traitement antirétroviral chez l'adulte vivant avec le VIH, août 2024 (copie)"
+    publisher: "HAS, CNS et ANRS-MIE"
+    url: "https://anrs.fr/wp-content/uploads/2024/10/has-initiation-dun-premier-traitement-antiretroviral-chez-ladulte-vivant-avec-le-vih---recommandations.pdf"
+    accessed: 2026-12-23
+  - id: ema-bictegravir
+    title: "Biktarvy (bictégravir, emtricitabine, ténofovir alafénamide) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/biktarvy-epar-product-information_fr.pdf"
+    accessed: 2026-12-23
+  - id: ema-dolutegravir-lamivudine
+    title: "Dovato (dolutégravir, lamivudine) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/dovato-epar-product-information_fr.pdf"
+    accessed: 2026-12-23
+  - id: ema-darunavir
+    title: "Prezista (darunavir) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/prezista-epar-product-information_fr.pdf"
+    accessed: 2026-12-23
+  - id: rcp-rifampicine
+    title: "Rifadine 300 mg, gélule (rifampicine) : résumé des caractéristiques du produit, version du 8 avril 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67876901/extrait"
+    accessed: 2026-12-23
+  - id: rcp-colchicine
+    title: "Colchicine Opocalcium 1 mg, comprimé (colchicine) : résumé des caractéristiques du produit, version du 19 décembre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68066715/extrait"
+    accessed: 2026-12-23
+  - id: has-prep-2024
+    title: "Traitement préventif pré-exposition de l'infection par le VIH, juillet 2024 (copie)"
+    publisher: "HAS, CNS et ANRS-MIE"
+    url: "https://anrs.fr/wp-content/uploads/2024/08/traitement-preventif-pre-exposition-de-linfection-par-le-vih---recommandations-2024-08-06-11-05-11-185.pdf"
+    accessed: 2026-12-23
+  - id: has-tpe-2024
+    title: "Traitement préventif post-exposition au VIH, juillet 2024 (copie)"
+    publisher: "HAS, CNS et ANRS-MIE"
+    url: "https://anrs.fr/wp-content/uploads/2024/08/traitement-preventif-post-exposition-au-vih---recommandations.pdf"
+    accessed: 2026-12-23
+updated: 2026-12-23
+---
+
+Yann, 41 ans, personnage fictif, vit avec le **VIH**. Son traitement : **darunavir et ritonavir**, avec deux autres médicaments. Sa **charge virale**, la quantité de virus dans le sang, est **indétectable** depuis des années : trop basse pour être mesurée.
+
+Son épaule lui fait mal. On lui fait une **infiltration** de corticoïde. Six semaines plus tard, son visage a gonflé, il a pris du ventre, sa tension monte.
+
+Une seule infiltration n'aurait pas dû faire cela. Pourquoi, chez lui, oui ?
+
+## Ce que fait le virus, ce que bloque le traitement
+
+Le VIH entre dans les globules blancs **CD4** et les détruit. Quand il en reste trop peu, des infections graves s'installent : c'est le **sida**, le stade avancé de la maladie.
+
+Le virus porte de l'**ARN**. Il passe par trois étapes. Chacune a ses médicaments.
+
+1. **Copier** son ARN en ADN (transcription inverse) : la **transcriptase inverse**.
+2. **Coller** cet ADN dans celui de la cellule (intégration) : l'**intégrase**.
+3. **Couper** ses protéines à la bonne taille (maturation), pour faire de nouveaux virus : la **protéase**.
+
+<Explorer
+  title="Trois étapes, trois blocages"
+  task="Ouvrez chaque étape, puis ajoutez le médicament."
+  items={[
+    {
+      label: "1. Copier",
+      scene: "hiv-copy",
+      states: ["Sans médicament", "Transcriptase inverse bloquée"],
+      text: "La transcriptase inverse recopie l'ARN en ADN.",
+      off: "La copie avance.",
+      on: "La copie s'arrête.",
+    },
+    {
+      label: "2. Coller",
+      scene: "hiv-paste",
+      states: ["Sans médicament", "Intégrase bloquée"],
+      text: "L'intégrase insère l'ADN du virus dans le noyau.",
+      off: "Il est dans notre ADN. La cellule fabriquera du virus.",
+      on: "Il reste dehors.",
+    },
+    {
+      label: "3. Couper",
+      scene: "hiv-cut",
+      states: ["Sans médicament", "Protéase bloquée"],
+      text: "La protéase coupe une longue protéine en morceaux utiles.",
+      off: "Les morceaux s'assemblent en nouveaux virus.",
+      on: "La protéine reste entière. Les virus produits ne peuvent plus infecter.",
+    },
+  ]}
+/>
+
+**Pourquoi ne guérit-on pas ?** L'ADN déjà collé dans des cellules qui dorment y reste. Si l'on arrête, le virus repart. Le traitement est donc **à vie**.
+
+### Les familles
+
+| Famille | Sigle | Exemples | À connaître |
+| --- | --- | --- | --- |
+| **Inhibiteurs nucléosidiques** de la transcriptase inverse | **INTI** | **ténofovir**, **emtricitabine** (FTC), **lamivudine** (3TC), abacavir (ABC) | des **analogues**, faux morceaux d'ADN : la chaîne s'arrête |
+| **Inhibiteurs non nucléosidiques** | **INNTI** | **doravirine**, **rilpivirine** | se posent sur l'enzyme et la coincent |
+| **Inhibiteurs de l'intégrase** | **INI** | **dolutégravir**, **bictégravir**, raltégravir, cabotégravir | fin de nom : **-tégravir** |
+| **Inhibiteurs de protéase** « boostés » | **IP/r** | **darunavir** + ritonavir | fin de nom : **-navir** ; pris avec un **booster** |
+
+D'après [[1]](#source-has-vih-2024) [[2]](#source-ema-bictegravir) [[3]](#source-ema-dolutegravir-lamivudine) [[4]](#source-ema-darunavir).
+
+Le **booster** (ritonavir à petite dose, ou cobicistat) n'est pas là pour attaquer le virus. Il bloque le **CYP3A**, une enzyme du foie, pour que l'autre médicament dure.
+
+**Le ténofovir a deux formes** : le **TDF** (ténofovir disoproxil) et le **TAF** (ténofovir alafénamide). Elles n'ont pas les mêmes effets indésirables.
+
+**D'autres familles** servent surtout quand le virus résiste : elles bloquent l'**entrée** du virus (maraviroc, fostemsavir) ou sa **capside**, son enveloppe de protéines (lénacapavir). Et l'on peut remplacer les comprimés, chez certaines personnes, par une **injection dans le muscle tous les 2 mois** : cabotégravir et rilpivirine [[1]](#source-has-vih-2024).
+
+<Verif
+  question="Un médicament finit en -tégravir. Que bloque-t-il ?"
+  options={["La copie de l'ARN en ADN", "L'insertion dans l'ADN de la cellule", "Le découpage des protéines"]}
+  correct={1}
+  explication="Inhibiteur de l'intégrase : dolutégravir, bictégravir, raltégravir, cabotégravir."
+/>
+
+## Commencer
+
+**On traite tout le monde**, quel que soit le nombre de CD4. Le plus souvent dans les **14 jours** après l'annonce. **Tout de suite** : infection toute récente (primo-infection), grossesse après 24 semaines [[1]](#source-has-vih-2024).
+
+**On attend quelques semaines** dans de rares cas : une **méningite** due à un champignon, le cryptocoque (4 à 6 semaines après le début de l'antifongique), ou une méningite tuberculeuse (4 semaines) [[1]](#source-has-vih-2024). Pourquoi attendre ? Les défenses qui reviennent attaquent d'un coup le microbe déjà présent. Cette inflammation brutale s'appelle le **syndrome de reconstitution immunitaire**. Dans le cerveau, elle est dangereuse.
+
+### Les premiers choix (HAS, 2024)
+
+Chacun tient en **un comprimé par jour**. Chacun a ses limites.
+
+| Association | À éviter si… |
+| --- | --- |
+| **TAF + emtricitabine + bictégravir** | traitement par **rifampicine** ; rein sous 30 mL/min |
+| **Lamivudine + dolutégravir** | **hépatite B** ; CD4 sous 200/µL ; rein sous 30 mL/min |
+| **Abacavir + lamivudine + dolutégravir** | **HLA-B\*57:01** positif, un gène qui expose à une allergie grave ; hépatite B |
+| **TDF + lamivudine + doravirine** | traitement par **rifampicine** ; rein sous 50 mL/min |
+
+D'après [[1]](#source-has-vih-2024) [[2]](#source-ema-bictegravir) [[3]](#source-ema-dolutegravir-lamivudine) [[5]](#source-rcp-rifampicine). Avec la rifampicine, le dolutégravir reste possible, **à dose doublée** (voir plus bas).
+
+**Les alternatives** : TDF + emtricitabine, avec le **dolutégravir**, le **raltégravir** ou le **darunavir boosté**. La **rilpivirine** aussi, sous quatre conditions :
+
+- charge virale à 100 000 copies/mL au plus ;
+- CD4 à 200/µL ou plus ;
+- prise **pendant un repas** ;
+- **sans inhibiteur de la pompe à protons** (IPP), comme l'oméprazole.
+
+<Explorer
+  title="La charge virale descend"
+  task="Ajoutez le traitement."
+  items={[
+    {
+      label: "Le virus dans le sang",
+      scene: "viral-load",
+      states: ["Sans traitement", "Sous traitement"],
+      text: "Le but : sous 50 copies par mL, la ligne en pointillé.",
+      off: "Le virus reste haut. Les CD4 fondent.",
+      on: "Il passe sous le seuil. Les CD4 remontent.",
+    },
+  ]}
+/>
+
+**On contrôle** la charge virale à **1, 3 et 6 mois**. Le but : **50 copies/mL ou moins**. Les CD4 remontent, au-dessus de 500 si possible [[1]](#source-has-vih-2024).
+
+**Traiter protège aussi les autres.** Traité depuis **plus de 6 mois**, avec une charge virale **indétectable** et des prises régulières, on ne transmet pas le virus par le sexe [[7]](#source-has-prep-2024) [[1]](#source-has-vih-2024). C'est une phrase à dire à voix haute.
+
+**Avant ou juste après un risque**, des antirétroviraux peuvent aussi empêcher l'infection : c'est la **PrEP** et le **TPE**, dans [la prévention du VIH](../prevention-vih/).
+
+<Verif
+  question="Il a une hépatite B chronique. Quel premier traitement du VIH faut-il éviter ?"
+  options={["TAF + emtricitabine + bictégravir", "TDF + emtricitabine + dolutégravir", "Lamivudine + dolutégravir seuls"]}
+  correct={2}
+  explication="La lamivudine seule ne suffit pas contre le virus B, qui devient résistant. Il faut du ténofovir."
+/>
+
+## Les effets à connaître
+
+| Médicament | Effet | Geste |
+| --- | --- | --- |
+| **TDF** (ténofovir disoproxil) | **rein**, **os** | créatinine, phosphore ; moins avec le TAF |
+| **TAF** (ténofovir alafénamide) | prise de poids, graisses du sang (**dyslipidémie**) | poids, bilan lipidique |
+| **Abacavir** | **allergie grave** : fièvre, éruption, mal de ventre, toux | test **HLA-B\*57:01 avant** ; arrêt, et **jamais de reprise** |
+| **Intégrase (-tégravir)** | prise de poids, **insomnie**, humeur | on demande le sommeil et le moral |
+| **Darunavir boosté** | diarrhée, éruption, foie, dyslipidémie, **interactions** | avec un repas ; transaminases |
+
+D'après [[1]](#source-has-vih-2024) [[4]](#source-ema-darunavir).
+
+Le dolutégravir et le bictégravir font monter un peu la **créatinine** sans abîmer le rein : le rein en rejette moins dans l'urine, mais il filtre aussi bien [[2]](#source-ema-bictegravir) [[3]](#source-ema-dolutegravir-lamivudine).
+
+<Explorer
+  title="Un signe, une action"
+  task="Lisez le signe, puis décidez."
+  items={[
+    { label: "Fièvre, plaques, ventre douloureux, jour 10, abacavir", text: "Allergie possible. Appel immédiat. S'il s'arrête, il ne le reprendra jamais." },
+    { label: "Il ne dort plus depuis le dolutégravir", text: "Effet connu : il en parle à l'équipe. Idées noires : avis le jour même." },
+    { label: "Phosphore bas, douleurs des os, TDF", text: "Le rein perd le phosphore (tubulopathie), et l'os souffre. Avis du spécialiste." },
+    { label: "+ 6 kg en un an, TAF et bictégravir", text: "Connu. On en parle, sans arrêter seul." },
+  ]}
+/>
+
+### Prendre chaque jour, sans oubli
+
+Oublier souvent, c'est laisser le virus se copier alors qu'il reste **un peu** de médicament. Les virus qui supportent ce peu survivent et se multiplient : le virus devient **résistant**, parfois à toute une famille.
+
+**Une dose oubliée**, pour un traitement pris une fois par jour :
+
+| | On la prend si le retard est de… | Au-delà |
+| --- | --- | --- |
+| **Bictégravir** (Biktarvy) | 18 heures au plus | on la saute |
+| **Lamivudine + dolutégravir** (Dovato) | 20 heures au plus | on la saute |
+| **Darunavir boosté** | 12 heures au plus | on la saute |
+
+**Jamais deux doses.** Plusieurs jours manqués : on appelle l'équipe [[2]](#source-ema-bictegravir) [[3]](#source-ema-dolutegravir-lamivudine) [[4]](#source-ema-darunavir).
+
+**La charge virale remonte ?** On demande d'abord, sans jugement, comment se passent les prises. On cherche une interaction, puis une résistance.
+
+**Hépatite B en plus** : arrêter le ténofovir peut déclencher une [hépatite grave](../antiviraux-hepatites/) [[1]](#source-has-vih-2024).
+
+## Les interactions : trois pièges
+
+### 1. Le booster fait monter les autres
+
+**Ritonavir** et **cobicistat** bloquent le CYP3A. C'est l'histoire de Yann : le corticoïde de l'infiltration n'est plus détruit. Il passe dans tout le corps et y reste des semaines. Résultat : un **syndrome de Cushing** (trop de corticoïdes : visage rond, ventre, tension). Et les glandes **surrénales**, au repos forcé, ne fabriquent plus les leurs.
+
+<Interaction
+  title="Le booster bloque l'enzyme"
+  task="Ajoutez l'inhibiteur et regardez l'autre médicament (fictif)."
+  kind="inhibitor"
+/>
+
+| Avec ritonavir ou cobicistat | Que faire |
+| --- | --- |
+| **Infiltration de corticoïde** | **non recommandée** |
+| **Corticoïde inhalé ou dans le nez** (fluticasone, budésonide) | seule la **béclométasone** est permise |
+| **Colchicine** (la goutte) | **contre-indiquée** selon la HAS |
+| **Simvastatine**, dérivés de l'ergot (anciens antimigraineux) | **contre-indiqués** |
+| **Rivaroxaban, apixaban** | non recommandés : saignement |
+
+D'après [[1]](#source-has-vih-2024) [[4]](#source-ema-darunavir) [[6]](#source-rcp-colchicine). Pour la colchicine, les textes diffèrent : le RCP du darunavir ne la contre-indique que si le rein ou le foie est malade, et réduit la dose sinon. Nous suivons le plus strict.
+
+### 2. Les inducteurs font chuter le traitement
+
+Un **inducteur** fait l'inverse d'un booster : le foie fabrique plus d'enzymes, et le médicament du VIH est détruit trop vite.
+
+| | **Rifampicine, millepertuis** | **Carbamazépine, phénytoïne** (épilepsie) |
+| --- | --- | --- |
+| **Bictégravir** | **contre-indiqués** | non recommandées |
+| **Darunavir + cobicistat** | **contre-indiqués** | **contre-indiquées** |
+| **Darunavir + ritonavir** | **contre-indiqués** | phénytoïne : non ; carbamazépine : possible, dose revue et dosages |
+| **Dolutégravir** | possible, **50 mg deux fois par jour** | possible, **50 mg deux fois par jour** |
+
+D'après [[2]](#source-ema-bictegravir) [[4]](#source-ema-darunavir) [[3]](#source-ema-dolutegravir-lamivudine) [[5]](#source-rcp-rifampicine).
+
+**Tuberculose** en même temps : **dolutégravir 50 mg deux fois par jour**, jusqu'à **2 semaines après** la fin de la rifampicine [[1]](#source-has-vih-2024). Voir [la tuberculose](../antituberculeux/).
+
+### 3. Le calcium, le fer, le magnésium attrapent les -tégravir
+
+Dans le tube digestif, le métal et le médicament se lient (**chélation**). Le médicament passe beaucoup moins dans le sang.
+
+<Explorer
+  title="Le comprimé de fer et le comprimé du VIH"
+  task="Prenez-les ensemble, à jeun."
+  items={[
+    {
+      label: "Dans l'intestin",
+      scene: "chelation",
+      states: ["Seul", "Avec un métal"],
+      text: "Fer, zinc, magnésium, aluminium, calcium.",
+      off: "Le médicament passe dans le sang.",
+      on: "Il est lié au métal et part dans les selles.",
+    },
+  ]}
+/>
+
+**Une règle simple, valable pour les deux** : le médicament du VIH d'abord, le métal **2 heures après**. Dans le détail :
+
+| | **Fer** ou **calcium** | **Antiacide** (magnésium, aluminium) |
+| --- | --- | --- |
+| **Bictégravir** | ensemble **pendant un repas**, ou fer 2 heures après | 2 heures après ; ou 2 heures avant, si le bictégravir est pris en mangeant |
+| **Dolutégravir** | ensemble **pendant un repas**, ou 2 heures après, ou 6 heures avant | 2 heures après, ou 6 heures avant |
+| **Bictégravir, femme enceinte** | ensemble pendant un repas, ou 2 heures après, ou 6 heures avant | 2 heures après, ou 6 heures avant |
+
+D'après [[2]](#source-ema-bictegravir) [[3]](#source-ema-dolutegravir-lamivudine).
+
+**Dolutégravir et metformine** (un médicament du diabète) : la metformine monte. On surveille, on réduit parfois la dose [[3]](#source-ema-dolutegravir-lamivudine).
+
+<Verif
+  question="Sous darunavir et ritonavir, nez bouché. Quel spray au corticoïde ?"
+  options={["Béclométasone", "Fluticasone", "Budésonide"]}
+  correct={0}
+  explication="Les autres s'accumulent et donnent un syndrome de Cushing."
+/>
+
+## Grossesse, bébé, rein, foie
+
+- **Enceinte, on traite.** Pour elle, et pour le bébé : une charge virale indétectable le protège. Schéma cité par la HAS après 24 semaines : ténofovir (TDF), emtricitabine ou lamivudine, avec dolutégravir ou raltégravir [[1]](#source-has-vih-2024).
+- **Darunavir et cobicistat** : **pas pendant la grossesse**. Leur taux baisse, et le bébé est moins protégé. Une femme déjà traitée ainsi change de traitement, avec l'équipe [[4]](#source-ema-darunavir).
+- **Bictégravir** : possible si le bénéfice le justifie ; l'équipe surveille de plus près [[2]](#source-ema-bictegravir).
+- **Allaitement** : le RCP du bictégravir le déconseille aux femmes qui vivent avec le VIH [[2]](#source-ema-bictegravir). Si elle le souhaite, elle en parle avec l'équipe **avant** la naissance.
+- **Rein** : TDF évité sous 50 mL/min ; sous 30 mL/min, la plupart des comprimés combinés ne conviennent pas [[1]](#source-has-vih-2024).
+- **Foie très malade** (insuffisance hépatique sévère, Child-Pugh C) : darunavir boosté **contre-indiqué** [[4]](#source-ema-darunavir).
+
+<Explorer
+  title="Trois personnes, trois questions"
+  task="Que vérifiez-vous ?"
+  items={[
+    { label: "Test positif à 26 semaines de grossesse", text: "Traitement sans délai. La charge virale doit baisser vite avant la naissance." },
+    { label: "Clairance à 25 mL/min", text: "Le comprimé unique ne convient souvent plus. Le spécialiste sépare et ajuste." },
+    { label: "Foie très malade", text: "Pas de darunavir boosté." },
+  ]}
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine, pharmacie : lire toute l'ordonnance">
+
+**Avant le premier comprimé** : deuxième prélèvement qui confirme, charge virale, CD4, test de **résistance du virus** (génotype), **hépatites B et C**, **HLA-B\*57:01** si abacavir, rein, foie, glycémie, tuberculose, grossesse [[1]](#source-has-vih-2024).
+
+**À chaque nouvelle ordonnance** : y a-t-il un **booster** ? Un site spécialisé (Liverpool, hiv-druginteractions.org) donne la réponse en une minute.
+
+**Le patient tait parfois son traitement.** On demande avec tact, au calme : « Avez-vous un autre traitement, suivi à l'hôpital ? »
+
+<Explorer
+  title="Trois ordonnances"
+  task="Que voyez-vous ?"
+  items={[
+    { label: "Darunavir/ritonavir et crise de goutte", text: "Pas de colchicine. Un autre traitement de la crise, selon le rein et l'estomac." },
+    { label: "Biktarvy et millepertuis « pour le moral »", text: "Biktarvy contient le bictégravir. Contre-indiqué. On arrête la plante et on appelle l'équipe le jour même." },
+    { label: "Rilpivirine et oméprazole", text: "Non : elle a besoin de l'acide de l'estomac." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Infirmier et IPA : la prise, le silence, le fer">
+
+- **La même heure chaque jour**, avec un geste déjà installé : le café, les dents.
+- **Darunavir, rilpivirine : avec un vrai repas** [[1]](#source-has-vih-2024).
+- **Plateau du matin** : le -tégravir d'abord ; fer, calcium ou magnésium **2 heures après** [[2]](#source-ema-bictegravir) [[3]](#source-ema-dolutegravir-lamivudine).
+- **Vous vous piquez, ou du sang touche votre œil** : on lave, et l'on demande un avis tout de suite. Un traitement préventif se commence **dans les 4 heures** si possible, 48 heures au plus : [la prévention du VIH](../prevention-vih/) [[8]](#source-has-tpe-2024).
+- **Secret** : le nom du traitement suffit à révéler la maladie. Pas dans le couloir, pas devant la famille.
+- **Précautions standard**, comme pour tous. Pas de vaisselle à part.
+
+<Explorer
+  title="À domicile"
+  task="Que faites-vous ?"
+  items={[
+    { label: "« J'ai oublié hier »", text: "Celui d'aujourd'hui, pas deux. On cherche pourquoi." },
+    { label: "Trois jours sans traitement, hôpital", text: "Appel de l'équipe : on reprend l'ensemble, jamais un seul des médicaments." },
+    { label: "Fluticasone inhalée et cobicistat", text: "Appel du prescripteur." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Sage-femme : dépister, protéger le bébé">
+
+- **Test proposé en début de grossesse**, et de nouveau si le risque existe. Le partenaire aussi.
+- **Test positif après 24 semaines** : appel de l'équipe spécialisée **le jour même** [[1]](#source-has-vih-2024).
+- **Près de la naissance**, la charge virale guide la voie d'accouchement et le traitement du bébé : c'est l'équipe qui décide.
+- **Fer de la grossesse** : écart avec les -tégravir [[2]](#source-ema-bictegravir).
+- **Contraception** : le darunavir boosté fait baisser l'œstrogène de la pilule combinée. Il faut une autre méthode, ou une méthode en plus [[4]](#source-ema-darunavir).
+- **Darunavir et cobicistat chez une femme enceinte** : appel de l'équipe le jour même, ce traitement doit changer [[4]](#source-ema-darunavir).
+
+<Explorer
+  title="Trois femmes fictives"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Traitée, indétectable, enceinte de 8 semaines", text: "Elle continue. L'équipe vérifie que ses médicaments conviennent." },
+    { label: "« J'ai arrêté, j'avais peur pour le bébé »", text: "Appel aujourd'hui. Le virus est plus dangereux pour lui." },
+    { label: "Fer et dolutégravir au petit-déjeuner", text: "Possible ensemble, si elle mange vraiment. À jeun : le fer 2 heures après." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Dentaire : les mêmes gestes, d'autres ordonnances">
+
+- **Précautions standard.** Pas de rendez-vous « en dernier », pas de refus.
+- **Booster** (ritonavir ou cobicistat) : pas de **midazolam** par la bouche, un calmant qui s'accumulerait. Un corticoïde, même quelques jours : on demande d'abord [[4]](#source-ema-darunavir).
+- **Piqûre pendant un soin** : on lave, avis tout de suite, comme pour tout soignant [[8]](#source-has-tpe-2024).
+- **Muguet** (candidose de la bouche), **aphtes géants, gencives nécrosées** sans cause : proposez un **test du VIH** par le médecin.
+- **CD4 sous 200/µL** : avis avant une extraction.
+
+<Explorer
+  title="Au fauteuil"
+  task="On soigne ?"
+  items={[
+    { label: "Indétectable depuis 5 ans, carie", text: "Oui, comme tout le monde." },
+    { label: "Darunavir/cobicistat, très anxieux", text: "Pas de midazolam par la bouche. Autre moyen, après avis." },
+    { label: "Muguet à 30 ans, aucun médicament", text: "Pourquoi ? Médecin, et test proposé." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Rééducation, podologie, ergothérapie, orthophonie">
+
+- **Kinésithérapeute** : épaule douloureuse, **infiltration prévue**, booster dans l'ordonnance : le patient appelle le prescripteur **avant** le geste [[1]](#source-has-vih-2024). Visage gonflé après une infiltration : médecin le jour même.
+- **Pédicure-podologue** : pieds engourdis : le patient le signale à son équipe. On examine la peau à chaque visite.
+- **Ergothérapeute** : mémoire et attention qui baissent : pilulier, alarme.
+- **Orthophoniste** : douleur en avalant et plaques blanches : médecin.
+
+<Explorer
+  title="En séance"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Infiltration demain, darunavir et ritonavir", text: "Le patient appelle aujourd'hui : le geste n'est pas recommandé." },
+    { label: "Petite plaie qui saigne", text: "Gants, compression, comme pour tous." },
+    { label: "« Je prends mon traitement un jour sur deux »", text: "Sans jugement : il appelle son équipe aujourd'hui." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- **Copier, coller, couper** : transcriptase inverse, intégrase, protéase.
+- **On traite tout le monde**, à vie. But : 50 copies/mL ou moins.
+- **Bictégravir ou dolutégravir** : au cœur des premiers choix.
+- **Hépatite B** : garder un ténofovir.
+- **Abacavir** : test HLA avant.
+- **Ritonavir, cobicistat** : pas d'infiltration, pas de fluticasone, pas de colchicine.
+- **Rifampicine, millepertuis** : le taux du traitement s'effondre.
+- **Fer, calcium, magnésium** : 2 heures **après** un -tégravir.
+
+**Et Yann ?** Le ritonavir a empêché son foie de détruire le corticoïde. Une dose locale est devenue un traitement de tout le corps, pendant des semaines. On l'adresse à un endocrinologue. Quand le corticoïde aura disparu, ses surrénales endormies pourraient ne pas suffire : grande fatigue, vomissements, malaise, c'est le 15. Voir [l'arrêt des corticoïdes](../corticoides-arret/). Il n'arrête pas ses antirétroviraux. Et si l'épaule fait encore mal, on choisira la kinésithérapie.

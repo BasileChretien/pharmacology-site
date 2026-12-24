@@ -1,0 +1,170 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-pa-jeanne
+    type: qrm
+    tracks: [all]
+    stem: "Gale : la première prise d'ivermectine a été bien avalée. Trois semaines plus tard, de nouveaux sillons. Quelles causes chercher ?"
+    options:
+      - { text: "Linge non lavé", correct: true }
+      - { text: "Contact non traité", correct: true }
+      - { text: "Une allergie au médicament" }
+      - { text: "Seconde dose oubliée", correct: true }
+    explanation: "Traiter la personne ne suffit pas."
+    sources: [omedit-gale-2025]
+
+  - id: q-pa-mains
+    type: qru
+    tracks: [all]
+    stem: "Après avoir touché une personne qui a la gale :"
+    options:
+      - { text: "Gel hydroalcoolique seul" }
+      - { text: "Eau et savon, puis friction", correct: true }
+      - { text: "Gel hydroalcoolique deux fois de suite" }
+      - { text: "Rien de plus si l'on portait des gants" }
+    explanation: "Le gel ne tue pas l'acarien. Le lavage l'emporte ; la friction vient ensuite, pour les autres germes."
+    sources: [omedit-gale-2025]
+
+  - id: q-pa-dose
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Ivermectine 200 µg/kg. Adulte fictif de 60 kg. Dose, en mg ?"
+    answer: "12"
+    explanation: "200 × 60 = 12 000 µg, soit 12 mg : 4 comprimés de 3 mg."
+    sources: [rcp-ivermectine, omedit-gale-2025]
+
+  - id: q-pa-cp
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Ivermectine, comprimés de 3 mg. Personne fictive de 40 kg. Combien de comprimés, selon l'échelle de poids de la leçon ?"
+    answer: "3"
+    explanation: "De 36 à 50 kg : trois comprimés, soit 9 mg. Le calcul donne 8 mg : on suit l'échelle."
+    sources: [rcp-ivermectine]
+
+  - id: q-pa-bebe
+    type: qru
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "Nourrisson de 5 mois, 7 kg, gale. Quel traitement ?"
+    options:
+      - { text: "Ivermectine, un comprimé" }
+      - { text: "Aucun avant 2 ans" }
+      - { text: "Ivermectine, un demi-comprimé" }
+      - { text: "Perméthrine en crème, à la dose de son âge", correct: true }
+    explanation: "L'ivermectine demande 15 kg ; la perméthrine est possible dès 2 mois."
+    sources: [omedit-gale-2025]
+
+  - id: q-pa-prurit
+    type: qru
+    tracks: [all]
+    stem: "Jour 12 après le traitement de la gale : ça gratte, pas de nouvelle lésion. Que dire ?"
+    options:
+      - { text: "« Cela peut durer 4 semaines »", correct: true }
+      - { text: "« Il faut remettre de la crème chaque soir »" }
+      - { text: "« Le traitement a échoué »" }
+      - { text: "« Vous avez été recontaminé »" }
+    explanation: "On signale les nouveaux sillons, pas la démangeaison seule."
+    sources: [rcp-ivermectine]
+
+  - id: q-pa-oxy
+    type: qru
+    tracks: [all]
+    stem: "Oxyures chez un enfant. Une prise de flubendazole pour toute la famille. Et ensuite ?"
+    options:
+      - { text: "Rien" }
+      - { text: "Une prise chaque jour pendant un mois" }
+      - { text: "Une seconde prise 15 à 20 jours après", correct: true }
+      - { text: "Un antibiotique" }
+    explanation: "Le cycle du parasite l'impose : la seconde prise évite que l'enfant se contamine de nouveau lui-même."
+    sources: [rcp-flubendazole]
+
+  - id: q-pa-enceinte
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Lequel est contre-indiqué pendant la grossesse ?"
+    options:
+      - { text: "La perméthrine" }
+      - { text: "L'albendazole", correct: true }
+      - { text: "Le métronidazole" }
+      - { text: "La spiramycine" }
+    explanation: "Test de grossesse avant de commencer, contraception pendant le traitement."
+    sources: [rcp-albendazole]
+
+  - id: q-pa-poux
+    type: qrm
+    tracks: [all]
+    stem: "Poux vivants chez un enfant asthmatique. Que conseiller ?"
+    options:
+      - { text: "Une lotion", correct: true }
+      - { text: "Un spray" }
+      - { text: "Un peigne fin", correct: true }
+      - { text: "Un second traitement après 7 à 10 jours", correct: true }
+    explanation: "Le spray peut déclencher une crise."
+    sources: [poux-sfd-2019, poux-inrs-2024]
+
+  - id: q-pa-loa
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Avant l'ivermectine, pourquoi demander un séjour en Afrique centrale ?"
+    options:
+      - { text: "La gale y résiste à l'ivermectine" }
+      - { text: "Le paludisme empêche son absorption" }
+      - { text: "Il faut y doubler la dose" }
+      - { text: "Un ver de là-bas la rend dangereuse", correct: true }
+    explanation: "Chez une personne qui porte beaucoup de Loa loa, des atteintes graves du cerveau ont été décrites."
+    sources: [rcp-ivermectine]
+
+  - id: q-pa-cible
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Quelles paires sont justes ?"
+    options:
+      - { text: "Ivermectine : canaux chlorure", correct: true }
+      - { text: "Perméthrine : canaux sodium", correct: true }
+      - { text: "Albendazole : tubuline", correct: true }
+      - { text: "Ivermectine : ribosome" }
+    explanation: "Le ribosome est la cible de certains antibiotiques."
+    sources: [rcp-ivermectine, rcp-permethrine, rcp-albendazole]
+
+  - id: q-pa-anguille
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme né en Guadeloupe doit commencer la prednisone pour plusieurs mois. Il n'a aucun signe digestif. Que faire avant ?"
+    options:
+      - { text: "Rien : sans signe, pas de ver" }
+      - { text: "Donner un antibiotique pendant 7 jours" }
+      - { text: "Examen des selles et traitement contre l'anguillule", correct: true }
+      - { text: "Attendre un mal de ventre, puis traiter" }
+    explanation: "Ce ver peut rester des années sans bruit. Sous corticoïde, il peut envahir tout le corps."
+    sources: [rcp-prednisone]
+
+  - id: q-pa-toxo
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Séroconversion toxoplasmique datée de 20 semaines d'aménorrhée. Quel traitement est prévu au début ?"
+    options:
+      - { text: "La spiramycine seule jusqu'à l'accouchement" }
+      - { text: "Aucun avant le résultat de la ponction" }
+      - { text: "Pyriméthamine et sulfadiazine, avec de l'acide folique" }
+      - { text: "Pyriméthamine et sulfadiazine, avec de l'acide folinique", correct: true }
+    explanation: "À partir de 14 semaines, on associe les deux. L'acide folinique, et non folique, protège les cellules du sang."
+    sources: [toxo-cnr-2025, rcp-pyrimethamine]
+
+  - id: q-pa-amibe
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Diarrhée avec du sang au retour d'Inde : amibiase. Le métronidazole a guéri les signes. Et ensuite ?"
+    options:
+      - { text: "Le traitement est complet" }
+      - { text: "Un amœbicide de contact, pour éliminer les kystes de l'intestin", correct: true }
+      - { text: "Une seconde cure de métronidazole, à double dose" }
+      - { text: "De l'albendazole, une prise" }
+    explanation: "Le métronidazole agit dans les tissus. Il n'élimine pas bien les kystes de l'intestin."
+    sources: [amibiase-revue-2018, rcp-metronidazole]
+
+  - id: q-pa-praz-calc
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Bilharziose à S. haematobium. Adulte fictif de 60 kg, praziquantel 40 mg/kg en une fois, comprimés de 600 mg. Combien de comprimés ?"
+    answer: "4"
+    explanation: "40 × 60 = 2 400 mg. 2 400 ÷ 600 = 4 comprimés."
+    sources: [rcp-praziquantel]

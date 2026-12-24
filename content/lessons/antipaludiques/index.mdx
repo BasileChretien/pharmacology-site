@@ -1,0 +1,479 @@
+---
+title: "Les médicaments du paludisme"
+summary: "Fièvre au retour d'un pays chaud : c'est une urgence, jusqu'à preuve du contraire. Et le comprimé se prend encore après le retour."
+level: cycle-2
+tracks: [all]
+curriculum: [med-r2c:177, pha-internat:35]
+review:
+  status: drafted
+sources:
+  - id: spilf-palu-2017
+    title: "Prise en charge et prévention du paludisme d'importation, mise à jour 2017"
+    publisher: "SPILF"
+    url: "https://www.infectiologie.com/UserFiles/File/spilf/recos/2017-palu-texte-final.pdf"
+    accessed: 2026-12-23
+  - id: voyageurs-2025
+    title: "Recommandations sanitaires pour les voyageurs, 2025 (copie)"
+    publisher: "Ministère chargé de la santé et HCSP"
+    url: "https://afpa.org/content/uploads/2025/07/Recommandations_voyageurs_2025.pdf"
+    accessed: 2026-12-23
+  - id: rcp-atovaquone
+    title: "Atovaquone/proguanil BGR 250 mg/100 mg, comprimé (atovaquone, proguanil) : résumé des caractéristiques du produit, version du 6 juin 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/66395950/extrait"
+    accessed: 2026-12-23
+  - id: rcp-mefloquine
+    title: "Lariam 250 mg, comprimé (méfloquine) : résumé des caractéristiques du produit, version du 22 avril 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65999556/extrait"
+    accessed: 2026-12-23
+  - id: rcp-doxycycline
+    title: "Doxycycline Biogaran 100 mg, comprimé pelliculé sécable (doxycycline) : résumé des caractéristiques du produit, version du 19 février 2021"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65203952/extrait"
+    accessed: 2026-12-23
+  - id: rcp-artemether
+    title: "Riamet 20 mg/120 mg, comprimé (artéméther, luméfantrine) : résumé des caractéristiques du produit, version du 22 juillet 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65574434/extrait"
+    accessed: 2026-12-23
+  - id: ema-artenimol
+    title: "Eurartesim (arténimol, pipéraquine) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/eurartesim-epar-product-information_fr.pdf"
+    accessed: 2026-12-23
+  - id: ema-artesunate
+    title: "Artesunate Amivas (artésunate) : résumé des caractéristiques du produit"
+    publisher: "Agence européenne des médicaments"
+    url: "https://www.ema.europa.eu/fr/documents/product-information/artesunate-amivas-epar-product-information_fr.pdf"
+    accessed: 2026-12-23
+  - id: rcp-quinine
+    title: "Quinimax 500 mg, comprimé (quinine) : résumé des caractéristiques du produit, version du 28 septembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/69713550/extrait"
+    accessed: 2026-12-23
+  - id: doxy-palu-2011
+    title: "Doxycycline for malaria chemoprophylaxis and treatment: report from the CDC expert meeting"
+    publisher: "Tan KR et al. American Journal of Tropical Medicine and Hygiene, 2011"
+    url: "https://doi.org/10.4269/ajtmh.2011.10-0285"
+    accessed: 2026-12-23
+  - id: rcp-primaquine
+    title: "PRIMAQUINE SANOFI 15 mg, comprimé pelliculé (primaquine) : résumé des caractéristiques du produit, version du 27 mai 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62907143/extrait"
+    accessed: 2026-12-23
+  - id: act-t1-2023
+    title: "Pregnancy outcomes after first-trimester treatment with artemisinin derivatives versus non-artemisinin antimalarials: a systematic review and individual patient data meta-analysis (résumé)"
+    publisher: "The Lancet, 2023"
+    url: "https://doi.org/10.1016/S0140-6736(22)01881-5"
+    accessed: 2026-12-23
+updated: 2026-12-23
+---
+
+Karim, 34 ans, personnage fictif, rentre de Côte d'Ivoire. Dix jours chez sa famille. Il a bien pris son comprimé d'**atovaquone-proguanil** chaque jour là-bas. En atterrissant, il a rangé la boîte : « C'est fini. »
+
+Onze jours plus tard : 39,5 °C, frissons, mal de tête. C'est l'hiver, tout le monde a la **grippe**. Il prend du paracétamol et se couche.
+
+Il a commis une erreur à l'aéroport. Il en commet une deuxième ce soir. Lesquelles ?
+
+## Un parasite, deux maisons
+
+Un moustique, l'**anophèle**, pique le soir et la nuit. Il injecte ***Plasmodium***. Le parasite passe d'abord dans le **foie**, sans aucun signe, pendant **six jours au moins**. Puis il envahit les **globules rouges** : la fièvre commence.
+
+<Explorer
+  title="Où est le parasite ?"
+  task="Suivez-le du foie au sang."
+  items={[
+    {
+      label: "Les deux étapes",
+      scene: "malaria-cycle",
+      states: ["Dans le foie", "Dans les globules rouges"],
+      text: "Le même parasite, à deux moments de son voyage.",
+      off: "Il se multiplie en silence. Aucun signe.",
+      on: "Il casse les globules rouges. Fièvre, frissons, anémie.",
+    },
+  ]}
+/>
+
+**Cinq espèces touchent l'homme** : *P. falciparum*, *P. vivax*, *P. ovale*, *P. malariae* et *P. knowlesi* [[1]](#source-spilf-palu-2017).
+
+- ***P. falciparum*** est la plus dangereuse, surtout en Afrique. Elle peut tuer en quelques jours : les globules rouges parasités restent bloqués dans les petits vaisseaux, dont ceux du cerveau. C'est la **séquestration**.
+- ***P. vivax*** et ***P. ovale*** laissent dans le foie des formes **endormies**, les **hypnozoïtes**. La fièvre peut **revenir** des mois plus tard, même après un an [[1]](#source-spilf-palu-2017).
+
+### Où agissent les médicaments
+
+Dans le globule rouge, le parasite mange l'hémoglobine. Il en reste un déchet toxique pour lui, l'**hème**. Pour s'en protéger, il le transforme en cristaux inoffensifs. Plusieurs médicaments **bloquent cette transformation** : l'hème s'accumule, et le parasite s'empoisonne avec son repas [[6]](#source-rcp-artemether) [[7]](#source-ema-artenimol).
+
+<Explorer
+  title="Empoisonné par son repas"
+  task="Ajoutez le médicament."
+  items={[
+    {
+      label: "Le parasite dans le globule rouge",
+      scene: "heme-toxic",
+      states: ["Sans médicament", "Avec le médicament"],
+      text: "Exemple : l'association artéméther-luméfantrine.",
+      off: "Il transforme l'hème en cristaux sans danger, et grandit.",
+      on: "L'hème reste toxique et s'accumule. Le parasite meurt.",
+    },
+  ]}
+/>
+
+| Médicament | Ce qu'il fait au parasite | Où | Sert à |
+| --- | --- | --- | --- |
+| **Dérivés de l'artémisinine** : artésunate, artéméther, arténimol | le fer active leur pont **endoperoxyde** ; des **radicaux libres** détruisent ses membranes | sang | **soigner** ; très rapides, vite éliminés |
+| **Luméfantrine, pipéraquine** | elles empêchent de neutraliser l'**hème** | sang | **soigner**, avec un dérivé de l'artémisinine ; elles restent longtemps |
+| **Atovaquone** | elle bloque la **mitochondrie** (complexe bc1) | sang et foie | **prévenir**, ou soigner en 2e choix, toujours avec le proguanil |
+| **Proguanil** | son métabolite bloque la **dihydrofolate réductase** : plus d'ADN | sang et foie | avec l'atovaquone |
+| **Doxycycline** | un antibiotique (cycline), qui bloque la fabrication des protéines | surtout sang | **prévenir** |
+| **Méfloquine** | il est tué dans le globule rouge | sang | prévenir, en dernier recours |
+| **Quinine** | il est tué dans le globule rouge, vite | sang | soigner, en 3e choix |
+| **Primaquine** | elle élimine les hypnozoïtes | **foie** | empêcher les **rechutes** de *P. vivax* et *P. ovale* |
+
+D'après [[8]](#source-ema-artesunate) [[6]](#source-rcp-artemether) [[7]](#source-ema-artenimol) [[3]](#source-rcp-atovaquone) [[10]](#source-doxy-palu-2011) [[5]](#source-rcp-doxycycline) [[4]](#source-rcp-mefloquine) [[9]](#source-rcp-quinine) [[11]](#source-rcp-primaquine).
+
+**ACT** : association à base de dérivés de l'artémisinine. Le dérivé tue vite la plupart des parasites, mais il disparaît en quelques heures. Le **partenaire** reste et tue les derniers. Seul, le dérivé laisserait des survivants.
+
+### La résistance
+
+- **Chloroquine** : l'ancien médicament de référence. En France, elle n'est plus indiquée contre ***P. falciparum***, d'où qu'il vienne. Elle garde une place contre les autres espèces [[1]](#source-spilf-palu-2017).
+- **Dérivés de l'artémisinine** : en Asie du Sud-Est (Cambodge, Thaïlande, Vietnam, Laos, Myanmar), les parasites disparaissent plus lentement [[1]](#source-spilf-palu-2017). Une mutation du gène **K13** y est associée [[8]](#source-ema-artesunate). Paludisme grave au retour de ces pays : l'équipe **ajoute la quinine** à l'artésunate [[1]](#source-spilf-palu-2017).
+
+### Recrudescence ou rechute ?
+
+- **Recrudescence** : le traitement n'a pas tué tous les parasites du **sang**. La fièvre revient en quelques semaines.
+- **Rechute** (ou **reviviscence**) : les **hypnozoïtes** du foie se réveillent. Seulement *P. vivax* et *P. ovale*.
+
+Contre la rechute : la **primaquine**, 30 mg par jour pendant **14 jours** à partir de 50 kg, après le traitement de l'accès. **Avant, on dose la G6PD**, une enzyme qui protège le globule rouge : si elle manque, la primaquine le détruit (**hémolyse**). Contre-indiquée en cas de déficit sévère et pendant la **grossesse** [[11]](#source-rcp-primaquine). Pas pendant l'**allaitement** non plus [[1]](#source-spilf-palu-2017).
+
+<Verif
+  question="Pourquoi P. vivax peut-il redonner de la fièvre des mois après le retour ?"
+  options={["Le moustique est resté dans la valise", "Des formes dorment dans le foie", "Le traitement était périmé"]}
+  correct={1}
+  explication="Un autre médicament, la primaquine, les vise. Il faut d'abord vérifier l'enzyme G6PD du globule rouge."
+/>
+
+## Prévenir : d'abord le moustique
+
+**Aucun médicament ne protège à 100 %.** Moustiquaire imprégnée, répulsif sur la peau, vêtements longs, du coucher au lever du soleil [[2]](#source-voyageurs-2025).
+
+**Puis, selon le pays**, un comprimé : c'est la **chimioprophylaxie**. En Afrique subsaharienne : pour **tous** les voyageurs. En Asie et en Amérique, pour un voyage touristique ordinaire de moins d'un mois : le plus souvent non [[2]](#source-voyageurs-2025). Une nuit en forêt ou un long séjour en zone rurale changent la réponse : avis d'une consultation du voyage. Ces recommandations changent chaque année ; ici, l'édition 2025.
+
+| | **Atovaquone-proguanil** | **Doxycycline** | **Méfloquine** |
+| --- | --- | --- | --- |
+| **Prise de l'adulte** | 1 comprimé à 250 mg/100 mg **par jour**, avec un repas | **100 mg par jour**, au dîner, une heure au moins avant de se coucher (sinon il brûle l'œsophage) | 250 mg **par semaine** |
+| **Commencer** | 24 heures avant | la veille | **10 jours** avant |
+| **Continuer après** | **7 jours** | **28 jours** | **3 semaines** |
+| **Pas en prévention si** | clairance de la créatinine sous 30 mL/min | grossesse, allaitement, moins de 8 ans, **rétinoïde** par la bouche (isotrétinoïne de l'acné) | dépression, anxiété, psychose, convulsions, même anciennes ; foie très malade ; acide valproïque |
+| **À savoir** | peut faire monter l'INR sous antivitamine K | brûlures au **soleil** ; peut faire monter l'INR | cauchemars, idées noires : on arrête et on appelle |
+
+D'après [[2]](#source-voyageurs-2025) [[3]](#source-rcp-atovaquone) [[5]](#source-rcp-doxycycline) [[4]](#source-rcp-mefloquine). L'**INR** mesure l'effet des [antivitamines K](../antivitamines-k/) : plus il monte, plus on saigne. La méfloquine ne vient qu'en **dernière intention**.
+
+### Pourquoi continuer après le retour
+
+Voici la première erreur de Karim. Une piqûre du **dernier soir** met le parasite dans le foie. Il en sort plus tard, parfois après trois ou quatre semaines [[10]](#source-doxy-palu-2011).
+
+- L'**atovaquone-proguanil** agit **aussi dans le foie** : 7 jours suffisent [[3]](#source-rcp-atovaquone).
+- La **doxycycline** n'agit pas assez dans le foie, mais bien dans le **sang** : il faut attendre que tous en sortent, **28 jours** [[10]](#source-doxy-palu-2011).
+- La **méfloquine** n'agit que dans le sang, elle aussi : **3 semaines** [[4]](#source-rcp-mefloquine) [[2]](#source-voyageurs-2025).
+
+**Et après 28 jours ?** Une fièvre reste possible : un comprimé oublié ou vomi, un parasite résistant, un hypnozoïte. C'est pourquoi l'on reste en alerte **3 mois**, et plus longtemps pour *P. vivax*.
+
+<Explorer
+  title="Après l'atterrissage"
+  task="Comparez les deux médicaments."
+  items={[
+    {
+      label: "Un comprimé encore, combien de temps ?",
+      scene: "malaria-days",
+      states: ["Atovaquone-proguanil", "Doxycycline"],
+      text: "Un comprimé dessiné après le séjour compte pour une semaine.",
+      off: "7 jours.",
+      on: "28 jours.",
+    },
+  ]}
+/>
+
+**À dire aussi** [[2]](#source-voyageurs-2025) :
+
+- on achète **avant** de partir : les faux médicaments existent ;
+- ce n'est **pas remboursé** ;
+- les tisanes d'**Artemisia** ne protègent pas ;
+- « J'y suis né, je suis protégé » : **non**. En France, 87 % des cas touchent des personnes originaires d'Afrique subsaharienne qui rentrent voir leur famille.
+
+<Verif
+  question="Retour du Sénégal hier, sous doxycycline. Jusqu'à quand la prendre ?"
+  options={["C'est fini", "7 jours", "28 jours"]}
+  correct={2}
+  explication="Elle n'agit pas assez dans le foie : on attend que tous les parasites en soient sortis."
+/>
+
+## Soigner : l'horloge tourne
+
+**Fièvre dans les 3 mois après un pays à risque : paludisme jusqu'à preuve du contraire.** Même avec un comprimé bien pris. Même si le nez coule. **Le jour même**, une prise de sang [[1]](#source-spilf-palu-2017) :
+
+- la **goutte épaisse** : une grosse goutte de sang au microscope, pour **trouver** le parasite ;
+- le **frottis** : une couche fine, pour **nommer** l'espèce et compter la **parasitémie** (le pourcentage de globules rouges parasités) ;
+- le **test rapide**, en complément.
+
+**Un premier test négatif ne suffit pas** : on recommence **12 à 24 heures** plus tard [[1]](#source-spilf-palu-2017). Au-delà de 3 mois, on y pense encore.
+
+Voilà la deuxième erreur de Karim.
+
+### Grave ou non ?
+
+**Un seul signe suffit.** À la maison ou au cabinet, les signes que l'on **voit** : le **15**. À l'hôpital, les résultats du **laboratoire** : avis du réanimateur.
+
+<Explorer
+  title="Les signes de gravité"
+  task="Ouvrez chaque signe."
+  items={[
+    { label: "Le cerveau", text: "Confusion, somnolence, convulsion : c'est le neuropaludisme." },
+    { label: "La circulation, la respiration", text: "Tension basse, peau marbrée, essoufflement." },
+    { label: "La peau et les yeux", text: "Jaunisse (ictère), saignements." },
+    { label: "Les urines", text: "Très foncées, ou plus d'urine." },
+    { label: "La prise de sang, à l'hôpital", text: "Parasitémie de plus de 4 %, hémoglobine sous 7 g/dL, glucose sous 2,2 mmol/L, créatinine au-dessus de 265 µmol/L, bilirubine au-dessus de 50 µmol/L, lactates au-dessus de 2 mmol/L." },
+  ]}
+/>
+
+D'après [[1]](#source-spilf-palu-2017).
+
+### Le traitement, en cinq questions
+
+1. **Un signe de gravité ?** Oui : artésunate dans la veine, réanimation ou soins continus.
+2. **Quelle espèce ?** Si ce n'est ni *falciparum* ni *knowlesi* : chloroquine ou ACT, puis primaquine pour *vivax* et *ovale*.
+3. **Vomit-il ?** Oui, sans autre signe de gravité, chez l'adulte : quinine dans la veine.
+4. **Enceinte ?** Hôpital, et un choix à part (plus bas).
+5. **Que prenait-il en prévention, et que prend-il chaque jour ?** On évite de soigner avec le médicament qui n'a pas protégé, et l'on cherche les interactions.
+
+| | Médicament | Comment |
+| --- | --- | --- |
+| **Grave** | **artésunate** dans la veine | **2,4 mg/kg** à **0, 12 et 24 heures**. Encore grave, ou ne peut pas avaler : une dose toutes les 24 heures. Ensuite, une cure complète d'**ACT** par la bouche |
+| **Non grave, 1er choix** | **arténimol-pipéraquine** 40 mg/320 mg | 3 comprimés en une prise par jour (de 36 à 75 kg), **3 jours**, **à jeun** : 3 heures avant et après |
+| | ou **artéméther-luméfantrine** 20 mg/120 mg | 4 comprimés à 0, 8, 24, 36, 48 et 60 heures (à partir de 35 kg), **avec un repas gras** |
+| **2e choix** | **atovaquone-proguanil** 250 mg/100 mg | 4 comprimés en une prise par jour (plus de 40 kg), 3 jours, avec un repas gras |
+| **3e choix** | **quinine** | 8 mg/kg toutes les 8 heures, 7 jours |
+
+D'après [[1]](#source-spilf-palu-2017) [[8]](#source-ema-artesunate) [[7]](#source-ema-artenimol) [[6]](#source-rcp-artemether). Adulte, *P. falciparum*. **Pas d'artésunate tout de suite ?** On commence la quinine dans la veine, sans attendre.
+
+**On évite de soigner avec le médicament qui a servi à prévenir** [[1]](#source-spilf-palu-2017) : le parasite lui a peut-être résisté. Karim prenait l'atovaquone-proguanil : ce sera un ACT.
+
+**À jeun ou avec du gras ?** Les deux premiers choix sont **opposés**. L'arténimol-pipéraquine avec un repas monte trop : danger pour le cœur. L'artéméther-luméfantrine à jeun ne passe pas : échec.
+
+**Vomissement après la prise** [[1]](#source-spilf-palu-2017) [[7]](#source-ema-artenimol) :
+
+- arténimol-pipéraquine : dans les **30 minutes**, dose entière ; entre **30 et 60 minutes**, demi-dose ;
+- les autres : dans l'**heure**, dose entière ;
+- s'il recommence, chez l'adulte : quinine dans la veine, puis cure complète par la bouche dès que possible.
+
+**À la maison, à l'hôpital, en réanimation ?** [[1]](#source-spilf-palu-2017)
+
+- **À la maison**, si **tout** est réuni : pas de signe grave, pas de vomissement, parasitémie **sous 2 %**, plaquettes, hémoglobine et créatinine correctes, ni âge avancé ni maladie du cœur, pas de grossesse, quelqu'un à côté, première dose prise sur place et 2 heures d'observation.
+- **Entre 2 et 4 %**, ou si un seul point manque : **hôpital**.
+- **Au-dessus de 4 %**, ou un signe de gravité : **avis du réanimateur**.
+
+**Contrôles** : au 3e, au 7e et au 28e jour.
+
+<Verif
+  question="Artéméther-luméfantrine : comment le prendre ?"
+  options={["Avec un repas gras ou du lait", "À jeun, 3 heures avant et après", "Au coucher seulement"]}
+  correct={0}
+  explication="Le gras le fait passer dans le sang. C'est l'arténimol-pipéraquine qui se prend à jeun."
+/>
+
+## Les effets à surveiller
+
+### Le cœur : le QT
+
+Le **QT** se lit sur l'électrocardiogramme : c'est le temps que met le cœur à se recharger entre deux battements. Trop long, il expose à une arythmie grave, les **torsades de pointes**.
+
+Arténimol-pipéraquine, artéméther-luméfantrine et quinine **allongent le QT**. **Électrocardiogramme avant** de commencer, pour écarter un QT déjà long. On le refait chez une personne à risque, et **chaque jour** sous quinine dans la veine [[1]](#source-spilf-palu-2017).
+
+**Les deux ACT sont contre-indiqués** [[7]](#source-ema-artenimol) [[6]](#source-rcp-artemether) :
+
+- avec d'autres médicaments qui allongent le QT : amiodarone, macrolides (clarithromycine), fluoroquinolones, certains neuroleptiques (halopéridol) et antidépresseurs ;
+- si le potassium est bas (**hypokaliémie**), si le QT est déjà long, après une mort subite dans la famille.
+
+**La quinine aussi** a ses interdits : amiodarone, sotalol, ritonavir, cobicistat, voriconazole [[9]](#source-rcp-quinine).
+
+**Artéméther-luméfantrine et CYP2D6** : la luméfantrine freine cette enzyme du foie. **Contre-indiquée** avec les médicaments qu'elle détruit et dont la marge est étroite : **métoprolol**, amitriptyline, clomipramine, imipramine [[6]](#source-rcp-artemether).
+
+<Explorer
+  title="Deux médicaments, un cœur"
+  task="Ajoutez un médicament qui allonge le QT."
+  items={[
+    {
+      label: "L'électrocardiogramme",
+      scene: "qt-long",
+      states: ["QT normal", "QT allongé"],
+      text: "La pipéraquine reste des semaines : le risque dure après la dernière prise.",
+      off: "Le cœur se recharge à temps.",
+      on: "Trop lent. Malaise, syncope : 15.",
+    },
+  ]}
+/>
+
+### Le reste
+
+- **Artésunate** : une **anémie retardée**, par destruction des globules rouges (**hémolyse**), le plus souvent la deuxième ou la troisième semaine. Prise de sang **à 7, 14, 21 et 28 jours** [[1]](#source-spilf-palu-2017) [[8]](#source-ema-artesunate). Urines foncées, grande fatigue : appel le jour même.
+- **Quinine** : **sucre bas** (hypoglycémie), surtout enceinte ; oreilles qui sifflent, vertiges, vue trouble : le **cinchonisme**. Trop : cœur et **vue** en danger, le **15** [[9]](#source-rcp-quinine).
+- **Atovaquone-proguanil** : ventre, vomissements. Avec un repas.
+- **Artéméther-luméfantrine et contraception hormonale** : elle peut devenir moins efficace. Préservatif en plus, pendant un mois environ [[6]](#source-rcp-artemether).
+- **Rifampicine, carbamazépine, millepertuis** : ils font chuter l'artéméther-luméfantrine : **contre-indiqués** [[6]](#source-rcp-artemether).
+
+<Explorer
+  title="Après le traitement"
+  task="Qui appelle, et quand ?"
+  items={[
+    { label: "Oreilles qui sifflent sous quinine", text: "Signe habituel, pas un surdosage : on ne baisse pas la dose, on le signale le jour même. Si la vue baisse : appel tout de suite." },
+    { label: "Jour 14 après l'artésunate, pâle, essoufflé", text: "Anémie retardée. Prise de sang aujourd'hui." },
+    { label: "P. falciparum, fièvre de nouveau au jour 20", text: "Recrudescence possible : des parasites ont survécu dans le sang. Prise de sang le jour même." },
+    { label: "Vomit 20 minutes après la prise", text: "Appel : la dose est à redonner." },
+  ]}
+/>
+
+## Enceinte, en allaitant, enfant
+
+**Enceinte** : le paludisme est **plus grave**. Hôpital, toujours [[1]](#source-spilf-palu-2017).
+
+- **1er trimestre**, forme non grave : **quinine** ; à défaut atovaquone-proguanil ;
+- **ensuite** : artéméther-luméfantrine ;
+- **forme grave** : **artésunate**, à tout âge de la grossesse : le danger du paludisme dépasse celui du médicament.
+
+**Un point qui bouge.** Le choix de la quinine au 1er trimestre date d'une recommandation française de **2017**. Depuis, une grande analyse a comparé les deux traitements : pas plus de fausses couches ni de malformations avec les dérivés de l'artémisinine, et moins de problèmes avec l'artéméther-luméfantrine qu'avec la quinine [[12]](#source-act-t1-2023). Le RCP, lui, ne la recommande toujours pas au 1er trimestre si un autre traitement existe [[6]](#source-rcp-artemether). C'est l'infectiologue qui décide.
+
+**Le mieux** : reporter un voyage non indispensable. Sinon, moustiquaire et avis spécialisé. La doxycycline est contre-indiquée.
+
+**Allaitement, pour soigner** : quinine possible ; les ACT et l'atovaquone-proguanil sont déconseillés [[1]](#source-spilf-palu-2017). **Pour prévenir** : pas de doxycycline ; avis d'une consultation du voyage.
+
+**Enfant** : il s'aggrave plus vite. **Hôpital** au début. En 1er choix, un **ACT**, comme l'adulte. La dose dépend du **poids** : on pèse. Exemple, l'artéméther-luméfantrine, à chacune des 6 prises [[6]](#source-rcp-artemether) :
+
+| Poids | Comprimés par prise |
+| --- | --- |
+| 5 à moins de 15 kg | 1 |
+| 15 à moins de 25 kg | 2 |
+| 25 à moins de 35 kg | 3 |
+| 35 kg et plus | 4 |
+
+<Explorer
+  title="Avant le départ"
+  task="Que conseillez-vous ?"
+  items={[
+    { label: "Enceinte de 10 semaines, mariage au Mali", text: "Reporter si possible. Sinon, consultation spécialisée avant de partir." },
+    { label: "Enfant de 6 ans, Cameroun", text: "Pas de doxycycline avant 8 ans. Atovaquone-proguanil pour enfant, selon le poids." },
+    { label: "Dépression traitée, Kenya", text: "Pas de méfloquine." },
+    { label: "Bangkok, 10 jours, hôtel", text: "Le plus souvent, moustiques et pas de comprimé. On vérifie l'édition de l'année." },
+  ]}
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine, pharmacie" titre="Médecine, pharmacie : compter les comprimés, chercher la fièvre">
+
+**Calcul** : 10 jours sur place, atovaquone-proguanil. 1 (la veille) + 10 + 7 = **18 comprimés**. Doxycycline : 1 + 10 + 28 = **39**.
+
+**Lire le résultat** : l'espèce, la parasitémie, puis plaquettes, hémoglobine, créatinine, bilirubine, glycémie. Un seul critère de gravité change tout : la veine, et le réanimateur.
+
+**À la délivrance** : la date du dernier comprimé, **écrite sur la boîte**. Et une phrase : « Fièvre dans les trois mois : hôpital, et dites où vous étiez. »
+
+**Au comptoir, l'hiver** : à toute fièvre, une question. **« Avez-vous voyagé ? »**
+
+<Explorer
+  title="Trois ordonnances"
+  task="Que voyez-vous ?"
+  items={[
+    { label: "Arténimol-pipéraquine et escitalopram", text: "Deux médicaments du QT. Contre-indiqué : appel." },
+    { label: "Artéméther-luméfantrine et métoprolol", text: "Contre-indiqué : le CYP2D6 est freiné, le métoprolol s'accumule. Appel : autre antipaludique." },
+    { label: "Doxycycline et isotrétinoïne", text: "Contre-indiqué. Autre prévention." },
+    { label: "Atovaquone-proguanil et warfarine", text: "L'INR peut monter. Contrôle avant le départ, et au retour." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Infirmier et infirmier en pratique avancée : l'accueil, l'artésunate">
+
+- **À l'accueil** : fièvre et voyage : priorité. Pas la salle d'attente.
+- **Surveiller** : conscience, tension, urines, **glycémie** (toujours sous quinine) [[9]](#source-rcp-quinine).
+- **Artésunate Amivas** : **0, 12, 24 heures**, à l'heure. Flacon de 110 mg, dissous avec **11 mL** du solvant fourni : **10 mg/mL**. On agite doucement 5 à 6 minutes. On injecte dans la veine, lentement, en **1 à 2 minutes**, dans les **90 minutes** après la préparation [[8]](#source-ema-artesunate). Une autre marque se prépare autrement : on lit la notice.
+- **Exemple fictif**, 50 kg : 2,4 × 50 = 120 mg, soit **12 mL**. Il faut donc **2 flacons**.
+- **Le repas** : à jeun ou gras ? On lit le nom deux fois.
+
+<DoseCalc
+  mode="volume"
+  title="Préparer une dose"
+  task="Le même calcul que pour l'artésunate, avec un médicament fictif : une dose, une ampoule. Quel volume prélever ?"
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Sage-femme : enceinte et de retour de voyage">
+
+- **Fièvre et voyage** chez une femme enceinte : hôpital **tout de suite** [[1]](#source-spilf-palu-2017). Risque d'accouchement prématuré. Après l'accès, on vérifie la **vitalité du fœtus**.
+- **Prévention** : doxycycline contre-indiquée ; atovaquone-proguanil envisageable si nécessaire ; méfloquine déconseillée chez celle qui n'en a jamais pris [[2]](#source-voyageurs-2025). Ordonnance d'un médecin.
+- **Quinine** : sucre bas, plus souvent enceinte : glycémie [[9]](#source-rcp-quinine).
+- **Répulsif et moustiquaire** : elle les utilise. C'est la première protection.
+
+<Explorer
+  title="Trois femmes fictives"
+  task="Que faites-vous ?"
+  items={[
+    { label: "30 semaines, retour du Bénin, 38,8 °C, contractions", text: "Maternité tout de suite. On annonce « paludisme possible »." },
+    { label: "Allaite, part au Togo", text: "Médecin des voyages. Moustiquaire pour le bébé aussi." },
+    { label: "Tremblements, sueurs sous quinine", text: "Glycémie maintenant." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Dentaire : fièvre, voyage, interactions">
+
+- **Fièvre de retour d'Afrique**, même avec une dent infectée : la dent n'exclut pas le paludisme. Pas d'antibiotique « en attendant ». **Hôpital aujourd'hui** [[1]](#source-spilf-palu-2017).
+- **Traitement récent par pipéraquine** : pas de macrolide sans avis : le QT [[7]](#source-ema-artenimol).
+- **Doxycycline du voyage** : pas chez l'enfant de moins de 8 ans : elle **colore les dents** pour toujours [[2]](#source-voyageurs-2025) [[5]](#source-rcp-doxycycline).
+
+<Explorer
+  title="Au fauteuil"
+  task="Que faites-vous ?"
+  items={[
+    { label: "39 °C, retour du Gabon il y a 2 semaines", text: "On annule le soin. Urgences." },
+    { label: "Paludisme soigné la semaine dernière, abcès, allergie à la pénicilline", text: "Pas de macrolide sans avis. Quel antipaludique a-t-il pris ?" },
+    { label: "Part demain, sensible au soleil", text: "Doxycycline : chapeau et crème solaire." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Rééducation, podologie, ergothérapie, orthophonie">
+
+- **Kinésithérapeute** : « Je suis courbaturé, j'ai de la fièvre, je rentre du Mali » : pas de séance. **Urgences aujourd'hui** [[1]](#source-spilf-palu-2017).
+- **Après un paludisme grave** : fatigue, essoufflement pendant des semaines : une **anémie retardée** ? Le patient appelle **le jour même** [[8]](#source-ema-artesunate).
+- **Reprendre les séances** : quand le médecin l'a permis. À chaque séance, on demande : essoufflé ? urines foncées ? fièvre ?
+- **Pédicure-podologue** : une personne diabétique ou au pied fragile part en voyage : jamais pieds nus. Sous doxycycline, crème solaire aussi sur le dessus du pied.
+- **Orthophoniste, ergothérapeute** : après un neuropaludisme, on cherche une difficulté du langage, de la mémoire ou des gestes. Bruits d'oreille ou audition qui baisse sous quinine : on le signale le jour même.
+
+<Explorer
+  title="En séance"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Frissons, retour de Guinée", text: "On arrête, on oriente, on ne propose pas d'attendre demain." },
+    { label: "Jour 15 après l'hôpital, pâle", text: "Appel du médecin aujourd'hui." },
+    { label: "« Je n'entends plus bien », quinine", text: "On le signale le jour même." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- **Fièvre dans les 3 mois après le retour : paludisme, urgence, le jour même.**
+- **Un test négatif** : on recommence 12 à 24 heures plus tard.
+- **Prévenir** : le moustique, puis le comprimé, **encore après le retour** : 7 jours (atovaquone-proguanil), 28 jours (doxycycline).
+- **Grave** : artésunate dans la veine, avis du réanimateur.
+- **Non grave** : arténimol-pipéraquine **à jeun**, ou artéméther-luméfantrine **avec du gras**.
+- **QT** : électrocardiogramme avant un ACT ou la quinine.
+- ***P. vivax*, *P. ovale*** : primaquine en plus, après avoir dosé la G6PD.
+- **Artésunate** : prise de sang chaque semaine, 4 semaines.
+- **Enceinte** : hôpital.
+
+**Et Karim ?** Il a arrêté sept jours trop tôt, puis il a cru à la grippe. Sa sœur a posé la bonne question : « Tu l'as dit, au médecin, pour Abidjan ? » Urgences dans la nuit, frottis positif, pas de signe grave. Un **ACT** pendant trois jours, et non l'atovaquone-proguanil qu'il avait déjà pris. Un contrôle au 3e, au 7e et au 28e jour. *P. falciparum* peut tuer en quelques jours : la question de sa sœur a compté.

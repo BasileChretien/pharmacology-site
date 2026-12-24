@@ -1,0 +1,174 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-vih-infil
+    type: qru
+    tracks: [all]
+    stem: "Un homme fictif sous darunavir et ritonavir doit recevoir une infiltration de corticoïde. Le bon réflexe ?"
+    options:
+      - { text: "Choisir un corticoïde à action plus longue" }
+      - { text: "Arrêter le ritonavir la veille" }
+      - { text: "Appeler le prescripteur avant : le geste n'est pas recommandé", correct: true }
+      - { text: "La faire, la dose reste locale" }
+    explanation: "Le ritonavir bloque la destruction du corticoïde."
+    sources: [has-vih-2024]
+
+  - id: q-vih-etapes
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Quelles paires médicament–étape sont justes ?"
+    options:
+      - { text: "Bictégravir : intégrase", correct: true }
+      - { text: "Darunavir : protéase", correct: true }
+      - { text: "Emtricitabine : transcriptase inverse", correct: true }
+      - { text: "Doravirine : protéase" }
+    explanation: "La doravirine est un inhibiteur non nucléosidique de la transcriptase inverse."
+    sources: [has-vih-2024]
+
+  - id: q-vih-qui
+    type: qru
+    tracks: [all]
+    stem: "Test confirmé, 620 CD4/µL, aucun signe. Faut-il traiter ?"
+    options:
+      - { text: "Oui, comme toute personne qui vit avec le VIH", correct: true }
+      - { text: "Non, on attend 200 CD4" }
+      - { text: "Non, on attend un signe" }
+      - { text: "Oui, pendant 6 mois seulement" }
+    explanation: "Le traitement protège la personne et évite la transmission."
+    sources: [has-vih-2024]
+
+  - id: q-vih-vhb
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "VIH et hépatite B chronique. Quelle association ne convient pas ?"
+    options:
+      - { text: "TAF, emtricitabine, bictégravir" }
+      - { text: "Lamivudine, dolutégravir", correct: true }
+      - { text: "TDF, emtricitabine, dolutégravir" }
+      - { text: "TDF, emtricitabine, darunavir et ritonavir" }
+    explanation: "Il faut un ténofovir contre le virus B."
+    sources: [has-vih-2024]
+
+  - id: q-vih-fer
+    type: qru
+    tracks: [all]
+    stem: "Elle prend du fer et du bictégravir, à jeun, à 7 h. Que proposer ?"
+    options:
+      - { text: "Le fer d'abord, le bictégravir 2 heures plus tard à jeun" }
+      - { text: "Doubler le bictégravir" }
+      - { text: "Arrêter le fer" }
+      - { text: "Les deux ensemble, mais pendant le repas", correct: true }
+    explanation: "À jeun, le fer se lie au médicament dans l'intestin. Pendant un repas, la prise ensemble est permise. Autre choix : le bictégravir 2 heures avant le fer."
+    sources: [ema-bictegravir]
+
+  - id: q-vih-abc
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Complétez : le médicament du VIH que l'on ne donne qu'après un test HLA-B*57:01 est l'…"
+    answer: "abacavir"
+    explanation: "L'allergie peut être mortelle, surtout à la reprise."
+    sources: [has-vih-2024]
+
+  - id: q-vih-boost
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Avec le ritonavir ou le cobicistat, que faut-il éviter ?"
+    options:
+      - { text: "La fluticasone inhalée", correct: true }
+      - { text: "La colchicine", correct: true }
+      - { text: "La béclométasone inhalée" }
+      - { text: "La simvastatine", correct: true }
+    explanation: "La fluticasone, la colchicine et la simvastatine s'accumulent quand le CYP3A est bloqué. La béclométasone est le corticoïde inhalé permis."
+    sources: [has-vih-2024, ema-darunavir]
+
+  - id: q-vih-oubli
+    type: qru
+    tracks: [all]
+    stem: "« J'ai manqué trois jours, j'étais à l'hôpital. » Que dire ?"
+    options:
+      - { text: "Prendre deux doses par jour pendant trois jours" }
+      - { text: "Appeler l'équipe et reprendre tout le traitement, à dose normale", correct: true }
+      - { text: "Ne reprendre qu'un médicament sur trois" }
+      - { text: "Attendre une prise de sang avant de reprendre quoi que ce soit" }
+    explanation: "Un seul médicament, ou des trous : le virus devient résistant."
+    sources: [has-vih-2024]
+
+  - id: q-vih-rif
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Tuberculose et VIH, rifampicine. Quelle dose de dolutégravir ?"
+    options:
+      - { text: "50 mg une fois par jour" }
+      - { text: "25 mg une fois par jour" }
+      - { text: "50 mg deux fois par jour", correct: true }
+      - { text: "Aucun : contre-indiqué" }
+    explanation: "Et 2 semaines encore après la dernière dose de rifampicine."
+    sources: [has-vih-2024]
+
+  - id: q-vih-grossesse
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Test positif à 27 semaines de grossesse. Quand traiter ?"
+    options:
+      - { text: "Après l'accouchement" }
+      - { text: "Après un mois de bilan" }
+      - { text: "Seulement si les CD4 sont bas" }
+      - { text: "Sans délai", correct: true }
+    explanation: "Il faut faire baisser vite la charge virale pour protéger le bébé."
+    sources: [has-vih-2024]
+
+  - id: q-vih-cv
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Six mois de traitement bien pris. Quelle charge virale vise-t-on ?"
+    options:
+      - { text: "Moins de 10 000 copies/mL" }
+      - { text: "Moins de 1 000 copies/mL" }
+      - { text: "50 copies/mL ou moins", correct: true }
+      - { text: "Zéro virus dans tout le corps" }
+    explanation: "Sous ce seuil, le virus ne se copie presque plus. Il reste caché dans des cellules : on ne vise pas zéro."
+    sources: [has-vih-2024]
+
+  - id: q-vih-calcul
+    type: calcul
+    tracks: [pharmacie, infirmier, medecine]
+    stem: "Rifampicine pendant 24 semaines. Le dolutégravir passe à 50 mg deux fois par jour, jusqu'à 2 semaines après la fin de la rifampicine. Combien de comprimés à 50 mg faut-il pour toute cette période ?"
+    answer: "364"
+    explanation: "24 + 2 = 26 semaines, soit 182 jours. 182 × 2 = 364 comprimés."
+    sources: [has-vih-2024]
+
+  - id: q-vih-soin
+    type: qru
+    tracks: [infirmier, odontologie, reeducation, maieutique]
+    stem: "Un patient vivant avec le VIH, indétectable, vient pour un soin. Quelle protection ?"
+    options:
+      - { text: "Une double paire de gants pour lui seul" }
+      - { text: "Les précautions standard, comme pour chacun", correct: true }
+      - { text: "Un rendez-vous en fin de journée" }
+      - { text: "Du matériel réservé" }
+    explanation: "On ne connaît pas le statut de tous : les mêmes gestes valent pour tous."
+    sources: [has-vih-2024]
+
+  - id: q-vih-induc
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient fictif prend de la carbamazépine pour son épilepsie, et on ne peut pas la changer. Quel traitement du VIH reste possible ?"
+    options:
+      - { text: "Le bictégravir à dose habituelle" }
+      - { text: "Le darunavir avec le cobicistat" }
+      - { text: "Le dolutégravir, 50 mg deux fois par jour", correct: true }
+      - { text: "La doravirine à dose habituelle" }
+    explanation: "La carbamazépine est un inducteur. Avec le dolutégravir, doubler la dose suffit. Le bictégravir n'est pas recommandé, et le darunavir avec cobicistat est contre-indiqué."
+    sources: [ema-dolutegravir-lamivudine, ema-bictegravir, ema-darunavir]
+
+  - id: q-vih-creat
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un mois après le début du dolutégravir, la créatinine a un peu monté, puis reste stable. Il ne prend pas de ténofovir et va bien. Votre première idée ?"
+    options:
+      - { text: "Une atteinte du rein : arrêt immédiat" }
+      - { text: "Un effet attendu : le rein en rejette moins, mais filtre aussi bien", correct: true }
+      - { text: "Une allergie qui commence" }
+      - { text: "Une résistance du virus" }
+    explanation: "Le dolutégravir et le bictégravir freinent la sortie de la créatinine dans l'urine. On contrôle, sans arrêter seul. Sous TDF, on chercherait une vraie atteinte du rein."
+    sources: [ema-dolutegravir-lamivudine, has-vih-2024]
