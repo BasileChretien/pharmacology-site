@@ -1,0 +1,174 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-arret-brutal
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 66 ans, bromazépam tous les jours depuis 8 ans. Il a tout jeté avant-hier. Il tremble et dit entendre des voix. Que faites-vous ?"
+    options:
+      - { text: "Le rassurer : c'est un simple rebond" }
+      - { text: "Reprendre une demi-dose à la maison et le revoir dans un mois" }
+      - { text: "L'adresser à l'hôpital : c'est un sevrage grave", correct: true }
+      - { text: "Lui donner du zolpidem" }
+    explanation: "Hallucinations, confusion ou convulsion pendant un sevrage : hospitalisation."
+    sources: [has-arret-bzd-2015, rcp-bromazepam]
+
+  - id: q-choix-age
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 84 ans, anxiété sévère. Une benzodiazépine est retenue pour quelques semaines. Quelle prescription ?"
+    options:
+      - { text: "Oxazépam 10 mg, une à deux fois par jour", correct: true }
+      - { text: "Diazépam 10 mg, deux fois par jour" }
+      - { text: "Clorazépate 50 mg par jour" }
+      - { text: "Oxazépam et bromazépam, à petite dose chacun" }
+    explanation: "Demi-vie courte, pas de métabolite actif, environ la moitié de la dose habituelle, une seule molécule."
+    sources: [rcp-oxazepam, has-bzd-anxiete-2024]
+
+  - id: q-contre-indications
+    type: qrm
+    tracks: [all]
+    stem: "Quelles situations contre-indiquent une benzodiazépine ?"
+    options:
+      - { text: "L'apnée du sommeil", correct: true }
+      - { text: "L'hypertension traitée" }
+      - { text: "La myasthénie", correct: true }
+      - { text: "L'insuffisance respiratoire sévère", correct: true }
+    explanation: "Elles freinent le souffle et relâchent les muscles. L'insuffisance hépatique sévère est la quatrième."
+    sources: [rcp-oxazepam]
+
+  - id: q-duree-zolpidem
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Zolpidem 5 mg chaque soir pendant 28 jours, avec des comprimés sécables de 10 mg. Combien de comprimés délivrer ?"
+    answer: "14"
+    explanation: "Un demi-comprimé par soir : 28 × 0,5 = 14 comprimés."
+    sources: [rcp-zolpidem]
+
+  - id: q-insomnie-chronique
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Homme fictif de 45 ans, insomnie depuis 9 mois, retentissement net dans la journée. Pas de dépression ni d'apnée. En première intention ?"
+    options:
+      - { text: "Zopiclone 7,5 mg pendant 3 mois" }
+      - { text: "Lorazépam et doxylamine" }
+      - { text: "Clorazépate au coucher" }
+      - { text: "Une thérapie cognitivo-comportementale", correct: true }
+    explanation: "Au-delà de 3 mois, aucune benzodiazépine n'est indiquée."
+    sources: [has-bzd-insomnie-2024]
+
+  - id: q-flumazenil-non
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Coma après prise de clorazépate et de clomipramine, un antidépresseur tricyclique. QRS larges à l'ECG. Le flumazénil est…"
+    options:
+      - { text: "indiqué à la dose habituelle" }
+      - { text: "contre-indiqué, car il peut déclencher des convulsions", correct: true }
+      - { text: "inutile, car le clorazépate n'est pas une benzodiazépine" }
+      - { text: "indiqué à dose double" }
+    explanation: "La benzodiazépine masque la toxicité du tricyclique. La retirer la démasque."
+    sources: [rcp-flumazenil]
+
+  - id: q-reendormi
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Surdose de diazépam seul. Réveil net après le flumazénil. Une heure plus tard, le patient se rendort. Pourquoi ?"
+    options:
+      - { text: "Le flumazénil s'élimine plus vite que le diazépam", correct: true }
+      - { text: "Le flumazénil a détruit ses récepteurs" }
+      - { text: "Il est guéri et se repose" }
+      - { text: "Il a fait une réaction paradoxale" }
+    explanation: "L'antidote part avant le médicament. On surveille, et on peut réinjecter ou perfuser."
+    sources: [rcp-flumazenil, rcp-diazepam]
+
+  - id: q-recepteur
+    type: qroc
+    tracks: [all]
+    stem: "Complétez avec un sigle : les benzodiazépines renforcent l'action d'un messager qui calme, le…"
+    answer: "GABA"
+    explanation: "Le GABA ouvre le canal chlore ; la benzodiazépine l'aide."
+    sources: [rcp-oxazepam]
+
+  - id: q-chute
+    type: qrm
+    tracks: [reeducation, infirmier, medecine, pharmacie]
+    stem: "Pourquoi une benzodiazépine fait-elle tomber une personne âgée la nuit ?"
+    options:
+      - { text: "Elle relâche les muscles", correct: true }
+      - { text: "Elle endort", correct: true }
+      - { text: "À la même quantité dans le sang, son effet est plus fort à cet âge", correct: true }
+      - { text: "Elle fait monter la tension" }
+    explanation: "Trois raisons pour diviser la dose, et pour chercher à s'en passer."
+    sources: [rcp-oxazepam, has-bzd-anxiete-2024]
+
+  - id: q-premiere-prise-conduite
+    type: qru
+    tracks: [all]
+    stem: "Zopiclone à 23 heures. À partir de quelle heure peut-on envisager de conduire, d'après le RCP ?"
+    options:
+      - { text: "5 heures" }
+      - { text: "7 heures" }
+      - { text: "11 heures", correct: true }
+      - { text: "9 heures" }
+    explanation: "12 heures après la prise, si l'on ne se sent plus somnolent."
+    sources: [rcp-zopiclone]
+
+  - id: q-rebond
+    type: qru
+    tracks: [all]
+    stem: "Zolpidem depuis 2 mois, arrêté il y a trois jours. « Je dors encore plus mal qu'avant, donc j'en ai besoin. » Que répondez-vous ?"
+    options:
+      - { text: "C'est votre insomnie d'origine : reprenez la même dose" }
+      - { text: "C'est un effet de l'arrêt, il passe ; on aurait dû descendre par paliers", correct: true }
+      - { text: "C'est un sevrage grave : allez aux urgences" }
+      - { text: "Remplacez-le par de la doxylamine chaque soir" }
+    explanation: "Le rebond est transitoire. Le confondre avec un besoin fait reprendre pour des années."
+    sources: [rcp-zolpidem, has-arret-bzd-2015]
+
+  - id: q-bebe-mou
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Nouveau-né fictif mou, qui tète mal. Sa mère a pris du lorazépam les dernières semaines. L'explication la plus probable ?"
+    options:
+      - { text: "Une infection, sans autre examen" }
+      - { text: "Un manque de vitamine K" }
+      - { text: "Un excès de sucre dans le sang" }
+      - { text: "Le médicament encore présent chez le bébé", correct: true }
+    explanation: "Ces signes d'imprégnation sont réversibles, mais peuvent durer 1 à 3 semaines."
+    sources: [rcp-lorazepam, rcp-oxazepam]
+
+  - id: q-hydroxyzine-qt
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Avant de donner de l'hydroxyzine à une patiente fictive de 70 ans sous diurétique, quel résultat regardez-vous d'abord ?"
+    options:
+      - { text: "Le potassium et l'ECG", correct: true }
+      - { text: "Le cholestérol" }
+      - { text: "La TSH" }
+      - { text: "L'INR" }
+    explanation: "Elle est contre-indiquée en cas de QT long ou de facteur de risque connu, comme un potassium bas."
+    sources: [rcp-hydroxyzine]
+
+  - id: q-daridorexant
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Daridorexant : quelles affirmations sont justes ?"
+    options:
+      - { text: "Il renforce le GABA" }
+      - { text: "Il est contre-indiqué en cas de narcolepsie", correct: true }
+      - { text: "Il est contre-indiqué avec la clarithromycine", correct: true }
+      - { text: "Il peut être arrêté sans descente", correct: true }
+    explanation: "Il bloque l'orexine. La clarithromycine est un inhibiteur puissant du CYP3A4."
+    sources: [ema-quviviq]
+
+  - id: q-deux-bzd
+    type: qru
+    tracks: [all]
+    stem: "Ordonnance fictive : lorazépam le matin, zopiclone le soir. Quel est le problème ?"
+    options:
+      - { text: "Aucun, les heures sont différentes" }
+      - { text: "Il faut seulement les espacer de 12 heures" }
+      - { text: "Deux médicaments du même récepteur : plus de dépendance, plus de chutes, pas plus d'effet", correct: true }
+      - { text: "La zopiclone doit être remplacée par du zolpidem" }
+    explanation: "La HAS demande de ne pas associer plusieurs benzodiazépines ou apparentés."
+    sources: [has-bzd-insomnie-2024, rcp-oxazepam]

@@ -1,0 +1,126 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-ballons
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 21 ans : pieds engourdis depuis six semaines, démarche instable. Il inhale des ballons chaque soir. Quel mécanisme ?"
+    options:
+      - { text: "Le gaz bloque les récepteurs de la dopamine" }
+      - { text: "Un manque de fer" }
+      - { text: "Le protoxyde d'azote prive les nerfs de vitamine B12", correct: true }
+      - { text: "Une compression du dos par la toux" }
+    explanation: "On arrête le gaz et on l'adresse à un médecin le jour même."
+    sources: [has-spa-2025]
+
+  - id: q-urine-cannabis
+    type: qru
+    tracks: [all]
+    stem: "Un gros fumeur de cannabis fictif a tout arrêté il y a 15 jours. Son urine est encore positive. Que conclure ?"
+    options:
+      - { text: "C'est compatible avec son arrêt", correct: true }
+      - { text: "Il a forcément refumé cette semaine" }
+      - { text: "Il est sous l'effet du THC" }
+      - { text: "Le test est toujours faux" }
+    explanation: "Chez un gros consommateur, le déchet du THC sort pendant environ trois semaines."
+    sources: [has-spa-2025]
+
+  - id: q-dopage-permanence
+    type: qrm
+    tracks: [all]
+    stem: "Quels produits sont interdits au sportif en permanence, même hors compétition ?"
+    options:
+      - { text: "Un diurétique", correct: true }
+      - { text: "Un spray nasal de corticoïde" }
+      - { text: "L'insuline, sans autorisation", correct: true }
+      - { text: "L'EPO", correct: true }
+    explanation: "Un diabétique demande une AUT pour son insuline."
+    sources: [ama-liste-2026]
+
+  - id: q-dopage-corticoide
+    type: qru
+    tracks: [all]
+    stem: "Nageuse fictive, compétition demain. Quel corticoïde reste permis, à dose normale ?"
+    options:
+      - { text: "Prednisone en comprimé" }
+      - { text: "Injection dans l'épaule" }
+      - { text: "Suppositoire de corticoïde" }
+      - { text: "Budésonide inhalé pour son asthme", correct: true }
+    explanation: "Voies orale, injectable et rectale : interdites en compétition."
+    sources: [ama-liste-2026]
+
+  - id: q-salbutamol
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, reeducation]
+    stem: "Liste 2026 : 1 600 µg de salbutamol inhalé au plus en 24 heures. Avec 100 µg par bouffée, combien de bouffées au maximum en 24 heures ?"
+    answer: "16"
+    explanation: "1 600 ÷ 100 = 16, sans dépasser 6 bouffées en 8 heures."
+    sources: [ama-liste-2026]
+
+  - id: q-buprenorphine-trop-tot
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif prend de la buprénorphine une heure après de l'héroïne. Que risque-t-il ?"
+    options:
+      - { text: "Une dépression respiratoire dans tous les cas" }
+      - { text: "Un manque brutal", correct: true }
+      - { text: "Un effet nul, sans autre signe" }
+      - { text: "Une crise hypertensive due à la tyramine" }
+    explanation: "Elle prend la place de l'héroïne sur le récepteur et agit moins fort. On attend les premiers signes de manque, 6 heures au moins."
+    sources: [rcp-buprenorphine]
+
+  - id: q-cannabis-traitement
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une jeune femme fictive demande « le comprimé pour arrêter le cannabis ». Que répondre ?"
+    options:
+      - { text: "La naltrexone, sur ordonnance" }
+      - { text: "Le CBD, dont l'efficacité est démontrée" }
+      - { text: "Aucun n'a fait ses preuves ; un suivi est proposé", correct: true }
+      - { text: "La buprénorphine, comme pour l'héroïne" }
+    explanation: "Une revue de 37 essais ne permet pas d'en recommander un."
+    sources: [cochrane-cannabis-2025]
+
+  - id: q-aut
+    type: qroc
+    tracks: [all]
+    stem: "Complétez avec le sigle : un sportif qui a besoin d'un médicament interdit demande une…"
+    answer: "AUT"
+    explanation: "Autorisation d'usage à des fins thérapeutiques."
+    sources: [ama-liste-2026]
+
+  - id: q-cocaine-poitrine
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 27 ans, douleur serrée dans la poitrine 30 minutes après de la cocaïne. Que fait-on ?"
+    options:
+      - { text: "Appeler le 15 : un infarctus est possible à son âge", correct: true }
+      - { text: "Attendre la fin de l'effet, une demi-heure" }
+      - { text: "Le rassurer : trop jeune pour un infarctus" }
+      - { text: "Prendre rendez-vous demain pour un ECG" }
+    explanation: "La cocaïne serre les artères du cœur et le fait travailler plus. L'infarctus vient dans les minutes ou les heures."
+    sources: [cocaine-coeur-2019, mildeca-drogues-2025]
+
+  - id: q-b12-normale
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Étudiante fictive, ballons tous les jours, fourmillements. Sa vitamine B12 est normale. Que conclure ?"
+    options:
+      - { text: "Le gaz n'est pas en cause" }
+      - { text: "Le gaz reste suspect : on dose l'homocystéine et l'acide méthylmalonique", correct: true }
+      - { text: "Elle peut continuer sans risque" }
+      - { text: "Il faut refaire la B12 dans un an" }
+    explanation: "Le gaz met la B12 hors d'usage sans toujours la faire baisser : elle n'est basse que chez environ 4 patients sur 10."
+    sources: [n2o-b12-2023]
+
+  - id: q-infiltration
+    type: qru
+    tracks: [medecine, pharmacie, reeducation]
+    stem: "Handballeuse fictive, infiltration de triamcinolone dans le genou aujourd'hui, match dans 5 jours. Que lui dire ?"
+    options:
+      - { text: "Aucun problème : une articulation ne compte pas" }
+      - { text: "Il suffit de boire beaucoup d'eau" }
+      - { text: "Le délai conseillé est de 10 jours : reporter, ou demander une AUT", correct: true }
+      - { text: "Prendre plutôt de la prednisone en comprimé" }
+    explanation: "Toute injection est interdite en compétition, et la triamcinolone reste longtemps."
+    sources: [ama-liste-2026, infiltration-dopage-2026]

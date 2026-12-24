@@ -1,0 +1,178 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-dystonie
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 19 ans, halopéridol depuis 36 heures. Mâchoire bloquée, tête tournée de force, il est conscient. Quel diagnostic ?"
+    options:
+      - { text: "Crise d'épilepsie" }
+      - { text: "Dystonie aiguë", correct: true }
+      - { text: "Tétanos" }
+      - { text: "Dyskinésie tardive" }
+    explanation: "Les premiers jours, chez un homme jeune, conscient. On prescrit un anticholinergique et on revoit la dose."
+    sources: [rcp-haloperidol]
+
+  - id: q-akathisie
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive sous halopéridol depuis 10 jours. Elle marche sans arrêt et dit : « mes jambes ne me laissent pas m'asseoir ». Quelle décision aggraverait son état ?"
+    options:
+      - { text: "Baisser la dose" }
+      - { text: "Changer d'antipsychotique" }
+      - { text: "En parler au psychiatre" }
+      - { text: "Augmenter l'halopéridol", correct: true }
+    explanation: "L'akathisie ressemble à de l'angoisse. Augmenter l'aggrave."
+    sources: [rcp-haloperidol]
+
+  - id: q-syndrome-malin
+    type: qrm
+    tracks: [all]
+    stem: "Quels signes font évoquer un syndrome malin des neuroleptiques ?"
+    options:
+      - { text: "Une fièvre à 39 °C", correct: true }
+      - { text: "Une raideur de tout le corps", correct: true }
+      - { text: "Des CPK très élevées", correct: true }
+      - { text: "Une diarrhée isolée" }
+    explanation: "Arrêt immédiat de tout antipsychotique et réanimation."
+    sources: [rcp-haloperidol, ema-zyprexa]
+
+  - id: q-clozapine-fievre
+    type: qru
+    tracks: [all]
+    stem: "Patient fictif sous clozapine depuis 10 semaines : 38,9 °C et mal de gorge. Quel est le premier examen ?"
+    options:
+      - { text: "Une numération des globules blancs", correct: true }
+      - { text: "Un prélèvement de gorge seul" }
+      - { text: "Un dosage de prolactine" }
+      - { text: "Une lithiémie" }
+    explanation: "Agranulocytose possible. Le résultat est attendu le jour même."
+    sources: [rcp-clozapine]
+
+  - id: q-clozapine-seuil
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif sans neutropénie ethnique. Au-dessous de combien de neutrophiles par mm³ arrête-t-on la clozapine immédiatement et définitivement ?"
+    answer: "1000"
+    explanation: "Entre 1 000 et 1 500, on continue avec deux numérations par semaine."
+    sources: [rcp-clozapine]
+
+  - id: q-clozapine-tabac
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif stable sous clozapine. Hospitalisé, il cesse de fumer d'un coup. Trois jours après, il dort tout le temps. Pourquoi ?"
+    options:
+      - { text: "Le manque de nicotine fait toujours dormir" }
+      - { text: "La clozapine ne marche plus" }
+      - { text: "La concentration de clozapine a monté", correct: true }
+      - { text: "Le sevrage tabagique bloque son récepteur D2" }
+    explanation: "Le tabac accélérait son élimination. À l'arrêt, elle s'accumule : on dose et on adapte."
+    sources: [rcp-clozapine]
+
+  - id: q-decanoate
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif stabilisé par 6 mg d'halopéridol par jour. On choisit un facteur 10. Quelle dose de décanoate, en mg, toutes les 4 semaines ?"
+    answer: "60"
+    explanation: "6 × 10 = 60 mg. Le RCP admet un facteur de 10 à 15, soit 60 à 90 mg."
+    sources: [rcp-haldol-decanoas]
+
+  - id: q-parkinson
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 74 ans, maladie de Parkinson, hallucinations. Quel médicament est contre-indiqué ?"
+    options:
+      - { text: "La lévodopa" }
+      - { text: "La clozapine, après échec du reste" }
+      - { text: "L'halopéridol", correct: true }
+      - { text: "Le macrogol" }
+    explanation: "Il bloque la dopamine qui manque déjà. La clozapine a une indication ici, après échec de la stratégie habituelle."
+    sources: [rcp-haloperidol, rcp-clozapine]
+
+  - id: q-demence-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Démence, études de 10 semaines : 4,5 % de décès sous antipsychotique, 2,6 % sous placebo. Combien de décès de plus pour 1 000 patients traités ?"
+    answer: "19"
+    explanation: "4,5 − 2,6 = 1,9 %, soit 19 pour 1 000."
+    sources: [rcp-haloperidol]
+
+  - id: q-surveillance
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Que contrôle-t-on 12 semaines après le début de l'olanzapine ?"
+    options:
+      - { text: "Le poids", correct: true }
+      - { text: "La lithiémie" }
+      - { text: "La glycémie", correct: true }
+      - { text: "Le bilan des graisses", correct: true }
+    explanation: "Puis poids tous les 3 mois, glycémie tous les ans, graisses tous les 5 ans."
+    sources: [ema-zyprexa]
+
+  - id: q-prolactine
+    type: qroc
+    tracks: [all]
+    stem: "Complétez : sous rispéridone, l'arrêt des règles et l'écoulement de lait viennent d'une hausse de l'hormone appelée…"
+    answer: "prolactine"
+    explanation: "La dopamine la freinait. Le D2 bloqué, elle monte."
+    sources: [rcp-risperidone]
+
+  - id: q-aripiprazole-jeu
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous aripiprazole, un patient fictif vide son compte dans des paris en ligne. Il ne jouait pas avant. Que pensez-vous ?"
+    options:
+      - { text: "Trouble du contrôle des impulsions lié au médicament : on en parle au médecin", correct: true }
+      - { text: "Aucun lien possible" }
+      - { text: "Il faut augmenter la dose" }
+      - { text: "C'est un signe de guérison" }
+    explanation: "Le RCP décrit jeu, achats, sexualité et repas compulsifs. On discute la baisse ou l'arrêt."
+    sources: [ema-abilify]
+
+  - id: q-qt-associations
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Que vérifie-t-on avant l'halopéridol, pour le cœur ?"
+    options:
+      - { text: "La kaliémie", correct: true }
+      - { text: "L'ECG", correct: true }
+      - { text: "Les autres médicaments qui allongent le QT", correct: true }
+      - { text: "Le bilan des graisses" }
+    explanation: "Potassium bas non corrigé, QT long ou autre médicament du QT : contre-indiqué."
+    sources: [rcp-haloperidol]
+
+  - id: q-retard-clozapine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Pourquoi n'associe-t-on pas un antipsychotique retard à la clozapine ?"
+    options:
+      - { text: "Il annule l'effet de la clozapine" }
+      - { text: "Il fait monter la concentration de clozapine" }
+      - { text: "Il se donne seulement par la bouche" }
+      - { text: "On ne pourrait pas l'éliminer vite si les globules blancs chutaient", correct: true }
+    explanation: "Une injection retard reste des semaines dans le muscle."
+    sources: [rcp-clozapine]
+
+  - id: q-pnn-1200
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif sous clozapine depuis 6 semaines, sans fièvre. Neutrophiles : 1 200 par mm³. Que fait-on ?"
+    options:
+      - { text: "Arrêt définitif aujourd'hui" }
+      - { text: "On attend la numération du mois prochain" }
+      - { text: "On continue, avec deux numérations par semaine", correct: true }
+      - { text: "On double la dose" }
+    explanation: "Entre 1 000 et 1 500 : zone d'attention. Au-dessous de 1 000 : arrêt."
+    sources: [rcp-clozapine]
+
+  - id: q-choix-diabete
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 45 ans, diabète et obésité, schizophrénie débutante. Quelle molécule ferait le plus craindre pour son poids et son sucre ?"
+    options:
+      - { text: "Aripiprazole" }
+      - { text: "Olanzapine", correct: true }
+      - { text: "Halopéridol" }
+      - { text: "Amisulpride" }
+    explanation: "Au long cours, 4 patients sur 10 prennent au moins 7 % de leur poids. La glycémie et les graisses peuvent monter."
+    sources: [ema-zyprexa]

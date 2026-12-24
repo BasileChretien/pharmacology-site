@@ -1,0 +1,118 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-j2-tremble
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive hospitalisée depuis 30 heures pour une fracture. Elle tremble, transpire, pouls à 118. Quelle cause chercher d'abord ?"
+    options:
+      - { text: "Une embolie graisseuse, sans autre examen" }
+      - { text: "Une douleur mal calmée, et rien d'autre" }
+      - { text: "Un effet du paracétamol" }
+      - { text: "Un manque d'alcool", correct: true }
+    explanation: "Le délai et les signes sont typiques. On demande la date du dernier verre."
+    sources: [has-spa-2025]
+
+  - id: q-verres
+    type: calcul
+    tracks: [all]
+    stem: "Un patient fictif boit 3 verres standard par jour, tous les jours. Combien de grammes d'alcool par semaine ?"
+    answer: "210"
+    explanation: "3 × 7 = 21 verres, × 10 g = 210 g. Le double du repère de 10 verres."
+    sources: [has-spa-2025, has-spa-fiche-2025]
+
+  - id: q-wernicke
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif dépendant à l'alcool, confus, démarche instable. Quelle conduite pour la thiamine ?"
+    options:
+      - { text: "Attendre le dosage sanguin" }
+      - { text: "500 mg dans la veine, 3 fois par jour, sans attendre", correct: true }
+      - { text: "Un comprimé par jour, à la maison" }
+      - { text: "Une perfusion de glucose seule d'abord" }
+    explanation: "On traite sur le doute. Le sucre seul peut aggraver."
+    sources: [rcp-thiamine, wernicke-revue-2023]
+
+  - id: q-opioides
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif prend de la méthadone et veut boire moins. Quels médicaments sont contre-indiqués ?"
+    options:
+      - { text: "La naltrexone", correct: true }
+      - { text: "L'acamprosate" }
+      - { text: "Le nalméfène", correct: true }
+      - { text: "La thiamine" }
+    explanation: "Les deux bloquent les récepteurs opioïdes : manque brutal."
+    sources: [rcp-naltrexone, ema-selincro]
+
+  - id: q-acamprosate-rein
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive abstinente depuis 6 jours, créatinine à 150 µmol/L. Quel médicament écarter ?"
+    options:
+      - { text: "L'acamprosate", correct: true }
+      - { text: "La naltrexone, sans autre question" }
+      - { text: "La vitamine B1" }
+      - { text: "Aucun" }
+    explanation: "Contre-indiqué au-dessus de 120 µmol/L."
+    sources: [rcp-acamprosate]
+
+  - id: q-baclofene-rein
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Dose prévue de baclofène : 60 mg par jour. Clairance à 40 mL/min : le RCP propose de réduire de moitié. Quelle dose par jour, en mg ?"
+    answer: "30"
+    explanation: "Moitié entre 30 et 50 mL/min ; un tiers en moins entre 50 et 80 ; deux tiers en moins sous 30."
+    sources: [rcp-baclofene]
+
+  - id: q-disulfirame
+    type: qrm
+    tracks: [all]
+    stem: "Que doit éviter un patient fictif sous disulfirame ?"
+    options:
+      - { text: "Un sirop contenant de l'alcool", correct: true }
+      - { text: "Un verre de cidre", correct: true }
+      - { text: "Le métronidazole", correct: true }
+      - { text: "Un jus de pomme sans alcool" }
+    explanation: "Même une petite quantité d'alcool déclenche la réaction."
+    sources: [rcp-disulfirame]
+
+  - id: q-duree-bzd
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Ordonnance d'oxazépam pour un sevrage d'alcool. Quelle durée est attendue ?"
+    options:
+      - { text: "Une seule prise" }
+      - { text: "Trois mois" }
+      - { text: "De l'ordre de 8 à 10 jours", correct: true }
+      - { text: "Six semaines" }
+    explanation: "Traitement bref, pour ne pas créer une seconde dépendance."
+    sources: [rcp-oxazepam]
+
+  - id: q-delirium
+    type: qroc
+    tracks: [all]
+    stem: "Complétez : désorientation, bêtes sur les murs, tremblements et fièvre après l'arrêt de l'alcool, c'est le delirium…"
+    answer: "tremens"
+    explanation: "La complication la plus grave du manque, avec les convulsions."
+    sources: [has-spa-2025]
+
+  - id: q-cushman
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 60 ans en sevrage. Points de l'index de Cushman : pouls 2, tension 2, respiration 1, tremblements 3, sueurs 2, agitation 1, sens 1. Quel total ?"
+    answer: "12"
+    explanation: "2 + 2 + 1 + 3 + 2 + 1 + 1 = 12. Au-dessus de 10 : l'hôpital est préférable."
+    sources: [rdp-sevrage-2021]
+
+  - id: q-enceinte-dependante
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Femme fictive enceinte de 10 semaines, qui boit chaque matin et tremble sinon. Que propose-t-on ?"
+    options:
+      - { text: "Arrêter seule chez elle dès ce soir" }
+      - { text: "Un verre par jour jusqu'au terme" }
+      - { text: "Du nalméfène avant chaque verre" }
+      - { text: "Un sevrage à l'hôpital", correct: true }
+    explanation: "Zéro alcool est le but. Mais le manque est dangereux : la grossesse est une indication de sevrage à l'hôpital."
+    sources: [rdp-sevrage-2021, spf-alcool-grossesse-2026]

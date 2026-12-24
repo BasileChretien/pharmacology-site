@@ -1,0 +1,206 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-premiere-semaine
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 22 ans, sertraline depuis 6 jours. Il est agité, et parle de mourir depuis hier. Que faites-vous ?"
+    options:
+      - { text: "Attendre 3 semaines : l'effet n'est pas encore là" }
+      - { text: "Obtenir un avis médical le jour même et prévenir l'entourage", correct: true }
+      - { text: "Doubler la dose" }
+      - { text: "Lui conseiller d'arrêter seul" }
+    explanation: "Avant 25 ans, le risque de comportement suicidaire est plus grand sous antidépresseur. Des idées nouvelles ne s'attendent pas."
+    sources: [has-depression-2017, rcp-sertraline]
+
+  - id: q-leger
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 35 ans, premier épisode dépressif léger, sans idée suicidaire. Quelle prise en charge en premier ?"
+    options:
+      - { text: "Escitalopram 10 mg" }
+      - { text: "Clomipramine à petite dose" }
+      - { text: "Alprazolam pendant 12 semaines" }
+      - { text: "Psychothérapie de soutien, et on la revoit", correct: true }
+    explanation: "La HAS recommande de ne pas prescrire d'antidépresseur dans un épisode léger. On réévalue après 4 à 8 semaines."
+    sources: [has-depression-2017]
+
+  - id: q-premier-choix
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Épisode modéré à sévère chez l'adulte. Lesquels peuvent être choisis en première intention ?"
+    options:
+      - { text: "Sertraline", correct: true }
+      - { text: "Venlafaxine", correct: true }
+      - { text: "Agomélatine" }
+      - { text: "Mirtazapine", correct: true }
+    explanation: "L'agomélatine vient en troisième intention, à cause du foie."
+    sources: [has-depression-2017]
+
+  - id: q-sodium
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 82 ans, sous indapamide. Citalopram depuis 10 jours. Il est confus et il est tombé. Quel dosage en premier ?"
+    options:
+      - { text: "Natrémie", correct: true }
+      - { text: "TSH" }
+      - { text: "Vitamine D" }
+      - { text: "Cholestérol" }
+    explanation: "Un ISRS et un diurétique : le sodium peut chuter. La HAS recommande de le contrôler une semaine après le début."
+    sources: [has-depression-2017, rcp-sertraline]
+
+  - id: q-serotoninergique
+    type: qrm
+    tracks: [all]
+    stem: "Patient fictif sous venlafaxine et tramadol. Quels signes font penser à un syndrome sérotoninergique ?"
+    options:
+      - { text: "Secousses musculaires", correct: true }
+      - { text: "Constipation isolée" }
+      - { text: "Fièvre et sueurs", correct: true }
+      - { text: "Agitation, confusion", correct: true }
+    explanation: "Tête, muscles, corps. Côté ventre, c'est plutôt une diarrhée."
+    sources: [rcp-sertraline, rcp-clomipramine]
+
+  - id: q-serotonine-comptoir
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Patiente fictive sous escitalopram. Elle demande une plante pour le moral. Laquelle déconseillez-vous à cause de la sérotonine ?"
+    options:
+      - { text: "La valériane" }
+      - { text: "Le tilleul" }
+      - { text: "Le millepertuis", correct: true }
+      - { text: "La menthe" }
+    explanation: "Le millepertuis pousse la sérotonine. Associé à un ISRS, il peut donner un syndrome sérotoninergique."
+    sources: [rcp-sertraline]
+
+  - id: q-imao-delai
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Un patient fictif arrête un IMAO irréversible. Combien de jours, au moins, faut-il attendre avant la première prise de sertraline ? Répondez en jours."
+    answer: "14"
+    explanation: "Deux semaines, car l'effet d'un IMAO irréversible dure après l'arrêt. Dans l'autre sens, 7 jours pour la sertraline."
+    sources: [rcp-sertraline]
+
+  - id: q-qt
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif au QT long depuis la naissance. Quels antidépresseurs sont contre-indiqués par leur RCP ?"
+    options:
+      - { text: "Sertraline" }
+      - { text: "Escitalopram", correct: true }
+      - { text: "Paroxétine" }
+      - { text: "Citalopram", correct: true }
+    explanation: "Leurs RCP les contre-indiquent si le QT est long, ou avec un autre médicament qui l'allonge."
+    sources: [rcp-escitalopram, rcp-citalopram]
+
+  - id: q-tricyclique-terrain
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Chez quels patients fictifs la clomipramine est-elle contre-indiquée ?"
+    options:
+      - { text: "Infarctus il y a deux semaines", correct: true }
+      - { text: "Prostate avec risque de rétention d'urine", correct: true }
+      - { text: "Risque connu de glaucome par fermeture de l'angle", correct: true }
+      - { text: "Migraine sans aura" }
+    explanation: "Effets sur le cœur et effets atropiniques."
+    sources: [rcp-clomipramine]
+
+  - id: q-surdose
+    type: qru
+    tracks: [all]
+    stem: "Une boîte entière est avalée. Laquelle fait craindre le plus un arrêt du cœur ?"
+    options:
+      - { text: "Sertraline" }
+      - { text: "Escitalopram" }
+      - { text: "Venlafaxine" }
+      - { text: "Clomipramine", correct: true }
+    explanation: "Risque de décès en surdose : tricyclique, puis venlafaxine, puis ISRS. Tous vont à l'hôpital."
+    sources: [rcp-venlafaxine, rcp-clomipramine]
+
+  - id: q-enzyme-tamoxifene
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Complétez : la paroxétine empêche le tamoxifène de devenir actif, car elle freine l'enzyme CYP…"
+    answer: "2D6"
+    explanation: "Le métabolite actif baisse de 65 à 75 %. On choisit un autre antidépresseur, autant que possible."
+    sources: [rcp-paroxetine]
+
+  - id: q-sevrage-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Des signes d'arrêt sont notés chez 23 % des patients qui arrêtent la sertraline, et chez 12 % de ceux qui continuent. Parmi ceux qui arrêtent, 1 patient sur combien a ces signes en plus, à cause de l'arrêt ? Arrondissez à l'entier."
+    answer: "9"
+    explanation: "23 − 12 = 11 points. 100 ÷ 11 ≈ 9 : environ 1 patient sur 9."
+    sources: [rcp-sertraline]
+
+  - id: q-grossesse
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive, enceinte de 7 semaines. Sertraline depuis 4 mois après une dépression sévère, elle va mieux. Que propose-t-on ?"
+    options:
+      - { text: "Continuer, et prévenir l'équipe obstétricale", correct: true }
+      - { text: "Arrêter ce soir" }
+      - { text: "Passer à un IMAO" }
+      - { text: "Réduire de moitié dès aujourd'hui, sans avis" }
+    explanation: "Un traitement nécessaire et efficace est gardé. Le nouveau-né sera surveillé."
+    sources: [has-depression-2017]
+
+  - id: q-dentiste
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Patiente fictive sous fluoxétine, extraction simple ce matin. Quel antalgique en premier ?"
+    options:
+      - { text: "Tramadol" }
+      - { text: "Ibuprofène" }
+      - { text: "Paracétamol", correct: true }
+      - { text: "Codéine" }
+    explanation: "Tramadol : sérotonine. Ibuprofène : saignement. Codéine : mal transformée, car la fluoxétine freine le CYP2D6."
+    sources: [rcp-fluoxetine, rcp-codeine, rcp-sertraline]
+
+  - id: q-duree
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 40 ans, en rémission depuis un mois sous escitalopram. Il veut arrêter. Que lui dit-on ?"
+    options:
+      - { text: "Oui, tout de suite : la rémission est une guérison" }
+      - { text: "Le garder à vie, dans tous les cas" }
+      - { text: "Continuer 6 mois à demi-dose dès maintenant" }
+      - { text: "Continuer 6 mois à 1 an après la rémission, puis descendre doucement", correct: true }
+    explanation: "Arrêter tôt expose à la rechute. Arrêter d'un coup expose au sevrage."
+    sources: [has-depression-2017, rcp-escitalopram]
+
+  - id: q-rechute-sevrage
+    type: qru
+    tracks: [all]
+    stem: "Patiente fictive, paroxétine arrêtée d'un coup il y a trois jours. Vertiges, décharges électriques dans la tête, pas de tristesse. Que pensez-vous ?"
+    options:
+      - { text: "Une rechute de la dépression" }
+      - { text: "Un syndrome sérotoninergique" }
+      - { text: "Un syndrome de sevrage : on reprend la dose d'avant et on descend plus lentement", correct: true }
+      - { text: "Une hyponatrémie, sans autre question" }
+    explanation: "Quelques jours après l'arrêt, avec des signes nouveaux : sevrage. La rechute vient plus tard, avec la tristesse d'avant."
+    sources: [rcp-paroxetine, has-depression-2017]
+
+  - id: q-akathisie-isrs
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif sous sertraline depuis 9 jours. Il ne peut plus rester assis, c'est insupportable. Quelle réaction est la bonne ?"
+    options:
+      - { text: "Appeler le médecin : akathisie possible, on n'augmente pas la dose", correct: true }
+      - { text: "Augmenter la dose : il est plus anxieux" }
+      - { text: "Attendre 4 semaines, c'est toujours normal" }
+      - { text: "Ajouter du millepertuis" }
+    explanation: "L'akathisie est un effet du médicament. Augmenter la dose peut l'aggraver."
+    sources: [rcp-sertraline]
+
+  - id: q-echec
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive, sertraline 50 mg depuis 6 semaines, aucun progrès. Que vérifie-t-on en premier ?"
+    options:
+      - { text: "Rien : on ajoute un tricyclique" }
+      - { text: "La prise réelle, la dose, l'alcool, un trouble bipolaire", correct: true }
+      - { text: "Rien : on arrête tout traitement" }
+      - { text: "La lithiémie" }
+    explanation: "Un échec apparent a souvent une cause simple. Ensuite seulement, on monte la dose ou on change."
+    sources: [has-depression-2017]
