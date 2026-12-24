@@ -1,0 +1,162 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: choix-voie
+    type: qru
+    tracks: [all]
+    stem: "Une patiente fictive refuse de manger depuis une dépression sévère. Son intestin est normal, elle accepte une sonde. Quelle voie choisir ?"
+    options:
+      - { text: "La veine, plus rapide" }
+      - { text: "La sonde", correct: true }
+      - { text: "La veine et la sonde, par principe" }
+      - { text: "Aucune, tant qu'elle refuse de manger" }
+    explanation: "L'intestin fonctionne et on peut y accéder. On commence bas : elle est à risque de renutrition."
+    sources: [np-2022]
+
+  - id: calcul-osmolarite
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Un litre d'une poche fictive contient 30 g d'acides aminés (10 mOsm par gramme), 80 g de glucose (5 mOsm par gramme) et 20 g de lipides (0,7 mOsm par gramme). Quelle est son osmolarité, sans les sels, en mOsm/L ?"
+    answer: "714"
+    explanation: "300 + 400 + 14 = 714. Avant de choisir une petite veine, il faut ajouter les sels : ils peuvent faire dépasser 800."
+    sources: [np-2022]
+
+  - id: petite-veine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une poche à 1 220 mOsm/L est branchée par erreur sur une petite veine de l'avant-bras. Quel est le premier risque ?"
+    options:
+      - { text: "Une chute brutale de la glycémie" }
+      - { text: "La formation de cristaux de calcium dans la veine" }
+      - { text: "Une inflammation de la veine", correct: true }
+      - { text: "Le passage d'air dans la circulation" }
+    explanation: "La solution est quatre fois plus concentrée que le plasma. On arrête et on demande une voie centrale."
+    sources: [np-2022, rcp-olimel-n7]
+
+  - id: ajout-calcium
+    type: qru
+    tracks: [all]
+    stem: "On demande d'ajouter du calcium dans une poche ternaire qui contient déjà du phosphate. Que faire ?"
+    options:
+      - { text: "L'ajouter, puis vérifier que la poche reste blanche" }
+      - { text: "L'ajouter à la fin de la perfusion" }
+      - { text: "L'ajouter en deux fois, à une heure d'intervalle" }
+      - { text: "Demander d'abord à la pharmacie si les quantités sont compatibles", correct: true }
+    explanation: "Le blanc de l'émulsion cache les cristaux : l'aspect ne rassure pas."
+    sources: [particules-2024, rcp-olimel-n7]
+
+  - id: retard-debit
+    type: qru
+    tracks: [infirmier, medecine, maieutique]
+    stem: "Une perfusion de nutrition a pris deux heures de retard. Que faire ?"
+    options:
+      - { text: "Garder le débit prescrit et prévenir", correct: true }
+      - { text: "Doubler le débit pendant deux heures" }
+      - { text: "Brancher la poche suivante en même temps" }
+      - { text: "Arrêter et jeter la poche tout de suite" }
+    explanation: "Un débit trop rapide expose à une hyperglycémie et à une surcharge en eau et en graisses."
+    sources: [rcp-olimel-n7]
+
+  - id: renutrition-mecanisme
+    type: qru
+    tracks: [all]
+    stem: "Pourquoi le phosphate du sang s'effondre-t-il quand on renourrit une personne à jeun depuis longtemps ?"
+    options:
+      - { text: "Le rein l'élimine en quelques minutes" }
+      - { text: "Le glucose le fait précipiter avec le calcium" }
+      - { text: "L'insuline le fait entrer dans les cellules, qui en manquaient", correct: true }
+      - { text: "Les lipides de la poche le dissolvent" }
+    explanation: "Potassium et magnésium suivent le même chemin. Un taux normal avant de commencer ne protège pas."
+    sources: [renutrition-2019]
+
+  - id: renutrition-ordre
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un patient fictif dénutri va recevoir du glucose. Que donner avant ?"
+    options:
+      - { text: "De l'insuline" }
+      - { text: "De la thiamine", correct: true }
+      - { text: "De la vitamine K" }
+      - { text: "Du fer" }
+    explanation: "Sans vitamine B1, les cellules utilisent mal le sucre : risque pour le cerveau et le cœur."
+    sources: [renutrition-2019]
+
+  - id: cas-integre-np
+    type: qrm
+    tracks: [all]
+    stem: "M. Brun (fictif), très amaigri, est nourri par la veine depuis deux jours. Il devient confus, ses jambes le lâchent, son cœur s'accélère. Quelles affirmations sont exactes ?"
+    options:
+      - { text: "Le phosphate, le potassium et le magnésium sont à doser en urgence", correct: true }
+      - { text: "L'apport de calories doit être réduit", correct: true }
+      - { text: "L'apport doit être augmenté, car il manque d'énergie" }
+      - { text: "La thiamine fait partie du traitement", correct: true }
+    explanation: "Le délai et les signes évoquent un syndrome de renutrition. On freine l'apport et on corrige les sels, sous surveillance du cœur."
+    sources: [renutrition-2019, rcp-olimel-n7]
+
+  - id: ceftriaxone-nn-np
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un nouveau-né fictif de 6 jours reçoit une nutrition parentérale avec du calcium. Une infection est suspectée. Quel antibiotique est contre-indiqué ?"
+    options:
+      - { text: "La ceftriaxone", correct: true }
+      - { text: "L'amoxicilline" }
+      - { text: "La gentamicine" }
+      - { text: "Le céfotaxime" }
+    explanation: "Avec le calcium, elle forme des cristaux dans les poumons et les reins. Des décès de nouveau-nés ont été rapportés."
+    sources: [rcp-ceftriaxone-im]
+
+  - id: domicile-frissons
+    type: qru
+    tracks: [all]
+    stem: "À domicile, une patiente fictive a 39 °C et des frissons une demi-heure après avoir branché sa poche. Que doit-elle faire ?"
+    options:
+      - { text: "Prendre du paracétamol et finir la poche" }
+      - { text: "Attendre la visite de l'infirmier le lendemain" }
+      - { text: "Arrêter la perfusion et appeler le 15 ou le 112", correct: true }
+      - { text: "Changer la poche et rebrancher sur la même voie" }
+    explanation: "Une infection du cathéter central peut devenir une infection grave du sang en quelques heures."
+    sources: [np-domicile-2024, rcp-olimel-n7]
+
+  - id: depart-volume
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme fictif de 60 kg, à très haut risque de renutrition, commence à 10 kcal par kg et par jour. La poche apporte 1,2 kcal par mL. Quel débit régler sur 24 heures, en mL par heure ? Arrondir à l'unité."
+    answer: "21"
+    explanation: "10 × 60 = 600 kcal ; 600 ÷ 1,2 = 500 mL ; 500 ÷ 24 = 20,8, soit 21 mL par heure."
+    sources: [renutrition-2019]
+
+  - id: debit-maximal
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une poche de 1 500 mL est prescrite en 12 heures à une femme fictive de 50 kg. Le produit ne doit pas dépasser 1,7 mL par kg et par heure, ni 35 mL par kg et par jour. Que répondre ?"
+    options:
+      - { text: "C'est possible : une poche passe en 12 à 24 heures" }
+      - { text: "C'est possible, si l'on finit la perfusion plus lentement" }
+      - { text: "Le débit est trop rapide : 125 mL par heure, pour un maximum de 85", correct: true }
+      - { text: "Le volume du jour est trop grand, mais le débit convient" }
+    explanation: "1 500 ÷ 12 = 125 mL/h ; maximum 1,7 × 50 = 85 mL/h. Le volume, lui, reste sous 35 × 50 = 1 750 mL. Il faut environ 18 heures au moins."
+    sources: [rcp-olimel-n7]
+
+  - id: soudure-fermee
+    type: qru
+    tracks: [infirmier, pharmacie, medecine]
+    stem: "Une poche à trois compartiments est branchée. On voit que l'une des soudures n'a pas cédé. Pourquoi est-ce grave ?"
+    options:
+      - { text: "Le patient reçoit un mélange incomplet et trop concentré", correct: true }
+      - { text: "Le mélange est identique, mais passe plus lentement" }
+      - { text: "Les lipides vont précipiter avec le glucose" }
+      - { text: "La poche va perdre sa stérilité à la soudure" }
+    explanation: "On arrête, on garde la poche et on appelle. Les soudures se vérifient avant de brancher."
+    sources: [rcp-olimel-n7]
+
+  - id: arret-urgence
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Un patient fictif sous nutrition parentérale est soudain essoufflé et couvert de plaques. On vous a appris à diminuer la poche par étapes. Que faire ?"
+    options:
+      - { text: "Diminuer de moitié toutes les 30 minutes, pour éviter l'hypoglycémie" }
+      - { text: "Arrêter seulement les lipides" }
+      - { text: "Garder le débit et appeler le prescripteur" }
+      - { text: "Arrêter tout de suite, appeler à l'aide, puis surveiller la glycémie", correct: true }
+    explanation: "L'allergie menace la vie dans l'instant. L'hypoglycémie se surveille et se corrige."
+    sources: [rcp-olimel-n7, np-2022]
