@@ -1,0 +1,101 @@
+/* Styles of the pictograms of SceneHeart.astro: classes this file alone uses.
+ * Colours come from the tokens of global.css, never from a value written here. */
+.scene :is(.hrt-tubule-edge, .hrt-tubule, .hrt-segment, .hrt-thread, .hrt-airway, .hrt-airway-in, .hrt-vein, .hrt-chair, .hrt-cuff, .hrt-needle, .hrt-signal) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A tubule of the kidney, and the segment where a drug acts */
+.scene .hrt-tubule-edge {
+  stroke: var(--o-tissue-line);
+  stroke-width: 19;
+}
+
+.scene .hrt-tubule {
+  stroke: color-mix(in srgb, var(--o-nerve) 24%, var(--bg));
+  stroke-width: 12;
+  stroke-linecap: butt;
+}
+
+.scene .hrt-segment {
+  stroke: var(--accent);
+  stroke-width: 22;
+  stroke-linecap: butt;
+}
+
+.scene .hrt-filter {
+  fill: var(--bg);
+  stroke: var(--o-tissue-line);
+  stroke-width: 3;
+}
+
+/* Peptides */
+.scene .hrt-thread {
+  stroke: var(--m-trait);
+  stroke-width: 2;
+}
+
+.scene .hrt-signal {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+/* Arteries */
+.scene .hrt-muscle {
+  fill: var(--o-tissue);
+  stroke: var(--o-tissue-line);
+  stroke-width: 2;
+}
+
+.scene .hrt-hollow {
+  fill: var(--o-plasma);
+  stroke: var(--o-blood);
+  stroke-width: 2.5;
+}
+
+.scene .hrt-airway {
+  stroke: var(--o-tissue-line);
+  stroke-width: 22;
+}
+
+.scene .hrt-airway-in {
+  stroke: var(--o-lumen);
+  stroke-width: 15;
+}
+
+.scene .hrt-vein {
+  stroke: var(--o-vein);
+  stroke-width: 6;
+}
+
+.scene .hrt-vein.hrt-open {
+  stroke-width: 14;
+}
+
+/* Gauges, furniture and the pressure monitor */
+.scene :is(.hrt-tube, .hrt-dial, .hrt-monitor) {
+  fill: var(--bg);
+  stroke: var(--m-trait);
+  stroke-width: 2.5;
+}
+
+.scene .hrt-level {
+  fill: var(--o-blood);
+}
+
+.scene .hrt-needle {
+  stroke: var(--bad);
+  stroke-width: 5;
+}
+
+.scene .hrt-chair {
+  stroke: var(--line-strong);
+  stroke-width: 6;
+}
+
+.scene .hrt-cuff {
+  stroke: var(--accent);
+  stroke-width: 18;
+  stroke-linecap: butt;
+}

@@ -89,3 +89,28 @@ export function wall(top: number, bottom: number, cells: [number, number][]): Sh
     ...columns.map((x) => shape('cell-nucleus', ellipse(x + WIDTH / 2, bottom - 7, 4.6, 3.4))),
   ];
 }
+
+/** Drops of urine or sweat. */
+export const drops = (list: [number, number][]): Shape[] =>
+  list.map(([x, y]) => shape('pain-drop', `M${x} ${y - 7}q6 8 0 12q-6 -4 0 -12z`));
+
+export type VesselWidth = 'wide' | 'narrow' | 'thin';
+
+/**
+ * The filter of the kidney: the vessel that arrives is on the left, the one that leaves on the
+ * right. Without a width for the first, that vessel is not drawn.
+ */
+export function glomerulus(arriving: VesselWidth | null, leaving: VesselWidth): Shape[] {
+  const vessel = (d: string, width: VesselWidth): Shape[] => [
+    shape(`pain-vessel-edge pain-${width}`, d),
+    shape(`pain-vessel pain-${width}`, d),
+  ];
+  return [
+    shape('urine', 'M64 62Q64 18 120 18Q176 18 176 62Q176 96 134 104V152H106V104Q64 96 64 62Z'),
+    shape('filter-edge', 'M64 62Q64 18 120 18Q176 18 176 62Q176 96 134 104V152M106 152V104Q64 96 64 62'),
+    ...(arriving ? vessel('M-2 62H90', arriving) : []),
+    ...vessel('M242 62H150', leaving),
+    shape('pain-tuft', 'M92 62q-6 -26 14 -26q14 0 14 12q0 -14 16 -12q18 2 12 26q4 24 -14 24q-14 0 -14 -12q0 14 -14 12q-18 -2 -14 -24z'),
+    shape('pain-fold', 'M104 46q12 6 4 16t6 18M136 46q-12 6 -4 16t-6 18'),
+  ];
+}

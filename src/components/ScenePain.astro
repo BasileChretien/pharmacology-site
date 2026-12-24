@@ -25,7 +25,7 @@ export const PAIN_SCENES = [
 ] as const;
 export type PainSceneName = (typeof PAIN_SCENES)[number];
 
-import { arrow, box, capillary, ellipse, pill, r, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
+import { arrow, box, capillary, drops, ellipse, glomerulus, pill, r, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
 
 interface Props {
   name: string;
@@ -109,16 +109,7 @@ const STOMACH_BASE: Shape[] = [
 
 // ---------------------------------------------------------------- The filter of the kidney
 // The vessel that arrives (left) is held open by prostaglandins; the one that leaves is on the right.
-const GLOMERULUS: Shape[] = [
-  shape('urine', 'M64 62Q64 18 120 18Q176 18 176 62Q176 96 134 104V152H106V104Q64 96 64 62Z'),
-  shape('filter-edge', 'M64 62Q64 18 120 18Q176 18 176 62Q176 96 134 104V152M106 152V104Q64 96 64 62'),
-  shape('pain-vessel-edge pain-narrow', 'M242 62H150'),
-  shape('pain-vessel pain-narrow', 'M242 62H150'),
-  shape('pain-tuft', 'M92 62q-6 -26 14 -26q14 0 14 12q0 -14 16 -12q18 2 12 26q4 24 -14 24q-14 0 -14 -12q0 14 -14 12q-18 -2 -14 -24z'),
-  shape('pain-fold', 'M104 46q12 6 4 16t6 18M136 46q-12 6 -4 16t-6 18'),
-];
-const drops = (list: [number, number][]): Shape[] =>
-  list.map(([x, y]) => shape('pain-drop', `M${x} ${y - 7}q6 8 0 12q-6 -4 0 -12z`));
+const GLOMERULUS: Shape[] = glomerulus(null, 'narrow');
 
 // ---------------------------------------------------------------- The duct of the fetal heart
 const TWO_VESSELS: Shape[] = [

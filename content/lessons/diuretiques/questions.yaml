@@ -1,0 +1,169 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-site-anse
+    type: qru
+    tracks: [all]
+    stem: "Où le furosémide bloque-t-il la reprise du sodium ?"
+    options:
+      - { text: "Dans le tube proximal" }
+      - { text: "Dans le tube collecteur" }
+      - { text: "Dans la branche montante de l'anse de Henle", correct: true }
+      - { text: "Dans le tube distal" }
+    explanation: "D'où son nom : diurétique de l'anse. Le tube distal est la cible des thiazidiques."
+    sources: [rcp-furosemide]
+
+  - id: q-hormone
+    type: qroc
+    tracks: [all]
+    stem: "Quelle hormone la spironolactone bloque-t-elle ?"
+    answer: "aldostérone"
+    explanation: "L'aldostérone fait garder le sodium et perdre le potassium. Bloquée, le potassium reste."
+    sources: [rcp-spironolactone]
+
+  - id: q-potassium-baisse
+    type: qrm
+    tracks: [all]
+    stem: "Quels diurétiques font baisser le potassium ?"
+    options:
+      - { text: "Le furosémide", correct: true }
+      - { text: "L'éplérénone" }
+      - { text: "L'indapamide", correct: true }
+      - { text: "La spironolactone" }
+    explanation: "L'anse et les thiazidiques envoient du sodium en aval, où le rein l'échange contre du potassium. Les deux autres bloquent cet échange."
+    sources: [rcp-furosemide, rcp-indapamide, rcp-spironolactone, rcp-eplerenone]
+
+  - id: q-dose-repetee
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une première dose de furosémide par la veine n'a aucun effet, vessie vide. Quelle est la suite logique ?"
+    options:
+      - { text: "La même dose toutes les heures" }
+      - { text: "Une dose plus forte, prescrite par le médecin", correct: true }
+      - { text: "Un comprimé à la même dose" }
+    explanation: "Sous le seuil, la même dose reste sans effet. La recommandation est de doubler la dose si la première ne répond pas."
+    sources: [loop-2025]
+
+  - id: q-vitesse
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un médecin prescrit 120 mg de furosémide en perfusion, à 4 mg par minute au plus, à une patiente fictive. Combien de minutes faut-il au minimum ?"
+    answer: "30"
+    explanation: "120 ÷ 4 = 30 minutes. Plus vite, l'oreille est en danger."
+    sources: [rcp-furosemide-inj]
+
+  - id: q-confusion
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive de 84 ans, sous indapamide depuis deux semaines, devient confuse et tombe. Quel dosage demander en premier ?"
+    options:
+      - { text: "Le sodium et le potassium du sang", correct: true }
+      - { text: "L'acide urique" }
+      - { text: "Les triglycérides" }
+      - { text: "La TSH" }
+    explanation: "Un sodium bas donne confusion et chutes, surtout chez la personne âgée. Un potassium bas menace le rythme du cœur."
+    sources: [rcp-hydrochlorothiazide, rcp-indapamide]
+
+  - id: q-clairance
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Hypertension, clairance à 22 mL/min chez un homme fictif. Quel diurétique convient ?"
+    options:
+      - { text: "L'hydrochlorothiazide" }
+      - { text: "Le furosémide", correct: true }
+      - { text: "La spironolactone à forte dose" }
+    explanation: "Sous 30 mL/min, l'hydrochlorothiazide est contre-indiqué. Le furosémide reste efficace quand le rein filtre mal. La spironolactone ferait monter le potassium."
+    sources: [rcp-hydrochlorothiazide, rcp-furosemide, has-hta-2016]
+
+  - id: q-hyperkaliemie
+    type: qrm
+    tracks: [all]
+    stem: "Un patient fictif prend de la spironolactone. Qu'est-ce qui peut faire monter encore son potassium ?"
+    options:
+      - { text: "Le ramipril", correct: true }
+      - { text: "Un sel de régime au potassium", correct: true }
+      - { text: "Le furosémide" }
+      - { text: "Le triméthoprime-sulfaméthoxazole", correct: true }
+    explanation: "Le furosémide, lui, fait perdre du potassium."
+    sources: [rcp-spironolactone, rcp-furosemide]
+
+  - id: q-six
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Insuffisance cardiaque, spironolactone 25 mg par jour, potassium à 6,1 mmol/L. Que faire ?"
+    options:
+      - { text: "Passer à un jour sur deux" }
+      - { text: "Recontrôler dans un mois" }
+      - { text: "Arrêter la spironolactone et prévenir le médecin tout de suite", correct: true }
+    explanation: "Un jour sur deux est la réponse au-dessus de 5,5. À partir de 6, on arrête."
+    sources: [rcp-spironolactone]
+
+  - id: q-foie
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme fictif cirrhotique, sous furosémide depuis une semaine, devient somnolent et confus. À quoi penser d'abord ?"
+    options:
+      - { text: "Une allergie au furosémide" }
+      - { text: "Une encéphalopathie hépatique", correct: true }
+      - { text: "Une crise de goutte" }
+      - { text: "Une dose trop faible" }
+    explanation: "Un diurétique peut la déclencher chez un malade du foie. On arrête le furosémide et on appelle le médecin tout de suite."
+    sources: [rcp-furosemide, rcp-indapamide]
+
+  - id: q-sulfamide
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une femme fictive est allergique au sulfaméthoxazole. Quels diurétiques leur texte officiel lui contre-indique-t-il ?"
+    options:
+      - { text: "L'indapamide", correct: true }
+      - { text: "La spironolactone" }
+      - { text: "L'acétazolamide", correct: true }
+      - { text: "Le furosémide" }
+    explanation: "Pour le furosémide, le texte parle d'une allergie croisée théorique et non validée. La spironolactone n'est pas un sulfamide."
+    sources: [rcp-indapamide, rcp-acetazolamide, rcp-furosemide, rcp-spironolactone]
+
+  - id: q-trois-coups
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive de 77 ans prend furosémide et ramipril. Quel médicament sans ordonnance menace le plus son rein ?"
+    options:
+      - { text: "Le paracétamol" }
+      - { text: "La loratadine" }
+      - { text: "L'ibuprofène", correct: true }
+      - { text: "Le macrogol" }
+    explanation: "L'AINS serre l'artère qui apporte le sang au filtre. Avec un diurétique et un IEC, le rein peut cesser de filtrer."
+    sources: [triple-2022]
+
+  - id: q-canicule
+    type: qru
+    tracks: [all]
+    stem: "Un homme fictif de 79 ans prend indapamide et ramipril. Il vomit depuis hier. Quel conseil ?"
+    options:
+      - { text: "Continuer, et doubler la dose s'il gonfle" }
+      - { text: "Appeler son médecin aujourd'hui : une pause est possible, avec une prise de sang", correct: true }
+      - { text: "Prendre de l'ibuprofène pour le mal de tête" }
+    explanation: "Il perd de l'eau et l'indapamide lui en fait perdre encore. Le ramipril, lui, fait baisser la pression dans le filtre du rein. L'ibuprofène ajouterait un risque de plus."
+    sources: [has-hta-2016, rcp-indapamide, triple-2022]
+
+  - id: q-grossesse
+    type: qru
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "Chevilles gonflées à 34 semaines, tension et urines normales. Quel traitement ?"
+    options:
+      - { text: "Furosémide deux jours" }
+      - { text: "Hydrochlorothiazide à petite dose" }
+      - { text: "Aucun médicament : repos, jambes levées, surveillance", correct: true }
+    explanation: "Cet œdème est normal. Un diurétique peut réduire l'apport de sang au placenta."
+    sources: [rcp-furosemide, rcp-hydrochlorothiazide]
+
+  - id: q-seins
+    type: qru
+    tracks: [all]
+    stem: "Un homme fictif sous plusieurs médicaments a les seins gonflés et douloureux. Lequel accuser d'abord ?"
+    options:
+      - { text: "Le furosémide" }
+      - { text: "Le bisoprolol" }
+      - { text: "Le ramipril" }
+      - { text: "La spironolactone", correct: true }
+    explanation: "Elle se fixe aussi au récepteur des hormones mâles."
+    sources: [rcp-spironolactone]

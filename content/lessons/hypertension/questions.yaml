@@ -1,0 +1,183 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-confirmer
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 50 ans, 154/92 au cabinet à deux reprises, sans signe. Quelle est la suite ?"
+    options:
+      - { text: "Commencer l'amlodipine aujourd'hui" }
+      - { text: "Le rassurer et le revoir dans cinq ans" }
+      - { text: "Lui faire mesurer sa tension à la maison", correct: true }
+    explanation: "On confirme hors du cabinet avant tout médicament, sauf urgence."
+    sources: [has-hta-2016]
+
+  - id: q-moyenne
+    type: calcul
+    tracks: [all]
+    stem: "Règle des 3 : combien de mesures en tout pour un relevé complet à la maison ?"
+    answer: "18"
+    explanation: "3 le matin et 3 le soir, soit 6 par jour, pendant 3 jours : 18."
+    sources: [has-hta-2016]
+
+  - id: q-technique
+    type: qrm
+    tracks: [all]
+    stem: "Quelles erreurs faussent la mesure ?"
+    options:
+      - { text: "Parler pendant la mesure", correct: true }
+      - { text: "Mesurer dès l'arrivée, sans repos", correct: true }
+      - { text: "Poser l'avant-bras sur la table" }
+      - { text: "Un brassard mal adapté au bras", correct: true }
+    explanation: "Il faut 3 à 5 minutes de repos, du silence, et un brassard à la bonne taille. L'avant-bras posé est la bonne position."
+    sources: [has-hta-2016]
+
+  - id: q-debout
+    type: qru
+    tracks: [all]
+    stem: "Assise : 138/82. Debout, à 2 minutes : 114/74. Que montre cette mesure fictive ?"
+    options:
+      - { text: "Une hypotension orthostatique", correct: true }
+      - { text: "Une hypertension masquée" }
+      - { text: "Une mesure normale" }
+    explanation: "La systolique perd 24 mmHg : c'est plus que 20. Le traitement est à revoir."
+    sources: [has-hta-2016]
+
+  - id: q-aggravants
+    type: qrm
+    tracks: [all]
+    stem: "Lesquels peuvent faire monter la tension ?"
+    options:
+      - { text: "L'ibuprofène", correct: true }
+      - { text: "La réglisse", correct: true }
+      - { text: "Un spray nasal décongestionnant utilisé longtemps", correct: true }
+      - { text: "La spironolactone" }
+    explanation: "La spironolactone est au contraire un traitement de l'hypertension résistante."
+    sources: [has-hta-2016]
+
+  - id: q-ajouter
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Losartan bien pris depuis un mois, moyenne à la maison 146/90. Quel ajout est logique ?"
+    options:
+      - { text: "Le ramipril" }
+      - { text: "L'amlodipine", correct: true }
+      - { text: "Le valsartan" }
+      - { text: "Un sel de potassium" }
+    explanation: "On associe deux classes différentes. Ramipril et losartan ne vont pas ensemble."
+    sources: [has-hta-2016, rcp-ramipril]
+
+  - id: q-urgence
+    type: qru
+    tracks: [all]
+    stem: "Quelle personne fictive demande un appel immédiat au 15 ?"
+    options:
+      - { text: "185/112, aucun signe, venue pour un renouvellement" }
+      - { text: "172/100, anxieuse avant un soin dentaire" }
+      - { text: "178/104, avec un bras faible depuis une heure", correct: true }
+    explanation: "Un organe souffre : AVC possible. Le chiffre le plus haut n'est pas forcément le plus grave."
+    sources: [urgence-hta-2022]
+
+  - id: q-resistante
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "La tension reste haute sous trois médicaments. Que vérifier avant d'en ajouter un quatrième ?"
+    options:
+      - { text: "Que les comprimés sont bien pris", correct: true }
+      - { text: "La mesure à la maison", correct: true }
+      - { text: "La prise d'AINS, de sel ou d'alcool", correct: true }
+      - { text: "Le dosage de la vitamine D" }
+    explanation: "Beaucoup d'hypertensions « résistantes » ne le sont pas. On cherche aussi des apnées du sommeil."
+    sources: [has-hta-2016]
+
+  - id: q-grossesse
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive sous ramipril, test de grossesse positif. Que faire ?"
+    options:
+      - { text: "Continuer jusqu'au 4e mois" }
+      - { text: "Contacter tout de suite le médecin pour changer de médicament", correct: true }
+      - { text: "Le remplacer par le losartan" }
+    explanation: "Ni IEC ni sartan pendant la grossesse. Le labétalol ou la nifédipine sont des premiers choix."
+    sources: [sfhta-grossesse-2015]
+
+  - id: q-160
+    type: qru
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "Enceinte de 32 semaines, 164/112, sans aucun signe. Quelle conduite ?"
+    options:
+      - { text: "Revoir dans une semaine" }
+      - { text: "Règle des 3 à la maison avant de décider" }
+      - { text: "Traiter sans délai, à la maternité", correct: true }
+    explanation: "Pendant la grossesse, 160/110 est une hypertension sévère, même sans signe."
+    sources: [sfhta-grossesse-2015]
+
+  - id: q-age
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 86 ans, 144/78 assise, sans chute de tension debout, un seul médicament. Que dit la fiche HAS ?"
+    options:
+      - { text: "Le but est atteint", correct: true }
+      - { text: "Il faut viser moins de 130 à tout prix" }
+      - { text: "Il faut tout arrêter après 80 ans" }
+    explanation: "À partir de 80 ans, la HAS demande une systolique sous 150, sans hypotension orthostatique."
+    sources: [has-hta-2016]
+
+  - id: q-matin-soir
+    type: qru
+    tracks: [all]
+    stem: "« Dois-je prendre mon comprimé le soir pour mieux protéger mon cœur ? » demande une patiente fictive."
+    options:
+      - { text: "Oui, c'est prouvé chez tout le monde" }
+      - { text: "Le moment compte peu : choisissez celui où vous n'oubliez pas", correct: true }
+      - { text: "Non, le soir est dangereux" }
+    explanation: "Dans deux essais, l'un chez 3 357 adultes, l'autre chez des résidents fragiles, le soir n'a ni protégé davantage, ni fait tomber davantage."
+    sources: [bedmed-2025, bedmed-frail-2025]
+
+  - id: q-bilan
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Que contient le bilan de départ d'une hypertension confirmée, selon la HAS ?"
+    options:
+      - { text: "Potassium, sodium et créatinine", correct: true }
+      - { text: "Un scanner du cerveau" }
+      - { text: "Un électrocardiogramme", correct: true }
+      - { text: "La recherche de protéines dans l'urine", correct: true }
+    explanation: "On ajoute le sucre et les graisses à jeun. Le scanner n'en fait pas partie."
+    sources: [has-hta-2016]
+
+  - id: q-avis
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Hypertension confirmée. Quel patient fictif faut-il adresser d'emblée à un spécialiste ?"
+    options:
+      - { text: "62 ans, 152/92, fumeur" }
+      - { text: "26 ans, 158/96, potassium à 3,1 sans diurétique", correct: true }
+      - { text: "71 ans, 148/86, sous amlodipine depuis un mois" }
+      - { text: "55 ans, 150/94, diabète de type 2" }
+    explanation: "Moins de 30 ans, et un potassium bas sans raison : deux signes d'une cause cachée."
+    sources: [has-hta-2016]
+
+  - id: q-diabete
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Hypertendu fictif, diabétique, avec des protéines dans l'urine. Par quelle classe commencer ?"
+    options:
+      - { text: "Un bêtabloquant" }
+      - { text: "Un diurétique de l'anse" }
+      - { text: "La spironolactone" }
+      - { text: "Un IEC ou un sartan", correct: true }
+    explanation: "Ils protègent le rein. On contrôle le potassium et la créatinine 1 à 4 semaines après."
+    sources: [has-hta-2016]
+
+  - id: q-malade
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive de 78 ans, sous périndopril et indapamide, a la diarrhée depuis hier. Que lui conseiller ?"
+    options:
+      - { text: "Continuer sans rien changer, la tension prime" }
+      - { text: "Appeler son médecin aujourd'hui : il peut suspendre les deux pour quelques jours", correct: true }
+      - { text: "Tout arrêter pour de bon" }
+      - { text: "Prendre de l'ibuprofène contre les crampes" }
+    explanation: "Elle perd de l'eau : son rein est en danger. La pause est courte, avec une prise de sang, puis on reprend."
+    sources: [has-hta-2016, triple-2022]
