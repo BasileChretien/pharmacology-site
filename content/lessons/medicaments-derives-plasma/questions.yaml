@@ -1,0 +1,182 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: genou-hemophile
+    type: qru
+    tracks: [all]
+    stem: "Un adolescent hémophile A sévère a un genou chaud, gonflé, douloureux depuis une heure. Il n'y a pas eu de choc violent. Quelle est la première action ?"
+    options:
+      - { text: "Une radiographie, puis le facteur si elle est anormale" }
+      - { text: "De l'ibuprofène et du repos" }
+      - { text: "L'injection de facteur VIII, sans attendre d'examen", correct: true }
+      - { text: "Une mobilisation douce pour chasser le sang" }
+    explanation: "Le facteur arrête le saignement. L'imagerie ne doit pas le retarder."
+    sources: [pnds-hemophilie-2023]
+
+  - id: dose-f8
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme de 60 kg a une hémophilie A sévère : son taux de départ est presque nul. Il faut atteindre 40 % de facteur VIII. Quelle dose, en UI ?"
+    answer: "1200"
+    explanation: "60 × 40 × 0,5 = 1 200 UI."
+    sources: [ema-advate]
+
+  - id: hausse-obtenue
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Un homme de 80 kg reçoit 2 000 UI de facteur VIII. Quelle hausse attendre, en % ?"
+    answer: "50"
+    explanation: "Chaque UI/kg ajoute 2 %. 2 000 ÷ 80 = 25 UI/kg, donc 50 %."
+    sources: [ema-advate]
+
+  - id: ig-dose
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Déficit immunitaire, 55 kg, 0,4 g/kg par perfusion. Quelle dose, en grammes ?"
+    answer: "22"
+    explanation: "55 × 0,4 = 22 g."
+    sources: [ansm-ig-2019]
+
+  - id: ig-debit-depart
+    type: calcul
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Une perfusion d'immunoglobulines commence à 0,3 mL/kg par heure. Le patient pèse 80 kg. Quel débit, en mL par heure ?"
+    answer: "24"
+    explanation: "0,3 × 80 = 24 mL par heure, pendant les 30 premières minutes."
+    sources: [ema-privigen]
+
+  - id: ig-frissons
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Une heure après le début des immunoglobulines, le patient a des frissons et mal à la tête. Sa tension est normale. Que faire ?"
+    options:
+      - { text: "Continuer au même débit avec du paracétamol" }
+      - { text: "Arrêter, prévenir le médecin, puis reprendre plus lentement s'il est d'accord", correct: true }
+      - { text: "Finir plus vite pour écourter" }
+      - { text: "Arrêter définitivement ce traitement chez ce patient" }
+    explanation: "Ces réactions dépendent souvent du débit : elles n'interdisent pas la suite. L'effet se note et se déclare à la pharmacovigilance."
+    sources: [sfpc-mds-2018, ema-privigen]
+
+  - id: ig-mollet
+    type: qru
+    tracks: [all]
+    stem: "Deux jours après des immunoglobulines, une patiente de 72 ans a un mollet gonflé et douloureux. Que faire ?"
+    options:
+      - { text: "Masser le mollet" }
+      - { text: "Attendre la fin de la semaine" }
+      - { text: "Poser une contention et revoir dans un mois" }
+      - { text: "Demander un avis médical en urgence", correct: true }
+    explanation: "Les immunoglobulines augmentent le risque de caillot, surtout chez une personne âgée."
+    sources: [ema-privigen]
+
+  - id: vaccin-rougeole
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un enfant a reçu des immunoglobulines il y a un mois. On veut le vacciner contre la rougeole. Que faire ?"
+    options:
+      - { text: "Reporter d'au moins 3 mois après la perfusion, parfois d'un an", correct: true }
+      - { text: "Vacciner tout de suite" }
+      - { text: "Doubler la dose de vaccin" }
+      - { text: "Ne plus jamais le vacciner" }
+    explanation: "Les anticorps reçus neutralisent le virus affaibli du vaccin."
+    sources: [ema-privigen]
+
+  - id: trace-lot
+    type: qrm
+    tracks: [infirmier, pharmacie, medecine, maieutique]
+    stem: "Vous injectez de l'albumine. Quelles actions font partie de la traçabilité ?"
+    options:
+      - { text: "Comparer le lot du flacon et celui du bordereau", correct: true }
+      - { text: "Coller une étiquette dans le dossier", correct: true }
+      - { text: "Renvoyer le bordereau complété à la pharmacie", correct: true }
+      - { text: "Faire un test ABO sur carton" }
+    explanation: "Le carton sert pour les globules rouges transfusés. L'albumine est un médicament : il n'y a pas de groupe à vérifier."
+    sources: [sfpc-mds-2018]
+
+  - id: anti-d-retard
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Une mère RH négatif d'un bébé RH positif est vue 4 jours après la naissance. Elle n'a pas reçu l'anti-D. Que faire ?"
+    options:
+      - { text: "Rien, le délai est dépassé" }
+      - { text: "Attendre la grossesse suivante" }
+      - { text: "L'injecter sans attendre", correct: true }
+      - { text: "Vacciner la mère" }
+    explanation: "L'idéal est de 72 heures au plus. Au-delà, le produit est quand même donné."
+    sources: [rcp-rhophylac]
+
+  - id: albumine-chiffre
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Pour lequel de ces patients l'albumine est-elle conseillée ?"
+    options:
+      - { text: "Personne dénutrie, albumine à 26 g/L, sans autre problème" }
+      - { text: "Cirrhose, ponction de 7 litres d'ascite", correct: true }
+      - { text: "Opéré de la hanche, stable, albumine à 30 g/L" }
+      - { text: "Déshydratation simple après une gastro-entérite" }
+    explanation: "Corriger un chiffre bas n'est pas une raison suffisante. Au-delà de 5 litres d'ascite retirés, elle est conseillée."
+    sources: [albumine-2024]
+
+  - id: dent-hemophile
+    type: qrm
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Un hémophile sévère a besoin d'une extraction. Quelles mesures sont justes ?"
+    options:
+      - { text: "Appeler le centre d'hémophilie avant le geste", correct: true }
+      - { text: "Suturer et placer un hémostatique local", correct: true }
+      - { text: "Proposer de l'acide tranexamique en bain de bouche", correct: true }
+      - { text: "Prescrire de l'ibuprofène contre la douleur" }
+    explanation: "Facteur et gestes locaux se complètent. L'ibuprofène aggrave le saignement."
+    sources: [pnds-hemophilie-2023]
+
+  - id: pont-qroc
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Complétez : l'anticorps qui relie les facteurs IX activé et X, injecté sous la peau, s'appelle…"
+    answer: "émicizumab"
+    explanation: "Il prévient les saignements. Il ne traite pas un saignement déjà là."
+    sources: [ema-hemlibra]
+
+  - id: f9-calcul
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Deux hommes de 70 kg ont une hémophilie sévère, l'un A, l'autre B. On vise 40 % pour les deux. Le premier reçoit 1 400 UI de facteur VIII. Que prévoir pour le second ?"
+    options:
+      - { text: "1 400 UI de facteur VIII" }
+      - { text: "700 UI de facteur IX" }
+      - { text: "1 400 UI de facteur IX" }
+      - { text: "Au moins 2 800 UI de facteur IX", correct: true }
+    explanation: "Une unité par kilo monte le facteur VIII de 2 %, mais le facteur IX d'environ 1 % : 70 × 40 = 2 800 UI, et davantage avec certains recombinants."
+    sources: [ema-advate, pnds-hemophilie-2023]
+
+  - id: emicizumab-dose
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un enfant de 20 kg commence l'émicizumab. Pendant les quatre premières semaines, il reçoit 3 mg/kg par semaine. Quelle dose totale recevra-t-il sur ces quatre semaines, en mg ?"
+    answer: "240"
+    explanation: "20 × 3 = 60 mg par semaine, et 60 × 4 = 240 mg. La dose change à partir de la cinquième semaine."
+    sources: [ema-hemlibra]
+
+  - id: ig-hemolyse
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quatre jours après 2 g/kg d'immunoglobulines, une femme de groupe A est pâle, fatiguée, avec des urines foncées. Que cherche-t-on d'abord ?"
+    options:
+      - { text: "Une destruction des globules rouges", correct: true }
+      - { text: "Une méningite aseptique" }
+      - { text: "Une allergie au produit" }
+      - { text: "Une surcharge en fer" }
+    explanation: "Le flacon contient un peu d'anti-A. À forte dose, chez une personne de groupe A, B ou AB, il peut détruire des globules rouges. On demande une numération."
+    sources: [ema-privigen]
+
+  - id: ccp-tih
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Hémorragie grave sous antivitamine K. Le patient a eu une thrombopénie induite par l'héparine. Que faut-il vérifier avant de donner un concentré de complexe prothrombinique ?"
+    options:
+      - { text: "Son groupe sanguin" }
+      - { text: "Son taux d'albumine" }
+      - { text: "Que ce concentré ne contient pas d'héparine", correct: true }
+      - { text: "Qu'il est vacciné contre l'hépatite B" }
+    explanation: "Certains concentrés contiennent de l'héparine et sont contre-indiqués après une TIH. L'INR et le poids guident ensuite la dose."
+    sources: [rcp-octaplex]

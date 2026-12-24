@@ -1,0 +1,139 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+
+  - id: cibles-bio
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Quelles associations sont exactes ?"
+    options:
+      - { text: "Adalimumab et TNF", correct: true }
+      - { text: "Rituximab et CD20", correct: true }
+      - { text: "Tocilizumab et JAK" }
+      - { text: "Tofacitinib et JAK", correct: true }
+    explanation: "Le tocilizumab couvre le récepteur de l'IL-6, à la surface de la cellule."
+    sources: [ema-humira, ema-mabthera, ema-roactemra, ema-xeljanz]
+
+  - id: contre-indication-tnf
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Quelles situations contre-indiquent un anti-TNF ?"
+    options:
+      - { text: "Une tuberculose active", correct: true }
+      - { text: "Une insuffisance cardiaque NYHA III", correct: true }
+      - { text: "Une hypertension bien équilibrée" }
+      - { text: "Un sepsis en cours", correct: true }
+    explanation: "Infection grave, tuberculose active et insuffisance cardiaque modérée à sévère sont des contre-indications. L'hypertension équilibrée n'en est pas une."
+    sources: [ema-humira, ema-remicade]
+
+  - id: jak-choix
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Chez quel patient atteint de polyarthrite le tofacitinib pose-t-il le moins de problèmes ?"
+    options:
+      - { text: "Une femme de 70 ans, sans autre maladie" }
+      - { text: "Un homme de 50 ans, gros fumeur, qui a eu un infarctus" }
+      - { text: "Une femme de 35 ans, non fumeuse, sous contraception efficace", correct: true }
+      - { text: "Une femme de 30 ans, enceinte de deux mois" }
+    explanation: "Âge de 65 ans ou plus, tabac et maladie des artères le font réserver aux cas sans autre solution. La grossesse le contre-indique."
+    sources: [ema-xeljanz]
+
+  - id: bebe-vaccin
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Une mère a reçu sa dernière injection d'adalimumab deux mois avant la naissance. Que dire du BCG de son bébé ?"
+    options:
+      - { text: "Il se fait à la maternité, comme d'habitude" }
+      - { text: "Il est interdit à vie" }
+      - { text: "Il se fait à demi-dose" }
+      - { text: "Il attend que cinq mois soient passés depuis cette injection", correct: true }
+    explanation: "L'anticorps traverse le placenta et reste des mois chez le bébé. Un vaccin vivant attend cinq mois après la dernière injection, soit environ trois mois après cette naissance."
+    sources: [ema-humira]
+
+  - id: congele
+    type: qru
+    tracks: [pharmacie, infirmier, medecine]
+    stem: "Un patient a oublié son stylo d'adalimumab au congélateur. Il l'a laissé dégeler et le liquide est clair. Que lui dire ?"
+    options:
+      - { text: "L'utiliser le jour même" }
+      - { text: "Le garder pour la prochaine fois au réfrigérateur" }
+      - { text: "Le jeter et en obtenir un autre", correct: true }
+      - { text: "Le secouer avant de l'injecter" }
+    explanation: "Le produit ne doit pas être congelé. Un liquide clair ne prouve pas que la protéine est intacte."
+    sources: [ema-humira]
+
+  - id: suffixe-chimerique
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Complétez : un anticorps fait d'une part de souris et d'une part humaine, comme l'infliximab, est dit…"
+    answer: "chimérique"
+    explanation: "La fin de nom -ximab le signale."
+    sources: [ema-remicade]
+
+  - id: genou-chaud
+    type: qru
+    tracks: [reeducation, medecine, pharmacie]
+    stem: "Un patient sous étanercept arrive en séance avec un genou rouge, très chaud, et 38,6 °C. Les autres articulations vont bien. Que faire ?"
+    options:
+      - { text: "Appliquer du froid et poursuivre doucement" }
+      - { text: "Mobiliser pour éviter la raideur" }
+      - { text: "Lui conseiller d'avancer sa prochaine injection" }
+      - { text: "Arrêter la séance et demander un avis médical en urgence", correct: true }
+    explanation: "Une seule articulation chaude avec fièvre peut être infectée. C'est une urgence, plus encore sous anti-TNF."
+    sources: [ema-enbrel, ema-humira]
+
+  - id: bilan-avant
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Que fait-on avant de commencer un anti-TNF ?"
+    options:
+      - { text: "Chercher une tuberculose latente", correct: true }
+      - { text: "Chercher une hépatite B", correct: true }
+      - { text: "Mettre à jour les vaccins vivants, au moins deux semaines avant", correct: true }
+      - { text: "Attendre que la CRP soit redevenue normale" }
+    explanation: "Une CRP haute est justement un signe de la maladie à traiter. Les vaccins vivants ne seront plus possibles ensuite."
+    sources: [ema-humira, hcsp-immunodeprimes-2014]
+
+  - id: perfusion-reaction
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Pendant une perfusion d'infliximab, le patient a des frissons et des démangeaisons, sans gêne pour respirer. Sa tension est normale. Quel est le premier geste ?"
+    options:
+      - { text: "Accélérer pour finir plus vite" }
+      - { text: "Arrêter la perfusion et appeler le médecin", correct: true }
+      - { text: "Continuer au même débit en surveillant" }
+      - { text: "Retirer la voie veineuse et renvoyer le patient chez lui" }
+    explanation: "On arrête, on garde la voie et on appelle. Le médecin décide d'une reprise plus lente ou non."
+    sources: [ema-remicade]
+
+  - id: flacons-infliximab
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Polyarthrite, 72 kg. L'infliximab est donné à 3 mg/kg aux semaines 0, 2 et 6. Les flacons contiennent 100 mg et ne se partagent pas. Combien de flacons faut-il pour ces trois perfusions ?"
+    answer: "9"
+    explanation: "3 × 72 = 216 mg, soit 3 flacons par perfusion. Trois perfusions : 9 flacons."
+    sources: [ema-remicade]
+
+  - id: anti-tnf-fievre-soir
+    type: qru
+    tracks: [all]
+    stem: "Un homme sous étanercept a 38,7 °C et mal en urinant depuis ce matin. Son injection est prévue ce soir. Que lui dire ?"
+    options:
+      - { text: "Faire l'injection, puis voir le médecin cette semaine" }
+      - { text: "Faire une demi-injection ce soir" }
+      - { text: "Ne pas faire l'injection et appeler le médecin aujourd'hui", correct: true }
+      - { text: "Arrêter le traitement pour de bon" }
+    explanation: "Une infection se traite le jour même. L'injection attend, et le médecin décide de la reprise."
+    sources: [ema-enbrel]
+
+  - id: rituximab-projet
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une femme a reçu sa dernière perfusion de rituximab en janvier. En juin, elle veut arrêter sa contraception pour être enceinte. Que lui dire ?"
+    options:
+      - { text: "C'est possible : le médicament est parti" }
+      - { text: "Garder sa contraception jusqu'en janvier suivant et en parler au spécialiste", correct: true }
+      - { text: "Attendre seulement un mois de plus" }
+      - { text: "Une grossesse lui est interdite pour toujours" }
+    explanation: "Une contraception efficace se garde 12 mois après le rituximab. Le projet se prépare avec le spécialiste."
+    sources: [ema-mabthera]

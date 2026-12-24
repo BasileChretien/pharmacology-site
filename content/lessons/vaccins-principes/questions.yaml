@@ -1,0 +1,150 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: trier-vivants
+    type: qrm
+    tracks: [all]
+    stem: "Quels vaccins sont contre-indiqués chez une personne sous chimiothérapie ?"
+    options:
+      - { text: "Le vaccin de la varicelle", correct: true }
+      - { text: "Le BCG", correct: true }
+      - { text: "Le vaccin injectable de la grippe" }
+      - { text: "Le vaccin du pneumocoque" }
+    explanation: "Varicelle et BCG sont vivants. Grippe injectable et pneumocoque ne le sont pas : ils sont recommandés chez elle."
+    sources: [calendrier-2026]
+
+  - id: ror-varicelle
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un adolescent a reçu le vaccin de la varicelle il y a une semaine. Il lui manque une dose de ROR. Quand la faire ?"
+    options:
+      - { text: "Aujourd'hui" }
+      - { text: "Au moins 4 semaines après le vaccin de la varicelle", correct: true }
+      - { text: "Dans un an" }
+      - { text: "Jamais, les deux vaccins s'opposent" }
+    explanation: "Deux vaccins vivants viraux se font le même jour, ou à 4 semaines d'écart."
+    sources: [calendrier-2026]
+
+  - id: dose-ancienne
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 30 ans, à l'immunité normale, a reçu une seule dose de ROR à 13 mois, notée dans son carnet. Que lui faut-il ?"
+    options:
+      - { text: "Deux nouvelles doses, car la première est trop ancienne" }
+      - { text: "Trois doses à deux mois d'écart" }
+      - { text: "Rien, une dose suffit" }
+      - { text: "Une seule dose", correct: true }
+    explanation: "Une dose ancienne compte. Il en faut deux en tout : il en manque une."
+    sources: [calendrier-2026]
+
+  - id: invagination
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Quatre jours après son vaccin rotavirus, un nourrisson pleure par crises, vomit et a du sang dans la couche. Que dire aux parents ?"
+    options:
+      - { text: "D'aller aux urgences maintenant", correct: true }
+      - { text: "D'attendre 24 heures, c'est un effet banal" }
+      - { text: "De donner du paracétamol et une soupe de carottes" }
+      - { text: "De noter les signes pour la prochaine consultation" }
+    explanation: "Ces signes évoquent une invagination de l'intestin, plus fréquente dans les 7 jours après ce vaccin."
+    sources: [ema-rotarix]
+
+  - id: malaise-anaphylaxie
+    type: qru
+    tracks: [all]
+    stem: "Deux minutes après l'injection, une adolescente est pâle, en sueur, avec un pouls lent. Elle respire bien et n'a pas de plaques. Allongée, elle va mieux. Quelle est la cause la plus probable ?"
+    options:
+      - { text: "Une anaphylaxie" }
+      - { text: "Une myocardite" }
+      - { text: "Un malaise vagal lié à la piqûre", correct: true }
+      - { text: "Une infection par le vaccin" }
+    explanation: "Pouls lent, pas de plaques, respiration normale, amélioration couchée : c'est un malaise vagal. Un signe respiratoire ou des plaques feraient penser à l'anaphylaxie."
+    sources: [rcp-repevax, ema-comirnaty]
+
+  - id: gele
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un vaccin hexavalent a gelé contre la paroi du réfrigérateur. Il a dégelé et paraît normal. Que faire ?"
+    options:
+      - { text: "L'utiliser dans l'heure" }
+      - { text: "Le secouer puis l'utiliser" }
+      - { text: "Le remettre à 5 °C pour demain" }
+      - { text: "Ne pas l'utiliser et contacter la pharmacie", correct: true }
+    explanation: "Un vaccin qui a gelé peut avoir perdu son effet, même s'il paraît intact."
+    sources: [rcp-priorix, ema-hexyon]
+
+  - id: immunodeprime-grippe
+    type: qru
+    tracks: [all]
+    stem: "Une femme sous méthotrexate et biothérapie demande si elle peut recevoir le vaccin injectable de la grippe. Que répondre ?"
+    options:
+      - { text: "Non, tous les vaccins sont interdits" }
+      - { text: "Oui, il est inactivé et il est recommandé pour elle", correct: true }
+      - { text: "Oui, mais à demi-dose" }
+      - { text: "Seulement après avoir arrêté ses traitements" }
+    explanation: "Les vaccins inactivés sont recommandés quand l'immunité est faible, même s'ils protègent un peu moins."
+    sources: [calendrier-2026]
+
+  - id: voie-bcg
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Complétez en un mot : le BCG s'injecte strictement par voie…"
+    answer: "intradermique"
+    explanation: "Injecté trop profond, il favorise l'ulcération, l'abcès et l'inflammation des ganglions."
+    sources: [rcp-bcg]
+
+  - id: ror-grossesse
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une femme apprend qu'elle était enceinte de deux semaines le jour de son ROR. Quelle est la bonne information ?"
+    options:
+      - { text: "Il faut interrompre la grossesse" }
+      - { text: "Il faut une seconde dose tout de suite" }
+      - { text: "Ce n'est pas une raison d'interrompre la grossesse, qui est suivie normalement", correct: true }
+      - { text: "Il faut des immunoglobulines" }
+    explanation: "Le vaccin est contre-indiqué par précaution. Fait par erreur, il ne conduit pas à interrompre la grossesse."
+    sources: [calendrier-2026]
+
+  - id: combien-seance
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Pour rattraper un retard, on veut faire plusieurs vaccins le même jour. Quelles affirmations sont exactes ?"
+    options:
+      - { text: "Jusqu'à quatre injections sont possibles si la personne est d'accord", correct: true }
+      - { text: "On les espace d'au moins 2,5 cm", correct: true }
+      - { text: "On peut mélanger deux vaccins dans une seringue" }
+      - { text: "On utilise la fesse quand les bras sont pris" }
+    explanation: "On ne mélange jamais deux vaccins soi-même. La fesse est proscrite."
+    sources: [calendrier-2026]
+
+  - id: ror-date-arret
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une femme a reçu son dernier rituximab le 1er mars. Combien de mois au minimum doit-elle attendre avant un vaccin vivant ?"
+    answer: "6"
+    explanation: "Après le rituximab : 6 mois au moins, donc pas avant le 1er septembre. Après la plupart des autres traitements : 3 mois au moins."
+    sources: [hcsp-immunodeprimes-2014]
+
+  - id: nourrisson-expose
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une mère a reçu de l'adalimumab jusqu'à la fin de la grossesse. Son bébé a 2 mois. Quels vaccins peut-on faire aujourd'hui ?"
+    options:
+      - { text: "L'hexavalent", correct: true }
+      - { text: "Le rotavirus" }
+      - { text: "Le pneumocoque", correct: true }
+      - { text: "Le BCG" }
+    explanation: "Rotavirus et BCG sont vivants. L'anticorps de la mère circule encore chez le bébé : il faut attendre 5 mois après la dernière injection."
+    sources: [ema-humira, calendrier-2026]
+
+  - id: plaques-sifflement
+    type: qru
+    tracks: [all]
+    stem: "Cinq minutes après un vaccin, une femme a des plaques sur le corps, la voix rauque et un pouls rapide. Quel est le premier traitement ?"
+    options:
+      - { text: "Un antihistaminique par la bouche" }
+      - { text: "L'adrénaline dans le muscle de la cuisse", correct: true }
+      - { text: "Un corticoïde dans la veine" }
+      - { text: "Du salbutamol inhalé seul" }
+    explanation: "Peau et voies respiratoires touchées en quelques minutes : c'est une anaphylaxie. L'adrénaline passe avant tout le reste, avec l'appel du 15."
+    sources: [ema-comirnaty]
