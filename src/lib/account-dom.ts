@@ -1,7 +1,7 @@
 // The optional account on the review page: sign in by e-mail, keep the progress of this
 // device and of the server in step, stop, sign out, delete the account.
 import type { KeyValueStore } from './progress-store';
-import { isEmail, loginMessageSent, SocialError, type SocialErrorKind } from './social';
+import { isEmail, LINK_REFUSED, loginMessageSent, SocialError, type SocialErrorKind } from './social';
 import type { Progress } from './srs';
 import { mergeProgress, sameProgress, synchronize, type SyncApi } from './sync';
 
@@ -13,9 +13,13 @@ export interface AccountHooks {
   ask: (question: string) => boolean;
   /** Where the id of the account this device syncs with is kept. */
   store: KeyValueStore;
+  /** True when the page was opened by a sign-in link that the server refused. */
+  linkRefused?: boolean;
 }
 
 export interface Account {
+  /** Resolves once the page knows, or failed to learn, who is signed in. */
+  ready: Promise<void>;
   /** The progress changed on this device: it is sent a little later. */
   changed: () => void;
   /**
@@ -313,9 +317,13 @@ export function mountAccount(
 
   // A device tied before the mark existed gets it.
   if (linked() !== null) setLinked(linked());
-  void attempt(refresh);
+  const ready = attempt(async () => {
+    await refresh();
+    if (hooks.linkRefused && me === null) say(LINK_REFUSED);
+  });
 
   return {
+    ready,
     changed: schedule,
     syncNow,
     erase: async () => {

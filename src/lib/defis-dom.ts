@@ -7,6 +7,8 @@ import {
   SocialError,
   formatCode,
   isEmail,
+  LINK_REFUSED,
+  linkReturn,
   loginMessageSent,
   markAnswered,
   normaliseCode,
@@ -137,6 +139,11 @@ class DefisPage {
         sources: [],
       }
     );
+  }
+
+  /** A link that expired or was used before leads to the sign-in form: the page says why. */
+  explainRefusedLink(): void {
+    if (this.view === 'connexion') this.say(LINK_REFUSED);
   }
 
   /** Decides which view the student should see, from what the server knows. */
@@ -500,6 +507,7 @@ async function chooseClient(root: HTMLElement): Promise<SocialApi | null> {
 }
 
 export async function mountDefis(root: HTMLElement): Promise<void> {
+  const refused = linkReturn(location.hash) === 'refused';
   const client = await chooseClient(root);
   if (!client) {
     for (const section of root.querySelectorAll<HTMLElement>('[data-vue]')) {
@@ -509,5 +517,6 @@ export async function mountDefis(root: HTMLElement): Promise<void> {
   }
   const page = new DefisPage(root, client);
   page.wire();
-  void page.refresh();
+  await page.refresh();
+  if (refused) page.explainRefusedLink();
 }

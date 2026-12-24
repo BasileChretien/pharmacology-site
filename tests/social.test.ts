@@ -4,6 +4,7 @@ import {
   NOUNS,
   formatCode,
   isEmail,
+  linkReturn,
   markAnswered,
   normaliseCode,
   pseudonym,
@@ -68,6 +69,15 @@ describe('friend code', () => {
 
   it('is shown in groups', () => {
     expect(formatCode('A1B2C3D4E5')).toBe('A1B2-C3D4-E5');
+  });
+});
+
+describe('linkReturn', () => {
+  it('tells a sign-in, a refused link and an ordinary visit apart', () => {
+    expect(linkReturn('#access_token=a&refresh_token=b&token_type=bearer')).toBe('signed-in');
+    expect(linkReturn('#error=access_denied&error_code=otp_expired&error_description=x')).toBe('refused');
+    expect(linkReturn('')).toBeNull();
+    expect(linkReturn('#mon-compte')).toBeNull();
   });
 });
 

@@ -126,6 +126,19 @@ describe('signing in', () => {
     expect(document.activeElement).toBe(sent);
   });
 
+  it('explains a sign-in link that the server refused, unless the reader is signed in anyway', async () => {
+    for (const [api, says] of [
+      [new DemoSyncClient(), true],
+      [await signedIn(), false],
+    ] as const) {
+      document.body.innerHTML = SECTION;
+      const root = document.querySelector<HTMLElement>('.compte')!;
+      const hooks = { read: () => ({}), write: vi.fn(), ask: () => true, store: localStorage, linkRefused: true };
+      await mountAccount(root, api, hooks, () => now).ready;
+      expect(root.querySelector('.etat-compte')!.textContent!.includes('a expiré ou a déjà servi')).toBe(says);
+    }
+  });
+
   it('says so when the code is wrong, and stays signed out', async () => {
     const page = await mount();
     await page.signIn('000000');

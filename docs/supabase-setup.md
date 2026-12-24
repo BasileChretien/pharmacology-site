@@ -38,7 +38,8 @@ Under Authentication:
   URLs** the addresses of the duels page and of the review page, for example
   `https://<account>.github.io/<repository>/defis/`, `https://<account>.github.io/<repository>/revision/`,
   `http://localhost:4321/defis/` and `http://localhost:4321/revision/`. Without the review
-  page's address, the link of the message does not come back to it; the code still works.
+  page's address, the link of the message does not come back to it, and the code works only
+  once the template holds one (next point).
 - Emails > Templates: they can be edited only once a custom SMTP provider is set. Until then
   the message is Supabase's own, in English, with a link and no code: the two pages tell the
   student to use the link, and keep the code field folded. With a provider, translate the
