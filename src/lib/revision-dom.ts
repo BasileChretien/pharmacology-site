@@ -1,6 +1,7 @@
 // Runs the revision page in the browser: shows one card at a time, records the
 // answer, saves progress on the device.
 import { forgetLastAccount, LINKED_KEY, type Account } from './account-dom';
+import { linkReturn } from './social';
 import { PROGRESS_EVENT } from './due-notice-dom';
 import { buildExamQueue, daysUntil, planLabel, type ExamQueue } from './exam';
 import { mountExamPanel } from './exam-dom';
@@ -270,6 +271,7 @@ export function mountRevision(root: HTMLElement): void {
    * account on this device, comes back from a sign-in link, or opens the account section.
    */
   let loading: Promise<void> | null = null;
+  const back = linkReturn(window.location.hash);
   function loadAccount(box: HTMLElement): Promise<void> {
     // One load, however many things ask for it: a second would wire every button twice.
     loading ??= mountAccountIn(box);
@@ -287,6 +289,7 @@ export function mountRevision(root: HTMLElement): void {
       read: () => progress,
       ask: (question) => window.confirm(question),
       store: localStorage,
+      linkRefused: back === 'refused',
       write: (merged) => {
         progress = merged;
         if (!saveProgress(localStorage, progress)) {
@@ -298,6 +301,11 @@ export function mountRevision(root: HTMLElement): void {
         else showSummary();
       },
     });
+    if (back === null) return;
+    // Back from the message. Reading the link empties the address, which sends the page to its
+    // top: the section, where syncing is offered, is brought into view only after that.
+    await account.ready;
+    box.scrollIntoView({ behavior: 'instant' });
   }
 
   /** True when the reader agreed, on this device, to sync it with an account. */
@@ -392,11 +400,11 @@ export function mountRevision(root: HTMLElement): void {
   const demoAsked = import.meta.env.DEV && params.has('demo');
   if (accountBox && ((accountBox.dataset.url && accountBox.dataset.key) || demoAsked)) {
     accountBox.hidden = false;
-    const fromLink = window.location.hash.includes('access_token') || params.has('code');
     const open = accountBox.querySelector('details');
     open?.addEventListener('toggle', () => void loadAccount(accountBox), { once: true });
     // A session opened on the duels page alone loads nothing here: syncing is switched on by the reader.
-    if (isLinked() || fromLink) void loadAccount(accountBox);
+    if (isLinked() || back !== null) void loadAccount(accountBox);
+    if (back !== null && open) open.open = true;
   }
 
   next();

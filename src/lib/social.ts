@@ -120,6 +120,24 @@ export function isEmail(typed: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed.trim());
 }
 
+/** What the address of the page says when a sign-in link leads to it: signed in, refused, or nothing. */
+export function linkReturn(hash: string): 'signed-in' | 'refused' | null {
+  const params = new URLSearchParams(hash.replace(/^#/, ''));
+  if (params.has('error') || params.has('error_code') || params.has('error_description')) return 'refused';
+  return params.has('access_token') ? 'signed-in' : null;
+}
+
+export const LINK_REFUSED =
+  "Ce lien de connexion a expiré ou a déjà servi : il ne fonctionne qu'une fois. Saisissez votre adresse pour en recevoir un nouveau.";
+
+/**
+ * What a page says once the sign-in message has left. Only the link is promised: Supabase's
+ * built-in message holds no code, and the student is signed in where the link is opened.
+ */
+export function loginMessageSent(email: string): string {
+  return `Un message vient d'être envoyé à ${email.trim()}. Ouvrez-le sur cet appareil et cliquez sur le lien qu'il contient : vous serez connecté dans le navigateur où il s'ouvre. Le message peut être en anglais ; s'il n'arrive pas, regardez dans les indésirables.`;
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

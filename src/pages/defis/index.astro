@@ -47,23 +47,28 @@ const key = import.meta.env.PUBLIC_SUPABASE_KEY ?? '';
       <h2 tabindex="-1">Se connecter</h2>
       <p>
         Pour avoir des amis, il faut un compte. Il ne demande qu'une adresse e-mail, sans mot de passe : vous
-        recevez un lien et un code de connexion.
+        recevez un lien de connexion.
       </p>
       <form class="envoi" novalidate>
         <label class="champ">
           <span>Adresse e-mail</span>
           <input type="email" name="email" autocomplete="email" inputmode="email" required />
         </label>
-        <button type="submit">Recevoir le code</button>
+        <button type="submit">Recevoir le lien de connexion</button>
       </form>
       <form class="code" novalidate hidden>
-        <p class="envoye"></p>
-        <label class="champ">
-          <span>Code reçu par e-mail</span>
-          <input type="text" name="code" autocomplete="one-time-code" inputmode="numeric" />
-        </label>
+        <p class="envoye" tabindex="-1"></p>
+        <details>
+          <summary>Le message contient aussi un code ?</summary>
+          <label class="champ">
+            <span>Code reçu par e-mail</span>
+            <input type="text" name="code" autocomplete="one-time-code" inputmode="numeric" />
+          </label>
+          <div class="choices">
+            <button type="submit">Se connecter avec le code</button>
+          </div>
+        </details>
         <div class="choices">
-          <button type="submit">Se connecter</button>
           <button type="button" class="autre-adresse">Changer d'adresse</button>
         </div>
       </form>

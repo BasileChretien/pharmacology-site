@@ -180,23 +180,29 @@ const answers = [
               <span>Adresse e-mail</span>
               <input type="email" name="email" autocomplete="email" inputmode="email" required />
             </label>
-            <button type="submit">Recevoir le code</button>
+            <button type="submit">Recevoir le lien de connexion</button>
           </form>
           <form class="code" novalidate hidden>
-            <p class="envoye"></p>
-            <label class="champ">
-              <span>Code reçu par e-mail</span>
-              <input type="text" name="code" autocomplete="one-time-code" inputmode="numeric" />
-            </label>
+            <p class="envoye" tabindex="-1"></p>
+            <details>
+              <summary>Le message contient aussi un code ?</summary>
+              <label class="champ">
+                <span>Code reçu par e-mail</span>
+                <input type="text" name="code" autocomplete="one-time-code" inputmode="numeric" />
+              </label>
+              <div class="choices">
+                <button type="submit">Se connecter avec le code</button>
+              </div>
+            </details>
             <div class="choices">
-              <button type="submit">Se connecter</button>
               <button type="button" class="autre-adresse">Changer d'adresse</button>
             </div>
           </form>
           <p class="meta">
-            C'est le même compte que pour les défis entre amis. En saisissant ici le code
-            reçu, vous réunissez la progression de cet appareil avec celle du compte ; après une
-            connexion par le lien du message, la page vous propose de l'activer.
+            C'est le même compte que pour les défis entre amis. Le lien du message vous ramène
+            sur cette page, connecté : elle vous propose alors de synchroniser cet appareil, si ce
+            n'est pas déjà fait. Si vous saisissez un code à la place, la synchronisation commence
+            aussitôt, sauf si cet appareil a servi à un autre compte.
           </p>
         </div>
         <div data-vue="connecte" hidden>

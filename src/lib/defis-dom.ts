@@ -7,6 +7,9 @@ import {
   SocialError,
   formatCode,
   isEmail,
+  LINK_REFUSED,
+  linkReturn,
+  loginMessageSent,
   markAnswered,
   normaliseCode,
   pseudonym,
@@ -136,6 +139,11 @@ class DefisPage {
         sources: [],
       }
     );
+  }
+
+  /** A link that expired or was used before leads to the sign-in form: the page says why. */
+  explainRefusedLink(): void {
+    if (this.view === 'connexion') this.say(LINK_REFUSED);
   }
 
   /** Decides which view the student should see, from what the server knows. */
@@ -374,11 +382,11 @@ class DefisPage {
       if (!isEmail(email())) return this.say('Saisissez une adresse e-mail complète, par exemple prenom@exemple.fr.');
       void this.attempt(async () => {
         await this.client.sendLoginCode(email(), `${location.origin}${location.pathname}`);
-        this.find('.envoye').textContent =
-          `Un message vient d'être envoyé à ${email().trim()}. Ouvrez le lien qu'il contient, ou saisissez ici le code reçu.`;
+        const sentTo = this.find('.envoye');
+        sentTo.textContent = loginMessageSent(email());
         send.hidden = true;
         confirm.hidden = false;
-        confirm.querySelector<HTMLInputElement>('input')?.focus();
+        sentTo.focus();
       });
     });
     confirm.addEventListener('submit', (event) => {
@@ -499,6 +507,7 @@ async function chooseClient(root: HTMLElement): Promise<SocialApi | null> {
 }
 
 export async function mountDefis(root: HTMLElement): Promise<void> {
+  const refused = linkReturn(location.hash) === 'refused';
   const client = await chooseClient(root);
   if (!client) {
     for (const section of root.querySelectorAll<HTMLElement>('[data-vue]')) {
@@ -508,5 +517,6 @@ export async function mountDefis(root: HTMLElement): Promise<void> {
   }
   const page = new DefisPage(root, client);
   page.wire();
-  void page.refresh();
+  await page.refresh();
+  if (refused) page.explainRefusedLink();
 }
