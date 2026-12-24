@@ -120,6 +120,14 @@ export function isEmail(typed: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed.trim());
 }
 
+/**
+ * What a page says once the sign-in message has left. Only the link is promised: Supabase's
+ * built-in message holds no code, and the student is signed in where the link is opened.
+ */
+export function loginMessageSent(email: string): string {
+  return `Un message vient d'être envoyé à ${email.trim()}. Ouvrez-le sur cet appareil et cliquez sur le lien qu'il contient : vous serez connecté dans le navigateur où il s'ouvre. Le message peut être en anglais ; s'il n'arrive pas, regardez dans les indésirables.`;
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

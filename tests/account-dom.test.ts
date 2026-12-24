@@ -13,8 +13,8 @@ const SECTION = `<section class="compte">
   <p class="etat-compte"></p>
   <div data-vue="chargement"></div>
   <div data-vue="connexion" hidden>
-    <form class="envoi"><input type="email" name="email" /><button type="submit">Recevoir le code</button></form>
-    <form class="code" hidden><p class="envoye"></p><input type="text" name="code" />
+    <form class="envoi"><input type="email" name="email" /><button type="submit">Recevoir le lien</button></form>
+    <form class="code" hidden><p class="envoye" tabindex="-1"></p><input type="text" name="code" />
       <button type="submit">Se connecter</button><button type="button" class="autre-adresse">Changer</button></form>
   </div>
   <div data-vue="connecte" hidden><strong class="adresse"></strong>
@@ -112,6 +112,18 @@ describe('signing in', () => {
     expect(Object.keys((await page.api.pull())!.cards)).toEqual(['l/a']);
     expect(page.status()).toBe('Progression synchronisée à 14:32.');
     expect(page.ask).not.toHaveBeenCalled();
+  });
+
+  it('tells the reader to use the link of the message, not to look for a code', async () => {
+    const page = await mount();
+    page.find<HTMLInputElement>('[name="email"]').value = ' eleve@exemple.fr ';
+    page.submit('form.envoi');
+    await settle();
+    const sent = page.find('.envoye');
+    expect(sent.textContent).toContain('envoyé à eleve@exemple.fr.');
+    expect(sent.textContent).toContain('cliquez sur le lien');
+    expect(sent.textContent).not.toContain('code');
+    expect(document.activeElement).toBe(sent);
   });
 
   it('says so when the code is wrong, and stays signed out', async () => {

@@ -7,6 +7,7 @@ import {
   SocialError,
   formatCode,
   isEmail,
+  loginMessageSent,
   markAnswered,
   normaliseCode,
   pseudonym,
@@ -374,11 +375,11 @@ class DefisPage {
       if (!isEmail(email())) return this.say('Saisissez une adresse e-mail complète, par exemple prenom@exemple.fr.');
       void this.attempt(async () => {
         await this.client.sendLoginCode(email(), `${location.origin}${location.pathname}`);
-        this.find('.envoye').textContent =
-          `Un message vient d'être envoyé à ${email().trim()}. Ouvrez le lien qu'il contient, ou saisissez ici le code reçu.`;
+        const sentTo = this.find('.envoye');
+        sentTo.textContent = loginMessageSent(email());
         send.hidden = true;
         confirm.hidden = false;
-        confirm.querySelector<HTMLInputElement>('input')?.focus();
+        sentTo.focus();
       });
     });
     confirm.addEventListener('submit', (event) => {

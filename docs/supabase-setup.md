@@ -39,8 +39,11 @@ Under Authentication:
   `https://<account>.github.io/<repository>/defis/`, `https://<account>.github.io/<repository>/revision/`,
   `http://localhost:4321/defis/` and `http://localhost:4321/revision/`. Without the review
   page's address, the link of the message does not come back to it; the code still works.
-- Emails > Magic Link template: keep the link, and add the code so that a student can type
-  it instead, for example `Votre code : {{ .Token }}`.
+- Emails > Templates: they can be edited only once a custom SMTP provider is set. Until then
+  the message is Supabase's own, in English, with a link and no code: the two pages tell the
+  student to use the link, and keep the code field folded. With a provider, translate the
+  "Magic link" and "Confirm sign up" templates (the second is sent to a new address), keep the
+  link, and add the code, for example `Votre code : {{ .Token }}`.
 - Keep "Confirm email" on. No password is ever asked.
 
 ## 4. Give the site its two public values

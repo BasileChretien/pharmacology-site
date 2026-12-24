@@ -1,7 +1,7 @@
 // The optional account on the review page: sign in by e-mail, keep the progress of this
 // device and of the server in step, stop, sign out, delete the account.
 import type { KeyValueStore } from './progress-store';
-import { isEmail, SocialError, type SocialErrorKind } from './social';
+import { isEmail, loginMessageSent, SocialError, type SocialErrorKind } from './social';
 import type { Progress } from './srs';
 import { mergeProgress, sameProgress, synchronize, type SyncApi } from './sync';
 
@@ -224,12 +224,12 @@ export function mountAccount(
       await api.sendLoginCode(email, `${location.origin}${location.pathname}`);
       const sentTo = find('.envoye');
       if (sentTo) {
-        sentTo.textContent = `Un message vient d'être envoyé à ${email.trim()}. Ouvrez le lien qu'il contient, ou saisissez ici le code reçu.`;
+        sentTo.textContent = loginMessageSent(email);
       }
       say('');
       send.hidden = true;
       if (confirm) confirm.hidden = false;
-      confirm?.querySelector<HTMLInputElement>('input')?.focus();
+      sentTo?.focus();
     });
   });
 

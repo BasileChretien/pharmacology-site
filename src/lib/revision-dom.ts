@@ -390,14 +390,18 @@ export function mountRevision(root: HTMLElement): void {
   const accountBox = find('.compte');
   const params = new URLSearchParams(window.location.search);
   const demoAsked = import.meta.env.DEV && params.has('demo');
+  const fromLink = window.location.hash.includes('access_token') || params.has('code');
   if (accountBox && ((accountBox.dataset.url && accountBox.dataset.key) || demoAsked)) {
     accountBox.hidden = false;
-    const fromLink = window.location.hash.includes('access_token') || params.has('code');
     const open = accountBox.querySelector('details');
     open?.addEventListener('toggle', () => void loadAccount(accountBox), { once: true });
     // A session opened on the duels page alone loads nothing here: syncing is switched on by the reader.
     if (isLinked() || fromLink) void loadAccount(accountBox);
+    // Back from the message: the offer to sync this device is in the section, so it is opened.
+    if (fromLink && open) open.open = true;
   }
 
   next();
+  // Only now has the page its height: before the first card, the section sits higher up.
+  if (fromLink) accountBox?.scrollIntoView({ behavior: 'instant' });
 }
