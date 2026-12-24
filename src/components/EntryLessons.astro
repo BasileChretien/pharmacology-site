@@ -1,5 +1,6 @@
 ---
-// The lessons filed under one entry of a programme, or the word that says none is written yet.
+// The lessons and practice exams filed under one entry of a programme, or the word that says
+// none is written yet.
 import type { LessonRef } from '../lib/coverage';
 
 interface Props {
@@ -17,7 +18,11 @@ const base = import.meta.env.BASE_URL;
     <ul class="plain">
       {lessons.map((lesson) => (
         <li>
-          <a href={`${base}lecons/${lesson.slug}/`}>{lesson.title}</a>
+          {lesson.exam ? (
+            <a href={`${base}examens/${lesson.slug}/`}>Épreuve : {lesson.title}</a>
+          ) : (
+            <a href={`${base}lecons/${lesson.slug}/`}>{lesson.title}</a>
+          )}
         </li>
       ))}
     </ul>

@@ -1,5 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { examSchema } from './lib/mock-exam-schema';
 import { cardsFileSchema, lessonSchema, questionsFileSchema } from './lib/schemas';
 
 const base = './content/lessons';
@@ -18,5 +19,10 @@ export const collections = {
   questions: defineCollection({
     loader: glob({ pattern: '*/questions.yaml', base, generateId: slug }),
     schema: questionsFileSchema,
+  }),
+  // One file per exam simulator; the file name is its slug.
+  exams: defineCollection({
+    loader: glob({ pattern: '*.yaml', base: './content/exams' }),
+    schema: examSchema,
   }),
 };

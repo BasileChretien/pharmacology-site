@@ -1,0 +1,169 @@
+title: "EDN : questions isolées, série 1"
+summary: "Quinze questions sur les médicaments de tous les jours : antibiotiques, diabète, anticoagulants, douleur, urgences."
+format: questions-isolees
+tracks: [medecine]
+curriculum: ["med-r2c:330", "med-r2c:177", "med-r2c:226", "med-r2c:135", "med-r2c:338"]
+minutes: 25
+lessons: [bon-usage-antibiotiques, beta-lactamines, antidiabetiques, antivitamines-k, anticoagulants-oraux-directs, opioides, paracetamol, anaphylaxie, asthme, hypertension]
+review: { status: drafted }
+updated: 2026-12-24
+intro: ["Les patients de cette série sont fictifs. Chaque question est indépendante."]
+steps:
+  - items:
+      - id: ei1-angine
+        type: qru
+        stem: "Homme de 24 ans, angine. Son score de Mac Isaac (âge et signes de l'angine) est à 3. Le test rapide, qui cherche un streptocoque dans la gorge, est négatif. Quelle conduite ?"
+        options:
+          - { text: "Amoxicilline pendant 6 jours" }
+          - { text: "Pas d'antibiotique", correct: true }
+          - { text: "Amoxicilline-acide clavulanique pendant 5 jours" }
+          - { text: "Azithromycine, puis réévaluation à 48 heures" }
+        explanation: "À partir d'un score de 2, on fait un test rapide. S'il est négatif, l'angine est tenue pour virale : aucun antibiotique ne sert, ni l'amoxicilline, ni un spectre plus large."
+        sources: ["bon-usage-antibiotiques#has-principes-2014", "bon-usage-antibiotiques#has-durees-2024"]
+      - id: ei1-allergie
+        type: qrm
+        stem: "Femme de 50 ans. Il y a dix ans, choc quelques minutes après une prise d'amoxicilline. Aucun bilan allergologique. Elle a un érysipèle (infection de la peau) et il lui faut un antibiotique ce soir. Que peut-on dire ?"
+        options:
+          - { text: "Aucune bêta-lactamine avant l'avis de l'allergologue", correct: true, mark: indispensable }
+          - { text: "On choisit un antibiotique d'une autre famille", correct: true }
+          - { text: "Le délai de dix ans permet une reprise à petite dose à la maison", mark: inacceptable }
+          - { text: "Le pivmécillinam est possible, car ce n'est pas une pénicilline", mark: inacceptable }
+          - { text: "Une céphalosporine reste possible, car sa structure est différente" }
+        explanation: "Une réaction grave, même ancienne, ferme toute la famille, céphalosporines comprises, avant l'avis spécialisé. Le pivmécillinam est une pénicilline."
+        sources: ["beta-lactamines#spilf-allergie-2026", "beta-lactamines#rcp-pivmecillinam"]
+      - id: ei1-cible
+        type: qroc
+        stem: "Une pneumonie à Mycoplasma ne guérit pas sous amoxicilline. Quelle structure manque à cette bactérie ?"
+        answer: "la paroi"
+        accept: ["paroi", "paroi bactérienne", "la paroi bactérienne", "la paroi cellulaire", "peptidoglycane", "le peptidoglycane"]
+        partial: ["PLP", "les PLP"]
+        explanation: "Les bêta-lactamines bloquent les PLP (protéines liant les pénicillines), les enzymes qui construisent la paroi. Sans paroi, elles n'ont pas de cible."
+        sources: ["beta-lactamines#rcp-amoxicilline"]
+      - id: ei1-metformine
+        type: qrm
+        stem: "Homme diabétique de type 2 sous metformine, débit de filtration glomérulaire à 38 mL/min. Que dit le résumé des caractéristiques du produit ?"
+        options:
+          - { text: "La dose ne dépasse pas 1 g par jour", correct: true }
+          - { text: "La metformine est contre-indiquée au-dessous de 30 mL/min", correct: true }
+          - { text: "Elle est arrêtée avant ou au moment d'une injection de produit de contraste iodé", correct: true }
+          - { text: "La dose de 3 g par jour reste possible si l'HbA1c (reflet des glycémies de trois mois) est haute", mark: inacceptable }
+          - { text: "Elle est reprise le soir même de l'injection d'iode" }
+        explanation: "De 30 à 44 mL/min, le maximum est de 1 g par jour. Après l'iode, on attend au moins 48 heures et une fonction rénale stable."
+        sources: ["antidiabetiques#rcp-metformine"]
+      - id: ei1-hypo
+        type: qrp
+        stem: "Quels antidiabétiques peuvent provoquer une hypoglycémie, même pris seuls ?"
+        options:
+          - { text: "Gliclazide", correct: true }
+          - { text: "Metformine" }
+          - { text: "Répaglinide", correct: true }
+          - { text: "Empagliflozine" }
+          - { text: "Insuline", correct: true }
+        explanation: "Sulfamides (dont le gliclazide), répaglinide et insuline agissent même quand la glycémie n'est pas haute. La metformine ne force pas le pancréas, et l'empagliflozine fait seulement partir du sucre dans l'urine."
+        sources: ["antidiabetiques#has-dt2-synthese-2024"]
+      - id: ei1-inr
+        type: qru
+        stem: "Femme sous warfarine, INR (mesure du temps de coagulation) visé entre 2 et 3. L'INR du jour est à 5. Aucun saignement. Que prévoient les recommandations de 2024 ?"
+        options:
+          - { text: "Donner 10 mg de vitamine K dans la veine" }
+          - { text: "Donner un concentré de complexe prothrombinique" }
+          - { text: "Sauter une prise, puis contrôler l'INR à 48-72 heures", correct: true }
+          - { text: "Garder la même dose et contrôler l'INR dans un mois" }
+        explanation: "Entre 4 et 6 sans saignement, on saute une prise, sans vitamine K, on adapte la dose et on cherche la cause. La vitamine K à 10 mg et le concentré prothrombinique sont pour l'hémorragie grave."
+        sources: ["antivitamines-k#sfmu-2024"]
+      - id: ei1-interactions
+        type: qrp-longue
+        stem: "Homme sous warfarine. Quels médicaments ou produits peuvent faire monter son INR ?"
+        options:
+          - { text: "Amiodarone", correct: true }
+          - { text: "Paracétamol, un seul comprimé de 500 mg" }
+          - { text: "Carbamazépine" }
+          - { text: "Choux et épinards en grande quantité" }
+          - { text: "Miconazole en gel buccal", correct: true }
+          - { text: "Millepertuis" }
+          - { text: "Paracétamol à 4 g par jour pendant 5 jours", correct: true }
+          - { text: "Rifampicine" }
+          - { text: "Vitamine K" }
+          - { text: "Métronidazole", correct: true }
+        explanation: "Avec le miconazole, même en gel, l'association est contre-indiquée. Avec les trois autres, on contrôle l'INR plus souvent. Un seul comprimé de paracétamol n'y change rien. Le millepertuis, la rifampicine et la carbamazépine font au contraire baisser l'INR. La vitamine K et les aliments qui en contiennent beaucoup le font aussi baisser."
+        sources: ["antivitamines-k#rcp-coumadine", "antivitamines-k#carnet-avk"]
+      - id: ei1-dabigatran
+        type: qru
+        stem: "Femme de 79 ans sous dabigatran pour une fibrillation auriculaire. Sa clairance de la créatinine est tombée à 25 mL/min. Que conclure ?"
+        options:
+          - { text: "Le dabigatran est contre-indiqué", correct: true }
+          - { text: "La dose passe à 110 mg deux fois par jour" }
+          - { text: "Un INR normal permet de continuer" }
+          - { text: "On ouvre la gélule pour n'en donner que la moitié" }
+        explanation: "Environ 85 % du dabigatran part par le rein. Il est contre-indiqué au-dessous de 30 mL/min. La dose de 110 mg est pour les patients à partir de 80 ans ou l'association au vérapamil, pas pour un rein trop faible. L'INR ne mesure pas son effet, et la gélule ne s'ouvre jamais."
+        sources: ["anticoagulants-oraux-directs#ema-pradaxa"]
+      - id: ei1-morphine
+        type: calcul
+        stem: "Femme qui prend 60 mg de morphine à libération prolongée matin et soir. Quelle interdose de morphine à libération immédiate prévoit-on, en mg, à 10 % de la dose de la journée ?"
+        answer: "12"
+        explanation: "60 × 2 = 120 mg par jour, et 10 % de 120 font 12 mg, en pratique 10 mg. Le piège : calculer sur une seule prise."
+        sources: ["opioides#rcp-skenan"]
+      - id: ei1-codeine
+        type: qrm
+        stem: "Dans quelles situations la codéine est-elle contre-indiquée ?"
+        options:
+          - { text: "Enfant de 9 ans, entorse douloureuse", correct: true }
+          - { text: "Adolescente de 15 ans, après l'ablation des amygdales", correct: true }
+          - { text: "Femme qui allaite", correct: true }
+          - { text: "Homme de 40 ans, métaboliseur lent connu du CYP2D6" }
+          - { text: "Homme de 40 ans, métaboliseur ultrarapide connu du CYP2D6", correct: true }
+        explanation: "Le CYP2D6, une enzyme du foie, change la codéine en morphine. Le métaboliseur lent en fabrique très peu : il n'est pas soulagé. L'ultrarapide fabrique trop de morphine, trop vite."
+        sources: ["opioides#rcp-codeine", "opioides#has-enfant-2016"]
+      - id: ei1-paracetamol
+        type: qrm
+        stem: "Homme de 30 ans. Pour une rage de dents, il a avalé 15 g de paracétamol d'un coup, il y a deux heures, en croyant bien faire. Il se sent bien. Que peut-on dire ?"
+        options:
+          - { text: "Il est adressé à l'hôpital tout de suite", correct: true, mark: indispensable }
+          - { text: "Le dosage sanguin fait maintenant n'est pas encore fiable", correct: true }
+          - { text: "L'absence de signe permet d'attendre à la maison", mark: inacceptable }
+          - { text: "La N-acétylcystéine est l'antidote", correct: true }
+          - { text: "Des transaminases normales ce soir écartent le danger", mark: inacceptable }
+        explanation: "Le foie s'altère entre 12 et 48 heures : le calme du début trompe. Le dosage se lit à partir de la 4e heure. L'antidote aide surtout s'il est donné tôt."
+        sources: ["paracetamol#rcp-doliprane", "paracetamol#rcp-paracetamol-iv"]
+      - id: ei1-adrenaline
+        type: qru
+        stem: "Femme de 35 ans, 70 kg. Dix minutes après une piqûre de guêpe : urticaire, tension à 75/40, malaise. Quel médicament en premier ?"
+        options:
+          - { text: "Méthylprednisolone 80 mg dans la veine" }
+          - { text: "Adrénaline 0,5 mg dans le muscle de la cuisse", correct: true }
+          - { text: "Dexchlorphéniramine 5 mg dans la veine" }
+          - { text: "Adrénaline 0,5 mg dans la veine, en une fois" }
+        explanation: "0,01 mg/kg dans le muscle, 0,5 mg au plus. Dans la veine, une équipe entraînée emploie des doses dix fois plus petites. Corticoïde et antihistaminique ne sont pas des traitements d'urgence."
+        sources: ["anaphylaxie#sfmu-anaphylaxie-2016"]
+      - id: ei1-asthme
+        type: qrm
+        stem: "Femme de 28 ans, asthme. Elle utilise un flacon de salbutamol par mois et a arrêté son corticoïde inhalé, « car il ne soulage pas ». Que peut-on dire ?"
+        options:
+          - { text: "Cette consommation de salbutamol est un facteur de risque de décès", correct: true }
+          - { text: "Le corticoïde inhalé est la base du traitement", correct: true }
+          - { text: "Le corticoïde inhalé agit en quelques minutes s'il est bien pris" }
+          - { text: "Elle repart avec un plan d'action écrit", correct: true }
+          - { text: "Le geste d'inhalation est à vérifier", correct: true }
+        explanation: "Le corticoïde inhalé agit en quelques jours à quelques semaines : il n'apporte pas de soulagement immédiat, et il faut le dire."
+        sources: ["asthme#asthme-splf-2021", "asthme#asthme-severe-splf-2026", "asthme#rcp-beclometasone"]
+      - id: ei1-grossesse
+        type: qru
+        stem: "Femme de 34 ans, hypertendue, sous ramipril. Son test de grossesse est positif. Quelle conduite pour son traitement ?"
+        options:
+          - { text: "Garder le ramipril jusqu'à la première échographie" }
+          - { text: "Remplacer le ramipril par le losartan" }
+          - { text: "Remplacer le ramipril par le labétalol", correct: true }
+          - { text: "Ajouter de la spironolactone au ramipril" }
+        explanation: "Ni IEC (inhibiteur de l'enzyme de conversion) ni sartan pendant la grossesse. Le labétalol fait partie des premiers choix, comme la nifédipine."
+        sources: ["hypertension#sfhta-grossesse-2015"]
+      - id: ei1-ordonnance
+        type: zone
+        stem: "Ordonnance d'une femme de 74 ans, hypertendue. Pointez les deux lignes qui ne doivent pas être associées entre elles."
+        options:
+          - { text: "Ramipril 5 mg : 1 comprimé le matin", correct: true }
+          - { text: "Losartan 50 mg : 1 comprimé le matin", correct: true }
+          - { text: "Amlodipine 5 mg : 1 comprimé le matin" }
+          - { text: "Atorvastatine 20 mg : 1 comprimé le soir" }
+          - { text: "Paracétamol 500 mg : 1 à 2 comprimés si douleur, 3 g par jour au plus" }
+        explanation: "Un IEC et un sartan bloquent deux fois le même système : on ne les associe pas. L'amlodipine appartient à une autre classe : elle s'ajoute sans problème à l'un ou à l'autre."
+        sources: ["hypertension#rcp-ramipril"]

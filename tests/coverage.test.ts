@@ -64,6 +64,13 @@ describe('trackCoverage', () => {
     expect(result.programme).toEqual({ covered: 2, total: 3 });
   });
 
+  it('lets a practice exam cover an entry without counting it as a lesson', () => {
+    const exam: LessonRef = { ...lesson('e', ['med-r2c:321'], ['medecine']), exam: true };
+    const withExam = trackCoverage(track, core, [...lessons, exam]);
+    expect(withExam.lessons.map((l) => l.slug)).toEqual(['a', 'b']);
+    expect(withExam.programme).toEqual({ covered: 3, total: 3 });
+  });
+
   it('counts nothing when no lesson is visible', () => {
     const none = trackCoverage(track, core, []);
     expect(none.programme).toEqual({ covered: 0, total: 3 });
@@ -85,9 +92,9 @@ describe('the real curriculum', () => {
 describe('wording', () => {
   it('gives a count and a sentence, singular and plural', () => {
     expect(tallyLabel({ covered: 5, total: 39 })).toBe('5 sur 39');
-    expect(tallySentence({ covered: 0, total: 6 })).toBe("Aucune des 6 entrées n'a encore de leçon.");
-    expect(tallySentence({ covered: 0, total: 1 })).toBe("L'entrée n'a pas encore de leçon.");
-    expect(tallySentence({ covered: 1, total: 6 })).toBe('1 entrée sur 6 a au moins une leçon.');
-    expect(tallySentence({ covered: 5, total: 39 })).toBe('5 entrées sur 39 ont au moins une leçon.');
+    expect(tallySentence({ covered: 0, total: 6 })).toBe("Aucune des 6 entrées n'a encore de leçon ni d'épreuve.");
+    expect(tallySentence({ covered: 0, total: 1 })).toBe("L'entrée n'a pas encore de leçon ni d'épreuve.");
+    expect(tallySentence({ covered: 1, total: 6 })).toBe('1 entrée sur 6 a au moins une leçon ou une épreuve.');
+    expect(tallySentence({ covered: 5, total: 39 })).toBe('5 entrées sur 39 ont au moins une leçon ou une épreuve.');
   });
 });

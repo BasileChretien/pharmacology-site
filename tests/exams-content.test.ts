@@ -1,0 +1,72 @@
+// Integrity of the exam simulators on disk: shape, curriculum, lessons, sources, ids.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { collectIds, loadCurriculum, unknownRefs } from '../src/lib/curriculum';
+import { FORMATS } from '../src/lib/exam-formats';
+import { examScore, type ExamItem } from '../src/lib/mock-exam';
+import { EXAM_FORMATS, examSchema } from '../src/lib/mock-exam-schema';
+import type { Response } from '../src/lib/quiz';
+
+const EXAMS_DIR = join(process.cwd(), 'content', 'exams');
+const LESSONS_DIR = join(process.cwd(), 'content', 'lessons');
+const curriculum = loadCurriculum();
+const ids = collectIds(curriculum);
+const tracks = new Set(curriculum.tracks.map((t) => t.id));
+
+function lessonSources(slug: string): Set<string> {
+  const file = join(LESSONS_DIR, slug, 'index.mdx');
+  if (!existsSync(file)) return new Set();
+  const data = parse(/^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(file, 'utf8'))![1]!) as {
+    sources: { id: string }[];
+  };
+  return new Set(data.sources.map((s) => s.id));
+}
+
+const files = readdirSync(EXAMS_DIR).filter((f) => f.endsWith('.yaml'));
+
+/** The answer the correction itself gives. */
+function bestAnswer(item: ExamItem): Response {
+  if (item.type === 'redaction') return { selected: item.criteria!.map((_, i) => i) };
+  if (item.options) return { selected: item.options.flatMap((o, i) => (o.correct ? [i] : [])) };
+  return { text: item.answer };
+}
+
+describe('exam files', () => {
+  it('has a label and rules for every format', () => {
+    for (const format of EXAM_FORMATS) expect(FORMATS[format].rules.length).toBeGreaterThan(0);
+  });
+
+  describe.each(files)('%s', (file) => {
+    const exam = examSchema.parse(parse(readFileSync(join(EXAMS_DIR, file), 'utf8')));
+    const items = exam.steps.flatMap((s) => s.items);
+
+    it('points to known tracks, programme entries and lessons', () => {
+      expect(exam.tracks.filter((t) => t !== 'all' && !tracks.has(t))).toEqual([]);
+      expect(unknownRefs(exam.curriculum, ids)).toEqual([]);
+      expect(exam.lessons.filter((slug) => !existsSync(join(LESSONS_DIR, slug)))).toEqual([]);
+    });
+
+    it('cites, for every question, a source of a lesson the reader is sent back to', () => {
+      for (const item of items) {
+        expect(item.sources.length, item.id).toBeGreaterThan(0);
+        for (const ref of item.sources) {
+          const [slug, id] = ref.split('#') as [string, string];
+          expect(lessonSources(slug).has(id), `${item.id} cites ${ref}`).toBe(true);
+          expect(exam.lessons, `${item.id} cites ${slug}`).toContain(slug);
+        }
+      }
+    });
+
+    it('has unique question ids and gives full marks to its own correction', () => {
+      expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
+      const responses = new Map(items.map((i) => [i.id, bestAnswer(i as ExamItem)]));
+      expect(examScore(items as ExamItem[], responses).outOf20).toBe(20);
+    });
+
+    it('holds no Markdown emphasis, which the page would show as signs', () => {
+      expect(JSON.stringify(exam)).not.toMatch(/\*\*|__|\]\(/);
+    });
+  });
+});

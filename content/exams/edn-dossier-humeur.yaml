@@ -1,0 +1,109 @@
+title: "EDN : dossier progressif, une tristesse qui dure"
+summary: "Une femme de 72 ans qui ne sort plus de chez elle. Huit questions sur un antidépresseur et ses pièges."
+format: dossier-progressif
+tracks: [medecine]
+curriculum: ["med-r2c:330", "med-r2c:74"]
+minutes: 15
+lessons: [antidepresseurs, opioides]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "Une femme fictive de 72 ans vit seule depuis un deuil. Depuis deux mois, elle est triste presque tous les jours, dort mal, maigrit et ne sort plus. Elle n'a pas d'idée suicidaire."
+  - "Elle prend de l'indapamide pour sa tension. Le bilan conclut à un épisode dépressif caractérisé d'intensité modérée à sévère."
+steps:
+  - items:
+      - id: eh-premier
+        type: qrp
+        stem: "Quels antidépresseurs peut-on choisir en première intention ?"
+        options:
+          - { text: "Agomélatine" }
+          - { text: "Mirtazapine", correct: true }
+          - { text: "Sertraline", correct: true }
+          - { text: "Tianeptine" }
+          - { text: "Venlafaxine", correct: true }
+        explanation: "La Haute Autorité de santé retient les ISRS (qui bloquent la recapture de la sérotonine), les IRSNA (sérotonine et noradrénaline) ou un « autre » comme la mirtazapine. L'agomélatine peut abîmer le foie, la tianeptine expose à une dépendance : pas en première intention. La venlafaxine fait monter la tension : chez cette patiente, elle demande de la surveiller."
+        sources: ["antidepresseurs#has-depression-2017"]
+  - text: "Vous choisissez la sertraline, avec une psychothérapie."
+    items:
+      - id: eh-delai
+        type: qru
+        stem: "Quand lui dites-vous que son humeur devrait commencer à s'améliorer ?"
+        options:
+          - { text: "Dans les premiers jours" }
+          - { text: "En général après 2 à 4 semaines", correct: true }
+          - { text: "En général après 3 mois" }
+          - { text: "Quand la dose maximale est atteinte" }
+        explanation: "Les effets gênants arrivent avant le bénéfice. Si on ne le dit pas, beaucoup de patients arrêtent trop tôt. À son âge, on attend 6 à 12 semaines avant de dire que le médicament ne marche pas."
+        sources: ["antidepresseurs#has-depression-2017", "antidepresseurs#rcp-escitalopram"]
+      - id: eh-surveillance
+        type: qrm
+        stem: "Que surveillez-vous dans l'humeur et le comportement, et que lui dites-vous, pour les deux premières semaines ?"
+        options:
+          - { text: "L'apparition d'idées suicidaires", correct: true, mark: indispensable }
+          - { text: "Une agitation inhabituelle", correct: true }
+          - { text: "Elle peut avoir des nausées et mal dormir au début, puis cela passe", correct: true }
+          - { text: "Elle évite les fromages fermentés, riches en tyramine" }
+          - { text: "Elle arrête d'elle-même si son humeur ne va pas mieux au 14e jour" }
+        explanation: "Poser la question du suicide n'augmente pas le risque. La tyramine concerne les IMAO irréversibles (inhibiteurs de la monoamine oxydase), une vieille classe. À deux semaines, il est trop tôt pour juger."
+        sources: ["antidepresseurs#has-depression-2017", "antidepresseurs#rcp-sertraline", "antidepresseurs#rcp-iproniazide"]
+  - text: "Au dixième jour, sa fille la trouve confuse. Elle est tombée la veille, sans choc à la tête."
+    items:
+      - id: eh-sodium
+        type: qroc
+        stem: "Quelle anomalie du bilan sanguin cherchez-vous en premier ? Un mot."
+        answer: "hyponatrémie"
+        accept: ["une hyponatrémie", "l'hyponatrémie", "natrémie basse", "sodium bas"]
+        partial: ["natrémie", "sodium", "la natrémie", "le sodium"]
+        explanation: "Un ISRS (inhibiteur sélectif de la recapture de la sérotonine) et un diurétique, à 72 ans : le sodium peut chuter. La confusion et la chute en sont des signes. C'est pourquoi on le mesure une semaine après le début : ici, le contrôle avait été oublié."
+        sources: ["antidepresseurs#has-depression-2017", "antidepresseurs#rcp-sertraline"]
+  - text: "Le sodium est corrigé. L'indapamide est remplacé par l'amlodipine. Après avis du psychiatre, elle garde la sertraline, avec un contrôle rapproché du sodium. Deux mois plus tard, son dos lui fait mal : un voisin lui donne du tramadol. Le lendemain, elle est agitée."
+    items:
+      - id: eh-serotonine
+        type: qrm
+        stem: "Quels signes, chez elle, feraient penser à un syndrome sérotoninergique ?"
+        options:
+          - { text: "Des secousses musculaires", correct: true }
+          - { text: "Des réflexes vifs", correct: true }
+          - { text: "De la fièvre et des sueurs", correct: true }
+          - { text: "Un pouls lent" }
+          - { text: "Un cœur rapide", correct: true }
+        explanation: "Trois groupes de signes : la tête (agitation, confusion), les muscles (secousses, réflexes vifs), le corps (fièvre, sueurs, cœur rapide, diarrhée). Le pouls s'accélère, il ne ralentit pas. Le tramadol pousse lui aussi la sérotonine."
+        sources: ["antidepresseurs#rcp-sertraline", "opioides#rcp-tramadol"]
+  - text: "Elle a de la fièvre, des secousses dans les jambes et le cœur rapide."
+    items:
+      - id: eh-conduite
+        type: qrm
+        stem: "Que faites-vous ?"
+        options:
+          - { text: "Appeler le 15", correct: true, mark: indispensable }
+          - { text: "Arrêter le tramadol", correct: true, mark: indispensable }
+          - { text: "Ne pas redonner de sertraline avant l'avis médical", correct: true }
+          - { text: "Remplacer le tramadol par un triptan" }
+          - { text: "La revoir au cabinet dans une semaine", mark: inacceptable }
+        explanation: "On arrête tout ce qui pousse la sérotonine et on appelle le 15 : ce syndrome peut tuer. Un triptan pousse lui aussi la sérotonine."
+        sources: ["antidepresseurs#rcp-sertraline"]
+  - text: "Après deux jours d'hôpital, elle va bien. Le psychiatre fait reprendre la sertraline, sans tramadol. Au quatrième mois, elle va bien : c'est la rémission. Elle demande à arrêter la sertraline."
+    items:
+      - id: eh-duree
+        type: qru
+        stem: "À 72 ans, combien de temps lui conseillez-vous de la poursuivre après la rémission ?"
+        options:
+          - { text: "Un mois" }
+          - { text: "Trois mois" }
+          - { text: "Au moins un an", correct: true }
+          - { text: "De 6 mois à 1 an, comme à 30 ans" }
+        explanation: "Chez l'adulte plus jeune, de 6 mois à 1 an après la rémission. Chez la personne âgée, au moins 1 an. Arrêter tôt expose à la rechute."
+        sources: ["antidepresseurs#has-depression-2017"]
+  - text: "Elle arrête quand même, d'un coup. Deux jours plus tard : vertiges et sensations de décharges électriques. Son humeur reste bonne."
+    items:
+      - id: eh-arret
+        type: qrm
+        stem: "Que pensez-vous et que faites-vous ?"
+        options:
+          - { text: "Ce sont des signes de sevrage", correct: true }
+          - { text: "C'est une rechute de la dépression" }
+          - { text: "On reprend la dose d'avant", correct: true }
+          - { text: "On la poursuit jusqu'au terme prévu, puis on descend lentement", correct: true }
+          - { text: "On passe tout de suite à un antidépresseur d'une autre classe" }
+        explanation: "Quelques jours après un arrêt brutal, avec des signes nouveaux et une humeur stable, on pense au sevrage. On rassure et on reprend la dose d'avant. L'arrêt se fera au terme prévu, au moins un an après la rémission, sur des semaines ou des mois. Changer de classe n'est pas utile : le médicament marchait."
+        sources: ["antidepresseurs#has-depression-2017", "antidepresseurs#rcp-sertraline"]

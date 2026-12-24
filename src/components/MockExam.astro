@@ -1,0 +1,203 @@
+---
+// One exam simulator: rules, then the paper with its clock, then the correction.
+// Nothing is saved. The answers stay hidden until the end, as in the exam.
+import { toInlineJson } from '../lib/deck-json';
+import { FORMATS, ITEM_HINTS } from '../lib/exam-formats';
+import { isChoice, tickLimit } from '../lib/mock-exam';
+import type { ExamBundle } from '../lib/mock-exams';
+
+interface Props {
+  bundle: ExamBundle;
+}
+
+const { exam, sources, lessons } = Astro.props.bundle;
+const format = FORMATS[exam.format];
+const items = exam.steps.flatMap((step) => step.items);
+const hint = (item: (typeof items)[number]): string => ITEM_HINTS[item.type](tickLimit(item) ?? 0);
+const points = (n: number): string => `${n} point${n > 1 ? 's' : ''}`;
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="examen" data-minutes={exam.minutes} data-progressive={format.progressive ? 'oui' : 'non'}>
+  <script type="application/json" class="examen-data" set:html={toInlineJson(items)} />
+
+  <div class="depart prose">
+    <h2>Avant de commencer</h2>
+    <ul>
+      <li>
+        <strong>{`${items.length} question${items.length > 1 ? 's' : ''}`}</strong>, <strong>{exam.minutes} minutes</strong>.
+      </li>
+      {format.rules.map((rule) => <li>{rule}</li>)}
+      <li>La correction s'affiche à la fin. Rien n'est enregistré.</li>
+    </ul>
+    <p>
+      <label class="sans-chrono"><input type="checkbox" class="libre" /> Sans chronomètre</label>
+    </p>
+    <button type="button" class="commencer btn primary">Commencer</button>
+    <noscript><p>L'épreuve a besoin de JavaScript.</p></noscript>
+  </div>
+
+  <div class="epreuve" hidden>
+    <p class="chrono" hidden>
+      <span class="sr-only">Temps restant : </span><span class="temps" role="timer"></span>
+    </p>
+    <p class="alerte" role="status"></p>
+
+    <div class="enonce prose" id="enonce" tabindex="-1">
+      <h2>{exam.format === 'station' ? 'La consigne' : "L'énoncé"}</h2>
+      {exam.intro.map((paragraph) => <p>{paragraph}</p>)}
+      {
+        exam.documents.map((doc) => (
+          <figure class="document">
+            <figcaption>{doc.title}</figcaption>
+            {doc.lines.map((line) => (
+              <p>{line}</p>
+            ))}
+          </figure>
+        ))
+      }
+      {
+        exam.role && (
+          <details class="role">
+            <summary>Fiche de la personne qui joue : {exam.role.who}</summary>
+            <p class="meta">
+              Ne la lisez pas si vous passez l'épreuve. Répondez seulement à ce qui est demandé.
+            </p>
+            <dl>
+              {exam.role.says.map((line) => (
+                <>
+                  <dt>{line.ask}</dt>
+                  <dd>{line.answer}</dd>
+                </>
+              ))}
+            </dl>
+          </details>
+        )
+      }
+    </div>
+
+    <ol class="questions">
+      {
+        exam.steps.flatMap((step) =>
+          step.items.map((item, position) => (
+            <li class="question" data-item={item.id} data-limit={tickLimit(item)}>
+              {position === 0 && step.text && <p class="suite" tabindex="-1">{step.text}</p>}
+              <form>
+                <fieldset>
+                  <legend>{item.stem}</legend>
+                  <p class="meta">
+                    {hint(item)} · {points(item.points)}
+                  </p>
+                  {isChoice(item.type) ? (
+                    <div class:list={['options', { zones: item.type === 'zone', longue: item.type === 'qrp-longue' }]}>
+                      {item.options!.map((option, i) => (
+                        <label>
+                          <input type={item.type === 'qru' ? 'radio' : 'checkbox'} name={`e-${item.id}`} value={i} />
+                          <span>{option.text}</span>
+                        </label>
+                      ))}
+                    </div>
+                  ) : item.type === 'redaction' ? (
+                    <label class="saisie redaction">
+                      <span>{exam.format === 'station' ? 'Vos notes' : 'Votre réponse'}</span>
+                      <textarea rows="7" name={`e-${item.id}`} />
+                    </label>
+                  ) : (
+                    <label class="saisie">
+                      <span>Votre réponse</span>
+                      <input
+                        type="text"
+                        name={`e-${item.id}`}
+                        inputmode={item.type === 'calcul' ? 'decimal' : 'text'}
+                        autocomplete="off"
+                      />
+                    </label>
+                  )}
+                </fieldset>
+                <p class="rappel meta" role="status" hidden />
+                {format.progressive && <button type="submit">Valider et continuer</button>}
+              </form>
+              <div class="feedback" hidden>
+                <p class="verdict" />
+                {isChoice(item.type) && (
+                  <ul class="attendu">
+                    {item.options!
+                      .filter((o) => o.correct || o.mark === 'inacceptable')
+                      .map((o) => (
+                        <li>
+                          {o.correct ? 'Attendu : ' : 'À ne surtout pas choisir : '}
+                          {o.text}
+                          {o.mark === 'indispensable' && ' (indispensable)'}
+                        </li>
+                      ))}
+                  </ul>
+                )}
+                {item.answer && <p>Réponse attendue : {item.answer}</p>}
+                {item.model && (
+                  <>
+                    <p class="meta">Une réponse complète</p>
+                    <p class="modele">{item.model}</p>
+                  </>
+                )}
+                {item.criteria && (
+                  <fieldset class="grille">
+                    <legend>Cochez ce que votre réponse contient</legend>
+                    {item.criteria.map((criterion, i) => (
+                      <label>
+                        <input type="checkbox" value={i} />
+                        <span>
+                          {criterion.text} ({points(criterion.points)})
+                        </span>
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
+                <p>{item.explanation}</p>
+                {item.sources.length > 0 && (
+                  <p class="meta">
+                    Sources :{' '}
+                    {item.sources
+                      .flatMap((ref) => sources.get(ref) ?? [])
+                      .map((s, i) => (
+                        <>
+                          {i > 0 && ' ; '}
+                          {s.url ? <a href={s.url}>{s.title}</a> : s.title}
+                        </>
+                      ))}
+                  </p>
+                )}
+              </div>
+            </li>
+          )),
+        )
+      }
+    </ol>
+    <button type="button" class="terminer btn primary">Terminer et corriger</button>
+  </div>
+
+  <div class="resultat prose" hidden tabindex="-1">
+    <h2>Le bilan</h2>
+    <p class="note" role="status"></p>
+    <p><a href="#enonce">Revoir les questions et leur correction</a></p>
+    <p class="a-corriger">
+      Certaines réponses sont à corriger par vous : cochez leur grille plus haut, la note suit.
+    </p>
+    <p>À relire :</p>
+    <ul>
+      {
+        lessons.map((lesson) => (
+          <li>
+            <a href={`${base}lecons/${lesson.slug}/`}>{lesson.title}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <button type="button" class="recommencer btn">Recommencer</button>
+  </div>
+</section>
+
+<script>
+  import { mountMockExam } from '../lib/mock-exam-dom';
+
+  for (const box of document.querySelectorAll<HTMLElement>('section.examen')) mountMockExam(box);
+</script>

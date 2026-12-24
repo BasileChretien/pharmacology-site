@@ -113,9 +113,13 @@ features:
     status: planned
 
   - id: exam-simulators
-    says: "Practice in each track's exam format: dose calculations, progressive cases, dispensing cases, timed stations."
+    says: "A student practises in the format of a real exam: endless dose calculations on fictitious prescriptions, isolated questions, and progressive cases that open step by step. The paper is timed, marked with the exam's own rules and corrected with its sources."
     stage: S'évaluer
-    status: planned
+    status: partial
+    routes: ["/examens/", "/examens/[slug]/", "/examens/calculs-de-doses/"]
+    files: [src/lib/mock-exam.ts, src/lib/mock-exam-schema.ts, src/lib/mock-exams.ts, src/lib/exam-formats.ts, src/lib/mock-exam-dom.ts, src/lib/dose-drill.ts, src/lib/dose-drill-dom.ts, src/components/MockExam.astro, src/components/DoseDrill.astro, src/styles/exams.css]
+    tests: [tests/mock-exam.test.ts, tests/mock-exam-dom.test.ts, tests/exams-content.test.ts, tests/dose-drill.test.ts, tests/dose-drill-dom.test.ts]
+    limits: "Medicine and nursing only so far. Nothing is saved: leaving the page loses the answers. Script concordance questions are left out, since their marking needs a real panel of experts. Written answers are marked by the student against a list of criteria. The papers are drafts until the author has checked them."
 
   - id: moodle-question-bank
     says: "A teacher downloads a lesson's practice questions as a Moodle XML question bank."

@@ -1,0 +1,108 @@
+title: "EDN : dossier progressif, un cœur qui s'essouffle"
+summary: "Un homme de 76 ans essoufflé depuis quelques jours. Huit questions, de l'erreur de départ au suivi."
+format: dossier-progressif
+tracks: [medecine]
+curriculum: ["med-r2c:330", "med-r2c:sdd-253", "med-r2c:sdd-264"]
+minutes: 15
+lessons: [insuffisance-cardiaque, troubles-du-rythme, anticoagulants-oraux-directs, antiagregants]
+review: { status: drafted }
+updated: 2026-12-24
+intro:
+  - "Un homme fictif de 76 ans consulte pour un essoufflement apparu il y a quatre jours. Il a pris 3 kg en trois jours et ses chevilles sont gonflées. Il est hypertendu et a fait un infarctus il y a cinq ans."
+  - "Il pèse d'habitude 58 kg. Il prend du ramipril, de l'atorvastatine et de l'aspirine 75 mg. Depuis dix jours, il prend aussi du naproxène, pour un genou douloureux, et du paracétamol."
+steps:
+  - items:
+      - id: ec-cause
+        type: qru
+        stem: "Quel médicament a le plus probablement déclenché cet épisode ?"
+        options:
+          - { text: "L'aspirine à 75 mg" }
+          - { text: "Le naproxène", correct: true }
+          - { text: "L'atorvastatine" }
+          - { text: "Le paracétamol" }
+        explanation: "Les AINS (anti-inflammatoires non stéroïdiens) retiennent l'eau et le sel, font monter la tension et gênent le rein. L'aspirine à petite dose protège ses artères : on la garde pour l'instant. L'atorvastatine et le paracétamol ne sont pas en cause."
+        sources: ["insuffisance-cardiaque#ic-medicaments-2025"]
+  - text: "Le naproxène est arrêté. L'échographie montre une fraction d'éjection du ventricule gauche à 30 %. Sous furosémide, il respire mieux et retrouve son poids."
+    items:
+      - id: ec-piliers
+        type: qrp-longue
+        stem: "Quelles classes forment les quatre piliers de son traitement de fond ?"
+        points: 2
+        options:
+          - { text: "Antagoniste de l'aldostérone", correct: true }
+          - { text: "Bêtabloquant", correct: true }
+          - { text: "Bloqueur du système rénine-angiotensine", correct: true }
+          - { text: "Digitalique" }
+          - { text: "Diurétique de l'anse" }
+          - { text: "Diurétique thiazidique" }
+          - { text: "Gliflozine", correct: true }
+          - { text: "Inhibiteur calcique qui ralentit le cœur" }
+          - { text: "Ivabradine" }
+          - { text: "Statine" }
+        explanation: "Statine et thiazidique ont d'autres rôles ; digitalique et ivabradine sont des ajouts, plus tard, chez certains patients. Le furosémide, diurétique de l'anse, soulage mais n'a pas montré qu'il allongeait la vie. Vérapamil et diltiazem affaiblissent la contraction : on les évite."
+        sources: ["insuffisance-cardiaque#ic-revue-2026", "insuffisance-cardiaque#ic-medicaments-2025"]
+  - text: "Le cardiologue remplace le ramipril par le sacubitril-valsartan. La dernière prise de ramipril a eu lieu le mercredi à 8 heures."
+    items:
+      - id: ec-delai
+        type: calcul
+        stem: "À quelle heure, le jeudi, peut-il prendre au plus tôt le premier comprimé ? Donnez l'heure, sur 24 heures."
+        answer: "20"
+        explanation: "Il faut 36 heures. Du mercredi 8 heures au jeudi 8 heures : 24 heures ; 12 de plus mènent au jeudi 20 heures. Plus tôt, le risque est un angiœdème, car les deux médicaments font monter la bradykinine."
+        sources: ["insuffisance-cardiaque#ema-entresto"]
+  - text: "Trois mois plus tard, ses chevilles ne gonflent plus et le furosémide a été arrêté. Il va bien sous sacubitril-valsartan, bisoprolol, spironolactone et dapagliflozine. Son pouls est irrégulier : l'électrocardiogramme montre une fibrillation auriculaire, sans maladie des valves."
+    items:
+      - id: ec-score
+        type: calcul
+        stem: "Quel est son score CHA₂DS₂-VA, qui mesure le risque d'accident vasculaire cérébral ?"
+        answer: "5"
+        explanation: "75 ans ou plus : 2. Insuffisance cardiaque : 1. Hypertension : 1. Maladie des artères (infarctus) : 1. Total : 5. À partir de 2, on donne un anticoagulant."
+        sources: ["troubles-du-rythme#esc-fa-2024"]
+  - text: "Un traitement par apixaban est décidé. Il pèse 58 kg, sa créatinine est à 138 µmol/L et sa clairance à 33 mL/min."
+    items:
+      - id: ec-apixaban
+        type: qru
+        stem: "Quelle dose prévoit le résumé des caractéristiques du produit ?"
+        options:
+          - { text: "2,5 mg deux fois par jour", correct: true }
+          - { text: "5 mg deux fois par jour" }
+          - { text: "10 mg deux fois par jour pendant 7 jours, puis 5 mg deux fois par jour" }
+          - { text: "Aucune : l'apixaban est contre-indiqué à cette clairance" }
+        explanation: "Il a deux critères sur trois : 60 kg ou moins, et créatinine de 133 µmol/L ou plus. Il n'a pas le troisième, 80 ans. Une clairance de 15 à 29 mL/min suffirait aussi, à elle seule. La dose double de départ concerne la phlébite et l'embolie pulmonaire."
+        sources: ["anticoagulants-oraux-directs#ema-eliquis"]
+  - text: "L'apixaban est commencé. Il prend toujours son aspirine à 75 mg. Il n'a pas de stent, et son infarctus date de cinq ans."
+    items:
+      - id: ec-aspirine
+        type: qru
+        stem: "Que propose-t-on le plus souvent pour l'aspirine ?"
+        options:
+          - { text: "La garder à vie avec l'apixaban" }
+          - { text: "L'arrêter : l'apixaban seul suffit", correct: true }
+          - { text: "La remplacer par le clopidogrel" }
+          - { text: "La garder et arrêter l'apixaban" }
+        explanation: "Plus d'un an après l'infarctus, l'anticoagulant seul suffit le plus souvent. Les deux ensemble font surtout saigner. Le cardiologue décide. L'aspirine seule protège mal de l'accident vasculaire cérébral dans la fibrillation."
+        sources: ["antiagregants#has-scc-2021", "antiagregants#esc-sca-2024", "troubles-du-rythme#esc-fa-2024"]
+  - text: "Le cardiologue discute la suite pour son rythme."
+    items:
+      - id: ec-rythme
+        type: qru
+        stem: "Quel médicament est contre-indiqué chez lui ?"
+        options:
+          - { text: "Le bisoprolol" }
+          - { text: "Le flécaïnide", correct: true }
+          - { text: "L'amiodarone" }
+          - { text: "La digoxine" }
+        explanation: "L'infarctus et l'insuffisance cardiaque interdisent le flécaïnide : il peut provoquer des troubles du rythme mortels sur un cœur abîmé. Quel que soit le choix, on ne rétablit pas le rythme sans au moins trois semaines d'anticoagulant efficace, ou une échographie par l'œsophage sans caillot."
+        sources: ["troubles-du-rythme#rcp-flecainide", "troubles-du-rythme#esc-fa-2024"]
+  - text: "Un mois plus tard, le potassium est à 5,7 mmol/L. Il se sent bien."
+    items:
+      - id: ec-potassium
+        type: qrm
+        stem: "Que fait-on ?"
+        options:
+          - { text: "Contrôler le potassium et la créatinine", correct: true, mark: indispensable }
+          - { text: "Faire un électrocardiogramme", correct: true }
+          - { text: "Baisser la dose de spironolactone", correct: true }
+          - { text: "Chercher une cause", correct: true }
+          - { text: "Arrêter d'un coup tous les traitements du cœur", mark: inacceptable }
+        explanation: "Au-dessus de 5,5 mmol/L, on baisse la spironolactone. À 6 ou plus, on l'arrête. L'électrocardiogramme cherche un effet sur le cœur ; il est urgent si le potassium est très haut, ou en cas de faiblesse ou de palpitations. Tout arrêter d'un coup augmente le risque pour le cœur."
+        sources: ["insuffisance-cardiaque#rcp-spironolactone", "insuffisance-cardiaque#ic-revue-2026"]

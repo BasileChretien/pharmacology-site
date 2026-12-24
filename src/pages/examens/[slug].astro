@@ -1,0 +1,44 @@
+---
+import MockExam from '../../components/MockExam.astro';
+import { REVIEW_LABELS } from '../../config';
+import Base from '../../layouts/Base.astro';
+import { FORMATS } from '../../lib/exam-formats';
+import { visibleExams, type ExamBundle } from '../../lib/mock-exams';
+
+export async function getStaticPaths() {
+  return (await visibleExams()).map((bundle) => ({ params: { slug: bundle.slug }, props: { bundle } }));
+}
+
+interface Props {
+  bundle: ExamBundle;
+}
+
+const { bundle } = Astro.props;
+const { exam, problems } = bundle;
+const day = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
+---
+
+<Base title={exam.title} description={exam.summary}>
+  <article>
+    <header class="lecon-tete">
+      <p class="eyebrow">{FORMATS[exam.format].label}</p>
+      <h1>{exam.title}</h1>
+      <p class="lede">{exam.summary}</p>
+      <p class="meta etat">
+        <span class={`badge ${exam.review.status === 'drafted' ? 'warn' : ''}`}>
+          {REVIEW_LABELS[exam.review.status]}
+        </span>
+        <span>Mise à jour le {day.format(exam.updated)}</span>
+      </p>
+      {
+        problems.length > 0 && (
+          <div class="notice" role="note">
+            <strong>Brouillon :</strong> cette épreuve n'est pas publiée et ne doit pas servir à
+            réviser. Elle attend la relecture de l'auteur.
+          </div>
+        )
+      }
+    </header>
+    <MockExam bundle={bundle} />
+  </article>
+</Base>
