@@ -1,7 +1,7 @@
 // Runs the revision page in the browser: shows one card at a time, records the
 // answer, saves progress on the device.
 import { forgetLastAccount, LINKED_KEY, type Account } from './account-dom';
-import { linkReturn } from './social';
+import { linkProblem, linkReturn } from './social';
 import { PROGRESS_EVENT } from './due-notice-dom';
 import { buildExamQueue, daysUntil, planLabel, type ExamQueue } from './exam';
 import { mountExamPanel } from './exam-dom';
@@ -272,6 +272,7 @@ export function mountRevision(root: HTMLElement): void {
    */
   let loading: Promise<void> | null = null;
   const back = linkReturn(window.location.hash);
+  const problem = linkProblem(window.location.hash);
   function loadAccount(box: HTMLElement): Promise<void> {
     // One load, however many things ask for it: a second would wire every button twice.
     loading ??= mountAccountIn(box);
@@ -289,7 +290,7 @@ export function mountRevision(root: HTMLElement): void {
       read: () => progress,
       ask: (question) => window.confirm(question),
       store: localStorage,
-      linkRefused: back === 'refused',
+      linkProblem: problem,
       write: (merged) => {
         progress = merged;
         if (!saveProgress(localStorage, progress)) {

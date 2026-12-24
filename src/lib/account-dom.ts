@@ -1,7 +1,7 @@
 // The optional account on the review page: sign in by e-mail, keep the progress of this
 // device and of the server in step, stop, sign out, delete the account.
 import type { KeyValueStore } from './progress-store';
-import { isEmail, LINK_REFUSED, loginMessageSent, SocialError, type SocialErrorKind } from './social';
+import { isEmail, loginMessageSent, SocialError, type SocialErrorKind } from './social';
 import type { Progress } from './srs';
 import { mergeProgress, sameProgress, synchronize, type SyncApi } from './sync';
 
@@ -13,12 +13,12 @@ export interface AccountHooks {
   ask: (question: string) => boolean;
   /** Where the id of the account this device syncs with is kept. */
   store: KeyValueStore;
-  /** True when the page was opened by a sign-in link that the server refused. */
-  linkRefused?: boolean;
+  /** What to say when the page was opened by a sign-in link that did not work. */
+  linkProblem?: string;
 }
 
 export interface Account {
-  /** Resolves once the page knows, or failed to learn, who is signed in. */
+  /** Resolves once the page knows, or failed to learn, who is signed in; the first sync may still run. */
   ready: Promise<void>;
   /** The progress changed on this device: it is sent a little later. */
   changed: () => void;
@@ -89,6 +89,10 @@ export function mountAccount(
   /** True between a sign-in typed on this page and the view that follows it. */
   let signedInHere = false;
   let queue: Promise<void> = Promise.resolve();
+  let markReady = (): void => {};
+  const ready = new Promise<void>((resolve) => {
+    markReady = resolve;
+  });
 
   const say = (text: string): void => {
     if (status) status.textContent = text;
@@ -202,6 +206,7 @@ export function mountAccount(
     if (address) address.textContent = user.email;
     const wasActive = before === me && !typedHere;
     show('connecte');
+    markReady();
     if (active() && !wasActive) await syncNow();
   }
 
@@ -317,10 +322,10 @@ export function mountAccount(
 
   // A device tied before the mark existed gets it.
   if (linked() !== null) setLinked(linked());
-  const ready = attempt(async () => {
+  void attempt(async () => {
     await refresh();
-    if (hooks.linkRefused && me === null) say(LINK_REFUSED);
-  });
+    if (hooks.linkProblem && me === null) say(hooks.linkProblem);
+  }).then(markReady);
 
   return {
     ready,
