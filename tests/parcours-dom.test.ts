@@ -35,11 +35,13 @@ function mount({
   hash = '',
   agree = true,
   copies = true,
+  typed = '',
   store = localStorage as Storage | Record<string, never>,
 } = {}) {
   window.location.hash = hash;
   document.body.innerHTML = MARKUP;
   const root = document.querySelector<HTMLElement>('#parcours')!;
+  root.querySelector<HTMLInputElement>('#date-parcours')!.value = typed;
   const go = vi.fn();
   const ask = vi.fn(() => agree);
   const copy = vi.fn(() => (copies ? Promise.resolve() : Promise.reject(new Error('blocked'))));
@@ -150,6 +152,38 @@ describe('composing a parcours', () => {
     expect(chosen()).toEqual(['Clairance', 'Les héparines']);
   });
 
+  it('gives a changed copy back when the reader returns from its preview', () => {
+    const hash = '#n=1&t=9&lecons=clairance';
+    const { find, tick, link, chosen } = mount({ hash });
+    find('.modifier').click();
+    tick('heparines');
+    visit(new URL(link()).hash);
+    expect(find('[data-vue="lire"]').hidden).toBe(false);
+    visit(hash);
+    expect(find('[data-vue="composer"]').hidden).toBe(false);
+    expect(chosen()).toEqual(['Clairance', 'Les héparines']);
+  });
+
+  it('gives the composition back when it was left after "Aller au contenu"', () => {
+    const { find, tick, link, chosen } = mount();
+    visit('#contenu');
+    tick('clairance');
+    const preview = new URL(link()).hash;
+    visit(preview);
+    visit('#contenu');
+    expect(find('[data-vue="composer"]').hidden).toBe(false);
+    expect(chosen()).toEqual(['Clairance']);
+    visit(preview);
+    expect(find('[data-vue="lire"]').hidden).toBe(false);
+  });
+
+  it('starts empty where the browser puts back what was typed before a reload', () => {
+    const { find, tick, link } = mount({ typed: '2027-01-15' });
+    expect(find<HTMLInputElement>('#date-parcours').value).toBe('');
+    tick('clairance');
+    expect(link()).not.toContain('date=');
+  });
+
   it('opens the preview of a copy left unchanged', () => {
     const { find } = mount({ hash: '#n=1&t=9&lecons=clairance' });
     find('.modifier').click();
@@ -206,6 +240,14 @@ describe('opening a parcours', () => {
     expect(find('.lien-perdu').hidden).toBe(false);
     expect(text('.lien-perdu')).toMatch(/aucune leçon connue/);
     expect(mount().find('.lien-perdu').hidden).toBe(true);
+  });
+
+  it('drops the message about a bad link once a good one is opened', () => {
+    const { find } = mount({ hash: '#n=12' });
+    expect(find('.lien-perdu').hidden).toBe(false);
+    visit('#n=1&t=9&lecons=clairance');
+    find('.modifier').click();
+    expect(find('.lien-perdu').hidden).toBe(true);
   });
 
   it('says so when the link was cut before its lessons', () => {

@@ -43,6 +43,10 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   let read: ReadParcours | null = null;
   /** The part after the # that the page now shows, as received or as a copy being changed. */
   let shown: string | null = null;
+  /** The part after the # before the last change of address. */
+  let last = window.location.hash;
+  /** The address the composition was left at, for the preview: going Back there gives it back. */
+  let leftAt: string | null = null;
   /** The order of the lessons being chosen; the boxes only say which. */
   let chosen: string[] = [];
 
@@ -208,12 +212,12 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   /** Shows what the address asks for. */
   function start(): void {
     say('');
+    find('.lien-perdu').hidden = true;
     shown = window.location.hash;
     read = readParcours(window.location.hash, known);
     if (read !== null && read.lessons.length > 0) return showParcours(read);
     const lost = read !== null;
     read = null;
-    // Back from the preview, the composition is still there; on a first visit it is empty.
     showBuilder(draft());
     find('.lien-perdu').hidden = !lost;
   }
@@ -254,9 +258,19 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   }
   window.addEventListener('hashchange', () => {
     const { hash } = window.location;
+    const from = last;
+    last = hash;
+    if (builder.hidden && hash === leftAt) {
+      say('');
+      shown = hash;
+      showBuilder(draft());
+      find('.titre-composer').focus();
+      return;
+    }
     // "Aller au contenu" changes the address too, and Back returns from it: the page then stays as it
     // is, with the changes made to a copy.
     if (hash === shown || (hash !== '' && readParcours(hash, known) === null)) return;
+    if (!builder.hidden) leftAt = from;
     open();
   });
   find<HTMLAnchorElement>('.apercu-lien').addEventListener('click', (event) => {
@@ -267,5 +281,7 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
     event.preventDefault();
     open();
   });
+  // The composition starts empty, even where the browser puts back what was typed before a reload.
+  for (const input of [nameInput, dateInput, find<HTMLInputElement>('input[name="filtre"]')]) input.value = '';
   start();
 }

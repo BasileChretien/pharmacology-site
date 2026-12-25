@@ -87,8 +87,8 @@ features:
     status: works
     routes: ["/revision/", "/lecons/[slug]/"]
     files: [src/lib/srs.ts, src/lib/card-state.ts, src/lib/queue.ts, src/lib/deck.ts, src/lib/progress-summary.ts, src/lib/revision-dom.ts, src/lib/lesson-revision-dom.ts, src/lib/due-notice-dom.ts]
-    tests: [tests/srs.test.ts, tests/queue.test.ts, tests/progress-summary.test.ts, tests/revision-links-dom.test.ts, tests/revision-mode.test.ts]
-    limits: "Uses the FSRS-7 default settings. Card text is plain (no formulas). Of the wiring of the review page itself, only the mode and lesson it opens on, and what a sync does to the reader's place, are tested, on a reduced page. The menu's count reads the saved progress alone: it ignores the chosen track and still counts a card since removed from the site."
+    tests: [tests/srs.test.ts, tests/queue.test.ts, tests/progress-summary.test.ts, tests/revision-links-dom.test.ts, tests/revision-mode.test.ts, tests/revision-dom.test.ts]
+    limits: "Uses the FSRS-7 default settings. Card text is plain (no formulas). Of the wiring of the review page itself, only the mode and lesson it opens on, what a sync does to the reader's place, and erasing the progress are tested, on a reduced page. The menu's count reads the saved progress alone: it ignores the chosen track and still counts a card since removed from the site."
 
   - id: local-progress
     says: "Progress is kept in the reader's browser, and can be exported to a file, imported back or erased."
