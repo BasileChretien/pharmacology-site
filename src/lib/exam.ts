@@ -24,6 +24,8 @@ export interface ExamQueue extends Queue {
 /** The last days before the exam: no new card is planned there, every card comes back once. */
 export const FINAL_DAYS = 3;
 export const EXAM_KEY = 'partiel-v1';
+/** The mode menu of the review page; 'exam' opens it on the plan. */
+export const MODE_KEY = 'mode-revision';
 
 const DAY = 86_400_000;
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;

@@ -171,6 +171,10 @@ seen are spread over the days that remain except the last three, fundamentals fi
 the last three days every started card comes back once. These rules are in
 `src/lib/exam.ts`, to be tuned with real students.
 
+As built (item 3): the page `/parcours/`. The selection, its name and an optional exam date are
+held in the link itself, after the `#`, so the server keeps and receives nothing. A reader turns
+the parcours into their own exam plan in one click.
+
 Questions are tagged by topic, difficulty and format, not by university. Past
 exam papers are not hosted: they belong to the faculties.
 

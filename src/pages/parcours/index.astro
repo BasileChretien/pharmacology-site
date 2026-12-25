@@ -1,0 +1,179 @@
+---
+import Base from '../../layouts/Base.astro';
+import { visibleLessons } from '../../lib/lessons';
+import { NAME_MAX } from '../../lib/parcours';
+
+const lessons = (await visibleLessons())
+  .map(({ slug, entry }) => ({ slug, title: entry.data.title }))
+  .sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+const base = import.meta.env.BASE_URL;
+---
+
+<Base
+  title="Parcours partagé"
+  description="Choisir des leçons et les partager avec une promotion par un simple lien."
+>
+  <div id="parcours" data-base={base}>
+    <noscript><p>Cette page a besoin de JavaScript pour lire ou composer un parcours.</p></noscript>
+
+    <section data-vue="lire" hidden>
+      <p class="bloc-label">Parcours partagé</p>
+      <h1 class="nom" tabindex="-1"></h1>
+      <p class="lede contenu"></p>
+      <p class="manquantes" role="note" hidden></p>
+      <ol class="lecons-parcours"></ol>
+      <p class="meta">
+        Le nom, le choix et l'ordre des leçons viennent de la personne qui a créé ce lien. Le site ne
+        les a pas vérifiés : comparez-les au programme donné par vos enseignants.
+      </p>
+
+      <h2>Réviser ce parcours pour un partiel</h2>
+      <p>
+        La page Révision répartit les cartes de ces leçons jusqu'à la date du partiel. Le partiel est
+        enregistré sur cet appareil.
+      </p>
+      <form class="preparer" novalidate>
+        <div class="picker">
+          <label for="date-partiel">Date du partiel</label>
+          <input type="date" id="date-partiel" name="date-partiel" />
+        </div>
+        <button type="submit">Préparer ce partiel</button>
+        <p class="message-partiel meta" role="status"></p>
+      </form>
+
+      <h2>Adapter ce parcours</h2>
+      <p>Vous pouvez en faire un autre à partir de celui-ci. Le lien reçu ne change pas.</p>
+      <button type="button" class="modifier">Modifier une copie</button>
+    </section>
+
+    <section data-vue="composer" hidden>
+      <h1 class="titre-composer" tabindex="-1">Partager un parcours</h1>
+      <p class="lede">
+        Choisissez les leçons d'un cours ou d'un partiel, puis envoyez le lien à votre promotion.
+        Aucun compte n'est nécessaire.
+      </p>
+      <form class="composer-formulaire" novalidate>
+        <div class="picker">
+          <label for="nom-parcours">Nom du parcours</label>
+          <input
+            type="text"
+            id="nom-parcours"
+            name="nom"
+            maxlength={NAME_MAX}
+            autocomplete="off"
+            aria-describedby="aide-nom"
+          />
+          <p class="meta" id="aide-nom">
+            Par exemple « Pharmacologie, 2e année, semestre 1 ». Toute personne qui a le lien voit ce
+            nom : n'y mettez pas d'information personnelle.
+          </p>
+        </div>
+        <div class="picker">
+          <label for="date-parcours">Date du partiel (facultatif)</label>
+          <input type="date" id="date-parcours" name="date" />
+        </div>
+
+        <fieldset>
+          <legend>Leçons</legend>
+          <div class="picker">
+            <label for="filtre-lecons">Filtrer par titre</label>
+            <input type="text" id="filtre-lecons" name="filtre" autocomplete="off" />
+            <span class="nombre-filtre meta" role="status"></span>
+          </div>
+          <ul class="cases cases-parcours">
+            {
+              lessons.map(({ slug, title }) => (
+                <li>
+                  <label>
+                    <input type="checkbox" name="lecons" value={slug} data-title={title} /> {title}
+                  </label>
+                </li>
+              ))
+            }
+          </ul>
+        </fieldset>
+      </form>
+
+      <h2 class="titre-choisies" tabindex="-1">Votre parcours</h2>
+      <p class="nombre-choisi"></p>
+      <ol class="choisies"></ol>
+
+      <div class="lien" hidden>
+        <h2>Le lien à partager</h2>
+        <div class="picker">
+          <label for="lien-parcours">Lien</label>
+          <input type="text" id="lien-parcours" name="lien" readonly />
+          <button type="button" class="voir copier">Copier le lien</button>
+        </div>
+        <p><a class="apercu-lien" href={`${base}parcours/`}>Voir la page que le lien ouvre</a></p>
+        <p class="lien-long" role="note" hidden>
+          Ce lien est long : certaines messageries le coupent. Essayez-le après l'envoi, ou faites
+          plusieurs parcours.
+        </p>
+        <p class="meta">
+          Le parcours est contenu dans le lien : le site n'en garde pas de copie. Gardez le lien pour
+          le modifier plus tard, puis envoyez le nouveau : l'ancien ne change pas.
+        </p>
+      </div>
+      <p class="etat-parcours" role="status"></p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  /* The site's lists of a choice are long: this one scrolls in its own box. */
+  .cases-parcours {
+    max-height: 24rem;
+    padding: 0.5rem 0.75rem;
+    overflow-y: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+  }
+
+  .cases-parcours li[hidden] {
+    display: none;
+  }
+
+  [data-vue] {
+    max-width: var(--measure);
+  }
+
+  legend {
+    font-weight: 600;
+  }
+
+  #nom-parcours,
+  #lien-parcours {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+
+  .choisies :global(li) {
+    padding: 0.4rem 0;
+  }
+
+  .choisies :global(li > span:first-child) {
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+</style>
+
+<script>
+  import { mountParcours } from '../../lib/parcours-dom';
+
+  const root = document.querySelector<HTMLElement>('#parcours');
+  if (root) {
+    mountParcours(root, {
+      // Read when needed: where storage is blocked, naming it is an error, and the parcours must still show.
+      store: {
+        getItem: (key) => localStorage.getItem(key),
+        setItem: (key, value) => localStorage.setItem(key, value),
+        removeItem: (key) => localStorage.removeItem(key),
+      },
+      ask: (question) => window.confirm(question),
+      go: (address) => window.location.assign(address),
+      // Outside a secure address the clipboard does not exist: the page then selects the link.
+      copy: async (text) => navigator.clipboard.writeText(text),
+    });
+  }
+</script>

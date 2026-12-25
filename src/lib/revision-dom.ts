@@ -3,7 +3,7 @@
 import { forgetLastAccount, LINKED_KEY, type Account } from './account-dom';
 import { linkProblem, linkReturn } from './social';
 import { PROGRESS_EVENT } from './due-notice-dom';
-import { buildExamQueue, daysUntil, planLabel, type ExamQueue } from './exam';
+import { buildExamQueue, daysUntil, MODE_KEY, planLabel, type ExamQueue } from './exam';
 import { mountExamPanel } from './exam-dom';
 import { cardCountLabel, formatDelay } from './format';
 import {
@@ -17,7 +17,6 @@ import { summarize, summarizeByLesson, summaryLabel, visibleTo } from './progres
 import { buildQueue, type DeckCard, type Mode, type Queue } from './queue';
 import { newProgress, previewDueDates, RATINGS, review, type Progress, type Rating } from './srs';
 
-const MODE_KEY = 'mode-revision';
 const TRACK_KEY = 'filiere';
 const TIER_LABELS: Record<number, string> = {
   1: 'Fondamentaux',
