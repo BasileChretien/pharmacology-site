@@ -6,7 +6,7 @@ import { parse } from 'yaml';
 import { collectIds, loadCurriculum, unknownRefs } from '../src/lib/curriculum';
 import { FORMATS, paperRules } from '../src/lib/exam-formats';
 import { examScore, type ExamItem } from '../src/lib/mock-exam';
-import { EXAM_FORMATS, examSchema } from '../src/lib/mock-exam-schema';
+import { EXAM_FORMATS, examItemSchema, examSchema } from '../src/lib/mock-exam-schema';
 import type { Response } from '../src/lib/quiz';
 
 const EXAMS_DIR = join(process.cwd(), 'content', 'exams');
@@ -45,6 +45,20 @@ describe('exam files', () => {
     }
   });
 
+  it('counts incomplete answers for short answers only', () => {
+    const calcul = { type: 'calcul' as const, partial: ['14'] };
+    const rules = paperRules('lecture-critique', [{ type: 'qroc' }, calcul]).join(' ');
+    expect(rules).toMatch(/Réponse courte : tout ou rien/);
+    expect(rules).not.toMatch(/peut valoir la moitié/);
+
+    const written = { id: 'q', stem: 'Question ?', explanation: 'Parce que.', answer: '15' };
+    expect(examItemSchema.safeParse({ ...written, ...calcul }).error?.message).toMatch(/only a short answer/);
+    expect(examItemSchema.safeParse({ ...written, type: 'calcul' }).success).toBe(true);
+    expect(examItemSchema.safeParse({ ...written, type: 'qroc', answer: 'placebo', partial: ['leurre'] }).success).toBe(
+      true,
+    );
+  });
+
   it('keeps what only the player knows out of the closed role sheet', () => {
     const source = readFileSync(join(process.cwd(), 'src', 'components', 'MockExam.astro'), 'utf8');
     const [, opening, summary, body] =
@@ -57,7 +71,8 @@ describe('exam files', () => {
     for (const text of [source.replace(/<details class="role"[\s\S]*?<\/details>/, ''), page]) {
       const rest = text
         .replace(/^\s*\/\/.*$/gm, '')
-        .replace(/const \{ exam, [^}]*\} = (Astro\.props\.)?bundle;/, '')
+        .replace('const { exam, sources, lessons } = Astro.props.bundle;', '')
+        .replace('const { exam, problems } = bundle;', '')
         .replace('exam.role && (', '')
         .replace('<MockExam bundle={bundle} />', '')
         .replace('const { bundle } = Astro.props;', '')
