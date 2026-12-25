@@ -22,14 +22,20 @@ const MARKING: readonly { applies: (item: MarkedItem) => boolean; text: string }
     applies: (item) => ['qrp', 'qrp-longue', 'zone'].includes(item.type),
     text: 'Nombre de réponses annoncé : chaque bonne réponse compte à parts égales.',
   },
+  { applies: hasPartial, text: 'Réponse courte : une réponse incomplète peut valoir la moitié.' },
   {
     applies: (item) => (item.options ?? []).some((option) => option.mark !== undefined),
     text: 'Certaines propositions sont indispensables ou inacceptables : une seule faute sur elles met la question à zéro.',
   },
 ];
-/** The site's own rule, so it stays apart from the EDN marking. */
+/** Rules of the site or of one paper: they stay apart from the paragraph that quotes the EDN. */
 const NUMERIC_MARKING = 'Réponse numérique : tout ou rien. Cette règle est celle du site.';
+const EXACT_SHORT_ANSWER = "Réponse courte : tout ou rien dans cette épreuve, qui n'accepte pas de réponse incomplète.";
 type MarkedItem = Pick<ExamItem, 'type' | 'options' | 'partial'>;
+
+function hasPartial(item: MarkedItem): boolean {
+  return (item.partial ?? []).length > 0;
+}
 
 const EDN_MARKING = 'Cotation des EDN.';
 const SITE_MARKING = "Ici, même cotation qu'aux EDN.";
@@ -116,23 +122,16 @@ export const FORMATS: Record<ExamFormat, FormatInfo> = {
   },
 };
 
-/** Half the points exist only where the paper lists incomplete answers it accepts. */
-function shortAnswerRule(shortAnswers: readonly MarkedItem[]): string {
-  return shortAnswers.some((item) => (item.partial ?? []).length > 0)
-    ? 'Réponse courte : une réponse incomplète peut valoir la moitié.'
-    : 'Réponse courte : tout ou rien.';
-}
-
 /** The rules shown before a paper: those of its format, then the marking of the questions it holds. */
 export function paperRules(format: ExamFormat, items: readonly MarkedItem[]): string[] {
   const { rules, marking } = FORMATS[format];
   const lines = MARKING.filter(({ applies }) => items.some(applies)).map(({ text }) => text);
-  const shortAnswers = items.filter((item) => item.type === 'qroc');
-  if (shortAnswers.length > 0) lines.push(shortAnswerRule(shortAnswers));
+  const holds = (type: ItemType): boolean => items.some((item) => item.type === type);
   return [
     ...rules,
     ...(lines.length > 0 ? [[marking, ...lines].join(' ')] : []),
-    ...(items.some((item) => item.type === 'calcul') ? [NUMERIC_MARKING] : []),
+    ...(holds('qroc') && !items.some(hasPartial) ? [EXACT_SHORT_ANSWER] : []),
+    ...(holds('calcul') ? [NUMERIC_MARKING] : []),
   ];
 }
 

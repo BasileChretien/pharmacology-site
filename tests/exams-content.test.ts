@@ -52,16 +52,21 @@ describe('exam files', () => {
     expect(opening, 'the sheet starts closed').toBe('');
     expect(summary).not.toContain('{');
     expect(body).toContain('exam.role.who');
-    // Outside the sheet, the page may only ask whether there is a role, and never use the exam whole.
+    // Outside the sheet, the page may only ask whether there is a role, and never use the exam or its bundle whole.
     const page = readFileSync(join(process.cwd(), 'src', 'pages', 'examens', '[slug].astro'), 'utf8');
     for (const text of [source.replace(/<details class="role"[\s\S]*?<\/details>/, ''), page]) {
       const rest = text
         .replace(/^\s*\/\/.*$/gm, '')
-        .replace(/const \{ exam, [^}]*\} =/, '')
+        .replace(/const \{ exam, [^}]*\} = (Astro\.props\.)?bundle;/, '')
         .replace('exam.role && (', '')
+        .replace('<MockExam bundle={bundle} />', '')
+        .replace('const { bundle } = Astro.props;', '')
+        .replace(/^export async function getStaticPaths[\s\S]*?^}/m, '')
+        .replace('bundle: ExamBundle;', '')
         .replace(/\brole="[^"]*"/g, '');
       expect(rest).not.toMatch(/\brole\b/);
       expect(rest).not.toMatch(/(?<![-\w])exam\b(?![.-])/);
+      expect(rest).not.toMatch(/\bbundle\b|Astro\.props/);
     }
   });
 
@@ -82,10 +87,13 @@ describe('exam files', () => {
         items.some((item) => item.options?.some((option) => option.mark)),
       );
       expect(/otation (des|qu'aux) EDN\./.test(rules)).toBe(
-        items.some((item) => !['redaction', 'calcul'].includes(item.type)),
+        items.some((item) => item.options !== undefined || (item.partial ?? []).length > 0),
       );
-      // The numeric rule is the site's own: never in the paragraph that quotes the EDN.
-      expect(paperRules(exam.format, items).filter((rule) => /numérique/.test(rule) && /EDN/.test(rule))).toEqual([]);
+      const half = items.some((item) => (item.partial ?? []).length > 0);
+      expect(/Réponse courte : tout ou rien/.test(rules)).toBe(has('qroc') && !half);
+      // These two rules are not the EDN's: never in the paragraph that quotes them.
+      const own = /numérique|Réponse courte : tout ou rien/;
+      expect(paperRules(exam.format, items).filter((rule) => own.test(rule) && /EDN/.test(rule))).toEqual([]);
     });
 
     it('points to known tracks, programme entries and lessons', () => {
