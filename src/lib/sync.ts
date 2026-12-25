@@ -74,7 +74,7 @@ export function sameProgress(one: Progress, other: Progress): boolean {
  * sync meanwhile. Throws a SocialError when the server cannot be reached or keeps changing.
  */
 export async function synchronize(
-  api: SyncApi,
+  api: Pick<SyncApi, 'pull' | 'push'>,
   me: string,
   local: Progress,
   still: () => boolean = () => true,

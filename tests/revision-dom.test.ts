@@ -125,3 +125,24 @@ it.each([
   await vi.waitFor(() => expect(header).toBe(40));
   expect(scrollBy).toHaveBeenCalledTimes(times);
 });
+
+it('says that it is erasing while the server has not answered', async () => {
+  localStorage.setItem(LINKED_KEY, 'demo-me');
+  location.hash = '';
+  document.body.innerHTML = PAGE.replace(
+    '<div class="vide"',
+    '<p class="etat"></p><button type="button" class="effacer">Tout effacer</button><div class="vide"',
+  );
+  const find = (selector: string): HTMLElement => document.querySelector<HTMLElement>(selector)!;
+  vi.stubGlobal('confirm', () => true);
+  let fail = (_error: Error): void => {};
+  const erase = vi.spyOn(client, 'erase').mockReturnValueOnce(new Promise((_, reject) => (fail = reject)));
+  mountRevision(find('#revision'));
+  await vi.waitFor(() => expect(find('.etat-compte').textContent).toContain('synchronisée'));
+  find('.effacer').click();
+  expect(find('.etat').textContent).toBe('Effacement en cours…');
+  await vi.waitFor(() => expect(erase).toHaveBeenCalled());
+  fail(new Error('offline'));
+  await vi.waitFor(() => expect(find('.etat').textContent).toContain("rien n'a été effacé"));
+  vi.unstubAllGlobals();
+});

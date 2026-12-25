@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { forgetLastAccount, LAST_KEY, LINKED_KEY, mountAccount } from '../src/lib/account-dom';
 import { SocialError } from '../src/lib/social';
 import { newProgress, review, type Progress } from '../src/lib/srs';
+import type { RemoteProgress } from '../src/lib/sync';
 import { DemoSyncClient } from '../src/lib/sync-demo';
 
 const now = new Date(2026, 11, 10, 14, 32);
@@ -52,8 +53,8 @@ async function mount(local: Progress = {}, api = new DemoSyncClient()) {
   const find = <T extends HTMLElement>(selector: string): T => root.querySelector<T>(selector)!;
   const submit = (form: string): boolean =>
     find(form).dispatchEvent(new Event('submit', { cancelable: true }));
-  const signIn = async (code = '123456'): Promise<void> => {
-    find<HTMLInputElement>('[name="email"]').value = 'eleve@exemple.fr';
+  const signIn = async (code = '123456', email = 'eleve@exemple.fr'): Promise<void> => {
+    find<HTMLInputElement>('[name="email"]').value = email;
     submit('form.envoi');
     await settle();
     find<HTMLInputElement>('[name="code"]').value = code;
@@ -426,6 +427,51 @@ describe('erasing', () => {
     expect(Object.keys((await api.pull())!.cards)).toEqual(['l/b']);
   });
 
+  it('gives up when the server never answers the erasure, sends again, and can be asked again', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    vi.spyOn(page.api, 'erase').mockReturnValueOnce(new Promise(() => {}));
+    const refused = page.account.erase();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(await Promise.race([refused, settle().then(() => 'still waiting')])).toBe(false);
+    page.write({ 'l/a': card(3), 'l/c': card(7) });
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(Object.keys((await page.api.pull())!.cards).sort()).toEqual(['l/a', 'l/c']);
+    expect(await page.account.erase()).toBe(true);
+    expect(await page.api.pull()).toBeNull();
+  });
+
+  it('gives up when the sync under way never ends, and can be asked again', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    let answer = (_none: null): void => {};
+    const pull = vi.spyOn(page.api, 'pull').mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    void page.account.syncNow();
+    const refused = page.account.erase();
+    await vi.advanceTimersByTimeAsync(8000);
+    expect(await refused).toBe(false);
+    pull.mockRestore();
+    answer(null);
+    await settle();
+    expect(await page.account.erase()).toBe(true);
+    expect(await page.api.pull()).toBeNull();
+  });
+
+  it('sends what a sync had to send when the erasure that held it back fails', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    vi.spyOn(page.api, 'erase').mockRejectedValue(new SocialError('network'));
+    page.write({ 'l/a': card(3), 'l/c': card(7) });
+    void page.account.syncNow();
+    expect(await page.account.erase()).toBe(false);
+    expect(Object.keys((await page.api.pull())!.cards)).toEqual(['l/a']);
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(Object.keys((await page.api.pull())!.cards).sort()).toEqual(['l/a', 'l/c']);
+  });
+
   it('sends nothing while the server erases, however long it takes', async () => {
     const page = await mount({ 'l/a': card(3) });
     await page.signIn();
@@ -444,6 +490,143 @@ describe('erasing', () => {
     expect(await erased).toBe(true);
     expect(push).not.toHaveBeenCalled();
     expect(await page.api.pull()).toBeNull();
+  });
+});
+
+/** A server that keeps the progress of each student apart, as the real one does. */
+class SharedServer extends DemoSyncClient {
+  readonly rows = new Map<string, RemoteProgress>();
+
+  override async currentUser(): Promise<{ id: string; email: string } | null> {
+    const user = await super.currentUser();
+    return user && { ...user, id: user.email };
+  }
+
+  override async pull(me = ''): Promise<RemoteProgress | null> {
+    return this.rows.get(me) ?? null;
+  }
+
+  override async push(me: string, cards: Progress, readVersion: number | null): Promise<boolean> {
+    if ((this.rows.get(me)?.version ?? null) !== readVersion) return false;
+    this.rows.set(me, { cards, version: (readVersion ?? 0) + 1 });
+    return true;
+  }
+
+  override async erase(me = ''): Promise<void> {
+    this.rows.delete(me);
+  }
+}
+
+describe('erasing after a sign-out that left a write behind', () => {
+  /** Signs out while the write of the last sync is stuck; returns what lets it reach the server. */
+  async function leaveWriting(page: Awaited<ReturnType<typeof mount>>): Promise<() => Promise<void>> {
+    vi.useFakeTimers();
+    const write = page.api.push.bind(page.api);
+    let arrive = (): void => {};
+    vi.spyOn(page.api, 'push').mockImplementationOnce(async (...sent) => {
+      await new Promise<void>((resolve) => (arrive = resolve));
+      return write(...sent);
+    });
+    await page.click('.deconnexion');
+    await vi.advanceTimersByTimeAsync(4000);
+    await settle();
+    return async () => {
+      arrive();
+      await settle();
+    };
+  }
+
+  it('erases at once when that write only updates a copy, and the cards never come back', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    page.write({ 'l/a': card(3), 'l/b': card(4) });
+    const arrive = await leaveWriting(page);
+    await page.signIn();
+    const erased = page.account.erase();
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(await erased).toBe(true);
+    page.write({});
+
+    // A new copy would start at the version the late write expects: it waits for that write.
+    page.write({ 'l/c': card(7) });
+    await page.account.syncNow();
+    expect(await page.api.pull()).toBeNull();
+    expect(page.status()).toContain('sera envoyée');
+    await arrive();
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(Object.keys((await page.api.pull())!.cards)).toEqual(['l/c']);
+    expect(Object.keys(page.progress())).toEqual(['l/c']);
+  });
+
+  it('erases when the write had been answered and the sync was only reading again', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    await page.api.erase();
+    vi.useFakeTimers();
+    vi.spyOn(page.api, 'push').mockResolvedValueOnce(false);
+    const pull = vi.spyOn(page.api, 'pull').mockResolvedValueOnce(null).mockReturnValue(new Promise(() => {}));
+    await page.click('.deconnexion');
+    await vi.advanceTimersByTimeAsync(4000);
+    await settle();
+    expect(pull).toHaveBeenCalledTimes(2);
+    pull.mockRestore();
+    await page.signIn();
+    const erased = page.account.erase();
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(await erased).toBe(true);
+    expect(await page.api.pull()).toBeNull();
+  });
+
+  it("does not hold up a student with the write of another student's account", async () => {
+    const api = new SharedServer();
+    const page = await mount({ 'l/a': card(3) }, api);
+    await page.signIn('123456', 'un@exemple.fr');
+    await api.erase('un@exemple.fr');
+    await leaveWriting(page);
+    await page.signIn('123456', 'deux@exemple.fr');
+    await page.click('.activer');
+    expect(api.rows.has('deux@exemple.fr')).toBe(true);
+    const erased = page.account.erase();
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(await erased).toBe(true);
+    expect(api.rows.has('deux@exemple.fr')).toBe(false);
+  });
+
+  it.each(['before', 'during'])('sends the answers given %s an erasure that was refused', async (when) => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    await page.api.erase();
+    await leaveWriting(page);
+    await page.signIn();
+    const answer = (): void => {
+      page.write({ ...page.progress(), 'l/c': card(7) });
+      page.account.changed();
+    };
+    if (when === 'before') answer();
+    const refused = page.account.erase();
+    if (when === 'during') answer();
+    await vi.advanceTimersByTimeAsync(8000);
+    expect(await refused).toBe(false);
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(Object.keys((await page.api.pull())!.cards).sort()).toEqual(['l/a', 'l/c']);
+  });
+
+  it('treats a second request as the first one while it runs', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    await page.api.erase();
+    const arrive = await leaveWriting(page);
+    await page.signIn();
+    const erase = vi.spyOn(page.api, 'erase');
+    const first = page.account.erase();
+    await vi.advanceTimersByTimeAsync(2000);
+    const second = page.account.erase();
+    await vi.advanceTimersByTimeAsync(6000);
+    expect(await first).toBe(false);
+    await arrive();
+    expect(await second).toBe(false);
+    expect(erase).not.toHaveBeenCalled();
+    expect(await page.account.erase()).toBe(true);
   });
 });
 
@@ -538,7 +721,7 @@ describe('leaving', () => {
     await settle();
     await page.signIn();
     const refused = page.account.erase();
-    await vi.advanceTimersByTimeAsync(4000);
+    await vi.advanceTimersByTimeAsync(8000);
     expect(await refused).toBe(false);
     expect(await page.api.pull()).not.toBeNull();
 
