@@ -379,7 +379,8 @@ export function mountRevision(root: HTMLElement): void {
   if (lessonSelect) {
     // A lesson page links here with its own slug: the session then holds that lesson only.
     const asked = new URLSearchParams(window.location.search).get('lecon') ?? '';
-    if ([...lessonSelect.options].some((option) => option.value === asked)) {
+    // An address without a lesson matches the first option, whose value is empty: it asks for nothing.
+    if (asked !== '' && [...lessonSelect.options].some((option) => option.value === asked)) {
       lessonSelect.value = asked;
       // The link asks for one lesson: the exam plan steps aside for this visit, and stays saved.
       if (modeSelect?.value === 'exam') modeSelect.value = 'guided';
