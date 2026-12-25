@@ -9,9 +9,9 @@ const PAGE = `<div id="revision" data-base="/">
   <select name="mode"><option value="guided">Guidé</option><option value="free">Libre</option><option value="exam">Partiel</option></select>
 </div>`;
 
-function open(search: string): { mode: string; lesson: string } {
+function open(search: string, chosen = ''): { mode: string; lesson: string } {
   window.history.replaceState(null, '', `/revision/${search}`);
-  document.body.innerHTML = PAGE;
+  document.body.innerHTML = PAGE.replace(`value="${chosen}"`, `value="${chosen}" selected`);
   const root = document.querySelector<HTMLElement>('#revision')!;
   mountRevision(root);
   const value = (name: string): string => root.querySelector<HTMLSelectElement>(`[name="${name}"]`)!.value;
@@ -28,6 +28,11 @@ describe('the mode of the review page when it opens', () => {
     expect(open('')).toEqual({ mode: 'exam', lesson: '' });
     expect(open('?lecon=')).toEqual({ mode: 'exam', lesson: '' });
     expect(open('?lecon=inconnue')).toEqual({ mode: 'exam', lesson: '' });
+  });
+
+  it('opens on every lesson, even where the browser puts back the last choice', () => {
+    localStorage.setItem('mode-revision', 'guided');
+    expect(open('', 'l1')).toEqual({ mode: 'guided', lesson: '' });
   });
 
   it('gives way to the lesson a link asks for, and stays saved', () => {

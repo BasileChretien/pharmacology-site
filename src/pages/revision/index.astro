@@ -154,9 +154,17 @@ const answers = [
     <section class="donnees">
       <h2>Mes données</h2>
       <p class="meta">
-        La progression est enregistrée dans ce navigateur. Elle n'est envoyée au serveur que si vous
-        activez la synchronisation avec un compte, facultatif. Exportez-la pour la conserver ou la
-        reprendre sur un autre appareil.
+        La progression est enregistrée dans ce navigateur.{' '}
+        {
+          url && key && (
+            <>
+              Elle n'est envoyée au serveur que si cet appareil est synchronisé avec un compte,
+              facultatif : vous activez la synchronisation, ou vous vous connectez ici avec le code
+              reçu par e-mail.{' '}
+            </>
+          )
+        }
+        Exportez-la pour la conserver ou la reprendre sur un autre appareil.
       </p>
       <div class="choices">
         <button type="button" class="exporter">Exporter ma progression</button>

@@ -4,6 +4,8 @@ import { draftsVisible } from '../../lib/lessons';
 
 const base = import.meta.env.BASE_URL;
 const preview = draftsVisible() && !import.meta.env.DEV;
+// As on the review page: without a database the site offers no account.
+const accounts = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_KEY);
 ---
 
 <Base
@@ -63,13 +65,22 @@ const preview = draftsVisible() && !import.meta.env.DEV;
         les cartes de révision et les questions restent lisibles sans connexion. Les fichiers
         destinés aux enseignants demandent toujours une connexion.
       </li>
-      <li>
-        <strong>Votre progression reste sur l'appareil, sauf si vous la synchronisez.</strong> Installer
-        l'application n'envoie rien : pas de compte obligatoire, pas de suivi, pas de notification. Un
-        compte facultatif, sur la page <a href={`${base}revision/`}>Révision</a>, garde la même
-        progression sur vos appareils ; la page <a href={`${base}confidentialite/`}>Confidentialité</a>
-        dit ce qu'il enregistre.
-      </li>
+      {
+        accounts ? (
+          <li>
+            <strong>Votre progression reste sur l'appareil, sauf si vous la synchronisez.</strong>{' '}
+            Installer l'application n'envoie rien : pas de compte obligatoire, pas de suivi, pas de
+            notification. Un compte facultatif, sur la page <a href={`${base}revision/`}>Révision</a>,
+            garde la même progression sur vos appareils ; la page{' '}
+            <a href={`${base}confidentialite/`}>Confidentialité</a> dit ce qu'il enregistre.
+          </li>
+        ) : (
+          <li>
+            <strong>Votre progression reste sur l'appareil.</strong> Installer l'application n'envoie
+            rien : pas de compte, pas de suivi, pas de notification.
+          </li>
+        )
+      }
       <li>
         <strong>Sur iPhone et iPad, l'installation protège votre progression.</strong> Safari
         peut effacer les données d'un site resté sept jours sans visite ; l'application
