@@ -92,10 +92,11 @@ function mount({
   copies = true,
   typed = '',
   reload = false,
+  markup = MARKUP,
   store = localStorage as Storage | Record<string, never>,
 } = {}) {
   if (!reload) browser = new FakeBrowser(hash);
-  document.body.innerHTML = MARKUP;
+  document.body.innerHTML = markup;
   const root = document.querySelector<HTMLElement>('#parcours')!;
   root.querySelector<HTMLInputElement>('#date-parcours')!.value = typed;
   const go = vi.fn();
@@ -251,6 +252,39 @@ describe('composing a parcours', () => {
     expect(again.find<HTMLInputElement>('#date-parcours').value).toBe('2027-01-15');
   });
 
+  it('gives back after a reload what was changed under another address of the same composition', () => {
+    const { tick } = mount();
+    tick('clairance');
+    visit('#contenu');
+    tick('demi-vie');
+    back();
+    expect(mount({ reload: true }).chosen()).toEqual(['Clairance', 'Demi-vie']);
+  });
+
+  it('keeps a name still being typed when the page reloads', () => {
+    vi.useFakeTimers();
+    try {
+      const { find } = mount();
+      find<HTMLInputElement>('input[name="nom"]').value = 'Semestre 1';
+      find('input[name="nom"]').dispatchEvent(new Event('input'));
+      vi.advanceTimersByTime(1000);
+      expect(mount({ reload: true }).find<HTMLInputElement>('input[name="nom"]').value).toBe('Semestre 1');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('lets the browser follow the preview link when it refuses one more history entry', () => {
+    const { find, tick } = mount();
+    tick('clairance');
+    vi.spyOn(browser, 'pushState').mockImplementation(() => {
+      throw new Error('too many');
+    });
+    const click = new MouseEvent('click', { cancelable: true });
+    find('.apercu-lien').dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(false);
+  });
+
   it('starts empty where the browser puts back typed text alone', () => {
     const { find, tick, link } = mount({ typed: '2027-01-15' });
     expect(find<HTMLInputElement>('#date-parcours').value).toBe('');
@@ -316,6 +350,30 @@ describe('opening a parcours', () => {
     expect(find('.lien-perdu').hidden).toBe(true);
     back();
     expect(find('.lien-perdu').hidden).toBe(false);
+  });
+
+  it('reads an unusable link again after a reload, for the site may know its lesson by then', () => {
+    const hash = '#n=1&t=8&lecons=nouvelle';
+    expect(mount({ hash }).find('.lien-perdu').hidden).toBe(false);
+    expect(mount({ reload: true }).find('.lien-perdu').hidden).toBe(false);
+    const updated = MARKUP.replace(
+      '<ul class="cases cases-parcours">',
+      '$&<li><input type="checkbox" name="lecons" value="nouvelle" data-title="Nouvelle" /></li>',
+    );
+    const after = mount({ reload: true, markup: updated });
+    expect(after.find('[data-vue="lire"]').hidden).toBe(false);
+    expect(after.text('.lecons-parcours')).toBe('Nouvelle');
+  });
+
+  it('says so after a reload when the site no longer has the lessons shown', () => {
+    mount({ hash: RECEIVED });
+    const without = mount({ reload: true, markup: MARKUP.replaceAll('value="clairance"', 'value="autre"') });
+    expect(without.find('.lien-perdu').hidden).toBe(false);
+  });
+
+  it('keeps what was composed after an unusable link', () => {
+    mount({ hash: '#n=12' }).tick('clairance');
+    expect(mount({ reload: true }).chosen()).toEqual(['Clairance']);
   });
 
   it('says so when the link was cut before its lessons', () => {

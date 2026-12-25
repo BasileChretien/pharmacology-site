@@ -24,7 +24,13 @@ export interface ParcoursHooks {
   history?: PageHistory;
 }
 
+/** Milliseconds without a key before typed text is kept. */
+const TYPING_PAUSE = 300;
 const EMPTY: Parcours = { name: '', lessons: [], date: null };
+
+function isEmpty({ name, lessons, date }: Parcours): boolean {
+  return name === '' && lessons.length === 0 && date === null;
+}
 
 function count(n: number): string {
   return `${n} ${n > 1 ? 'leçons' : 'leçon'}`;
@@ -53,6 +59,7 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   const works = new Map<number, Parcours>();
   /** The order of the lessons being chosen; the boxes only say which. */
   let chosen: string[] = [];
+  let typing: number | undefined;
 
   const write = (selector: string, text: string): void => {
     find(selector).textContent = text;
@@ -258,7 +265,8 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
       // "Aller au contenu" changes the address, not the page.
       return keep();
     }
-    if (saved !== null && sameScreen(saved, screen)) return;
+    // Two entries can share a composition: this one may hold it as it was before the last changes.
+    if (saved !== null && sameScreen(saved, screen)) return keep();
     if (saved === null) start();
     else show(saved);
     focusTitle();
@@ -271,8 +279,12 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
     });
   }
   for (const input of [nameInput, dateInput]) {
-    input.addEventListener('input', refresh);
-    // Once the field is left, not at every key: browsers limit the writes to the history.
+    input.addEventListener('input', () => {
+      refresh();
+      // Once typing pauses, not at every key: browsers limit the writes to the history.
+      window.clearTimeout(typing);
+      typing = window.setTimeout(keep, TYPING_PAUSE);
+    });
     input.addEventListener('change', keep);
   }
   find('input[name="filtre"]').addEventListener('input', filter);
@@ -300,10 +312,15 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   });
   find<HTMLAnchorElement>('.apercu-lien').addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    // Done here: on an unchanged copy the address is already this one, and the browser would do nothing.
-    event.preventDefault();
     keep();
-    history.pushState(null, '', linkInput.value);
+    try {
+      // Done here: on an unchanged copy the address is already this one, and the browser would do nothing.
+      history.pushState(null, '', linkInput.value);
+    } catch {
+      // Too many writes in a row for this browser: it follows the link itself.
+      return;
+    }
+    event.preventDefault();
     start();
     focusTitle();
   });
@@ -314,6 +331,12 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   // text alone must not mix it with an empty composition.
   find<HTMLInputElement>('input[name="filtre"]').value = '';
   const before = savedScreen(history);
-  if (before === null) start();
+  // A link found unusable is read again, unless something was composed since: the page may have been
+  // reloaded for a new version of the site, which knows its lessons.
+  const unusable =
+    before?.kind === 'lire'
+      ? !readParcours(before.hash, known)?.lessons.length
+      : before?.lost === true && isEmpty(before.draft);
+  if (before === null || unusable) start();
   else show(before);
 }
