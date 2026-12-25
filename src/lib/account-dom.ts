@@ -65,7 +65,10 @@ export const SEND_DELAY_MS = 4000;
 const LAST_SYNC_LIMIT_MS = 4000;
 
 /** How long erasing waits for the sync under way and for a write left behind by a sign-out. */
-const BEFORE_ERASING_LIMIT_MS = 4000;
+const BEFORE_ERASING_LIMIT_MS = 8000;
+
+/** How long erasing waits for the server's answer. */
+const ERASING_LIMIT_MS = 10_000;
 
 const ERRORS: Partial<Record<SocialErrorKind, string>> = {
   bad_login_code: 'Ce code de connexion est faux ou a expiré. Demandez-en un nouveau.',
@@ -97,8 +100,6 @@ export function mountAccount(
   let timer: ReturnType<typeof setTimeout> | undefined;
   /** The erasure of the server's copy under way: nothing is sent meanwhile. */
   let erasure: { user: string; done: Promise<boolean> } | null = null;
-  /** True when a sync was asked for during an erasure: it is due if nothing was erased. */
-  let owed = false;
   const writes = trackWrites(api, () => schedule());
   /** True between a sign-in typed on this page and the view that follows it. */
   let signedInHere = false;
@@ -174,11 +175,7 @@ export function mountAccount(
     const still = (): boolean => visit === begun && active() && me === user;
     try {
       const server = { pull: (me: string) => api.pull(me), push: writes.push };
-      const merged = await synchronize(server, user, sent, () => {
-        // Held back by an erasure: what this sync had to send is still due if nothing is erased.
-        if (erasure) owed = true;
-        return still() && erasure === null;
-      });
+      const merged = await synchronize(server, user, sent, () => still() && erasure === null);
       // Stopped or signed out meanwhile: what came back is not written on the device.
       if (!still()) return;
       // Cards answered while the server was busy stay: they go out with the next sync.
@@ -195,11 +192,7 @@ export function mountAccount(
 
   function syncNow(): Promise<void> {
     stopTimer();
-    if (!active()) return Promise.resolve();
-    if (erasure) {
-      owed = true;
-      return Promise.resolve();
-    }
+    if (!active() || erasure) return Promise.resolve();
     const user = me!;
     if (running) return running;
     const mine = syncOnce(user).finally(() => {
@@ -215,8 +208,12 @@ export function mountAccount(
     try {
       const clear = Promise.resolve(running).then(() => writes.firstOver(user));
       if (!(await overWithin(clear, BEFORE_ERASING_LIMIT_MS))) return false;
-      await api.erase(user);
-      return true;
+      let erased = false;
+      const request = api.erase(user).then(() => {
+        erased = true;
+      });
+      await overWithin(request, ERASING_LIMIT_MS);
+      return erased;
     } catch {
       return false;
     }
@@ -225,18 +222,17 @@ export function mountAccount(
   async function erase(): Promise<boolean> {
     if (!active()) return true;
     const user = me!;
-    // Asked twice, it is done once. The erasure of another account ends first.
+    // Asked twice, it is done once. The erasure of another account ends first: its waits are bounded.
     while (erasure) {
       if (erasure.user === user) return erasure.done;
       await erasure.done;
     }
     // Nothing is sent from here on: a sync would write the cards back after the erasure.
-    owed = timer !== undefined;
     stopTimer();
     const done = eraseCopy(user).then((erased) => {
       erasure = null;
-      // The answers whose sending was put off are still to be sent.
-      if (!erased && owed) schedule();
+      // What was put off is still to be sent, and a request without an answer may have erased the copy.
+      if (!erased) schedule();
       return erased;
     });
     erasure = { user, done };
@@ -251,11 +247,7 @@ export function mountAccount(
   }
 
   function schedule(): void {
-    if (!active()) return;
-    if (erasure) {
-      owed = true;
-      return;
-    }
+    if (!active() || erasure) return;
     stopTimer();
     timer = setTimeout(() => {
       timer = undefined;

@@ -1,7 +1,8 @@
 // Which writes of the review progress may still reach the server. A sign-out can leave one
 // behind, and what it can still do depends on its kind: the first write of an account creates
 // its copy, so it brings back cards erased meanwhile; a later one only replaces the version it
-// read, so it does nothing once the copy is gone, unless a new copy reached that version.
+// read, so it does nothing once the copy is gone, unless a new copy reached that version. This page
+// waits before it creates one; a copy created by another device in between is not covered.
 import { SocialError } from './social';
 import type { SyncApi } from './sync';
 

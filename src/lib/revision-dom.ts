@@ -416,6 +416,8 @@ export function mountRevision(root: HTMLElement): void {
       ? 'Effacer toute la progression enregistrée sur cet appareil et, si cet appareil est synchronisé, sur votre compte ?'
       : 'Effacer toute la progression enregistrée sur cet appareil ?';
     if (!window.confirm(question)) return;
+    // The server may take a few seconds to answer.
+    if (account) say('Effacement en cours…');
     // The server's copy goes first, or the next sync would bring the cards back.
     void (account?.erase() ?? Promise.resolve(true)).then((erased) => {
       if (!erased) {

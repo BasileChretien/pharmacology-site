@@ -427,6 +427,21 @@ describe('erasing', () => {
     expect(Object.keys((await api.pull())!.cards)).toEqual(['l/b']);
   });
 
+  it('gives up when the server never answers the erasure, sends again, and can be asked again', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    vi.spyOn(page.api, 'erase').mockReturnValueOnce(new Promise(() => {}));
+    const refused = page.account.erase();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(await Promise.race([refused, settle().then(() => 'still waiting')])).toBe(false);
+    page.write({ 'l/a': card(3), 'l/c': card(7) });
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(Object.keys((await page.api.pull())!.cards).sort()).toEqual(['l/a', 'l/c']);
+    expect(await page.account.erase()).toBe(true);
+    expect(await page.api.pull()).toBeNull();
+  });
+
   it('gives up when the sync under way never ends, and can be asked again', async () => {
     const page = await mount({ 'l/a': card(3) });
     await page.signIn();
@@ -435,7 +450,7 @@ describe('erasing', () => {
     const pull = vi.spyOn(page.api, 'pull').mockReturnValue(new Promise((resolve) => (answer = resolve)));
     void page.account.syncNow();
     const refused = page.account.erase();
-    await vi.advanceTimersByTimeAsync(4000);
+    await vi.advanceTimersByTimeAsync(8000);
     expect(await refused).toBe(false);
     pull.mockRestore();
     answer(null);
@@ -590,7 +605,7 @@ describe('erasing after a sign-out that left a write behind', () => {
     if (when === 'before') answer();
     const refused = page.account.erase();
     if (when === 'during') answer();
-    await vi.advanceTimersByTimeAsync(4000);
+    await vi.advanceTimersByTimeAsync(8000);
     expect(await refused).toBe(false);
     await vi.advanceTimersByTimeAsync(4000);
     expect(Object.keys((await page.api.pull())!.cards).sort()).toEqual(['l/a', 'l/c']);
@@ -606,7 +621,7 @@ describe('erasing after a sign-out that left a write behind', () => {
     const first = page.account.erase();
     await vi.advanceTimersByTimeAsync(2000);
     const second = page.account.erase();
-    await vi.advanceTimersByTimeAsync(2000);
+    await vi.advanceTimersByTimeAsync(6000);
     expect(await first).toBe(false);
     await arrive();
     expect(await second).toBe(false);
@@ -706,7 +721,7 @@ describe('leaving', () => {
     await settle();
     await page.signIn();
     const refused = page.account.erase();
-    await vi.advanceTimersByTimeAsync(4000);
+    await vi.advanceTimersByTimeAsync(8000);
     expect(await refused).toBe(false);
     expect(await page.api.pull()).not.toBeNull();
 
