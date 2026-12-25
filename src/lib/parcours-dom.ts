@@ -9,7 +9,7 @@ import {
   type Parcours,
   type ReadParcours,
 } from './parcours';
-import { sameScreen, savedScreen, saveScreen, type PageHistory, type Screen } from './parcours-history';
+import { sameScreen, savedScreen, saveScreen, type Composing, type PageHistory, type Screen } from './parcours-history';
 import type { KeyValueStore } from './progress-store';
 
 export interface ParcoursHooks {
@@ -56,7 +56,7 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   /** What the page shows now. */
   let screen: Screen = { kind: 'lire', hash: '' };
   /** The compositions of this visit as they last stood: several history entries can share one. */
-  const works = new Map<number, Parcours>();
+  const works = new Map<number, Composing>();
   /** The order of the lessons being chosen; the boxes only say which. */
   let chosen: string[] = [];
   let typing: number | undefined;
@@ -72,7 +72,6 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
 
   /** Everything that follows from the choice: the list in order, and the link. */
   function refresh(): void {
-    if (screen.kind === 'composer') works.set(screen.work, draft());
     for (const box of boxes) box.checked = chosen.includes(box.value);
     write(
       '.nombre-choisi',
@@ -91,12 +90,20 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
 
   /** After a change the reader made: the page follows, and a reload would give it back. */
   function changed(): void {
+    note();
     refresh();
     keep();
   }
 
+  /** The composition as it now stands becomes the one to give back. */
+  function note(): void {
+    if (screen.kind !== 'composer') return;
+    screen = { ...screen, draft: draft(), at: Math.max(Date.now(), screen.at + 1) };
+    works.set(screen.work, screen);
+  }
+
   function keep(): void {
-    saveScreen(history, screen.kind === 'composer' ? { ...screen, draft: draft() } : screen);
+    saveScreen(history, screen);
   }
 
   function line(slug: string, index: number): HTMLLIElement {
@@ -234,23 +241,38 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   function show(next: Screen): void {
     screen = next;
     say('');
-    find('.lien-perdu').hidden = !(next.kind === 'composer' && next.lost);
+    find('.lien-perdu').hidden = next.kind === 'lire' || next.lost === null;
     read = next.kind === 'lire' ? readParcours(next.hash, known) : null;
     if (read !== null) showParcours(read);
-    else if (next.kind === 'composer') showBuilder(works.get(next.work) ?? next.draft);
+    else if (next.kind === 'composer') {
+      works.set(next.work, next);
+      showBuilder(next.draft);
+    }
     keep();
   }
 
-  function compose(from: Parcours, lost = false): void {
-    show({ kind: 'composer', work: Math.random(), draft: from, lost });
+  function composition(from: Parcours, lost: string | null = null): Composing {
+    return { kind: 'composer', work: Math.random(), draft: from, at: 0, lost };
   }
 
-  /** Shows what the address asks for. */
-  function start(): void {
-    const { hash } = window.location;
+  /** What a link shows: its parcours, or a composition when the site knows none of its lessons. */
+  function screenOf(hash: string): Screen {
     const asked = readParcours(hash, known);
-    if (asked !== null && asked.lessons.length > 0) show({ kind: 'lire', hash });
-    else compose(EMPTY, asked !== null);
+    if (asked !== null && asked.lessons.length > 0) return { kind: 'lire', hash };
+    return composition(EMPTY, asked === null ? null : hash);
+  }
+
+  /**
+   * A saved screen as it should show now. Its composition may have changed since, under another entry.
+   * A link is judged again: the site can have changed between two loads of the page.
+   */
+  function current(saved: Screen): Screen {
+    if (saved.kind === 'lire') return screenOf(saved.hash);
+    const latest = works.get(saved.work);
+    const newer = latest !== undefined && latest.at >= saved.at ? latest : saved;
+    if (newer.lost === null || !isEmpty(newer.draft)) return newer;
+    const again = screenOf(newer.lost);
+    return again.kind === 'lire' ? again : newer;
   }
 
   function focusTitle(): void {
@@ -265,10 +287,10 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
       // "Aller au contenu" changes the address, not the page.
       return keep();
     }
-    // Two entries can share a composition: this one may hold it as it was before the last changes.
-    if (saved !== null && sameScreen(saved, screen)) return keep();
-    if (saved === null) start();
-    else show(saved);
+    const next = saved === null ? screenOf(hash) : current(saved);
+    // The entry may still hold the composition as it was before its last changes.
+    if (sameScreen(next, screen)) return keep();
+    show(next);
     focusTitle();
   }
 
@@ -280,6 +302,7 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   }
   for (const input of [nameInput, dateInput]) {
     input.addEventListener('input', () => {
+      note();
       refresh();
       // Once typing pauses, not at every key: browsers limit the writes to the history.
       window.clearTimeout(typing);
@@ -307,21 +330,23 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   find('.modifier').addEventListener('click', () => {
     if (read === null) return;
     const { name, lessons, date } = read;
-    compose({ name, lessons, date });
+    show(composition({ name, lessons, date }));
     focusTitle();
   });
   find<HTMLAnchorElement>('.apercu-lien').addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     keep();
+    const { hash } = new URL(linkInput.value);
     try {
       // Done here: on an unchanged copy the address is already this one, and the browser would do nothing.
       history.pushState(null, '', linkInput.value);
     } catch {
-      // Too many writes in a row for this browser: it follows the link itself.
-      return;
+      // Refused, after too many writes in a row: seen just below.
     }
+    // Refused, with an error or silently: the browser follows the link itself.
+    if (window.location.hash !== hash) return;
     event.preventDefault();
-    start();
+    show(screenOf(hash));
     focusTitle();
   });
   window.addEventListener('popstate', arrive);
@@ -331,12 +356,5 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   // text alone must not mix it with an empty composition.
   find<HTMLInputElement>('input[name="filtre"]').value = '';
   const before = savedScreen(history);
-  // A link found unusable is read again, unless something was composed since: the page may have been
-  // reloaded for a new version of the site, which knows its lessons.
-  const unusable =
-    before?.kind === 'lire'
-      ? !readParcours(before.hash, known)?.lessons.length
-      : before?.lost === true && isEmpty(before.draft);
-  if (before === null || unusable) start();
-  else show(before);
+  show(before === null ? screenOf(window.location.hash) : current(before));
 }

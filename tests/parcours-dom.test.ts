@@ -59,7 +59,7 @@ class FakeBrowser {
     this.tell();
   }
 
-  go(step: -1 | 1): void {
+  go(step: number): void {
     this.at += step;
     this.place();
     this.tell();
@@ -261,6 +261,20 @@ describe('composing a parcours', () => {
     expect(mount({ reload: true }).chosen()).toEqual(['Clairance', 'Demi-vie']);
   });
 
+  it('never puts an older state of a composition over a newer one', () => {
+    const { find, tick } = mount();
+    tick('clairance');
+    visit('#contenu');
+    tick('demi-vie');
+    find('.apercu-lien').click();
+    const again = mount({ reload: true });
+    browser.go(-2);
+    forward();
+    expect(again.chosen()).toEqual(['Clairance', 'Demi-vie']);
+    back();
+    expect(again.chosen()).toEqual(['Clairance', 'Demi-vie']);
+  });
+
   it('keeps a name still being typed when the page reloads', () => {
     vi.useFakeTimers();
     try {
@@ -274,12 +288,18 @@ describe('composing a parcours', () => {
     }
   });
 
-  it('lets the browser follow the preview link when it refuses one more history entry', () => {
+  it.each([
+    [
+      'with an error',
+      () => {
+        throw new Error('too many');
+      },
+    ],
+    ['silently', () => {}],
+  ])('lets the browser follow the preview link when it refuses a history entry %s', (_, refuse) => {
     const { find, tick } = mount();
     tick('clairance');
-    vi.spyOn(browser, 'pushState').mockImplementation(() => {
-      throw new Error('too many');
-    });
+    vi.spyOn(browser, 'pushState').mockImplementation(refuse);
     const click = new MouseEvent('click', { cancelable: true });
     find('.apercu-lien').dispatchEvent(click);
     expect(click.defaultPrevented).toBe(false);
@@ -363,6 +383,19 @@ describe('opening a parcours', () => {
     const after = mount({ reload: true, markup: updated });
     expect(after.find('[data-vue="lire"]').hidden).toBe(false);
     expect(after.text('.lecons-parcours')).toBe('Nouvelle');
+
+    // The same when the reader comes back to it from another link.
+    mount({ hash });
+    visit(RECEIVED);
+    const later = mount({ reload: true, markup: updated });
+    back();
+    expect(later.text('.lecons-parcours')).toBe('Nouvelle');
+  });
+
+  it('keeps the message about an unusable link after "Aller au contenu" and a reload', () => {
+    mount({ hash: '#n=12' });
+    visit('#contenu');
+    expect(mount({ reload: true }).find('.lien-perdu').hidden).toBe(false);
   });
 
   it('says so after a reload when the site no longer has the lessons shown', () => {

@@ -3,11 +3,24 @@
 // should give back.
 import type { Parcours } from './parcours';
 
-export type Screen =
-  /** A parcours read from a link: `hash` is the part of the link after the #. */
-  | { kind: 'lire'; hash: string }
-  /** A composition. `work` tells one from another; `lost` when it followed an unusable link. */
-  | { kind: 'composer'; work: number; draft: Parcours; lost: boolean };
+/** A parcours read from a link: `hash` is the part of the link after the #. */
+export interface Reading {
+  kind: 'lire';
+  hash: string;
+}
+
+export interface Composing {
+  kind: 'composer';
+  /** Tells one composition from another: several entries can share one. */
+  work: number;
+  draft: Parcours;
+  /** When the draft last changed: of two copies of a composition, the later one counts. */
+  at: number;
+  /** The unusable link this composition came in place of, as `hash` above; otherwise null. */
+  lost: string | null;
+}
+
+export type Screen = Reading | Composing;
 
 export type PageHistory = Pick<History, 'state' | 'pushState' | 'replaceState'>;
 
@@ -26,10 +39,11 @@ function isDraft(value: unknown): value is Parcours {
 export function savedScreen(history: PageHistory): Screen | null {
   const screen = (history.state as { parcours?: Record<string, unknown> } | null)?.parcours;
   if (!screen) return null;
-  const { kind, hash, work, draft, lost } = screen;
+  const { kind, hash, work, draft, at, lost } = screen;
   if (kind === 'lire' && typeof hash === 'string') return { kind, hash };
-  if (kind === 'composer' && typeof work === 'number' && isDraft(draft))
-    return { kind, work, draft, lost: lost === true };
+  if (kind === 'composer' && typeof work === 'number' && typeof at === 'number' && isDraft(draft)) {
+    return { kind, work, draft, at, lost: typeof lost === 'string' ? lost : null };
+  }
   return null;
 }
 
@@ -41,6 +55,8 @@ export function saveScreen(history: PageHistory, screen: Screen): void {
   }
 }
 
+/** True when both show the same thing: the same link, or the same state of the same composition. */
 export function sameScreen(a: Screen, b: Screen): boolean {
-  return a.kind === 'lire' ? b.kind === 'lire' && a.hash === b.hash : b.kind === 'composer' && a.work === b.work;
+  if (a.kind === 'lire') return b.kind === 'lire' && a.hash === b.hash;
+  return b.kind === 'composer' && a.work === b.work && a.at === b.at;
 }
