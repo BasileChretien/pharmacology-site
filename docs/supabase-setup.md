@@ -31,7 +31,8 @@ The files `20261210000000_progress_sync.sql` and
 the review page is built with the two public values, or signing in there ends on an error.
 
 The file `20261225000000_unused_accounts.sql` deletes, every day at 03:17 UTC, the accounts
-with no activity for two years. It turns on the extension `pg_cron`. After running it, check that
+with no activity for two years. It adds the table `account_activity` (the date of the last
+sign-out, because signing out erases the session that shows the visits) and turns on the extension `pg_cron`. After running it, check that
 the job exists: `select jobname, schedule, active from cron.job;` must list
 `delete-unused-accounts`. If the editor showed a warning about `pg_cron`, nothing is scheduled:
 turn the extension on under Integrations > Cron, then run the last block of the file again. The
@@ -86,8 +87,8 @@ entries already written stay.
 ## Privacy notice
 
 The page `/confidentialite/` is the notice. What it says about decisions and storage is in
-`src/lib/privacy.ts`; `tests/privacy.test.ts` fails when the code uses a storage key or a table
-that the page does not describe.
+`src/lib/privacy.ts`; `tests/privacy.test.ts` fails when the page does not describe a table, or a
+storage key written as a `KEY` constant or passed as text to the storage.
 
 Decided by Basile on 2026-12-25: controller Basile Chrétien, in his own name; legal basis, the
 contract (GDPR article 6(1)(b)); accounts from 15 years of age, stated and not checked; an unused

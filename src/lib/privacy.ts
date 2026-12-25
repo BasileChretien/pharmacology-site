@@ -1,6 +1,6 @@
 // What the privacy page (/confidentialite/) says that depends on a decision or on the code.
-// tests/privacy.test.ts holds the two lists to the code: a new storage key or a new table
-// fails there until it is described here.
+// tests/privacy.test.ts holds the two lists to the code: a new table, or a storage key written
+// as a KEY constant or passed as text to the storage, fails there until it is described here.
 
 export interface PrivacyFacts {
   /** The controller: who decides why and how the data are used. */
@@ -72,8 +72,8 @@ export const DEVICE_ITEMS: readonly StoredItem[] = [
 /** What the server keeps for an account. */
 export const SERVER_ITEMS: readonly StoredItem[] = [
   {
-    names: ['auth.users', 'auth.sessions'],
-    says: "votre adresse e-mail, les dates de création du compte et de connexion et, pour chaque appareil connecté, l'adresse IP et le type de navigateur ;",
+    names: ['auth.users', 'auth.sessions', 'account_activity'],
+    says: "votre adresse e-mail, les dates de création du compte, de connexion et de dernière déconnexion et, pour chaque appareil connecté, l'adresse IP et le type de navigateur ;",
   },
   {
     names: ['progress'],
@@ -97,7 +97,7 @@ export const SERVER_ITEMS: readonly StoredItem[] = [
 /** How long an account is kept, without promising a deletion that nothing performs. */
 export function retentionText(facts: PrivacyFacts): string {
   return facts.autoDeletion
-    ? "Un compte sans activité depuis deux ans est supprimé automatiquement, avec tout ce qui lui est rattaché. Aucun message ne vous prévient avant. Ouvrir le site en étant connecté suffit à le garder."
+    ? "Un compte sans activité depuis deux ans est supprimé automatiquement, avec tout ce qui lui est rattaché. Aucun message ne vous prévient avant. Pour le garder, il suffit de vous connecter, d'ouvrir la page Défis en étant connecté, ou d'ouvrir la page Révision sur un appareil synchronisé."
     : "La durée retenue est de deux ans sans activité, mais la suppression automatique n'est pas encore en service : aujourd'hui, un compte inutilisé reste sur le serveur tant que vous ne le supprimez pas.";
 }
 

@@ -71,6 +71,9 @@ export class AuthClient {
 
   /** Signs this device out; other devices stay signed in. */
   async signOut(): Promise<void> {
+    // The session goes, and with it the trace of this visit: the server notes the date first,
+    // or the account could pass for unused. A failure never keeps the student signed in.
+    await this.supabase.rpc('note_activity');
     const { error } = await this.supabase.auth.signOut({ scope: 'local' });
     if (error) throw toError(error);
   }

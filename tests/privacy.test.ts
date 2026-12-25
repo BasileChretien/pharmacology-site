@@ -37,7 +37,7 @@ describe('what the page says is stored', () => {
   it('covers every storage key of the code', () => {
     const keys = sources().flatMap((text) => [
       ...[...text.matchAll(/\b[A-Z_]*KEY = '([^']+)'/g)].map((match) => match[1]!),
-      ...[...text.matchAll(/(?:local|session)Storage\.(?:getItem|setItem)\('([^']+)'/g)].map((match) => match[1]!),
+      ...[...text.matchAll(/(?:getItem|setItem|readSetting|writeSetting)\(\s*'([^']+)'/g)].map((match) => match[1]!),
     ]);
     expect(keys).toContain('progression-v1');
     expect(keys).toContain('theme');

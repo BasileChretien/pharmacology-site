@@ -161,7 +161,7 @@ features:
     status: partial
     routes: ["/confidentialite/"]
     files: [src/lib/privacy.ts, src/components/PrivacyNote.astro, supabase/migrations/20261225000000_unused_accounts.sql, docs/supabase-setup.md]
-    tests: [tests/privacy.test.ts, tests/unused-accounts-sql.test.ts]
+    tests: [tests/privacy.test.ts, tests/unused-accounts-sql.test.ts, tests/supabase-auth.test.ts]
     limits: "The contact address, the e-mail provider and the processing agreement are not settled, and the page says so. The deletion of accounts unused for two years is written and tested in an embedded Postgres, but its daily schedule was never run on the real service: until it is, the page says that nothing is deleted automatically. No message warns a student before that deletion. Supabase's own sign-in log is not erased with the account."
 
   - id: account-sync

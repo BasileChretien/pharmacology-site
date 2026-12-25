@@ -2,9 +2,33 @@
 -- all that hangs on it (profile, code, friendships, duels, saved progress, sessions). The
 -- privacy page announces this delay (src/lib/privacy.ts): change both together.
 --
--- Activity is the latest of: account created, sign-in, session refreshed (a device that stays
--- signed in and opens the site), progress saved, duel sent, duel answered. An action of a
--- friend does not count.
+-- Activity is the latest of: account created, sign-in, session refreshed (a signed-in device
+-- opens the duels page, or the review page when it syncs), sign-out, progress saved, duel
+-- sent, duel answered. An action of a friend does not count.
+
+-- Signing out deletes the session, and with it the only trace of the visits it served. The
+-- site calls note_activity just before (src/lib/supabase-auth.ts), so that an account used
+-- yesterday is not taken for one unused since its last sign-in.
+create table public.account_activity (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  last_seen timestamptz not null default now()
+);
+alter table public.account_activity enable row level security;
+-- Written by note_activity only, read by the daily job only.
+revoke all on public.account_activity from anon, authenticated;
+
+create function public.note_activity() returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then
+    raise exception 'not_signed_in';
+  end if;
+  insert into public.account_activity (user_id) values (auth.uid())
+    on conflict (user_id) do update set last_seen = now();
+end;
+$$;
+revoke execute on function public.note_activity() from public, anon;
+grant execute on function public.note_activity() to authenticated;
 
 create function public.delete_unused_accounts() returns integer
 language plpgsql set search_path = '' as $$
@@ -18,6 +42,7 @@ begin
     -- refreshed_at is stored without a time zone, in UTC.
     (select max(greatest(s.updated_at, s.refreshed_at at time zone 'utc'))
       from auth.sessions s where s.user_id = u.id),
+    (select a.last_seen from public.account_activity a where a.user_id = u.id),
     (select p.updated_at from public.progress p where p.user_id = u.id),
     (select max(d.created_at) from public.duels d where d.challenger = u.id),
     (select max(d.answered_at) from public.duels d where d.opponent = u.id)

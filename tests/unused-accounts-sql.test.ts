@@ -86,6 +86,21 @@ describe('accounts unused for two years', () => {
     expect(await run()).toEqual([ALICE, BOB]);
   });
 
+  it('are kept when the student used the site, then signed out', async () => {
+    await db.query("insert into auth.sessions values ($1, now(), now() at time zone 'utc')", [ALICE]);
+    await db.exec(`set request.jwt.claim.sub = '${ALICE}'; set role authenticated;`);
+    try {
+      await db.query('select note_activity()');
+      await db.query('select note_activity()');
+      await expect(db.query('select * from account_activity')).rejects.toThrow(/permission denied/);
+    } finally {
+      await db.exec('reset role; reset request.jwt.claim.sub;');
+    }
+    // What signing out does on the server.
+    await db.query('delete from auth.sessions where user_id = $1', [ALICE]);
+    expect(await run()).toEqual([ALICE]);
+  });
+
   it('are kept when progress was saved', async () => {
     await db.query("insert into progress (user_id, cards) values ($1, '{}')", [ALICE]);
     expect(await run()).toEqual([ALICE]);
