@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { collectIds, loadCurriculum, unknownRefs } from '../src/lib/curriculum';
-import { FORMATS } from '../src/lib/exam-formats';
+import { FORMATS, paperRules } from '../src/lib/exam-formats';
 import { examScore, type ExamItem } from '../src/lib/mock-exam';
 import { EXAM_FORMATS, examSchema } from '../src/lib/mock-exam-schema';
 import type { Response } from '../src/lib/quiz';
@@ -47,16 +47,32 @@ describe('exam files', () => {
 
   it('keeps what only the player knows out of the closed role sheet', () => {
     const source = readFileSync(join(process.cwd(), 'src', 'components', 'MockExam.astro'), 'utf8');
-    expect(/<summary>([^<]*)<\/summary>/.exec(source)![1]).not.toContain('{');
+    const [, opening, summary, body] =
+      /<details class="role"([^>]*)>\s*<summary>([^<]*)<\/summary>([\s\S]*?)<\/details>/.exec(source)!;
+    expect(opening, 'the sheet starts closed').toBe('');
+    expect(summary).not.toContain('{');
+    // Nothing of the role is written anywhere else on the page: every use is inside the sheet.
+    const uses = (text: string): number => text.match(/exam\.role\.|\brole\b\s*[},]/g)?.length ?? 0;
+    expect(uses(body!)).toBeGreaterThan(0);
+    expect(uses(source)).toBe(uses(body!));
   });
 
   describe.each(files)('%s', (file) => {
     const exam = examSchema.parse(parse(readFileSync(join(EXAMS_DIR, file), 'utf8')));
     const items = exam.steps.flatMap((s) => s.items);
 
-    it('explains the marking of its multiple-choice questions', () => {
-      if (!items.some((item) => item.type === 'qrm')) return;
-      expect(FORMATS[exam.format].rules.join(' ')).toMatch(/indispensables ou inacceptables/);
+    it('explains the marking of the questions it holds, and of no other', () => {
+      const rules = paperRules(exam.format, items).join(' ');
+      const has = (...types: string[]): boolean => items.some((item) => types.includes(item.type));
+      expect(/Une seule réponse possible/.test(rules)).toBe(has('qru'));
+      expect(/Plusieurs réponses/.test(rules)).toBe(has('qrm'));
+      expect(/Nombre de réponses annoncé/.test(rules)).toBe(has('qrp', 'qrp-longue', 'zone'));
+      expect(/Réponse numérique/.test(rules)).toBe(has('calcul'));
+      expect(/Réponse courte/.test(rules)).toBe(items.some((item) => (item.partial ?? []).length > 0));
+      expect(/indispensables ou inacceptables/.test(rules)).toBe(
+        items.some((item) => item.options?.some((option) => option.mark)),
+      );
+      expect(/EDN\./.test(rules)).toBe(items.some((item) => item.type !== 'redaction'));
     });
 
     it('points to known tracks, programme entries and lessons', () => {

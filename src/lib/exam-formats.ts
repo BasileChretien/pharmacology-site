@@ -1,18 +1,41 @@
 // What each exam format is called, how it runs, and where its rules come from.
 import type { ExamFormat } from './mock-exam-schema';
-import type { ItemType } from './mock-exam';
+import type { ExamItem, ItemType } from './mock-exam';
 
 interface FormatInfo {
   label: string;
   /** One question at a time, locked once validated. */
   progressive: boolean;
   rules: string[];
+  /** Introduces the marking of the questions the site marks itself. */
+  marking: string;
 }
 
-const MARKING =
-  'Une seule réponse possible : tout ou rien. Plusieurs réponses : une erreur (bonne réponse oubliée, ou mauvaise cochée) laisse la moitié du point, deux erreurs un cinquième, trois erreurs rien. Nombre de réponses annoncé : chaque bonne réponse compte à parts égales. Réponse courte : une réponse incomplète peut valoir la moitié. Certaines propositions sont indispensables ou inacceptables : une seule faute sur elles met la question à zéro.';
-const EDN_MARKING = `Cotation des EDN. ${MARKING}`;
-const SITE_MARKING = `Questions à choix, cotées ici comme aux EDN. ${MARKING}`;
+/** How each kind of question is marked; a paper shows only the lines of the kinds it holds. */
+const MARKING: readonly { applies: (item: MarkedItem) => boolean; text: string }[] = [
+  { applies: (item) => item.type === 'qru', text: 'Une seule réponse possible : tout ou rien.' },
+  {
+    applies: (item) => item.type === 'qrm',
+    text: 'Plusieurs réponses : une erreur (bonne réponse oubliée, ou mauvaise cochée) laisse la moitié du point, deux erreurs un cinquième, trois erreurs rien.',
+  },
+  {
+    applies: (item) => ['qrp', 'qrp-longue', 'zone'].includes(item.type),
+    text: 'Nombre de réponses annoncé : chaque bonne réponse compte à parts égales.',
+  },
+  {
+    applies: (item) => (item.partial ?? []).length > 0,
+    text: 'Réponse courte : une réponse incomplète peut valoir la moitié.',
+  },
+  { applies: (item) => item.type === 'calcul', text: 'Réponse numérique, sur ce site : tout ou rien.' },
+  {
+    applies: (item) => (item.options ?? []).some((option) => option.mark !== undefined),
+    text: 'Certaines propositions sont indispensables ou inacceptables : une seule faute sur elles met la question à zéro.',
+  },
+];
+type MarkedItem = Pick<ExamItem, 'type' | 'options' | 'partial'>;
+
+const EDN_MARKING = 'Cotation des EDN.';
+const SITE_MARKING = 'Questions corrigées par le site : cotées ici comme aux EDN.';
 const LOCKED = 'Les questions arrivent une par une. Une réponse validée ne se change plus.';
 const SELF_MARKING =
   "Vous écrivez votre réponse, puis vous la corrigez vous-même : cochez dans la grille ce qui s'y trouve vraiment. La grille est celle du site, pas celle d'un jury.";
@@ -22,12 +45,14 @@ export const FORMATS: Record<ExamFormat, FormatInfo> = {
   'questions-isolees': {
     label: 'Questions isolées',
     progressive: false,
-    rules: ["Les questions sont indépendantes. Vous pouvez changer une réponse jusqu'à la fin.", EDN_MARKING],
+    rules: ["Les questions sont indépendantes. Vous pouvez changer une réponse jusqu'à la fin."],
+    marking: EDN_MARKING,
   },
   'dossier-progressif': {
     label: 'Dossier progressif',
     progressive: true,
-    rules: [LOCKED, EDN_MARKING],
+    rules: [LOCKED],
+    marking: EDN_MARKING,
   },
   exercice: {
     label: "Exercice d'application",
@@ -37,8 +62,8 @@ export const FORMATS: Record<ExamFormat, FormatInfo> = {
       LOCKED,
       WHOLE_PAPER,
       'Donnez les nombres seuls, sans unité.',
-      SITE_MARKING,
     ],
+    marking: SITE_MARKING,
   },
   'dossier-therapeutique': {
     label: 'Dossier thérapeutique et biologique',
@@ -48,8 +73,8 @@ export const FORMATS: Record<ExamFormat, FormatInfo> = {
       LOCKED,
       WHOLE_PAPER,
       SELF_MARKING,
-      SITE_MARKING,
     ],
+    marking: SITE_MARKING,
   },
   dispensation: {
     label: 'Dispensation et suivi pharmaceutique',
@@ -58,8 +83,8 @@ export const FORMATS: Record<ExamFormat, FormatInfo> = {
       'Entraînement au certificat de synthèse et aux EPOS. Leur forme exacte dépend de votre faculté.',
       LOCKED,
       SELF_MARKING,
-      SITE_MARKING,
     ],
+    marking: SITE_MARKING,
   },
   'lecture-critique': {
     label: "Lecture critique d'article",
@@ -67,18 +92,20 @@ export const FORMATS: Record<ExamFormat, FormatInfo> = {
     rules: [
       'Aux EDN, chaque article donne 13 à 17 questions en 1 h 30. Ici, vous lisez seulement un résumé, et il est fictif.',
       LOCKED,
-      EDN_MARKING,
     ],
+    marking: EDN_MARKING,
   },
   ordonnance: {
     label: "Rédaction d'une ordonnance",
     progressive: true,
-    rules: ["La forme de l'épreuve dépend de votre faculté ou de votre école.", LOCKED, SELF_MARKING, SITE_MARKING],
+    rules: ["La forme de l'épreuve dépend de votre faculté ou de votre école.", LOCKED, SELF_MARKING],
+    marking: SITE_MARKING,
   },
   consultation: {
     label: 'Consultation avec prescription',
     progressive: true,
-    rules: ["La forme de l'épreuve dépend de votre établissement.", LOCKED, SELF_MARKING, SITE_MARKING],
+    rules: ["La forme de l'épreuve dépend de votre établissement.", LOCKED, SELF_MARKING],
+    marking: SITE_MARKING,
   },
   station: {
     label: 'Station de 8 minutes',
@@ -88,8 +115,16 @@ export const FORMATS: Record<ExamFormat, FormatInfo> = {
       "À deux, c'est mieux : une personne lit la fiche du patient et répond. Seul, dites tout à voix haute.",
       SELF_MARKING,
     ],
+    marking: SITE_MARKING,
   },
 };
+
+/** The rules shown before a paper: those of its format, then the marking of the questions it holds. */
+export function paperRules(format: ExamFormat, items: readonly MarkedItem[]): string[] {
+  const { rules, marking } = FORMATS[format];
+  const lines = MARKING.filter(({ applies }) => items.some(applies)).map(({ text }) => text);
+  return lines.length === 0 ? rules : [...rules, [marking, ...lines].join(' ')];
+}
 
 export const ITEM_HINTS: Record<ItemType, (expected: number) => string> = {
   qru: () => 'Une seule réponse',
