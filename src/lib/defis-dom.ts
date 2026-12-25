@@ -448,10 +448,15 @@ class DefisPage {
         if (data) download('mes-donnees-defis.json', JSON.stringify(data, null, 2));
       });
     });
-    this.find('.deconnexion').addEventListener('click', () => {
+    const leave = this.find<HTMLButtonElement>('.deconnexion');
+    leave.addEventListener('click', () => {
+      leave.disabled = true;
       void this.attempt(async () => {
+        this.say('Déconnexion en cours…');
         await this.client.signOut();
         await this.refresh();
+      }).finally(() => {
+        leave.disabled = false;
       });
     });
     this.find('.supprimer').addEventListener('click', () => {

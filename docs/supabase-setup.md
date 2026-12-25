@@ -83,7 +83,7 @@ student who calls it.
 Supabase itself also keeps, for each signed-in device, the IP address and the browser
 (`auth.sessions`, erased with the account), and a log of sign-ins. When "Write audit logs to the
 database" is on (Authentication > Audit Logs), that log is the table `auth.audit_log_entries`: it
-holds the e-mail address and `delete_account` does not erase it. Turning it off avoids that; the
+holds the e-mail address and the date of each sign-in, and `delete_account` does not erase it. Turning it off avoids that; the
 entries already written stay.
 
 ## Privacy notice

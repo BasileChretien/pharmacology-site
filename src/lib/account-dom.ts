@@ -4,6 +4,7 @@ import type { KeyValueStore } from './progress-store';
 import { isEmail, loginMessageSent, SocialError, type SocialErrorKind } from './social';
 import type { Progress } from './srs';
 import { mergeProgress, sameProgress, synchronize, type SyncApi } from './sync';
+import { overWithin } from './within';
 
 /** What the page lends: its progress, a way to take a merged one, and its storage. */
 export interface AccountHooks {
@@ -59,6 +60,9 @@ export function forgetLastAccount(store: KeyValueStore): void {
 /** Answers come in bursts: one write a little after the last of them. */
 export const SEND_DELAY_MS = 4000;
 
+/** How long signing out waits for the last sync: the cards stay on the device anyway. */
+const LAST_SYNC_LIMIT_MS = 4000;
+
 const ERRORS: Partial<Record<SocialErrorKind, string>> = {
   bad_login_code: 'Ce code de connexion est faux ou a expiré. Demandez-en un nouveau.',
   too_many_requests: 'Trop de demandes en peu de temps. Réessayez dans quelques minutes.',
@@ -68,6 +72,7 @@ const ERRORS: Partial<Record<SocialErrorKind, string>> = {
 const NO_ANSWER = "Le serveur n'a pas répondu. Vérifiez votre connexion, puis réessayez.";
 const SYNC_LATER =
   "Le serveur n'a pas répondu. Votre progression reste sur cet appareil et sera envoyée à la prochaine synchronisation.";
+const SIGNING_OUT = 'Déconnexion en cours…';
 const hour = new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short' });
 
 export function mountAccount(
@@ -167,7 +172,8 @@ export function mountAccount(
       if (!sameProgress(result, merged)) schedule();
       say(`Progression synchronisée à ${hour.format(now())}.`);
     } catch (error) {
-      say(explain(error, SYNC_LATER));
+      // Signed out meanwhile: the page no longer speaks of that account.
+      if (me === user) say(explain(error, SYNC_LATER));
     }
   }
 
@@ -175,10 +181,13 @@ export function mountAccount(
     stopTimer();
     if (!active() || erasing) return Promise.resolve();
     const user = me!;
-    running ??= syncOnce(user).finally(() => {
-      running = null;
+    if (running) return running;
+    const mine = syncOnce(user).finally(() => {
+      // A sync left behind by a sign-out must not hide the one that followed it.
+      if (running === mine) running = null;
     });
-    return running;
+    running = mine;
+    return mine;
   }
 
   function schedule(): void {
@@ -207,7 +216,8 @@ export function mountAccount(
     const wasActive = before === me && !typedHere;
     show('connecte');
     markReady();
-    if (active() && !wasActive) await syncNow();
+    // Not waited for: a silent server would hold up every later reading of the session.
+    if (active() && !wasActive) void syncNow();
   }
 
   /** One read of the session at a time: sign-in announces itself twice. */
@@ -287,19 +297,25 @@ export function mountAccount(
 
   find('.synchroniser')?.addEventListener('click', () => void syncNow());
 
-  find('.deconnexion')?.addEventListener('click', () => {
+  const leave = find<HTMLButtonElement>('.deconnexion');
+  leave?.addEventListener('click', () => {
+    leave.disabled = true;
+    say(SIGNING_OUT);
     void attempt(async () => {
-      // What this device holds goes out first: nothing is lost by signing out.
-      await syncNow();
+      // What this device holds goes out first, if the server answers. Otherwise it stays here.
+      if (!(await overWithin(syncNow(), LAST_SYNC_LIMIT_MS))) running = null;
+      say(SIGNING_OUT);
       await api.signOut();
       await refresh();
       say('Vous êtes déconnecté. Votre progression reste sur cet appareil.');
-    }, "La déconnexion n'a pas abouti. Vérifiez votre connexion, puis réessayez.");
+    }, "La déconnexion n'a pas abouti. Vérifiez votre connexion, puis réessayez.").finally(() => {
+      leave.disabled = false;
+    });
   });
 
   find('.supprimer-compte')?.addEventListener('click', () => {
     const sure = hooks.ask(
-      'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. La progression de cet appareil est conservée.',
+      'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. La progression de cet appareil est conservée.',
     );
     if (!sure) return;
     void attempt(async () => {

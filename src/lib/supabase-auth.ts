@@ -2,6 +2,7 @@
 // Browser only. No password exists: a message carries a link and, if its template says so, a one-time code.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { SocialError } from './social';
+import { overWithin } from './within';
 
 export interface Failure {
   message?: string;
@@ -31,14 +32,19 @@ export function check<T>(result: { data: T; error: Failure | null }): T {
 const NOTE_LIMIT_MS = 3000;
 /** Pause before the second and last try, when the first one failed. */
 const NOTE_RETRY_MS = 500;
+/** How long signing out then waits for the library, which may be waiting for the server. */
+const SIGN_OUT_LIMIT_MS = 2000;
 /** The database does not have the function yet: trying again changes nothing. */
 const FUNCTION_MISSING = 'PGRST202';
 
 export class AuthClient {
   protected readonly supabase: SupabaseClient;
+  /** Where the library keeps the session: its own default name, set here to be sure of it. */
+  private readonly sessionName: string;
 
   constructor(url: string, key: string) {
-    this.supabase = createClient(url, key);
+    this.sessionName = `sb-${new URL(url).hostname.split('.')[0]}-auth-token`;
+    this.supabase = createClient(url, key, { auth: { storageKey: this.sessionName } });
   }
 
   /** The signed-in student, or null. */
@@ -92,24 +98,24 @@ export class AuthClient {
     await this.tryNote();
   }
 
-  /** Settles after NOTE_LIMIT_MS at most, and never fails. */
-  private async noteActivity(): Promise<void> {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const limit = new Promise<void>((resolve) => {
-      timer = setTimeout(resolve, NOTE_LIMIT_MS);
-    });
-    await Promise.race([this.noteWithRetry(), limit]);
-    clearTimeout(timer);
-  }
-
-  /** Signs this device out; other devices stay signed in. */
+  /**
+   * Signs this device out; other devices stay signed in. Takes NOTE_LIMIT_MS and
+   * SIGN_OUT_LIMIT_MS at most: on a shared computer, a frozen network must not keep the
+   * student signed in. Fails only if the browser refuses to remove the session.
+   */
   async signOut(): Promise<void> {
     // The session goes, and with it the trace of this visit: the server notes the date first,
-    // or the account could pass for unused. A failure or a silent server never keeps the
-    // student signed in: on a shared computer, leaving comes first.
-    await this.noteActivity();
-    const { error } = await this.supabase.auth.signOut({ scope: 'local' });
-    if (error) throw toError(error);
+    // or the account could pass for unused.
+    await overWithin(this.noteWithRetry(), NOTE_LIMIT_MS);
+    // The library removes the session, then tells the server. An error at that point leaves
+    // nothing on the device. It can also wait for the server first, to renew an old session.
+    const over = await overWithin(this.supabase.auth.signOut({ scope: 'local' }), SIGN_OUT_LIMIT_MS);
+    try {
+      localStorage.removeItem(this.sessionName);
+    } catch {
+      // Storage is blocked: the session was in memory, and gone if the library was done.
+      if (!over) throw new SocialError('network');
+    }
   }
 
   /** Removes the account and everything attached to it on the server. Cannot be undone. */

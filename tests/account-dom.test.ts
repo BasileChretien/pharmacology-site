@@ -468,6 +468,53 @@ describe('leaving', () => {
     expect(page.shown()).toEqual(['connecte']);
   });
 
+  it('signs out when the last sync never gets an answer, and starts afresh at the next sign-in', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    const pull = vi.spyOn(page.api, 'pull').mockReturnValue(new Promise(() => {}));
+    await page.click('.deconnexion');
+    expect(page.status()).toBe('Déconnexion en cours…');
+    expect(page.find<HTMLButtonElement>('.deconnexion').disabled).toBe(true);
+    await vi.advanceTimersByTimeAsync(4000);
+    await settle();
+    expect(await page.api.currentUser()).toBeNull();
+    expect(page.shown()).toEqual(['connexion']);
+    expect(page.status()).toContain('déconnecté');
+    expect(page.find<HTMLButtonElement>('.deconnexion').disabled).toBe(false);
+    expect(Object.keys(page.progress())).toEqual(['l/a']);
+
+    pull.mockRestore();
+    await page.signIn();
+    expect(page.status()).toContain('Progression synchronisée');
+  });
+
+  it('signs out while the first sync of the page still waits for the server', async () => {
+    localStorage.setItem(LINKED_KEY, 'demo-me');
+    const api = await signedIn();
+    vi.useFakeTimers();
+    vi.spyOn(api, 'pull').mockReturnValue(new Promise(() => {}));
+    const page = await mount({ 'l/a': card(3) }, api);
+    await page.click('.deconnexion');
+    await vi.advanceTimersByTimeAsync(4000);
+    await settle();
+    expect(page.shown()).toEqual(['connexion']);
+    expect(page.status()).toContain('déconnecté');
+  });
+
+  it('keeps the word of a sync that fails late off the page once signed out', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    let fail = (_error: Error): void => {};
+    vi.spyOn(page.api, 'pull').mockReturnValue(new Promise((_, reject) => (fail = reject)));
+    await page.click('.deconnexion');
+    await vi.advanceTimersByTimeAsync(4000);
+    fail(new SocialError('network'));
+    await settle();
+    expect(page.status()).toContain('déconnecté');
+  });
+
   it('deletes the account only after the reader confirms', async () => {
     const page = await mount({ 'l/a': card(3) });
     await page.signIn();
