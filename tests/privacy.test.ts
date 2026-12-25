@@ -133,3 +133,15 @@ describe('the links to the page', () => {
     }
   });
 });
+
+describe('what the other pages say about progress', () => {
+  it('never says that it stays on the device without naming the account', () => {
+    const plain = (...path: string[]): string => read('src', 'pages', ...path).replace(/\s+/g, ' ');
+    const review = plain('revision', 'index.astro');
+    expect(review).toContain('Sans compte, votre progression reste sur cet appareil.');
+    expect(review).not.toMatch(/dans ce navigateur uniquement/);
+    const install = plain('installer', 'index.astro');
+    expect(install).toMatch(/reste sur l'appareil, sauf si vous la synchronisez/);
+    expect(install).not.toMatch(/pas de compte,/);
+  });
+});
