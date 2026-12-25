@@ -55,6 +55,7 @@ export const examItemSchema = z
   })
   .superRefine((item, ctx) => {
     const fail = (message: string): void => ctx.addIssue({ code: 'custom', message: `${item.id}: ${message}` });
+    if (item.partial && item.type !== 'qroc') fail('only a short answer accepts incomplete answers.');
     if (isChoice(item.type)) {
       const [min, max] = OPTION_COUNT[item.type]!;
       const options = item.options ?? [];

@@ -7,7 +7,7 @@ interface FormatInfo {
   /** One question at a time, locked once validated. */
   progressive: boolean;
   rules: string[];
-  /** Introduces the marking of the questions the site marks itself. */
+  /** Introduces the lines of `MARKING`, the rules taken from the EDN. */
   marking: string;
 }
 
@@ -34,7 +34,7 @@ const EXACT_SHORT_ANSWER = "Réponse courte : tout ou rien dans cette épreuve, 
 type MarkedItem = Pick<ExamItem, 'type' | 'options' | 'partial'>;
 
 function hasPartial(item: MarkedItem): boolean {
-  return (item.partial ?? []).length > 0;
+  return item.type === 'qroc' && (item.partial ?? []).length > 0;
 }
 
 const EDN_MARKING = 'Cotation des EDN.';
