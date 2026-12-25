@@ -11,7 +11,7 @@ interface FormatInfo {
   marking: string;
 }
 
-/** How each kind of question is marked; a paper shows only the lines of the kinds it holds. */
+/** How the EDN mark each kind of question; a paper shows only the lines of the kinds it holds. */
 const MARKING: readonly { applies: (item: MarkedItem) => boolean; text: string }[] = [
   { applies: (item) => item.type === 'qru', text: 'Une seule réponse possible : tout ou rien.' },
   {
@@ -23,19 +23,16 @@ const MARKING: readonly { applies: (item: MarkedItem) => boolean; text: string }
     text: 'Nombre de réponses annoncé : chaque bonne réponse compte à parts égales.',
   },
   {
-    applies: (item) => (item.partial ?? []).length > 0,
-    text: 'Réponse courte : une réponse incomplète peut valoir la moitié.',
-  },
-  { applies: (item) => item.type === 'calcul', text: 'Réponse numérique, sur ce site : tout ou rien.' },
-  {
     applies: (item) => (item.options ?? []).some((option) => option.mark !== undefined),
     text: 'Certaines propositions sont indispensables ou inacceptables : une seule faute sur elles met la question à zéro.',
   },
 ];
+/** The site's own rule, so it stays apart from the EDN marking. */
+const NUMERIC_MARKING = 'Réponse numérique : tout ou rien. Cette règle est celle du site.';
 type MarkedItem = Pick<ExamItem, 'type' | 'options' | 'partial'>;
 
 const EDN_MARKING = 'Cotation des EDN.';
-const SITE_MARKING = 'Questions corrigées par le site : cotées ici comme aux EDN.';
+const SITE_MARKING = "Ici, même cotation qu'aux EDN.";
 const LOCKED = 'Les questions arrivent une par une. Une réponse validée ne se change plus.';
 const SELF_MARKING =
   "Vous écrivez votre réponse, puis vous la corrigez vous-même : cochez dans la grille ce qui s'y trouve vraiment. La grille est celle du site, pas celle d'un jury.";
@@ -119,11 +116,24 @@ export const FORMATS: Record<ExamFormat, FormatInfo> = {
   },
 };
 
+/** Half the points exist only where the paper lists incomplete answers it accepts. */
+function shortAnswerRule(shortAnswers: readonly MarkedItem[]): string {
+  return shortAnswers.some((item) => (item.partial ?? []).length > 0)
+    ? 'Réponse courte : une réponse incomplète peut valoir la moitié.'
+    : 'Réponse courte : tout ou rien.';
+}
+
 /** The rules shown before a paper: those of its format, then the marking of the questions it holds. */
 export function paperRules(format: ExamFormat, items: readonly MarkedItem[]): string[] {
   const { rules, marking } = FORMATS[format];
   const lines = MARKING.filter(({ applies }) => items.some(applies)).map(({ text }) => text);
-  return lines.length === 0 ? rules : [...rules, [marking, ...lines].join(' ')];
+  const shortAnswers = items.filter((item) => item.type === 'qroc');
+  if (shortAnswers.length > 0) lines.push(shortAnswerRule(shortAnswers));
+  return [
+    ...rules,
+    ...(lines.length > 0 ? [[marking, ...lines].join(' ')] : []),
+    ...(items.some((item) => item.type === 'calcul') ? [NUMERIC_MARKING] : []),
+  ];
 }
 
 export const ITEM_HINTS: Record<ItemType, (expected: number) => string> = {

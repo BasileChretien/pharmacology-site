@@ -51,10 +51,18 @@ describe('exam files', () => {
       /<details class="role"([^>]*)>\s*<summary>([^<]*)<\/summary>([\s\S]*?)<\/details>/.exec(source)!;
     expect(opening, 'the sheet starts closed').toBe('');
     expect(summary).not.toContain('{');
-    // Nothing of the role is written anywhere else on the page: every use is inside the sheet.
-    const uses = (text: string): number => text.match(/exam\.role\.|\brole\b\s*[},]/g)?.length ?? 0;
-    expect(uses(body!)).toBeGreaterThan(0);
-    expect(uses(source)).toBe(uses(body!));
+    expect(body).toContain('exam.role.who');
+    // Outside the sheet, the page may only ask whether there is a role, and never use the exam whole.
+    const page = readFileSync(join(process.cwd(), 'src', 'pages', 'examens', '[slug].astro'), 'utf8');
+    for (const text of [source.replace(/<details class="role"[\s\S]*?<\/details>/, ''), page]) {
+      const rest = text
+        .replace(/^\s*\/\/.*$/gm, '')
+        .replace(/const \{ exam, [^}]*\} =/, '')
+        .replace('exam.role && (', '')
+        .replace(/\brole="[^"]*"/g, '');
+      expect(rest).not.toMatch(/\brole\b/);
+      expect(rest).not.toMatch(/(?<![-\w])exam\b(?![.-])/);
+    }
   });
 
   describe.each(files)('%s', (file) => {
@@ -68,11 +76,16 @@ describe('exam files', () => {
       expect(/Plusieurs réponses/.test(rules)).toBe(has('qrm'));
       expect(/Nombre de réponses annoncé/.test(rules)).toBe(has('qrp', 'qrp-longue', 'zone'));
       expect(/Réponse numérique/.test(rules)).toBe(has('calcul'));
-      expect(/Réponse courte/.test(rules)).toBe(items.some((item) => (item.partial ?? []).length > 0));
+      expect(/Réponse courte/.test(rules)).toBe(has('qroc'));
+      expect(/peut valoir la moitié/.test(rules)).toBe(items.some((item) => (item.partial ?? []).length > 0));
       expect(/indispensables ou inacceptables/.test(rules)).toBe(
         items.some((item) => item.options?.some((option) => option.mark)),
       );
-      expect(/EDN\./.test(rules)).toBe(items.some((item) => item.type !== 'redaction'));
+      expect(/otation (des|qu'aux) EDN\./.test(rules)).toBe(
+        items.some((item) => !['redaction', 'calcul'].includes(item.type)),
+      );
+      // The numeric rule is the site's own: never in the paragraph that quotes the EDN.
+      expect(paperRules(exam.format, items).filter((rule) => /numérique/.test(rule) && /EDN/.test(rule))).toEqual([]);
     });
 
     it('points to known tracks, programme entries and lessons', () => {
