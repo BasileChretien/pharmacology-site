@@ -22,13 +22,24 @@ shows no account. Everything below is done once, by the owner of the project.
 
 Run the files of `supabase/migrations/` in order, in the SQL editor of the project (or with
 `npx supabase db push` once the CLI is linked to the project). When a later change adds a
-file there, run the new file the same way: the site does not do it. They create six tables
-(`profiles`, `friend_codes`, `friendships`, `duels`, `friend_code_misses`, `progress`), their row-level security, and four
-functions (`add_friend`, `answer_duel`, `delete_account`, `are_friends`).
+file there, run the new file the same way: the site does not do it. They create seven tables
+(`profiles`, `friend_codes`, `friendships`, `duels`, `friend_code_misses`, `progress`, `account_activity`), their
+row-level security, the four functions the site calls (`add_friend`, `answer_duel`, `delete_account`,
+`note_activity`), the daily job's `delete_unused_accounts`, and helpers for the access rules and triggers.
 
-The last two files, `20261210000000_progress_sync.sql` and
-`20261211000000_progress_bounds.sql`, are the optional account's: run them, in that order, before
+The files `20261210000000_progress_sync.sql` and
+`20261211000000_progress_bounds.sql` are the optional account's: run them, in that order, before
 the review page is built with the two public values, or signing in there ends on an error.
+
+The file `20261225000000_unused_accounts.sql` deletes, every day at 03:17 UTC, the accounts
+with no activity for two years. It adds the table `account_activity` (the date of the last
+sign-out, because signing out erases the session that shows the visits) and turns on the extension `pg_cron`. After running it, check that
+the job exists: `select jobname, schedule, active from cron.job;` must list
+`delete-unused-accounts`. If the editor showed a warning about `pg_cron`, nothing is scheduled:
+turn the extension on under Integrations > Cron, then run the last block of the file again. The
+runs are listed in `cron.job_run_details`. Only then set `autoDeletion` to `true` in
+`src/lib/privacy.ts`: until that day the privacy page says that nothing is deleted automatically.
+Nothing warns a student before the deletion (the CNIL recommends a warning, without requiring it).
 
 ## 3. Sign-in by e-mail
 
@@ -65,11 +76,39 @@ right-or-wrong mark per question and per player, with the dates of creation and 
 and the number of unknown friend codes typed in the current hour. No free text there. For a
 student who types the sign-in code on the review page or switches syncing on there: one row with, for each review card started, its id, its
 dates and its scheduling numbers. The server bounds the size of that row and its number of cards; it does not bound
-how often it is rewritten, nor check the content of a card, which only its owner can read. `delete_account` removes all of it for the
+how often it is rewritten, nor check the content of a card, which only its owner can read. For a student who has
+signed out at least once: the date of the last sign-out (`account_activity`). `delete_account` removes all of it for the
 student who calls it.
 
-## Still to decide before students use it
+Supabase itself also keeps, for each signed-in device, the IP address and the browser
+(`auth.sessions`, erased with the account), and a log of sign-ins. When "Write audit logs to the
+database" is on (Authentication > Audit Logs), that log is the table `auth.audit_log_entries`: it
+holds the e-mail address and `delete_account` does not erase it. Turning it off avoids that; the
+entries already written stay.
 
-- The privacy notice of the site (controller, legal basis, retention, contact).
-- A data processing agreement with Supabase, and the custom SMTP provider.
-- How long a duel and an unused account are kept.
+## Privacy notice
+
+The page `/confidentialite/` is the notice. What it says about decisions and storage is in
+`src/lib/privacy.ts`; `tests/privacy.test.ts` fails when the page does not describe a table, or a
+storage key written as a `KEY` constant or passed as text to the storage.
+
+Decided by Basile on 2026-12-25: controller Basile Chrétien, in his own name; legal basis, the
+contract (GDPR article 6(1)(b)); accounts from 15 years of age, stated and not checked; an unused
+account deleted after two years, automatically; a duel kept as long as both accounts exist.
+
+Sources read on 2026-12-25: GDPR articles 6, 8, 12, 13 and 15 to 22 (cnil.fr, chapters 2 and 3 of the
+regulation); CNIL pages on informing people, on the contract as a legal basis, on complaints, on
+trackers (questions and answers, question 18), on parental consent under 15, and its questions
+and answers on commercial management (two years for an unused account); the Supabase processing
+addendum and the GitHub Pages documentation. Not read: the French rules on the legal notices of
+a site (LCEN, "mentions légales"), a separate duty.
+
+## Still to do before students use it
+
+Each point below has its field in `src/lib/privacy.ts`; the page lists it as open until then.
+
+- `contact`: create the contact address, and publish it.
+- `mailProvider`: choose the custom SMTP provider. The built-in sender writes only to the members
+  of the Supabase team, two messages an hour.
+- `autoDeletion`: run the migration of step 2 and check its job.
+- `processingAgreement`: read and confirm the data processing agreement with Supabase.

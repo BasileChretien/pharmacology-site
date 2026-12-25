@@ -27,6 +27,13 @@ export function check<T>(result: { data: T; error: Failure | null }): T {
   return result.data;
 }
 
+/** How long signing out waits for the server to note the date of the visit. */
+const NOTE_LIMIT_MS = 3000;
+/** Pause before the second and last try, when the first one failed. */
+const NOTE_RETRY_MS = 500;
+/** The database does not have the function yet: trying again changes nothing. */
+const FUNCTION_MISSING = 'PGRST202';
+
 export class AuthClient {
   protected readonly supabase: SupabaseClient;
 
@@ -69,8 +76,38 @@ export class AuthClient {
     if (error) throw toError(error);
   }
 
+  /** One try at noting the visit. True when there is no point in trying again. */
+  private async tryNote(): Promise<boolean> {
+    try {
+      const { error } = await this.supabase.rpc('note_activity');
+      return !error || error.code === FUNCTION_MISSING;
+    } catch {
+      return false;
+    }
+  }
+
+  private async noteWithRetry(): Promise<void> {
+    if (await this.tryNote()) return;
+    await new Promise((resolve) => setTimeout(resolve, NOTE_RETRY_MS));
+    await this.tryNote();
+  }
+
+  /** Settles after NOTE_LIMIT_MS at most, and never fails. */
+  private async noteActivity(): Promise<void> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const limit = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, NOTE_LIMIT_MS);
+    });
+    await Promise.race([this.noteWithRetry(), limit]);
+    clearTimeout(timer);
+  }
+
   /** Signs this device out; other devices stay signed in. */
   async signOut(): Promise<void> {
+    // The session goes, and with it the trace of this visit: the server notes the date first,
+    // or the account could pass for unused. A failure or a silent server never keeps the
+    // student signed in: on a shared computer, leaving comes first.
+    await this.noteActivity();
     const { error } = await this.supabase.auth.signOut({ scope: 'local' });
     if (error) throw toError(error);
   }
