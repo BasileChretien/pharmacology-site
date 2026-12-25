@@ -97,7 +97,7 @@ export const SERVER_ITEMS: readonly StoredItem[] = [
 /** How long an account is kept, without promising a deletion that nothing performs. */
 export function retentionText(facts: PrivacyFacts): string {
   return facts.autoDeletion
-    ? "Un compte sans activité depuis deux ans est supprimé automatiquement, avec tout ce qui lui est rattaché. Aucun message ne vous prévient avant. Pour le garder, il suffit de vous connecter, d'ouvrir la page Défis en étant connecté, ou d'ouvrir la page Révision sur un appareil synchronisé."
+    ? "Un compte sans activité depuis deux ans est supprimé automatiquement, avec tout ce qui lui est rattaché. Aucun message ne vous prévient avant. Pour le garder, il suffit de vous connecter ou, en étant connecté, d'ouvrir la page Défis ou, sur un appareil synchronisé, la page Révision."
     : "La durée retenue est de deux ans sans activité, mais la suppression automatique n'est pas encore en service : aujourd'hui, un compte inutilisé reste sur le serveur tant que vous ne le supprimez pas.";
 }
 

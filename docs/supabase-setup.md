@@ -22,9 +22,10 @@ shows no account. Everything below is done once, by the owner of the project.
 
 Run the files of `supabase/migrations/` in order, in the SQL editor of the project (or with
 `npx supabase db push` once the CLI is linked to the project). When a later change adds a
-file there, run the new file the same way: the site does not do it. They create six tables
-(`profiles`, `friend_codes`, `friendships`, `duels`, `friend_code_misses`, `progress`), their row-level security, and four
-functions (`add_friend`, `answer_duel`, `delete_account`, `are_friends`).
+file there, run the new file the same way: the site does not do it. They create seven tables
+(`profiles`, `friend_codes`, `friendships`, `duels`, `friend_code_misses`, `progress`, `account_activity`), their
+row-level security, the four functions the site calls (`add_friend`, `answer_duel`, `delete_account`,
+`note_activity`), the daily job's `delete_unused_accounts`, and helpers for the access rules and triggers.
 
 The files `20261210000000_progress_sync.sql` and
 `20261211000000_progress_bounds.sql` are the optional account's: run them, in that order, before
@@ -75,7 +76,8 @@ right-or-wrong mark per question and per player, with the dates of creation and 
 and the number of unknown friend codes typed in the current hour. No free text there. For a
 student who types the sign-in code on the review page or switches syncing on there: one row with, for each review card started, its id, its
 dates and its scheduling numbers. The server bounds the size of that row and its number of cards; it does not bound
-how often it is rewritten, nor check the content of a card, which only its owner can read. `delete_account` removes all of it for the
+how often it is rewritten, nor check the content of a card, which only its owner can read. For a student who has
+signed out at least once: the date of the last sign-out (`account_activity`). `delete_account` removes all of it for the
 student who calls it.
 
 Supabase itself also keeps, for each signed-in device, the IP address and the browser

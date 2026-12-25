@@ -79,6 +79,10 @@ describe('what is not settled', () => {
     expect(read('supabase', 'migrations', '20261225000000_unused_accounts.sql')).toContain("interval '2 years'");
     expect(retentionText(SETTLED)).toContain('deux ans');
   });
+
+  it('says that opening a page counts only when signed in', () => {
+    expect(retentionText(SETTLED)).toMatch(/en étant connecté, d'ouvrir la page Défis ou\b.*la page Révision/);
+  });
 });
 
 describe('the text of the page', () => {
@@ -86,6 +90,14 @@ describe('the text of the page', () => {
     // Astro drops a line break before a tag: "son" and "accord" would be glued.
     const page = read('src', 'pages', 'confidentialite', 'index.astro');
     expect(page).not.toMatch(/[^\s>}]\r?\n\s*<a\b/);
+  });
+});
+
+describe('the list on the duels page', () => {
+  it('names the sign-in and sign-out dates and what is kept for each device', () => {
+    const page = read('src', 'pages', 'defis', 'index.astro').replace(/\s+/g, ' ');
+    expect(page).toContain('de vos connexions et de votre dernière déconnexion');
+    expect(page).toContain("l'adresse IP et le type de navigateur");
   });
 });
 

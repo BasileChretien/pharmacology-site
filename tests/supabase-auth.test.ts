@@ -37,10 +37,24 @@ describe('signing out', () => {
     expect(calls).toEqual(['note_activity', 'signOut']);
   });
 
+  it('tries once more when the server fails for a moment', async () => {
+    vi.useFakeTimers();
+    rpc.mockResolvedValueOnce({ data: null, error: { message: 'unavailable' } });
+    rpc.mockImplementation(async (name: string) => {
+      calls.push(name);
+      return { data: null, error: null };
+    });
+    const done = new AuthClient('https://example.test', 'key').signOut();
+    await vi.advanceTimersByTimeAsync(3000);
+    await done;
+    expect(calls).toEqual(['note_activity', 'signOut']);
+  });
+
   it('goes on when the server does not know the function yet', async () => {
     rpc.mockResolvedValue({ data: null, error: { code: 'PGRST202', message: 'not found' } });
     await new AuthClient('https://example.test', 'key').signOut();
     expect(calls).toEqual(['signOut']);
+    expect(rpc).toHaveBeenCalledTimes(1);
   });
 
   it('does not wait for a server that never answers', async () => {
@@ -56,5 +70,6 @@ describe('signing out', () => {
     rpc.mockRejectedValue(new Error('offline'));
     await new AuthClient('https://example.test', 'key').signOut();
     expect(calls).toEqual(['signOut']);
+    expect(rpc).toHaveBeenCalledTimes(2);
   });
 });
