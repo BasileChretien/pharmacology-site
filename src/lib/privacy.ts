@@ -1,0 +1,126 @@
+// What the privacy page (/confidentialite/) says that depends on a decision or on the code.
+// tests/privacy.test.ts holds the two lists to the code: a new table, or a storage key written
+// as a KEY constant or passed as text to the storage, fails there until it is described here.
+
+export interface PrivacyFacts {
+  /** The controller: who decides why and how the data are used. */
+  controller: string;
+  /** Published contact address. Null until Basile has created and given it. */
+  contact: string | null;
+  /** The service that sends the sign-in messages. Null until chosen. */
+  mailProvider: string | null;
+  /**
+   * True only once supabase/migrations/20261225000000_unused_accounts.sql has been run on the
+   * live database and its daily job seen there: the page then promises the deletion.
+   */
+  autoDeletion: boolean;
+  /** True once the processing agreement with Supabase is confirmed. */
+  processingAgreement: boolean;
+  minimumAge: number;
+  /** Date of the last change of the notice. */
+  updated: string;
+}
+
+export const PRIVACY: PrivacyFacts = {
+  controller: 'Basile Chrétien',
+  contact: null,
+  mailProvider: null,
+  autoDeletion: false,
+  processingAgreement: false,
+  minimumAge: 15,
+  updated: '2026-12-25',
+};
+
+export interface StoredItem {
+  /** Storage keys or table names in the code. */
+  names: readonly string[];
+  /** The sentence on the page. */
+  says: string;
+}
+
+/** What the site writes in the browser. */
+export const DEVICE_ITEMS: readonly StoredItem[] = [
+  {
+    names: ['progression-v1'],
+    says: 'votre progression : pour chaque carte commencée, ses dates et ses réglages de révision ;',
+  },
+  { names: ['partiel-v1'], says: 'votre partiel : sa date et les leçons cochées ;' },
+  {
+    names: ['filiere', 'mode-revision', 'theme'],
+    says: 'vos réglages : filière, mode de révision, thème clair ou sombre ;',
+  },
+  {
+    names: ['pharmaco:maj-plus-tard'],
+    says: "le fait d'avoir fermé le message de mise à jour, jusqu'à la fermeture de l'onglet ;",
+  },
+  {
+    names: ['compte-synchronise', 'compte-dernier'],
+    says: "si vous synchronisez cet appareil : l'identifiant technique du compte synchronisé et du dernier compte utilisé ;",
+  },
+  {
+    // Written by the Supabase library itself, under a name made from the project's address.
+    names: ['sb-<project>-auth-token'],
+    says: 'si vous êtes connecté : votre session, avec votre adresse e-mail ;',
+  },
+  {
+    // The service worker's cache (see astro.config.mjs).
+    names: ['service-worker-cache'],
+    says: 'une copie des pages du site, pour les lire sans connexion.',
+  },
+];
+
+/** What the server keeps for an account. */
+export const SERVER_ITEMS: readonly StoredItem[] = [
+  {
+    names: ['auth.users', 'auth.sessions', 'account_activity'],
+    says: "votre adresse e-mail, les dates de création du compte, de connexion et de dernière déconnexion et, pour chaque appareil connecté, l'adresse IP et le type de navigateur ;",
+  },
+  {
+    names: ['progress'],
+    says: 'si vous synchronisez : pour chaque carte commencée, son identifiant, ses dates et ses réglages de révision, et la date du dernier envoi ;',
+  },
+  {
+    names: ['profiles', 'friend_codes'],
+    says: 'si vous utilisez les défis : votre pseudonyme tiré au sort, sa date de création et votre code ami ;',
+  },
+  { names: ['friendships'], says: 'la liste de vos amis et la date de chaque amitié ;' },
+  {
+    names: ['duels'],
+    says: 'pour chaque duel : les deux joueurs, la leçon, la filière, les questions, les réponses justes ou fausses de chacun, les dates de création et de réponse ;',
+  },
+  {
+    names: ['friend_code_misses'],
+    says: "si vous avez saisi des codes ami inconnus : leur nombre et l'heure du premier, pour empêcher de deviner un code.",
+  },
+];
+
+/** How long an account is kept, without promising a deletion that nothing performs. */
+export function retentionText(facts: PrivacyFacts): string {
+  return facts.autoDeletion
+    ? "Un compte sans activité depuis deux ans est supprimé automatiquement, avec tout ce qui lui est rattaché. Aucun message ne vous prévient avant. Pour le garder, il suffit de vous connecter ou, en étant connecté, d'ouvrir la page Défis ou, sur un appareil synchronisé, la page Révision."
+    : "La durée retenue est de deux ans sans activité, mais la suppression automatique n'est pas encore en service : aujourd'hui, un compte inutilisé reste sur le serveur tant que vous ne le supprimez pas.";
+}
+
+export function contactText(facts: PrivacyFacts): string {
+  return facts.contact
+    ? `Pour toute question sur vos données, écrivez à ${facts.contact}.`
+    : "L'adresse de contact n'est pas encore fixée. Elle sera publiée ici avant l'ouverture du site aux étudiants.";
+}
+
+export function mailText(facts: PrivacyFacts): string {
+  return facts.mailProvider
+    ? `${facts.mailProvider} envoie les messages de connexion et reçoit pour cela votre adresse e-mail.`
+    : "Le service qui enverra les messages de connexion n'est pas encore choisi. Il recevra votre adresse e-mail et sera nommé ici avant l'ouverture. D'ici là, l'envoi passe par le service d'essai de Supabase.";
+}
+
+/** What is still open, in the reader's words; empty once everything is settled. */
+export function openPoints(facts: PrivacyFacts): string[] {
+  return [
+    facts.contact === null && "l'adresse de contact",
+    facts.mailProvider === null && "le service d'envoi des messages de connexion",
+    !facts.autoDeletion && 'la mise en service de la suppression automatique des comptes inutilisés',
+    !facts.processingAgreement && "la confirmation de l'accord de traitement des données avec Supabase",
+  ]
+    .filter((point): point is string => point !== false)
+    .map((point, i, all) => `${point}${i === all.length - 1 ? '.' : ' ;'}`);
+}

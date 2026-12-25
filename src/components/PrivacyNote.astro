@@ -1,0 +1,15 @@
+---
+// The first layer of the privacy notice, next to each form that asks for an e-mail address:
+// who, what for, which rights, and the link to the full page.
+import { PRIVACY } from '../lib/privacy';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<p class="meta note-confidentialite">
+  Compte réservé aux personnes de {PRIVACY.minimumAge} ans et plus. {PRIVACY.controller}, responsable du
+  site, utilise votre adresse pour gérer votre compte et vous connecter, rien d'autre. Vous pouvez
+  consulter, exporter ou supprimer vos données : <a href={`${base}confidentialite/`}
+    >confidentialité et droits</a
+  >.
+</p>
