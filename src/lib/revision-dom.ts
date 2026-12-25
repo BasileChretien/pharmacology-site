@@ -51,13 +51,14 @@ function readDeck(root: ParentNode): DeckCard[] {
 /**
  * Runs `change`, then scrolls by what `box` moved, so that a reader who is on it stays on it.
  * Done here because some browsers, Safari for one, do not hold the page when a block above
- * changes height. A reader who still sees the top of `above` is reading that: nothing scrolls.
+ * changes height. The reader is on `box` when it starts in the upper half of the screen and the
+ * top of `above` is off it; anyone else is reading something else, and nothing scrolls.
  */
 export function holdInPlace(box: HTMLElement | null, above: HTMLElement | null, change: () => void): void {
   const before = box?.getBoundingClientRect();
   const onBox =
     before !== undefined &&
-    before.top < window.innerHeight &&
+    before.top < window.innerHeight / 2 &&
     before.bottom > 0 &&
     (above?.getBoundingClientRect().top ?? 0) < 0;
   change();
@@ -312,14 +313,16 @@ export function mountRevision(root: HTMLElement): void {
       linkProblem: problem,
       write: (merged) => {
         progress = merged;
-        if (!saveProgress(localStorage, progress)) {
-          say("La progression reçue n'a pas pu être enregistrée sur cet appareil.");
-        }
-        document.dispatchEvent(new Event(PROGRESS_EVENT));
-        // A revealed card stays; counters and summary follow. The focus is not taken: the page
-        // would jump to the card while the reader is elsewhere, on the account section for one.
         const shown = cardBox?.hidden ? emptyBox : cardBox;
+        // All that can change a height above the account is inside: the message, the count in the
+        // menu, the card.
         holdInPlace(box, shown, () => {
+          if (!saveProgress(localStorage, progress)) {
+            say("La progression reçue n'a pas pu être enregistrée sur cet appareil.");
+          }
+          document.dispatchEvent(new Event(PROGRESS_EVENT));
+          // A revealed card stays; counters and summary follow. The focus is not taken: the page
+          // would jump to the card while the reader is elsewhere, on the account section for one.
           if (current === null || !revealed) next(false);
           else showSummary();
         });

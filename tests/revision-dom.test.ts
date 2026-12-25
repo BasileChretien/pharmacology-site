@@ -2,6 +2,7 @@
 // The review page as a whole: what a sync may and may not do to the reader's place on it.
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { LINKED_KEY } from '../src/lib/account-dom';
+import { PROGRESS_EVENT } from '../src/lib/due-notice-dom';
 import type { DeckCard } from '../src/lib/queue';
 import { holdInPlace, mountRevision } from '../src/lib/revision-dom';
 import { newProgress, review } from '../src/lib/srs';
@@ -60,12 +61,15 @@ it('stays on the account when the first sync, slower than the sign-in, brings an
   expect(find('details').hasAttribute('open')).toBe(true);
   focus.mockClear();
 
-  // The reader is on the account, the card is above; the new card is 80 pixels taller.
+  // The reader is on the account, the card is above. The new card is 80 pixels taller, and the
+  // count that appears in the menu makes the header 40 pixels taller.
+  let header = 0;
+  document.addEventListener(PROGRESS_EVENT, () => (header = 40), { once: true });
   const rect = (selector: string, top: () => number): void => {
     vi.spyOn(find(selector), 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, top(), 300, 200));
   };
   rect('.carte', () => -400);
-  rect('.compte', () => (find('.recto').textContent === 'Question b' ? 80 : 0));
+  rect('.compte', () => header + (find('.recto').textContent === 'Question b' ? 80 : 0));
   const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {});
 
   // Seen on another device a month ago: due now, so it comes before the new card.
@@ -73,12 +77,13 @@ it('stays on the account when the first sync, slower than the sign-in, brings an
   answer({ version: 1, cards: { 'l/b': review(newProgress(month), 'good', month) } });
   await vi.waitFor(() => expect(find('.recto').textContent).toBe('Question b'));
   expect(focus).not.toHaveBeenCalled();
-  expect(scrollBy).toHaveBeenCalledExactlyOnceWith({ top: 80, behavior: 'instant' });
+  expect(scrollBy).toHaveBeenCalledExactlyOnceWith({ top: 120, behavior: 'instant' });
 });
 
 it.each([
   ['the reader still sees the top of the card', 100, 400],
   ['the account is below the screen', -100, 5000],
+  ['only the top of the account shows at the bottom', -5, window.innerHeight - 10],
   ['the account is above the screen', -900, -300],
 ])('does not scroll when %s', (_case, cardTop, boxTop) => {
   const box = document.createElement('div');
