@@ -30,22 +30,78 @@ const MARKUP = page
   .replace(/href=\{`\$\{base\}parcours\/`\}/, 'href="/site/parcours/"');
 
 const now = new Date(2026, 11, 26, 10, 0);
+const RECEIVED = '#n=1&t=9&lecons=clairance';
+
+/** The history of a tab: a link adds an entry with no state, Back and Forward give theirs back. */
+class FakeBrowser {
+  private entries: { hash: string; state: unknown }[] = [];
+  private at = -1;
+
+  constructor(hash: string) {
+    this.add(hash, null);
+  }
+
+  get state(): unknown {
+    return this.entries[this.at]!.state;
+  }
+
+  replaceState(state: unknown): void {
+    this.entries[this.at]!.state = structuredClone(state);
+  }
+
+  pushState(state: unknown, _: string, url?: string | URL | null): void {
+    this.add(new URL(String(url), window.location.href).hash, state);
+  }
+
+  /** Follows a link of the page. */
+  follow(hash: string): void {
+    this.add(hash, null);
+    this.tell();
+  }
+
+  go(step: -1 | 1): void {
+    this.at += step;
+    this.place();
+    this.tell();
+  }
+
+  private add(hash: string, state: unknown): void {
+    this.entries = [...this.entries.slice(0, this.at + 1), { hash, state }];
+    this.at += 1;
+    this.place();
+  }
+
+  private place(): void {
+    window.history.replaceState(null, '', `/site/parcours/${this.entries[this.at]!.hash}`);
+  }
+
+  private tell(): void {
+    window.dispatchEvent(new Event('popstate'));
+    window.dispatchEvent(new Event('hashchange'));
+  }
+}
+
+let browser: FakeBrowser;
+const visit = (hash: string): void => browser.follow(hash);
+const back = (): void => browser.go(-1);
+const forward = (): void => browser.go(1);
 
 function mount({
   hash = '',
   agree = true,
   copies = true,
   typed = '',
+  reload = false,
   store = localStorage as Storage | Record<string, never>,
 } = {}) {
-  window.location.hash = hash;
+  if (!reload) browser = new FakeBrowser(hash);
   document.body.innerHTML = MARKUP;
   const root = document.querySelector<HTMLElement>('#parcours')!;
   root.querySelector<HTMLInputElement>('#date-parcours')!.value = typed;
   const go = vi.fn();
   const ask = vi.fn(() => agree);
   const copy = vi.fn(() => (copies ? Promise.resolve() : Promise.reject(new Error('blocked'))));
-  mountParcours(root, { store: store as Storage, go, ask, copy, now: () => now });
+  mountParcours(root, { store: store as Storage, go, ask, copy, now: () => now, history: browser });
   const find = <T extends HTMLElement>(selector: string): T => root.querySelector<T>(selector)!;
   return {
     find,
@@ -61,17 +117,12 @@ function mount({
     type: (selector: string, value: string) => {
       find<HTMLInputElement>(selector).value = value;
       find(selector).dispatchEvent(new Event('input'));
+      find(selector).dispatchEvent(new Event('change'));
     },
     link: () => find<HTMLInputElement>('input[name="lien"]').value,
     chosen: () => [...root.querySelectorAll('.choisies li > span:first-child')].map((item) => item.textContent),
     prepare: () => find('.preparer').dispatchEvent(new Event('submit', { cancelable: true })),
   };
-}
-
-/** Goes to another part of the page, as a link or the Back button does. */
-function visit(hash: string): void {
-  window.location.hash = hash;
-  window.dispatchEvent(new Event('hashchange'));
 }
 
 beforeEach(() => localStorage.clear());
@@ -114,82 +165,97 @@ describe('composing a parcours', () => {
     expect(link()).toContain('lecons=demi-vie.clairance');
   });
 
-  it('keeps the choice when "Aller au contenu" changes the address', () => {
+  it('keeps the choice when "Aller au contenu" changes the address, and on Back', () => {
     const { find, tick, chosen } = mount();
     tick('clairance');
-    window.location.hash = '#contenu';
-    window.dispatchEvent(new Event('hashchange'));
+    visit('#contenu');
     expect(chosen()).toEqual(['Clairance']);
-    window.location.hash = '#n=1&lecons=heparines';
-    window.dispatchEvent(new Event('hashchange'));
+    tick('demi-vie');
+    back();
+    expect(chosen()).toEqual(['Clairance', 'Demi-vie']);
+    visit('#n=1&lecons=heparines');
     expect(find('[data-vue="lire"]').hidden).toBe(false);
   });
 
   it('gives the composition back when the reader returns from the preview', () => {
-    const { find, tick, type, link, chosen } = mount();
+    const { find, tick, type, chosen } = mount();
     tick('heparines');
     tick('clairance');
     type('input[name="nom"]', 'Semestre 1');
-    const preview = new URL(link()).hash;
-    visit(preview);
+    find('.apercu-lien').click();
     expect(find('[data-vue="lire"]').hidden).toBe(false);
-    visit('');
+    expect(document.activeElement).toBe(find('.nom'));
+    back();
     expect(find('[data-vue="composer"]').hidden).toBe(false);
+    expect(document.activeElement).toBe(find('.titre-composer'));
     expect(chosen()).toEqual(['Les héparines', 'Clairance']);
     expect(find<HTMLInputElement>('input[name="nom"]').value).toBe('Semestre 1');
-    visit(preview);
+    forward();
     expect(find('[data-vue="lire"]').hidden).toBe(false);
   });
 
-  it('keeps the changes to a copy after "Aller au contenu" and Back', () => {
-    const hash = '#n=1&t=9&lecons=clairance';
-    const { find, tick, chosen } = mount({ hash });
+  it('gives a changed copy back, even through "Aller au contenu"', () => {
+    const { find, tick, chosen } = mount({ hash: RECEIVED });
     find('.modifier').click();
     tick('heparines');
     visit('#contenu');
-    visit(hash);
-    expect(find('[data-vue="composer"]').hidden).toBe(false);
-    expect(chosen()).toEqual(['Clairance', 'Les héparines']);
+    find('.apercu-lien').click();
+    for (const step of [back, back]) {
+      step();
+      expect(find('[data-vue="composer"]').hidden).toBe(false);
+      expect(chosen()).toEqual(['Clairance', 'Les héparines']);
+    }
   });
 
-  it('gives a changed copy back when the reader returns from its preview', () => {
-    const hash = '#n=1&t=9&lecons=clairance';
-    const { find, tick, link, chosen } = mount({ hash });
-    find('.modifier').click();
-    tick('heparines');
-    visit(new URL(link()).hash);
-    expect(find('[data-vue="lire"]').hidden).toBe(false);
-    visit(hash);
-    expect(find('[data-vue="composer"]').hidden).toBe(false);
-    expect(chosen()).toEqual(['Clairance', 'Les héparines']);
-  });
-
-  it('gives the composition back when it was left after "Aller au contenu"', () => {
-    const { find, tick, link, chosen } = mount();
+  it('stays on the preview when "Aller au contenu" is used there', () => {
+    const { find, tick } = mount();
     visit('#contenu');
     tick('clairance');
-    const preview = new URL(link()).hash;
-    visit(preview);
+    find('.apercu-lien').click();
     visit('#contenu');
-    expect(find('[data-vue="composer"]').hidden).toBe(false);
-    expect(chosen()).toEqual(['Clairance']);
-    visit(preview);
     expect(find('[data-vue="lire"]').hidden).toBe(false);
+    back();
+    expect(find('[data-vue="lire"]').hidden).toBe(false);
+    back();
+    expect(find('[data-vue="composer"]').hidden).toBe(false);
   });
 
-  it('starts empty where the browser puts back what was typed before a reload', () => {
+  it('keeps two copies apart', () => {
+    const { find, tick, chosen } = mount({ hash: RECEIVED });
+    find('.modifier').click();
+    tick('heparines');
+    visit('#n=1&t=8&lecons=demi-vie');
+    find('.modifier').click();
+    find('.apercu-lien').click();
+    back();
+    expect(chosen()).toEqual(['Demi-vie']);
+    back();
+    expect(chosen()).toEqual(['Clairance', 'Les héparines']);
+  });
+
+  it('opens the preview of a copy left unchanged, and Back returns to the copy', () => {
+    const { find } = mount({ hash: RECEIVED });
+    find('.modifier').click();
+    find('.apercu-lien').click();
+    expect(find('[data-vue="lire"]').hidden).toBe(false);
+    back();
+    expect(find('[data-vue="composer"]').hidden).toBe(false);
+  });
+
+  it('gives the whole composition back after a reload', () => {
+    const first = mount();
+    first.tick('heparines');
+    first.type('input[name="date"]', '2027-01-15');
+    const again = mount({ reload: true });
+    expect(again.chosen()).toEqual(['Les héparines']);
+    expect(again.find<HTMLInputElement>('#date-parcours').value).toBe('2027-01-15');
+  });
+
+  it('starts empty where the browser puts back typed text alone', () => {
     const { find, tick, link } = mount({ typed: '2027-01-15' });
     expect(find<HTMLInputElement>('#date-parcours').value).toBe('');
     tick('clairance');
     expect(link()).not.toContain('date=');
-  });
-
-  it('opens the preview of a copy left unchanged', () => {
-    const { find } = mount({ hash: '#n=1&t=9&lecons=clairance' });
-    find('.modifier').click();
-    find('.apercu-lien').click();
-    expect(find('[data-vue="lire"]').hidden).toBe(false);
-    expect(document.activeElement).toBe(find('.nom'));
   });
 
   it('filters by title without losing what is ticked', () => {
@@ -248,6 +314,8 @@ describe('opening a parcours', () => {
     visit('#n=1&t=9&lecons=clairance');
     find('.modifier').click();
     expect(find('.lien-perdu').hidden).toBe(true);
+    back();
+    expect(find('.lien-perdu').hidden).toBe(false);
   });
 
   it('says so when the link was cut before its lessons', () => {

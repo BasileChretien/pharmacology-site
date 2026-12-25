@@ -9,6 +9,7 @@ import {
   type Parcours,
   type ReadParcours,
 } from './parcours';
+import { sameScreen, savedScreen, saveScreen, type PageHistory, type Screen } from './parcours-history';
 import type { KeyValueStore } from './progress-store';
 
 export interface ParcoursHooks {
@@ -19,7 +20,11 @@ export interface ParcoursHooks {
   go: (address: string) => void;
   copy: (text: string) => Promise<void>;
   now?: () => Date;
+  /** The browser's own history, unless a test gives another. */
+  history?: PageHistory;
 }
+
+const EMPTY: Parcours = { name: '', lessons: [], date: null };
 
 function count(n: number): string {
   return `${n} ${n > 1 ? 'leçons' : 'leçon'}`;
@@ -28,6 +33,7 @@ function count(n: number): string {
 export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   const find = <T extends HTMLElement>(selector: string): T => root.querySelector<T>(selector)!;
   const now = hooks.now ?? ((): Date => new Date());
+  const history = hooks.history ?? window.history;
   const base = root.dataset.base ?? '/';
   const view = find('[data-vue="lire"]');
   const builder = find('[data-vue="composer"]');
@@ -41,12 +47,10 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
 
   /** The parcours of the address, when there is one. */
   let read: ReadParcours | null = null;
-  /** The part after the # that the page now shows, as received or as a copy being changed. */
-  let shown: string | null = null;
-  /** The part after the # before the last change of address. */
-  let last = window.location.hash;
-  /** The address the composition was left at, for the preview: going Back there gives it back. */
-  let leftAt: string | null = null;
+  /** What the page shows now. */
+  let screen: Screen = { kind: 'lire', hash: '' };
+  /** The compositions of this visit as they last stood: several history entries can share one. */
+  const works = new Map<number, Parcours>();
   /** The order of the lessons being chosen; the boxes only say which. */
   let chosen: string[] = [];
 
@@ -61,6 +65,7 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
 
   /** Everything that follows from the choice: the list in order, and the link. */
   function refresh(): void {
+    if (screen.kind === 'composer') works.set(screen.work, draft());
     for (const box of boxes) box.checked = chosen.includes(box.value);
     write(
       '.nombre-choisi',
@@ -75,6 +80,16 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
     linkInput.value = link.href;
     find<HTMLAnchorElement>('.apercu-lien').href = link.href;
     find('.lien-long').hidden = link.href.length <= LONG_LINK;
+  }
+
+  /** After a change the reader made: the page follows, and a reload would give it back. */
+  function changed(): void {
+    refresh();
+    keep();
+  }
+
+  function keep(): void {
+    saveScreen(history, screen.kind === 'composer' ? { ...screen, draft: draft() } : screen);
   }
 
   function line(slug: string, index: number): HTMLLIElement {
@@ -103,7 +118,7 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
 
   function move(slug: string, step: -1 | 1): void {
     chosen = moveLesson(chosen, slug, step);
-    refresh();
+    changed();
     const place = chosen.indexOf(slug);
     // The list was drawn again: the focus goes back to the same button, or its neighbour at an end.
     const row = find('.choisies').children[place];
@@ -116,7 +131,7 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   function remove(slug: string): void {
     const place = chosen.indexOf(slug);
     chosen = chosen.filter((other) => other !== slug);
-    refresh();
+    changed();
     const rows = find('.choisies').children;
     const next = rows[Math.min(place, rows.length - 1)];
     (next?.querySelector<HTMLElement>('[data-action="retirer"]') ?? find('.titre-choisies')).focus();
@@ -148,7 +163,7 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
     builder.hidden = false;
     nameInput.value = from.name;
     dateInput.value = from.date ?? '';
-    chosen = [...from.lessons];
+    chosen = from.lessons.filter((slug) => known.has(slug));
     refresh();
   }
 
@@ -209,27 +224,57 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
     hooks.go(`${base}revision/`);
   }
 
+  function show(next: Screen): void {
+    screen = next;
+    say('');
+    find('.lien-perdu').hidden = !(next.kind === 'composer' && next.lost);
+    read = next.kind === 'lire' ? readParcours(next.hash, known) : null;
+    if (read !== null) showParcours(read);
+    else if (next.kind === 'composer') showBuilder(works.get(next.work) ?? next.draft);
+    keep();
+  }
+
+  function compose(from: Parcours, lost = false): void {
+    show({ kind: 'composer', work: Math.random(), draft: from, lost });
+  }
+
   /** Shows what the address asks for. */
   function start(): void {
-    say('');
-    find('.lien-perdu').hidden = true;
-    shown = window.location.hash;
-    read = readParcours(window.location.hash, known);
-    if (read !== null && read.lessons.length > 0) return showParcours(read);
-    const lost = read !== null;
-    read = null;
-    showBuilder(draft());
-    find('.lien-perdu').hidden = !lost;
+    const { hash } = window.location;
+    const asked = readParcours(hash, known);
+    if (asked !== null && asked.lessons.length > 0) show({ kind: 'lire', hash });
+    else compose(EMPTY, asked !== null);
+  }
+
+  function focusTitle(): void {
+    find(screen.kind === 'lire' ? '.nom' : '.titre-composer').focus();
+  }
+
+  /** The address changed, by a link or by Back and Forward; one change can be told twice. */
+  function arrive(): void {
+    const { hash } = window.location;
+    const saved = savedScreen(history);
+    if (saved === null && hash !== '' && readParcours(hash, known) === null) {
+      // "Aller au contenu" changes the address, not the page.
+      return keep();
+    }
+    if (saved !== null && sameScreen(saved, screen)) return;
+    if (saved === null) start();
+    else show(saved);
+    focusTitle();
   }
 
   for (const box of boxes) {
     box.addEventListener('change', () => {
       chosen = box.checked ? [...chosen, box.value] : chosen.filter((slug) => slug !== box.value);
-      refresh();
+      changed();
     });
   }
-  nameInput.addEventListener('input', refresh);
-  dateInput.addEventListener('input', refresh);
+  for (const input of [nameInput, dateInput]) {
+    input.addEventListener('input', refresh);
+    // Once the field is left, not at every key: browsers limit the writes to the history.
+    input.addEventListener('change', keep);
+  }
   find('input[name="filtre"]').addEventListener('input', filter);
   // Enter in a field must not send the form, which would reload the page and lose the choice.
   find('.composer-formulaire').addEventListener('submit', (event) => event.preventDefault());
@@ -249,39 +294,26 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   });
   find('.modifier').addEventListener('click', () => {
     if (read === null) return;
-    showBuilder(read);
-    find('.titre-composer').focus();
-  });
-  function open(): void {
-    start();
-    if (read !== null) find('.nom').focus();
-  }
-  window.addEventListener('hashchange', () => {
-    const { hash } = window.location;
-    const from = last;
-    last = hash;
-    if (builder.hidden && hash === leftAt) {
-      say('');
-      shown = hash;
-      showBuilder(draft());
-      find('.titre-composer').focus();
-      return;
-    }
-    // "Aller au contenu" changes the address too, and Back returns from it: the page then stays as it
-    // is, with the changes made to a copy.
-    if (hash === shown || (hash !== '' && readParcours(hash, known) === null)) return;
-    if (!builder.hidden) leftAt = from;
-    open();
+    const { name, lessons, date } = read;
+    compose({ name, lessons, date });
+    focusTitle();
   });
   find<HTMLAnchorElement>('.apercu-lien').addEventListener('click', (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-    shown = null;
-    // On an unchanged copy the address is already this one: the browser would do nothing.
-    if (new URL(linkInput.value).hash !== window.location.hash) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    // Done here: on an unchanged copy the address is already this one, and the browser would do nothing.
     event.preventDefault();
-    open();
+    keep();
+    history.pushState(null, '', linkInput.value);
+    start();
+    focusTitle();
   });
-  // The composition starts empty, even where the browser puts back what was typed before a reload.
-  for (const input of [nameInput, dateInput, find<HTMLInputElement>('input[name="filtre"]')]) input.value = '';
-  start();
+  window.addEventListener('popstate', arrive);
+  window.addEventListener('hashchange', arrive);
+
+  // After a reload the entry still says what the page showed; a browser that puts back the typed
+  // text alone must not mix it with an empty composition.
+  find<HTMLInputElement>('input[name="filtre"]').value = '';
+  const before = savedScreen(history);
+  if (before === null) start();
+  else show(before);
 }
