@@ -4,6 +4,7 @@ import type { KeyValueStore } from './progress-store';
 import { isEmail, loginMessageSent, SocialError, type SocialErrorKind } from './social';
 import type { Progress } from './srs';
 import { mergeProgress, sameProgress, synchronize, type SyncApi } from './sync';
+import { overWithin } from './within';
 
 /** What the page lends: its progress, a way to take a merged one, and its storage. */
 export interface AccountHooks {
@@ -59,6 +60,12 @@ export function forgetLastAccount(store: KeyValueStore): void {
 /** Answers come in bursts: one write a little after the last of them. */
 export const SEND_DELAY_MS = 4000;
 
+/** How long signing out waits for the last sync: the cards stay on the device anyway. */
+const LAST_SYNC_LIMIT_MS = 4000;
+
+/** How long erasing waits for a write left behind by a sign-out, before it gives up. */
+const LEFT_WRITES_LIMIT_MS = 4000;
+
 const ERRORS: Partial<Record<SocialErrorKind, string>> = {
   bad_login_code: 'Ce code de connexion est faux ou a expiré. Demandez-en un nouveau.',
   too_many_requests: 'Trop de demandes en peu de temps. Réessayez dans quelques minutes.',
@@ -68,6 +75,7 @@ const ERRORS: Partial<Record<SocialErrorKind, string>> = {
 const NO_ANSWER = "Le serveur n'a pas répondu. Vérifiez votre connexion, puis réessayez.";
 const SYNC_LATER =
   "Le serveur n'a pas répondu. Votre progression reste sur cet appareil et sera envoyée à la prochaine synchronisation.";
+const SIGNING_OUT = 'Déconnexion en cours…';
 const hour = new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short' });
 
 export function mountAccount(
@@ -83,6 +91,12 @@ export function mountAccount(
   const emailInput = find<HTMLInputElement>('[name="email"]');
   let me: string | null = null;
   let running: Promise<void> | null = null;
+  /** Goes up when the reader signs out here: a sync begun before starts no write and says nothing more. */
+  let visit = 0;
+  /** True once the running sync may have sent a write. */
+  let writing = false;
+  /** Over once no write left behind by a sign-out can reach the server any more. */
+  let leftWrites: Promise<unknown> = Promise.resolve();
   let timer: ReturnType<typeof setTimeout> | undefined;
   /** While the server's copy is being erased, nothing is sent. */
   let erasing = false;
@@ -156,10 +170,18 @@ export function mountAccount(
 
   async function syncOnce(user: string): Promise<void> {
     const sent = hooks.read();
+    const begun = visit;
+    writing = false;
+    const still = (): boolean => visit === begun && active() && me === user;
     try {
-      const merged = await synchronize(api, user, sent, () => active() && me === user && !erasing);
+      const merged = await synchronize(api, user, sent, () => {
+        const go = still() && !erasing;
+        // Asked just before each write.
+        if (go) writing = true;
+        return go;
+      });
       // Stopped or signed out meanwhile: what came back is not written on the device.
-      if (!active() || me !== user) return;
+      if (!still()) return;
       // Cards answered while the server was busy stay: they go out with the next sync.
       const current = hooks.read();
       const result = mergeProgress(current, merged);
@@ -167,7 +189,8 @@ export function mountAccount(
       if (!sameProgress(result, merged)) schedule();
       say(`Progression synchronisée à ${hour.format(now())}.`);
     } catch (error) {
-      say(explain(error, SYNC_LATER));
+      // Signed out meanwhile: the page no longer speaks of that account.
+      if (visit === begun && me === user) say(explain(error, SYNC_LATER));
     }
   }
 
@@ -175,10 +198,21 @@ export function mountAccount(
     stopTimer();
     if (!active() || erasing) return Promise.resolve();
     const user = me!;
-    running ??= syncOnce(user).finally(() => {
-      running = null;
+    if (running) return running;
+    const mine = syncOnce(user).finally(() => {
+      // A sync left behind by a sign-out must not hide the one that followed it.
+      if (running === mine) running = null;
     });
-    return running;
+    running = mine;
+    return mine;
+  }
+
+  /** Leaves behind a sync that may never end: the next sign-in starts its own. */
+  function abandonSync(): void {
+    stopTimer();
+    visit += 1;
+    if (running && writing) leftWrites = Promise.all([leftWrites, running]);
+    running = null;
   }
 
   function schedule(): void {
@@ -207,7 +241,8 @@ export function mountAccount(
     const wasActive = before === me && !typedHere;
     show('connecte');
     markReady();
-    if (active() && !wasActive) await syncNow();
+    // Not waited for: a silent server would hold up every later reading of the session.
+    if (active() && !wasActive) void syncNow();
   }
 
   /** One read of the session at a time: sign-in announces itself twice. */
@@ -287,19 +322,28 @@ export function mountAccount(
 
   find('.synchroniser')?.addEventListener('click', () => void syncNow());
 
-  find('.deconnexion')?.addEventListener('click', () => {
+  const leave = find<HTMLButtonElement>('.deconnexion');
+  leave?.addEventListener('click', () => {
+    leave.disabled = true;
+    say(SIGNING_OUT);
     void attempt(async () => {
-      // What this device holds goes out first: nothing is lost by signing out.
-      await syncNow();
+      // What this device holds goes out first, if the server answers. Otherwise it stays here.
+      await overWithin(syncNow(), LAST_SYNC_LIMIT_MS);
+      abandonSync();
+      say(SIGNING_OUT);
       await api.signOut();
+      // Again: the reader may have asked for one meanwhile.
+      abandonSync();
       await refresh();
       say('Vous êtes déconnecté. Votre progression reste sur cet appareil.');
-    }, "La déconnexion n'a pas abouti. Vérifiez votre connexion, puis réessayez.");
+    }, "La déconnexion n'a pas abouti. Vérifiez votre connexion, puis réessayez.").finally(() => {
+      leave.disabled = false;
+    });
   });
 
   find('.supprimer-compte')?.addEventListener('click', () => {
     const sure = hooks.ask(
-      'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. La progression de cet appareil est conservée.',
+      'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. La progression de cet appareil est conservée.',
     );
     if (!sure) return;
     void attempt(async () => {
@@ -339,6 +383,8 @@ export function mountAccount(
       try {
         await running;
         stopTimer();
+        // A write that arrives after the erasure would put the cards back.
+        if (!(await overWithin(leftWrites, LEFT_WRITES_LIMIT_MS))) return false;
         await api.erase(user);
         return true;
       } catch {

@@ -101,6 +101,23 @@ describe('the list on the duels page', () => {
   });
 });
 
+describe('what deleting the account does not erase', () => {
+  it('is said wherever the deletion is described', () => {
+    const texts = [
+      read('src', 'pages', 'confidentialite', 'index.astro'),
+      read('src', 'pages', 'defis', 'index.astro'),
+      read('src', 'lib', 'account-dom.ts'),
+    ];
+    for (const text of texts) {
+      expect(text.replace(/\s+/g, ' ')).toMatch(
+        /(?:journal des connexions de Supabase(?:, lui,)?|celui des connexions) peut garder votre adresse e-mail/,
+      );
+    }
+    // The notice speaks of several logs: the duels page must not present one as the only exception.
+    expect(texts[1]).toContain('journaux techniques de Supabase');
+  });
+});
+
 describe('the links to the page', () => {
   it('are in the footer and in the note beside a form', () => {
     const link = '`${base}confidentialite/`';

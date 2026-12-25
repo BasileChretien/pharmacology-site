@@ -468,6 +468,124 @@ describe('leaving', () => {
     expect(page.shown()).toEqual(['connecte']);
   });
 
+  it('signs out when the last sync never gets an answer, and starts afresh at the next sign-in', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    const pull = vi.spyOn(page.api, 'pull').mockReturnValue(new Promise(() => {}));
+    await page.click('.deconnexion');
+    expect(page.status()).toBe('Déconnexion en cours…');
+    expect(page.find<HTMLButtonElement>('.deconnexion').disabled).toBe(true);
+    await vi.advanceTimersByTimeAsync(4000);
+    await settle();
+    expect(await page.api.currentUser()).toBeNull();
+    expect(page.shown()).toEqual(['connexion']);
+    expect(page.status()).toContain('déconnecté');
+    expect(page.find<HTMLButtonElement>('.deconnexion').disabled).toBe(false);
+    expect(Object.keys(page.progress())).toEqual(['l/a']);
+
+    pull.mockRestore();
+    await page.signIn();
+    expect(page.status()).toContain('Progression synchronisée');
+  });
+
+  it('signs out while the first sync of the page still waits for the server', async () => {
+    localStorage.setItem(LINKED_KEY, 'demo-me');
+    const api = await signedIn();
+    vi.useFakeTimers();
+    vi.spyOn(api, 'pull').mockReturnValue(new Promise(() => {}));
+    const page = await mount({ 'l/a': card(3) }, api);
+    await page.click('.deconnexion');
+    await vi.advanceTimersByTimeAsync(4000);
+    await settle();
+    expect(page.shown()).toEqual(['connexion']);
+    expect(page.status()).toContain('déconnecté');
+  });
+
+  it('never brings erased cards back from a sync left behind by a sign-out', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    await page.api.erase();
+    vi.useFakeTimers();
+    let answer = (_none: null): void => {};
+    const pull = vi.spyOn(page.api, 'pull').mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    await page.click('.deconnexion');
+    await vi.advanceTimersByTimeAsync(4000);
+    await settle();
+    pull.mockRestore();
+    await page.signIn();
+    expect(await page.account.erase()).toBe(true);
+    page.write({});
+    answer(null);
+    await settle();
+    expect(page.progress()).toEqual({});
+    expect(await page.api.pull()).toBeNull();
+  });
+
+  it('erases nothing while a write left behind by a sign-out may still reach the server', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    await page.api.erase();
+    vi.useFakeTimers();
+    const write = page.api.push.bind(page.api);
+    let arrive = (): void => {};
+    vi.spyOn(page.api, 'push').mockImplementationOnce(async (...sent) => {
+      await new Promise<void>((resolve) => (arrive = resolve));
+      return write(...sent);
+    });
+    await page.click('.deconnexion');
+    await vi.advanceTimersByTimeAsync(4000);
+    await settle();
+    await page.signIn();
+    const refused = page.account.erase();
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(await refused).toBe(false);
+    expect(await page.api.pull()).not.toBeNull();
+
+    arrive();
+    await settle();
+    expect(await page.account.erase()).toBe(true);
+    expect(await page.api.pull()).toBeNull();
+  });
+
+  it('drops a sync asked for while signing out, and keeps its words off the page', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    const fails: ((error: Error) => void)[] = [];
+    const pull = vi.spyOn(page.api, 'pull').mockImplementation(() => new Promise((_, reject) => fails.push(reject)));
+    let leave = (): void => {};
+    const out = vi.spyOn(page.api, 'signOut').mockImplementation(() => new Promise((resolve) => (leave = resolve)));
+    await page.click('.deconnexion');
+    await vi.advanceTimersByTimeAsync(4000);
+    fails[0]!(new SocialError('network'));
+    await settle();
+    expect(page.status()).toBe('Déconnexion en cours…');
+    await page.click('.synchroniser');
+    out.mockRestore();
+    await page.api.signOut();
+    leave();
+    await settle();
+    expect(page.shown()).toEqual(['connexion']);
+
+    pull.mockRestore();
+    await page.signIn();
+    expect(page.status()).toContain('Progression synchronisée');
+  });
+
+  it('keeps the word of a sync that fails late off the page once signed out', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    let fail = (_error: Error): void => {};
+    vi.spyOn(page.api, 'pull').mockReturnValue(new Promise((_, reject) => (fail = reject)));
+    await page.click('.deconnexion');
+    await vi.advanceTimersByTimeAsync(4000);
+    fail(new SocialError('network'));
+    await settle();
+    expect(page.status()).toContain('déconnecté');
+  });
+
   it('deletes the account only after the reader confirms', async () => {
     const page = await mount({ 'l/a': card(3) });
     await page.signIn();
