@@ -120,15 +120,28 @@ export function isEmail(typed: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed.trim());
 }
 
-/** What the address of the page says when a sign-in link leads to it: signed in, refused, or nothing. */
-export function linkReturn(hash: string): 'signed-in' | 'refused' | null {
+/** `expired` covers a link used before: the service gives both the same code. */
+export type LinkProblem = 'expired' | 'failed';
+
+/** What the address of the page says when a sign-in link leads to it: signed in, why not, or nothing. */
+export function linkReturn(hash: string): 'signed-in' | LinkProblem | null {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
-  if (params.has('error') || params.has('error_code') || params.has('error_description')) return 'refused';
+  if (params.get('error_code') === 'otp_expired') return 'expired';
+  if (params.has('error') || params.has('error_code') || params.has('error_description')) return 'failed';
   return params.has('access_token') ? 'signed-in' : null;
 }
 
-export const LINK_REFUSED =
-  "Ce lien de connexion a expiré ou a déjà servi : il ne fonctionne qu'une fois. Saisissez votre adresse pour en recevoir un nouveau.";
+const LINK_PROBLEMS: Record<LinkProblem, string> = {
+  expired:
+    "Ce lien de connexion a expiré ou a déjà servi : il ne fonctionne qu'une fois. Saisissez votre adresse pour en recevoir un nouveau.",
+  failed: "La connexion par ce lien n'a pas abouti. Réessayez dans quelques minutes, en demandant un nouveau lien.",
+};
+
+/** The sentence for a sign-in link that did not work; undefined on any other visit. */
+export function linkProblem(hash: string): string | undefined {
+  const back = linkReturn(hash);
+  return back === 'expired' || back === 'failed' ? LINK_PROBLEMS[back] : undefined;
+}
 
 /**
  * What a page says once the sign-in message has left. Only the link is promised: Supabase's

@@ -73,9 +73,11 @@ describe('friend code', () => {
 });
 
 describe('linkReturn', () => {
-  it('tells a sign-in, a refused link and an ordinary visit apart', () => {
+  it('tells a sign-in, an expired link, another failure and an ordinary visit apart', () => {
     expect(linkReturn('#access_token=a&refresh_token=b&token_type=bearer')).toBe('signed-in');
-    expect(linkReturn('#error=access_denied&error_code=otp_expired&error_description=x')).toBe('refused');
+    expect(linkReturn('#error=access_denied&error_code=otp_expired&error_description=x')).toBe('expired');
+    expect(linkReturn('#error=server_error&error_code=unexpected_failure')).toBe('failed');
+    expect(linkReturn('#error_description=x')).toBe('failed');
     expect(linkReturn('')).toBeNull();
     expect(linkReturn('#mon-compte')).toBeNull();
   });

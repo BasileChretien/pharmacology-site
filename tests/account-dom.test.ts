@@ -126,17 +126,30 @@ describe('signing in', () => {
     expect(document.activeElement).toBe(sent);
   });
 
-  it('explains a sign-in link that the server refused, unless the reader is signed in anyway', async () => {
+  it('explains a sign-in link that did not work, unless the reader is signed in anyway', async () => {
     for (const [api, says] of [
       [new DemoSyncClient(), true],
       [await signedIn(), false],
     ] as const) {
       document.body.innerHTML = SECTION;
       const root = document.querySelector<HTMLElement>('.compte')!;
-      const hooks = { read: () => ({}), write: vi.fn(), ask: () => true, store: localStorage, linkRefused: true };
+      const hooks = { read: () => ({}), write: vi.fn(), ask: () => true, store: localStorage, linkProblem: 'Lien expiré.' };
       await mountAccount(root, api, hooks, () => now).ready;
-      expect(root.querySelector('.etat-compte')!.textContent!.includes('a expiré ou a déjà servi')).toBe(says);
+      expect(root.querySelector('.etat-compte')!.textContent === 'Lien expiré.').toBe(says);
     }
+  });
+
+  it('is ready once the reader is known, without waiting for a slow first sync', async () => {
+    const api = await signedIn();
+    localStorage.setItem(LINKED_KEY, 'demo-me');
+    vi.spyOn(api, 'pull').mockReturnValue(new Promise(() => {}));
+    const page = await mount({ 'l/a': card(3) }, api);
+    let ready = false;
+    void page.account.ready.then(() => (ready = true));
+    await settle();
+    expect(page.find('.adresse').textContent).toBe('eleve@exemple.fr');
+    expect(api.pull).toHaveBeenCalled();
+    expect(ready).toBe(true);
   });
 
   it('says so when the code is wrong, and stays signed out', async () => {

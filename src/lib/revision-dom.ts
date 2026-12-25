@@ -1,7 +1,7 @@
 // Runs the revision page in the browser: shows one card at a time, records the
 // answer, saves progress on the device.
 import { forgetLastAccount, LINKED_KEY, type Account } from './account-dom';
-import { linkReturn } from './social';
+import { linkProblem, linkReturn } from './social';
 import { PROGRESS_EVENT } from './due-notice-dom';
 import { buildExamQueue, daysUntil, planLabel, type ExamQueue } from './exam';
 import { mountExamPanel } from './exam-dom';
@@ -48,6 +48,31 @@ function readDeck(root: ParentNode): DeckCard[] {
   return Array.isArray(data) ? (data as DeckCard[]) : [];
 }
 
+/**
+ * Runs `change`, then scrolls by what `box` moved, so that a reader who is on it stays on it.
+ * Done here because some browsers, Safari for one, do not hold the page when a block above
+ * changes height. The reader is taken to be on `box` when it is on screen, the top of `above`
+ * is not, and either `box` starts in the upper half of the screen or the reader was `sent` to it
+ * or last clicked in it. Otherwise nothing scrolls.
+ */
+export function holdInPlace(
+  box: HTMLElement | null,
+  above: HTMLElement | null,
+  change: () => void,
+  sent = false,
+): void {
+  const before = box?.getBoundingClientRect();
+  const onBox =
+    before !== undefined &&
+    before.top < (sent ? window.innerHeight : window.innerHeight / 2) &&
+    before.bottom > 0 &&
+    (above?.getBoundingClientRect().top ?? 0) < 0;
+  change();
+  if (!box || !onBox) return;
+  const moved = box.getBoundingClientRect().top - before.top;
+  if (moved !== 0) window.scrollBy({ top: moved, behavior: 'instant' });
+}
+
 export function mountRevision(root: HTMLElement): void {
   const find = <T extends HTMLElement>(selector: string): T | null => root.querySelector<T>(selector);
   const deck = readDeck(root);
@@ -63,6 +88,8 @@ export function mountRevision(root: HTMLElement): void {
   let current: DeckCard | null = null;
   // The optional account, once its code is loaded (see loadAccount).
   let account: Account | null = null;
+  // The reader was brought to the account section, or their last click was in it.
+  let onAccount = false;
   let revealed = false;
 
   const examBox = find('.partiel');
@@ -185,7 +212,7 @@ export function mountRevision(root: HTMLElement): void {
     }
   }
 
-  function showCard(card: DeckCard): void {
+  function showCard(card: DeckCard, takeFocus: boolean): void {
     if (emptyBox) emptyBox.hidden = true;
     if (!cardBox) return;
     cardBox.hidden = false;
@@ -224,25 +251,26 @@ export function mountRevision(root: HTMLElement): void {
       const delay = cardBox.querySelector(`[data-rating="${rating}"] .delai`);
       if (delay) delay.textContent = formatDelay(new Date(preview[rating]).getTime() - now.getTime());
     }
-    setRevealed(false);
+    setRevealed(false, takeFocus);
   }
 
-  function setRevealed(value: boolean): void {
+  function setRevealed(value: boolean, takeFocus = true): void {
     revealed = value;
     const answer = cardBox?.querySelector<HTMLElement>('.reponse');
     const reveal = cardBox?.querySelector<HTMLElement>('.voir');
     if (answer) answer.hidden = !value;
     if (reveal) reveal.hidden = value;
-    (value ? answer?.querySelector<HTMLElement>('button') : reveal)?.focus();
+    if (takeFocus) (value ? answer?.querySelector<HTMLElement>('button') : reveal)?.focus();
   }
 
-  function next(): void {
+  /** Shows the next card. `takeFocus` is false when no action of the reader asked for it. */
+  function next(takeFocus = true): void {
     const q = queue();
     showCounts(q);
     showExam(q);
     showSummary();
     current = q.session[0] ?? null;
-    if (current) showCard(current);
+    if (current) showCard(current, takeFocus);
     else showEmpty(q);
   }
 
@@ -272,6 +300,7 @@ export function mountRevision(root: HTMLElement): void {
    */
   let loading: Promise<void> | null = null;
   const back = linkReturn(window.location.hash);
+  const problem = linkProblem(window.location.hash);
   function loadAccount(box: HTMLElement): Promise<void> {
     // One load, however many things ask for it: a second would wire every button twice.
     loading ??= mountAccountIn(box);
@@ -289,16 +318,22 @@ export function mountRevision(root: HTMLElement): void {
       read: () => progress,
       ask: (question) => window.confirm(question),
       store: localStorage,
-      linkRefused: back === 'refused',
+      linkProblem: problem,
       write: (merged) => {
         progress = merged;
-        if (!saveProgress(localStorage, progress)) {
-          say("La progression reçue n'a pas pu être enregistrée sur cet appareil.");
-        }
-        document.dispatchEvent(new Event(PROGRESS_EVENT));
-        // The card on screen stays; counters and summary follow.
-        if (current === null || !revealed) next();
-        else showSummary();
+        const shown = cardBox?.hidden ? emptyBox : cardBox;
+        // All that can change a height above the account is inside: the message, the count in the
+        // menu, the card.
+        holdInPlace(box, shown, () => {
+          if (!saveProgress(localStorage, progress)) {
+            say("La progression reçue n'a pas pu être enregistrée sur cet appareil.");
+          }
+          document.dispatchEvent(new Event(PROGRESS_EVENT));
+          // A revealed card stays; counters and summary follow. The focus is not taken: the page
+          // would jump to the card while the reader is elsewhere, on the account section for one.
+          if (current === null || !revealed) next(false);
+          else showSummary();
+        }, onAccount);
       },
     });
     if (back === null) return;
@@ -306,6 +341,7 @@ export function mountRevision(root: HTMLElement): void {
     // top: the section, where syncing is offered, is brought into view only after that.
     await account.ready;
     box.scrollIntoView({ behavior: 'instant' });
+    onAccount = true;
   }
 
   /** True when the reader agreed, on this device, to sync it with an account. */
@@ -338,7 +374,7 @@ export function mountRevision(root: HTMLElement): void {
   }
   if (trackSelect) {
     trackSelect.value = readSetting(TRACK_KEY);
-    trackSelect.addEventListener('change', next);
+    trackSelect.addEventListener('change', () => next());
   }
   if (lessonSelect) {
     // A lesson page links here with its own slug: the session then holds that lesson only.
@@ -348,7 +384,7 @@ export function mountRevision(root: HTMLElement): void {
       // The link asks for one lesson: the exam plan steps aside for this visit, and stays saved.
       if (modeSelect?.value === 'exam') modeSelect.value = 'guided';
     }
-    lessonSelect.addEventListener('change', next);
+    lessonSelect.addEventListener('change', () => next());
   }
 
   find('.exporter')?.addEventListener('click', () => {
@@ -400,6 +436,10 @@ export function mountRevision(root: HTMLElement): void {
   const demoAsked = import.meta.env.DEV && params.has('demo');
   if (accountBox && ((accountBox.dataset.url && accountBox.dataset.key) || demoAsked)) {
     accountBox.hidden = false;
+    // From the start: the reader may click there while the account's code is still loading.
+    document.addEventListener('click', (event) => {
+      onAccount = event.composedPath().includes(accountBox);
+    });
     const open = accountBox.querySelector('details');
     open?.addEventListener('toggle', () => void loadAccount(accountBox), { once: true });
     // A session opened on the duels page alone loads nothing here: syncing is switched on by the reader.
