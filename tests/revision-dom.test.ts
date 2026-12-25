@@ -69,7 +69,8 @@ it('stays on the account when the first sync, slower than the sign-in, brings an
     vi.spyOn(find(selector), 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, top(), 300, 200));
   };
   rect('.carte', () => -400);
-  rect('.compte', () => header + (find('.recto').textContent === 'Question b' ? 80 : 0));
+  // It is the last section: on a tall screen it stays in the lower half.
+  rect('.compte', () => window.innerHeight - 200 + header + (find('.recto').textContent === 'Question b' ? 80 : 0));
   const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {});
 
   // Seen on another device a month ago: due now, so it comes before the new card.
@@ -81,7 +82,7 @@ it('stays on the account when the first sync, slower than the sign-in, brings an
 });
 
 it.each([
-  ['the reader still sees the top of the card', 100, 400],
+  ['the reader still sees the top of the card', 100, 300],
   ['the account is below the screen', -100, 5000],
   ['only the top of the account shows at the bottom', -5, window.innerHeight - 10],
   ['the account is above the screen', -900, -300],
@@ -95,4 +96,31 @@ it.each([
   holdInPlace(box, above, () => (grown = 80));
   expect(grown).toBe(80);
   expect(scrollBy).not.toHaveBeenCalled();
+});
+
+it.each([
+  ['in', '.adresse', 1],
+  ['outside', '.voir', 0],
+])('after a click %s the account low on the screen, scrolls accordingly', async (_where, target, times) => {
+  localStorage.setItem(LINKED_KEY, 'demo-me');
+  location.hash = '';
+  let answer = (_remote: RemoteProgress): void => {};
+  const pull = vi.spyOn(client, 'pull').mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+  document.body.innerHTML = PAGE;
+  const find = (selector: string): HTMLElement => document.querySelector<HTMLElement>(selector)!;
+  mountRevision(find('#revision'));
+  await vi.waitFor(() => expect(pull).toHaveBeenCalled());
+
+  let header = 0;
+  document.addEventListener(PROGRESS_EVENT, () => (header = 40), { once: true });
+  vi.spyOn(find('.carte'), 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, -400, 300, 200));
+  vi.spyOn(find('.compte'), 'getBoundingClientRect').mockImplementation(
+    () => new DOMRect(0, window.innerHeight - 200 + header, 300, 200),
+  );
+  const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {});
+  find(target).click();
+  const month = new Date(Date.now() - 30 * 24 * 3600 * 1000);
+  answer({ version: 1, cards: { 'l/b': review(newProgress(month), 'good', month) } });
+  await vi.waitFor(() => expect(header).toBe(40));
+  expect(scrollBy).toHaveBeenCalledTimes(times);
 });

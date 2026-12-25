@@ -51,14 +51,20 @@ function readDeck(root: ParentNode): DeckCard[] {
 /**
  * Runs `change`, then scrolls by what `box` moved, so that a reader who is on it stays on it.
  * Done here because some browsers, Safari for one, do not hold the page when a block above
- * changes height. The reader is on `box` when it starts in the upper half of the screen and the
- * top of `above` is off it; anyone else is reading something else, and nothing scrolls.
+ * changes height. The reader is taken to be on `box` when it is on screen, the top of `above`
+ * is not, and either `box` starts in the upper half of the screen or the reader was `sent` to it
+ * or last clicked in it. Otherwise nothing scrolls.
  */
-export function holdInPlace(box: HTMLElement | null, above: HTMLElement | null, change: () => void): void {
+export function holdInPlace(
+  box: HTMLElement | null,
+  above: HTMLElement | null,
+  change: () => void,
+  sent = false,
+): void {
   const before = box?.getBoundingClientRect();
   const onBox =
     before !== undefined &&
-    before.top < window.innerHeight / 2 &&
+    before.top < (sent ? window.innerHeight : window.innerHeight / 2) &&
     before.bottom > 0 &&
     (above?.getBoundingClientRect().top ?? 0) < 0;
   change();
@@ -82,6 +88,8 @@ export function mountRevision(root: HTMLElement): void {
   let current: DeckCard | null = null;
   // The optional account, once its code is loaded (see loadAccount).
   let account: Account | null = null;
+  // The reader was brought to the account section, or their last click was in it.
+  let onAccount = false;
   let revealed = false;
 
   const examBox = find('.partiel');
@@ -325,14 +333,18 @@ export function mountRevision(root: HTMLElement): void {
           // would jump to the card while the reader is elsewhere, on the account section for one.
           if (current === null || !revealed) next(false);
           else showSummary();
-        });
+        }, onAccount);
       },
+    });
+    document.addEventListener('click', (event) => {
+      onAccount = event.composedPath().includes(box);
     });
     if (back === null) return;
     // Back from the message. Reading the link empties the address, which sends the page to its
     // top: the section, where syncing is offered, is brought into view only after that.
     await account.ready;
     box.scrollIntoView({ behavior: 'instant' });
+    onAccount = true;
   }
 
   /** True when the reader agreed, on this device, to sync it with an account. */
