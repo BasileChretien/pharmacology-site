@@ -99,9 +99,9 @@ it.each([
 });
 
 it.each([
-  ['in', '.adresse', 1],
-  ['outside', '.voir', 0],
-])('after a click %s the account low on the screen, scrolls accordingly', async (_where, target, times) => {
+  ['in', ['summary'], 1],
+  ['in, then outside,', ['summary', '.voir'], 0],
+])('after a click %s the account low on the screen, scrolls accordingly', async (_where, targets, times) => {
   localStorage.setItem(LINKED_KEY, 'demo-me');
   location.hash = '';
   let answer = (_remote: RemoteProgress): void => {};
@@ -109,6 +109,8 @@ it.each([
   document.body.innerHTML = PAGE;
   const find = (selector: string): HTMLElement => document.querySelector<HTMLElement>(selector)!;
   mountRevision(find('#revision'));
+  // Before the account's code is loaded.
+  for (const target of targets) find(target).click();
   await vi.waitFor(() => expect(pull).toHaveBeenCalled());
 
   let header = 0;
@@ -118,7 +120,6 @@ it.each([
     () => new DOMRect(0, window.innerHeight - 200 + header, 300, 200),
   );
   const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {});
-  find(target).click();
   const month = new Date(Date.now() - 30 * 24 * 3600 * 1000);
   answer({ version: 1, cards: { 'l/b': review(newProgress(month), 'good', month) } });
   await vi.waitFor(() => expect(header).toBe(40));

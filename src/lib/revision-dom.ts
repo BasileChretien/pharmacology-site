@@ -336,9 +336,6 @@ export function mountRevision(root: HTMLElement): void {
         }, onAccount);
       },
     });
-    document.addEventListener('click', (event) => {
-      onAccount = event.composedPath().includes(box);
-    });
     if (back === null) return;
     // Back from the message. Reading the link empties the address, which sends the page to its
     // top: the section, where syncing is offered, is brought into view only after that.
@@ -439,6 +436,10 @@ export function mountRevision(root: HTMLElement): void {
   const demoAsked = import.meta.env.DEV && params.has('demo');
   if (accountBox && ((accountBox.dataset.url && accountBox.dataset.key) || demoAsked)) {
     accountBox.hidden = false;
+    // From the start: the reader may click there while the account's code is still loading.
+    document.addEventListener('click', (event) => {
+      onAccount = event.composedPath().includes(accountBox);
+    });
     const open = accountBox.querySelector('details');
     open?.addEventListener('toggle', () => void loadAccount(accountBox), { once: true });
     // A session opened on the duels page alone loads nothing here: syncing is switched on by the reader.
