@@ -63,6 +63,9 @@ export const SEND_DELAY_MS = 4000;
 /** How long signing out waits for the last sync: the cards stay on the device anyway. */
 const LAST_SYNC_LIMIT_MS = 4000;
 
+/** How long erasing waits for a write left behind by a sign-out, before it gives up. */
+const LEFT_WRITES_LIMIT_MS = 4000;
+
 const ERRORS: Partial<Record<SocialErrorKind, string>> = {
   bad_login_code: 'Ce code de connexion est faux ou a expiré. Demandez-en un nouveau.',
   too_many_requests: 'Trop de demandes en peu de temps. Réessayez dans quelques minutes.',
@@ -88,8 +91,12 @@ export function mountAccount(
   const emailInput = find<HTMLInputElement>('[name="email"]');
   let me: string | null = null;
   let running: Promise<void> | null = null;
-  /** Goes up at each sign-out: a sync begun before it changes and says nothing any more. */
+  /** Goes up when the reader signs out here: a sync begun before starts no write and says nothing more. */
   let visit = 0;
+  /** True once the running sync may have sent a write. */
+  let writing = false;
+  /** Over once no write left behind by a sign-out can reach the server any more. */
+  let leftWrites: Promise<unknown> = Promise.resolve();
   let timer: ReturnType<typeof setTimeout> | undefined;
   /** While the server's copy is being erased, nothing is sent. */
   let erasing = false;
@@ -164,9 +171,15 @@ export function mountAccount(
   async function syncOnce(user: string): Promise<void> {
     const sent = hooks.read();
     const begun = visit;
+    writing = false;
     const still = (): boolean => visit === begun && active() && me === user;
     try {
-      const merged = await synchronize(api, user, sent, () => still() && !erasing);
+      const merged = await synchronize(api, user, sent, () => {
+        const go = still() && !erasing;
+        // Asked just before each write.
+        if (go) writing = true;
+        return go;
+      });
       // Stopped or signed out meanwhile: what came back is not written on the device.
       if (!still()) return;
       // Cards answered while the server was busy stay: they go out with the next sync.
@@ -198,6 +211,7 @@ export function mountAccount(
   function abandonSync(): void {
     stopTimer();
     visit += 1;
+    if (running && writing) leftWrites = Promise.all([leftWrites, running]);
     running = null;
   }
 
@@ -369,6 +383,8 @@ export function mountAccount(
       try {
         await running;
         stopTimer();
+        // A write that arrives after the erasure would put the cards back.
+        if (!(await overWithin(leftWrites, LEFT_WRITES_LIMIT_MS))) return false;
         await api.erase(user);
         return true;
       } catch {

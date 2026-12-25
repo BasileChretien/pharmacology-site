@@ -522,6 +522,32 @@ describe('leaving', () => {
     expect(await page.api.pull()).toBeNull();
   });
 
+  it('erases nothing while a write left behind by a sign-out may still reach the server', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    await page.api.erase();
+    vi.useFakeTimers();
+    const write = page.api.push.bind(page.api);
+    let arrive = (): void => {};
+    vi.spyOn(page.api, 'push').mockImplementationOnce(async (...sent) => {
+      await new Promise<void>((resolve) => (arrive = resolve));
+      return write(...sent);
+    });
+    await page.click('.deconnexion');
+    await vi.advanceTimersByTimeAsync(4000);
+    await settle();
+    await page.signIn();
+    const refused = page.account.erase();
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(await refused).toBe(false);
+    expect(await page.api.pull()).not.toBeNull();
+
+    arrive();
+    await settle();
+    expect(await page.account.erase()).toBe(true);
+    expect(await page.api.pull()).toBeNull();
+  });
+
   it('drops a sync asked for while signing out, and keeps its words off the page', async () => {
     const page = await mount({ 'l/a': card(3) });
     await page.signIn();
