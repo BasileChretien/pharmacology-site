@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { collectIds, loadCurriculum, unknownRefs } from '../src/lib/curriculum';
-import { FORMATS } from '../src/lib/exam-formats';
+import { FORMATS, paperRules } from '../src/lib/exam-formats';
 import { examScore, type ExamItem } from '../src/lib/mock-exam';
 import { EXAM_FORMATS, examSchema } from '../src/lib/mock-exam-schema';
 import type { Response } from '../src/lib/quiz';
@@ -47,16 +47,53 @@ describe('exam files', () => {
 
   it('keeps what only the player knows out of the closed role sheet', () => {
     const source = readFileSync(join(process.cwd(), 'src', 'components', 'MockExam.astro'), 'utf8');
-    expect(/<summary>([^<]*)<\/summary>/.exec(source)![1]).not.toContain('{');
+    const [, opening, summary, body] =
+      /<details class="role"([^>]*)>\s*<summary>([^<]*)<\/summary>([\s\S]*?)<\/details>/.exec(source)!;
+    expect(opening, 'the sheet starts closed').toBe('');
+    expect(summary).not.toContain('{');
+    expect(body).toContain('exam.role.who');
+    // Outside the sheet, the page may only ask whether there is a role, and never use the exam or its bundle whole.
+    const page = readFileSync(join(process.cwd(), 'src', 'pages', 'examens', '[slug].astro'), 'utf8');
+    for (const text of [source.replace(/<details class="role"[\s\S]*?<\/details>/, ''), page]) {
+      const rest = text
+        .replace(/^\s*\/\/.*$/gm, '')
+        .replace(/const \{ exam, [^}]*\} = (Astro\.props\.)?bundle;/, '')
+        .replace('exam.role && (', '')
+        .replace('<MockExam bundle={bundle} />', '')
+        .replace('const { bundle } = Astro.props;', '')
+        .replace(/^export async function getStaticPaths[\s\S]*?^}/m, '')
+        .replace('bundle: ExamBundle;', '')
+        .replace(/\brole="[^"]*"/g, '');
+      expect(rest).not.toMatch(/\brole\b/);
+      expect(rest).not.toMatch(/(?<![-\w])exam\b(?![.-])/);
+      expect(rest).not.toMatch(/\bbundle\b|Astro\.props/);
+    }
   });
 
   describe.each(files)('%s', (file) => {
     const exam = examSchema.parse(parse(readFileSync(join(EXAMS_DIR, file), 'utf8')));
     const items = exam.steps.flatMap((s) => s.items);
 
-    it('explains the marking of its multiple-choice questions', () => {
-      if (!items.some((item) => item.type === 'qrm')) return;
-      expect(FORMATS[exam.format].rules.join(' ')).toMatch(/indispensables ou inacceptables/);
+    it('explains the marking of the questions it holds, and of no other', () => {
+      const rules = paperRules(exam.format, items).join(' ');
+      const has = (...types: string[]): boolean => items.some((item) => types.includes(item.type));
+      expect(/Une seule réponse possible/.test(rules)).toBe(has('qru'));
+      expect(/Plusieurs réponses/.test(rules)).toBe(has('qrm'));
+      expect(/Nombre de réponses annoncé/.test(rules)).toBe(has('qrp', 'qrp-longue', 'zone'));
+      expect(/Réponse numérique/.test(rules)).toBe(has('calcul'));
+      expect(/Réponse courte/.test(rules)).toBe(has('qroc'));
+      expect(/peut valoir la moitié/.test(rules)).toBe(items.some((item) => (item.partial ?? []).length > 0));
+      expect(/indispensables ou inacceptables/.test(rules)).toBe(
+        items.some((item) => item.options?.some((option) => option.mark)),
+      );
+      expect(/otation (des|qu'aux) EDN\./.test(rules)).toBe(
+        items.some((item) => item.options !== undefined || (item.partial ?? []).length > 0),
+      );
+      const half = items.some((item) => (item.partial ?? []).length > 0);
+      expect(/Réponse courte : tout ou rien/.test(rules)).toBe(has('qroc') && !half);
+      // These two rules are not the EDN's: never in the paragraph that quotes them.
+      const own = /numérique|Réponse courte : tout ou rien/;
+      expect(paperRules(exam.format, items).filter((rule) => own.test(rule) && /EDN/.test(rule))).toEqual([]);
     });
 
     it('points to known tracks, programme entries and lessons', () => {

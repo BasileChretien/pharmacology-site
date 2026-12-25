@@ -2,7 +2,7 @@
 // One exam simulator: rules, then the paper with its clock, then the correction.
 // Nothing is saved. The answers stay hidden until the end, as in the exam.
 import { toInlineJson } from '../lib/deck-json';
-import { FORMATS, ITEM_HINTS } from '../lib/exam-formats';
+import { FORMATS, ITEM_HINTS, paperRules } from '../lib/exam-formats';
 import { isChoice, tickLimit } from '../lib/mock-exam';
 import type { ExamBundle } from '../lib/mock-exams';
 
@@ -27,7 +27,7 @@ const base = import.meta.env.BASE_URL;
       <li>
         <strong>{`${items.length} question${items.length > 1 ? 's' : ''}`}</strong>, <strong>{exam.minutes} minutes</strong>.
       </li>
-      {format.rules.map((rule) => <li>{rule}</li>)}
+      {paperRules(exam.format, items).map((rule) => <li>{rule}</li>)}
       <li>La correction s'affiche à la fin. Rien n'est enregistré.</li>
     </ul>
     <p>
