@@ -27,6 +27,9 @@ export function check<T>(result: { data: T; error: Failure | null }): T {
   return result.data;
 }
 
+/** How long signing out waits for the server to note the date of the visit. */
+const NOTE_LIMIT_MS = 3000;
+
 export class AuthClient {
   protected readonly supabase: SupabaseClient;
 
@@ -69,11 +72,26 @@ export class AuthClient {
     if (error) throw toError(error);
   }
 
+  /** Settles after NOTE_LIMIT_MS at most, and never fails. */
+  private async noteActivity(): Promise<void> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const limit = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, NOTE_LIMIT_MS);
+    });
+    const noted = Promise.resolve(this.supabase.rpc('note_activity')).then(
+      () => undefined,
+      () => undefined,
+    );
+    await Promise.race([noted, limit]);
+    clearTimeout(timer);
+  }
+
   /** Signs this device out; other devices stay signed in. */
   async signOut(): Promise<void> {
     // The session goes, and with it the trace of this visit: the server notes the date first,
-    // or the account could pass for unused. A failure never keeps the student signed in.
-    await this.supabase.rpc('note_activity');
+    // or the account could pass for unused. A failure or a silent server never keeps the
+    // student signed in: on a shared computer, leaving comes first.
+    await this.noteActivity();
     const { error } = await this.supabase.auth.signOut({ scope: 'local' });
     if (error) throw toError(error);
   }
