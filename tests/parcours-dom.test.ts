@@ -66,6 +66,12 @@ function mount({
   };
 }
 
+/** Goes to another part of the page, as a link or the Back button does. */
+function visit(hash: string): void {
+  window.location.hash = hash;
+  window.dispatchEvent(new Event('hashchange'));
+}
+
 beforeEach(() => localStorage.clear());
 
 describe('composing a parcours', () => {
@@ -117,6 +123,41 @@ describe('composing a parcours', () => {
     expect(find('[data-vue="lire"]').hidden).toBe(false);
   });
 
+  it('gives the composition back when the reader returns from the preview', () => {
+    const { find, tick, type, link, chosen } = mount();
+    tick('heparines');
+    tick('clairance');
+    type('input[name="nom"]', 'Semestre 1');
+    const preview = new URL(link()).hash;
+    visit(preview);
+    expect(find('[data-vue="lire"]').hidden).toBe(false);
+    visit('');
+    expect(find('[data-vue="composer"]').hidden).toBe(false);
+    expect(chosen()).toEqual(['Les héparines', 'Clairance']);
+    expect(find<HTMLInputElement>('input[name="nom"]').value).toBe('Semestre 1');
+    visit(preview);
+    expect(find('[data-vue="lire"]').hidden).toBe(false);
+  });
+
+  it('keeps the changes to a copy after "Aller au contenu" and Back', () => {
+    const hash = '#n=1&t=9&lecons=clairance';
+    const { find, tick, chosen } = mount({ hash });
+    find('.modifier').click();
+    tick('heparines');
+    visit('#contenu');
+    visit(hash);
+    expect(find('[data-vue="composer"]').hidden).toBe(false);
+    expect(chosen()).toEqual(['Clairance', 'Les héparines']);
+  });
+
+  it('opens the preview of a copy left unchanged', () => {
+    const { find } = mount({ hash: '#n=1&t=9&lecons=clairance' });
+    find('.modifier').click();
+    find('.apercu-lien').click();
+    expect(find('[data-vue="lire"]').hidden).toBe(false);
+    expect(document.activeElement).toBe(find('.nom'));
+  });
+
   it('filters by title without losing what is ticked', () => {
     const { find, tick, type, text, chosen } = mount();
     tick('clairance');
@@ -162,7 +203,13 @@ describe('opening a parcours', () => {
   it('falls back to composing when no lesson is known', () => {
     const { find, text } = mount({ hash: '#n=1&lecons=inconnue' });
     expect(find('[data-vue="composer"]').hidden).toBe(false);
-    expect(text('.etat-parcours')).toMatch(/aucune leçon connue/);
+    expect(find('.lien-perdu').hidden).toBe(false);
+    expect(text('.lien-perdu')).toMatch(/aucune leçon connue/);
+    expect(mount().find('.lien-perdu').hidden).toBe(true);
+  });
+
+  it('says so when the link was cut before its lessons', () => {
+    expect(mount({ hash: '#n=12&nom=Semestre+1' }).find('.lien-perdu').hidden).toBe(false);
   });
 
   it('prepares the exam and opens the review page on it', () => {

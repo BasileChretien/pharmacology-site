@@ -21,8 +21,6 @@ export interface ParcoursHooks {
   now?: () => Date;
 }
 
-const EMPTY: Parcours = { name: '', lessons: [], date: null };
-
 function count(n: number): string {
   return `${n} ${n > 1 ? 'leçons' : 'leçon'}`;
 }
@@ -43,6 +41,8 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
 
   /** The parcours of the address, when there is one. */
   let read: ReadParcours | null = null;
+  /** The part after the # that the page now shows, as received or as a copy being changed. */
+  let shown: string | null = null;
   /** The order of the lessons being chosen; the boxes only say which. */
   let chosen: string[] = [];
 
@@ -208,13 +208,14 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   /** Shows what the address asks for. */
   function start(): void {
     say('');
+    shown = window.location.hash;
     read = readParcours(window.location.hash, known);
     if (read !== null && read.lessons.length > 0) return showParcours(read);
     const lost = read !== null;
     read = null;
-    showBuilder(EMPTY);
-    if (lost)
-      say('Ce lien ne contient aucune leçon connue du site : il a pu être coupé. Demandez-le de nouveau à son auteur.');
+    // Back from the preview, the composition is still there; on a first visit it is empty.
+    showBuilder(draft());
+    find('.lien-perdu').hidden = !lost;
   }
 
   for (const box of boxes) {
@@ -247,12 +248,24 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
     showBuilder(read);
     find('.titre-composer').focus();
   });
-  window.addEventListener('hashchange', () => {
-    // "Aller au contenu" changes the address too: it must lose neither the parcours nor the choice.
-    const other = readParcours(window.location.hash, known) === null;
-    if (other && (window.location.hash !== '' || !builder.hidden)) return;
+  function open(): void {
     start();
     if (read !== null) find('.nom').focus();
+  }
+  window.addEventListener('hashchange', () => {
+    const { hash } = window.location;
+    // "Aller au contenu" changes the address too, and Back returns from it: the page then stays as it
+    // is, with the changes made to a copy.
+    if (hash === shown || (hash !== '' && readParcours(hash, known) === null)) return;
+    open();
+  });
+  find<HTMLAnchorElement>('.apercu-lien').addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    shown = null;
+    // On an unchanged copy the address is already this one: the browser would do nothing.
+    if (new URL(linkInput.value).hash !== window.location.hash) return;
+    event.preventDefault();
+    open();
   });
   start();
 }

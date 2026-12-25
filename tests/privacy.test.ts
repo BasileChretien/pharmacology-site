@@ -134,14 +134,20 @@ describe('the links to the page', () => {
   });
 });
 
-describe('what the other pages say about progress', () => {
-  it('never says that it stays on the device without naming the account', () => {
-    const plain = (...path: string[]): string => read('src', 'pages', ...path).replace(/\s+/g, ' ');
-    const review = plain('revision', 'index.astro');
-    expect(review).toContain('Sans compte, votre progression reste sur cet appareil.');
-    expect(review).not.toMatch(/dans ce navigateur uniquement/);
-    const install = plain('installer', 'index.astro');
-    expect(install).toMatch(/reste sur l'appareil, sauf si vous la synchronisez/);
-    expect(install).not.toMatch(/pas de compte,/);
+describe('what the pages say about progress', () => {
+  const pages = readdirSync(join(root, 'src', 'pages'), { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.astro'))
+    .map((file) => ({ file, text: read('src', 'pages', file).replace(/\s+/g, ' ') }));
+
+  it('has none of the sentences that an account makes untrue', () => {
+    const untrue = /rien n'est envoyé|ne quitte (jamais|pas) (l'|cet |votre )appareil|navigateur uniquement/i;
+    expect(pages.length).toBeGreaterThan(10);
+    expect(pages.filter(({ text }) => untrue.test(text)).map(({ file }) => file)).toEqual([]);
+  });
+
+  it('names the account where it says that progress stays on the device', () => {
+    const page = (folder: string): string => pages.find(({ file }) => file.startsWith(folder))!.text;
+    expect(page('revision')).toContain('Sans compte, votre progression reste sur cet appareil.');
+    expect(page('installer')).toContain("reste sur l'appareil, sauf si vous la synchronisez.");
   });
 });
