@@ -88,6 +88,8 @@ export function mountAccount(
   const emailInput = find<HTMLInputElement>('[name="email"]');
   let me: string | null = null;
   let running: Promise<void> | null = null;
+  /** Goes up at each sign-out: a sync begun before it changes and says nothing any more. */
+  let visit = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
   /** While the server's copy is being erased, nothing is sent. */
   let erasing = false;
@@ -161,10 +163,12 @@ export function mountAccount(
 
   async function syncOnce(user: string): Promise<void> {
     const sent = hooks.read();
+    const begun = visit;
+    const still = (): boolean => visit === begun && active() && me === user;
     try {
-      const merged = await synchronize(api, user, sent, () => active() && me === user && !erasing);
+      const merged = await synchronize(api, user, sent, () => still() && !erasing);
       // Stopped or signed out meanwhile: what came back is not written on the device.
-      if (!active() || me !== user) return;
+      if (!still()) return;
       // Cards answered while the server was busy stay: they go out with the next sync.
       const current = hooks.read();
       const result = mergeProgress(current, merged);
@@ -173,7 +177,7 @@ export function mountAccount(
       say(`Progression synchronisée à ${hour.format(now())}.`);
     } catch (error) {
       // Signed out meanwhile: the page no longer speaks of that account.
-      if (me === user) say(explain(error, SYNC_LATER));
+      if (visit === begun && me === user) say(explain(error, SYNC_LATER));
     }
   }
 
@@ -188,6 +192,13 @@ export function mountAccount(
     });
     running = mine;
     return mine;
+  }
+
+  /** Leaves behind a sync that may never end: the next sign-in starts its own. */
+  function abandonSync(): void {
+    stopTimer();
+    visit += 1;
+    running = null;
   }
 
   function schedule(): void {
@@ -303,9 +314,12 @@ export function mountAccount(
     say(SIGNING_OUT);
     void attempt(async () => {
       // What this device holds goes out first, if the server answers. Otherwise it stays here.
-      if (!(await overWithin(syncNow(), LAST_SYNC_LIMIT_MS))) running = null;
+      await overWithin(syncNow(), LAST_SYNC_LIMIT_MS);
+      abandonSync();
       say(SIGNING_OUT);
       await api.signOut();
+      // Again: the reader may have asked for one meanwhile.
+      abandonSync();
       await refresh();
       say('Vous êtes déconnecté. Votre progression reste sur cet appareil.');
     }, "La déconnexion n'a pas abouti. Vérifiez votre connexion, puis réessayez.").finally(() => {

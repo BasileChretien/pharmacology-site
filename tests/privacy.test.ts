@@ -109,8 +109,12 @@ describe('what deleting the account does not erase', () => {
       read('src', 'lib', 'account-dom.ts'),
     ];
     for (const text of texts) {
-      expect(text.replace(/\s+/g, ' ')).toMatch(/journal des connexions de Supabase(?:, qui|, lui,)? peut garder votre adresse e-mail/);
+      expect(text.replace(/\s+/g, ' ')).toMatch(
+        /(?:journal des connexions de Supabase(?:, lui,)?|celui des connexions) peut garder votre adresse e-mail/,
+      );
     }
+    // The notice speaks of several logs: the duels page must not present one as the only exception.
+    expect(texts[1]).toContain('journaux techniques de Supabase');
   });
 });
 
