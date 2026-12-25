@@ -3,6 +3,7 @@
 // questions, compare. The questions are embedded here; accounts, friends and marks live
 // in the database (see supabase/ and src/lib/social-supabase.ts).
 import Mascotte from '../../components/Mascotte.astro';
+import PrivacyNote from '../../components/PrivacyNote.astro';
 import TrackPicker from '../../components/TrackPicker.astro';
 import Base from '../../layouts/Base.astro';
 import { toInlineJson } from '../../lib/deck-json';
@@ -56,6 +57,7 @@ const key = import.meta.env.PUBLIC_SUPABASE_KEY ?? '';
         </label>
         <button type="submit">Recevoir le lien de connexion</button>
       </form>
+      <PrivacyNote />
       <form class="code" novalidate hidden>
         <p class="envoye" tabindex="-1"></p>
         <details>
@@ -73,7 +75,7 @@ const key = import.meta.env.PUBLIC_SUPABASE_KEY ?? '';
         </div>
       </form>
       <p class="meta">
-        Votre adresse sert uniquement à vous connecter. Vos amis ne la voient jamais : ils voient votre pseudonyme.
+        Vos amis ne voient jamais votre adresse : ils voient votre pseudonyme.
         Le détail est sous « Mes données », une fois connecté.
       </p>
     </section>
