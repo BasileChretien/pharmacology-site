@@ -60,7 +60,9 @@ export function mountLessonList(root: HTMLElement, { loadIndex }: LessonListHook
   let shownAddress = '';
 
   function askIndex(): void {
-    asked ??= loadIndex().then(
+    if (asked) return;
+    failed = false;
+    asked = loadIndex().then(
       (loaded) => {
         index = loaded;
         failed = false;
@@ -174,7 +176,8 @@ export function mountLessonList(root: HTMLElement, { loadIndex }: LessonListHook
     // Only a search the reader opened: not the one this page wrote, nor a link inside the page.
     const opened = new URLSearchParams(location.hash.slice(1));
     const isSearch = location.hash === '' || ['q', 'theme', 'programme'].some((name) => opened.has(name));
-    if (isSearch && location.hash !== shownAddress) readAddress();
+    if (!isSearch) keepAddress();
+    else if (location.hash !== shownAddress) readAddress();
   });
   form.hidden = false;
   readAddress();

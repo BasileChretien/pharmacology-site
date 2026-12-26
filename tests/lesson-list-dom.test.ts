@@ -51,8 +51,15 @@ function mount(address = '/lecons/', loadIndex = vi.fn(async () => index), marku
   };
 }
 
+const listen = vi.spyOn(window, 'addEventListener');
+
 beforeEach(() => vi.useFakeTimers());
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  // A page mounted by an earlier test must not write the address of the next one.
+  for (const [type, listener] of listen.mock.calls) window.removeEventListener(type, listener as EventListener);
+  listen.mockClear();
+  vi.useRealTimers();
+});
 
 describe('the lessons page', () => {
   it('shows the search and every lesson, and downloads nothing yet', () => {
@@ -144,6 +151,8 @@ describe('the lessons page', () => {
     window.dispatchEvent(new Event('hashchange'));
     expect(page.find<HTMLInputElement>('input').value).toBe('asthme');
     expect(page.shown()).toEqual(['asthme']);
+    // Back from a lesson still finds the search.
+    expect(location.hash).toBe('#q=asthme');
   });
 
   it('says that it is searching until the texts are there', async () => {
@@ -157,6 +166,19 @@ describe('the lessons page', () => {
     arrive(index);
     await vi.advanceTimersByTimeAsync(0);
     expect(page.said()).toBe('2 leçons en parlent.');
+  });
+
+  it('says that it is searching again after a failed download', async () => {
+    const page = mount(
+      '/lecons/',
+      vi
+        .fn()
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockReturnValue(new Promise<typeof index>(() => {})),
+    );
+    await page.type('asthme');
+    await page.type('bisoprolol');
+    expect(page.said()).toBe('Recherche en cours…');
   });
 
   it('shows every lesson when the address names a theme of the page', () => {

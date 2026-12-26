@@ -2,11 +2,15 @@
 import type { WordIndex } from './lesson-text';
 import { searchable } from './parcours';
 
-const SMALL_WORDS = new Set(['les', 'des', 'une', 'aux', 'par', 'pour', 'sur', 'dans', 'avec']);
-/** Shorter than this, a word is in too many lessons to help: "à", "de", "2". */
-const SHORTEST = 3;
-/** Up to this length a term is a whole word: "AINS" is not in "mains", nor "fer" in "fermer". */
-const WHOLE_WORD = 4;
+const SMALL_WORDS = new Set(
+  'a au aux avec ce ces d dans de des du en est et l la le les ma mes mon ou par pour qu que qui sa ses son sur un une y'.split(
+    ' ',
+  ),
+);
+/** The word list holds no shorter word: "K" or "2" is looked for in the titles only. */
+const SHORTEST_IN_TEXT = 3;
+/** Up to this length a term keeps its final "s", and is not looked for inside words: "AINS" is not in "mains". */
+const SHORT = 4;
 
 /** The words of a text, without accents or case. */
 export function wordsOf(text: string): string[] {
@@ -16,25 +20,29 @@ export function wordsOf(text: string): string[] {
 /** What to look for: no small words, unless there is nothing else, and no plural. */
 export function queryTerms(query: string): string[] {
   const words = wordsOf(query);
-  const kept = words.filter((word) => word.length >= SHORTEST && !SMALL_WORDS.has(word));
-  return (kept.length > 0 ? kept : words).map((word) => (word.length > WHOLE_WORD ? word.replace(/s$/, '') : word));
+  const kept = words.filter((word) => !SMALL_WORDS.has(word));
+  return (kept.length > 0 ? kept : words).map((word) => (word.length > SHORT ? word.replace(/s$/, '') : word));
 }
 
 function isTerm(word: string, term: string): boolean {
   return word === term || word === `${term}s`;
 }
 
-/** True when every term is somewhere in the text, already made `searchable`. A short term must be a whole word. */
+/**
+ * True when every term is in the text, already made `searchable`: a long term anywhere, one of four
+ * letters at the start of a word ("bêta-bloquants" finds "bêtabloquants"), a shorter one as a whole word.
+ */
 export function matchesAll(text: string, terms: readonly string[]): boolean {
   const words = wordsOf(text);
-  return terms.every((term) =>
-    term.length > WHOLE_WORD ? text.includes(term) : words.some((word) => isTerm(word, term)),
-  );
+  return terms.every((term) => {
+    if (term.length > SHORT) return text.includes(term);
+    return words.some((word) => (term.length === SHORT ? word.startsWith(term) : isTerm(word, term)));
+  });
 }
 
 /** True when the text of the lessons can be searched for these terms. */
 export function searchesText(terms: readonly string[]): boolean {
-  return terms.length > 0 && terms.every((term) => term.length >= SHORTEST);
+  return terms.some((term) => term.length >= SHORTEST_IN_TEXT);
 }
 
 /**
@@ -44,16 +52,18 @@ export function searchesText(terms: readonly string[]): boolean {
 export function lessonsUsing({ slugs, words }: WordIndex, terms: readonly string[]): string[] {
   if (!searchesText(terms)) return [];
   const entries = Object.entries(words);
-  const perTerm = terms.map((term) => {
-    // A short word that exists is taken as it is: "AINS" is not the start of "ainsi".
-    const whole = term.length <= WHOLE_WORD && Object.hasOwn(words, term);
-    const uses = new Map<number, number>();
-    for (const [word, pairs] of entries) {
-      if (!(whole ? isTerm(word, term) : word.startsWith(term))) continue;
-      for (let i = 0; i < pairs.length; i += 2) uses.set(pairs[i]!, (uses.get(pairs[i]!) ?? 0) + pairs[i + 1]!);
-    }
-    return uses;
-  });
+  const perTerm = terms
+    .filter((term) => term.length >= SHORTEST_IN_TEXT)
+    .map((term) => {
+      // A short word that exists is taken as it is: "AINS" is not the start of "ainsi".
+      const whole = term.length <= SHORT && Object.hasOwn(words, term);
+      const uses = new Map<number, number>();
+      for (const [word, pairs] of entries) {
+        if (!(whole ? isTerm(word, term) : word.startsWith(term))) continue;
+        for (let i = 0; i < pairs.length; i += 2) uses.set(pairs[i]!, (uses.get(pairs[i]!) ?? 0) + pairs[i + 1]!);
+      }
+      return uses;
+    });
   return slugs
     .map((slug, place) => ({ slug, uses: perTerm.map((uses) => uses.get(place) ?? 0) }))
     .filter(({ uses }) => uses.every((n) => n > 0))

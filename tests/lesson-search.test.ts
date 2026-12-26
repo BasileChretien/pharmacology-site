@@ -11,10 +11,21 @@ describe('what is looked for', () => {
     expect(queryTerms('  ')).toEqual([]);
   });
 
-  it('leaves out words too short to help, unless there is nothing else', () => {
+  it('leaves out small words, unless there is nothing else', () => {
     expect(queryTerms('allergie à la pénicilline')).toEqual(['allergie', 'penicilline']);
-    expect(queryTerms('diabète de type 2')).toEqual(['diabete', 'type']);
-    expect(queryTerms('K')).toEqual(['k']);
+    expect(queryTerms('diabète de type 2')).toEqual(['diabete', 'type', '2']);
+    expect(queryTerms('à la')).toEqual(['a', 'la']);
+  });
+
+  it('finds a joined word written with a hyphen, and a word being typed', () => {
+    expect(matchesAll('les betabloquants', queryTerms('bêta-bloquants'))).toBe(true);
+    expect(matchesAll('antidepresseurs', queryTerms('anti-dépresseurs'))).toBe(true);
+    expect(matchesAll("l'asthme", queryTerms('asth'))).toBe(true);
+  });
+
+  it('asks for the letter or the number in the title', () => {
+    expect(matchesAll('les antivitamines k', queryTerms('vitamine K'))).toBe(true);
+    expect(matchesAll('la vitamine b1', queryTerms('vitamine K'))).toBe(false);
   });
 
   it('takes a short term as a whole word', () => {
@@ -54,8 +65,9 @@ describe('the words of the lessons', () => {
   });
 
   it('finds a phrase with a small word', () => {
-    const texts = buildWordIndex([{ slug: 'x', source: 'allergie à la pénicilline' }]);
+    const texts = buildWordIndex([{ slug: 'x', source: 'allergie à la pénicilline, diabète de type 2' }]);
     expect(lessonsUsing(texts, queryTerms('allergie à la pénicilline'))).toEqual(['x']);
+    expect(lessonsUsing(texts, queryTerms('diabète de type 2'))).toEqual(['x']);
   });
 
   it('leaves out the codes of the interactive parts', () => {
