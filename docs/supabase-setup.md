@@ -112,5 +112,7 @@ Each point below has its field in `src/lib/privacy.ts`; the page lists it as ope
 - `contact`: create the contact address, and publish it.
 - `mailProvider`: choose the custom SMTP provider. The built-in sender writes only to the members
   of the Supabase team, two messages an hour.
-- `autoDeletion`: run the migration of step 2 and check its job.
 - `processingAgreement`: read and confirm the data processing agreement with Supabase.
+
+Done: `autoDeletion`. The migration was run on the live project on 2026-12-27, and its daily job seen
+there, active. A new project needs both again.
