@@ -28,7 +28,7 @@ export const PRIVACY: PrivacyFacts = {
   autoDeletion: false,
   processingAgreement: false,
   minimumAge: 15,
-  updated: '2026-12-25',
+  updated: '2026-12-26',
 };
 
 export interface StoredItem {
@@ -52,6 +52,10 @@ export const DEVICE_ITEMS: readonly StoredItem[] = [
   {
     names: ['pharmaco:maj-plus-tard'],
     says: "le fait d'avoir fermé le message de mise à jour, jusqu'à la fermeture de l'onglet ;",
+  },
+  {
+    names: ['parcours-compositions'],
+    says: "les parcours que vous composez, jusqu'à la fermeture de l'onglet ;",
   },
   {
     names: ['compte-synchronise', 'compte-dernier'],

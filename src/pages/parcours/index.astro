@@ -174,6 +174,11 @@ const base = import.meta.env.BASE_URL;
         setItem: (key, value) => localStorage.setItem(key, value),
         removeItem: (key) => localStorage.removeItem(key),
       },
+      tab: {
+        getItem: (key) => sessionStorage.getItem(key),
+        setItem: (key, value) => sessionStorage.setItem(key, value),
+        removeItem: (key) => sessionStorage.removeItem(key),
+      },
       ask: (question) => window.confirm(question),
       go: (address) => window.location.assign(address),
       // Outside a secure address the clipboard does not exist: the page then selects the link.

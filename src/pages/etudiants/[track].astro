@@ -28,7 +28,10 @@ const percent = (covered: number, total: number): number =>
   total === 0 ? 0 : Math.round((100 * covered) / total);
 ---
 
-<Base title={track.label}>
+<Base
+  title={track.label}
+  description={`Pharmacologie, filière ${track.label} : les leçons et les épreuves d'entraînement disponibles pour chaque entrée du programme officiel.`}
+>
   <nav class="fil" aria-label="Fil d'Ariane"><a href={`${base}etudiants/`}>Par filière</a></nav>
   <h1>{track.label}</h1>
   <p class="lede">Ce que le site couvre déjà du programme officiel, et ce qui reste à venir.</p>

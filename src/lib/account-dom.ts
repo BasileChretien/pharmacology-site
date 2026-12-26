@@ -26,7 +26,8 @@ export interface Account {
   changed: () => void;
   /**
    * Removes the progress kept on the server, if this device syncs with an account. False
-   * when the server could not be reached: its copy is still there.
+   * when the server did not confirm it: its copy may still be there, or be gone when only
+   * the answer was lost. The cards of the device are then sent again.
    */
   erase: () => Promise<boolean>;
   /** Syncs now; resolves when done, whatever the outcome. */

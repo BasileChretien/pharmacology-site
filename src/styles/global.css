@@ -2274,3 +2274,14 @@ p.note-apercu {
   background: var(--warn-soft);
   color: var(--ink);
 }
+
+/* The Défis page keeps the footer below the screen until the page is ready, so that it does not jump. */
+#defis [data-vue='chargement'] {
+  min-height: 100vh;
+}
+
+@media (scripting: none) {
+  #defis [data-vue='chargement'] {
+    display: none;
+  }
+}

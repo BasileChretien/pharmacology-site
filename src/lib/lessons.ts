@@ -37,9 +37,12 @@ export function draftsVisible(): boolean {
   return import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
 }
 
+/** The model to copy when writing a lesson: it teaches nothing, so no built site shows or counts it. */
+const MODEL_LESSON = 'demo-format';
+
 /** Only checked and fully sourced lessons, unless drafts are visible. */
 export async function visibleLessons(): Promise<LessonBundle[]> {
-  const lessons = await allLessons();
+  const lessons = (await allLessons()).filter(({ slug }) => import.meta.env.DEV || slug !== MODEL_LESSON);
   return draftsVisible() ? lessons : lessons.filter((l) => l.problems.length === 0);
 }
 

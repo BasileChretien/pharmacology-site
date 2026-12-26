@@ -9,11 +9,22 @@ import {
   type Parcours,
   type ReadParcours,
 } from './parcours';
-import { sameScreen, savedScreen, saveScreen, type Composing, type PageHistory, type Screen } from './parcours-history';
+import {
+  loadWorks,
+  sameScreen,
+  savedScreen,
+  saveScreen,
+  saveWorks,
+  type Composing,
+  type PageHistory,
+  type Screen,
+} from './parcours-history';
 import type { KeyValueStore } from './progress-store';
 
 export interface ParcoursHooks {
   store: KeyValueStore;
+  /** Storage that lasts as long as the tab, like its history. */
+  tab: KeyValueStore;
   /** Asks the reader to confirm; true when they agree. */
   ask: (question: string) => boolean;
   /** Opens another page of the site. */
@@ -55,8 +66,8 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
   let read: ReadParcours | null = null;
   /** What the page shows now. */
   let screen: Screen = { kind: 'lire', hash: '' };
-  /** The compositions of this visit as they last stood: several history entries can share one. */
-  const works = new Map<number, Composing>();
+  /** The compositions of this tab as they last stood: several history entries can share one. */
+  const works = loadWorks(hooks.tab);
   /** The order of the lessons being chosen; the boxes only say which. */
   let chosen: string[] = [];
   let typing: number | undefined;
@@ -104,6 +115,8 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
 
   function keep(): void {
     saveScreen(history, screen);
+    // Whatever the screen: Back may come before the pause that keeps the typed text.
+    if (works.size > 0) saveWorks(hooks.tab, works);
   }
 
   function line(slug: string, index: number): HTMLLIElement {
@@ -346,6 +359,11 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
     // Refused, with an error or silently: the browser follows the link itself.
     if (window.location.hash !== hash) return;
     event.preventDefault();
+    if (history.state !== null) {
+      // Refused too, on an unchanged copy: following a link to the address already shown would
+      // replace the entry of the composition, which `keep` has marked.
+      return say("Le navigateur n'a pas ouvert l'aperçu. Réessayez dans quelques secondes.");
+    }
     show(screenOf(hash));
     focusTitle();
   });
