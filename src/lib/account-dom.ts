@@ -97,10 +97,6 @@ export function mountAccount(
   let timer: ReturnType<typeof setTimeout> | undefined;
   /** The erasure of the server's copy under way: nothing is sent meanwhile. */
   let erasure: { user: string; done: Promise<boolean> } | null = null;
-  /** Erasures sent whose answer has not come. */
-  let unanswered = 0;
-  /** True from an erasure without an answer to the next sync: the server's copy may be gone. */
-  let copyUnsure = false;
   /** True between a sign-in typed on this page and the view that follows it. */
   let signedInHere = false;
   let queue: Promise<void> = Promise.resolve();
@@ -182,7 +178,6 @@ export function mountAccount(
       const result = mergeProgress(current, merged);
       if (!sameProgress(result, current)) hooks.write(result);
       if (!sameProgress(result, merged)) schedule();
-      if (unanswered === 0) copyUnsure = false;
       say(`Progression synchronisée à ${hour.format(now())}.`);
     } catch (error) {
       // Signed out meanwhile: the page no longer speaks of that account.
@@ -207,20 +202,16 @@ export function mountAccount(
   async function eraseCopy(user: string): Promise<boolean> {
     let erased = false;
     let inTime = true;
-    unanswered += 1;
-    copyUnsure = true;
     const request = api
       .erase(user)
       .then(() => {
         erased = true;
       })
       .finally(() => {
-        unanswered -= 1;
         // The page had given up and sent the progress again: this may have erased it since.
         if (!inTime) schedule();
       });
     inTime = await overWithin(request, ERASING_LIMIT_MS);
-    if (erased && unanswered === 0) copyUnsure = false;
     return erased;
   }
 
@@ -354,11 +345,8 @@ export function mountAccount(
     stopTimer();
     setLinked(null);
     show('connecte');
-    say(
-      copyUnsure
-        ? "Cet appareil n'est plus synchronisé. Sa progression est conservée ; celle du compte a peut-être été effacée."
-        : "Cet appareil n'est plus synchronisé. Sa progression et celle du compte sont conservées.",
-    );
+    // Says what stopping does, not what the account holds: an erasure without an answer may have emptied it.
+    say("Cet appareil n'est plus synchronisé. Cet arrêt n'efface rien, ni sur l'appareil ni sur votre compte.");
   });
 
   find('.synchroniser')?.addEventListener('click', () => void syncNow());

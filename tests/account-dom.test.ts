@@ -480,18 +480,14 @@ describe('erasing', () => {
     expect(await kept(page.api)).toEqual(['l/a']);
   });
 
-  it('does not promise that the account kept its copy while an erasure has no answer', async () => {
+  it('says what stopping does, not what the account holds, after an erasure without an answer', async () => {
     const page = await mount({ 'l/a': card(3) });
     await page.signIn();
     vi.spyOn(page.api, 'erase').mockRejectedValueOnce(new SocialError('network'));
     expect(await page.account.erase()).toBe(false);
     await page.click('.arreter');
-    expect(page.status()).toContain('celle du compte a peut-être été effacée');
-
-    // Once synced again, the account holds the progress for sure.
-    await page.click('.activer');
-    await page.click('.arreter');
-    expect(page.status()).toContain('celle du compte sont conservées');
+    expect(page.status()).toContain("Cet arrêt n'efface rien");
+    expect(page.status()).not.toContain('conservée');
   });
 
   it.each(['before', 'during'])('sends the answers given %s an erasure that failed', async (when) => {

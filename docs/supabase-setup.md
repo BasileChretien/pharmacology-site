@@ -76,7 +76,8 @@ right-or-wrong mark per question and per player, with the dates of creation and 
 and the number of unknown friend codes typed in the current hour. No free text there. For a
 student who types the sign-in code on the review page or switches syncing on there: one row with, for each review card started, its id, its
 dates and its scheduling numbers. The server bounds the size of that row and its number of cards; it does not bound
-how often it is rewritten, nor check the content of a card, which only its owner can read. For a student who has
+how often it is rewritten, nor check the content of a card, which only its owner can read. « Tout effacer » empties that row and
+keeps it, with its version and the date, until the account is deleted; that date counts as a use of the account. For a student who has
 signed out at least once: the date of the last sign-out (`account_activity`). `delete_account` removes all of it for the
 student who calls it.
 
