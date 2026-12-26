@@ -166,7 +166,7 @@ features:
     routes: ["/confidentialite/"]
     files: [src/lib/privacy.ts, src/components/PrivacyNote.astro, supabase/migrations/20261225000000_unused_accounts.sql, docs/supabase-setup.md]
     tests: [tests/privacy.test.ts, tests/unused-accounts-sql.test.ts, tests/supabase-auth.test.ts, tests/sign-out-network.test.ts]
-    limits: "The contact address, the e-mail provider and the processing agreement are not settled, and the page says so. The deletion of accounts unused for two years is written and tested in an embedded Postgres, but its daily schedule was never run on the real service: until it is, the page says that nothing is deleted automatically. No message warns a student before that deletion. Supabase's own sign-in log is not erased with the account."
+    limits: "The contact address, the e-mail provider and the processing agreement are not settled, and the page says so. The deletion of accounts unused for two years is tested in an embedded Postgres and scheduled every night on the real service since 2026-12-27; its first nightly run was not yet seen there, and no account is old enough to be deleted before December 2028. No message warns a student before that deletion. Supabase's own sign-in log is not erased with the account."
 
   - id: account-sync
     says: "An optional account keeps the review progress in step between phone and laptop: sign-in by an e-mailed link, the same account as the duels, with deletion in one click."

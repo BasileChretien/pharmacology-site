@@ -25,10 +25,10 @@ export const PRIVACY: PrivacyFacts = {
   controller: 'Basile Chrétien',
   contact: null,
   mailProvider: null,
-  autoDeletion: false,
+  autoDeletion: true,
   processingAgreement: false,
   minimumAge: 15,
-  updated: '2026-12-26',
+  updated: '2026-12-27',
 };
 
 export interface StoredItem {
