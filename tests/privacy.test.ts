@@ -19,11 +19,10 @@ const root = process.cwd();
 const read = (...path: string[]): string => readFileSync(join(root, ...path), 'utf8');
 const names = (items: readonly StoredItem[]): string[] => items.flatMap((item) => item.names);
 
-function sources(dir = join(root, 'src')): string[] {
-  return readdirSync(dir, { withFileTypes: true, recursive: true })
-    .filter((entry) => entry.isFile() && /\.(ts|astro)$/.test(entry.name))
-    .map((entry) => readFileSync(join(entry.parentPath, entry.name), 'utf8'));
-}
+// Read once, before the tests: on a busy computer, each test reading every file passed its time limit.
+const SOURCES: readonly string[] = readdirSync(join(root, 'src'), { withFileTypes: true, recursive: true })
+  .filter((entry) => entry.isFile() && /\.(ts|astro)$/.test(entry.name))
+  .map((entry) => readFileSync(join(entry.parentPath, entry.name), 'utf8'));
 
 const SETTLED: PrivacyFacts = {
   ...PRIVACY,
@@ -35,7 +34,7 @@ const SETTLED: PrivacyFacts = {
 
 describe('what the page says is stored', () => {
   it('covers every storage key of the code', () => {
-    const keys = sources().flatMap((text) => [
+    const keys = SOURCES.flatMap((text) => [
       ...[...text.matchAll(/\b[A-Z_]*KEY = '([^']+)'/g)].map((match) => match[1]!),
       ...[...text.matchAll(/(?:getItem|setItem|readSetting|writeSetting)\(\s*'([^']+)'/g)].map((match) => match[1]!),
     ]);
@@ -55,7 +54,7 @@ describe('what the page says is stored', () => {
   });
 
   it('is right that the site sets no cookie', () => {
-    expect(sources().filter((text) => text.includes('document.cookie'))).toEqual([]);
+    expect(SOURCES.filter((text) => text.includes('document.cookie'))).toEqual([]);
   });
 });
 
@@ -126,7 +125,7 @@ describe('the links to the page', () => {
   });
 
   it('come right after every form that asks for an e-mail address', () => {
-    const forms = sources().filter((text) => text.includes('type="email"'));
+    const forms = SOURCES.filter((text) => text.includes('type="email"'));
     expect(forms).toHaveLength(2);
     for (const page of forms) {
       expect(page).toMatch(/type="email"(?:(?!<\/form>)[\s\S])*<\/form>\s*<PrivacyNote \/>/);
