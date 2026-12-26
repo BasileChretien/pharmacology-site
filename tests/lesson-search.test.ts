@@ -13,7 +13,7 @@ describe('what is looked for', () => {
 
   it('leaves out small words, unless there is nothing else', () => {
     expect(queryTerms('allergie à la pénicilline')).toEqual(['allergie', 'penicilline']);
-    expect(queryTerms('diabète de type 2')).toEqual(['diabete', 'type', '2']);
+    expect(queryTerms('diabète de type 2')).toEqual(['diabete', 'type']);
     expect(queryTerms('à la')).toEqual(['a', 'la']);
   });
 
@@ -23,9 +23,11 @@ describe('what is looked for', () => {
     expect(matchesAll("l'asthme", queryTerms('asth'))).toBe(true);
   });
 
-  it('asks for the letter or the number in the title', () => {
+  it('rules no lesson out for a word of one or two letters', () => {
+    expect(matchesAll('fluoroquinolones, cotrimoxazole', queryTerms('co-trimoxazole'))).toBe(true);
+    expect(matchesAll('le paracetamol', queryTerms('paracétamol 1 g'))).toBe(true);
+    expect(matchesAll("addiction a l'alcool : arreter", queryTerms("j'arrête l'alcool"))).toBe(true);
     expect(matchesAll('les antivitamines k', queryTerms('vitamine K'))).toBe(true);
-    expect(matchesAll('la vitamine b1', queryTerms('vitamine K'))).toBe(false);
   });
 
   it('takes a short term as a whole word', () => {
