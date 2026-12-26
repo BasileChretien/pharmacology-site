@@ -12,11 +12,18 @@ export const OFFLINE_GLOBS: readonly string[] = [
   'lecons/mots.json',
 ];
 
-/** Teacher downloads and SCORM pages are fetched when asked for, never stored ahead. */
-export const OFFLINE_IGNORES: readonly string[] = ['scorm/**', 'telechargements/**'];
+/**
+ * Teacher downloads and SCORM pages are fetched when asked for, never stored ahead. The error
+ * page would be listed as "404/", an address the server refuses: the browser would then drop
+ * the whole offline copy.
+ */
+export const OFFLINE_IGNORES: readonly string[] = ['scorm/**', 'telechargements/**', '404.html'];
 
 const PAGE_FILE = 'index.html';
 const STORED_URL = /url:\s*(["'`])(.*?)\1/g;
+
+const storedAddresses = (workerSource: string): string[] =>
+  [...workerSource.matchAll(STORED_URL)].map((match) => match[2]!);
 
 /**
  * The built pages that the service worker would not serve offline: each page must be stored
@@ -25,7 +32,7 @@ const STORED_URL = /url:\s*(["'`])(.*?)\1/g;
  * relative to its folder. Returns the missing addresses; empty when all is well.
  */
 export function missingOfflinePages(workerSource: string, builtFiles: readonly string[], base = '/'): string[] {
-  const stored = new Set([...workerSource.matchAll(STORED_URL)].map((match) => match[2]));
+  const stored = new Set(storedAddresses(workerSource));
   const leftOut = OFFLINE_IGNORES.map((glob) => glob.replace(/\*+$/, ''));
   return builtFiles
     .map((file) => file.replaceAll('\\', '/'))
@@ -33,6 +40,19 @@ export function missingOfflinePages(workerSource: string, builtFiles: readonly s
     .filter((file) => !leftOut.some((prefix) => file.startsWith(prefix)))
     .map((file) => file.slice(0, -PAGE_FILE.length) || base)
     .filter((address) => !stored.has(address));
+}
+
+/**
+ * The stored addresses that lead to no built file. The server would answer them with an error,
+ * and one error is enough for the browser to give up the offline copy as a whole.
+ */
+export function refusedOfflineAddresses(workerSource: string, builtFiles: readonly string[], base = '/'): string[] {
+  const built = new Set(builtFiles.map((file) => file.replaceAll('\\', '/')));
+  const fileOf = (address: string): string => {
+    if (address === base) return PAGE_FILE;
+    return address.endsWith('/') ? `${address}${PAGE_FILE}` : address;
+  };
+  return storedAddresses(workerSource).filter((address) => !built.has(fileOf(address)));
 }
 
 /**

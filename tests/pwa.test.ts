@@ -10,7 +10,7 @@ import {
   OFFLINE_IGNORES,
   PREVIEW_SUFFIX,
 } from '../src/lib/pwa';
-import { missingOfflinePages } from '../src/lib/offline-pages';
+import { missingOfflinePages, refusedOfflineAddresses } from '../src/lib/offline-pages';
 
 const root = process.cwd();
 
@@ -104,6 +104,27 @@ describe('built list of offline pages', () => {
   });
 });
 
+describe('addresses the server would refuse', () => {
+  // One refused address and the browser drops the whole offline copy: 404.html was listed as
+  // "404/", which GitHub Pages answers with an error, so no reader could go offline.
+  const list = 'precacheAndRoute([{url:`/`,revision:`a`},{url:`lecons/`,revision:`b`},{url:`_astro/a.js`,revision:null}])';
+  const built = ['index.html', 'lecons\\index.html', '_astro/a.js', '404.html'];
+
+  it('finds none when each address leads to a built file', () => {
+    expect(refusedOfflineAddresses(list, built)).toEqual([]);
+    expect(refusedOfflineAddresses(list.replace('`/`', '`/site/`'), built, '/site/')).toEqual([]);
+  });
+
+  it('names a page address without its folder, and a file that was not built', () => {
+    const wrong = list.replace('_astro/a.js', '_astro/gone.js').replace('lecons/', '404/');
+    expect(refusedOfflineAddresses(wrong, built)).toEqual(['404/', '_astro/gone.js']);
+  });
+
+  it('is checked at the end of every build', () => {
+    expect(readFileSync(join(root, 'scripts', 'check-offline.mjs'), 'utf8')).toContain('refusedOfflineAddresses(');
+  });
+});
+
 describe('offline copy', () => {
   const kept = (path: string): boolean =>
     OFFLINE_GLOBS.some((g) => matchesGlob(path, g)) &&
@@ -134,13 +155,14 @@ describe('offline copy', () => {
     expect(config).toContain('maximumFileSizeToCacheInBytes: OFFLINE_MAX_BYTES');
   });
 
-  it('leaves out teacher downloads, SCORM pages and legacy font formats', () => {
+  it('leaves out teacher downloads, SCORM pages, legacy font formats and the error page', () => {
     for (const path of [
       'scorm/clairance-demi-vie/index.html',
       'scorm/clairance-demi-vie.zip',
       'telechargements/clairance-demi-vie.xml',
       '_astro/KaTeX_Main-Regular.abc123.ttf',
       '_astro/KaTeX_Main-Regular.abc123.woff',
+      '404.html',
     ]) {
       expect(kept(path), path).toBe(false);
     }
