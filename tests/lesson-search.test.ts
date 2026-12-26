@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { lessonsUsing, matchesAll, queryTerms } from '../src/lib/lesson-search';
+import { lessonsUsing, matchesAll, queryReadings, queryTerms } from '../src/lib/lesson-search';
 import { buildWordIndex, readingMinutes } from '../src/lib/lesson-text';
 import { searchable } from '../src/lib/parcours';
 import { reportUrl } from '../src/lib/report';
@@ -34,9 +34,15 @@ describe('what is looked for', () => {
     expect(queryTerms('du K')).toEqual(['k']);
   });
 
-  it('finds in the texts a joined word written with a hyphen', () => {
-    const texts = buildWordIndex([{ slug: 'x', source: 'cotrimoxazole' }]);
-    expect(lessonsUsing(texts, queryTerms('co-trimoxazole'))).toEqual(['x']);
+  it('keeps the worms, which are also a small word', () => {
+    expect(queryTerms('traitement des vers')).toEqual(['traitement', 'vers']);
+    expect(queryTerms("Puis-je boire de l'alcool ?")).toEqual(['boire', 'alcool']);
+  });
+
+  it('reads a word with its hyphen and without', () => {
+    expect(queryReadings('co-trimoxazole')).toEqual([['cotrimoxazole'], ['trimoxazole']]);
+    expect(queryReadings('bêta-bloquants')).toEqual([['betabloquant'], ['beta', 'bloquant']]);
+    expect(queryReadings('asthme')).toEqual([['asthme']]);
   });
 
   it('rules no lesson out for a word of one or two letters', () => {

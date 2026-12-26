@@ -104,6 +104,13 @@ describe('the lessons page', () => {
     expect(page.said()).toBe('14 leçons en parlent. Voici les 12 qui en parlent le plus.');
   });
 
+  it('finds a word written with a hyphen, in the titles and in the texts', async () => {
+    const page = mount();
+    await page.type('bêta-bloquants');
+    expect(page.shown()).toEqual(['beta']);
+    expect(page.inText()).toEqual(['/lecons/asthme/']);
+  });
+
   it('applies the filters to both lists', async () => {
     const page = mount();
     await page.pick('programme', 'pharmacie');

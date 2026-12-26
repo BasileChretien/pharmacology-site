@@ -6,7 +6,8 @@ import { searchable } from './parcours';
 const SMALL_WORDS = new Set(
   [
     'a au aux avec ce ces cet cette chez ci d dans de des du en entre et l la le les leur leurs mais ni ou par pour',
-    'sans sous sur un une vers y c est sont etre avoir ai as ont ete fait faire faut peut dois doit on',
+    'sans sous sur un une y c est sont etre avoir ai as ont ete fait faire faut on',
+    'suis soit peut peux puis peuvent dois doit doivent jusqu cela ca',
     'j je tu il elle ils elles nous vous me m te t se s lui moi mon ma mes ton ta tes son sa ses notre nos votre vos',
     'qu que quel quelle quelles quels qui quoi quand comment pourquoi combien si ne n pas plus tres',
   ].flatMap((line) => line.split(' ')),
@@ -33,6 +34,13 @@ export function queryTerms(query: string): string[] {
   return kept.map((word) => (word.length > SHORT ? word.replace(/s$/, '') : word));
 }
 
+/** The two ways to read a query: as typed, and with its hyphens closed up ("bêta-bloquants", "bêtabloquants"). */
+export function queryReadings(query: string): string[][] {
+  const typed = queryTerms(query);
+  const joined = queryTerms(query.replace(/(?<=\p{L})[-‐‑](?=\p{L})/gu, ''));
+  return typed.join(' ') === joined.join(' ') ? [typed] : [joined, typed];
+}
+
 function isTerm(word: string, term: string): boolean {
   return word === term || word === `${term}s`;
 }
@@ -55,7 +63,7 @@ export function searchesText(terms: readonly string[]): boolean {
 }
 
 /**
- * The lessons whose text uses every term, as a word or its start, or else inside a word; the one that uses them most comes first.
+ * The lessons whose text uses every term, as a word or its start; the one that uses them most comes first.
  * Several terms are multiplied, so that a common word does not hide the rare one.
  */
 export function lessonsUsing({ slugs, words }: WordIndex, terms: readonly string[]): string[] {
@@ -64,10 +72,7 @@ export function lessonsUsing({ slugs, words }: WordIndex, terms: readonly string
   const perTerm = terms.map((term) => {
     // A short word that exists is taken as it is: "AINS" is not the start of "ainsi".
     const whole = term.length <= SHORT && Object.hasOwn(words, term);
-    const starting = entries.filter(([word]) => (whole ? isTerm(word, term) : word.startsWith(term)));
-    // "co-trimoxazole" leaves "trimoxazole", which the lessons write inside "cotrimoxazole".
-    const found =
-      starting.length > 0 || term.length <= SHORT ? starting : entries.filter(([word]) => word.includes(term));
+    const found = entries.filter(([word]) => (whole ? isTerm(word, term) : word.startsWith(term)));
     const uses = new Map<number, number>();
     for (const [, pairs] of found) {
       for (let i = 0; i < pairs.length; i += 2) uses.set(pairs[i]!, (uses.get(pairs[i]!) ?? 0) + pairs[i + 1]!);
