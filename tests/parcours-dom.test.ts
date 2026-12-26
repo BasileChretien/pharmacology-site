@@ -86,6 +86,9 @@ const visit = (hash: string): void => browser.follow(hash);
 const back = (): void => browser.go(-1);
 const forward = (): void => browser.go(1);
 
+/** What the page listens to on the window: a reload ends it, as it ends the page. */
+let listening: [string, EventListener][] = [];
+
 function mount({
   hash = '',
   agree = true,
@@ -94,6 +97,7 @@ function mount({
   reload = false,
   markup = MARKUP,
   store = localStorage as Storage | Record<string, never>,
+  tab = sessionStorage as Storage | Record<string, never>,
 } = {}) {
   if (!reload) browser = new FakeBrowser(hash);
   document.body.innerHTML = markup;
@@ -102,7 +106,19 @@ function mount({
   const go = vi.fn();
   const ask = vi.fn(() => agree);
   const copy = vi.fn(() => (copies ? Promise.resolve() : Promise.reject(new Error('blocked'))));
-  mountParcours(root, { store: store as Storage, go, ask, copy, now: () => now, history: browser });
+  for (const [type, listener] of listening) window.removeEventListener(type, listener);
+  const listen = vi.spyOn(window, 'addEventListener');
+  mountParcours(root, {
+    store: store as Storage,
+    tab: tab as Storage,
+    go,
+    ask,
+    copy,
+    now: () => now,
+    history: browser,
+  });
+  listening = listen.mock.calls.map(([type, listener]) => [type, listener as EventListener]);
+  listen.mockRestore();
   const find = <T extends HTMLElement>(selector: string): T => root.querySelector<T>(selector)!;
   return {
     find,
@@ -126,7 +142,10 @@ function mount({
   };
 }
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+});
 
 describe('composing a parcours', () => {
   it('uses all of the page markup', () => {
@@ -269,10 +288,25 @@ describe('composing a parcours', () => {
     find('.apercu-lien').click();
     const again = mount({ reload: true });
     browser.go(-2);
+    expect(again.chosen()).toEqual(['Clairance', 'Demi-vie']);
+    // A change made there adds to the newer state, and Forward keeps it.
+    again.tick('heparines');
     forward();
-    expect(again.chosen()).toEqual(['Clairance', 'Demi-vie']);
-    back();
-    expect(again.chosen()).toEqual(['Clairance', 'Demi-vie']);
+    expect(again.chosen()).toEqual(['Clairance', 'Demi-vie', 'Les héparines']);
+  });
+
+  it('works without storage for the tab', () => {
+    mount({ tab: {} }).tick('clairance');
+    expect(mount({ reload: true, tab: {} }).chosen()).toEqual(['Clairance']);
+  });
+
+  it('keeps an unchanged copy when the browser refuses one more history entry', () => {
+    const { find } = mount({ hash: RECEIVED });
+    find('.modifier').click();
+    vi.spyOn(browser, 'pushState').mockImplementation(() => {});
+    find('.apercu-lien').dispatchEvent(new MouseEvent('click', { cancelable: true }));
+    expect(find('[data-vue="composer"]').hidden).toBe(false);
+    expect(browser.state).toMatchObject({ parcours: { kind: 'composer' } });
   });
 
   it('keeps a name still being typed when the page reloads', () => {

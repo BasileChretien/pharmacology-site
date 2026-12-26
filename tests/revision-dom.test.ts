@@ -143,6 +143,6 @@ it('says that it is erasing while the server has not answered', async () => {
   expect(find('.etat').textContent).toBe('Effacement en cours…');
   await vi.waitFor(() => expect(erase).toHaveBeenCalled());
   fail(new Error('offline'));
-  await vi.waitFor(() => expect(find('.etat').textContent).toContain("rien n'a été effacé"));
+  await vi.waitFor(() => expect(find('.etat').textContent).toContain('vos cartes restent sur cet appareil'));
   vi.unstubAllGlobals();
 });

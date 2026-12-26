@@ -1,4 +1,5 @@
 // The deck of review cards, built from the lessons the site may show.
+import { frenchSpacing } from './french-spacing';
 import { visibleLessons } from './lessons';
 import type { DeckCard } from './queue';
 
@@ -12,8 +13,9 @@ export async function buildDeck(): Promise<DeckCard[]> {
       lessonTitle: entry.data.title,
       tier: card.tier,
       tracks: card.tracks,
-      front: card.front,
-      back: card.back,
+      // Shown by a script, so the pass over the built pages does not see this text.
+      front: frenchSpacing(card.front),
+      back: frenchSpacing(card.back),
       sources: card.sources.flatMap((id) => {
         const source = sources.get(id);
         return source ? [{ title: source.title, url: source.url }] : [];

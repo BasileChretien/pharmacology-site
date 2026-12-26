@@ -15,6 +15,10 @@ interface Props {
 const { title, description = SITE_TAGLINE } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
 const base = import.meta.env.BASE_URL;
+// Absolute addresses exist only where the site knows its own (SITE_URL, set by the deployment).
+const absolute = (path: string): string | undefined => Astro.site && new URL(path, Astro.site).href;
+const address = absolute(Astro.url.pathname);
+const picture = absolute(`${base}icons/icon-512.png`);
 // A build that shows drafts is for reviewers: it must not be indexed.
 const preview = draftsVisible() && !import.meta.env.DEV;
 const sections = [
@@ -42,6 +46,14 @@ const isCurrent = (path: string) => Astro.url.pathname.startsWith(`${base}${path
     <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
     <title>{fullTitle}</title>
+    {/* What a messaging app shows when someone sends the link of a page. */}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title ?? SITE_NAME} />
+    <meta property="og:description" content={description} />
+    {address && <meta property="og:url" content={address} />}
+    {picture && <meta property="og:image" content={picture} />}
     <script is:inline>
       // Before the first paint, so a chosen theme never flashes the other one.
       try {

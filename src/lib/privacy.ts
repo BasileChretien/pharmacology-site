@@ -54,6 +54,10 @@ export const DEVICE_ITEMS: readonly StoredItem[] = [
     says: "le fait d'avoir fermé le message de mise à jour, jusqu'à la fermeture de l'onglet ;",
   },
   {
+    names: ['parcours-compositions'],
+    says: "les parcours que vous composez, jusqu'à la fermeture de l'onglet ;",
+  },
+  {
     names: ['compte-synchronise', 'compte-dernier'],
     says: "si vous synchronisez cet appareil : l'identifiant technique du compte synchronisé et du dernier compte utilisé ;",
   },

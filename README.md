@@ -17,6 +17,7 @@ or that has an unsourced card or question.
 ## Write a lesson
 
 Copy `content/lessons/demo-format/` to a new folder; the folder name becomes the address.
+That model lesson is shown in development only.
 
 - `index.mdx`: the header lists the curriculum ids the lesson covers, its review status and
   its sources. The text below is Markdown, with LaTeX formulas and `<Bloc filieres="...">`

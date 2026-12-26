@@ -511,7 +511,8 @@ section.diagram .swatch.upright {
 
 .explorer .drug-switch {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* Side by side; one above the other where a long word would not fit, on a very narrow screen. */
+  grid-template-columns: repeat(auto-fit, minmax(min(8.75rem, 100%), 1fr));
   gap: 0.5rem;
   max-width: 22rem;
 }

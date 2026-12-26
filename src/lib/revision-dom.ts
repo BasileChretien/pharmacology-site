@@ -422,7 +422,7 @@ export function mountRevision(root: HTMLElement): void {
     void (account?.erase() ?? Promise.resolve(true)).then((erased) => {
       if (!erased) {
         return say(
-          "Le serveur n'a pas répondu : rien n'a été effacé. Réessayez une fois la connexion revenue, ou choisissez d'abord « Ne plus synchroniser cet appareil » pour n'effacer que lui.",
+          "Le serveur n'a pas confirmé l'effacement : vos cartes restent sur cet appareil. Réessayez une fois la connexion revenue, ou choisissez d'abord « Ne plus synchroniser cet appareil » pour n'effacer que lui.",
         );
       }
       clearProgress(localStorage);
