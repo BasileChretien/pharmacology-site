@@ -2,9 +2,17 @@
 import type { WordIndex } from './lesson-text';
 import { searchable } from './parcours';
 
-const SMALL_WORDS = new Set(['les', 'des', 'une', 'aux', 'est', 'que', 'qui', 'par', 'pour', 'sur', 'dans', 'avec']);
+/** Words that say nothing of the subject, written as `searchable` leaves them. */
+const SMALL_WORDS = new Set(
+  [
+    'a au aux avec ce ces cet cette chez ci d dans de des du en entre et l la le les leur leurs mais ni ou par pour',
+    'sans sous sur un une vers y c est sont etre avoir ai as ont ete fait faire faut peut dois doit on',
+    'j je tu il elle ils elles nous vous me m te t se s lui moi mon ma mes ton ta tes son sa ses notre nos votre vos',
+    'qu que quel quelle quelles quels qui quoi quand comment pourquoi combien si ne n pas plus tres',
+  ].flatMap((line) => line.split(' ')),
+);
 /**
- * Shorter words never rule a lesson out: "à", "2", a dose, or the "co" of "co-trimoxazole". So
+ * Beside a longer word, a shorter one never rules a lesson out: "à", "2", a dose, or the "co" of "co-trimoxazole". So
  * "vitamine K" also finds the other vitamins. The word list holds none of them.
  */
 const SHORTEST = 3;
@@ -19,8 +27,10 @@ export function wordsOf(text: string): string[] {
 /** What to look for: no small or short words, unless there is nothing else, and no plural. */
 export function queryTerms(query: string): string[] {
   const words = wordsOf(query);
-  const kept = words.filter((word) => word.length >= SHORTEST && !SMALL_WORDS.has(word));
-  return (kept.length > 0 ? kept : words).map((word) => (word.length > SHORT ? word.replace(/s$/, '') : word));
+  const telling = words.filter((word) => !SMALL_WORDS.has(word));
+  const long = telling.filter((word) => word.length >= SHORTEST);
+  const kept = [long, telling, words].find((list) => list.length > 0) ?? [];
+  return kept.map((word) => (word.length > SHORT ? word.replace(/s$/, '') : word));
 }
 
 function isTerm(word: string, term: string): boolean {
@@ -45,7 +55,7 @@ export function searchesText(terms: readonly string[]): boolean {
 }
 
 /**
- * The lessons whose text uses every term, as a word or its start; the one that uses them most comes first.
+ * The lessons whose text uses every term, as a word or its start, or else inside a word; the one that uses them most comes first.
  * Several terms are multiplied, so that a common word does not hide the rare one.
  */
 export function lessonsUsing({ slugs, words }: WordIndex, terms: readonly string[]): string[] {
@@ -54,9 +64,12 @@ export function lessonsUsing({ slugs, words }: WordIndex, terms: readonly string
   const perTerm = terms.map((term) => {
     // A short word that exists is taken as it is: "AINS" is not the start of "ainsi".
     const whole = term.length <= SHORT && Object.hasOwn(words, term);
+    const starting = entries.filter(([word]) => (whole ? isTerm(word, term) : word.startsWith(term)));
+    // "co-trimoxazole" leaves "trimoxazole", which the lessons write inside "cotrimoxazole".
+    const found =
+      starting.length > 0 || term.length <= SHORT ? starting : entries.filter(([word]) => word.includes(term));
     const uses = new Map<number, number>();
-    for (const [word, pairs] of entries) {
-      if (!(whole ? isTerm(word, term) : word.startsWith(term))) continue;
+    for (const [, pairs] of found) {
       for (let i = 0; i < pairs.length; i += 2) uses.set(pairs[i]!, (uses.get(pairs[i]!) ?? 0) + pairs[i + 1]!);
     }
     return uses;

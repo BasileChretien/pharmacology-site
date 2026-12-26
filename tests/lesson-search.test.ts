@@ -1,6 +1,9 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { lessonsUsing, matchesAll, queryTerms } from '../src/lib/lesson-search';
 import { buildWordIndex, readingMinutes } from '../src/lib/lesson-text';
+import { searchable } from '../src/lib/parcours';
 import { reportUrl } from '../src/lib/report';
 
 describe('what is looked for', () => {
@@ -21,6 +24,19 @@ describe('what is looked for', () => {
     expect(matchesAll('les betabloquants', queryTerms('bêta-bloquants'))).toBe(true);
     expect(matchesAll('antidepresseurs', queryTerms('anti-dépresseurs'))).toBe(true);
     expect(matchesAll("l'asthme", queryTerms('asth'))).toBe(true);
+  });
+
+  it('leaves out the words of a sentence or a question', () => {
+    for (const small of ['mon', 'son', 'ses', 'mes', 'ces', 'cet', 'votre', 'sans', 'quand', 'comment']) {
+      expect(queryTerms(`arrêter ${small} antidépresseur`), small).toEqual(['arreter', 'antidepresseur']);
+    }
+    expect(queryTerms("Pourquoi faut-il arrêter l'alcool ?")).toEqual(['arreter', 'alcool']);
+    expect(queryTerms('du K')).toEqual(['k']);
+  });
+
+  it('finds in the texts a joined word written with a hyphen', () => {
+    const texts = buildWordIndex([{ slug: 'x', source: 'cotrimoxazole' }]);
+    expect(lessonsUsing(texts, queryTerms('co-trimoxazole'))).toEqual(['x']);
   });
 
   it('rules no lesson out for a word of one or two letters', () => {
@@ -118,5 +134,23 @@ describe('the link that reports an error', () => {
     expect(url.pathname).toMatch(/\/issues\/new$/);
     expect(url.searchParams.get('title')).toBe('Erreur dans la leçon « AINS & cœur »');
     expect(url.searchParams.get('body')).toContain('https://example.test/lecons/ains/');
+  });
+});
+
+describe('the lessons of the site', () => {
+  const lessonsDir = join(process.cwd(), 'content', 'lessons');
+  const titles = readdirSync(lessonsDir).map(
+    (slug) => /^title: "(.*)"\r?$/m.exec(readFileSync(join(lessonsDir, slug, 'index.mdx'), 'utf8'))?.[1] ?? '',
+  );
+
+  it('are each found by their title, by each of its words and inside a question', () => {
+    expect(titles.filter((title) => title === '')).toEqual([]);
+    const lost = titles.flatMap((title) => {
+      const words = title.split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
+      return [title, ...words, `Quand et pourquoi faut-il mon ${title} ?`]
+        .filter((query) => !matchesAll(searchable(title), queryTerms(query)))
+        .map((query) => `${title} <- ${query}`);
+    });
+    expect(lost).toEqual([]);
   });
 });
