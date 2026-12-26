@@ -3,9 +3,9 @@
 const NBSP = '\u00a0';
 
 const UNITS = [
-  'mg|g|kg|µg|ng|microgrammes?|grammes?|mL|ml|L|dL|litres?|gouttes',
-  'mmol|µmol|nmol|mol|UI|unités|cm|mm|µm|m|°C|mmHg|SA',
-  'h|min|s|heures?|minutes?|secondes?|ans?|mois|jours?|semaines?',
+  'mg|g|kg|µg|ng|(?:micro|milli|kilo)?grammes?|mL|ml|L|dL|µL|(?:milli)?litres?|gouttes',
+  'mmol|µmol|nmol|mol|mEq|UI|unités|G|cm|mm|µm|nm|m|km|°C|degrés?|mmHg|kPa|kcal|kJ|kDa|Hz|SA',
+  'h|min|s|ms|heures?|minutes?|secondes?|ans?|mois|jours?|semaines?',
 ].join('|');
 
 interface Rules {
@@ -19,8 +19,8 @@ function rules(space: string): Rules {
   return {
     beforeMark: new RegExp(`${space}+(?=[:;?!»%](?![\\p{L}\\p{N}]))`, 'gu'),
     afterOpening: new RegExp(`«${space}+`, 'gu'),
-    // Not before an apostrophe: "7 L'INR" holds no litre.
-    beforeUnit: new RegExp(`(?<=\\d)${space}+(?=(?:${UNITS})(?![\\p{L}\\p{N}'’]))`, 'gu'),
+    // m² and cm³ too. Not before an apostrophe, written or escaped: "7 L'INR" holds no litre.
+    beforeUnit: new RegExp(`(?<=\\d)${space}+(?=(?:${UNITS})[²³]?(?![\\p{L}\\p{N}'’]|&#39;|&#x27;))`, 'gu'),
   };
 }
 const IN_LINES = rules('[ \\t]');

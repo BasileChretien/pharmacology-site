@@ -23,6 +23,17 @@ describe('frenchSpacing', () => {
     );
   });
 
+  it('knows the squared, small and spelled-out units', () => {
+    expect(shown(frenchSpacing('1,73 m², 50 µL, 150 G/L, 500 ms, 5 milligrammes, 2 millilitres'))).toBe(
+      '1,73~m², 50~µL, 150~G/L, 500~ms, 5~milligrammes, 2~millilitres',
+    );
+  });
+
+  it('takes no word before an apostrophe for a unit, escaped or not', () => {
+    const html = "<p>Le 15 s&#39;il attend</p><p>Le 15 s'il attend</p>";
+    expect(spaceHtml(html)).toBe(html);
+  });
+
   it('keeps the line breaks of a text shown in lines', () => {
     const text = "INR à 7\nL'INR se contrôle\n» suite\n5 L'INR";
     expect(frenchSpacing(text)).toBe(text);
