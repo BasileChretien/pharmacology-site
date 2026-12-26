@@ -2,15 +2,38 @@
 import Mascotte from '../../components/Mascotte.astro';
 import { LEVEL_LABELS, REVIEW_LABELS } from '../../config';
 import Base from '../../layouts/Base.astro';
-import { visibleLessons } from '../../lib/lessons';
+import { trackCoverage } from '../../lib/coverage';
+import { loadCurriculum } from '../../lib/curriculum';
+import { readingMinutes } from '../../lib/lesson-text';
+import { lessonRefs, visibleLessons } from '../../lib/lessons';
+import { groupByTheme, loadThemes } from '../../lib/themes';
 
 const lessons = await visibleLessons();
+const groups = groupByTheme(lessons, loadThemes());
 const base = import.meta.env.BASE_URL;
+
+// Every lesson is written for every track; what differs is the official programme that asks for it.
+const { tracks, meta } = loadCurriculum();
+const refs = lessonRefs(lessons);
+const programmes = tracks.map((track) => ({
+  id: track.id,
+  label: track.label,
+  slugs: new Set(
+    trackCoverage(track, meta.shared_core, refs).frameworks.flatMap(({ entries }) =>
+      entries.flatMap((entry) => entry.lessons.map((lesson) => lesson.slug)),
+    ),
+  ),
+}));
+const asking = (slug: string): string =>
+  programmes
+    .filter(({ slugs }) => slugs.has(slug))
+    .map(({ id }) => id)
+    .join(' ');
 ---
 
 <Base
   title="Leçons"
-  description="Toutes les leçons de pharmacologie du site, avec des schémas à manipuler et des questions corrigées."
+  description="Toutes les leçons de pharmacologie du site par thème, avec des schémas à manipuler et des questions corrigées."
 >
   <h1>Leçons</h1>
   <p class="lede">
@@ -27,18 +50,80 @@ const base = import.meta.env.BASE_URL;
         <p>Aucune leçon n'est encore publiée. Les premières sont en cours de relecture.</p>
       </section>
     ) : (
-      <ul class="cards">
-        {lessons.map(({ slug, entry }) => (
-          <li>
-            <div class="eyebrow">{LEVEL_LABELS[entry.data.level]}</div>
-            <a href={`${base}lecons/${slug}/`}>{entry.data.title}</a>
-            <p>{entry.data.summary}</p>
-            <span class={`badge ${entry.data.review.status === 'drafted' ? 'warn' : ''}`}>
-              {REVIEW_LABELS[entry.data.review.status]}
+      <div id="liste-lecons" data-mots={`${base}lecons/mots.json`}>
+        <form class="recherche" role="search" aria-label="Chercher une leçon" hidden>
+          <p class="champ large">
+            <label for="recherche-q">Chercher un médicament, une maladie, un mot</label>
+            <input id="recherche-q" name="q" type="search" autocomplete="off" />
+          </p>
+          <p class="champ">
+            <label for="recherche-theme">Thème</label>
+            <select id="recherche-theme" name="theme">
+              <option value="">Tous les thèmes</option>
+              {groups.map((group) => (
+                <option value={group.id}>{group.title}</option>
+              ))}
+            </select>
+          </p>
+          <p class="champ">
+            <label for="recherche-programme">Au programme de</label>
+            <select id="recherche-programme" name="programme">
+              <option value="">Toutes les filières</option>
+              {programmes
+                .filter(({ slugs }) => slugs.size > 0)
+                .map(({ id, label }) => (
+                  <option value={id}>{label}</option>
+                ))}
+            </select>
+          </p>
+          <p class="bas">
+            <span class="resultat" role="status">
+              {lessons.length} {lessons.length > 1 ? 'leçons' : 'leçon'}.
             </span>
-          </li>
+            <button class="btn" type="reset">
+              Tout afficher
+            </button>
+          </p>
+        </form>
+        {groups.map((group) => (
+          <section class="theme" id={group.id} aria-labelledby={`titre-${group.id}`}>
+            <h2 id={`titre-${group.id}`}>{group.title}</h2>
+            <ul class="cards">
+              {group.lessons.map(({ slug, entry }) => (
+                <li data-slug={slug} data-programmes={asking(slug)}>
+                  <div class="eyebrow">
+                    {LEVEL_LABELS[entry.data.level]} · {readingMinutes(entry.body ?? '')} min de lecture
+                  </div>
+                  <a href={`${base}lecons/${slug}/`}>{entry.data.title}</a>
+                  <p>{entry.data.summary}</p>
+                  <span class={`badge ${entry.data.review.status === 'drafted' ? 'warn' : ''}`}>
+                    {REVIEW_LABELS[entry.data.review.status]}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
+        <section class="dans-le-texte" aria-labelledby="titre-dans-le-texte" hidden>
+          <h2 id="titre-dans-le-texte">D'autres leçons en parlent</h2>
+          <ul />
+        </section>
+      </div>
     )
   }
 </Base>
+
+<script>
+  import { mountLessonList } from '../../lib/lesson-list-dom';
+
+  const root = document.querySelector<HTMLElement>('#liste-lecons');
+  if (root) {
+    mountLessonList(root, {
+      loadIndex: async () => {
+        const answer = await fetch(root.dataset.mots ?? '');
+        if (!answer.ok) throw new Error(`The word list answered ${answer.status}`);
+        return answer.json();
+      },
+    });
+  }
+</script>
