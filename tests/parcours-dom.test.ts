@@ -295,6 +295,25 @@ describe('composing a parcours', () => {
     expect(again.chosen()).toEqual(['Clairance', 'Demi-vie', 'Les héparines']);
   });
 
+  it('keeps a name typed just before Back', () => {
+    vi.useFakeTimers();
+    try {
+      const { find } = mount({ hash: RECEIVED });
+      find('.modifier').click();
+      visit(RECEIVED);
+      back();
+      find<HTMLInputElement>('input[name="nom"]').value = 'Semestre 1';
+      find('input[name="nom"]').dispatchEvent(new Event('input'));
+      forward();
+      vi.advanceTimersByTime(1000);
+      const again = mount({ reload: true });
+      back();
+      expect(again.find<HTMLInputElement>('input[name="nom"]').value).toBe('Semestre 1');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('works without storage for the tab', () => {
     mount({ tab: {} }).tick('clairance');
     expect(mount({ reload: true, tab: {} }).chosen()).toEqual(['Clairance']);
@@ -304,7 +323,11 @@ describe('composing a parcours', () => {
     const { find } = mount({ hash: RECEIVED });
     find('.modifier').click();
     vi.spyOn(browser, 'pushState').mockImplementation(() => {});
-    find('.apercu-lien').dispatchEvent(new MouseEvent('click', { cancelable: true }));
+    const click = new MouseEvent('click', { cancelable: true });
+    find('.apercu-lien').dispatchEvent(click);
+    // Following the link would replace the entry of the composition.
+    expect(click.defaultPrevented).toBe(true);
+    expect(find('.etat-parcours').textContent).toContain('Réessayez');
     expect(find('[data-vue="composer"]').hidden).toBe(false);
     expect(browser.state).toMatchObject({ parcours: { kind: 'composer' } });
   });

@@ -115,7 +115,8 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
 
   function keep(): void {
     saveScreen(history, screen);
-    if (screen.kind === 'composer') saveWorks(hooks.tab, works);
+    // Whatever the screen: Back may come before the pause that keeps the typed text.
+    if (works.size > 0) saveWorks(hooks.tab, works);
   }
 
   function line(slug: string, index: number): HTMLLIElement {
@@ -355,10 +356,14 @@ export function mountParcours(root: HTMLElement, hooks: ParcoursHooks): void {
     } catch {
       // Refused, after too many writes in a row: seen just below.
     }
-    // Refused, with an error or silently: the entry is still the one of the composition, which
-    // `keep` has marked. The browser then follows the link itself.
-    if (window.location.hash !== hash || history.state !== null) return;
+    // Refused, with an error or silently: the browser follows the link itself.
+    if (window.location.hash !== hash) return;
     event.preventDefault();
+    if (history.state !== null) {
+      // Refused too, on an unchanged copy: following a link to the address already shown would
+      // replace the entry of the composition, which `keep` has marked.
+      return say("Le navigateur n'a pas ouvert l'aperçu. Réessayez dans quelques secondes.");
+    }
     show(screenOf(hash));
     focusTitle();
   });

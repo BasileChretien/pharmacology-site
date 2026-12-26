@@ -17,6 +17,18 @@ describe('frenchSpacing', () => {
     );
   });
 
+  it('knows the units of the lessons', () => {
+    expect(shown(frenchSpacing('110 µmol/L, 75 microgrammes, 2 cm, 1 semaine, 30 secondes'))).toBe(
+      '110~µmol/L, 75~microgrammes, 2~cm, 1~semaine, 30~secondes',
+    );
+  });
+
+  it('keeps the line breaks of a text shown in lines', () => {
+    const text = "INR à 7\nL'INR se contrôle\n» suite\n5 L'INR";
+    expect(frenchSpacing(text)).toBe(text);
+    expect(spaceHtml(`<p class="modele" data-lines>${text}</p>`)).toBe(`<p class="modele" data-lines>${text}</p>`);
+  });
+
   it('leaves the rest alone', () => {
     const text = 'De 2 à 4 comprimés; voir 12:30, 3 grossesses, 3 hommes et a :b';
     expect(frenchSpacing(text)).toBe(text);
@@ -32,6 +44,12 @@ describe('spaceHtml', () => {
   it('changes the text and neither the tags nor their attributes', () => {
     expect(shown(spaceHtml('<a title="a : b > c" href="?x=1">Oui</a> : <b>non ?</b>'))).toBe(
       '<a title="a : b > c" href="?x=1">Oui</a>~: <b>non~?</b>',
+    );
+  });
+
+  it('joins a number in bold to the unit after it, and a mark or a unit on the next line of the source', () => {
+    expect(shown(spaceHtml('<strong>30</strong> mL, 5\n  mg\n  : <b>oui</b> mL'))).toBe(
+      '<strong>30</strong>~mL, 5~mg~: <b>oui</b> mL',
     );
   });
 

@@ -28,7 +28,7 @@ export const PRIVACY: PrivacyFacts = {
   autoDeletion: false,
   processingAgreement: false,
   minimumAge: 15,
-  updated: '2026-12-25',
+  updated: '2026-12-26',
 };
 
 export interface StoredItem {

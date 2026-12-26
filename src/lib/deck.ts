@@ -10,15 +10,15 @@ export async function buildDeck(): Promise<DeckCard[]> {
     return cards.map((card) => ({
       id: `${slug}/${card.id}`,
       lesson: slug,
-      lessonTitle: entry.data.title,
+      // Shown by a script, so the pass over the built pages does not see these texts.
+      lessonTitle: frenchSpacing(entry.data.title),
       tier: card.tier,
       tracks: card.tracks,
-      // Shown by a script, so the pass over the built pages does not see this text.
       front: frenchSpacing(card.front),
       back: frenchSpacing(card.back),
       sources: card.sources.flatMap((id) => {
         const source = sources.get(id);
-        return source ? [{ title: source.title, url: source.url }] : [];
+        return source ? [{ title: frenchSpacing(source.title), url: source.url }] : [];
       }),
     }));
   });
