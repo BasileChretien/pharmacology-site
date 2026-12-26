@@ -133,6 +133,17 @@ describe('the progress of an account', () => {
     ).rejects.toThrow(/progress_too_large/);
   });
 
+  it('stays empty once emptied by its owner, whatever write arrives late', async () => {
+    await save(ALICE);
+    await as(ALICE, () => rows(`update progress set cards = '{}' where user_id = $1`, [ALICE]));
+    await expect(save(ALICE)).rejects.toMatchObject({ code: '23505' });
+    const late = await as(ALICE, () =>
+      rows('update progress set cards = $1 where user_id = $2 and version = 1 returning version', [CARDS, ALICE]),
+    );
+    expect(late).toEqual([]);
+    expect(await rows('select cards from progress')).toEqual([{ cards: {} }]);
+  });
+
   it('can be erased by its owner, and goes with the account', async () => {
     await save(ALICE);
     await save(BOB);

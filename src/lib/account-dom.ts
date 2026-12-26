@@ -5,7 +5,6 @@ import { isEmail, loginMessageSent, SocialError, type SocialErrorKind } from './
 import type { Progress } from './srs';
 import { mergeProgress, sameProgress, synchronize, type SyncApi } from './sync';
 import { overWithin } from './within';
-import { trackWrites } from './writes-under-way';
 
 /** What the page lends: its progress, a way to take a merged one, and its storage. */
 export interface AccountHooks {
@@ -25,7 +24,7 @@ export interface Account {
   /** The progress changed on this device: it is sent a little later. */
   changed: () => void;
   /**
-   * Removes the progress kept on the server, if this device syncs with an account. False
+   * Empties the progress kept on the server, if this device syncs with an account. False
    * when the server did not confirm it: its copy may still be there, or be gone when only
    * the answer was lost. The cards of the device are then sent again.
    */
@@ -65,9 +64,6 @@ export const SEND_DELAY_MS = 4000;
 /** How long signing out waits for the last sync: the cards stay on the device anyway. */
 const LAST_SYNC_LIMIT_MS = 4000;
 
-/** How long erasing waits for the sync under way and for a write left behind by a sign-out. */
-const BEFORE_ERASING_LIMIT_MS = 8000;
-
 /** How long erasing waits for the server's answer. */
 const ERASING_LIMIT_MS = 10_000;
 
@@ -96,12 +92,11 @@ export function mountAccount(
   const emailInput = find<HTMLInputElement>('[name="email"]');
   let me: string | null = null;
   let running: Promise<void> | null = null;
-  /** Goes up when the reader signs out here: a sync begun before starts no write and says nothing more. */
+  /** Goes up when the reader signs out or erases here: a sync begun before starts no write and says nothing more. */
   let visit = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
   /** The erasure of the server's copy under way: nothing is sent meanwhile. */
   let erasure: { user: string; done: Promise<boolean> } | null = null;
-  const writes = trackWrites(api, () => schedule());
   /** True between a sign-in typed on this page and the view that follows it. */
   let signedInHere = false;
   let queue: Promise<void> = Promise.resolve();
@@ -175,9 +170,8 @@ export function mountAccount(
     const begun = visit;
     const still = (): boolean => visit === begun && active() && me === user;
     try {
-      const server = { pull: (me: string) => api.pull(me), push: writes.push };
-      const merged = await synchronize(server, user, sent, () => still() && erasure === null);
-      // Stopped or signed out meanwhile: what came back is not written on the device.
+      const merged = await synchronize(api, user, sent, still);
+      // Stopped, signed out or erased meanwhile: what came back is not written on the device.
       if (!still()) return;
       // Cards answered while the server was busy stay: they go out with the next sync.
       const current = hooks.read();
@@ -197,42 +191,44 @@ export function mountAccount(
     const user = me!;
     if (running) return running;
     const mine = syncOnce(user).finally(() => {
-      // A sync left behind by a sign-out must not hide the one that followed it.
+      // A sync left behind must not hide the one that followed it.
       if (running === mine) running = null;
     });
     running = mine;
     return mine;
   }
 
-  /** False when the server did not answer, or when a write still under way could undo the erasure. */
+  /** False when the server refused or did not answer in time. */
   async function eraseCopy(user: string): Promise<boolean> {
-    try {
-      const clear = Promise.resolve(running).then(() => writes.firstOver(user));
-      if (!(await overWithin(clear, BEFORE_ERASING_LIMIT_MS))) return false;
-      let erased = false;
-      const request = api.erase(user).then(() => {
+    let erased = false;
+    let inTime = true;
+    const request = api
+      .erase(user)
+      .then(() => {
         erased = true;
+      })
+      .finally(() => {
+        // The page had given up and sent the progress again: this may have erased it since.
+        if (!inTime) schedule();
       });
-      await overWithin(request, ERASING_LIMIT_MS);
-      return erased;
-    } catch {
-      return false;
-    }
+    inTime = await overWithin(request, ERASING_LIMIT_MS);
+    return erased;
   }
 
   async function erase(): Promise<boolean> {
     if (!active()) return true;
     const user = me!;
-    // Asked twice, it is done once. The erasure of another account ends first: its waits are bounded.
+    // Asked twice, it is done once. The erasure of another account ends first: its wait is bounded.
     while (erasure) {
       if (erasure.user === user) return erasure.done;
       await erasure.done;
     }
-    // Nothing is sent from here on: a sync would write the cards back after the erasure.
-    stopTimer();
+    // No sync goes on or starts from here: it would write the cards back after the erasure. A write
+    // already sent is refused by the server if it comes after.
+    abandonSync();
     const done = eraseCopy(user).then((erased) => {
       erasure = null;
-      // What was put off is still to be sent, and a request without an answer may have erased the copy.
+      // What was put off is still to be sent, and the copy may be gone.
       if (!erased) schedule();
       return erased;
     });
@@ -240,7 +236,7 @@ export function mountAccount(
     return done;
   }
 
-  /** Leaves behind a sync that may never end: the next sign-in starts its own. */
+  /** Leaves behind a sync that may never end: the next one starts afresh. */
   function abandonSync(): void {
     stopTimer();
     visit += 1;
@@ -349,7 +345,8 @@ export function mountAccount(
     stopTimer();
     setLinked(null);
     show('connecte');
-    say("Cet appareil n'est plus synchronisé. Sa progression et celle du compte sont conservées.");
+    // Says what stopping does, not what the account holds: an erasure without an answer may have emptied it.
+    say("Cet appareil n'est plus synchronisé. Cet arrêt n'efface rien, ni sur l'appareil ni sur votre compte.");
   });
 
   find('.synchroniser')?.addEventListener('click', () => void syncNow());

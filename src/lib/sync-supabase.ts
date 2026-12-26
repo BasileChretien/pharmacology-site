@@ -4,7 +4,7 @@ import { readCards } from './progress-store';
 import type { Progress } from './srs';
 import { SocialError } from './social';
 import { AuthClient, check, toError, type Failure } from './supabase-auth';
-import type { RemoteProgress, SyncApi } from './sync';
+import { MAX_TRIES, type RemoteProgress, type SyncApi } from './sync';
 
 /** Postgres: a row with this key already exists. */
 const ALREADY_THERE = '23505';
@@ -47,7 +47,17 @@ export class SyncClient extends AuthClient implements SyncApi {
   }
 
   async erase(me: string): Promise<void> {
-    check(await this.supabase.from('progress').delete().eq('user_id', me));
+    for (let attempt = 0; attempt < MAX_TRIES; attempt += 1) {
+      const emptied = check(
+        await this.supabase.from('progress').update({ cards: {} }).eq('user_id', me).select('version'),
+      ) as unknown[] | null;
+      if (emptied && emptied.length > 0) return;
+      const { error } = await this.supabase.from('progress').insert({ user_id: me, cards: {} });
+      if (!error) return;
+      // A late first write created the copy in between: it is emptied in turn.
+      if (error.code !== ALREADY_THERE) throw toError(error);
+    }
+    throw new SocialError('network');
   }
 }
 

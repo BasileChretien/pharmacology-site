@@ -46,7 +46,7 @@ export class DemoSyncClient implements SyncApi {
   }
 
   async erase(): Promise<void> {
-    this.saved = null;
+    this.saved = { cards: {}, version: (this.saved?.version ?? 0) + 1 };
   }
 
   async deleteAccount(): Promise<void> {

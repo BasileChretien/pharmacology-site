@@ -81,7 +81,7 @@ export const SERVER_ITEMS: readonly StoredItem[] = [
   },
   {
     names: ['progress'],
-    says: 'si vous synchronisez : pour chaque carte commencée, son identifiant, ses dates et ses réglages de révision, et la date du dernier envoi ;',
+    says: "si vous synchronisez : pour chaque carte commencée, son identifiant, ses dates et ses réglages de révision, ainsi que la date du dernier envoi et le nombre d'envois. « Tout effacer », depuis un appareil connecté et synchronisé, en retire les cartes : il reste un enregistrement vide, avec sa date, jusqu'au prochain envoi ou à la suppression du compte. Un autre appareil synchronisé qui a encore ces cartes les renvoie ;",
   },
   {
     names: ['profiles', 'friend_codes'],
