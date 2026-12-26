@@ -863,6 +863,7 @@ button.effacer:hover:not(:disabled) {
 /* Form controls */
 select,
 input[type='text'],
+input[type='search'],
 input[type='date'],
 input[type='email'] {
   min-height: 2.75rem;
@@ -2284,4 +2285,82 @@ p.note-apercu {
   #defis [data-vue='chargement'] {
     display: none;
   }
+}
+
+/* The lesson search. */
+form.recherche {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.25rem;
+  margin: 1.5rem 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+form.recherche[hidden] {
+  display: none;
+}
+
+form.recherche p {
+  margin: 0;
+}
+
+form.recherche .champ {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+form.recherche .large,
+form.recherche .bas {
+  flex-basis: 100%;
+}
+
+form.recherche label,
+.recherche-accueil label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+form.recherche input,
+form.recherche select {
+  width: 100%;
+  min-width: 0;
+}
+
+form.recherche .bas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+
+.recherche-accueil {
+  margin-top: 1.4rem;
+}
+
+.recherche-accueil span {
+  display: flex;
+  gap: 0.6rem;
+  max-width: 28rem;
+}
+
+.recherche-accueil input {
+  flex: 1;
+  min-width: 0;
+}
+
+section.theme h2 {
+  scroll-margin-top: 1rem;
+}
+
+.signaler .meta {
+  display: block;
+}
+
+.suite-lecture {
+  margin-top: 2.5rem;
 }
