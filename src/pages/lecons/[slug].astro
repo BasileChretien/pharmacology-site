@@ -3,19 +3,27 @@ import LessonArticle from '../../components/LessonArticle.astro';
 import Base from '../../layouts/Base.astro';
 import { toInlineJson } from '../../lib/deck-json';
 import { visibleLessons, type LessonBundle } from '../../lib/lessons';
+import { reportUrl } from '../../lib/report';
+import { groupByTheme, loadThemes, neighbours, type Neighbours } from '../../lib/themes';
 
 export async function getStaticPaths() {
   const lessons = await visibleLessons();
-  return lessons.map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
+  const groups = groupByTheme(lessons, loadThemes());
+  return lessons.map((lesson) => ({
+    params: { slug: lesson.slug },
+    props: { lesson, around: neighbours(groups, lesson.slug) },
+  }));
 }
 
 interface Props {
   lesson: LessonBundle;
+  around: Neighbours<LessonBundle> | null;
 }
 
-const { lesson } = Astro.props;
+const { lesson, around } = Astro.props;
 const { data } = lesson.entry;
 const base = import.meta.env.BASE_URL;
+const address = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 // The same ids as the review page's deck, with what the count needs and no card text.
 const cards = lesson.cards.map((card) => ({ id: `${lesson.slug}/${card.id}`, tracks: card.tracks }));
 ---
@@ -40,6 +48,37 @@ const cards = lesson.cards.map((card) => ({ id: `${lesson.slug}/${card.id}`, tra
             </a>
           </p>
         </section>
+      )
+    }
+    <p class="signaler">
+      <a href={reportUrl(data.title, address)}>Signaler une erreur dans cette leçon</a>
+      <span class="meta">
+        Le formulaire s'ouvre sur GitHub : il faut un compte gratuit, et votre message sera public.
+        N'y mettez aucune information sur un patient.
+      </span>
+    </p>
+    {
+      around && (
+        <nav class="suite-lecture" slot="suite" aria-labelledby="suite-lecture">
+          <h2 id="suite-lecture">Continuer</h2>
+          <p>
+            Thème : <a href={`${base}lecons/#theme=${around.theme.id}`}>{around.theme.title}</a>
+          </p>
+          <ul class="cards">
+            {around.next && (
+              <li>
+                <div class="eyebrow">Leçon suivante</div>
+                <a href={`${base}lecons/${around.next.slug}/`}>{around.next.entry.data.title}</a>
+              </li>
+            )}
+            {around.previous && (
+              <li>
+                <div class="eyebrow">Leçon précédente</div>
+                <a href={`${base}lecons/${around.previous.slug}/`}>{around.previous.entry.data.title}</a>
+              </li>
+            )}
+          </ul>
+        </nav>
       )
     }
   </LessonArticle>

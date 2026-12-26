@@ -16,7 +16,25 @@ features:
     stage: Trouver
     status: partial
     routes: ["/"]
-    limits: "No search and no topic index yet."
+    limits: "It does not remember the chosen track."
+
+  - id: lesson-search
+    says: "The lessons are listed by theme, with a search box and filters by theme and by official programme. The search reads titles, summaries and the text of the lessons, so a medicine's name finds the lessons that speak of it."
+    stage: Trouver
+    status: works
+    routes: ["/lecons/", "/lecons/mots.json/"]
+    files: [curriculum/themes.yaml, src/lib/themes.ts, src/lib/lesson-search.ts, src/lib/lesson-text.ts, src/lib/lesson-list-dom.ts, src/pages/lecons/mots.json.ts]
+    tests: [tests/themes.test.ts, tests/lesson-search.test.ts, tests/lesson-list-dom.test.ts]
+    limits: "Brand names are found only where a lesson writes them, and spelling mistakes are not corrected. What is typed stays on the device. The programme filter keeps a lesson as soon as one entry of the programme is filed under it. Without JavaScript the page is the full list by theme."
+
+  - id: reading-order
+    says: "Each lesson gives its reading time, the lessons before and after it, and a link to report an error."
+    stage: Apprendre
+    status: works
+    routes: ["/lecons/[slug]/"]
+    files: [src/lib/themes.ts, src/lib/lesson-text.ts, src/lib/report.ts]
+    tests: [tests/themes.test.ts, tests/lesson-search.test.ts]
+    limits: "The time counts the text alone at 200 words a minute, the parts for every track included. Reporting needs a GitHub account and is public, until the site has a contact address."
 
   - id: lesson-format
     says: "A lesson is written once, with a shared core and parts for specific tracks, formulas, review cards and practice questions."

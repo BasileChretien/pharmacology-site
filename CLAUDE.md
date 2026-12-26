@@ -23,6 +23,7 @@ Static site built with Astro 7. Site text is in French; code, comments and docs 
 
 - `curriculum/curriculum.yaml`: official programme of each track, with source and status
   (P primary, S secondary, U unverified). Lessons reference its ids.
+- `curriculum/themes.yaml`: the lessons by theme, in reading order. Add every new lesson to it.
 - `content/lessons/<slug>/`: `index.mdx` (frontmatter and text), `cards.yaml`, `questions.yaml`.
 - `content/exams/<slug>.yaml`: one mock exam paper; its questions cite `lesson-slug#source-id`.
 - `src/lib/`: `schemas.ts` (file shapes), `curriculum.ts` (ids), `review.ts` (publish gate),

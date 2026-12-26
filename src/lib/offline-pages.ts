@@ -6,7 +6,11 @@
  * Files stored on the device. Icons and the manifest are added by the plugin itself. Fonts
  * only as woff2: every browser that can install the app reads it.
  */
-export const OFFLINE_GLOBS: readonly string[] = ['**/*.{html,css,js,woff2,svg}'];
+export const OFFLINE_GLOBS: readonly string[] = [
+  '**/*.{html,css,js,woff2,svg}',
+  // The words the lesson search looks through.
+  'lecons/mots.json',
+];
 
 /** Teacher downloads and SCORM pages are fetched when asked for, never stored ahead. */
 export const OFFLINE_IGNORES: readonly string[] = ['scorm/**', 'telechargements/**'];
@@ -20,11 +24,7 @@ const STORED_URL = /url:\s*(["'`])(.*?)\1/g;
  * `workerSource` is the text of the built worker, `builtFiles` the files of the build,
  * relative to its folder. Returns the missing addresses; empty when all is well.
  */
-export function missingOfflinePages(
-  workerSource: string,
-  builtFiles: readonly string[],
-  base = '/',
-): string[] {
+export function missingOfflinePages(workerSource: string, builtFiles: readonly string[], base = '/'): string[] {
   const stored = new Set([...workerSource.matchAll(STORED_URL)].map((match) => match[2]));
   const leftOut = OFFLINE_IGNORES.map((glob) => glob.replace(/\*+$/, ''));
   return builtFiles

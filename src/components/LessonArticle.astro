@@ -4,6 +4,7 @@
 import 'katex/dist/katex.min.css';
 import { render } from 'astro:content';
 import { LEVEL_LABELS, REVIEW_LABELS } from '../config';
+import { readingMinutes } from '../lib/lesson-text';
 import type { LessonBundle } from '../lib/lessons';
 import BacASable from './BacASable.astro';
 import Quiz from './Quiz.astro';
@@ -42,6 +43,7 @@ const toc = [
   ...(Astro.slots.has('revision') ? [{ id: 'reviser', text: 'Réviser cette leçon' }] : []),
   { id: 'relecture', text: 'Relecture et sources' },
 ];
+const minutes = readingMinutes(lesson.entry.body ?? '');
 const day = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
 const checks = [
   { label: "Relecture de l'auteur", check: data.review.author_checked },
@@ -58,6 +60,7 @@ const checks = [
       <span class={`badge ${data.review.status === 'drafted' ? 'warn' : ''}`}>
         {REVIEW_LABELS[data.review.status]}
       </span>
+      <span>{minutes} min de lecture, plus les schémas et les questions</span>
       <span>Mise à jour le {day.format(data.updated)}</span>
     </p>
 
@@ -133,6 +136,8 @@ const checks = [
         }
         <slot />
       </section>
+
+      <slot name="suite" />
     </div>
   </div>
 </article>

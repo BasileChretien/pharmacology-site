@@ -1,6 +1,7 @@
 // Site-wide constants. The name is a placeholder until one is chosen.
 export const SITE_NAME = 'Pharmacologie';
 export const SITE_TAGLINE = 'Apprendre la pharmacologie en la manipulant';
+export const REPOSITORY_URL = 'https://github.com/BasileChretien/pharmacology-site';
 export const TRACK_STORAGE_KEY = 'filiere';
 
 export const REVIEW_LABELS = {
