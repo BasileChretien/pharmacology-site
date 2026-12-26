@@ -1,5 +1,5 @@
 // The search box and the two filters of the lessons page. Without script, the page is the full list by theme.
-import { lessonsUsing, matchesAll, queryReadings, searchesText } from './lesson-search';
+import { lessonsUsing, matchesAll, queryTerms, searchesText } from './lesson-search';
 import type { WordIndex } from './lesson-text';
 import { searchable } from './parcours';
 
@@ -79,23 +79,20 @@ export function mountLessonList(root: HTMLElement, { loadIndex }: LessonListHook
 
   /** Shows the lessons that match, and says how many. */
   function apply(): void {
-    const readings = queryReadings(query.value);
-    const searching = readings.some((terms) => terms.length > 0);
-    const inTexts = readings.some(searchesText);
+    const terms = queryTerms(query.value);
+    const inTexts = searchesText(terms);
     const allowed = groups
       .filter(({ section }) => theme.value === '' || section.id === theme.value)
       .flatMap(({ lessons }) => lessons)
       .filter(({ tracks }) => track.value === '' || tracks.includes(track.value));
-    const shown = new Set(allowed.filter(({ text }) => readings.some((terms) => matchesAll(text, terms))));
+    const shown = new Set(allowed.filter(({ text }) => matchesAll(text, terms)));
     for (const { section, lessons } of groups) {
       for (const lesson of lessons) lesson.item.hidden = !shown.has(lesson);
       section.hidden = !lessons.some((lesson) => shown.has(lesson));
     }
 
     const others = new Map(allowed.filter((lesson) => !shown.has(lesson)).map((lesson) => [lesson.slug, lesson]));
-    const loaded = index;
-    const slugs = loaded && inTexts ? readings.flatMap((terms) => lessonsUsing(loaded, terms)) : [];
-    const using = [...new Set(slugs)].flatMap((slug) => others.get(slug) ?? []);
+    const using = (index ? lessonsUsing(index, terms) : []).flatMap((slug) => others.get(slug) ?? []);
     inTextList.replaceChildren(
       ...using.slice(0, SHOWN_IN_TEXT).map(({ link }) => {
         const line = document.createElement('li');
@@ -108,7 +105,7 @@ export function mountLessonList(root: HTMLElement, { loadIndex }: LessonListHook
     );
     inText.hidden = using.length === 0;
     const waiting = inTexts && index === null && !failed;
-    status.textContent = waiting ? 'Recherche en cours…' : summary(shown.size, using.length, searching);
+    status.textContent = waiting ? 'Recherche en cours…' : summary(shown.size, using.length, terms.length > 0);
     inTextTitle.textContent = shown.size > 0 ? "D'autres leçons en parlent" : 'Les leçons qui en parlent';
   }
 
@@ -142,7 +139,7 @@ export function mountLessonList(root: HTMLElement, { loadIndex }: LessonListHook
   }
 
   function update(): void {
-    if (queryReadings(query.value).some(searchesText)) askIndex();
+    if (searchesText(queryTerms(query.value))) askIndex();
     apply();
     keepAddress();
   }
@@ -173,7 +170,7 @@ export function mountLessonList(root: HTMLElement, { loadIndex }: LessonListHook
     query.value = params.get('q') ?? '';
     choose(theme, params.get('theme'));
     choose(track, params.get('programme'));
-    if (queryReadings(query.value).some(searchesText)) askIndex();
+    if (searchesText(queryTerms(query.value))) askIndex();
     apply();
   }
   window.addEventListener('hashchange', () => {

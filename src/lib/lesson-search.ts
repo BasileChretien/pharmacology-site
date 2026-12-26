@@ -25,64 +25,85 @@ export function wordsOf(text: string): string[] {
   return searchable(text).match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
+/**
+ * One thing to look for: the ways to write it, each a list of words that must all be there.
+ * "bêta-bloquants" is "betabloquant", or "beta" with "bloquant".
+ */
+export type Term = readonly (readonly string[])[];
+
 /** What to look for: no small or short words, unless there is nothing else, and no plural. */
-export function queryTerms(query: string): string[] {
-  const words = wordsOf(query);
-  const telling = words.filter((word) => !SMALL_WORDS.has(word));
-  const long = telling.filter((word) => word.length >= SHORTEST);
-  const kept = [long, telling, words].find((list) => list.length > 0) ?? [];
-  return kept.map((word) => (word.length > SHORT ? word.replace(/s$/, '') : word));
+export function queryTerms(query: string): Term[] {
+  const chunks = (searchable(query).match(/[\p{L}\p{N}]+(?:[-‐‑][\p{L}\p{N}]+)*/gu) ?? []).map(wordsOf);
+  const telling = (word: string): boolean => !SMALL_WORDS.has(word);
+  const long = (word: string): boolean => telling(word) && word.length >= SHORTEST;
+  const keep = (wanted: (word: string) => boolean): Term[] =>
+    chunks.flatMap((words) => {
+      const kept = words.filter(wanted);
+      if (kept.length === 0) return [];
+      return [words.length > 1 ? [[words.join('')], kept] : [kept]].map((ways) => ways.map((way) => way.map(singular)));
+    });
+  return [keep(long), keep(telling), keep(() => true)].find((terms) => terms.length > 0) ?? [];
 }
 
-/** The two ways to read a query: as typed, and with its hyphens closed up ("bêta-bloquants", "bêtabloquants"). */
-export function queryReadings(query: string): string[][] {
-  const typed = queryTerms(query);
-  const joined = queryTerms(query.replace(/(?<=\p{L})[-‐‑](?=\p{L})/gu, ''));
-  return typed.join(' ') === joined.join(' ') ? [typed] : [joined, typed];
+function singular(word: string): string {
+  return word.length > SHORT ? word.replace(/s$/, '') : word;
 }
 
-function isTerm(word: string, term: string): boolean {
-  return word === term || word === `${term}s`;
+function isWord(word: string, wanted: string): boolean {
+  return word === wanted || word === `${wanted}s`;
 }
 
 /**
- * True when every term is in the text, already made `searchable`: a long term anywhere, one of four
- * letters at the start of a word ("bêta-bloquants" finds "bêtabloquants"), a shorter one as a whole word.
+ * True when every term is in the text, already made `searchable`: a long word anywhere, one of four
+ * letters at the start of a word, a shorter one as a whole word.
  */
-export function matchesAll(text: string, terms: readonly string[]): boolean {
+export function matchesAll(text: string, terms: readonly Term[]): boolean {
   const words = wordsOf(text);
-  return terms.every((term) => {
-    if (term.length > SHORT) return text.includes(term);
-    return words.some((word) => (term.length === SHORT ? word.startsWith(term) : isTerm(word, term)));
-  });
+  const holds = (wanted: string): boolean => {
+    if (wanted.length > SHORT) return text.includes(wanted);
+    return words.some((word) => (wanted.length === SHORT ? word.startsWith(wanted) : isWord(word, wanted)));
+  };
+  return terms.every((ways) => ways.some((way) => way.every(holds)));
 }
 
 /** True when the text of the lessons can be searched for these terms. */
-export function searchesText(terms: readonly string[]): boolean {
-  return terms.length > 0 && terms.every((term) => term.length >= SHORTEST);
+export function searchesText(terms: readonly Term[]): boolean {
+  return terms.length > 0 && terms.flat(2).every((word) => word.length >= SHORTEST);
+}
+
+/** How often each lesson, by its place in the index, uses a word. */
+function usesOf(words: WordIndex['words'], wanted: string): Map<number, number> {
+  const entries = Object.entries(words);
+  const starting = entries.filter(([word]) => word.startsWith(wanted));
+  const found =
+    wanted.length <= SHORT
+      ? // A short word that exists is taken as it is: "AINS" is not the start of "ainsi".
+        Object.hasOwn(words, wanted)
+        ? starting.filter(([word]) => isWord(word, wanted))
+        : starting
+      : // A long one that starts no word is looked for inside: "coagulant" in "anticoagulant".
+        starting.length > 0
+        ? starting
+        : entries.filter(([word]) => word.includes(wanted));
+  const uses = new Map<number, number>();
+  for (const [, pairs] of found) {
+    for (let i = 0; i < pairs.length; i += 2) uses.set(pairs[i]!, (uses.get(pairs[i]!) ?? 0) + pairs[i + 1]!);
+  }
+  return uses;
 }
 
 /**
- * The lessons whose text uses every term, as a word or its start; the one that uses them most comes first.
- * Several terms are multiplied, so that a common word does not hide the rare one.
+ * The lessons whose text uses every term; the one that uses them most comes first. The ways to write a
+ * term are added up. Several terms are multiplied, so that a common word does not hide the rare one.
  */
-export function lessonsUsing({ slugs, words }: WordIndex, terms: readonly string[]): string[] {
+export function lessonsUsing({ slugs, words }: WordIndex, terms: readonly Term[]): string[] {
   if (!searchesText(terms)) return [];
-  const entries = Object.entries(words);
-  const perTerm = terms.map((term) => {
-    // A short word that exists is taken as it is: "AINS" is not the start of "ainsi".
-    const whole = term.length <= SHORT && Object.hasOwn(words, term);
-    const found = entries.filter(([word]) => (whole ? isTerm(word, term) : word.startsWith(term)));
-    const uses = new Map<number, number>();
-    for (const [, pairs] of found) {
-      for (let i = 0; i < pairs.length; i += 2) uses.set(pairs[i]!, (uses.get(pairs[i]!) ?? 0) + pairs[i + 1]!);
-    }
-    return uses;
-  });
+  const counted = terms.map((ways) => ways.map((way) => way.map((word) => usesOf(words, word))));
+  const uses = (ways: readonly Map<number, number>[][], place: number): number =>
+    ways.reduce((sum, way) => sum + Math.min(...way.map((word) => word.get(place) ?? 0)), 0);
   return slugs
-    .map((slug, place) => ({ slug, uses: perTerm.map((uses) => uses.get(place) ?? 0) }))
-    .filter(({ uses }) => uses.every((n) => n > 0))
-    .map(({ slug, uses }) => ({ slug, total: uses.reduce((product, n) => product * n, 1) }))
+    .map((slug, place) => ({ slug, total: counted.reduce((product, ways) => product * uses(ways, place), 1) }))
+    .filter(({ total }) => total > 0)
     .sort((a, b) => b.total - a.total)
     .map(({ slug }) => slug);
 }
