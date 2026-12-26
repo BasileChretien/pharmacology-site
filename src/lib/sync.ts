@@ -22,7 +22,10 @@ export interface SyncApi {
    * another device wrote in between: read again, merge, try again.
    */
   push(me: string, cards: Progress, readVersion: number | null): Promise<boolean>;
-  /** Removes the progress kept on the server; the account stays. */
+  /**
+   * Empties the progress kept on the server; the account stays, with an empty copy. Not a
+   * deletion: a first write that arrives late would create the copy again, with the old cards.
+   */
   erase(me: string): Promise<void>;
   /** Removes the account and everything attached to it on the server. Cannot be undone. */
   deleteAccount(): Promise<void>;
@@ -74,7 +77,7 @@ export function sameProgress(one: Progress, other: Progress): boolean {
  * sync meanwhile. Throws a SocialError when the server cannot be reached or keeps changing.
  */
 export async function synchronize(
-  api: Pick<SyncApi, 'pull' | 'push'>,
+  api: SyncApi,
   me: string,
   local: Progress,
   still: () => boolean = () => true,
