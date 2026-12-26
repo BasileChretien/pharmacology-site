@@ -138,6 +138,27 @@ describe('the lessons page', () => {
     expect(page.find<HTMLInputElement>('input').value).toBe('');
   });
 
+  it('keeps the search when a link inside the page is followed', () => {
+    const page = mount('/lecons/#q=asthme');
+    history.replaceState(null, '', '/lecons/#contenu');
+    window.dispatchEvent(new Event('hashchange'));
+    expect(page.find<HTMLInputElement>('input').value).toBe('asthme');
+    expect(page.shown()).toEqual(['asthme']);
+  });
+
+  it('says that it is searching until the texts are there', async () => {
+    let arrive: (loaded: typeof index) => void = () => {};
+    const page = mount(
+      '/lecons/',
+      vi.fn(() => new Promise<typeof index>((resolve) => (arrive = resolve))),
+    );
+    await page.type('bisoprolol');
+    expect(page.said()).toBe('Recherche en cours…');
+    arrive(index);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(page.said()).toBe('2 leçons en parlent.');
+  });
+
   it('shows every lesson when the address names a theme of the page', () => {
     expect(mount('/lecons/#poumon').shown()).toHaveLength(3);
   });

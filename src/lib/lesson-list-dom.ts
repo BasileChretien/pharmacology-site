@@ -1,5 +1,5 @@
 // The search box and the two filters of the lessons page. Without script, the page is the full list by theme.
-import { lessonsUsing, matchesAll, queryTerms } from './lesson-search';
+import { lessonsUsing, matchesAll, queryTerms, searchesText } from './lesson-search';
 import type { WordIndex } from './lesson-text';
 import { searchable } from './parcours';
 
@@ -101,7 +101,8 @@ export function mountLessonList(root: HTMLElement, { loadIndex }: LessonListHook
       }),
     );
     inText.hidden = using.length === 0;
-    status.textContent = summary(shown.size, using.length, terms.length > 0);
+    const waiting = searchesText(terms) && index === null && !failed;
+    status.textContent = waiting ? 'Recherche en cours…' : summary(shown.size, using.length, terms.length > 0);
     inTextTitle.textContent = shown.size > 0 ? "D'autres leçons en parlent" : 'Les leçons qui en parlent';
   }
 
@@ -126,7 +127,7 @@ export function mountLessonList(root: HTMLElement, { loadIndex }: LessonListHook
       history.replaceState(
         history.state,
         '',
-        `${location.pathname}${location.search}${params.size > 0 ? `#${params}` : ''}`,
+        `${location.pathname}${location.search}${params.toString() && `#${params}`}`,
       );
       shownAddress = location.hash;
     } catch {
@@ -135,7 +136,7 @@ export function mountLessonList(root: HTMLElement, { loadIndex }: LessonListHook
   }
 
   function update(): void {
-    if (queryTerms(query.value).length > 0) askIndex();
+    if (searchesText(queryTerms(query.value))) askIndex();
     apply();
     keepAddress();
   }
@@ -166,12 +167,14 @@ export function mountLessonList(root: HTMLElement, { loadIndex }: LessonListHook
     query.value = params.get('q') ?? '';
     choose(theme, params.get('theme'));
     choose(track, params.get('programme'));
-    if (queryTerms(query.value).length > 0) askIndex();
+    if (searchesText(queryTerms(query.value))) askIndex();
     apply();
   }
   window.addEventListener('hashchange', () => {
-    // Only an address the reader opened: this page already shows the one it wrote.
-    if (location.hash !== shownAddress) readAddress();
+    // Only a search the reader opened: not the one this page wrote, nor a link inside the page.
+    const opened = new URLSearchParams(location.hash.slice(1));
+    const isSearch = location.hash === '' || ['q', 'theme', 'programme'].some((name) => opened.has(name));
+    if (isSearch && location.hash !== shownAddress) readAddress();
   });
   form.hidden = false;
   readAddress();

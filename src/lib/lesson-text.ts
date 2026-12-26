@@ -7,7 +7,9 @@ const LINK_TARGET = /\]\([^)]*\)/g;
 const PART =
   /<[A-Z]\w*(?:"[^"]*"|'[^']*'|`[^`]*`|\{(?:[^{}]|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})*\}|[^>"'`{}])*\/>/g;
 const TAG = /<\/?[A-Za-z][^>]*>/g;
-/** The names of settings, which are code and not words of the lesson. */
+/** Settings whose value is a code the reader never sees. */
+const CODE_SETTING = /\b(?:filieres|kind|mode|scene|variant)(?:=\{?|: *)(["'`])[^"'`]*\1/g;
+/** The names of the other settings, which are code and not words of the lesson. */
 const SETTING = /<[A-Z]\w*|\b\w+(?==["'{`])|\b\w+(?=: *["'`[{\d])/g;
 
 /** Minutes to read the text alone, at a steady pace. At least one. */
@@ -28,7 +30,7 @@ export function buildWordIndex(lessons: readonly { slug: string; source: string 
   const words = new Map<string, number[]>();
   lessons.forEach(({ source }, place) => {
     const counts = new Map<string, number>();
-    for (const word of wordsOf(source.replace(LINK_TARGET, ']').replace(SETTING, ' '))) {
+    for (const word of wordsOf(source.replace(LINK_TARGET, ']').replace(CODE_SETTING, ' ').replace(SETTING, ' '))) {
       if (word.length >= 3) counts.set(word, (counts.get(word) ?? 0) + 1);
     }
     for (const [word, count] of counts) words.set(word, [...(words.get(word) ?? []), place, count]);

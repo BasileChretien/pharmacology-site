@@ -11,6 +11,19 @@ describe('what is looked for', () => {
     expect(queryTerms('  ')).toEqual([]);
   });
 
+  it('leaves out words too short to help, unless there is nothing else', () => {
+    expect(queryTerms('allergie à la pénicilline')).toEqual(['allergie', 'penicilline']);
+    expect(queryTerms('diabète de type 2')).toEqual(['diabete', 'type']);
+    expect(queryTerms('K')).toEqual(['k']);
+  });
+
+  it('takes a short term as a whole word', () => {
+    expect(matchesAll('le linge, les mains', queryTerms('AINS'))).toBe(false);
+    expect(matchesAll('les ains : fer et os', queryTerms('AINS fer'))).toBe(true);
+    expect(matchesAll('fermer la porte', ['fer'])).toBe(false);
+    expect(matchesAll('les vers', ['ver'])).toBe(true);
+  });
+
   it('finds a term inside a longer word of the title', () => {
     expect(matchesAll('antiepileptiques : bien choisir', ['epileptique', 'choisir'])).toBe(true);
     expect(matchesAll('antiepileptiques', ['epileptique', 'grossesse'])).toBe(false);
@@ -29,6 +42,31 @@ describe('the words of the lessons', () => {
   it('puts the lesson that speaks of it most first', () => {
     expect(lessonsUsing(index, ['bisoprolol'])).toEqual(['coeur', 'asthme']);
     expect(lessonsUsing(index, ['carvedi', 'biso'])).toEqual(['coeur']);
+  });
+
+  it('does not take a short word for the start of another, unless it is only a start', () => {
+    const texts = buildWordIndex([
+      { slug: 'ains', source: 'Les AINS' },
+      { slug: 'autre', source: 'ainsi' },
+    ]);
+    expect(lessonsUsing(texts, ['ains'])).toEqual(['ains']);
+    expect(lessonsUsing(texts, ['ain'])).toEqual(['ains', 'autre']);
+  });
+
+  it('finds a phrase with a small word', () => {
+    const texts = buildWordIndex([{ slug: 'x', source: 'allergie à la pénicilline' }]);
+    expect(lessonsUsing(texts, queryTerms('allergie à la pénicilline'))).toEqual(['x']);
+  });
+
+  it('leaves out the codes of the interactive parts', () => {
+    const { words } = buildWordIndex([
+      {
+        slug: 'x',
+        source:
+          '<Bloc filieres="infirmier" titre="Soins"> <Explorer cases={[{ scene: "patch-depot", label: "Dose" }]} />',
+      },
+    ]);
+    expect(Object.keys(words)).toEqual(['dose', 'soins']);
   });
 
   it('puts a rare word before a common one', () => {
