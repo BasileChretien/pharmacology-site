@@ -262,8 +262,8 @@ Source rules:
   purpose everywhere, fictitious cases, visible formula and working, no dose
   recommendation, no saving of patient values, and the mention "not for patient
   care". A disclaimer alone is not enough.
-- **Licence:** CC BY-NC-SA 4.0 planned for content, to be confirmed by Basile; the author keeps
-  commercial rights.
+- **Licence:** CC BY-NC-SA 4.0 for the lessons (confirmed by Basile on 2026-12-27); the author
+  keeps commercial rights. No licence is chosen for the code.
 - **AI use:** stated openly on the site. Keep drafts and revision history as
   evidence of authorship.
 - **Legal notices:** law 2004-575, article 1-1 (read in the adopted text of law 2024-449,

@@ -27,6 +27,13 @@ That model lesson is shown in development only.
 
 `npm test` checks that every curriculum id exists and that a checked lesson is fully sourced.
 
+## Licence
+
+The lessons (texts, cards, questions and diagrams) are published under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), credited to Basile
+Chrétien. The documents in `sources/` keep the terms of their authors. No licence has been
+chosen for the code.
+
 ## More
 
 - [docs/PLAN.md](docs/PLAN.md): the plan and what is still unverified.

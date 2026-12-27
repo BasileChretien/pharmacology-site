@@ -118,13 +118,24 @@ const statuses = (await visibleLessons()).map(({ entry }) => entry.data.review.s
     </p>
     {ABOUT.contact && <p>Vous pouvez aussi écrire à {ABOUT.contact}.</p>}
 
-    <h2>Réutiliser les leçons</h2>
+    <h2 id="reutiliser">Réutiliser les leçons</h2>
     {
       ABOUT.licence ? (
-        <p>
-          Les textes, les cartes, les questions et les schémas sont publiés sous la licence{' '}
-          <a href={ABOUT.licence.url}>{ABOUT.licence.name}</a>.
-        </p>
+        <Fragment>
+          <p>
+            Les leçons (textes, cartes, questions et schémas) sont publiées sous la licence Creative
+            Commons <a href={ABOUT.licence.url}>{ABOUT.licence.name}</a>. Vous pouvez les copier, les
+            distribuer et les adapter, par exemple dans un cours, à trois conditions :
+          </p>
+          <ul>
+            <li>
+              <strong>Citer la source :</strong> {ABOUT.author}, avec un lien vers la leçon et vers la
+              licence, en indiquant si vous l'avez modifiée ;
+            </li>
+            <li><strong>Ne pas en faire un usage commercial ;</strong></li>
+            <li><strong>Partager vos adaptations sous la même licence.</strong></li>
+          </ul>
+        </Fragment>
       ) : (
         <p>
           La licence n'est pas encore confirmée. Elle sera publiée ici et dira comment réutiliser les

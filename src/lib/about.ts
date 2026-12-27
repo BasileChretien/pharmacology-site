@@ -7,7 +7,7 @@ export interface AboutFacts {
   author: string;
   /** Published contact address, the same as on the privacy page. */
   contact: string | null;
-  /** The licence of the texts, cards, questions and diagrams, once confirmed. */
+  /** The licence of the lessons (texts, cards, questions and diagrams), once confirmed. */
   licence: { name: string; url: string } | null;
   /**
    * 'non-professional' only once Basile confirms that he publishes the site as such and that the
@@ -22,7 +22,8 @@ export interface AboutFacts {
 export const ABOUT: AboutFacts = {
   author: PRIVACY.controller,
   contact: PRIVACY.contact,
-  licence: null,
+  // Confirmed by Basile on 2026-12-27.
+  licence: { name: 'CC BY-NC-SA 4.0', url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr' },
   publisher: null,
   interests: null,
 };
