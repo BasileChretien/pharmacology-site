@@ -52,14 +52,17 @@ const statuses = (await visibleLessons()).map(({ entry }) => entry.data.review.s
       officiels, recommandations des sociétés savantes et articles scientifiques.
     </p>
     <ul>
-      <li>Chaque leçon donne la liste de ses sources, avec le lien et la date de consultation.</li>
+      <li>
+        Chaque leçon donne la liste de ses sources, avec la date de consultation et, le plus souvent,
+        un lien.
+      </li>
       <li>
         Chaque carte et chaque question cite au moins une source de cette liste. S'il en manque une,
         la leçon ne peut pas être publiée.
       </li>
       <li>
-        Les programmes viennent des textes officiels de chaque filière. Un point qui n'y a pas été
-        vérifié est signalé sur la page de la filière.
+        La page de chaque filière nomme le texte officiel de son programme. Certaines parties de ces
+        programmes n'ont pas encore été vérifiées dans le texte officiel.
       </li>
     </ul>
 
@@ -81,18 +84,19 @@ const statuses = (await visibleLessons()).map(({ entry }) => entry.data.review.s
     </ol>
     <p>
       Une leçon qui n'a pas passé l'étape de l'auteur est un brouillon. Elle n'est visible que dans la
-      version de relecture du site, avec un avertissement.
+      version de relecture du site, avec un avertissement. Les examens blancs portent les mêmes mentions
+      et ne sont publiés, eux aussi, qu'après la relecture de l'auteur.
     </p>
     <p><strong>Où en est la relecture :</strong> {reviewText(statuses)}</p>
 
     <h2>Ce que fait l'intelligence artificielle</h2>
     <p>
       Claude, une intelligence artificielle de l'entreprise Anthropic, rédige à partir des sources les
-      leçons, les cartes, les questions et les schémas. Il écrit aussi le programme informatique du site.
+      leçons, les cartes, les questions, les schémas et les examens blancs. Il écrit aussi le programme informatique du site.
     </p>
     <p>
       Une intelligence artificielle peut se tromper avec assurance, ou mal lire une source. C'est
-      pourquoi une leçon n'est publiée qu'après la relecture de l'auteur, qui en est responsable.
+      pourquoi une leçon ou un examen blanc n'est publié qu'après la relecture de l'auteur, qui en est responsable.
     </p>
     <p>
       Quand vous utilisez le site, aucune intelligence artificielle ne vous répond et rien de ce que
@@ -102,13 +106,13 @@ const statuses = (await visibleLessons()).map(({ entry }) => entry.data.review.s
     <h2>Ce que le site n'est pas</h2>
     <p>
       Le site sert à apprendre. Il ne donne pas de conseil médical et ne doit pas servir à soigner,
-      à prescrire ou à calculer une dose pour un patient. Les cas et les calculs sont fictifs. Pour
+      à prescrire ou à calculer une dose pour un patient. Les patients sont fictifs et les calculs sont des exercices. Pour
       soigner, reportez-vous aux documents officiels du médicament et aux règles de votre service.
     </p>
 
     <h2>Signaler une erreur</h2>
     <p>
-      Chaque leçon se termine par le lien « Signaler une erreur dans cette leçon ». Pour le reste du
+      Sur ce site, chaque leçon se termine par le lien « Signaler une erreur dans cette leçon ». Pour le reste du
       site, <a href={`${REPOSITORY_URL}/issues/new`}>écrivez un message sur GitHub</a>. Il faut un
       compte GitHub, gratuit, et le message est public : n'y écrivez rien sur un patient.
     </p>
@@ -123,7 +127,7 @@ const statuses = (await visibleLessons()).map(({ entry }) => entry.data.review.s
         </p>
       ) : (
         <p>
-          La licence n'est pas encore choisie. Elle sera publiée ici et dira comment réutiliser les
+          La licence n'est pas encore confirmée. Elle sera publiée ici et dira comment réutiliser les
           leçons, y compris les fichiers de la page <a href={`${base}enseignants/`}>Enseignants</a>.
         </p>
       )
