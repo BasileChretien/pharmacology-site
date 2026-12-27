@@ -34,6 +34,22 @@ export const HOST = {
   address: '88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis',
 } as const;
 
+/** What a downloaded file says about the lesson it comes from, so that it can be cited without the site. */
+export interface LessonCredit {
+  author: string;
+  licence: AboutFacts['licence'];
+  /** Public address of the lesson; null when the build has none (SITE_URL unset). */
+  url: string | null;
+}
+
+export function lessonCredit(slug: string, site: URL | undefined, base: string, facts: AboutFacts = ABOUT): LessonCredit {
+  return {
+    author: facts.author,
+    licence: facts.licence,
+    url: site ? new URL(`${base}lecons/${slug}/`, site).href : null,
+  };
+}
+
 export function openAboutPoints(facts: AboutFacts): string[] {
   return punctuated([
     facts.contact === null && "l'adresse de contact",

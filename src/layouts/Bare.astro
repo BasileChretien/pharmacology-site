@@ -24,7 +24,8 @@ const { title } = Astro.props;
     </main>
     <footer class="site">
       <div class="wrap">
-        {SITE_NAME}. Contenu pédagogique, sans valeur de recommandation pour le soin.
+        <slot name="credit" />
+        <p>{SITE_NAME}. Contenu pédagogique, sans valeur de recommandation pour le soin.</p>
       </div>
     </footer>
   </body>

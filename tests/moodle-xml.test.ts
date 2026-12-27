@@ -11,6 +11,11 @@ const lesson: ExportLesson = {
     { id: 's1', title: 'Source <une>', url: 'https://example.org/a?b=1&c=2' },
     { id: 's2', title: 'Source deux' },
   ],
+  credit: {
+    author: 'A. Dupont',
+    licence: { name: 'Licence exemple', url: 'https://example.org/licence' },
+    url: 'https://example.org/lecons/clairance/',
+  },
 };
 
 const q = (input: object): Question => questionSchema.parse(input);
@@ -93,6 +98,22 @@ describe('toMoodleXml: file', () => {
       else stack.push(name!);
     }
     expect(stack).toEqual([]);
+  });
+});
+
+describe('toMoodleXml: credit', () => {
+  it('names the lesson, the author and the licence in every question', () => {
+    const line =
+      '<p>Question tirée de la leçon « <a href="https://example.org/lecons/clairance/">Clairance et demi-vie</a> », ' +
+      'de A. Dupont, sous licence <a href="https://example.org/licence">Licence exemple</a>.</p>';
+    for (const id of ['q1', 'q2', 'q3', 'q4']) {
+      expect(block(id).split('<generalfeedback')[1]).toContain(line);
+    }
+  });
+
+  it('claims no licence and no address when there is none', () => {
+    const out = toMoodleXml({ ...lesson, credit: { author: 'A. Dupont', licence: null, url: null } }, [calcul]);
+    expect(out).toContain('« Clairance et demi-vie », de A. Dupont.</p>');
   });
 });
 
