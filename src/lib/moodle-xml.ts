@@ -2,6 +2,7 @@
 // Format: https://docs.moodle.org/500/en/Moodle_XML_format. The sub-category path, the
 // grade steps and the tolerance element are not described there; they follow Moodle's
 // own exports and have not been tested against a live Moodle yet.
+import type { LessonCredit } from './about';
 import type { Question } from './schemas';
 import { writtenForms } from './short-answer';
 
@@ -17,6 +18,7 @@ export interface ExportLesson {
   /** True while the lesson has not passed the publish gate. */
   draft: boolean;
   sources: ExportSource[];
+  credit: LessonCredit;
 }
 
 const ROOT_CATEGORY = '$course$/top/Pharmacologie';
@@ -49,15 +51,22 @@ function paragraph(text: string): string {
   return `<p>${escapeXml(text)}</p>`;
 }
 
+function link(url: string | null | undefined, text: string): string {
+  return url ? `<a href="${escapeXml(url).replace(/"/g, '&quot;')}">${escapeXml(text)}</a>` : escapeXml(text);
+}
+
+/** Repeated in every question: a teacher may pick, move or pass on a single one. */
+function creditHtml({ title, credit }: ExportLesson): string {
+  const licence = credit.licence ? `, sous licence ${link(credit.licence.url, credit.licence.name)}` : '';
+  return `<p>Question tirée de la leçon « ${link(credit.url, title)} », de ${escapeXml(credit.author)}${licence}.</p>`;
+}
+
 function feedbackHtml(question: Question, lesson: ExportLesson): string {
   const cited = lesson.sources.filter((s) => question.sources.includes(s.id));
-  const items = cited.map((s) => {
-    const title = escapeXml(s.title);
-    return `<li>${s.url ? `<a href="${escapeXml(s.url)}">${title}</a>` : title}</li>`;
-  });
+  const items = cited.map((s) => `<li>${link(s.url, s.title)}</li>`);
   const draft = lesson.draft ? paragraph('Brouillon non relu : ne pas utiliser en évaluation.') : '';
   const sources = items.length > 0 ? `<p>Sources :</p><ul>${items.join('')}</ul>` : '';
-  return `${draft}${paragraph(question.explanation)}${sources}`;
+  return `${draft}${paragraph(question.explanation)}${sources}${creditHtml(lesson)}`;
 }
 
 function answer(fraction: string, text: string, extra = ''): string {

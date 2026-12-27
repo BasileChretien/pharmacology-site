@@ -7,6 +7,7 @@ import {
   type AboutFacts,
   HOST,
   interestsText,
+  lessonCredit,
   openAboutPoints,
   publisherText,
   reviewText,
@@ -83,6 +84,20 @@ describe('the licence', () => {
       expect(reuse).toContain(condition);
     }
     expect(read('README.md')).toContain('CC BY-NC-SA 4.0');
+  });
+});
+
+describe('the credit in a downloaded file', () => {
+  it('gives the public address of the lesson, under the path of the site', () => {
+    expect(lessonCredit('clairance', new URL('https://example.org'), '/depot/')).toEqual({
+      author: ABOUT.author,
+      licence: ABOUT.licence,
+      url: 'https://example.org/depot/lecons/clairance/',
+    });
+  });
+
+  it('gives no address when the build has none', () => {
+    expect(lessonCredit('clairance', undefined, '/').url).toBeNull();
   });
 });
 
