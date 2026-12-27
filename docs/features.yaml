@@ -186,6 +186,15 @@ features:
     tests: [tests/privacy.test.ts, tests/unused-accounts-sql.test.ts, tests/supabase-auth.test.ts, tests/sign-out-network.test.ts]
     limits: "The contact address, the e-mail provider and the processing agreement are not settled, and the page says so. The deletion of accounts unused for two years is tested in an embedded Postgres and scheduled every night on the real service since 2026-12-27; its first nightly run was not yet seen there, and no account is old enough to be deleted before December 2028. No message warns a student before that deletion. Supabase's own sign-in log is not erased with the account."
 
+  - id: about
+    says: "A page says who writes the site, where the lessons come from, who reviews them and how far the review has got, what AI does, and gives the legal notices; every footer links to it."
+    stage: Trouver
+    status: partial
+    routes: ["/a-propos/"]
+    files: [src/lib/about.ts]
+    tests: [tests/about.test.ts]
+    limits: "The contact address, the licence, the publisher's legal notices and the author's statement of interests are not settled, and the page says so. The article of law was read in the text adopted by Parliament, not in the consolidated version."
+
   - id: account-sync
     says: "An optional account keeps the review progress in step between phone and laptop: sign-in by an e-mailed link, the same account as the duels, with deletion in one click."
     stage: Réviser

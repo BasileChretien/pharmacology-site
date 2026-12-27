@@ -265,7 +265,11 @@ Source rules:
 - **Licence:** CC BY-NC-SA 4.0 for content. The author keeps commercial rights.
 - **AI use:** stated openly on the site. Keep drafts and revision history as
   evidence of authorship.
-- **Legal notices:** required content for an individual publisher, to confirm.
+- **Legal notices:** law 2004-575, article 1-1 (read in the adopted text of law 2024-449,
+  article 48; to confirm in the consolidated version). A non-professional publisher may give
+  the host's name and address only, if the host holds the publisher's identity. Otherwise:
+  name, home address, telephone, director of publication, and the host with its telephone.
+  The page `/a-propos/` lists what is not decided (`src/lib/about.ts`).
 
 ## 8. Build order
 
