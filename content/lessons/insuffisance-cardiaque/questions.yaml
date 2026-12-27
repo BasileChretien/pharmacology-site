@@ -10,8 +10,9 @@ questions:
       - { text: "Un bêtabloquant", correct: true }
       - { text: "Une gliflozine", correct: true }
       - { text: "Un antagoniste de l'aldostérone", correct: true }
+      - { text: "L'ARNI ou un IEC", correct: true }
       - { text: "La digoxine" }
-    explanation: "Le quatrième pilier est l'ARNI ou l'IEC. Le diurétique soulage. La digoxine est un ajout, plus tard."
+    explanation: "Les quatre piliers sont là. Le diurétique soulage, sans être un pilier. La digoxine est un ajout, plus tard."
     sources: [ic-revue-2026]
 
   - id: q-balance
@@ -42,8 +43,8 @@ questions:
       - { text: "Bisoprolol et ramipril" }
       - { text: "Sacubitril-valsartan et ramipril", correct: true }
       - { text: "Dapagliflozine et spironolactone" }
-      - { text: "Furosémide et bisoprolol" }
-    explanation: "Les deux augmentent la bradykinine : risque d'angiœdème."
+      - { text: "Sacubitril-valsartan et éplérénone" }
+    explanation: "Chacun bloque une des enzymes qui détruisent la bradykinine : elle s'accumule, risque d'angiœdème. Avec l'éplérénone, l'association est classique, mais on surveille le potassium."
     sources: [ema-entresto]
 
   - id: q-cetose
@@ -54,7 +55,7 @@ questions:
       - { text: "Les corps cétoniques dans le sang", correct: true }
       - { text: "Le NT-proBNP" }
       - { text: "Le sucre dans les urines" }
-      - { text: "Le cholestérol" }
+      - { text: "L'hémoglobine glyquée" }
     explanation: "L'acidocétose sous gliflozine peut exister avec un sucre peu élevé. Le sucre dans les urines, lui, est attendu et n'apprend rien."
     sources: [ema-forxiga]
 
@@ -81,13 +82,14 @@ questions:
   - id: q-eviter
     type: qrm
     tracks: [all]
-    stem: "FEVG à 28 %. Quels médicaments peuvent aggraver ce patient ?"
+    stem: "FEVG à 28 %. Quels médicaments évite-t-on chez ce patient ?"
     options:
       - { text: "Le diltiazem", correct: true }
       - { text: "Le naproxène", correct: true }
       - { text: "Le paracétamol" }
       - { text: "La flécaïnide", correct: true }
-    explanation: "Diltiazem et flécaïnide affaiblissent la contraction. Le naproxène est un AINS."
+      - { text: "L'amlodipine" }
+    explanation: "Diltiazem et flécaïnide affaiblissent la contraction. Le naproxène est un AINS. L'amlodipine, elle, reste possible si la tension ou un angor le demande."
     sources: [ic-medicaments-2025]
 
   - id: q-ordre
@@ -97,9 +99,9 @@ questions:
     options:
       - { text: "Un seul, jusqu'à la dose maximale, puis le suivant" }
       - { text: "Tous à la dose maximale dès le premier jour" }
-      - { text: "Plusieurs tôt, à petite dose, puis on monte toutes les 1 à 2 semaines", correct: true }
+      - { text: "Plusieurs tôt, à petite dose, puis on monte une dose à la fois, au moins toutes les 1 à 2 semaines si c'est bien supporté", correct: true }
       - { text: "Seulement après l'échec du furosémide" }
-    explanation: "Chaque classe protège dès les petites doses. Attendre prive le patient des autres."
+    explanation: "Quatre classes à petite dose protègent peut-être mieux qu'une seule à fond. Attendre prive le patient des autres."
     sources: [ic-revue-2026]
 
   - id: q-creatinine
@@ -122,7 +124,7 @@ questions:
       - { text: "Rythme sinusal, pouls à 82 sous bisoprolol" }
       - { text: "Rythme sinusal, pouls à 88, bêtabloquant contre-indiqué" }
       - { text: "Fibrillation auriculaire permanente", correct: true }
-      - { text: "FEVG à 30 %" }
+      - { text: "Rythme sinusal, pouls à 78 malgré le bêtabloquant, FEVG à 30 %" }
     explanation: "Elle agit sur le nœud sinusal. Dans la fibrillation, ce n'est plus lui qui commande."
     sources: [ema-procoralan, ic-revue-2026]
 
@@ -143,19 +145,19 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Sous ramipril et spironolactone 25 mg, le potassium est à 5,7 mmol/L. Le patient se sent bien. Quelle conduite ?"
     options:
-      - { text: "Arrêter le ramipril et la spironolactone pour de bon" }
+      - { text: "Arrêter le ramipril et la spironolactone, puis recontrôler dans un mois" }
       - { text: "Attendre le contrôle prévu dans trois mois" }
-      - { text: "Contrôler, faire un électrocardiogramme, baisser la spironolactone et chercher une cause", correct: true }
-      - { text: "Ajouter un complément de potassium" }
-    explanation: "Au-dessus de 5,5, la spironolactone passe à 25 mg un jour sur deux. À 6, on l'arrête. Arrêter tous les bloqueurs d'un coup augmente le risque pour le cœur."
+      - { text: "Recontrôler, baisser la spironolactone et chercher une cause", correct: true }
+      - { text: "Garder les mêmes doses et doubler le furosémide" }
+    explanation: "Au-dessus de 5,5, la spironolactone passe à 25 mg un jour sur deux. À 6, on l'arrête. Le médecin peut demander un électrocardiogramme. Arrêter tous les bloqueurs d'un coup augmente le risque pour le cœur."
     sources: [rcp-spironolactone, ic-revue-2026]
 
   - id: q-nnt
     type: calcul
     tracks: [medecine, pharmacie]
-    stem: "PARADIGM-HF : 21,8 % d'accidents sous sacubitril-valsartan, 26,5 % sous énalapril. Quelle est la différence absolue, en points de pourcentage ?"
-    answer: "4,7"
-    explanation: "26,5 − 21,8 = 4,7. Soit 100 ÷ 4,7, environ 21 patients à traiter pour éviter un accident pendant l'essai."
+    stem: "PARADIGM-HF : 21,8 % d'événements (décès cardiovasculaire ou hospitalisation) sous sacubitril-valsartan, 26,5 % sous énalapril. Combien de patients faut-il traiter pour éviter un événement ? Arrondissez à l'entier le plus proche."
+    answer: "21"
+    explanation: "Différence absolue : 26,5 − 21,8 = 4,7 patients sur 100. Puis 100 ÷ 4,7 = 21,3, soit environ 21 patients à traiter pendant la durée de l'essai (27 mois en médiane)."
     sources: [ema-entresto]
 
   - id: q-pese
@@ -175,8 +177,8 @@ questions:
     tracks: [maieutique]
     stem: "Douze jours après un accouchement, une femme dort assise et tousse la nuit. Quelle conduite ?"
     options:
-      - { text: "Un sirop contre la toux" }
-      - { text: "Un avis médical en urgence", correct: true }
+      - { text: "Surélever la tête du lit et la revoir dans trois jours" }
+      - { text: "Un avis médical en urgence, le jour même", correct: true }
       - { text: "Une prise de sang pour chercher une anémie, résultat dans la semaine" }
       - { text: "Une visite la semaine prochaine" }
     explanation: "Ne pas pouvoir s'allonger évoque un cœur qui lâche. La cardiomyopathie du péripartum existe."
@@ -189,7 +191,7 @@ questions:
     options:
       - { text: "Le soigner demi-assis, et lui demander si c'est nouveau", correct: true }
       - { text: "Le soigner à plat, plus vite" }
-      - { text: "Lui donner un AINS avant" }
+      - { text: "Le soigner à plat, avec une pause toutes les cinq minutes" }
       - { text: "Doubler son furosémide" }
     explanation: "Si cela est nouveau, son cœur décompense peut-être : on appelle son médecin avant de soigner."
     sources: [ic-revue-2026]
@@ -203,5 +205,53 @@ questions:
       - { text: "Le pouls d'avant le traitement, moins 10" }
       - { text: "La capacité à parler en bougeant", correct: true }
       - { text: "La transpiration" }
-    explanation: "Le bêtabloquant freine le pouls : il ne monte plus comme avant."
+    explanation: "Le bêtabloquant freine le pouls : il ne monte plus comme avant. On vise un essoufflement léger à modéré, qui laisse parler."
     sources: [rcp-bisoprolol, ic-autosoins-2021]
+
+  - id: q-tension-basse
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "FEVG à 30 %, sous bisoprolol et amlodipine. Tension à 98/60 sans aucun malaise, ni œdème ni essoufflement. Le cardiologue veut compléter les piliers. Par quoi commence-t-on ?"
+    options:
+      - { text: "On ne fait rien : la tension est trop basse pour tout pilier" }
+      - { text: "On arrête le bisoprolol pour laisser de la place aux autres" }
+      - { text: "On commence le sacubitril-valsartan à 49/51 mg" }
+      - { text: "On revoit l'amlodipine, et on commence par la gliflozine et l'antagoniste de l'aldostérone", correct: true }
+    explanation: "Une tension basse bien supportée n'interdit pas de traiter. On retire d'abord ce qui baisse la tension sans soigner le cœur. La gliflozine et l'antagoniste de l'aldostérone la baissent peu. Sous 100 de systolique, on ne commence pas le sacubitril-valsartan."
+    sources: [ic-revue-2026, ema-entresto]
+
+  - id: q-eplerenone-rein
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On veut commencer l'éplérénone. Potassium à 4,4 mmol/L, clairance de la créatinine à 42 mL/min. Quelle première dose ?"
+    options:
+      - { text: "50 mg par jour" }
+      - { text: "25 mg par jour" }
+      - { text: "25 mg un jour sur deux", correct: true }
+      - { text: "Aucune : elle est contre-indiquée à ce niveau" }
+    explanation: "Entre 30 et 60 mL/min, on commence à 25 mg un jour sur deux, puis on suit le potassium. La contre-indication commence sous 30 mL/min."
+    sources: [rcp-eplerenone]
+
+  - id: q-preservee
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Une femme de 79 ans a une insuffisance cardiaque à FEVG 62 %, sans angor ni fibrillation. Quelles classes sont recommandées en 2026 pour réduire les hospitalisations ?"
+    options:
+      - { text: "Une gliflozine", correct: true }
+      - { text: "Un bêtabloquant" }
+      - { text: "Un antagoniste de l'aldostérone", correct: true }
+      - { text: "L'ivabradine" }
+    explanation: "Quand la FEVG est préservée, il y a deux classes de fond, pas quatre. Aucune n'a prouvé, dans un essai fait pour ces patients, qu'elle réduisait la mortalité cardiovasculaire. Le diurétique s'ajoute pour soulager."
+    sources: [ic-revue-2026]
+
+  - id: q-grossesse
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Une femme sous sacubitril-valsartan, dapagliflozine et bisoprolol découvre qu'elle est enceinte de six semaines. Quelle conduite ?"
+    options:
+      - { text: "Tout arrêter aujourd'hui, puis consulter dans le mois" }
+      - { text: "Remplacer le sacubitril-valsartan par du ramipril" }
+      - { text: "Tout continuer jusqu'à la première échographie" }
+      - { text: "Arrêter les deux premiers, garder le bisoprolol et joindre le cardiologue le jour même", correct: true }
+    explanation: "Le sacubitril-valsartan est déconseillé au premier trimestre, puis contre-indiqué. La dapagliflozine s'arrête dès que la grossesse est connue. Le ramipril pose le même problème que le sacubitril-valsartan. Le bisoprolol ne s'arrête pas d'un coup : le cardiologue décide."
+    sources: [ema-entresto, ema-forxiga, rcp-ramipril, rcp-bisoprolol]

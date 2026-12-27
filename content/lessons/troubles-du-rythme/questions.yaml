@@ -26,7 +26,7 @@ questions:
     tracks: [all]
     stem: "Un homme de 79 ans en fibrillation auriculaire préfère « juste de l'aspirine » à un anticoagulant. Que lui dire ?"
     options:
-      - { text: "C'est aussi efficace et plus sûr" }
+      - { text: "À 79 ans, l'aspirine est préférable : elle fait moins saigner" }
       - { text: "Il faut prendre les deux ensemble, à vie" }
       - { text: "L'aspirine suffit si le rythme est redevenu normal" }
       - { text: "L'aspirine protège moins bien de l'AVC : l'anticoagulant est le traitement conseillé", correct: true }
@@ -41,9 +41,9 @@ questions:
       - { text: "TSH", correct: true }
       - { text: "Transaminases", correct: true }
       - { text: "ECG", correct: true }
-      - { text: "Dosage du fer" }
-      - { text: "Acide urique" }
-    explanation: "Thyroïde, foie, cœur. La radiographie du poumon s'ajoute devant une toux ou un essoufflement."
+      - { text: "Glycémie à jeun" }
+      - { text: "INR, même sans antivitamine K" }
+    explanation: "Thyroïde, foie, cœur. L'INR ne se surveille que si le patient prend aussi un antivitamine K. Le potassium se vérifie et se corrige avant de commencer. La radiographie du poumon s'ajoute devant une toux ou un essoufflement."
     sources: [rcp-amiodarone]
 
   - id: q-amio-toux
@@ -53,9 +53,9 @@ questions:
     options:
       - { text: "Un sirop contre la toux, et on revoit dans un mois" }
       - { text: "Une radiographie sans attendre, et on prévient le prescripteur", correct: true }
-      - { text: "Doubler l'amiodarone" }
-      - { text: "Rien : c'est un effet normal et sans gravité" }
-    explanation: "L'amiodarone peut enflammer le poumon, parfois gravement."
+      - { text: "Un antibiotique d'abord, et une radiographie seulement s'il échoue" }
+      - { text: "Un diurétique : c'est sûrement son cœur qui fatigue" }
+    explanation: "L'amiodarone peut enflammer le poumon, parfois gravement. Une infection ou le cœur sont possibles aussi, mais on n'attend pas l'échec d'un traitement d'essai pour faire la radiographie."
     sources: [rcp-amiodarone]
 
   - id: q-flecainide
@@ -65,7 +65,7 @@ questions:
     options:
       - { text: "Femme de 48 ans, cœur normal à l'échographie", correct: true }
       - { text: "Homme de 66 ans, infarctus il y a quatre ans" }
-      - { text: "Homme de 70 ans, FEVG à 32 %" }
+      - { text: "Homme de 70 ans, cœur qui se contracte mal (FEVG à 32 %)" }
       - { text: "Femme de 59 ans, syndrome de Brugada" }
     explanation: "Il faut un cœur sain. Après un infarctus, l'essai CAST a montré plus de morts et d'arrêts cardiaques."
     sources: [rcp-flecainide]
@@ -91,7 +91,7 @@ questions:
       - { text: "De l'atropine, pour éviter un pouls lent" }
       - { text: "Un bêtabloquant, pour que le nœud AV ne laisse pas passer toutes les impulsions", correct: true }
       - { text: "De l'aspirine, pour éviter l'AVC" }
-      - { text: "De la digoxine par la veine, pour renforcer le cœur" }
+      - { text: "Du sulfate de magnésium, pour éviter une torsade de pointes" }
     explanation: "Le flécaïnide ralentit l'oreillette ; chaque impulsion peut alors passer, et le ventricule s'emballe. L'aspirine ne remplace pas l'anticoagulant."
     sources: [rcp-flecainide, esc-fa-2024]
 
@@ -106,14 +106,14 @@ questions:
   - id: q-sotalol-rein
     type: calcul
     tracks: [medecine, pharmacie]
-    stem: "La dose usuelle de sotalol d'un patient serait de 160 mg par jour. Sa clairance est de 40 mL/min. Quelle dose par jour, en mg, correspond à l'adaptation de la notice ?"
+    stem: "La dose usuelle de sotalol d'un patient serait de 160 mg par jour. Sa clairance est de 40 mL/min. Quelle dose par jour, en mg, correspond à l'adaptation du RCP (le texte officiel du médicament) ?"
     answer: "80"
     explanation: "Entre 30 et 60 mL/min, on donne la moitié : 160 ÷ 2 = 80 mg."
     sources: [rcp-sotalol]
 
   - id: q-cardioversion
     type: qru
-    tracks: [medecine, infirmier]
+    tracks: [medecine, pharmacie, infirmier]
     stem: "Fibrillation auriculaire depuis cinq jours. Tension 12/7, pas de gêne importante. Aucun anticoagulant. On veut rétablir le rythme. Que faire ?"
     options:
       - { text: "Un choc électrique dans l'heure" }
@@ -132,8 +132,8 @@ questions:
       - { text: "Le vérapamil" }
       - { text: "Le diltiazem" }
       - { text: "Le sulfate de magnésium" }
-    explanation: "L'adénosine peut fermer les bronches."
-    sources: [rcp-adenosine]
+    explanation: "L'adénosine peut fermer les bronches. Le vérapamil, proposé quand l'adénosine échoue, peut être une solution si le cœur se contracte bien : le médecin en décide."
+    sources: [rcp-adenosine, rcp-verapamil]
 
   - id: q-infirmier
     type: qru
@@ -156,7 +156,7 @@ questions:
       - { text: "Son iode peut dérégler la thyroïde du bébé", correct: true }
       - { text: "Elle déclenche le travail" }
       - { text: "Elle ne traverse pas le placenta" }
-    explanation: "La thyroïde du fœtus capte l'iode à partir de 14 semaines. Il y a un risque d'hypothyroïdie et de goitre."
+    explanation: "La thyroïde du fœtus capte l'iode à partir de 14 semaines d'aménorrhée. Il y a un risque d'hypothyroïdie et de goitre."
     sources: [rcp-amiodarone]
 
   - id: q-dentiste
@@ -182,3 +182,35 @@ questions:
       - { text: "Lui dire de surveiller son pouls avec une montre" }
     explanation: "Une fibrillation auriculaire est possible. Un anticoagulant donné à temps peut éviter un AVC."
     sources: [esc-fa-2024]
+
+  - id: q-wpw
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un homme de 24 ans, connu pour un syndrome de Wolff-Parkinson-White, est en fibrillation auriculaire à 230 par minute, QRS larges. Tension 7/4, en sueur. Que faire ?"
+    options:
+      - { text: "Du vérapamil dans la veine, pour freiner le nœud AV" }
+      - { text: "De la digoxine dans la veine, car sa tension est basse" }
+      - { text: "Un choc électrique sans attendre", correct: true }
+      - { text: "Un bêtabloquant, puis trois semaines d'anticoagulant" }
+    explanation: "Il va mal : on choque. Freiner le nœud AV laisse tout le courant passer par la voie accessoire, avec un risque de fibrillation ventriculaire."
+    sources: [cardioversion-2021, acc-aha-fa-2023, rcp-verapamil, rcp-digoxine]
+
+  - id: q-amio-avk
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une femme sous warfarine, INR stable à 2,5, commence l'amiodarone. Que prévoir ?"
+    options:
+      - { text: "Rien : l'INR est stable depuis longtemps" }
+      - { text: "Des INR plus fréquents, car l'effet de la warfarine va monter", correct: true }
+      - { text: "Une dose de warfarine plus forte, car son effet va baisser" }
+      - { text: "Des INR plus fréquents la première semaine seulement" }
+    explanation: "L'amiodarone freine le CYP2C9, qui détruit la warfarine : le risque de saigner monte. Elle s'accumule lentement et reste des mois, donc on surveille pendant tout le traitement et après l'arrêt."
+    sources: [rcp-amiodarone]
+
+  - id: q-amio-iv-volume
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patiente fictive de 60 kg. Amiodarone prescrite : 5 mg/kg dans la veine. L'ampoule contient 150 mg dans 3 mL. Quel volume d'amiodarone prélever, en mL ?"
+    answer: "6"
+    explanation: "5 × 60 = 300 mg. L'ampoule contient 150 ÷ 3 = 50 mg par mL. 300 ÷ 50 = 6 mL, soit deux ampoules, à diluer dans du glucosé à 5 %."
+    sources: [rcp-amiodarone-iv]

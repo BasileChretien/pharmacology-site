@@ -50,21 +50,23 @@ questions:
     tracks: [all]
     stem: "Quand refaire la prise de sang après le début d'un sartan ?"
     options:
-      - { text: "Le lendemain" }
       - { text: "Entre 1 et 4 semaines", correct: true }
-      - { text: "À 6 mois" }
-    explanation: "Potassium, sodium et créatinine. Le lendemain serait trop tôt, six mois bien trop tard."
+      - { text: "Entre 2 et 3 mois" }
+      - { text: "Seulement si la tension reste haute" }
+      - { text: "Seulement si le patient a plus de 70 ans" }
+    explanation: "Potassium, sodium et créatinine, chez tous les patients. On recontrôle aussi à chaque changement de dose et à chaque maladie aiguë."
     sources: [has-hta-2016]
 
   - id: q-rein
     type: qru
     tracks: [all]
-    stem: "Une femme fictive de 83 ans prend ramipril et hydrochlorothiazide. Elle a une gastro-entérite et mal au genou. Que choisir contre la douleur ?"
+    stem: "Une femme fictive de 83 ans prend du ramipril et de l'hydrochlorothiazide, un diurétique. Elle a une gastro-entérite et mal au genou. Que choisir contre la douleur ?"
     options:
-      - { text: "Du kétoprofène" }
-      - { text: "De l'ibuprofène à petite dose" }
-      - { text: "Du paracétamol, et un appel au médecin pour les deux autres", correct: true }
-    explanation: "Un AINS en plus pourrait provoquer une insuffisance rénale aiguë. Une pause du ramipril et du diurétique est à discuter."
+      - { text: "Du kétoprofène, en arrêtant l'hydrochlorothiazide" }
+      - { text: "De l'ibuprofène à petite dose, pendant trois jours au plus" }
+      - { text: "Du paracétamol, et un appel au médecin pour le ramipril et le diurétique", correct: true }
+      - { text: "Du paracétamol, sans rien changer d'autre" }
+    explanation: "Le kétoprofène et l'ibuprofène sont des AINS : avec le ramipril et une déshydratation, ils exposent à une insuffisance rénale aiguë, même à petite dose. Le paracétamol seul ne suffit pas : la gastro-entérite la déshydrate, et le médecin doit décider d'une pause du ramipril et du diurétique."
     sources: [has-hta-2016, triple-2022]
 
   - id: q-hausse
@@ -72,7 +74,7 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Trois semaines après le début du ramipril, la créatinine d'une patiente fictive passe de 80 à 108 µmol/L. De combien de pour cent a-t-elle monté ?"
     answer: "35"
-    explanation: "(108 − 80) ÷ 80 = 0,35, soit 35 %. C'est au-dessus de 30 % : on appelle le prescripteur le jour même."
+    explanation: "(108 − 80) ÷ 80 = 0,35, soit 35 %. C'est au-dessus de 30 % : on appelle le prescripteur le jour même, avant la prise suivante. C'est lui qui arrête le ramipril."
     sources: [creat-2017]
 
   - id: q-petite-hausse
@@ -90,7 +92,7 @@ questions:
   - id: q-foie-rein
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Clairance à 40 mL/min chez une femme fictive hypertendue. Quelle dose maximale de ramipril par jour ?"
+    stem: "Clairance de la créatinine à 40 mL/min chez une femme fictive hypertendue. Quelle dose maximale de ramipril par jour ?"
     options:
       - { text: "2,5 mg" }
       - { text: "10 mg" }
@@ -115,8 +117,9 @@ questions:
     tracks: [all]
     stem: "Une femme fictive sous losartan apprend qu'elle est enceinte de 6 semaines. Que lui dire ?"
     options:
-      - { text: "D'arrêter à la fin du premier trimestre" }
-      - { text: "De continuer jusqu'au prochain rendez-vous" }
+      - { text: "D'arrêter avant le deuxième trimestre, car le premier est sans risque" }
+      - { text: "De passer aujourd'hui au ramipril, seulement déconseillé au premier trimestre" }
+      - { text: "De continuer jusqu'au prochain rendez-vous, pour ne pas laisser monter la tension" }
       - { text: "D'arrêter aujourd'hui et de voir un médecin pour un remplaçant", correct: true }
     explanation: "Arrêt immédiat dès la grossesse connue. Le labétalol, la nicardipine, la nifédipine ou l'alpha-méthyldopa peuvent le remplacer."
     sources: [rcp-losartan, sfhta-grossesse-2015]
@@ -126,11 +129,12 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Pourquoi le ramipril est-il interdit si les deux artères rénales sont rétrécies ?"
     options:
-      - { text: "Il se dépose dans les artères" }
-      - { text: "Le filtre ne garde sa pression que grâce à l'angiotensine II", correct: true }
-      - { text: "Il fait baisser le potassium" }
-    explanation: "Peu de sang arrive. Seule la sortie serrée maintient la pression. L'IEC l'ouvre : la filtration s'effondre."
-    sources: [rcp-ramipril]
+      - { text: "L'angiotensine II ne peut plus serrer l'artériole d'entrée du filtre" }
+      - { text: "Le filtre ne garde sa pression que grâce à l'angiotensine II, qui serre la sortie", correct: true }
+      - { text: "Le rein n'élimine plus la bradykinine, et la pression du filtre monte trop" }
+      - { text: "L'aldostérone monte, et le rein perd trop de potassium" }
+    explanation: "Peu de sang arrive. Seule la sortie serrée maintient la pression. L'IEC l'ouvre : la filtration s'effondre. Avec le losartan, la prudence s'impose pour la même raison."
+    sources: [rcp-ramipril, rcp-losartan]
 
   - id: q-potassium
     type: qrm
@@ -141,7 +145,7 @@ questions:
       - { text: "Le furosémide" }
       - { text: "La spironolactone", correct: true }
       - { text: "Le triméthoprime", correct: true }
-    explanation: "Le furosémide fait perdre du potassium."
+    explanation: "Le furosémide est un diurétique de l'anse : il fait perdre du potassium. La spironolactone bloque l'aldostérone, donc elle le garde. Le triméthoprime, un antibiotique, le fait monter aussi."
     sources: [rcp-ramipril, rcp-spironolactone]
 
   - id: q-allaitement
@@ -154,3 +158,39 @@ questions:
       - { text: "Le périndopril" }
     explanation: "Avec le bénazépril, le captopril et le quinapril. Pas si l'enfant est prématuré ou a une insuffisance rénale."
     sources: [sfhta-grossesse-2015]
+
+  - id: q-jours-maladie
+    type: qru
+    tracks: [all]
+    stem: "Un homme fictif de 79 ans prend du losartan et un diurétique. Il a la diarrhée depuis hier et boit peu. Que lui dire ?"
+    options:
+      - { text: "De continuer les deux : un arrêt ferait remonter sa tension" }
+      - { text: "D'arrêter les deux pour de bon, sans déranger le médecin" }
+      - { text: "De prendre la moitié des doses jusqu'à la guérison" }
+      - { text: "D'appeler le médecin aujourd'hui, avant la prise suivante", correct: true }
+    explanation: "Déshydraté, il risque une insuffisance rénale aiguë. Le médecin peut suspendre les deux pour un temps et demander une prise de sang. Il fixe aussi la date de la reprise : un arrêt définitif n'est pas le but."
+    sources: [has-hta-2016]
+
+  - id: q-potassium-resultat
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une femme fictive diabétique prend du ramipril depuis trois semaines. Sa créatinine a monté de 10 %, son potassium est à 5,6 mmol/L. Elle utilise un sel de régime. Quelle est la meilleure conduite ?"
+    options:
+      - { text: "Ne rien changer : le seuil de 6 mmol/L n'est pas atteint" }
+      - { text: "Remplacer le ramipril par du losartan, qui ne fait pas monter le potassium" }
+      - { text: "Arrêter le sel de régime et recontrôler vite le potassium, avec le prescripteur", correct: true }
+      - { text: "Ajouter de la spironolactone pour protéger le rein" }
+    explanation: "Entre 5 et 6, on confirme le chiffre et on retire ce qui l'aggrave : ici, un sel riche en potassium. Le losartan fait aussi monter le potassium, et la spironolactone encore plus."
+    sources: [ic-revue-2026, rcp-ramipril, rcp-losartan]
+
+  - id: q-sartan-angioedeme
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme fictif a fait un angiœdème sous périndopril. Quelle phrase est exacte ?"
+    options:
+      - { text: "Un autre IEC est possible, à plus petite dose" }
+      - { text: "Le losartan n'est pas contre-indiqué, mais il demande une surveillance étroite", correct: true }
+      - { text: "Le sacubitril-valsartan est le meilleur choix, 36 heures après l'arrêt" }
+      - { text: "Le losartan est contre-indiqué, comme tous les IEC" }
+    explanation: "L'antécédent contre-indique tous les IEC et le sacubitril-valsartan. Pour le losartan, le médecin décide, après un délai et avec un suivi proche. Le délai de 36 heures concerne un patient qui n'a jamais fait d'angiœdème."
+    sources: [rcp-ramipril, rcp-losartan, ema-entresto, angio-2025]

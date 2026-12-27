@@ -107,7 +107,32 @@ sources:
     publisher: "ANSM, base de données publique des médicaments"
     url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64285537/extrait"
     accessed: 2026-12-23
-updated: 2026-12-23
+  - id: rcp-clopidogrel-almus
+    title: "Clopidogrel Almus Pharma 75 mg, comprimé (clopidogrel) : résumé des caractéristiques du produit, version du 10 novembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68437921/extrait"
+    accessed: 2026-12-23
+  - id: rcp-tadalafil
+    title: "Tadalafil Accord 20 mg, comprimé (tadalafil) : résumé des caractéristiques du produit, version du 2 avril 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64328650/extrait"
+    accessed: 2026-12-28
+  - id: ic-medicaments-2025
+    title: "Pharmacologic pitfalls in heart failure: a guide to drugs that may cause or exacerbate heart failure, 2025"
+    publisher: "European Journal of Heart Failure"
+    url: "https://doi.org/10.1002/ejhf.70087"
+    accessed: 2026-12-23
+  - id: rcp-ramipril
+    title: "Ramipril Biogaran 5 mg, comprimé (ramipril) : résumé des caractéristiques du produit, version du 6 juin 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61599041/extrait"
+    accessed: 2026-12-23
+  - id: rcp-losartan
+    title: "Losartan Biogaran 50 mg, comprimé (losartan) : résumé des caractéristiques du produit, version du 2 octobre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/66659784/extrait"
+    accessed: 2026-12-23
+updated: 2026-12-28
 ---
 
 Une femme de 63 ans (patiente fictive) monte ses courses. Une douleur lui serre la mâchoire. Elle a la nausée. Elle connaît ses crises : elle s'assoit et prend sa **trinitrine**. Cinq minutes plus tard, une deuxième dose. Cinq minutes encore : la douleur est toujours là. « Une troisième, et on verra ? » Réponse en fin de leçon.
@@ -119,7 +144,7 @@ Pour les antiagrégants en détail : [les antiagrégants plaquettaires](../antia
 Les artères **coronaires** nourrissent le muscle du cœur. Avec les années, une **plaque** de graisse peut grossir dans leur paroi : c'est l'**athérosclérose**.
 
 - **L'artère est rétrécie.** Au repos, le sang suffit. À l'effort, le cœur en demande plus, et il en manque : c'est l'**ischémie**. Elle fait mal : c'est l'**angor**, ou angine de poitrine.
-- **La plaque se rompt.** Un caillot se forme dessus en peu de temps. L'artère se bouche, en partie ou tout à fait : c'est le **syndrome coronarien aigu** [[4]](#source-esc-sca-critique-2024). Si le muscle meurt, c'est l'**infarctus**.
+- **La plaque se rompt**, ou s'abîme en surface (**érosion**). Un caillot se forme dessus en peu de temps. L'artère se bouche, en partie ou tout à fait : c'est le **syndrome coronarien aigu** [[4]](#source-esc-sca-critique-2024). Si le muscle meurt, c'est l'**infarctus**.
 
 <Explorer
   title="Deux problèmes, deux urgences différentes"
@@ -137,7 +162,7 @@ Les artères **coronaires** nourrissent le muscle du cœur. Avec les années, un
       label: "La plaque se rompt",
       scene: "plaque-clot",
       states: ["Avant", "Après la rupture"],
-      text: "La même artère. Des plaquettes circulent.",
+      text: "La même artère. Des plaquettes circulent : ce sont les petits éléments du sang qui forment le caillot.",
       off: "Le passage est étroit, mais le sang coule.",
       on: "Les plaquettes s'agglutinent et bouchent le passage. La douleur vient même au repos, et ne cède plus.",
     },
@@ -152,11 +177,15 @@ Un angor est **typique** quand les trois points sont réunis [[1]](#source-has-s
 2. elle vient à l'**effort** ou à l'émotion ;
 3. elle passe en **quelques minutes** au repos ou sous trinitrine.
 
+**Deux points sur trois** : l'angor reste **probable**, on le dit « atypique » [[1]](#source-has-scc-2021). La douleur « de manuel » n'est présente que chez un patient sur quatre environ, parmi ceux chez qui on soupçonne un angor [[3]](#source-esc-scc-2025). Une douleur moins nette ne l'écarte donc pas.
+
 Dans un syndrome coronarien aigu, 8 patients sur 10, **femmes comme hommes**, ont mal ou se sentent serrés dans la poitrine. Certains signes semblent plus fréquents chez les femmes : nausée, vertige, essoufflement, fatigue, douleur de la mâchoire ou du dos [[2]](#source-esc-sca-2024). Une personne âgée ou diabétique peut manquer de sang au cœur **sans rien sentir** [[3]](#source-esc-scc-2025).
 
 ### Les noms à connaître
 
 L'électrocardiogramme trace l'activité électrique du cœur. Le **segment ST** est le petit morceau de tracé, plat d'habitude, qui suit chaque pic. S'il monte au-dessus de la ligne et y reste, c'est le **sus-décalage** : une artère est sans doute bouchée complètement.
+
+Le tableau se lit en deux temps : d'abord l'**ECG** (sus-décalage ou non), puis la **troponine** (élevée ou non). STEMI et NSTEMI viennent de l'anglais : infarctus (*myocardial infarction*, MI) **avec** élévation du segment ST (STE), ou **sans** (NSTE).
 
 | Nom | L'électrocardiogramme (ECG) | La troponine | L'artère |
 | --- | --- | --- | --- |
@@ -165,22 +194,24 @@ L'électrocardiogramme trace l'activité électrique du cœur. Le **segment ST**
 | **Infarctus sans sus-décalage du segment ST** (NSTEMI) | Sans sus-décalage durable | **Élevée** | Caillot en général incomplet |
 | **Infarctus avec sus-décalage du segment ST** (STEMI) | **Sus-décalage** | Élevée | Bouchée : on l'ouvre tout de suite |
 
-La **troponine** est une protéine du muscle du cœur. Quand le muscle meurt, elle passe dans le sang. Les trois dernières lignes forment le syndrome coronarien aigu [[2]](#source-esc-sca-2024). Un ECG normal ne suffit pas à l'écarter.
+La **troponine** est une protéine du muscle du cœur. Quand le muscle meurt, elle passe dans le sang. Les trois dernières lignes forment le syndrome coronarien aigu [[2]](#source-esc-sca-2024). Un ECG normal ne suffit pas à l'écarter. « Durable » veut dire que le sus-décalage persiste. S'il n'est que passager, on reste dans le groupe « sans sus-décalage », mais à haut risque [[4]](#source-esc-sca-critique-2024).
 
 Un premier dosage de troponine peut être normal si l'on vient tôt : c'est l'**évolution** entre deux dosages qui compte. Et devant un sus-décalage, on **n'attend pas** la troponine pour rouvrir l'artère : l'ECG suffit à lancer le traitement [[2]](#source-esc-sca-2024).
 
 <Verif
   question="Une douleur serre la poitrine depuis 40 minutes, au repos. L'ECG est normal. Que conclure ?"
-  options={["Ce n'est pas le cœur : l'ECG est normal", "On ne peut pas encore écarter un syndrome coronarien aigu : il faut doser la troponine", "C'est un angor stable"]}
+  options={["Ce n'est pas le cœur : l'ECG est normal", "On ne peut pas encore écarter un syndrome coronarien aigu : c'est une urgence", "C'est un angor stable"]}
   correct={1}
-  explication="L'ECG peut être normal au début. Une douleur de repos qui dure n'est pas un angor stable."
+  explication="L'ECG peut être normal au début. Une douleur de repos qui dure n'est pas un angor stable. En ville, on appelle le 15 : on n'envoie pas le patient au laboratoire. À l'hôpital, on dose la troponine, deux fois si besoin."
 />
 
 ## La crise : la trinitrine sous la langue
 
-La **trinitrine** est un **dérivé nitré**. Elle libère du monoxyde d'azote, qui détend le muscle des vaisseaux. Elle ouvre surtout les **veines** [[5]](#source-rcp-natispray). Le sang reste dans les veines, il en revient moins au cœur. Le cœur se remplit moins, travaille moins et demande moins d'oxygène.
+La **trinitrine** est un **dérivé nitré**. Elle libère du **monoxyde d'azote** (NO). Le NO fait fabriquer dans le muscle des vaisseaux un messager, le **GMP cyclique**, et ce muscle se détend. Elle ouvre surtout les **veines** [[5]](#source-rcp-natispray). Le sang reste dans les veines, il en revient moins au cœur. Le cœur se remplit moins, travaille moins et demande moins d'oxygène.
 
 Elle ouvre aussi les coronaires et, à forte dose, les petites artères [[5]](#source-rcp-natispray). La tension peut baisser dès la première prise, surtout debout, parce que moins de sang revient au cœur.
+
+**Pourquoi sous la langue ?** C'est là que la trinitrine passe le plus vite dans le sang. Le taux est au plus haut en moins de **5 minutes**, puis il baisse de moitié en 3 à 4 minutes [[5]](#source-rcp-natispray). L'effet est donc rapide, et court.
 
 <Explorer
   title="Pourquoi ouvrir les veines soulage le cœur"
@@ -215,11 +246,13 @@ La douleur cède, puis **revient** ? Ou elle vient pour un effort plus petit qu'
 - **Mal à la tête**, surtout à forte dose. C'est l'effet du médicament, pas un danger.
 - **Vertige**, chaleur au visage, cœur plus rapide. On s'allonge [[5]](#source-rcp-natispray) [[1]](#source-has-scc-2021).
 
+**Quand la tension est-elle trop basse ?** La notice du patch donne un chiffre : pas de dérivé nitré si la **systolique** (le premier chiffre) est **sous 90 mmHg**, soit 9 [[6]](#source-rcp-discotrine). Un peu au-dessus, par exemple 10/6, ce n'est plus une interdiction, mais la trinitrine peut encore faire baisser la tension : on suit la prescription, ou on demande au médecin.
+
 ### L'association interdite
 
-**Sildénafil** et médicaments proches (tadalafil, vardénafil, avanafil), pris pour l'érection ou l'hypertension pulmonaire : **jamais avec un dérivé nitré**. Le dérivé nitré fait **fabriquer** du GMP cyclique, qui détend les vaisseaux. Le sildénafil **empêche de le détruire**. Ensemble, il s'accumule : la tension peut s'effondrer, jusqu'à l'accident coronarien [[6]](#source-rcp-discotrine). Le **riociguat** est interdit aussi [[6]](#source-rcp-discotrine).
+Le **sildénafil** et les médicaments proches (tadalafil, vardénafil, avanafil) sont les **inhibiteurs de la PDE5** (phosphodiestérase 5). On les prend pour l'érection ou l'hypertension pulmonaire. **Jamais avec un dérivé nitré**. Le dérivé nitré fait **fabriquer** du GMP cyclique ; le sildénafil **empêche de le détruire**. Ensemble, il s'accumule : la tension peut s'effondrer, jusqu'à l'accident coronarien [[6]](#source-rcp-discotrine). Le **riociguat** est interdit aussi [[6]](#source-rcp-discotrine).
 
-Combien de temps après ? Le délai sûr n'est **pas connu avec précision**, et il dépend du produit. Pour le sildénafil, la notice l'estime à **24 heures au minimum** [[5]](#source-rcp-natispray). Ce chiffre n'est pas un feu vert. Devant une douleur, on ne calcule pas : on **ne donne pas** le dérivé nitré, on appelle le 15 et on **dit** ce qui a été pris.
+Combien de temps après ? Le délai sûr n'est **pas connu avec précision**, et il dépend du produit. Pour le sildénafil, la notice l'estime à **24 heures au minimum** [[5]](#source-rcp-natispray). Pour le **tadalafil**, qui agit plus longtemps, c'est **48 heures au minimum**, et ensuite seulement sous contrôle médical strict [[22]](#source-rcp-tadalafil). Ces chiffres ne sont pas un feu vert. Devant une douleur, on ne calcule pas : on **ne donne pas** le dérivé nitré, on appelle le 15 et on **dit** ce qui a été pris.
 
 Posez la question à **tout patient**, sans gêne : « Prenez-vous un médicament pour l'érection ? »
 
@@ -243,18 +276,31 @@ Posez la question à **tout patient**, sans gêne : « Prenez-vous un médicamen
 
 ## Le traitement de fond : espacer les crises
 
-Ces médicaments, dits **anti-angineux** ou anti-ischémiques, font baisser la demande du cœur ou lui apportent plus de sang. Ils **soulagent**. Dans l'angor stable, aucun n'a montré qu'il améliorait le pronostic [[3]](#source-esc-scc-2025). On juge donc le résultat sur la gêne du patient, après **2 à 4 semaines** [[1]](#source-has-scc-2021).
+Ces médicaments, dits **anti-angineux** (ou anti-angoreux, ou anti-ischémiques), font baisser la demande du cœur ou lui apportent plus de sang. Ils **soulagent**. Dans l'angor stable, aucun n'a montré qu'il améliorait le pronostic [[3]](#source-esc-scc-2025). On juge donc le résultat sur la gêne du patient, après **2 à 4 semaines** [[1]](#source-has-scc-2021).
+
+**Par quoi commencer ?** Par un bêtabloquant, un inhibiteur calcique, ou les deux. On choisit selon le **pouls**, la **tension**, la **FEVG** (la force du ventricule gauche, voir plus bas) et les autres maladies. L'inhibiteur calcique prend le relais si le bêtabloquant ne suffit pas ou est mal supporté [[1]](#source-has-scc-2021).
 
 | Classe | Ce qu'elle fait | Place | Le piège |
 | --- | --- | --- | --- |
 | **Bêtabloquant** (bisoprolol, aténolol) | Le cœur bat moins vite et moins fort | 1re ligne | Ne jamais l'arrêter d'un coup [[7]](#source-rcp-bisoprolol) |
-| **Inhibiteurs calciques qui ralentissent le cœur** : vérapamil, diltiazem | Moins de calcium entre dans le cœur et les artères : le cœur bat moins vite et moins fort, les artères s'ouvrent | 1re ligne, **à la place** du bêtabloquant | Pas avec un bêtabloquant, ni si le cœur se contracte mal |
+| **Inhibiteurs calciques qui ralentissent le cœur** : vérapamil, diltiazem | Moins de calcium entre dans le cœur et les artères : le cœur bat moins vite et moins fort, les artères s'ouvrent | 1re ligne, **à la place** du bêtabloquant | Association **déconseillée** avec un bêtabloquant [[1]](#source-has-scc-2021). Pas si le cœur se contracte mal : vérapamil contre-indiqué [[1]](#source-has-scc-2021), diltiazem à éviter [[3]](#source-esc-scc-2025) |
 | **Inhibiteurs calciques des artères** (dihydropyridines) : amlodipine et voisins | Moins de calcium entre dans le muscle des artères : elles s'ouvrent | 1re ligne, seule ou **avec** le bêtabloquant | Chevilles gonflées |
 | **Dérivé nitré de longue durée** (patch, comprimé) | Ouvre les veines | 2e ligne | L'effet s'use si on ne l'enlève jamais |
 | **Nicorandil** | Ouvre veines et artères | 2e ligne | **Ulcères** de la bouche, de l'anus, du tube digestif |
-| **Ivabradine** | Ralentit le cœur, sans toucher à sa force | Bêtabloquant impossible ou insuffisant, cœur à **70** ou plus [[10]](#source-ema-procoralan) | Taches lumineuses dans l'œil. Pas avec vérapamil ni diltiazem [[10]](#source-ema-procoralan) |
+| **Ivabradine** | Ralentit le cœur, sans toucher à sa force | Bêtabloquant impossible ou insuffisant, cœur en **rythme sinusal** (le rythme normal) et à **70 battements par minute** ou plus [[10]](#source-ema-procoralan) | Taches lumineuses dans l'œil. Pas avec vérapamil ni diltiazem [[10]](#source-ema-procoralan) |
 
 Le tableau suit le guide de la HAS [[1]](#source-has-scc-2021), complété par les notices citées. En France, ce guide ne retient pas la **trimétazidine** ni la **ranolazine**, que cite le texte européen de 2024 [[3]](#source-esc-scc-2025).
+
+Ce que le patient peut sentir, et que l'on recherche à chaque visite avec le **pouls** et la **tension** :
+
+| Classe | Effets fréquents [[1]](#source-has-scc-2021) |
+| --- | --- |
+| **Bêtabloquant** | Fatigue, pouls lent, vertige debout, mains et pieds froids, troubles de l'érection, signes d'hypoglycémie masqués |
+| **Vérapamil, diltiazem** | Pouls lent, constipation, gencives gonflées |
+| **Amlodipine et voisins** | Chevilles gonflées, mal à la tête, rougeur du visage, cœur rapide |
+| **Dérivé nitré** | Mal à la tête, rougeur du visage, tension basse debout, cœur rapide |
+| **Nicorandil** | Mal à la tête, rougeur, vertige. Un **ulcère** impose l'arrêt définitif |
+| **Ivabradine** | Taches lumineuses, pouls lent [[10]](#source-ema-procoralan) |
 
 **Un cas à part : l'angor par spasme** (angor de Prinzmetal). L'artère se serre toute seule, souvent au repos. On donne un **inhibiteur calcique** [[8]](#source-rcp-amlodipine). Le bêtabloquant est à **éviter** : il peut favoriser le spasme [[7]](#source-rcp-bisoprolol) [[3]](#source-esc-scc-2025).
 
@@ -286,9 +332,10 @@ Le tableau suit le guide de la HAS [[1]](#source-has-scc-2021), complété par l
 Collé jour et nuit, un dérivé nitré **perd son effet** : c'est la **tolérance**, que les notices appellent échappement. Il faut donc **8 à 12 heures sans patch** par jour, aux heures où le patient n'a pas de crise, souvent la nuit [[6]](#source-rcp-discotrine).
 
 - L'ordonnance porte l'heure de **pose** et l'heure de **retrait** [[6]](#source-rcp-discotrine).
-- On change d'endroit, sur une peau sèche et sans poils.
+- On change d'endroit chaque jour, sur une peau saine, sèche et peu poilue. On appuie une dizaine de secondes. S'il se décolle, on en met un nouveau, ailleurs [[6]](#source-rcp-discotrine).
 - On retire le patch avant un **choc électrique**, et si la tension s'effondre [[6]](#source-rcp-discotrine).
 - Un patch **ne traite pas la crise** : il agit trop lentement [[6]](#source-rcp-discotrine).
+- Après un long traitement, on ne l'arrête pas d'un coup : l'arrêt est **progressif**, avec un autre médicament pour prendre le relais [[6]](#source-rcp-discotrine).
 
 <Explorer
   title="Un effet qui s'use"
@@ -314,7 +361,14 @@ Collé jour et nuit, un dérivé nitré **perd son effet** : c'est la **toléran
 
 ## Protéger : ce qui évite l'infarctus
 
-Le patient ne sent pas l'effet de ces médicaments. C'est pourtant eux qui **évitent l'accident** [[1]](#source-has-scc-2021).
+Le patient ne sent pas l'effet de ces médicaments. Ce sont pourtant eux qui **évitent l'accident** [[1]](#source-has-scc-2021).
+
+Les mots du tableau :
+
+- **stent** : petit treillis de métal posé dans l'artère pour la tenir ouverte ;
+- **antiagrégant** : freine les plaquettes, donc le caillot. En prendre deux s'appelle la **bithérapie antiplaquettaire** ;
+- **LDL** : le « mauvais » cholestérol, celui qui nourrit la plaque. La **statine** et l'**ézétimibe** le font baisser : voir [les hypolipémiants](../hypolipemiants/) ;
+- **IEC** (inhibiteur de l'enzyme de conversion) et **sartan** : ils freinent l'angiotensine, une hormone qui serre les vaisseaux : voir [leur leçon](../systeme-renine-angiotensine/).
 
 | Pour qui | Quoi |
 | --- | --- |
@@ -322,14 +376,14 @@ Le patient ne sent pas l'effet de ces médicaments. C'est pourtant eux qui **év
 | Plus tard, au long cours | **Un seul** antiagrégant, le plus souvent l'aspirine ; clopidogrel si elle est mal supportée |
 | Tous | **Statine**, puis ézétimibe si le LDL reste trop haut |
 | Cœur qui se contracte mal, ou diabète | **IEC**, ou sartan s'il est mal supporté |
-| Cœur qui se contracte mal, ou crises | **Bêtabloquant** |
+| Cœur qui se contracte mal | **Bêtabloquant** |
 | Tous | Arrêt du tabac, activité physique, vaccin contre la grippe |
 
-Tableau tiré de [[1]](#source-has-scc-2021). La **FEVG** (fraction d'éjection) est la part de sang que le ventricule gauche éjecte à chaque battement. Elle est normale à partir de 50 %. Le guide de 2021 parle de cœur affaibli sous 40 % ; les textes récents gardent le bêtabloquant dès **moins de 50 %** [[15]](#source-bb-idm-2026).
+Tableau tiré de [[1]](#source-has-scc-2021). Le guide recommande aussi le bêtabloquant au patient qui a encore des **crises** : là, il soulage. La **FEVG** (fraction d'éjection) est la part de sang que le ventricule gauche éjecte à chaque battement. Elle est normale à partir de 50 %. Le guide de 2021 parle de cœur affaibli sous 40 % ; les textes récents gardent le bêtabloquant dès **moins de 50 %** [[15]](#source-bb-idm-2026).
 
 Et le patient qui a un angor stable, sans infarctus ni stent ? La statine est pour lui aussi. L'antiagrégant se décide avec le cardiologue, selon l'état de ses artères.
 
-Deux objectifs après un syndrome coronarien aigu, dans le texte européen de 2023 : **LDL sous 0,55 g/L** et **tension sous 130/80**, si le patient le supporte [[2]](#source-esc-sca-2024). La **colchicine** à faible dose peut être discutée chez certains patients [[4]](#source-esc-sca-critique-2024).
+Deux objectifs après un syndrome coronarien aigu, dans le texte européen de 2023 : **LDL sous 0,55 g/L** et **tension sous 130/80**, si le patient le supporte [[2]](#source-esc-sca-2024). La **colchicine** à faible dose peut être discutée chez certains patients [[4]](#source-esc-sca-critique-2024). Le texte européen de 2024 cite aussi des médicaments du poids et du diabète, les **gliflozines** (inhibiteurs de SGLT2) et les **agonistes du GLP-1** : ils réduisent les accidents cardiovasculaires, surtout chez le patient diabétique [[3]](#source-esc-scc-2025).
 
 <Explorer
   title="Soulager ou protéger ?"
@@ -347,8 +401,8 @@ Deux objectifs après un syndrome coronarien aigu, dans le texte européen de 20
 
 Le muscle meurt un peu plus à chaque minute. Le traitement est de **rouvrir**.
 
-- **L'angioplastie** : un ballon ouvre l'artère, puis un **stent**, petit ressort, la tient ouverte.
-- **La thrombolyse** : si l'angioplastie ne peut pas être faite à temps, un médicament **dissout le caillot** [[2]](#source-esc-sca-2024). L'**altéplase** s'emploie jusqu'à **12 heures** après le début des signes [[12]](#source-rcp-actilyse). Son danger est le **saignement**, surtout dans le cerveau. Elle ne sert que dans l'infarctus **avec sus-décalage**.
+- **L'angioplastie** : un ballon ouvre l'artère, puis un **stent** la tient ouverte. On la fait pendant une **coronarographie** : une radio des artères du cœur, remplies d'un produit visible aux rayons X.
+- **La thrombolyse** : si l'angioplastie ne peut pas être faite à temps, un médicament **dissout le caillot** [[2]](#source-esc-sca-2024). L'**altéplase** s'emploie jusqu'à **12 heures** après le début des signes [[12]](#source-rcp-actilyse). Son danger est le **saignement**, surtout dans le cerveau. Dans l'infarctus, elle ne sert que s'il y a un **sus-décalage** [[2]](#source-esc-sca-2024). Elle a d'autres usages : embolie pulmonaire massive, AVC ischémique [[12]](#source-rcp-actilyse).
 
 **Comment choisir ?** STEMI, douleur depuis moins de 12 heures :
 
@@ -356,7 +410,18 @@ Le muscle meurt un peu plus à chaque minute. Le traitement est de **rouvrir**.
 2. **120 minutes ou moins** : angioplastie. Ce chiffre est la limite, pas le but. Le but est de **60 minutes** dans un hôpital qui sait la faire, **90 minutes** avec un transfert [[4]](#source-esc-sca-critique-2024).
 3. **Plus de 120 minutes** : thrombolyse tout de suite, puis transfert et coronarographie dans les **2 à 24 heures** [[17]](#source-stemi-delais-2025).
 
-Sans sus-décalage ni signe de gravité, l'angioplastie peut attendre un peu ; on l'envisage dans les **24 heures** [[2]](#source-esc-sca-2024).
+Et **après 12 heures** ? Les sources de cette leçon ne donnent pas de règle chiffrée pour l'angioplastie : le cardiologue décide. Mais on appelle le 15 tout autant.
+
+**Sans sus-décalage**, tout dépend des **signes de gravité** [[2]](#source-esc-sca-2024) :
+
+- état de choc, ou tension qui ne tient pas ;
+- douleur qui continue ou revient malgré le traitement ;
+- insuffisance cardiaque aiguë ;
+- trouble du rythme menaçant, ou arrêt cardiaque ;
+- complication mécanique (une partie du cœur se déchire) ;
+- ECG qui change encore et encore.
+
+**Un seul de ces signes** : coronarographie **tout de suite**, comme pour un STEMI. **Aucun** : elle peut attendre un peu ; on l'envisage dans les **24 heures** [[2]](#source-esc-sca-2024).
 
 <Explorer
   title="Rouvrir, de deux façons"
@@ -383,61 +448,85 @@ Sans sus-décalage ni signe de gravité, l'angioplastie peut attendre un peu ; o
 
 ### Les médicaments des premières heures
 
+Deux mots d'abord. La **dose de charge** est une dose forte, donnée **une seule fois**, pour agir tout de suite. La **fibrine** est le réseau de fils qui solidifie le caillot.
+
 | Médicament | Pour quoi | À savoir |
 | --- | --- | --- |
 | **Aspirine** à dose de charge | Freiner les plaquettes | Une forme **rapide**. Le comprimé gastro-résistant à 75 mg ne convient pas à l'urgence [[11]](#source-rcp-aspirine75) |
-| **Ticagrélor** ou **prasugrel**, sinon clopidogrel | Deuxième antiagrégant | Avant ou pendant l'angioplastie [[4]](#source-esc-sca-critique-2024) |
+| **Ticagrélor** ou **prasugrel**, sinon clopidogrel | Deuxième antiagrégant | Avant ou pendant l'angioplastie [[4]](#source-esc-sca-critique-2024). Avec une **thrombolyse** : la notice du **clopidogrel** prévoit son association à l'aspirine, **sans dose de charge** après 75 ans [[21]](#source-rcp-clopidogrel-almus) |
 | **Anticoagulant** injectable | Freiner la fibrine | Voir la leçon sur les [héparines](../heparines/) |
-| **Trinitrine** | Calmer la douleur | Ni si la tension est basse, ni dans l'infarctus qui touche le **ventricule droit** [[5]](#source-rcp-natispray) |
+| **Trinitrine** | Calmer la douleur | Contre-indiquée si la tension est très basse ou après un inhibiteur de la PDE5. **En général pas** non plus si l'infarctus touche le **ventricule droit** [[5]](#source-rcp-natispray) |
 
-L'**oxygène** se donne si le sang en manque, pas à tous. La **morphine** calme la douleur, mais elle **retarde** l'effet des antiagrégants avalés : voir [leur leçon](../antiagregants/).
+L'**oxygène** se donne si le sang en manque, pas à tous. La **morphine** calme la douleur, mais elle peut **retarder** et réduire l'effet des antiagrégants avalés [[21]](#source-rcp-clopidogrel-almus) : voir [leur leçon](../antiagregants/).
 
-Dans l'infarctus du ventricule droit, le cœur tient grâce au sang qui revient des veines. La trinitrine les ouvre : la tension s'effondre.
+**Le cas du ventricule droit.** Il est touché quand un infarctus du bas du cœur (inférieur) s'étend à droite. Le cœur tient alors grâce au sang qui revient des veines. La trinitrine les ouvre : la tension peut s'effondrer. La notice du spray dit donc de ne **généralement pas** l'utiliser à la phase aiguë, sauf signes de défaillance du ventricule gauche [[5]](#source-rcp-natispray). C'est le médecin qui tranche.
 
 ### Après : le bêtabloquant, à vie ?
 
 Longtemps, on a répondu oui. Aujourd'hui, cela dépend du **cœur** qui reste.
 
-- **FEVG basse** (sous 50 %) : on le **garde** [[15]](#source-bb-idm-2026).
-- **FEVG normale, sans autre raison d'en prendre** : l'intérêt au long cours n'est pas démontré [[15]](#source-bb-idm-2026).
+| FEVG après l'infarctus | Que faire du bêtabloquant ? |
+| --- | --- |
+| **Moins de 40 %** | On le **garde** [[1]](#source-has-scc-2021) [[15]](#source-bb-idm-2026) |
+| **40 à 49 %** | On le **garde** : il réduit les décès, les nouveaux infarctus et les hospitalisations pour insuffisance cardiaque, pris ensemble [[15]](#source-bb-idm-2026) |
+| **50 % ou plus**, sans autre raison d'en prendre | L'intérêt au long cours n'est **pas démontré** [[15]](#source-bb-idm-2026) |
 
-Et peut-on l'**arrêter** chez celui qui le prend depuis longtemps ? Deux essais ont posé la question, chez des patients à FEVG d'au moins **40 %**, stables depuis au moins six mois à un an. Ils demandaient si l'arrêt faisait « **pas moins bien**, à une petite marge près » : c'est un essai de **non-infériorité**. Leurs réponses diffèrent.
+Une « autre raison », c'est par exemple un angor, un trouble du rythme rapide ou une hypertension mal contrôlée [[15]](#source-bb-idm-2026). Le guide français de 2021, écrit avant ces études, propose au moins un an de bêtabloquant après un STEMI [[1]](#source-has-scc-2021).
+
+Et peut-on l'**arrêter** chez celui qui le prend depuis longtemps ? Deux essais ont posé la question, chez des patients à FEVG d'au moins **40 %**, stables depuis au moins six mois à un an. Ils demandaient si l'arrêt faisait « **pas moins bien**, à une petite marge près » : c'est un essai de **non-infériorité**. Leurs conclusions diffèrent.
 
 | Essai | Patients, suivi | Ce que l'on compte | Si on arrête | Si on continue | Conclusion |
 | --- | --- | --- | --- | --- | --- |
 | **AβYSS**, France, 2024 [[13]](#source-abyss-2024) | 3 698, 3 ans | Décès, infarctus, AVC, **toute** hospitalisation cardiovasculaire | 23,8 % | 21,1 % | Non-infériorité **non démontrée** |
-| **SMART-DECISION**, Corée, 2026 [[14]](#source-smart-decision-2026) | 2 540, 3 ans | Décès, infarctus, hospitalisation pour insuffisance cardiaque | 7,2 % | 9,0 % | Non-infériorité **démontrée** |
+| **SMART-DECISION**, Corée, 2026 [[14]](#source-smart-decision-2026) | 2 540, 3 ans | Décès, infarctus, hospitalisation pour insuffisance cardiaque | 7,2 % (estimé à 4 ans) | 9,0 % (estimé à 4 ans) | Non-infériorité **démontrée** |
 
-On ne compare pas les chiffres d'un essai à ceux de l'autre : ils ne comptent pas les mêmes accidents. C'est le **cardiologue** qui décide, et l'arrêt est toujours **progressif** [[7]](#source-rcp-bisoprolol).
+**Comment lire ces deux essais ?**
+
+- « Non démontrée » ne veut pas dire « l'arrêt est dangereux ». AβYSS n'a pas pu **exclure** que l'arrêt fasse moins bien.
+- 7,2 % contre 9,0 % ne veut pas dire « arrêter protège ». L'écart peut être dû au hasard : l'intervalle de confiance du rapport des risques va de 0,57 à 1,13, il contient 1 (aucune différence) [[14]](#source-smart-decision-2026).
+- On ne compare pas les chiffres d'un essai à ceux de l'autre : ils ne comptent pas les mêmes accidents.
+- Les deux essais ont pris les patients dès 40 % de FEVG, sans que leur résumé donne un résultat à part entre 40 et 49 %. Pour ce groupe, on suit le tableau du haut : on garde.
+
+C'est le **cardiologue** qui décide, et l'arrêt est toujours **progressif** [[7]](#source-rcp-bisoprolol).
 
 <Verif
   question="Un an après un infarctus, le cœur se contracte normalement. Le patient, fictif, a lu qu'on peut arrêter le bêtabloquant. Que répondre ?"
   options={["Il peut l'arrêter dès ce soir", "Il doit le prendre à vie, c'est prouvé", "La question est ouverte : il en parle à son cardiologue et n'arrête rien d'un coup"]}
   correct={2}
-  explication="Les essais ne vont pas tous dans le même sens. Et un arrêt brutal peut déclencher une crise."
+  explication="Les deux essais d'arrêt n'arrivent pas à la même conclusion. Et un arrêt brutal peut déclencher une crise."
 />
 
 ## Quand s'abstenir
 
+**Contre-indiqué** : on ne le donne pas. **Déconseillé** : en général on ne le donne pas, sauf si le médecin juge que le bénéfice l'emporte.
+
 | Médicament | Contre-indications principales |
 | --- | --- |
-| **Dérivés nitrés** | Sildénafil et voisins, riociguat, choc, tension très basse [[5]](#source-rcp-natispray) [[6]](#source-rcp-discotrine) |
-| **Bêtabloquant** | Asthme sévère, pouls trop lent, bloc du cœur sans stimulateur, choc [[7]](#source-rcp-bisoprolol) |
+| **Dérivés nitrés** | Inhibiteurs de la PDE5 (sildénafil et voisins), riociguat, choc, tension très basse (systolique sous 90 mmHg pour le patch), grosse perte de sang ou d'eau (hypovolémie sévère) [[5]](#source-rcp-natispray) [[6]](#source-rcp-discotrine) |
+| **Bêtabloquant** | Asthme sévère, pouls trop lent, bloc du cœur du 2e ou 3e degré, choc [[7]](#source-rcp-bisoprolol) |
 | **Vérapamil** | Insuffisance cardiaque à FEVG basse, bloc du cœur [[9]](#source-rcp-verapamil) [[1]](#source-has-scc-2021) |
-| **Diltiazem** | Cœur gauche défaillant avec eau dans les poumons, pouls à 40 ou moins, bloc du cœur sans stimulateur, ivabradine [[20]](#source-rcp-diltiazem) |
+| **Diltiazem** | Cœur gauche défaillant avec eau dans les poumons, pouls à 40 ou moins, bloc du cœur sans stimulateur, ivabradine [[20]](#source-rcp-diltiazem). À éviter aussi dans toute insuffisance cardiaque [[3]](#source-esc-scc-2025) |
 | **Amlodipine** | Tension très basse, choc, rétrécissement serré de la valve aortique [[8]](#source-rcp-amlodipine) |
 | **Altéplase** (thrombolyse) | Tout ce qui fait craindre un saignement grave : liste sous le tableau [[12]](#source-rcp-actilyse) |
-| **Nicorandil** | Choc, tension très basse, œdème du poumon, sildénafil et voisins, riociguat [[1]](#source-has-scc-2021) |
+| **Nicorandil** | Choc, tension très basse, œdème du poumon, inhibiteurs de la PDE5, riociguat [[1]](#source-has-scc-2021) |
 | **Ivabradine** | Pouls sous 70 avant de commencer, angor instable, infarctus aigu, avec vérapamil ou diltiazem, grossesse [[10]](#source-ema-procoralan) |
 
-**Dérivés nitrés, aussi déconseillés en général** [[5]](#source-rcp-natispray) : cardiomyopathie obstructive (muscle épaissi qui gêne la sortie du sang), pression trop haute dans le crâne, allaitement, et infarctus qui touche le ventricule droit, à la phase aiguë, sauf signes de défaillance du ventricule gauche.
+**Dérivés nitrés, aussi déconseillés en général** [[5]](#source-rcp-natispray) [[6]](#source-rcp-discotrine) :
+
+- cardiomyopathie obstructive (muscle épaissi qui gêne la sortie du sang) ;
+- rétrécissement serré de la valve aortique ;
+- pression trop haute dans le crâne ;
+- allaitement ;
+- infarctus qui touche le ventricule droit, à la phase aiguë. La notice du spray fait une exception s'il y a des signes de défaillance du ventricule gauche.
+
+Pour les trois premiers, le guide de la HAS est plus strict : il parle de **contre-indication** [[1]](#source-has-scc-2021).
 
 **Altéplase, à vérifier avant toute thrombolyse** [[12]](#source-rcp-actilyse) :
 
 - **Cerveau** : tout AVC passé hémorragique **ou de cause inconnue** ; AVC ischémique ou accident ischémique transitoire de moins de 6 mois ; lésion passée du cerveau ou de la moelle (tumeur, anévrisme, opération).
-- **Saignement** : grave et récent, ulcère actif, anticoagulant oral à dose efficace.
-- **Geste récent** : grosse opération ou gros traumatisme de moins de 3 mois, **accouchement de moins de 10 jours**.
-- **Terrain** : tension très haute non contrôlée, maladie grave du foie.
+- **Saignement** : grave et récent, trouble de la coagulation, ulcère actif, varices de l'œsophage, anévrisme ou malformation d'un vaisseau, cancer qui peut saigner, anticoagulant oral à dose efficace.
+- **Geste récent** : grosse opération ou gros traumatisme de moins de 3 mois, **accouchement de moins de 10 jours**, ponction récente d'un vaisseau qu'on ne peut pas comprimer.
+- **Terrain** : tension très haute non contrôlée, maladie grave du foie, péricardite, endocardite, pancréatite aiguë.
 
 **Trop de trinitrine** : la tension tombe. On allonge le patient, jambes levées, et on appelle. Une dose massive peut aussi abîmer l'hémoglobine (**méthémoglobinémie**) : le sang porte mal l'oxygène, le patient bleuit [[5]](#source-rcp-natispray).
 
@@ -447,15 +536,16 @@ On ne compare pas les chiffres d'un essai à ceux de l'autre : ils ne comptent p
 
 <Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie · l'ordonnance complète">
 
-Après un syndrome coronarien aigu, cherchez **cinq lignes** : deux antiagrégants, une statine forte, un IEC si le cœur ou le diabète le demande, un bêtabloquant selon la FEVG, et un **spray de trinitrine**. L'oubli du spray est une erreur que la HAS cite [[1]](#source-has-scc-2021).
+Après un syndrome coronarien aigu, cherchez **six médicaments** : deux antiagrégants, une statine forte (une molécule et une dose qui font beaucoup baisser le LDL), un IEC si le cœur ou le diabète le demande, un bêtabloquant selon la FEVG, et un **spray de trinitrine**. L'oubli du spray est une erreur que la HAS cite [[1]](#source-has-scc-2021).
 
 **Au comptoir :**
 
-- le spray est-il **avec** le patient, ou dans l'armoire de la salle de bains ? S'il est neuf, il faut l'**amorcer** : cinq appuis dans le vide [[5]](#source-rcp-natispray) ;
+- le spray est-il **avec** le patient, ou dans l'armoire de la salle de bains ? S'il est neuf, il faut l'**amorcer** : cinq appuis dans le vide [[5]](#source-rcp-natispray). Après quelques heures sans usage, un appui à vide peut être nécessaire. On vérifie aussi la date de péremption ;
 - un spray qui se vide plus vite qu'avant est une alerte : les crises augmentent ;
-- **ibuprofène** en vente libre : non. Il peut gêner l'aspirine [[11]](#source-rcp-aspirine75) et il charge le cœur ;
+- **ibuprofène** en vente libre : non. Il peut gêner l'aspirine [[11]](#source-rcp-aspirine75). Il retient aussi l'eau et le sel : il peut déclencher ou aggraver une insuffisance cardiaque [[23]](#source-ic-medicaments-2025) ;
 - **diltiazem ou vérapamil avec un bêtabloquant** : on appelle le prescripteur ;
-- un médicament contre l'érection avec un dérivé nitré : on **ne délivre pas**, et on explique.
+- un médicament contre l'érection avec un dérivé nitré : on **ne délivre pas**, et on explique ;
+- **le patch**, à la délivrance : l'heure de pose, l'heure de retrait, un autre endroit chaque jour, et le spray pour la crise.
 
 <Explorer
   title="Que manque-t-il, ou que retirer ?"
@@ -477,14 +567,25 @@ Après un syndrome coronarien aigu, cherchez **cinq lignes** : deux antiagrégan
 1. Assis ou couché, **au repos**. On reste avec lui, on appelle le médecin.
 2. **Tension, pouls, saturation**, heure de début, force de la douleur de 0 à 10.
 3. **ECG tout de suite**, pendant la douleur, montré à un médecin sans attendre.
-4. La trinitrine se donne **sur prescription** ou protocole, après la tension et après la question sur le sildénafil. On reprend la tension ensuite, et **avant** une deuxième dose.
+4. La trinitrine se donne **sur prescription** ou protocole, après la tension et après la question sur le sildénafil. On reprend la tension ensuite, et **avant** une deuxième dose. Le délai entre les deux est celui de la prescription ; le guide de la HAS compte 5 minutes [[1]](#source-has-scc-2021).
 5. **La douleur dure ou la tension chute** : on rappelle le médecin, ou l'équipe d'urgence de l'hôpital. Le 15, c'est pour la ville.
 
 **Le patch** : on écrit l'heure de pose et de retrait, on cherche l'ancien avant de coller le nouveau, on lave la peau et on se lave les mains.
 
+**Après une thrombolyse par altéplase**, on surveille [[12]](#source-rcp-actilyse) :
+
+- le **saignement**, d'abord aux points de ponction. S'il est dangereux, la perfusion s'arrête aussitôt : on appelle ;
+- le **rythme** : une arythmie peut suivre la réouverture de l'artère ;
+- un gonflement du visage ou de la langue (**angio-œdème**), pendant la perfusion et les 24 heures qui suivent.
+
 **À la sortie**, le patient doit savoir redire : s'asseoir, une dose, une deuxième, puis le 15.
 
-**IPA** : dans le domaine « pathologies chroniques stabilisées ; prévention et polypathologies courantes en soins primaires », l'infirmier en pratique avancée peut prescrire des statines, l'ézétimibe et des antihypertenseurs, dans les conditions fixées par l'arrêté de 2025, et ne renouvelle pas sans concertation avec le médecin [[16]](#source-ipa-arrete-2025). Une douleur nouvelle, ou qui change, revient toujours au médecin.
+**Infirmier en pratique avancée (IPA)**, dans le domaine « pathologies chroniques stabilisées ; prévention et polypathologies courantes en soins primaires » [[16]](#source-ipa-arrete-2025) :
+
+- il peut prescrire des **statines**, l'**ézétimibe** et des **antihypertenseurs**, dans les conditions fixées par l'arrêté de 2025 ;
+- il ne renouvelle pas ces prescriptions sans concertation avec le médecin.
+
+Une douleur nouvelle, ou qui change, revient toujours au médecin.
 
 <Explorer
   title="Trois heures du matin"
@@ -492,7 +593,7 @@ Après un syndrome coronarien aigu, cherchez **cinq lignes** : deux antiagrégan
   items={[
     { label: "Douleur qui serre, tension 15/9", text: "On appelle, ECG pendant la douleur, puis trinitrine selon la prescription." },
     { label: "Douleur qui serre, tension 8/4", text: "Pas de trinitrine. Urgence vitale : on appelle à l'aide." },
-    { label: "Mal à la tête, patch posé à 20 h", text: "Effet du patch. On vérifie la tension et on le note. La dose est peut-être trop forte." },
+    { label: "Mal à la tête, patch posé à 20 h", text: "Ses crises viennent la nuit : la pause du patch est donc le jour, et c'est normal qu'il soit en place. Le mal de tête est un effet du patch. On vérifie la tension et on le note. La dose est peut-être trop forte." },
   ]}
 />
 
@@ -500,12 +601,14 @@ Après un syndrome coronarien aigu, cherchez **cinq lignes** : deux antiagrégan
 
 <Bloc filieres="maieutique" titre="Maïeutique · une femme jeune peut faire un infarctus">
 
-- La grossesse n'en protège pas. L'infarctus y reste rare, mais il existe, surtout **au troisième trimestre et après l'accouchement**. La cause la plus fréquente n'est souvent pas la plaque : la paroi de l'artère **se déchire** (dissection coronaire, jusqu'à 43 % des cas) [[18]](#source-idm-grossesse-2022).
+- La grossesse n'en protège pas. L'infarctus y reste rare, mais il existe, surtout **au troisième trimestre et après l'accouchement**. La première cause n'est pas la plaque : c'est la paroi de l'artère qui **se déchire** (dissection coronaire spontanée, jusqu'à 43 % des cas). La plaque vient ensuite [[18]](#source-idm-grossesse-2022).
 - Hypertension de la grossesse, prééclampsie, diabète gestationnel et grossesse multiple augmentent le risque [[18]](#source-idm-grossesse-2022).
-- Une douleur qui serre, un essoufflement brutal, une douleur entre les épaules : **ECG et troponine**, sans dire trop vite « c'est l'angoisse » ou « c'est un reflux ».
+- Une douleur qui serre, un essoufflement brutal, une douleur entre les épaules : **ECG et troponine**, sans dire trop vite « c'est l'angoisse » ou « c'est un reflux ». Une embolie pulmonaire ou une prééclampsie peuvent aussi faire monter la troponine : le médecin les cherche [[18]](#source-idm-grossesse-2022).
 - **Trinitrine** : déconseillée par précaution pendant la grossesse ; dans l'urgence, le médecin peut la donner [[5]](#source-rcp-natispray).
-- La maternité appelle l'**anesthésiste** et le **cardiologue**. La sage-femme ne prescrit pas ces médicaments.
-- Une femme qui a une maladie coronaire et un projet de grossesse voit son cardiologue **avant**.
+- **Thrombolyse** : à ne pas faire pour un infarctus pendant la grossesse et autour de l'accouchement, car le risque de saigner est jugé trop élevé. On passe par l'angioplastie si l'infarctus est grave [[18]](#source-idm-grossesse-2022).
+- La maternité appelle l'**anesthésiste** et le **cardiologue**. La sage-femme ne prescrit pas le traitement de l'infarctus.
+- Une femme qui a une maladie coronaire et un projet de grossesse voit son cardiologue **avant**. Son ordonnance doit changer : les **statines** et l'**ivabradine** sont **contre-indiquées** pendant la grossesse [[18]](#source-idm-grossesse-2022) [[10]](#source-ema-procoralan). Au premier trimestre, les **IEC** sont déconseillés [[24]](#source-rcp-ramipril) et les **sartans** ne doivent pas être utilisés [[25]](#source-rcp-losartan). Ensuite, les deux sont **contre-indiqués**. L'aspirine à faible dose (100 mg par jour au plus) semble sûre [[18]](#source-idm-grossesse-2022), sous surveillance spécialisée [[11]](#source-rcp-aspirine75). Elle n'arrête rien seule : elle appelle.
+- **Allaitement** : déconseillé sous dérivé nitré [[5]](#source-rcp-natispray), contre-indiqué sous ivabradine [[10]](#source-ema-procoralan). La notice de l'aspirine demande d'interrompre l'allaitement si la prise est régulière [[11]](#source-rcp-aspirine75). On demande un avis avant la sortie.
 
 <Explorer
   title="Rassurer, ou appeler ?"
@@ -524,9 +627,9 @@ Après un syndrome coronarien aigu, cherchez **cinq lignes** : deux antiagrégan
 - **Une douleur de la mâchoire à l'effort**, avec des dents saines : pensez au cœur.
 - Demandez si le **spray** est dans la poche. On le pose sur la tablette avant de commencer.
 - **Crise au fauteuil** : on arrête, on assoit le patient, une pulvérisation. Même règle : après la deuxième dose sans effet, le **15**.
-- **Anesthésie avec adrénaline** : possible dans l'angor stable, à la **plus petite dose efficace**. Avec l'articaïne, la notice recommande la solution à **1/200 000**, moins riche en adrénaline que celle à 1/100 000. Angor instable ou infarctus de **moins de 6 mois** : on pèse un report avec le cardiologue [[19]](#source-rcp-articaine).
+- **Anesthésie avec adrénaline** : possible dans l'angor stable, à la **plus petite dose efficace**. Avec l'articaïne, la notice recommande la solution à **1/200 000**, moins riche en adrénaline que celle à 1/100 000. On **aspire** avant d'injecter, puis on injecte lentement. Angor instable ou infarctus de **moins de 6 mois** : on pèse un report avec le cardiologue [[19]](#source-rcp-articaine).
 - **Pas d'ibuprofène** après le soin : il peut gêner l'aspirine [[11]](#source-rcp-aspirine75). Du paracétamol.
-- **Stent récent** : on reporte ce qui peut attendre et on appelle le cardiologue. On n'arrête **jamais** un antiagrégant soi-même.
+- **Stent récent** : on reporte ce qui peut attendre et on appelle le cardiologue. On n'arrête **jamais** un antiagrégant soi-même. Pour une extraction, on arrête le sang sur place : voir [la leçon sur les antiagrégants](../antiagregants/).
 - Le **nicorandil** peut creuser des **ulcères de la bouche** [[1]](#source-has-scc-2021). Une plaie qui ne guérit pas : regardez l'ordonnance.
 - L'amlodipine et ses voisins peuvent faire **gonfler les gencives** [[8]](#source-rcp-amlodipine).
 
@@ -544,12 +647,15 @@ Après un syndrome coronarien aigu, cherchez **cinq lignes** : deux antiagrégan
 
 <Bloc filieres="reeducation" titre="Rééducation et pédicurie-podologie · l'effort, bien dosé">
 
-- La **réadaptation** cardiaque fait partie du traitement [[1]](#source-has-scc-2021). Bouger n'est pas interdit : c'est prescrit.
+- La **réadaptation** cardiaque fait partie du traitement [[1]](#source-has-scc-2021). Bouger n'est pas interdit : c'est prescrit. Le repère du guide, une fois l'angor stable : endurance **3 à 5 fois par semaine**, 150 minutes au moins en tout, et renforcement musculaire **2 fois par semaine** [[1]](#source-has-scc-2021).
 - Avant de commencer : le patient a-t-il **mal en ce moment** ? A-t-il son **spray** ? A-t-il pris ses médicaments ?
 - Sous bêtabloquant ou ivabradine, le pouls **monte peu**. On se guide sur le souffle et sur la fréquence fixée par le test d'effort fait **sous traitement**.
 - Sous dérivé nitré, on se lève **par étapes**.
 - **Douleur pendant l'exercice** : on arrête, on assoit, spray. Deux doses sans effet : le 15.
-- **Pédicure-podologue** : un patient coronarien a souvent aussi des artères abîmées aux jambes. Pied froid, plaie qui ne guérit pas, mollet qui fait mal en marchant : on adresse.
+- **Pédicure-podologue**, trois points :
+  - un patient coronarien a souvent aussi des artères abîmées aux jambes. Pied froid, plaie qui ne guérit pas, mollet qui fait mal en marchant : on adresse ;
+  - un **bêtabloquant** peut aussi refroidir les pieds, en serrant les petits vaisseaux [[1]](#source-has-scc-2021). On ne conclut pas sans examen des artères ;
+  - sous un ou deux **antiagrégants**, on soigne sans faire arrêter, et on comprime plus longtemps : voir [leur leçon](../antiagregants/).
 
 <Explorer
   title="On continue la séance ?"
@@ -565,14 +671,15 @@ Après un syndrome coronarien aigu, cherchez **cinq lignes** : deux antiagrégan
 
 ## La femme aux courses
 
-Pas de troisième dose. La douleur dure **5 minutes après la deuxième** : elle appelle le **15**, assise, sans conduire. Une mâchoire serrée et une nausée, c'est aussi cela, un infarctus. L'ambulance arrive avec l'ECG : il montre un **sus-décalage**. C'est un STEMI, vu tôt. L'hôpital qui fait l'angioplastie est à 25 minutes : moins de 120, on y va directement. Une heure plus tard, l'artère est ouverte.
+Pas de troisième dose. La douleur dure **5 minutes après la deuxième** : elle appelle le **15**, assise, sans conduire. Une mâchoire serrée et une nausée, c'est aussi cela, un infarctus. L'ambulance arrive avec l'ECG : il montre un **sus-décalage**. C'est un STEMI, vu tôt. L'équipe compte **tout** le temps entre son arrivée et l'ouverture de l'artère, pas seulement la route : l'ECG, 25 minutes de trajet, la préparation. Elle prévoit une heure environ. C'est moins de 120 minutes : on va directement à l'angioplastie. Une heure plus tard, l'artère est ouverte.
 
 ## À retenir
 
 - **Artère rétrécie** : douleur à l'effort. **Artère bouchée** : douleur qui dure.
 - Trinitrine : **assis**, sous la langue, une fois, deux fois, puis le **15**.
-- **Jamais** avec le sildénafil et ses voisins.
+- **Jamais** avec un inhibiteur de la PDE5 (sildénafil, tadalafil et voisins) ni le riociguat.
 - Patch : **8 à 12 heures de pause** par jour.
 - Les anti-angineux **soulagent**. La statine protège ; l'antiagrégant aussi, après un infarctus ou un stent.
-- **Pas** de bêtabloquant avec le vérapamil ou le diltiazem, ni d'arrêt brutal.
+- Bêtabloquant avec vérapamil ou diltiazem : **déconseillé**. Et jamais d'arrêt brutal.
+- Après un infarctus, FEVG **sous 50 %** : on garde le bêtabloquant. À 50 % ou plus : le cardiologue décide.
 - STEMI : on **rouvre**. Angioplastie si elle est possible dans les **120 minutes** (but : 60 sur place, 90 avec transfert), sinon thrombolyse.

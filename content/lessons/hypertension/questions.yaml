@@ -9,15 +9,15 @@ questions:
       - { text: "Commencer l'amlodipine aujourd'hui" }
       - { text: "Le rassurer et le revoir dans cinq ans" }
       - { text: "Lui faire mesurer sa tension à la maison", correct: true }
-    explanation: "On confirme hors du cabinet avant tout médicament, sauf urgence."
+    explanation: "On confirme hors du cabinet, par automesure ou par MAPA, avant tout médicament, sauf urgence."
     sources: [has-hta-2016]
 
   - id: q-moyenne
     type: calcul
     tracks: [all]
-    stem: "Règle des 3 : combien de mesures en tout pour un relevé complet à la maison ?"
-    answer: "18"
-    explanation: "3 le matin et 3 le soir, soit 6 par jour, pendant 3 jours : 18."
+    stem: "Relevé fictif, règle des 3. Moyenne des systoliques : 134 le premier jour, 139 le deuxième, 144 le troisième, avec 6 mesures chaque jour. Quelle est la systolique moyenne du relevé, en mmHg ?"
+    answer: "139"
+    explanation: "(134 + 139 + 144) ÷ 3 = 139. À la maison, le seuil est de 135 : ce relevé est trop haut, même si 139 paraît normal au cabinet."
     sources: [has-hta-2016]
 
   - id: q-technique
@@ -27,9 +27,9 @@ questions:
     options:
       - { text: "Parler pendant la mesure", correct: true }
       - { text: "Mesurer dès l'arrivée, sans repos", correct: true }
-      - { text: "Poser l'avant-bras sur la table" }
+      - { text: "Mesurer chez une personne allongée" }
       - { text: "Un brassard mal adapté au bras", correct: true }
-    explanation: "Il faut 3 à 5 minutes de repos, du silence, et un brassard à la bonne taille. L'avant-bras posé est la bonne position."
+    explanation: "Il faut 3 à 5 minutes de repos, du silence, et un brassard à la bonne taille. Assis ou allongé conviennent tous les deux."
     sources: [has-hta-2016]
 
   - id: q-debout
@@ -39,7 +39,7 @@ questions:
     options:
       - { text: "Une hypotension orthostatique", correct: true }
       - { text: "Une hypertension masquée" }
-      - { text: "Une mesure normale" }
+      - { text: "Une baisse normale : le seuil est de 30 mmHg" }
     explanation: "La systolique perd 24 mmHg : c'est plus que 20. Le traitement est à revoir."
     sources: [has-hta-2016]
 
@@ -52,7 +52,7 @@ questions:
       - { text: "La réglisse", correct: true }
       - { text: "Un spray nasal décongestionnant utilisé longtemps", correct: true }
       - { text: "La spironolactone" }
-    explanation: "La spironolactone est au contraire un traitement de l'hypertension résistante."
+    explanation: "AINS, réglisse et décongestionnants du nez utilisés longtemps font monter la tension. La spironolactone est au contraire un traitement de l'hypertension résistante."
     sources: [has-hta-2016]
 
   - id: q-ajouter
@@ -104,11 +104,11 @@ questions:
   - id: q-160
     type: qru
     tracks: [medecine, pharmacie, maieutique, infirmier]
-    stem: "Enceinte de 32 semaines, 164/112, sans aucun signe. Quelle conduite ?"
+    stem: "Enceinte de 32 semaines d'aménorrhée, 164/112, sans aucun signe. Quelle conduite ?"
     options:
       - { text: "Revoir dans une semaine" }
       - { text: "Règle des 3 à la maison avant de décider" }
-      - { text: "Traiter sans délai, à la maternité", correct: true }
+      - { text: "Traiter sans délai, en lien avec la maternité", correct: true }
     explanation: "Pendant la grossesse, 160/110 est une hypertension sévère, même sans signe."
     sources: [sfhta-grossesse-2015]
 
@@ -118,8 +118,8 @@ questions:
     stem: "Femme fictive de 86 ans, 144/78 assise, sans chute de tension debout, un seul médicament. Que dit la fiche HAS ?"
     options:
       - { text: "Le but est atteint", correct: true }
-      - { text: "Il faut viser moins de 130 à tout prix" }
-      - { text: "Il faut tout arrêter après 80 ans" }
+      - { text: "Le but n'est pas atteint : il faut 130 à 139, comme avant 80 ans" }
+      - { text: "Il faut ajouter un deuxième médicament, car 144 dépasse 140" }
     explanation: "À partir de 80 ans, la HAS demande une systolique sous 150, sans hypotension orthostatique."
     sources: [has-hta-2016]
 
@@ -128,10 +128,10 @@ questions:
     tracks: [all]
     stem: "« Dois-je prendre mon comprimé le soir pour mieux protéger mon cœur ? » demande une patiente fictive."
     options:
-      - { text: "Oui, c'est prouvé chez tout le monde" }
+      - { text: "Oui : le soir, il y a moins d'infarctus et d'AVC" }
       - { text: "Le moment compte peu : choisissez celui où vous n'oubliez pas", correct: true }
-      - { text: "Non, le soir est dangereux" }
-    explanation: "Dans deux essais, l'un chez 3 357 adultes, l'autre chez des résidents fragiles, le soir n'a ni protégé davantage, ni fait tomber davantage."
+      - { text: "Non : le soir, il y a plus de chutes" }
+    explanation: "Dans deux essais, l'un chez 3 357 adultes, l'autre chez des résidents fragiles, le soir n'a ni protégé davantage, ni fait tomber davantage. Exception pratique : un diurétique se prend plutôt le matin, pour ne pas se lever la nuit."
     sources: [bedmed-2025, bedmed-frail-2025]
 
   - id: q-bilan
@@ -143,7 +143,7 @@ questions:
       - { text: "Un scanner du cerveau" }
       - { text: "Un électrocardiogramme", correct: true }
       - { text: "La recherche de protéines dans l'urine", correct: true }
-    explanation: "On ajoute le sucre et les graisses à jeun. Le scanner n'en fait pas partie."
+    explanation: "On ajoute la glycémie et le bilan lipidique (le sucre et les graisses) à jeun. Le scanner n'en fait pas partie."
     sources: [has-hta-2016]
 
   - id: q-avis
@@ -169,6 +169,30 @@ questions:
       - { text: "Un IEC ou un sartan", correct: true }
     explanation: "Ils protègent le rein. On contrôle le potassium et la créatinine 1 à 4 semaines après."
     sources: [has-hta-2016]
+
+  - id: q-chevilles
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 63 ans, sous amlodipine depuis six semaines. Ses deux chevilles gonflent le soir, sans essoufflement. À quoi penser d'abord ?"
+    options:
+      - { text: "À une allergie grave : appeler le 15" }
+      - { text: "À un effet de l'amlodipine : le signaler au médecin", correct: true }
+      - { text: "À un manque de potassium" }
+      - { text: "À une tension trop basse" }
+    explanation: "Le gonflement des chevilles est un effet fréquent de cette famille. Le médecin adapte le traitement : associer un IEC à l'amlodipine réduit ce risque."
+    sources: [oedeme-dhp-2022]
+
+  - id: q-controle-iec
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Trois semaines après le début du ramipril, chez un patient fictif : créatinine passée de 80 à 112 µmol/L, potassium à 6,2 mmol/L. Que faire ?"
+    options:
+      - { text: "Rien : une hausse est attendue sous IEC" }
+      - { text: "Refaire la prise de sang dans six mois" }
+      - { text: "Ajouter du losartan pour protéger le rein" }
+      - { text: "Prévenir le médecin tout de suite : l'IEC est à arrêter", correct: true }
+    explanation: "La créatinine monte de 40 % (32 ÷ 80) et le potassium dépasse 6. Une petite hausse de la créatinine est attendue, mais ces deux résultats dépassent les limites d'arrêt : 30 % et 6 mmol/L."
+    sources: [creat-2017]
 
   - id: q-malade
     type: qru
