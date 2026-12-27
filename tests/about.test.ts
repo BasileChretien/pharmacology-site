@@ -77,7 +77,11 @@ describe('the licence', () => {
     const teachers = read('src', 'pages', 'enseignants', 'index.astro');
     expect(teachers).toContain('ABOUT.licence.url');
     expect(teachers).toContain('a-propos/#reutiliser');
-    expect(PAGE).toContain('id="reutiliser"');
+    const reuse = PAGE.split('id="reutiliser"')[1]!.replace(/\s+/g, ' ');
+    expect(reuse).toContain('{ABOUT.licence.name}');
+    for (const condition of ['Citer la source', 'usage commercial', 'Garder la même licence', 'restriction']) {
+      expect(reuse).toContain(condition);
+    }
     expect(read('README.md')).toContain('CC BY-NC-SA 4.0');
   });
 });
