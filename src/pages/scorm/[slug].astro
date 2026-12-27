@@ -25,13 +25,13 @@ const title = `${draft ? 'BROUILLON - ' : ''}${lesson.entry.data.title}`;
   <LessonArticle lesson={lesson} />
   {/* New tab: the package runs in a frame of the platform, which would lose the lesson. */}
   <p slot="credit">
-    Leçon « {
+    Leçon {
       credit.url ? (
-        <a href={credit.url} target="_blank" rel="noopener">{lesson.entry.data.title} (nouvel onglet)</a>
+        <a href={credit.url} target="_blank" rel="noopener">« {lesson.entry.data.title} » (nouvel onglet)</a>
       ) : (
-        lesson.entry.data.title
+        `« ${lesson.entry.data.title} »`
       )
-    } », de {credit.author}{
+    }, de {credit.author}{
       credit.licence && (
         <Fragment>{', sous licence '}<a href={credit.licence.url} target="_blank" rel="license noopener">{credit.licence.name} (nouvel onglet)</a></Fragment>
       )

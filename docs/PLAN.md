@@ -264,7 +264,7 @@ Source rules:
   care". A disclaimer alone is not enough.
 - **Licence:** CC BY-NC-SA 4.0 for the lessons (confirmed by Basile on 2026-12-27); the author
   keeps commercial rights. Every downloaded file names the author, the licence and the lesson's
-  address. No licence is chosen for the source code or the practice exams.
+  address (when the build knows it: `SITE_URL`). No licence is chosen for the source code or the practice exams.
 - **AI use:** stated openly on the site. Keep drafts and revision history as
   evidence of authorship.
 - **Legal notices:** law 2004-575, article 1-1 (read in the adopted text of law 2024-449,

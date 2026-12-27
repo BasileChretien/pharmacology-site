@@ -96,6 +96,16 @@ describe('the credit in a downloaded file', () => {
     });
   });
 
+  it('is shown at the foot of a SCORM package', () => {
+    const page = read('src', 'pages', 'scorm', '[slug].astro');
+    expect(page).toContain('lessonCredit(lesson.slug, Astro.site, import.meta.env.BASE_URL)');
+    const line = page.split('<p slot="credit">')[1]!;
+    for (const part of ['credit.url', 'credit.author', 'credit.licence.url', 'credit.licence.name']) {
+      expect(line).toContain(`{${part}}`);
+    }
+    expect(read('src', 'layouts', 'Bare.astro').split('<footer')[1]).toContain('<slot name="credit" />');
+  });
+
   it('gives no address when the build has none', () => {
     expect(lessonCredit('clairance', undefined, '/').url).toBeNull();
   });
