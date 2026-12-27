@@ -1,0 +1,147 @@
+---
+// Who writes the site, how lessons are reviewed, the part of AI, licence and legal notices.
+// What still needs a decision comes from src/lib/about.ts, which lists it as open. Law read:
+// article 48 of the adopted text of law 2024-449 (T.A. n° 286), which writes article 1-1.
+import Base from '../../layouts/Base.astro';
+import { REPOSITORY_URL } from '../../config';
+import { ABOUT, HOST, interestsText, openAboutPoints, publisherText, reviewText } from '../../lib/about';
+import { visibleLessons } from '../../lib/lessons';
+
+const base = import.meta.env.BASE_URL;
+const open = openAboutPoints(ABOUT);
+const statuses = (await visibleLessons()).map(({ entry }) => entry.data.review.status);
+---
+
+<Base
+  title="À propos"
+  description="Qui écrit ce site, d'où viennent les leçons, qui les relit, ce que fait l'intelligence artificielle, et les mentions légales."
+>
+  <h1>À propos</h1>
+  <p class="lede">
+    Un site gratuit pour apprendre la pharmacologie, destiné aux étudiants de toutes les filières de
+    santé. Cette page dit qui l'écrit, d'où viennent les leçons et jusqu'où vous pouvez vous y fier.
+  </p>
+
+  <div class="prose">
+    {
+      open.length > 0 && (
+        <Fragment>
+          <h2>Ce qui n'est pas encore fixé</h2>
+          <p>Le site est en préparation. Avant son ouverture aux étudiants, il reste à publier :</p>
+          <ul>
+            {open.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </Fragment>
+      )
+    }
+
+    <h2>Qui écrit ce site</h2>
+    <p>
+      {ABOUT.author}, pharmacien et pharmacologue, en est l'auteur et le responsable. C'est un projet
+      personnel, et non celui d'une université ou d'un hôpital.
+    </p>
+    <p>Le site est gratuit et sans publicité.</p>
+    <p>{interestsText(ABOUT)}</p>
+
+    <h2>D'où viennent les leçons</h2>
+    <p>
+      Les leçons s'appuient d'abord sur des textes de référence : résumés des caractéristiques des
+      médicaments, publications de la Haute Autorité de santé et des agences du médicament, textes
+      officiels, recommandations des sociétés savantes et articles scientifiques.
+    </p>
+    <ul>
+      <li>
+        Chaque leçon donne la liste de ses sources, avec la date de consultation et, le plus souvent,
+        un lien.
+      </li>
+      <li>
+        Chaque carte et chaque question cite au moins une source de cette liste. S'il en manque une,
+        la leçon ne peut pas être publiée.
+      </li>
+      <li>
+        La page de chaque filière nomme le texte officiel de son programme. Certaines parties de ces
+        programmes n'ont pas encore été vérifiées dans le texte officiel.
+      </li>
+    </ul>
+
+    <h2 id="relecture">Qui relit les leçons</h2>
+    <ol>
+      <li>
+        <strong>Le brouillon.</strong> Il est lu par des lecteurs simulés par une intelligence
+        artificielle, dans le rôle d'étudiants et d'un professeur. Ils repèrent les passages obscurs et
+        les manques. Leur avis n'est jamais une source.
+      </li>
+      <li>
+        <strong>L'auteur.</strong> Il compare la leçon à ses sources, puis la marque « Relu par
+        l'auteur », avec son nom et la date.
+      </li>
+      <li>
+        <strong>Un confrère.</strong> Il peut la relire à son tour : elle porte alors la mention « Relu
+        par un pair », avec son nom et la date.
+      </li>
+    </ol>
+    <p>
+      Une leçon qui n'a pas passé l'étape de l'auteur est un brouillon. Elle n'est visible que dans la
+      version de relecture du site, avec un avertissement. Les examens blancs portent les mêmes mentions
+      et ne sont publiés, eux aussi, qu'après la relecture de l'auteur.
+    </p>
+    <p><strong>Où en est la relecture :</strong> {reviewText(statuses)}</p>
+
+    <h2>Ce que fait l'intelligence artificielle</h2>
+    <p>
+      Claude, une intelligence artificielle de l'entreprise Anthropic, rédige à partir des sources les
+      leçons, les cartes, les questions, les schémas et les examens blancs. Il écrit aussi le programme informatique du site.
+    </p>
+    <p>
+      Une intelligence artificielle peut se tromper avec assurance, ou mal lire une source. C'est
+      pourquoi une leçon ou un examen blanc n'est publié qu'après la relecture de l'auteur, qui en est responsable.
+    </p>
+    <p>
+      Quand vous utilisez le site, aucune intelligence artificielle ne vous répond et rien de ce que
+      vous y écrivez ne lui est envoyé.
+    </p>
+
+    <h2>Ce que le site n'est pas</h2>
+    <p>
+      Le site sert à apprendre. Il ne donne pas de conseil médical et ne doit pas servir à soigner,
+      à prescrire ou à calculer une dose pour un patient. Les patients sont fictifs et les calculs sont des exercices. Pour
+      soigner, reportez-vous aux documents officiels du médicament et aux règles de votre service.
+    </p>
+
+    <h2>Signaler une erreur</h2>
+    <p>
+      Sur ce site, chaque leçon se termine par le lien « Signaler une erreur dans cette leçon ». Pour le reste du
+      site, <a href={`${REPOSITORY_URL}/issues/new`}>écrivez un message sur GitHub</a>. Il faut un
+      compte GitHub, gratuit, et le message est public : n'y écrivez rien sur un patient.
+    </p>
+    {ABOUT.contact && <p>Vous pouvez aussi écrire à {ABOUT.contact}.</p>}
+
+    <h2>Réutiliser les leçons</h2>
+    {
+      ABOUT.licence ? (
+        <p>
+          Les textes, les cartes, les questions et les schémas sont publiés sous la licence{' '}
+          <a href={ABOUT.licence.url}>{ABOUT.licence.name}</a>.
+        </p>
+      ) : (
+        <p>
+          La licence n'est pas encore confirmée. Elle sera publiée ici et dira comment réutiliser les
+          leçons, y compris les fichiers de la page <a href={`${base}enseignants/`}>Enseignants</a>.
+        </p>
+      )
+    }
+    <p>Les documents cités restent soumis aux conditions de leurs auteurs.</p>
+
+    <h2>Mentions légales</h2>
+    <ul>
+      <li><strong>Éditeur.</strong> {publisherText(ABOUT)}</li>
+      <li><strong>Hébergeur des pages.</strong> {HOST.name}, {HOST.address}.</li>
+      <li>
+        <strong>Données personnelles.</strong> La page{' '}
+        <a href={`${base}confidentialite/`}>Confidentialité</a> dit ce qui est enregistré, et où.
+      </li>
+    </ul>
+  </div>
+</Base>

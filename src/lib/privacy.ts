@@ -117,14 +117,19 @@ export function mailText(facts: PrivacyFacts): string {
     : "Le service qui enverra les messages de connexion n'est pas encore choisi. Il recevra votre adresse e-mail et sera nommé ici avant l'ouverture. D'ici là, l'envoi passe par le service d'essai de Supabase.";
 }
 
+/** The points that are left, each with the punctuation of its place in a list. */
+export function punctuated(points: ReadonlyArray<string | false>): string[] {
+  return points
+    .filter((point): point is string => point !== false)
+    .map((point, i, all) => `${point}${i === all.length - 1 ? '.' : ' ;'}`);
+}
+
 /** What is still open, in the reader's words; empty once everything is settled. */
 export function openPoints(facts: PrivacyFacts): string[] {
-  return [
+  return punctuated([
     facts.contact === null && "l'adresse de contact",
     facts.mailProvider === null && "le service d'envoi des messages de connexion",
     !facts.autoDeletion && 'la mise en service de la suppression automatique des comptes inutilisés',
     !facts.processingAgreement && "la confirmation de l'accord de traitement des données avec Supabase",
-  ]
-    .filter((point): point is string => point !== false)
-    .map((point, i, all) => `${point}${i === all.length - 1 ? '.' : ' ;'}`);
+  ]);
 }
