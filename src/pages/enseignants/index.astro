@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { ABOUT } from '../../lib/about';
 import { visibleLessons } from '../../lib/lessons';
 
 const lessons = await visibleLessons();
@@ -41,6 +42,15 @@ const evidence = [
       Ces exports n'ont pas encore été essayés dans tous les Moodle : signalez tout problème
       d'import.
     </p>
+    {
+      ABOUT.licence && (
+        <p>
+          Les leçons sont sous licence <a href={ABOUT.licence.url}>{ABOUT.licence.name}</a> : vous pouvez
+          les utiliser et les adapter dans un cours, sans usage commercial.{' '}
+          <a href={`${base}a-propos/#reutiliser`}>Conditions à respecter</a>
+        </p>
+      )
+    }
   </div>
 
   <h2>Un parcours pour votre promotion</h2>

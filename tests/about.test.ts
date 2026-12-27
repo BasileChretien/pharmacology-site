@@ -69,6 +69,23 @@ describe('how far the review has got', () => {
   });
 });
 
+describe('the licence', () => {
+  it('is the one confirmed, on the page, on the teachers page and in the repository', () => {
+    expect(ABOUT.licence?.name).toBe('CC BY-NC-SA 4.0');
+    expect(ABOUT.licence?.url).toContain('/licenses/by-nc-sa/4.0/');
+    expect(openAboutPoints(ABOUT).join(' ')).not.toContain('licence');
+    const teachers = read('src', 'pages', 'enseignants', 'index.astro');
+    expect(teachers).toContain('ABOUT.licence.url');
+    expect(teachers).toContain('a-propos/#reutiliser');
+    const reuse = PAGE.split('id="reutiliser"')[1]!.replace(/\s+/g, ' ');
+    expect(reuse).toContain('{ABOUT.licence.name}');
+    for (const condition of ['Citer la source', 'usage commercial', 'Garder la même licence', 'restriction']) {
+      expect(reuse).toContain(condition);
+    }
+    expect(read('README.md')).toContain('CC BY-NC-SA 4.0');
+  });
+});
+
 describe('the page', () => {
   it('is linked from the footer of every page', () => {
     expect(read('src', 'layouts', 'Base.astro').split('<footer')[1]).toContain('`${base}a-propos/`');
