@@ -4,7 +4,7 @@ cards:
     tier: 1
     tracks: [all]
     front: "Qu'est-ce qu'un effet indésirable d'un médicament ?"
-    back: "Une réaction nocive et non voulue, suspectée d'être due à un médicament, que celui-ci ait été utilisé conformément à son autorisation ou non (surdosage, mésusage, abus, erreur, interaction…)."
+    back: "Une réaction nocive et non voulue, suspectée d'être due à un médicament, que celui-ci ait été utilisé conformément à son autorisation ou non (surdosage, mésusage, abus, erreur). Une interaction ou une prise pendant la grossesse comptent aussi."
     sources: [ansm-bppv]
 
   - id: evenement-indesirable
@@ -32,7 +32,7 @@ cards:
     tier: 1
     tracks: [all]
     front: "Qu'est-ce qu'un effet indésirable attendu ? Inattendu ?"
-    back: "Attendu : il est mentionné dans le résumé des caractéristiques du produit (RCP). Inattendu : sa nature, sa sévérité ou son évolution ne correspondent pas à ce que dit le RCP."
+    back: "Attendu : il est décrit dans le résumé des caractéristiques du produit (RCP), avec la même nature, la même sévérité et la même évolution. Inattendu : l'un des trois ne correspond pas au RCP, même si le nom de l'effet y figure."
     sources: [cnpm-effets-indesirables, ansm-bppv]
 
   - id: rcp-notice
@@ -41,6 +41,13 @@ cards:
     front: "Que sont le RCP et la notice d'un médicament ?"
     back: "Le résumé des caractéristiques du produit (RCP) est destiné aux professionnels de santé : validé par les autorités, il contient les informations nécessaires au bon usage. La notice, destinée à l'utilisateur, est établie en conformité avec le RCP."
     sources: [ansm-bppv]
+
+  - id: frequences-rcp
+    tier: 1
+    tracks: [all]
+    front: "Dans un RCP, que veulent dire « très fréquent », « rare » et « très rare » ?"
+    back: "Très fréquent : 1 patient sur 10 ou plus. Rare : de 1 sur 10 000 à moins de 1 sur 1 000. Très rare : moins de 1 sur 10 000. Entre les deux : fréquent (de 1 sur 100 à moins de 1 sur 10) et peu fréquent (de 1 sur 1 000 à moins de 1 sur 100)."
+    sources: [rcp-capecitabine]
 
   - id: type-a
     tier: 1
@@ -74,15 +81,15 @@ cards:
     tier: 2
     tracks: [all]
     front: "Qu'est-ce que la toxicité par accumulation ?"
-    back: "Les prises sont trop rapprochées par rapport à la vitesse d'élimination du médicament : il s'accumule, et le tableau ressemble à une intoxication aiguë. Elle concerne notamment l'insuffisant rénal et la personne âgée."
+    back: "Les prises sont trop rapprochées par rapport à la vitesse d'élimination du médicament : la quantité monte trop haut, et le tableau ressemble à une intoxication aiguë. Elle concerne notamment l'insuffisant rénal et la personne âgée : on estime la fonction des reins et on adapte la dose selon le RCP."
     sources: [cnpm-effets-indesirables]
 
   - id: toxicite-cumulative
     tier: 2
     tracks: [all]
     front: "Qu'est-ce que la toxicité cumulative ?"
-    back: "L'effet indésirable apparaît à partir d'une dose seuil, qui est la dose totale reçue depuis le début. Exemple du Collège : certains anticancéreux, qu'il ne faut plus jamais prescrire une fois cette dose totale dépassée."
-    sources: [cnpm-effets-indesirables]
+    back: "L'effet indésirable apparaît à partir d'une dose seuil, qui est la dose totale reçue depuis le début. Exemple : la doxorubicine, un anticancéreux toxique pour le cœur (ne pas dépasser 550 mg/m² au total). Une fois la dose totale dépassée, on ne le prescrit plus jamais."
+    sources: [cnpm-effets-indesirables, rcp-doxorubicine]
 
   - id: thesaurismose
     tier: 2
@@ -109,8 +116,8 @@ cards:
     tier: 2
     tracks: [all]
     front: "Citez trois associations de médicaments qui augmentent un effet indésirable, d'après le Collège."
-    back: "Deux antihypertenseurs : hypotension orthostatique plus fréquente. Un anticoagulant oral et un anti-inflammatoire non stéroïdien : risque accru de saignement digestif. Une statine et un fibrate : risque accru d'atteinte musculaire."
-    sources: [cnpm-interactions]
+    back: "Deux antihypertenseurs : hypotension orthostatique plus fréquente. Un anticoagulant oral et un anti-inflammatoire non stéroïdien : risque accru de saignement digestif, association à éviter (déconseillée avec une antivitamine K). Une statine et un fibrate : risque accru d'atteinte musculaire (gemfibrozil et simvastatine sont contre-indiqués ensemble)."
+    sources: [cnpm-interactions, rcp-coumadine, rcp-simvastatine]
 
   - id: index-therapeutique-etroit
     tier: 2
@@ -130,8 +137,8 @@ cards:
     tier: 2
     tracks: [all]
     front: "Quels sont les deux temps de l'anaphylaxie à un médicament ?"
-    back: "La sensibilisation : pendant un traitement, l'organisme fabrique des anticorps (IgE) contre le médicament. Puis l'accident : après une dizaine de jours de traitement en général, ou à la reprise d'un médicament bien supporté auparavant, parfois des années plus tard."
-    sources: [cnpm-effets-indesirables]
+    back: "La sensibilisation : pendant un traitement, l'organisme fabrique des anticorps (IgE) contre le médicament. Puis l'accident : après une dizaine de jours de traitement en général, ou à la reprise d'un médicament bien supporté auparavant, parfois des années plus tard. Attention : une anaphylaxie est possible dès la première prise connue."
+    sources: [cnpm-effets-indesirables, sfmu-anaphylaxie-2016]
 
   - id: anaphylaxie-delai
     tier: 2
@@ -144,36 +151,43 @@ cards:
     tier: 2
     tracks: [all]
     front: "Par quelles manifestations l'anaphylaxie peut-elle s'exprimer ?"
-    back: "Une urticaire, dont la forme plus grave est l'œdème de Quincke ; un bronchospasme ; un choc anaphylactique, toujours grave et parfois mortel malgré un traitement immédiat par l'adrénaline."
-    sources: [cnpm-effets-indesirables]
+    back: "Une urticaire, dont la forme plus grave est l'œdème de Quincke ; un bronchospasme ; un choc anaphylactique, toujours grave et parfois mortel malgré un traitement immédiat par l'adrénaline. La peau est normale dans environ 15 % des cas."
+    sources: [cnpm-effets-indesirables, sfmu-anaphylaxie-2016]
+
+  - id: anaphylaxie-gestes
+    tier: 1
+    tracks: [all]
+    front: "Un patient fait une anaphylaxie juste après un médicament. Quels sont les quatre premiers gestes ?"
+    back: "1. Arrêter le médicament. 2. Appeler : le 15 ou le 112 ; à l'hôpital, l'équipe d'urgence (conseil du site). 3. Adrénaline dans le muscle, sur le côté de la cuisse, le plus tôt possible. 4. Allonger, jambes levées (demi-assis s'il manque d'air sans malaise)."
+    sources: [sfmu-anaphylaxie-2016]
 
   - id: anaphylactoide
     tier: 2
     tracks: [all]
     front: "Qu'est-ce qu'un effet anaphylactoïde ?"
-    back: "Une réaction qui a l'allure d'une anaphylaxie sans passer par les IgE, par exemple par libération d'histamine. L'appeler « allergie » est un abus de langage."
-    sources: [cnpm-effets-indesirables]
+    back: "Une réaction qui a l'allure d'une anaphylaxie sans passer par les IgE, par exemple par libération d'histamine. L'appeler « allergie » est un abus de langage. Mais le traitement d'urgence est exactement le même : arrêt, appel, adrénaline."
+    sources: [cnpm-effets-indesirables, sfmu-anaphylaxie-2016]
 
   - id: anaphylaxie-urgence
     tier: 3
     tracks: [all]
     front: "Une fois le traitement d'urgence d'une anaphylaxie donné, que demande la HAS ?"
-    back: "Noter les symptômes, l'heure de leur début et les circonstances ; doser la tryptase ; surveiller le patient au moins six heures et hospitaliser l'enfant ; l'adresser en allergologie ; prescrire une seringue auto-injectable d'adrénaline et lui apprendre à s'en servir ; l'informer du risque de reprise de la réaction."
-    sources: [has-anaphylaxie]
+    back: "Noter les symptômes, l'heure de leur début et les circonstances ; doser la tryptase ; surveiller le patient au moins six heures (après la fin des signes, précisent les urgentistes) et hospitaliser l'enfant ; l'adresser en allergologie ; prescrire deux stylos auto-injecteurs d'adrénaline et lui apprendre à s'en servir ; l'informer du risque de reprise de la réaction et des allergènes à éviter."
+    sources: [has-anaphylaxie, rcp-epipen, sfmu-anaphylaxie-2016]
 
   - id: apres-anaphylaxie
     tier: 3
     tracks: [all]
-    front: "Que faire à distance d'un accident anaphylactique dû à un médicament ?"
-    back: "Un bilan allergologique, environ six semaines après. S'il s'agit d'une anaphylaxie, le médicament en cause ne doit jamais être represcrit ; s'il est exceptionnellement indispensable, il est réintroduit à l'hôpital sous surveillance."
-    sources: [cnpm-effets-indesirables]
+    front: "Après un accident anaphylactique dû à un médicament, que fait-on des médicaments suspects, dès maintenant puis après le bilan ?"
+    back: "Dès le jour de l'accident : tous les suspects sont évités, et leur liste est écrite. Quelques semaines après : bilan allergologique. Si l'anaphylaxie est confirmée, le médicament en cause n'est plus prescrit ; exception très rare : indispensable, il est réintroduit à l'hôpital sous surveillance."
+    sources: [cnpm-effets-indesirables, has-anaphylaxie, sfmu-anaphylaxie-2016]
 
   - id: allergie-croisee
     tier: 3
     tracks: [all]
     front: "Qu'est-ce qu'une allergie croisée ? Donnez l'exemple des bêta-lactamines."
-    back: "Une personne allergique à un médicament réagit à un médicament voisin. Chez les bêta-lactamines, les réactions allergiques sont un effet de classe, et il existe des réactions croisées entre pénicillines et céphalosporines (3 % selon le Collège)."
-    sources: [cnpm-betalactamines]
+    back: "Une personne allergique à un médicament peut réagir à un médicament voisin. Exemple : pénicillines et céphalosporines (3 % selon le Collège). Après une réaction grave à une pénicilline, aucune bêta-lactamine avant l'avis de l'allergologue. Après une réaction sans gravité, une céphalosporine bien choisie est possible ; avis de l'allergologue en cas d'urticaire ou de réaction de 5 ans ou moins."
+    sources: [cnpm-betalactamines, spilf-allergie-2026]
 
   - id: personnes-exposees
     tier: 3
@@ -192,55 +206,55 @@ cards:
   - id: ide-anaphylaxie-noter
     tier: 3
     tracks: [infirmier]
-    front: "Après une anaphylaxie, que faut-il noter, et combien de temps surveiller le patient ?"
-    back: "Les symptômes, l'heure de leur début et les circonstances qui les ont précédés. La surveillance médicale dure au moins six heures, selon la HAS."
-    sources: [has-anaphylaxie]
+    front: "Une fois l'anaphylaxie traitée (arrêt du produit, appel, adrénaline), que faut-il noter, et combien de temps surveiller le patient ?"
+    back: "Les symptômes, l'heure de leur début et les circonstances qui les ont précédés. La surveillance médicale dure au moins six heures selon la HAS, comptées après la fin des signes selon les urgentistes."
+    sources: [has-anaphylaxie, sfmu-anaphylaxie-2016]
 
   - id: mai-periodes-grossesse
     tier: 3
     tracks: [maieutique]
     front: "À quelle période de la grossesse le risque de malformation dû à un médicament est-il maximal ?"
-    back: "Du 13e jour à la 10e semaine de grossesse : c'est la période de formation des organes. Avant, du jour de la fécondation au 12e jour, s'applique la loi du « tout ou rien » ; après, on parle de fœtotoxicité, puis d'effets chez le nouveau-né."
-    sources: [cnpm-grossesse]
+    back: "Du 13e jour après la fécondation à 10 semaines d'aménorrhée (SA), soit environ 8 semaines après la conception : c'est la période de formation des organes. Avant s'applique la loi du « tout ou rien » ; après, on parle de fœtotoxicité, puis d'effets chez le nouveau-né."
+    sources: [cnpm-grossesse, ansm-grossesse-2021]
 
   - id: mai-periode-exposition
     tier: 3
     tracks: [maieutique]
     front: "Une femme arrête un médicament en début de grossesse. L'exposition de l'embryon s'arrête-t-elle le jour même ?"
-    back: "Non. La période d'exposition comprend la période de prise et le temps d'élimination du médicament, habituellement estimé à sept demi-vies."
+    back: "Non. La période d'exposition comprend la période de prise et le temps d'élimination du médicament, habituellement estimé à sept demi-vies par le Collège : il reste alors moins de 1 % du médicament."
     sources: [cnpm-grossesse]
 
   - id: odo-cyclines
     tier: 3
     tracks: [odontologie]
-    front: "Quel effet indésirable les cyclines ont-elles sur les dents, et quelles contre-indications en découlent ?"
-    back: "Une coloration jaune définitive des dents et une hypoplasie de l'émail. Les cyclines sont contre-indiquées chez l'enfant avant huit ans, pendant les deuxième et troisième trimestres de la grossesse et pendant l'allaitement."
-    sources: [cnpm-cyclines]
+    front: "Quel effet indésirable les cyclines ont-elles sur les dents, et quelles précautions en découlent ?"
+    back: "Une coloration jaune définitive des dents et une hypoplasie de l'émail (émail abîmé). La doxycycline est contre-indiquée pendant toute la grossesse et l'allaitement. Avant 8 ans, elle ne devrait pas être donnée, sauf maladie sévère sans autre choix."
+    sources: [cnpm-cyclines, rcp-doxycycline]
 
   - id: odo-bisphosphonates
     tier: 3
     tracks: [odontologie]
-    front: "Quel risque les bisphosphonates font-ils courir à la mâchoire, et quel suivi est recommandé ?"
-    back: "Une ostéonécrose de la mâchoire : exceptionnelle dans l'ostéoporose, de 1 % à 15 % en cancérologie. Un bilan bucco-dentaire est recommandé avant le traitement, puis au moins une fois par an."
-    sources: [cnpm-bisphosphonates]
+    front: "Bisphosphonate ou dénosumab : quel risque pour la mâchoire, et quel suivi dentaire ?"
+    back: "Une ostéonécrose de la mâchoire (l'os meurt et reste à nu), surtout en cancérologie. Avant : bilan dentaire et soins. Pendant : contrôle au moins deux fois par an en cas de cancer, au moins une fois par an en cas d'ostéoporose."
+    sources: [cnpm-bisphosphonates, ema-xgeva, has-osteoporose-2023, sfco-onm-2013]
 
   - id: reed-hypotension-orthostatique
     tier: 3
     tracks: [reeducation]
     front: "Quelle association de médicaments rend l'hypotension orthostatique plus fréquente ?"
-    back: "Deux médicaments antihypertenseurs pris ensemble, ou un antihypertenseur avec certains antidépresseurs."
+    back: "Deux médicaments antihypertenseurs pris ensemble, ou un antihypertenseur avec certains antidépresseurs. En séance : rasseoir le patient, puis prévenir le médecin (conseil du site)."
     sources: [cnpm-interactions]
 
   - id: reed-tendinopathie
     tier: 3
     tracks: [reeducation]
-    front: "Sous fluoroquinolone, quand une tendinopathie apparaît-elle, et chez qui le risque est-il plus élevé ?"
-    back: "De 2 à 42 jours après le début du traitement. Le risque est plus élevé chez la personne âgée, en cas d'insuffisance rénale, et en cas de traitement prolongé par un corticoïde."
-    sources: [cnpm-quinolones]
+    front: "Sous fluoroquinolone, quand une tendinopathie peut-elle apparaître, et que fait le patient ?"
+    back: "Dès les 48 premières heures, et jusqu'à plusieurs mois après l'arrêt. Il arrête l'antibiotique, met le membre au repos et appelle son médecin le jour même (conseil du site). Risque plus élevé : personne âgée, insuffisance rénale, corticoïde."
+    sources: [rcp-ciprofloxacine, ansm-fq-2026]
 
   - id: reed-statines-muscles
     tier: 3
     tracks: [reeducation]
     front: "Quels effets indésirables musculaires les statines donnent-elles, et à quelle fréquence ?"
-    back: "Douleurs musculaires, fatigue musculaire ou crampes, chez 7 % à 25 % des patients selon les études. Ces atteintes dépendent de la dose. Le patient est invité à signaler toute douleur musculaire inexpliquée."
-    sources: [cnpm-statines]
+    back: "Douleurs musculaires, fatigue musculaire ou crampes, chez 7 % à 25 % des patients selon les études. Ces atteintes dépendent de la dose. Une douleur inexpliquée se dit rapidement au médecin. Urines rouge-brun, fièvre, malaise ou grande faiblesse : urgences (conseil du site)."
+    sources: [cnpm-statines, rcp-atorvastatine]

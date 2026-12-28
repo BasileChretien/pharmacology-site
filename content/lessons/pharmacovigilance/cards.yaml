@@ -10,7 +10,7 @@ cards:
   - id: pv-but
     tier: 1
     tracks: [all]
-    front: "Quel est le but de la pharmacovigilance, et à quels deux échelons ?"
+    front: "Quel est le but de la pharmacovigilance, et à quels deux niveaux ?"
     back: "Améliorer le rapport bénéfice/risque des médicaments. Pour un malade donné : choisir le meilleur traitement. Pour la population : maintenir ou non un médicament sur le marché, informer d'un risque."
     sources: [cnpm-effets-indesirables]
 
@@ -38,9 +38,9 @@ cards:
   - id: qui-obligation
     tier: 1
     tracks: [all]
-    front: "Quels professionnels de santé ont l'obligation de déclarer les effets indésirables ?"
-    back: "Selon toutes les sources : les médecins, chirurgiens-dentistes, pharmaciens et sages-femmes. La page de l'ANSM pour les professionnels (23 juin 2026) y ajoute les infirmiers. Les autres professionnels de santé peuvent déclarer, et y sont encouragés."
-    sources: [ansm-bppv, ansm-declarer-pro]
+    front: "Quels professionnels de santé doivent déclarer les effets indésirables ?"
+    back: "Le médecin, le chirurgien-dentiste, la sage-femme, le pharmacien et l'infirmier. Les autres professionnels de santé et les patients peuvent déclarer. (L'infirmier a été ajouté par la page de l'ANSM du 23 juin 2026 ; des textes plus anciens ne citent que quatre professions.)"
+    sources: [ansm-declarer-pro, ansm-bppv]
 
   - id: quoi-declarer
     tier: 1
@@ -52,7 +52,7 @@ cards:
   - id: a-qui-comment
     tier: 1
     tracks: [all]
-    front: "À qui déclare-t-on un effet indésirable, et par quel moyen de préférence ?"
+    front: "Le patient est pris en charge. À qui déclare-t-on l'effet indésirable, et par quel moyen de préférence ?"
     back: "Au CRPV dont on dépend géographiquement. De préférence sur le portail signalement.social-sante.gouv.fr, qui transmet la déclaration au bon CRPV ; sinon par courrier, courriel ou téléphone."
     sources: [ansm-bppv]
 
@@ -81,8 +81,8 @@ cards:
     tier: 1
     tracks: [all]
     front: "Que signifie le triangle noir inversé sur la notice d'un médicament ?"
-    back: "Le médicament fait l'objet d'une surveillance renforcée, en général parce que l'on dispose de moins d'informations sur lui, par exemple parce qu'il est nouveau. Cela ne signifie pas qu'il présente des risques, et ce n'est pas une raison d'interrompre le traitement."
-    sources: [ansm-surveillance-renforcee, ansm-liste-surveillance]
+    back: "Le médicament fait l'objet d'une surveillance renforcée, en général parce que l'on dispose de moins d'informations sur lui, par exemple parce qu'il est nouveau. Cela ne veut pas dire qu'il est dangereux, et ce n'est pas une raison d'interrompre le traitement."
+    sources: [ansm-surveillance-renforcee, ema-triangle, ansm-liste-surveillance]
 
   - id: bases-donnees
     tier: 2
@@ -109,7 +109,7 @@ cards:
     tier: 2
     tracks: [all]
     front: "Quelles mesures l'ANSM peut-elle prendre pour prévenir ou réduire un risque ?"
-    back: "Faire modifier l'AMM (information du RCP et de la notice), le conditionnement, l'étiquetage ou les conditions de prescription et de délivrance ; faire mettre en place des mesures additionnelles de réduction des risques ; suspendre ou retirer l'AMM."
+    back: "Faire modifier l'AMM (information du RCP et de la notice), le conditionnement, l'étiquetage ou les conditions de prescription et de délivrance ; faire mettre en place des mesures additionnelles de réduction des risques ; suspendre ou retirer l'AMM. Si l'AMM est européenne, l'ANSM peut suspendre l'utilisation du médicament en France."
     sources: [ansm-bppv]
 
   - id: pgr
@@ -122,8 +122,8 @@ cards:
   - id: sous-notification
     tier: 2
     tracks: [all]
-    front: "Qu'est-ce que la sous-notification, et quelle conséquence a-t-elle ?"
-    back: "Les professionnels de santé ne déclarent pas tout : les bases de pharmacovigilance ne sont pas exhaustives. On ne peut donc pas y calculer la fréquence d'un effet indésirable."
+    front: "Pourquoi ne peut-on pas calculer la fréquence d'un effet indésirable dans une base de pharmacovigilance ?"
+    back: "Pour deux raisons. Il manque des cas : les professionnels de santé ne déclarent pas tout, c'est la sous-notification. Et la base ne contient que des cas : les personnes traitées sans problème n'y figurent pas."
     sources: [cnpm-pharmacoepidemiologie]
 
   - id: pharmaco-epidemiologie
@@ -144,8 +144,8 @@ cards:
     tier: 2
     tracks: [all]
     front: "Quelles trois familles de critères la méthode française d'imputabilité réunit-elle ?"
-    back: "Chronologiques (délai d'apparition, évolution, réapparition si le médicament est redonné), sémiologiques (signes évocateurs, facteurs favorisants, autres causes, examens spécifiques) et bibliographiques (effet déjà décrit ou non)."
-    sources: [ansm-bppv, cnpm-imputabilite]
+    back: "Chronologiques (délai d'apparition, évolution, réapparition si le médicament a été repris), sémiologiques (signes évocateurs, facteurs favorisants, autres causes, examens spécifiques ou réponse à un antidote) et bibliographiques (effet déjà décrit ou non). On ne redonne jamais un médicament pour voir."
+    sources: [ansm-bppv, cnpm-imputabilite, pnds-dress-2024]
 
   - id: imputabilite-intrinseque-extrinseque
     tier: 2
@@ -157,15 +157,15 @@ cards:
   - id: imputabilite-usage
     tier: 2
     tracks: [all]
-    front: "À quoi l'imputabilité sert-elle pour le soin du patient ?"
-    back: "Elle aide à la décision médicale : arrêter le médicament, le poursuivre ou en diminuer la dose."
+    front: "Effet indésirable grave : attend-on le score d'imputabilité du CRPV pour arrêter le médicament suspect ?"
+    back: "Non. On soigne et le médecin arrête le suspect tout de suite ; on déclare ensuite (conseil du site). Le même raisonnement (délai, évolution, autres causes) aide le médecin à décider d'arrêter, de poursuivre ou de diminuer la dose. Le score du CRPV évalue le lien après coup."
     sources: [cnpm-imputabilite]
 
   - id: patients-declarent
     tier: 2
     tracks: [all]
     front: "Un patient peut-il déclarer lui-même un effet indésirable ?"
-    back: "Oui. Le patient, ou un représentant qu'il mandate (le parent d'un enfant, une association agréée), peut déclarer, de préférence sur le portail signalement.social-sante.gouv.fr."
+    back: "Oui, de préférence sur le portail signalement.social-sante.gouv.fr. Le parent d'un enfant, ou une association agréée à qui le patient le demande, peut aussi le faire pour lui."
     sources: [ansm-declarer-patient, ansm-bppv]
 
   - id: crpv-information
@@ -200,29 +200,29 @@ cards:
     tier: 3
     tracks: [medecine, pharmacie, maieutique, odontologie]
     front: "Pour un médecin, un chirurgien-dentiste, un pharmacien ou une sage-femme : déclarer dans quel délai, et que prévoient les bonnes pratiques en cas de manquement ?"
-    back: "Immédiatement, pour tout effet indésirable dont il a connaissance, quel que soit son mode d'exercice. Ne pas signaler immédiatement un effet indésirable grave est puni d'une amende (contravention de cinquième classe)."
+    back: "Immédiatement après les soins, pour tout effet indésirable dont il a connaissance, quel que soit son mode d'exercice. Ne pas signaler immédiatement un effet indésirable grave est puni d'une amende (contravention de cinquième classe)."
     sources: [ansm-bppv]
 
   - id: med-imputabilite-niveaux
     tier: 3
     tracks: [medecine]
-    front: "Dans la méthode française d'imputabilité (version de 1985), quels sont les cinq niveaux d'imputabilité intrinsèque ?"
-    back: "I0 paraissant exclue, I1 douteuse, I2 plausible, I3 vraisemblable, I4 très vraisemblable. Ils combinent un score chronologique et un score sémiologique."
-    sources: [cnpm-imputabilite]
+    front: "Dans la méthode française d'imputabilité, combien de niveaux a l'imputabilité intrinsèque, dans la version de 2011 et dans celle de 1985 ?"
+    back: "2011, la version utilisée aujourd'hui : sept niveaux, en chiffres, de I0 à I6. 1985 : cinq niveaux, avec des mots (I0 paraissant exclue, I1 douteuse, I2 plausible, I3 vraisemblable, I4 très vraisemblable). Dans les deux, on croise un score chronologique et un score sémiologique."
+    sources: [pnds-dress-2024, these-imputabilite-2023, cnpm-imputabilite]
 
   - id: med-imputabilite-limites
     tier: 3
     tracks: [medecine]
     front: "Quelles sont la force et la limite des méthodes d'imputabilité ?"
-    back: "Elles sont sensibles : elles écartent peu d'hypothèses, ce qui permet de découvrir de nouveaux effets indésirables. Elles sont peu spécifiques, et deux évaluateurs peuvent conclure différemment."
+    back: "Elles sont sensibles : elles écartent peu d'hypothèses, ce qui permet de découvrir de nouveaux effets indésirables. Elles sont peu spécifiques : elles retiennent aussi des cas où le médicament n'y est pour rien. Et deux évaluateurs peuvent conclure différemment."
     sources: [cnpm-imputabilite]
 
   - id: pha-defaut-qualite
     tier: 3
     tracks: [pharmacie]
-    front: "Un patient constate un défaut de qualité sur un médicament. Que lui conseille l'ANSM ?"
-    back: "De se rapprocher d'un professionnel de santé, par exemple son pharmacien, qui se charge de la déclaration auprès de l'ANSM."
-    sources: [ansm-declarer-patient]
+    front: "Un patient constate un défaut de qualité sur un médicament. Que fait-il, et que fait le pharmacien ?"
+    back: "Le patient ne le prend pas, garde la boîte (conseil du site) et va voir un professionnel de santé, par exemple son pharmacien. Le pharmacien isole la boîte et remplace le médicament (conseil du site), puis déclare à l'ANSM par le portail. S'il y a eu un effet indésirable, il le déclare aussi au CRPV."
+    sources: [ansm-declarer-patient, ansm-dq-pro]
 
   - id: ide-declaration-lot
     tier: 3
@@ -235,12 +235,26 @@ cards:
     tier: 3
     tracks: [maieutique]
     front: "Une exposition à un médicament pendant la grossesse, sans effet indésirable, a-t-elle un intérêt pour la pharmacovigilance ?"
-    back: "Oui. Les professionnels sont encouragés à la déclarer au CRPV, qui suit ces grossesses pour en connaître l'issue."
+    back: "Oui. On évalue d'abord le risque pour cette grossesse : le CRPV répond à ces questions. Puis les professionnels sont encouragés à déclarer l'exposition au CRPV, qui suit ces grossesses pour en connaître l'issue."
     sources: [ansm-bppv]
 
   - id: reed-peut-declarer
     tier: 3
     tracks: [reeducation]
-    front: "Un kinésithérapeute peut-il déclarer un effet indésirable d'un médicament ?"
-    back: "Oui. Les bonnes pratiques de pharmacovigilance obligent le médecin, le pharmacien, le chirurgien-dentiste et la sage-femme à déclarer. Tout autre professionnel de santé, comme le kinésithérapeute, peut signaler un effet indésirable dont il a connaissance, et il y est encouragé."
-    sources: [ansm-declarer-pro, ansm-bppv]
+    front: "Un kinésithérapeute ou un pédicure-podologue peut-il déclarer un effet indésirable d'un médicament ?"
+    back: "Oui. Il n'y est pas obligé, contrairement au médecin, au chirurgien-dentiste, à la sage-femme, au pharmacien et à l'infirmier, mais il le peut, et il y est encouragé. D'abord, il s'occupe du patient et l'oriente vers le prescripteur. Pour un incident grave avec un dispositif médical, il doit déclarer."
+    sources: [ansm-declarer-pro, ansm-bppv, ansm-mrv-guide-2025]
+
+  - id: soigner-avant-declarer
+    tier: 1
+    tracks: [all]
+    front: "Devant un effet indésirable, dans quel ordre agit-on ?"
+    back: "D'abord soigner : arrêter ce qui passe encore, évaluer la conscience, la respiration, le pouls et la tension. Puis alerter : le médecin, ou le 15 (112) hors de l'hôpital si un signe est grave. Puis noter les faits et les heures. Enfin, déclarer. (Ordre conseillé par le site.)"
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: qui-declare-autres-circuits
+    tier: 2
+    tracks: [all]
+    front: "À qui déclare-t-on : un abus grave, un incident grave avec un dispositif médical, une réaction à une transfusion, un défaut de qualité ?"
+    back: "Abus grave ou dépendance grave : centre d'addictovigilance (CEIP-A). Dispositif médical : matériovigilance, sans délai, obligatoire pour tout professionnel de santé. Transfusion : on l'arrête, puis correspondant d'hémovigilance, en 8 heures au plus. Défaut de qualité : ANSM, par le portail."
+    sources: [ansm-declarer-pro, ansm-mrv-guide-2025, instruction-transfusion-2026, ansm-dq-pro]

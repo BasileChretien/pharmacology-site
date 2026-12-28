@@ -10,7 +10,7 @@ questions:
       - { text: "Discuter une baisse ou un changement de l'amlodipine", correct: true }
       - { text: "Demander d'abord une échographie des veines des jambes" }
       - { text: "Conseiller de boire moins et de saler moins" }
-    explanation: "Le gonflement des deux côtés est un effet de l'amlodipine. Ajouter un diurétique serait une cascade. Un gonflement des deux côtés, sans autre signe, après une hausse de dose, n'évoque pas d'abord une phlébite."
+    explanation: "Le gonflement des deux côtés est un effet de l'amlodipine. Ajouter un diurétique serait une cascade. Un gonflement des deux côtés, sans autre signe, après une hausse de dose, n'évoque pas d'abord une phlébite (un caillot dans une veine)."
     sources: [rcp-amlodipine, has-polypath-2015]
 
   - id: clairance-calcul
@@ -30,8 +30,8 @@ questions:
       - { text: "2,5 mg 2 fois par jour, car il a plus de 80 ans" }
       - { text: "2,5 mg une fois par jour, pour éviter de saigner" }
       - { text: "Aucune : l'apixaban est interdit après 80 ans" }
-    explanation: "Il faut deux critères sur trois. Il n'a que l'âge. Réduire sans raison laisse le risque d'AVC : c'est un traitement insuffisant."
-    sources: [ema-eliquis]
+    explanation: "Il faut deux critères sur trois. Il n'a que l'âge. Baisser la dose sans critère n'a prouvé ni son efficacité ni sa sécurité : c'est un traitement insuffisant."
+    sources: [ema-eliquis, has-fanv-2018]
 
   - id: chute-qrm
     type: qrm
@@ -41,8 +41,8 @@ questions:
       - { text: "Zopiclone le soir", correct: true }
       - { text: "Furosémide", correct: true }
       - { text: "Doxazosine pour la tension", correct: true }
-      - { text: "Paracétamol" }
-    explanation: "La zopiclone endort et déséquilibre. Le furosémide et l'alphabloquant font chuter la tension debout. Le paracétamol n'a pas cet effet."
+      - { text: "Oméprazole" }
+    explanation: "La zopiclone endort et déséquilibre. Le furosémide et l'alphabloquant font chuter la tension debout. L'oméprazole n'est pas dans la liste des médicaments qui font tomber."
     sources: [chutes-2023]
 
   - id: atropiniques-somme
@@ -53,9 +53,9 @@ questions:
       - { text: "Oxybutynine", correct: true }
       - { text: "Hydroxyzine", correct: true }
       - { text: "Amitriptyline", correct: true }
-      - { text: "Paracétamol" }
-    explanation: "Trois atropiniques ensemble : bouche sèche, constipation, urine bloquée, confusion. Le paracétamol n'en est pas un."
-    sources: [rcp-oxybutynine, rcp-hydroxyzine, vieillir-pk-2025]
+      - { text: "Donépézil" }
+    explanation: "Un seul atropinique peut suffire à rendre confus ; ici, trois s'additionnent : bouche sèche, constipation, urine bloquée, confusion. Le donépézil fait l'inverse : il augmente l'acétylcholine."
+    sources: [rcp-oxybutynine, rcp-hydroxyzine, vieillir-pk-2025, rcp-donepezil]
 
   - id: canicule
     type: qru
@@ -64,10 +64,10 @@ questions:
     options:
       - { text: "Vous la faites boire et vous rappelez dans trois jours" }
       - { text: "Vous lui dites d'arrêter seule ses trois médicaments" }
-      - { text: "Vous appelez son médecin aujourd'hui", correct: true }
+      - { text: "Vous appelez son médecin maintenant, avant la prise suivante", correct: true }
       - { text: "Vous lui conseillez un antidiarrhéique, sans prévenir personne" }
-    explanation: "Corps sec, rein menacé : le médecin décide aujourd'hui de ce qu'on suspend. Trois jours, c'est trop long ; et le tri se fait avec le médecin, car certains arrêts sont dangereux."
-    sources: [has-pa-2014]
+    explanation: "Corps sec, rein menacé : le médecin décide de ce qu'on suspend, avant la prise suivante (délai : conseil du site). Trois jours, c'est trop long. Seule, elle risque d'arrêter ce qu'il ne faut pas. Si elle ne tient plus debout, devient confuse ou n'urine plus : le 15."
+    sources: [has-pa-2014, has-hta-2016, ansm-chaleur-2026]
 
   - id: sortie-hopital
     type: qru
@@ -78,7 +78,7 @@ questions:
       - { text: "Faire une seule liste avec le médecin et la pharmacie, et retirer les anciennes boîtes", correct: true }
       - { text: "Écrire « ne pas prendre » sur les anciennes boîtes et les laisser sur la table" }
       - { text: "Attendre la visite du médecin traitant le mois prochain pour trier" }
-    explanation: "La sortie d'hôpital est un moment à haut risque. Un même médicament sous deux noms, pris deux fois, ralentit dangereusement le cœur."
+    explanation: "La sortie d'hôpital est un moment à haut risque. Ici, le même bêtabloquant pris deux fois peut ralentir dangereusement le cœur."
     sources: [has-pa-2014]
 
   - id: ordre-arret
@@ -87,10 +87,10 @@ questions:
     stem: "Femme de 85 ans, pouls à 44, nausées. Elle prend digoxine 0,25 mg, oxybutynine, oméprazole et zopiclone depuis des années. Par quoi commence-t-on ?"
     options:
       - { text: "L'oméprazole, pris depuis le plus longtemps" }
-      - { text: "Les quatre à la fois, pour gagner du temps" }
-      - { text: "La digoxine : on dose et on suspend, le danger est là", correct: true }
+      - { text: "L'oxybutynine seule : elle peut rendre confus" }
+      - { text: "La digoxine : on suspend, avec ECG, potassium, créatinine et dosage aujourd'hui", correct: true }
       - { text: "La zopiclone, à arrêter d'un coup ce soir" }
-    explanation: "On traite d'abord ce qui menace la vie. Les autres suivent, 1 à 3 à la fois. La zopiclone descend par paliers."
+    explanation: "Pouls lent et nausées sous digoxine : on pense au surdosage, et le RCP demande l'arrêt. S'il y a aussi des vomissements, un malaise ou une confusion : le 15 (conseil du site). Les autres lignes suivent, le plus souvent 1 à 3 à la fois. La zopiclone descend par paliers."
     sources: [deprescrire-2020, rcp-digoxine]
 
   - id: underuse
@@ -112,9 +112,9 @@ questions:
     options:
       - { text: "Vous lui dites d'arrêter le nouveau médicament" }
       - { text: "Vous continuez la marche pour l'habituer" }
-      - { text: "Vous l'asseyez et vous appelez le prescripteur le jour même", correct: true }
+      - { text: "Vous l'asseyez et vous appelez le prescripteur aujourd'hui, avant la prise suivante", correct: true }
       - { text: "Vous notez les chiffres pour le bilan du mois prochain" }
-    explanation: "Baisse de 30 mmHg avec un malaise : hypotension orthostatique. On met en sécurité et on prévient aujourd'hui. L'arrêt se décide avec le prescripteur."
+    explanation: "Baisse de 30 mmHg avec la tête qui tourne : hypotension orthostatique. On met en sécurité et on prévient aujourd'hui. L'arrêt se décide avec le prescripteur."
     sources: [has-hta-2016, chutes-2023]
 
   - id: dentiste-ains
@@ -126,8 +126,8 @@ questions:
       - { text: "Kétoprofène 100 mg le soir" }
       - { text: "Paracétamol", correct: true }
       - { text: "Aspirine 1 g, 3 fois par jour" }
-    explanation: "Anti-inflammatoire, IEC et diurétique ensemble menacent le rein. L'aspirine à cette dose est aussi un anti-inflammatoire."
-    sources: [rcp-furosemide]
+    explanation: "Anti-inflammatoire, IEC et diurétique ensemble menacent le rein. L'aspirine à cette dose est aussi un anti-inflammatoire. La dose de paracétamol dépend du poids : sous 50 kg, 60 mg/kg par jour au plus, sans dépasser 3 g."
+    sources: [rcp-furosemide, rcp-doliprane]
 
   - id: sage-femme-fuites
     type: qru
@@ -147,11 +147,11 @@ questions:
     stem: "On arrête d'un coup une zopiclone prise depuis 8 ans. Deux jours après : anxiété, nuits blanches, tremblements. Que se passe-t-il ?"
     options:
       - { text: "Sa maladie d'anxiété de fond se révèle" }
-      - { text: "Un sevrage : on reprend, puis on descend par paliers", correct: true }
+      - { text: "Un sevrage : l'arrêt aurait dû être progressif, on appelle le médecin", correct: true }
       - { text: "Un surdosage retardé" }
       - { text: "Une allergie à la zopiclone" }
-    explanation: "Après des années, le corps s'est réglé sur le médicament. L'arrêt brusque donne un sevrage. La descente prend souvent 4 à 10 semaines."
-    sources: [deprescrire-2020, has-arret-bzd-2015]
+    explanation: "Après des années, le corps s'est réglé sur le médicament. L'arrêt brusque peut donner un sevrage. La descente prend le plus souvent 4 à 10 semaines, et plusieurs mois après un long usage. Confusion, hallucinations ou convulsions : l'hôpital."
+    sources: [deprescrire-2020, has-arret-bzd-2015, rcp-zopiclone]
 
   - id: cumul-risque
     type: qrm
@@ -164,3 +164,27 @@ questions:
       - { text: "Un homme de 80 ans sans maladie ni médicament" }
     explanation: "Un seul critère suffit : 5 médicaments dont un diurétique, deux maladies chroniques, un antécédent. L'âge seul n'en est pas un."
     sources: [has-pa-2014]
+
+  - id: perindopril-rein
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme de 86 ans, 60 kg, créatinine 84 µmol/L. Elle prend du périndopril arginine (Coversyl) 5 mg par jour pour sa tension. Sa clairance de Cockcroft et Gault est de 40 mL/min. Quelle dose prévoit le RCP ?"
+    options:
+      - { text: "5 mg par jour : sa créatinine est normale" }
+      - { text: "2,5 mg par jour", correct: true }
+      - { text: "2,5 mg un jour sur deux" }
+      - { text: "Aucune : le périndopril est interdit sous 60 mL/min" }
+    explanation: "(140 − 86) × 60 × 1,04 ÷ 84 = 40 mL/min. Entre 30 et 60, le RCP prévoit 2,5 mg par jour. Un jour sur deux, c'est entre 15 et 30. Le prescripteur corrige, puis on contrôle la tension, le potassium et la créatinine."
+    sources: [rcp-perindopril]
+
+  - id: digoxine-potassium
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme de 85 ans sous digoxine et furosémide. Il n'a plus faim et il a des nausées. Digoxine dans le sang : 1,2 ng/mL (zone habituelle 0,5 à 1,5). Potassium : 2,9 mmol/L, trop bas. Que penser ?"
+    options:
+      - { text: "Le taux est dans la zone : ce n'est pas la digoxine" }
+      - { text: "La digoxine peut être toxique quand même, car le potassium est bas", correct: true }
+      - { text: "Il faut augmenter le furosémide pour éliminer la digoxine" }
+      - { text: "C'est une gastro-entérite : on refait un dosage dans un mois" }
+    explanation: "Un potassium bas augmente fortement la toxicité de la digoxine, et le furosémide fait baisser le potassium. On suspend la digoxine, on fait un ECG et on corrige le potassium, avec le médecin, aujourd'hui."
+    sources: [rcp-digoxine, rcp-furosemide]

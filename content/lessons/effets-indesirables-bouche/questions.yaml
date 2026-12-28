@@ -46,8 +46,8 @@ questions:
       - { text: "Le miconazole en comprimé à coller sur la gencive" }
       - { text: "Aucun, un muguet guérit toujours seul" }
       - { text: "L'amphotéricine B en suspension buvable", correct: true }
-    explanation: "Les deux formes de miconazole sont contre-indiquées avec un AVK. L'amphotéricine B passe très peu dans le sang."
-    sources: [rcp-miconazole-buccal, rcp-amphotericine-orale]
+    explanation: "Les deux formes de miconazole sont contre-indiquées avec un AVK. L'amphotéricine B passe très peu dans le sang. La nystatine en suspension conviendrait aussi."
+    sources: [rcp-miconazole-buccal, rcp-miconazole-comprime, rcp-amphotericine-orale, rcp-nystatine]
 
   - id: mtx-alarme
     type: qru
@@ -55,10 +55,10 @@ questions:
     stem: "Une patiente sous méthotrexate pour une polyarthrite a des plaies dans la bouche depuis 2 jours. Que faire ?"
     options:
       - { text: "Prendre la dose prévue demain, puis en parler au prochain rendez-vous" }
-      - { text: "Ne pas prendre la dose suivante et appeler le médecin le jour même", correct: true }
+      - { text: "Ne pas prendre la dose suivante et appeler le médecin tout de suite", correct: true }
       - { text: "Prendre la moitié de la dose prévue" }
       - { text: "Faire des bains de bouche pendant un mois" }
-    explanation: "Une bouche ulcérée peut annoncer une toxicité grave. On vérifie aussi que la prise est bien hebdomadaire."
+    explanation: "Une bouche ulcérée peut annoncer une toxicité grave : le traitement s'arrête, le médecin demande une prise de sang. On vérifie aussi que la prise est bien hebdomadaire. Fièvre, saignement ou prise quotidienne : urgences."
     sources: [rcp-methotrexate]
 
   - id: onmm-avant-traitement
@@ -94,7 +94,7 @@ questions:
       - { text: "Un implant à la place" }
       - { text: "Un antibiotique seul, sans soigner la dent" }
       - { text: "Le traitement de la racine de la dent", correct: true }
-    explanation: "On supprime l'infection sans blesser l'os. L'extraction est à éviter. Le risque d'ostéonécrose ne justifie pas, à lui seul, un antibiotique pour ce geste. Il s'ajoute si l'infection s'étend ou si le patient est à risque infectieux."
+    explanation: "On supprime l'infection sans blesser l'os. L'extraction est à éviter tant que la dent peut être gardée. Le risque d'ostéonécrose ne justifie pas, à lui seul, un antibiotique pour ce geste. L'antibiotique s'ajoute si l'infection s'étend ou si le patient est à risque infectieux."
     sources: [ufsbd-osteonecrose-2021, has-dentaire-2026]
 
   - id: seche-pilocarpine
@@ -118,15 +118,15 @@ questions:
       - { text: "Remplacer le ramipril par le périndopril" }
       - { text: "Appeler le 15", correct: true }
       - { text: "Prendre un antihistaminique et surveiller à la maison" }
-    explanation: "L'angio-œdème peut boucher la gorge. Il peut survenir après des années, et contre-indique tous les IEC."
-    sources: [rcp-ramipril, aafp-bouche-2020]
+    explanation: "L'angio-œdème peut boucher la gorge. Il peut survenir après des années, et contre-indique tous les IEC. Avec des plaques, un sifflement ou un malaise, ou en cas de doute, on injecte l'adrénaline sans attendre."
+    sources: [rcp-ramipril, aafp-bouche-2020, sfmu-anaphylaxie-2016]
 
   - id: ulcere-angor
     type: qroc
     tracks: [all]
     stem: "Complétez : chez un patient traité pour un angor, des ulcères de la bouche qui ne guérissent pas font suspecter un médicament, le …"
     answer: "nicorandil"
-    explanation: "Ces ulcères ne guérissent qu'à l'arrêt du nicorandil, décidé par le prescripteur."
+    explanation: "Dans la plupart des cas, ces ulcères ne guérissent qu'à l'arrêt du nicorandil, décidé par le prescripteur."
     sources: [rcp-nicorandil]
 
   - id: bouche-conseils
@@ -150,15 +150,15 @@ questions:
       - { text: "L'appliquer sur la tétine à chaque sieste" }
       - { text: "Ne pas l'utiliser et montrer le bébé", correct: true }
       - { text: "L'utiliser à demi-dose" }
-    explanation: "Avant 4 mois, le gel est contre-indiqué : il peut boucher la gorge."
+    explanation: "Avant 4 mois, le gel est contre-indiqué : il peut boucher la gorge. Chez un bébé né prématuré, la limite monte à 5 à 6 mois."
     sources: [rcp-miconazole-buccal]
 
   - id: amphotericine-volume
     type: calcul
     tracks: [medecine, pharmacie, infirmier, odontologie]
-    stem: "Adulte : amphotéricine B en suspension, 1,5 g par jour en 3 prises. La suspension contient 100 mg/mL. Quel volume par prise, en mL ?"
+    stem: "Adulte : amphotéricine B en suspension, à avaler, 1,5 g par jour en 3 prises. La suspension contient 100 mg/mL. Quel volume par prise, en mL ?"
     answer: "5"
-    explanation: "1 500 mg ÷ 100 = 15 mL par jour, soit 5 mL par prise : une cuillère à café."
+    explanation: "1 500 mg ÷ 100 = 15 mL par jour, soit 5 mL par prise, une cuillère à café."
     sources: [rcp-amphotericine-orale]
 
   - id: cas-integre
@@ -166,9 +166,22 @@ questions:
     tracks: [medecine, pharmacie, odontologie, infirmier]
     stem: "Femme de 70 ans sous méthotrexate pour une polyarthrite. Elle prend de l'ibuprofène depuis une semaine. Plaies de la bouche depuis ce matin, 38,7 °C. Que faire ?"
     options:
-      - { text: "Demander une prise de sang en urgence", correct: true }
+      - { text: "L'adresser aux urgences pour une prise de sang", correct: true }
       - { text: "Ne plus prendre de méthotrexate ni d'ibuprofène jusqu'à l'avis médical", correct: true }
       - { text: "Coller un comprimé de miconazole et attendre 48 heures" }
       - { text: "Vérifier que le méthotrexate est bien pris une fois par semaine", correct: true }
-    explanation: "L'AINS peut freiner l'élimination du méthotrexate. Plaies et fièvre font craindre une chute des globules blancs."
+    explanation: "L'AINS peut freiner l'élimination du méthotrexate. Plaies et fièvre font craindre une chute des globules blancs : c'est une urgence d'hôpital (conseil du site). S'il a été pris tous les jours, l'antidote est le folinate de calcium."
     sources: [rcp-methotrexate]
+
+  - id: avk-antibiotique
+    type: qrm
+    tracks: [odontologie, medecine, pharmacie, infirmier]
+    stem: "Femme de 74 ans sous warfarine, alendronate depuis 6 ans. L'extraction d'une molaire est inévitable. INR à 2,6 ce matin, stable. Que faire ?"
+    options:
+      - { text: "Continuer la warfarine et prévoir une hémostase locale", correct: true }
+      - { text: "Arrêter la warfarine 5 jours avant le geste" }
+      - { text: "Donner l'amoxicilline avant le geste, puis pendant 7 jours", correct: true }
+      - { text: "Contrôler l'INR 3 à 4 jours après le début de l'antibiotique", correct: true }
+      - { text: "Donner de l'ibuprofène contre la douleur" }
+    explanation: "Extraction simple, INR stable et inférieur à 4 : l'AVK continue. Cinq ans ou plus de bisphosphonate : risque élevé pour l'os, donc antibiotique avant et après. Pris plusieurs jours, il peut faire monter l'INR. Contre la douleur : paracétamol, pas d'AINS."
+    sources: [sfco-2015, gihp-2026, has-dentaire-2026, rcp-coumadine]
