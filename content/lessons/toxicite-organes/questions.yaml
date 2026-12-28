@@ -7,7 +7,7 @@ questions:
     stem: "Homme de 74 ans, amiodarone depuis 2 ans. Toux sèche et essoufflement depuis 6 semaines. Pas de fièvre, chevilles fines, radiographie peu modifiée. Quelle suite ?"
     options:
       - { text: "Un antibiotique, puis on attend" }
-      - { text: "Un scanner et un appel au cardiologue", correct: true }
+      - { text: "Un scanner et un appel au cardiologue, le jour même", correct: true }
       - { text: "Un sirop contre la toux et un contrôle dans 3 mois" }
       - { text: "L'arrêt de l'amiodarone par le patient lui-même" }
     explanation: "Une radiographie peu modifiée n'écarte rien. Le scanner cherche l'atteinte du poumon. L'arrêt se décide avec le cardiologue, car le rythme doit rester protégé."
@@ -42,8 +42,8 @@ questions:
       - { text: "ALAT à 8 fois la normale, TP à 30 %, confusion", correct: true }
       - { text: "PAL à 5 fois la normale, démangeaisons" }
       - { text: "ALAT à 3 fois la normale, fatigue" }
-    explanation: "Le TP bas et la confusion disent que le foie ne travaille plus. Une ALAT très haute avec un TP normal est moins inquiétante."
-    sources: [dili-2022]
+    explanation: "Le TP bas et la confusion disent que le foie ne travaille plus. Une ALAT très haute avec un TP normal est moins inquiétante. Exception : le paracétamol, où un bilan normal au début ne rassure pas."
+    sources: [dili-2022, sfar-afef-2018, rcp-doliprane]
 
   - id: rein-tri
     type: qru
@@ -54,8 +54,8 @@ questions:
       - { text: "Une allergie du rein au ramipril" }
       - { text: "Une chute de la pression dans le filtre", correct: true }
       - { text: "Un dépôt de cristaux de furosémide" }
-    explanation: "Elle est déshydratée, l'IEC ouvre la sortie du filtre et l'AINS serre l'entrée. On suspend les trois et on remplit."
-    sources: [rein-2025]
+    explanation: "Elle est déshydratée, l'IEC ouvre la sortie du filtre et l'AINS serre l'entrée. Créatinine triplée : hôpital, potassium et ECG tout de suite, échographie. On suspend les trois et on remplit."
+    sources: [rein-2025, cuen-ira]
 
   - id: nephrite-ipp
     type: qru
@@ -77,8 +77,8 @@ questions:
       - { text: "Pastilles et rendez-vous lundi" }
       - { text: "Antibiotique, et bilan s'il échoue" }
       - { text: "Paracétamol et surveillance de la température" }
-      - { text: "Numération ce soir, sans prendre la dose suivante", correct: true }
-    explanation: "Une agranulocytose peut tuer en quelques heures. Le paracétamol ferait baisser la fièvre sans rien régler."
+      - { text: "Arrêter le carbimazole d'elle-même, médecin et numération ce soir", correct: true }
+    explanation: "Le RCP demande à la patiente d'arrêter tout de suite, puis de voir un médecin sans délai. Une agranulocytose peut tuer très vite. Le paracétamol ferait baisser la fièvre sans rien régler."
     sources: [rcp-carbimazole, agranulocytose-2020]
 
   - id: pnn-calcul
@@ -94,10 +94,10 @@ questions:
     tracks: [all]
     stem: "Un homme a fait une chute de plaquettes sous quinine il y a 5 ans. Il est guéri. Que peut-il boire ?"
     options:
-      - { text: "Du tonic, car l'anticorps a disparu" }
-      - { text: "Du tonic, en petite quantité" }
+      - { text: "Du tonic, car l'anticorps disparaît en quelques mois" }
+      - { text: "Du tonic, car une boisson contient trop peu de quinine pour agir" }
       - { text: "Du soda sans quinine", correct: true }
-      - { text: "Du tonic, s'il a mangé avant" }
+      - { text: "Du « bitter », car seul le tonic contient de la quinine" }
     explanation: "L'anticorps persiste des années. Une petite quantité de quinine suffit. On lui apprend à lire les étiquettes."
     sources: [thrombopenie-2009]
 
@@ -107,9 +107,9 @@ questions:
     stem: "Un candidat médicament a passé toutes les études chez l'animal. Quelles affirmations sont vraies ?"
     options:
       - { text: "La première dose humaine sera bien en dessous de la NOAEL", correct: true }
-      - { text: "Une atteinte rare du foie est exclue" }
+      - { text: "Une atteinte du foie qui touche une personne sur 10 000 aurait été vue" }
       - { text: "Le test d'Ames a cherché des mutations", correct: true }
-      - { text: "Le risque pour le fœtus humain est nul" }
+      - { text: "Deux espèces sans malformation prouvent l'absence de risque pour le fœtus humain" }
     explanation: "Les études guident la dose et cherchent les dangers fréquents. Les effets rares, et le fœtus humain, restent à surveiller."
     sources: [ich-m3, ich-s2, dili-2022]
 
@@ -134,8 +134,9 @@ questions:
       - { text: "Ajouter du citalopram pour son anxiété" }
       - { text: "Appeler avant de donner la prochaine dose de sotalol", correct: true }
       - { text: "Augmenter le furosémide" }
-    explanation: "Le sotalol allonge le QT et le potassium bas l'aggrave. Le citalopram ajouterait un risque ; le furosémide ferait encore baisser le potassium."
+    explanation: "Le sotalol allonge le QT et le potassium bas l'aggrave. Le citalopram est contre-indiqué avec le sotalol, même une fois le potassium corrigé. Le furosémide ferait encore baisser le potassium. On contrôle aussi le magnésium, et le rein, qui élimine le sotalol."
     sources: [rcp-sotalol, rcp-citalopram]
+
   - id: plaquettes-cas
     type: qru
     tracks: [medecine, pharmacie, infirmier, odontologie]
@@ -147,3 +148,47 @@ questions:
       - { text: "Arrêter le cotrimoxazole et hospitaliser", correct: true }
     explanation: "Une chute isolée des plaquettes sous cotrimoxazole fait suspecter une cause immune. On arrête sans attendre l'anticorps, dont le résultat est long. Les plaquettes remontent en quelques jours."
     sources: [thrombopenie-2009]
+
+  - id: doxo-reste-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Cas fictif. Une patiente a déjà reçu 5 cures de doxorubicine à 50 mg/m². Combien de mg/m² reste-t-il au plus avant le maximum de 550 mg/m² ?"
+    answer: "300"
+    explanation: "Déjà reçu : 5 × 50 = 250 mg/m². Il reste 550 − 250 = 300 mg/m², si le cœur le permet : l'atteinte peut venir plus tôt. On demande aussi les autres anthracyclines et les rayons sur le thorax."
+    sources: [rcp-doxorubicine]
+
+  - id: immuno-coeur
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, reeducation]
+    stem: "Un homme a commencé une immunothérapie du cancer il y a 5 semaines. Il est essoufflé, a mal au thorax et ses muscles sont très faibles. Quelle conduite ?"
+    options:
+      - { text: "Attendre la prochaine perfusion pour en parler" }
+      - { text: "Continuer l'immunothérapie, et prévoir une échographie dans un mois" }
+      - { text: "Hôpital tout de suite, ECG et troponine, immunothérapie suspendue sans attendre", correct: true }
+      - { text: "Suspendre seulement si la myocardite est confirmée" }
+    explanation: "Ces signes, dans les 3 premiers mois, font craindre une myocardite. On suspend dès le doute, et on surveille le rythme à l'hôpital. En ville : le 15 (conseil du site)."
+    sources: [inca-ici-2025]
+
+  - id: grossesse-foie
+    type: qru
+    tracks: [medecine, maieutique, infirmier]
+    stem: "Femme enceinte de 33 semaines. Mal en haut du ventre, vomissements, peau jaune. Tension normale. Elle prend une tisane « détox ». Quelle première mesure ?"
+    options:
+      - { text: "Arrêter la tisane et refaire un bilan dans une semaine" }
+      - { text: "L'envoyer à la maternité tout de suite", correct: true }
+      - { text: "La rassurer : sans hypertension, ce n'est pas un HELLP" }
+      - { text: "Demander des acides biliaires en ville, et attendre le résultat" }
+    explanation: "On craint un HELLP, possible sans hypertension, ou une stéatose aiguë gravidique. La grossesse d'abord, la tisane ensuite."
+    sources: [fmc-foie-grossesse, preeclampsie-2020]
+
+  - id: toux-iec
+    type: qru
+    tracks: [infirmier, reeducation, pharmacie]
+    stem: "Femme de 68 ans, ramipril depuis 2 mois. Toux sèche depuis un mois, sans fièvre ni essoufflement. Que faire ?"
+    options:
+      - { text: "Penser au ramipril et en parler au prescripteur", correct: true }
+      - { text: "Lui dire d'arrêter le ramipril ce soir" }
+      - { text: "Conclure à une fibrose du poumon" }
+      - { text: "Un sirop, sans autre question" }
+    explanation: "La toux de l'IEC est sèche, elle dure, et elle part à l'arrêt. Le prescripteur décide. Avec un essoufflement, on chercherait aussi un poumon ou un cœur malade."
+    sources: [rcp-ramipril]

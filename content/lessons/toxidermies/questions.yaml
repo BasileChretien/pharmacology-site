@@ -8,10 +8,10 @@ questions:
     options:
       - { text: "Un antihistaminique et un contrôle dans 48 heures" }
       - { text: "Baisser la lamotrigine de moitié" }
-      - { text: "Appeler le 15, sans prendre la dose suivante", correct: true }
+      - { text: "Ne pas prendre la dose suivante et aller aux urgences tout de suite", correct: true }
       - { text: "Une crème corticoïde sur les taches et les lèvres" }
-    explanation: "Douleur, fièvre, deux muqueuses, délai de 16 jours : Stevens-Johnson probable. L'équipe médicale remplacera l'antiépileptique aussitôt."
-    sources: [pnds-lyell-2018, rcp-lamotrigine]
+    explanation: "Douleur, fièvre, deux muqueuses, délai de 16 jours : Stevens-Johnson probable. Aux urgences, on remplacera l'antiépileptique aussitôt. Ce serait le 15 si elle respirait mal, faisait un malaise, était confuse, ou si la peau se décollait."
+    sources: [pnds-ne-adulte-synthese-2023, rcp-lamotrigine]
 
   - id: benin-cas
     type: qru
@@ -34,16 +34,16 @@ questions:
       - { text: "Des éosinophiles très hauts", correct: true }
       - { text: "Des transaminases à 6 fois la normale", correct: true }
       - { text: "Des démangeaisons" }
-    explanation: "Les démangeaisons existent dans les deux. Le visage gonflé, les éosinophiles et le foie signent l'atteinte générale."
-    sources: [scar-2021]
+    explanation: "Les démangeaisons existent dans les deux. Le visage gonflé, les éosinophiles et le foie orientent vers une atteinte générale. Des éosinophiles normaux n'écartent pas un DRESS : c'est le cas environ 1 fois sur 5."
+    sources: [pnds-dress-2024]
 
   - id: remplissage
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Lyell : 60 kg, 40 % de peau décollée. Avec la formule 1,5 mL × % × kg, quel volume le premier jour, en mL ?"
+    stem: "Lyell : 60 kg, 40 % de peau décollée ou décollable. Avec la formule 1,5 mL × % × kg, quel volume le premier jour, en mL ?"
     answer: "3600"
     explanation: "1,5 × 40 × 60 = 3 600 mL. C'est un point de départ : on ajuste selon l'urine et l'état du patient."
-    sources: [pnds-lyell-2018]
+    sources: [pnds-ne-adulte-2023]
 
   - id: surface-nom
     type: qru
@@ -55,31 +55,31 @@ questions:
       - { text: "Syndrome de Lyell" }
       - { text: "DRESS" }
     explanation: "Moins de 10 % : Stevens-Johnson. De 10 à 29 % : forme intermédiaire. 30 % et plus : Lyell."
-    sources: [pnds-lyell-2018]
+    sources: [pnds-ne-adulte-2023]
 
   - id: coupable-date
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Lyell chez un homme de 70 ans. Il prend allopurinol depuis 9 ans, lamotrigine depuis 7 mois, cotrimoxazole depuis 12 jours, et a pris un comprimé d'amoxicilline hier. Quel suspect d'abord ?"
+    stem: "Lyell chez un homme de 70 ans. Il prend allopurinol depuis 9 ans, lamotrigine depuis 7 mois, cotrimoxazole depuis 12 jours, et a pris un comprimé d'amoxicilline hier. Il n'avait jamais réagi à un médicament. Quel suspect d'abord ?"
     options:
       - { text: "L'allopurinol" }
       - { text: "La lamotrigine" }
       - { text: "Le cotrimoxazole", correct: true }
       - { text: "L'amoxicilline" }
-    explanation: "Délai de 4 à 28 jours et médicament à haut risque : le cotrimoxazole. Allopurinol et lamotrigine sont à haut risque, mais surtout au début. Une amoxicilline prise la veille arrive trop tard pour être la cause."
-    sources: [pnds-lyell-2018]
+    explanation: "Délai de 4 à 28 jours et médicament à haut risque : le cotrimoxazole. Allopurinol et lamotrigine sont à haut risque, mais surtout au début. Une amoxicilline prise la veille est peu probable. S'il avait déjà réagi à l'amoxicilline, elle redeviendrait suspecte : le délai peut alors tomber à 1 à 4 jours."
+    sources: [pnds-ne-adulte-2023]
 
   - id: peag-conduite
     type: qru
     tracks: [medecine, pharmacie, infirmier]
     stem: "Deux jours après de la pristinamycine : peau rouge des plis, centaines de points blancs, 38,6 °C, muqueuses normales. Quelle conduite ?"
     options:
-      - { text: "Arrêter la pristinamycine et adresser à l'hôpital", correct: true }
+      - { text: "Arrêter la pristinamycine et adresser aux urgences", correct: true }
       - { text: "Ajouter un second antibiotique contre le pus" }
       - { text: "Poursuivre en doublant l'hydratation" }
       - { text: "Percer les pustules" }
     explanation: "PEAG probable. Le pus est stérile : un antibiotique de plus ne sert à rien. Elle guérit en moins de deux semaines après l'arrêt."
-    sources: [pustulose-2023, scar-primer-2024]
+    sources: [pustulose-2023, pnds-peag-2026]
 
   - id: fixe-herpes
     type: qru
@@ -102,8 +102,8 @@ questions:
       - { text: "Gel de kétoprofène arrêté il y a 5 jours", correct: true }
       - { text: "Paracétamol" }
       - { text: "Amiodarone", correct: true }
-    explanation: "Le risque du gel de kétoprofène dure deux semaines après l'arrêt. Vêtements, ombre, crème 50 ou plus contre UVB et UVA."
-    sources: [photo-2021, rcp-doxycycline, rcp-ketum]
+    explanation: "Le risque du gel de kétoprofène dure deux semaines après l'arrêt : pour lui, un vêtement couvre la zone, pas une crème solaire. Pour la doxycycline et l'amiodarone : ombre, vêtements, et crème 50 ou plus contre UVB et UVA."
+    sources: [photo-2021, photo-2022, rcp-doxycycline, rcp-ketum]
 
   - id: hla-interpretation
     type: qru
@@ -126,8 +126,8 @@ questions:
       - { text: "Le pivmécillinam" }
       - { text: "Un autre sulfamide antibiotique", correct: true }
       - { text: "La nitrofurantoïne" }
-    explanation: "Ni le coupable, ni ses proches cousins : sulfamides antibiotiques et sulfasalazine. C'est écrit sur sa carte d'allergie."
-    sources: [scar-primer-2024, pnds-lyell-2018]
+    explanation: "Ni le coupable, ni ceux de la même classe chimique : sulfamides antibiotiques et sulfasalazine. Le cotrimoxazole contient aussi du triméthoprime. On ne sait pas lequel des deux est coupable : pas de triméthoprime seul sans l'avis du spécialiste (déduction du site). D'autres sulfamides sont contre-indiqués par leur RCP : indapamide, acétazolamide, gliclazide, célécoxib."
+    sources: [pnds-ne-adulte-2023, rcp-cotrimoxazole, rcp-sulfasalazine, rcp-indapamide, rcp-acetazolamide, rcp-gliclazide, rcp-celecoxib]
 
   - id: infirmier-dose
     type: qru
@@ -148,10 +148,10 @@ questions:
     options:
       - { text: "Un bain de bouche et un rendez-vous dans une semaine" }
       - { text: "Un antifongique" }
-      - { text: "Vous appelez le 15", correct: true }
+      - { text: "Aucun soin : plus d'allopurinol, et les urgences tout de suite", correct: true }
       - { text: "Une biopsie de la lèvre au cabinet" }
-    explanation: "Plusieurs muqueuses, fièvre, médicament à risque récent : la bouche peut précéder la peau. Aucun soin ne doit retarder l'appel."
-    sources: [pnds-lyell-2018]
+    explanation: "Plusieurs muqueuses, fièvre, médicament à risque récent : la bouche peut précéder la peau. Aucun soin ne doit retarder le départ. Ce serait le 15 si elle respirait mal, faisait un malaise, était confuse, ou si la peau se décollait."
+    sources: [pnds-ne-adulte-synthese-2023, rcp-allopurinol]
 
   - id: podo-kine
     type: qru
@@ -162,8 +162,8 @@ questions:
       - { text: "Continuer jusqu'au rendez-vous du mois prochain" }
       - { text: "Mettre une crème et continuer" }
       - { text: "Prendre une demi-dose" }
-    explanation: "Sous allopurinol, toute éruption fait arrêter tout de suite. Une fièvre ou une muqueuse touchée changerait la réponse : le 15."
-    sources: [rcp-allopurinol, pnds-lyell-2018]
+    explanation: "Sous allopurinol, toute éruption fait arrêter tout de suite. Une fièvre ou une muqueuse touchée changerait la réponse : les urgences."
+    sources: [rcp-allopurinol, pnds-ne-adulte-2023]
 
   - id: sage-femme-eruption
     type: qru
@@ -171,11 +171,11 @@ questions:
     stem: "Six jours après l'accouchement, cotrimoxazole depuis 5 jours. Éruption douloureuse, 39 °C, brûlure de la bouche et de la vulve. Que faites-vous ?"
     options:
       - { text: "Vous pensez à un muguet et vous donnez un antifongique" }
-      - { text: "Vous appelez le 15 et le cotrimoxazole n'est plus pris", correct: true }
+      - { text: "Le cotrimoxazole n'est plus pris, et elle va aux urgences tout de suite", correct: true }
       - { text: "Vous changez d'antibiotique et vous la revoyez dans trois jours" }
       - { text: "Vous demandez un prélèvement à la recherche d'un herpès, à domicile" }
-    explanation: "Douleur, fièvre et deux muqueuses sous un sulfamide récent : Stevens-Johnson possible. Chaque heure compte."
-    sources: [pnds-lyell-2018]
+    explanation: "Douleur, fièvre et deux muqueuses sous un sulfamide récent : Stevens-Johnson possible. Plus l'arrêt est précoce, meilleur est le pronostic. Ce serait le 15 si elle respirait mal, faisait un malaise, était confuse, ou si la peau se décollait."
+    sources: [pnds-ne-adulte-synthese-2023, pnds-ne-adulte-2023, rcp-cotrimoxazole]
 
   - id: remplacer-carbamazepine
     type: qru
@@ -186,8 +186,8 @@ questions:
       - { text: "La phénytoïne" }
       - { text: "Le lévétiracétam", correct: true }
       - { text: "Le phénobarbital" }
-    explanation: "Les trois autres sont des aromatiques, cousins de la carbamazépine. Le lévétiracétam appartient à une autre famille."
-    sources: [rcp-carbamazepine]
+    explanation: "Les trois autres sont des aromatiques, cousins de la carbamazépine. Après une réaction grave, ils sont contre-indiqués. Le lévétiracétam appartient à une autre famille. Il n'est pas sans risque : on surveille sa peau aussi."
+    sources: [pnds-dress-2024, pnds-dress-synthese-2024, rcp-carbamazepine, ema-keppra]
 
   - id: qui-ressemble
     type: qru
@@ -198,5 +198,25 @@ questions:
       - { text: "Une épidermolyse staphylococcique", correct: true }
       - { text: "Un DRESS" }
       - { text: "Une PEAG" }
-    explanation: "Peau qui pèle très en surface, autour des orifices, muqueuses intactes : c'est une toxine du staphylocoque. Urgence aussi, mais traitée par antibiotique."
-    sources: [pnds-lyell-2018]
+    explanation: "Peau qui pèle très en surface, autour des orifices, muqueuses intactes : on pense à une infection à staphylocoque. C'est une urgence aussi : il faut trouver le foyer de l'infection."
+    sources: [pnds-ne-adulte-2023]
+
+  - id: enfant-taches
+    type: qru
+    tracks: [all]
+    stem: "Enfant de 4 ans, amoxicilline depuis 6 jours, 38,7 °C. Des taches rouges sur le ventre. Il pleure dès qu'on touche sa peau. Que faites-vous ?"
+    options:
+      - { text: "C'est un virus : on attend deux jours" }
+      - { text: "Plus d'amoxicilline, et les urgences tout de suite", correct: true }
+      - { text: "Une crème corticoïde et la dose suivante" }
+      - { text: "Le médecin demain, en continuant l'amoxicilline" }
+    explanation: "Chez l'enfant fébrile, des taches viennent le plus souvent d'un virus. Mais une peau rouge qui fait mal est une peau qui risque de se décoller : urgences. Taches qui ne s'effacent pas quand on appuie, avec de la fièvre : le 15 (conseil du site)."
+    sources: [pnds-ne-enfant-2021, retardee-2022]
+
+  - id: scorten-calcul
+    type: calcul
+    tracks: [medecine]
+    stem: "Lyell. Femme de 62 ans, sans cancer. Surface décollée 35 %, pouls 128 par minute, bicarbonates 23 mmol/L, urée 7 mmol/L, glycémie 6 mmol/L. Quel est son score SCORTEN ?"
+    answer: "3"
+    explanation: "Un point pour l'âge (40 ans ou plus), un pour la surface (10 % ou plus), un pour le pouls (120 ou plus). Les bicarbonates, l'urée et la glycémie ne comptent pas ici. Avec 3 points, le risque de décès estimé est de 35 %."
+    sources: [pnds-ne-adulte-2023]
