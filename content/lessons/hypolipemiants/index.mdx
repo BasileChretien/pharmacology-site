@@ -92,6 +92,21 @@ sources:
     publisher: "ANSM, base de données publique des médicaments"
     url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/69184289/extrait"
     accessed: 2026-12-28
+  - id: has-rcv-2026
+    title: "Risque cardiovasculaire global : évaluation et prise en charge en médecine de premier recours, recommandation de bonne pratique, octobre 2026"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2026-11/dir2/recommandation_risque_cardiovasculaire_premier_recours.pdf"
+    accessed: 2026-12-28
+  - id: has-repatha-2024
+    title: "Repatha (évolocumab), réévaluation : avis de la Commission de la transparence, 27 mars 2024"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/evamed/CT-20274_REPATHA_PIC_REEV_AvisDef_CT20274.pdf"
+    accessed: 2026-12-28
+  - id: an-anti-pcsk9-2026
+    title: "Pénurie de Repatha et Praluent : réponse du ministère de la santé à la question écrite n° 10901, 9 juin 2026"
+    publisher: "Assemblée nationale"
+    url: "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE10901.pdf"
+    accessed: 2026-12-28
 updated: 2026-12-28
 ---
 
@@ -161,9 +176,15 @@ Le bilan ne suffit pas à décider. On traite un **risque**, pas un chiffre : le
 
 ## Quel objectif, pour qui ?
 
-Les cardiologues européens fixent un objectif de LDL **selon le risque** [[8]](#source-lipides-2025).
+**En France, la HAS ne fixe pas de chiffre de LDL à atteindre.** En octobre 2026, elle n'a pas pu recommander de viser une cible plutôt que de donner une statine à dose fixe : les données manquent. Sa démarche [[18]](#source-has-rcv-2026) :
 
-| Risque | Exemple | Objectif de LDL |
+1. on part du **risque** de la personne ;
+2. on donne une **statine à dose efficace** ;
+3. on **remesure** le LDL, on vérifie la prise et la tolérance, puis on décide **avec le patient** s'il faut aller plus loin.
+
+Les **cardiologues européens**, eux, fixent un objectif de LDL **selon le risque** [[8]](#source-lipides-2025). Connaissez ces chiffres, et dites toujours de quel texte ils viennent.
+
+| Risque | Exemple | Objectif européen de LDL (2025) |
 | --- | --- | --- |
 | **Extrême** | Nouvel accident (infarctus, AVC) malgré le traitement, ou artères malades à **plusieurs endroits** du corps | Moins de **0,40 g/L** |
 | **Très élevé** | Infarctus, AVC par artère bouchée, artères des jambes malades, ou risque calculé à **20 % ou plus** | Moins de **0,55 g/L**, et au moins la moitié de moins qu'au départ |
@@ -179,14 +200,18 @@ Cette source ne donne pas de limite chiffrée entre risque modéré et risque fa
 - avec **SCORE2-OP** à partir de 70 ans, et **SCORE2-Diabetes** chez un diabétique de type 2 de 40 à 79 ans ;
 - **avant 40 ans**, SCORE2 n'est pas validé : on raisonne sur la vie entière.
 
+Pour la HAS (2026), utiliser SCORE2 est **possible**, pas obligatoire, et il faut en connaître les limites : aucun essai n'a montré qu'il évite des accidents, il ne prédit ni l'insuffisance cardiaque ni la fibrillation, et il est mal vérifié dans la population française [[18]](#source-has-rcv-2026).
+
 On **ne calcule pas** le score, et on classe d'office en risque élevé ou très élevé, en cas de maladie du rein (débit de filtration sous 60 mL/min/1,73 m²), de diabète ancien ou compliqué, ou d'hypercholestérolémie familiale [[8]](#source-lipides-2025).
 
 Deux mots d'examen :
 
-- **prévention secondaire** : la personne a **déjà** eu un accident, ou a une maladie des artères connue. Une statine est recommandée chez tout patient atteint d'une maladie coronaire [[9]](#source-has-scc-2021) ;
+- **prévention secondaire** : la personne a **déjà** eu un accident, ou a une maladie des artères connue. Une **statine** est recommandée chez **tous** ces patients. En cas de maladie coronaire stable ou après un AVC par artère bouchée, la HAS recommande de proposer une dose **forte**, surtout l'atorvastatine à 80 mg, avec un risque de douleurs musculaires [[18]](#source-has-rcv-2026) ;
 - **prévention primaire** : pas encore. On décide selon le risque.
 
-**En prévention primaire, quand donner un médicament ?** [[8]](#source-lipides-2025)
+**En prévention primaire, quand donner un médicament ?** La HAS (octobre 2026) recommande de **proposer** une statine à celui qui a **au moins un facteur de risque en plus de l'âge**. On décide avec lui : plus son risque est élevé, plus il a à y gagner. Les preuves existent surtout pour la rosuvastatine, 10 à 20 mg par jour [[18]](#source-has-rcv-2026).
+
+Le texte européen de 2025 décide, lui, selon le risque calculé [[8]](#source-lipides-2025) :
 
 | Risque | Décision |
 | --- | --- |
@@ -200,7 +225,7 @@ L'âge seul n'interdit pas la statine : après 70 ans, l'atorvastatine aux doses
 
 <Explorer
   title="Le même LDL, quatre décisions"
-  task="Quatre personnes fictives ont toutes un LDL à 1,20 g/L. Pour qui est-ce trop ?"
+  task="Quatre personnes fictives ont toutes un LDL à 1,20 g/L. Pour qui est-ce trop, selon les objectifs européens ?"
   items={[
     { label: "Femme de 35 ans, sans autre risque", text: "Risque faible à première vue. Le chiffre est à peine au-dessus de 1,16 : conseils de vie, pas de médicament d'emblée. SCORE2 n'est pas validé avant 40 ans : on demande aussi s'il y a eu des infarctus jeunes dans la famille." },
     { label: "Homme de 63 ans, fumeur, hypertendu, score à 12 %", text: "Risque élevé : l'objectif est sous 0,70. Arrêt du tabac, et une statine lui est conseillée. On en parle avec lui." },
@@ -272,9 +297,9 @@ L'effet maximal d'une dose arrive en **quatre semaines** [[1]](#source-rcp-atorv
   variant="scale"
   task="M. Perrin partait d'un LDL à 1,60 g/L. Jusqu'où descendre ? Les baisses sont des moyennes."
   items={[
-    { tick: "1,60 g/L", label: "Le départ", text: "Objectif après un infarctus : moins de 0,55. Il faut donc perdre les deux tiers." },
-    { tick: "0,80 g/L", label: "Une statine forte à bonne dose", text: "Environ 50 % de moins. C'est beaucoup, mais ce n'est pas assez pour lui." },
-    { tick: "0,56 g/L", label: "Statine forte et ézétimibe", text: "Environ 65 % de moins. Il est tout près de l'objectif." },
+    { tick: "1,60 g/L", label: "Le départ", text: "Objectif européen après un infarctus : moins de 0,55. Pour l'atteindre, il faut perdre les deux tiers." },
+    { tick: "0,80 g/L", label: "Une statine forte à bonne dose", text: "Environ 50 % de moins. C'est beaucoup. Mais après un infarctus, entre 0,5 et 1,0 g/L, la HAS recommande d'ajouter l'ézétimibe." },
+    { tick: "0,56 g/L", label: "Statine forte et ézétimibe", text: "Environ 65 % de moins. Il est tout près de l'objectif européen." },
     { tick: "0,25 g/L", label: "Avec un anti-PCSK9 en plus", text: "L'anti-PCSK9 enlève encore environ 55 % de ce qui reste. On ne l'ajoute que s'il le faut." },
   ]}
 />
@@ -309,10 +334,12 @@ La **rhabdomyolyse** est une destruction du muscle : 2 à 3 cas pour 100 000 per
 | Ce que dit le patient | Quand consulter [[1]](#source-rcp-atorvastatine) [[3]](#source-rcp-simvastatine) |
 | --- | --- |
 | **Douleur forte, urines foncées, fièvre, malaise, ou il ne se lève plus de sa chaise** | **Tout de suite** : on arrête, médecin ou urgences |
-| **Faiblesse** nouvelle, sans ces signes | **Le jour même** |
+| **Faiblesse** nouvelle, sans ces signes | **Sans attendre : le jour même** |
 | **Douleur** seule, force normale | Il le signale **rapidement**. On dose la CPK avant de décider |
 
-Avec la **rosuvastatine**, le RCP est plus pressant : toute douleur musculaire sans raison, fatigue du muscle ou crampe se signale **immédiatement** [[2]](#source-rcp-rosuvastatine).
+**Pourquoi « le jour même » pour une faiblesse ?** Les RCP demandent de la signaler « rapidement » [[1]](#source-rcp-atorvastatine) [[3]](#source-rcp-simvastatine). La notice de la simvastatine dit de consulter **immédiatement** pour une faiblesse ou une douleur sans raison ; elle range la faiblesse parmi les effets graves, pour lesquels on **arrête les comprimés** en attendant l'avis [[3]](#source-rcp-simvastatine). « Le jour même » est notre façon de le dire.
+
+Avec la **rosuvastatine**, le RCP est aussi pressant : toute douleur musculaire sans raison, fatigue du muscle ou crampe se signale **immédiatement** [[2]](#source-rcp-rosuvastatine).
 
 L'examen utile est la **CPK** (créatine kinase), une enzyme qui sort du muscle abîmé. On ne la dose **pas après un effort** : il la fait monter [[1]](#source-rcp-atorvastatine).
 
@@ -326,6 +353,13 @@ L'examen utile est la **CPK** (créatine kinase), une enzyme qui sort du muscle 
 Les traitements les plus **intensifs** donnent un peu plus de plaintes que les autres, mais la différence reste petite [[10]](#source-ctt-muscle-2022).
 
 Une fois les douleurs parties et la CPK normale, on **réessaie** : la même ou une autre statine, à la dose la plus faible, sous surveillance étroite [[1]](#source-rcp-atorvastatine).
+
+**Et si la statine est mal supportée, sans rhabdomyolyse ?** La HAS (2026) propose une marche à suivre [[18]](#source-has-rcv-2026) :
+
+1. faire préciser les signes, et ce qu'ils changent dans la vie du patient ;
+2. s'ils sont importants : une **période d'arrêt**, pour savoir si la statine est en cause, et une CPK ;
+3. les signes **restent** sans la statine ? Elle n'était sans doute pas en cause : on discute de la reprendre ;
+4. ils **disparaissent** ? On essaie une **deuxième statine**, à dose efficace.
 
 Une faiblesse des cuisses et des épaules qui **persiste après l'arrêt**, avec une CPK haute, fait penser à une maladie très rare où le corps attaque son propre muscle, la **myopathie nécrosante à médiation auto-immune** : avis spécialisé [[1]](#source-rcp-atorvastatine).
 
@@ -453,8 +487,10 @@ L'**ézétimibe** bloque un transporteur de l'intestin, **NPC1L1**. Le cholesté
 
 **Quand l'ajouter ?**
 
-- **Par étapes**, le plus souvent : statine à la dose maximale tolérée, puis ézétimibe si l'objectif n'est pas atteint [[9]](#source-has-scc-2021) ;
+- **Par étapes** : c'est la règle de la HAS. D'abord la statine à la dose maximale tolérée, puis l'ézétimibe. Elle le recommande **après un syndrome coronarien aigu** si le LDL est entre **0,5 et 1,0 g/L** [[18]](#source-has-rcv-2026) ;
 - **les deux d'emblée** après un infarctus ou un angor instable **récent**, surtout si la statine seule ne suffira sûrement pas : c'est le conseil européen de 2025 [[8]](#source-lipides-2025).
+
+**Et en prévention primaire ?** La HAS ne recommande **pas** l'ézétimibe quand la statine échoue ou n'est pas supportée : rien ne prouve qu'il évite alors des accidents [[18]](#source-has-rcv-2026). Son RCP permet de le donner seul, mais pour faire baisser le LDL [[4]](#source-rcp-ezetimibe).
 
 ### Les anti-PCSK9 : garder les récepteurs plus longtemps
 
@@ -463,12 +499,19 @@ La **PCSK9** est une protéine qui fait **détruire** les récepteurs du LDL. L'
 - Injection **sous-cutanée** (sous la peau), toutes les **deux semaines** ou une fois par mois.
 - Au réfrigérateur ; sortie avant l'injection. Le capuchon peut contenir du **latex**.
 - Effets : rhume, douleur au point de piqûre, mal de dos [[5]](#source-ema-repatha).
-- Bénéfice : environ 15 % d'accidents en moins, en plus de la statine [[8]](#source-lipides-2025).
-- Traitement cher. Au guide de la HAS de 2021, il n'est remboursé qu'en **troisième** intention, si le LDL reste à **0,70 g/L ou plus** sous statine et ézétimibe, après certains accidents [[9]](#source-has-scc-2021). Les conditions changent : on les vérifie.
+- Bénéfice : environ 15 % d'accidents en moins, en plus de la statine [[8]](#source-lipides-2025). La mortalité n'a pas baissé [[18]](#source-has-rcv-2026).
+- **Pour qui ?** La HAS (2026) recommande de le proposer en **prévention secondaire**, si le LDL dépasse **0,7 g/L** malgré la statine à la dose maximale tolérée, ou sans statine si elle n'est pas supportée [[18]](#source-has-rcv-2026).
+- **Remboursement** de l'évolocumab, selon l'avis de la HAS de mars 2024 [[19]](#source-has-repatha-2024) :
+  - après un **infarctus**, un **AVC** non hémorragique ou une **artérite des jambes** qui donne des signes ;
+  - si le LDL reste à **0,70 g/L ou plus** malgré la statine à la dose maximale tolérée et l'ézétimibe ;
+  - **sans eux** s'ils sont contre-indiqués ou vraiment pas supportés ;
+  - aussi dans des formes **familiales** graves ;
+  - avec un **accord préalable** de l'Assurance maladie, au début et à chaque renouvellement. Une fois par an, l'ordonnance vient d'un **spécialiste** (cardiologue, endocrinologue, neurologue, par exemple).
+- **Les anti-PCSK9 ont manqué en pharmacie** en 2024 et 2025 : on réservait alors les boîtes aux patients déjà traités. La situation s'est améliorée au début de 2026. En juin 2026, le ministère confirmait leur prise en charge [[20]](#source-an-anti-pcsk9-2026). Ces conditions changent : on les vérifie avant de prescrire.
 
-**0,55 et 0,70 : deux chiffres, deux rôles.** 0,55 g/L est l'**objectif médical**. 0,70 g/L est le **seuil de remboursement** de 2021. Entre les deux, l'objectif n'est pas atteint, mais l'anti-PCSK9 n'est pas remboursé selon ces conditions. On vérifie la prise, on monte la statine jusqu'à la dose maximale tolérée, puis on demande l'avis du cardiologue.
+**0,55 et 0,70 : deux chiffres, deux rôles.** 0,55 g/L est l'**objectif des cardiologues européens** [[8]](#source-lipides-2025). 0,70 g/L est le **seuil français** pour un anti-PCSK9 : celui de la HAS et celui du remboursement [[18]](#source-has-rcv-2026) [[19]](#source-has-repatha-2024). Entre les deux, l'objectif européen n'est pas atteint, mais l'anti-PCSK9 n'est pas remboursé. On vérifie la prise, on monte la statine jusqu'à la dose maximale tolérée, puis on demande l'avis du cardiologue.
 
-L'**inclisiran**, un petit ARN, empêche le foie de fabriquer la PCSK9. Le LDL baisse de 50 à 60 % ; on attend encore les essais qui diront s'il évite des accidents. L'**acide bempédoïque**, en comprimé, freine la fabrication du cholestérol une étape avant la statine ; on le propose quand on ne supporte pas la statine, ou quand l'objectif n'est pas atteint [[8]](#source-lipides-2025).
+L'**inclisiran**, un petit ARN, empêche le foie de fabriquer la PCSK9. Le LDL baisse de 50 à 60 % ; on attend encore les essais qui diront s'il évite des accidents. L'**acide bempédoïque**, en comprimé, freine la fabrication du cholestérol une étape avant la statine ; on le propose quand on ne supporte pas la statine, ou quand l'objectif n'est pas atteint [[8]](#source-lipides-2025). La HAS (2026) recommande de le proposer quand l'intolérance aux statines est **avérée** : en prévention secondaire, et en prévention primaire si le risque est élevé [[18]](#source-has-rcv-2026).
 
 ### Fibrates et résine : des places étroites
 
@@ -476,7 +519,7 @@ L'**inclisiran**, un petit ARN, empêche le foie de fabriquer la PCSK9. Le LDL b
 
 - **Mécanisme** : il active un récepteur des cellules, le **PPAR alpha**. Une enzyme, la **lipoprotéine lipase**, détruit alors plus vite les particules riches en triglycérides.
 - **Effet** : 40 à 55 % de **triglycérides** en moins. Les fibrates peuvent réduire les accidents coronaires, mais **pas la mortalité totale**.
-- **Place** : triglycérides **très élevés** ; ou cholestérol et triglycérides hauts ensemble, quand la statine est impossible, ou ne suffit pas chez une personne à risque élevé.
+- **Place** : triglycérides **très élevés** ; ou cholestérol et triglycérides hauts ensemble, quand la statine est impossible, ou ne suffit pas chez une personne à risque élevé. Pour éviter des accidents du cœur, la HAS (2026) ne propose **pas** de fibrate, sauf le **gemfibrozil** dans certains cas [[18]](#source-has-rcv-2026).
 - **Surveillance** : la **créatinine** monte souvent un peu. On la dose les trois premiers mois, puis de temps en temps, et on arrête si elle dépasse de plus de 50 % la limite haute de la normale. Transaminases tous les trois mois la première année, puis de temps en temps.
 - **Contre-indications** : **maladie de la vésicule biliaire** (des calculs, par exemple), rein sous 30 mL/min, insuffisance du foie, **pancréatite** (sauf si des triglycérides très hauts en sont la cause), **réaction de la peau au soleil** sous fibrate ou kétoprofène. Entre 30 et 59 mL/min, dose réduite.
 - **Interactions** : il renforce les **antivitamines K** (AVK) : on baisse leur dose d'un tiers au début et on contrôle l'INR. Avec une **statine**, le risque musculaire augmente : association réservée aux cas sévères, sous surveillance étroite.
@@ -485,7 +528,7 @@ L'**inclisiran**, un petit ARN, empêche le foie de fabriquer la PCSK9. Le LDL b
 
 **La résine**
 
-- La **colestyramine** (Questran) est une poudre qui retient les acides biliaires dans l'intestin. Le foie doit alors fabriquer de nouveaux acides biliaires et prend pour cela le cholestérol du sang. Elle constipe, et au long cours elle peut faire manquer de **vitamines A, D, E et K**. On surveille les triglycérides [[7]](#source-rcp-questran). Elle retient aussi **les autres médicaments** : on les prend **au moins** une à deux heures **avant**, ou quatre heures **après** [[7]](#source-rcp-questran). Elle sert encore contre les démangeaisons de certaines maladies du foie.
+- La **colestyramine** (Questran) est une poudre qui retient les acides biliaires dans l'intestin. Le foie doit alors fabriquer de nouveaux acides biliaires et prend pour cela le cholestérol du sang. Elle constipe, et au long cours elle peut faire manquer de **vitamines A, D, E et K**. On surveille les triglycérides [[7]](#source-rcp-questran). Elle retient aussi **les autres médicaments** : on les prend **au moins** une à deux heures **avant**, ou quatre heures **après** [[7]](#source-rcp-questran). Elle sert encore contre les démangeaisons de certaines maladies du foie. En prévention primaire, la HAS (2026) recommande de **ne pas** la prescrire pour protéger le cœur [[18]](#source-has-rcv-2026).
 
 <Explorer
   title="Quatre médicaments, quatre façons d'agir"
@@ -526,7 +569,7 @@ L'**inclisiran**, un petit ARN, empêche le foie de fabriquer la PCSK9. Le LDL b
   question="Après un infarctus, sous atorvastatine 80 mg bien prise, le LDL est à 0,78 g/L. Quelle est l'étape suivante ?"
   options={["Remplacer la statine par un fibrate", "Se contenter de ce résultat", "Ajouter l'ézétimibe"]}
   correct={2}
-  explication="L'objectif est sous 0,55. L'ézétimibe est le premier associé. L'anti-PCSK9 vient ensuite."
+  explication="Après un infarctus, entre 0,5 et 1,0 g/L sous statine, la HAS recommande d'ajouter l'ézétimibe. L'objectif européen, sous 0,55, n'est pas atteint non plus. L'anti-PCSK9 vient ensuite."
 />
 
 ## Convaincre sans forcer
@@ -538,13 +581,13 @@ Certains passent à un complément alimentaire « naturel », la **levure de riz
 ### Et M. Perrin ?
 
 1. **« Vous avez mal, on va chercher pourquoi. »** On dose la CPK, on regarde ses autres médicaments, la thyroïde.
-2. **« Votre cholestérol a baissé de moitié parce que vous prenez le comprimé. »** Sans lui, il remonte. Et 0,80 g/L n'est pas encore l'objectif après un infarctus : moins de 0,55.
+2. **« Votre cholestérol a baissé de moitié parce que vous prenez le comprimé. »** Sans lui, il remonte. Et à 0,80 g/L après un infarctus, on peut faire mieux : la HAS recommande d'ajouter l'ézétimibe [[18]](#source-has-rcv-2026), et l'objectif européen est sous 0,55.
 3. **« Vos artères ont déjà eu un accident. »** C'est vous qui avez le plus à gagner.
 4. **« On ne reste pas sans solution. »** Dose plus faible, autre statine, ézétimibe.
 
-Sa CPK est normale, mais la gêne est là **chaque jour** : son médecin accepte une pause **courte**, avec une date de reprise fixée, car l'infarctus est récent. Les douleurs passent. Il reprend une autre statine, à dose plus faible : la **rosuvastatine à 5 mg**, avec l'**ézétimibe**. C'est la dose de départ conseillée quand le muscle a déjà souffert, ou avec le ticagrélor [[2]](#source-rcp-rosuvastatine).
+Sa CPK est normale, mais la gêne est là **chaque jour** : son médecin accepte une **pause**, pour savoir si la statine est en cause : la HAS la prévoit [[18]](#source-has-rcv-2026). Il la veut **courte**, avec une date de reprise fixée : c'est de la prudence, car l'infarctus est récent. Les douleurs passent. Il reprend une autre statine, à dose plus faible : la **rosuvastatine à 5 mg**, avec l'**ézétimibe**. C'est la dose de départ conseillée quand le muscle a déjà souffert, ou avec le ticagrélor [[2]](#source-rcp-rosuvastatine).
 
-Deux mois plus tard, il n'a plus mal. Son LDL est à **0,68 g/L** : c'est beaucoup mieux que 1,60, mais ce n'est pas encore l'objectif de 0,55. On monte la dose par paliers, de quatre semaines au moins, sans aller à 40 mg : cette dose est contre-indiquée après une atteinte du muscle sous une autre statine [[2]](#source-rcp-rosuvastatine). Si cela ne suffit pas, on demande l'avis du cardiologue. À 0,68, il est **sous** le seuil de remboursement de 2021 pour un anti-PCSK9 (0,70) : on vérifie les conditions du moment.
+Deux mois plus tard, il n'a plus mal. Son LDL est à **0,68 g/L** : c'est beaucoup mieux que 1,60, mais ce n'est pas encore l'objectif européen de 0,55. On monte la dose par paliers, de quatre semaines au moins, sans aller à 40 mg : cette dose est contre-indiquée après une atteinte du muscle sous une autre statine [[2]](#source-rcp-rosuvastatine). Si cela ne suffit pas, on demande l'avis du cardiologue. À 0,68, il est **sous** le seuil français pour un anti-PCSK9 (0,70) : il ne serait pas remboursé [[19]](#source-has-repatha-2024).
 
 <Explorer
   title="Que répondre ?"
@@ -564,11 +607,11 @@ Deux mois plus tard, il n'a plus mal. Son LDL est à **0,68 g/L** : c'est beauco
 **La démarche, étape par étape**
 
 1. Chercher une cause, et la traiter.
-2. Estimer le risque, fixer l'objectif de LDL [[8]](#source-lipides-2025).
-3. Mode de vie, et statine si elle est indiquée. Doses de départ usuelles des RCP : atorvastatine 10 mg [[1]](#source-rcp-atorvastatine), rosuvastatine 5 ou 10 mg [[2]](#source-rcp-rosuvastatine). Après un infarctus, on vise d'emblée un traitement de forte intensité, souvent avec l'ézétimibe [[8]](#source-lipides-2025).
-4. Contrôler un à deux mois plus tard. Objectif manqué : vérifier d'abord que le comprimé est pris.
-5. Monter à la dose maximale tolérée, puis ajouter l'ézétimibe [[9]](#source-has-scc-2021).
-6. Ensuite : anti-PCSK9, ou acide bempédoïque [[8]](#source-lipides-2025).
+2. Estimer le risque. La HAS ne fixe pas de cible de LDL [[18]](#source-has-rcv-2026) ; le texte européen, si [[8]](#source-lipides-2025).
+3. Mode de vie, et statine si elle est indiquée. Doses de départ usuelles des RCP : atorvastatine 10 mg [[1]](#source-rcp-atorvastatine), rosuvastatine 5 ou 10 mg [[2]](#source-rcp-rosuvastatine). En prévention secondaire, une statine pour tous ; la HAS propose une **dose forte** en cas de maladie coronaire stable ou après un AVC par artère bouchée [[18]](#source-has-rcv-2026) ; le texte européen y ajoute souvent l'ézétimibe d'emblée [[8]](#source-lipides-2025).
+4. Contrôler un à deux mois plus tard. LDL encore trop haut : vérifier d'abord que le comprimé est pris.
+5. Monter à la dose maximale tolérée, puis, en prévention secondaire, ajouter l'ézétimibe [[9]](#source-has-scc-2021) [[18]](#source-has-rcv-2026).
+6. Ensuite, en prévention secondaire : anti-PCSK9 si le LDL dépasse 0,7 g/L ; acide bempédoïque si la statine n'est pas supportée [[18]](#source-has-rcv-2026).
 
 **Le suivi**
 
@@ -735,13 +778,13 @@ Ces repères valent pour tous : kinésithérapie, ergothérapie, orthophonie, po
 
 ## À retenir
 
-- On traite un **risque**. Après un infarctus, l'objectif de LDL est sous **0,55 g/L**.
+- On traite un **risque**. La HAS (2026) ne fixe pas de cible de LDL : statine à dose efficace, puis on réévalue. L'objectif **européen** après un infarctus est sous **0,55 g/L**.
 - La statine bloque l'**HMG-CoA réductase** ; le foie met plus de **récepteurs** et retire le LDL du sang.
 - La plupart des douleurs musculaires ne viennent **pas** de la statine. **Urines foncées, fièvre, ou il ne se lève plus** : urgence. **Faiblesse** nouvelle : avis le jour même.
 - **CPK** au-dessus de **5 fois** la normale : on interrompt. En dessous, on envisage l'arrêt si la gêne est sévère et quotidienne.
 - Simvastatine et **clarithromycine** : contre-indiqué. Avec l'**amlodipine** : 20 mg au plus.
 - **Grossesse et allaitement** : pas de statine.
-- Ensuite l'**ézétimibe**, parfois d'emblée après un infarctus récent, puis un **anti-PCSK9**.
+- Après un infarctus, on ajoute l'**ézétimibe** si le LDL reste entre 0,5 et 1,0 g/L, puis un **anti-PCSK9** s'il dépasse encore 0,7 g/L.
 - Le **fénofibrate** vise surtout les **triglycérides** très élevés.
 
 Suite : [les solutés de remplissage](../solutes-remplissage/).

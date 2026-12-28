@@ -74,8 +74,8 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Trois semaines après le début du ramipril, la créatinine d'une patiente fictive passe de 80 à 108 µmol/L. De combien de pour cent a-t-elle monté ?"
     answer: "35"
-    explanation: "(108 − 80) ÷ 80 = 0,35, soit 35 %. C'est au-dessus de 30 % : on appelle le prescripteur le jour même, avant la prise suivante. C'est lui qui arrête le ramipril."
-    sources: [creat-2017]
+    explanation: "(108 − 80) ÷ 80 = 0,35, soit 35 %. C'est plus de 30 % : on appelle le prescripteur le jour même, avant la prise suivante. C'est lui qui arrête le ramipril, temporairement, et cherche la cause, dont un rétrécissement de l'artère du rein."
+    sources: [anaes-irc-2004, cuen-irc]
 
   - id: q-petite-hausse
     type: qru
@@ -86,8 +86,8 @@ questions:
       - { text: "Continuer, et recontrôler au prochain changement de dose", correct: true }
       - { text: "Ajouter un IEC pour protéger le rein" }
       - { text: "Doubler la dose sans autre contrôle" }
-    explanation: "Une hausse de 10 % est attendue : la sortie du filtre s'est ouverte. Le seuil d'alerte usuel est de 30 %."
-    sources: [creat-2017, triple-2022]
+    explanation: "Une hausse de 10 % est attendue : la sortie du filtre s'est ouverte. De 10 à 20 %, on ne baisse pas la dose. L'arrêt temporaire se décide à plus de 30 %."
+    sources: [cuen-irc, anaes-irc-2004, triple-2022]
 
   - id: q-foie-rein
     type: qru
@@ -121,8 +121,8 @@ questions:
       - { text: "De passer aujourd'hui au ramipril, seulement déconseillé au premier trimestre" }
       - { text: "De continuer jusqu'au prochain rendez-vous, pour ne pas laisser monter la tension" }
       - { text: "D'arrêter aujourd'hui et de voir un médecin pour un remplaçant", correct: true }
-    explanation: "Arrêt immédiat dès la grossesse connue. Le labétalol, la nicardipine, la nifédipine ou l'alpha-méthyldopa peuvent le remplacer."
-    sources: [rcp-losartan, sfhta-grossesse-2015]
+    explanation: "Arrêt immédiat dès la grossesse connue. Le labétalol ou l'alpha-méthyldopa peuvent le remplacer."
+    sources: [rcp-losartan, rcp-labetalol, rcp-methyldopa, sfhta-grossesse-2015]
 
   - id: q-stenose
     type: qru
@@ -151,13 +151,13 @@ questions:
   - id: q-allaitement
     type: qru
     tracks: [medecine, pharmacie, maieutique]
-    stem: "Une femme fictive allaite un enfant né à terme, en bonne santé. Quel IEC le consensus français accepte-t-il ?"
+    stem: "Une femme fictive allaite un enfant de 4 mois, né à terme, en bonne santé. Quel IEC est possible, en surveillant l'enfant ?"
     options:
       - { text: "Le ramipril" }
       - { text: "L'énalapril", correct: true }
       - { text: "Le périndopril" }
-    explanation: "Avec le bénazépril, le captopril et le quinapril. Pas si l'enfant est prématuré ou a une insuffisance rénale."
-    sources: [sfhta-grossesse-2015]
+    explanation: "L'énalapril est déconseillé chez le prématuré et pendant les premières semaines ; ensuite, il est possible si la mère en a besoin. Le captopril est un autre choix. Le ramipril est déconseillé pendant l'allaitement."
+    sources: [rcp-enalapril, rcp-captopril, rcp-ramipril, sfhta-grossesse-2015]
 
   - id: q-jours-maladie
     type: qru
@@ -180,8 +180,8 @@ questions:
       - { text: "Remplacer le ramipril par du losartan, qui ne fait pas monter le potassium" }
       - { text: "Arrêter le sel de régime et recontrôler vite le potassium, avec le prescripteur", correct: true }
       - { text: "Ajouter de la spironolactone pour protéger le rein" }
-    explanation: "Entre 5 et 6, on confirme le chiffre et on retire ce qui l'aggrave : ici, un sel riche en potassium. Le losartan fait aussi monter le potassium, et la spironolactone encore plus."
-    sources: [ic-revue-2026, rcp-ramipril, rcp-losartan]
+    explanation: "Entre 5 et 6, on confirme le chiffre et on retire ce qui l'aggrave : ici, un sel riche en potassium. L'ECG se fait tout de suite. Le losartan fait aussi monter le potassium, et la spironolactone encore plus."
+    sources: [anaes-irc-2004, ic-revue-2026, rcp-ramipril, rcp-losartan, cuen-potassium-2025]
 
   - id: q-sartan-angioedeme
     type: qru

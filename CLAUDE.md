@@ -43,6 +43,8 @@ Static site built with Astro 7. Site text is in French; code, comments and docs 
 
 - Medical content is drafted from primary sources, never from memory. Every card and question
   cites a source listed in its lesson.
+- When sources disagree, the order of the concours de l'internat settles: AMM (RCP), then HAS and
+  ANSM, then French learned societies. How to apply it: `docs/source-order.md`.
 - A lesson stays `drafted` until Basile sets `author-checked` with his name and date. Never
   set a review status on his behalf.
 - A curriculum entry is written from the official text. Mark what was not read as `U`.
