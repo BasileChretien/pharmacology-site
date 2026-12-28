@@ -31,10 +31,10 @@ questions:
     stem: "Une étude trouve plus de cancers du poumon chez les buveurs de café. Les buveurs de café fument davantage. Quelle est l'explication la plus probable ?"
     options:
       - { text: "Le café provoque le cancer du poumon" }
-      - { text: "Le cancer donne envie de café" }
+      - { text: "Le cancer, encore caché, a fait boire plus de café" }
       - { text: "Le tabac est un facteur de confusion", correct: true }
       - { text: "L'étude est trop petite" }
-    explanation: "Le tabac est lié au café et au cancer. Il crée un lien trompeur entre les deux."
+    explanation: "Le tabac est lié au café et au cancer. Il crée un lien trompeur entre les deux. La causalité inverse se discute parfois, mais ici le tabac suffit à expliquer le lien."
     sources: [pharmacoepi-2022]
 
   - id: indication-q
@@ -57,8 +57,8 @@ questions:
       - { text: "Le biais de mémoire" }
       - { text: "Le biais de publication" }
       - { text: "Le temps immortel : il fallait vivre assez longtemps pour faire 10 séances", correct: true }
-      - { text: "L'effet placebo" }
-    explanation: "Le groupe est défini par ce qui arrive après le début du suivi. Ceux qui meurent tôt sont rangés d'office dans l'autre groupe."
+      - { text: "Le biais de mesure" }
+    explanation: "Le groupe est défini par ce qui arrive après le début du suivi. Ceux qui meurent tôt sont rangés d'office dans l'autre groupe. Un décès se mesure de la même façon dans les deux groupes : le biais de mesure est peu probable."
     sources: [immortal-2025]
 
   - id: immortel-corriger
@@ -69,9 +69,9 @@ questions:
       - { text: "En augmentant le nombre de malades" }
       - { text: "En ajustant sur l'âge et la gravité" }
       - { text: "En classant les malades selon ce qu'ils avaient reçu dans les 72 premières heures", correct: true }
-      - { text: "En retirant les malades qui ont fait un délirium" }
-    explanation: "Avec un départ plus proche pour les deux groupes, le hazard ratio est passé de 0,21 à 1,02."
-    sources: [immortal-2025]
+      - { text: "En retirant tous les malades qui ont fait un délirium pendant le séjour" }
+    explanation: "Les deux groupes ont alors le même départ, et le hazard ratio ajusté passe de 0,21 à 1,02. Seuls les 799 malades qui ont eu un délirium pendant ces 72 heures sont écartés, des deux groupes. L'ajustement, lui, était fait dans les deux calculs : il corrige la confusion, pas le temps immortel."
+    sources: [immortal-2025, suvorexant-2022]
 
   - id: temps-hill
     type: qru
@@ -82,7 +82,7 @@ questions:
       - { text: "L'ordre dans le temps", correct: true }
       - { text: "La plausibilité" }
       - { text: "L'analogie" }
-    explanation: "Une photo à un instant donné ne dit pas ce qui est venu d'abord. La dépression a pu faire prendre le somnifère : c'est la causalité inverse."
+    explanation: "Une photo à un instant donné ne dit pas ce qui est venu d'abord. La dépression a peut-être fait prendre le somnifère : ce serait alors une causalité inverse."
     sources: [hill-2005]
 
   - id: forest-q
@@ -118,8 +118,8 @@ questions:
       - { text: "La plupart des essais négatifs étaient absents ou présentés comme positifs", correct: true }
       - { text: "Une fois tous les essais comptés, les antidépresseurs n'avaient plus d'effet" }
       - { text: "L'effet moyen était surestimé dans les revues", correct: true }
-    explanation: "37 essais positifs sur 38 étaient publiés fidèlement, contre 3 sur 36 pour les autres. L'effet passait de 0,41 à 0,31 : plus petit, mais présent."
-    sources: [pubbias-2015]
+    explanation: "37 essais positifs sur 38 étaient publiés fidèlement, contre 3 sur 36 pour les autres. L'effet passait de 0,41 à 0,31 : plus petit, mais présent. Ce n'est pas une raison d'arrêter son traitement : l'arrêt se fait avec un médecin, et progressivement."
+    sources: [pubbias-2015, has-depression-2017]
 
   - id: grade-q
     type: qru
@@ -138,11 +138,11 @@ questions:
     tracks: [all]
     stem: "Une recommandation porte la mention « accord d'experts ». Que faut-il comprendre ?"
     options:
-      - { text: "Elle est sans valeur" }
+      - { text: "Il existe des études, mais elles sont de niveau 4" }
       - { text: "Elle s'appuie sur une méta-analyse" }
       - { text: "Il n'y a pas d'étude suffisante ; elle peut tout de même être forte", correct: true }
       - { text: "Elle est de niveau 1" }
-    explanation: "Le grade décrit la preuve disponible, pas l'importance de l'action. L'absence d'essai peut avoir une raison éthique ou technique."
+    explanation: "Le grade décrit la preuve disponible, pas l'importance de l'action. Des études de niveau 4 donneraient un grade C. L'absence d'essai peut avoir une raison éthique ou technique."
     sources: [has-preuve-2013]
 
   - id: reeduc-serie
@@ -166,8 +166,8 @@ questions:
       - { text: "La dépression elle-même, ou le tabac, peut expliquer une partie du lien", correct: true }
       - { text: "L'étude donne un risque absolu trop élevé" }
       - { text: "L'odds ratio ne dit pas combien d'enfants de plus sont touchés", correct: true }
-    explanation: "Biais de mémoire, confusion, et absence de risque absolu : trois raisons de compléter avec une cohorte. L'étude cas-témoins ne donne pas de risque absolu."
-    sources: [pharmacoepi-2022, plans-essais-2024]
+    explanation: "Biais de mémoire, confusion, et absence de risque absolu : trois raisons de compléter avec une cohorte. L'étude cas-témoins ne donne pas directement de risque absolu. Ces limites ne prouvent pas non plus que le médicament est sûr : la femme enceinte n'arrête pas seule son traitement, elle en parle à son prescripteur."
+    sources: [pharmacoepi-2022, plans-essais-2024, has-depression-2017]
 
   - id: cas-article
     type: qrm
@@ -177,7 +177,7 @@ questions:
       - { text: "Les départs inégaux peuvent créer un biais d'attrition", correct: true }
       - { text: "L'analyse n'est pas en intention de traiter", correct: true }
       - { text: "L'essai est frauduleux, puisque le fabricant l'a payé" }
-      - { text: "Le bénéfice est probablement surestimé si ceux qui allaient mal sont partis", correct: true }
+      - { text: "Le bénéfice est probablement surestimé si ceux qui allaient mal sont partis du groupe traité", correct: true }
     explanation: "Trois fois plus de départs sous traitement : il faut savoir pourquoi. Le financement est une raison de vérifier, pas une preuve de fraude."
     sources: [itt-2016, consort-2025, randomisation-2024]
 
@@ -188,3 +188,27 @@ questions:
     answer: "2,4"
     explanation: "(30 × 85) / (70 × 15) = 2 550 / 1 050 = 2,43, soit 2,4."
     sources: [or-2021]
+
+  - id: entonnoir-q
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un graphique en entonnoir porte sur un événement redouté, la rechute. L'axe est un risque relatif : à gauche, le traitement fait mieux. Il manque des petites études en bas à droite. Que soupçonner ?"
+    options:
+      - { text: "Des petites études favorables n'ont pas été publiées : l'effet paraît trop petit" }
+      - { text: "Des petites études peu favorables n'ont pas été publiées : l'effet paraît trop grand", correct: true }
+      - { text: "Les grandes études sont fausses" }
+      - { text: "Le biais de publication est prouvé" }
+    explanation: "À droite, le traitement fait moins bien : ce sont ces études qui manquent, et la moyenne penche vers le bénéfice. C'est un soupçon : de petites études peuvent différer pour d'autres raisons."
+    sources: [meta-2018, pubbias-2015]
+
+  - id: sens-biais
+    type: qru
+    tracks: [all]
+    stem: "Dans une étude d'observation, un médicament puissant est surtout donné aux malades les plus graves. On compare les décès avec ceux des malades non traités, sans ajuster. Dans quel sens le biais pousse-t-il ?"
+    options:
+      - { text: "Le médicament paraît meilleur qu'il n'est" }
+      - { text: "Le médicament paraît moins bon qu'il n'est", correct: true }
+      - { text: "Aucun sens : ce biais ne joue que si l'étude est petite" }
+      - { text: "Dans les deux sens à la fois, ce qui s'annule" }
+    explanation: "C'est une confusion par l'indication : la gravité augmente à elle seule les décès dans le groupe traité. Une étude plus grande n'y changerait rien."
+    sources: [pharmacoepi-2022]

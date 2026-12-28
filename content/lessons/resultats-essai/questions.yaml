@@ -12,10 +12,10 @@ questions:
   - id: calc-nst
     type: calcul
     tracks: [all]
-    stem: "Sur 3 ans, 45 malades sur 300 ont l'événement sans traitement, et 30 sur 300 avec. Quel est le nombre de sujets à traiter pendant 3 ans pour éviter un événement ?"
+    stem: "Sur 3 ans, 150 malades sur 1 000 ont l'événement sans traitement, et 100 sur 1 000 avec. La différence est démontrée. Quel est le nombre de sujets à traiter pendant 3 ans pour éviter un événement ?"
     answer: "20"
-    explanation: "Risques : 15 % et 10 %. Réduction absolue : 5 points, soit 0,05. NST : 1 / 0,05 = 20."
-    sources: [arr-2016, nnt-2017]
+    explanation: "Risques : 15 % et 10 %. Réduction absolue : 5 points, soit 0,05. NST : 1 / 0,05 = 20. L'intervalle de confiance à 95 % de la réduction va de 2,1 à 7,9 points (calcul du site) : il ne contient pas 0, donc le NST peut se présenter comme un bénéfice."
+    sources: [arr-2016, nnt-2017, nnt-richard-2011]
 
   - id: calc-rrr
     type: calcul
@@ -33,7 +33,7 @@ questions:
       - { text: "La valeur de P" }
       - { text: "Le risque des personnes non traitées", correct: true }
       - { text: "Le mécanisme d'action du traitement" }
-      - { text: "Le nombre de pays où l'essai a eu lieu" }
+      - { text: "Le nombre de malades dans l'essai" }
     explanation: "Sans le risque de base, on ne peut pas calculer la réduction absolue. Moins 40 % peut représenter 20 personnes sur 100, ou une sur 1 000."
     sources: [arr-2016]
 
@@ -76,14 +76,14 @@ questions:
   - id: dexa-bronchio
     type: qru
     tracks: [all]
-    stem: "Dans la bronchiolite, la dexaméthasone change le taux d'hospitalisation de −1,3 point, IC 95 % de −9,2 à +6,5. Que conclure ?"
+    stem: "Dans la bronchiolite, la dexaméthasone change le taux d'hospitalisation de −1,3 point (négatif : moins d'hospitalisations), IC 95 % de −9,2 à +6,5. Que conclure ?"
     options:
       - { text: "Elle réduit les hospitalisations" }
       - { text: "Il est prouvé qu'elle n'a aucun effet" }
       - { text: "Cet essai ne permet pas de conclure : un bénéfice comme un effet nuisible restent possibles", correct: true }
       - { text: "Elle augmente les hospitalisations" }
-    explanation: "L'intervalle contient 0, mais il est large. Il est compatible avec 9 hospitalisations évitées sur 100 comme avec 6 de plus."
-    sources: [ic-2015]
+    explanation: "L'intervalle contient 0, et il est large. Il est compatible avec environ 9 hospitalisations évitées sur 100 comme avec 6 ou 7 de plus. En pratique, la HAS (2019) ne recommande pas les corticoïdes par la bouche ou en injection dans un premier épisode de bronchiolite, chez le nourrisson de moins de 12 mois (grade C : faible niveau de preuve) : on n'essaie donc pas la dexaméthasone."
+    sources: [ic-2015, has-bronchiolite-2019]
 
   - id: stat-clin
     type: qru
@@ -91,9 +91,9 @@ questions:
     stem: "Un sirop raccourcit un rhume de 7 jours à 6 jours et 22 heures (P inférieur à 0,001, 12 000 personnes). Quelle est la meilleure lecture ?"
     options:
       - { text: "L'effet est important, car P est très petit" }
-      - { text: "Le résultat est dû au hasard" }
+      - { text: "L'effet compte pour les malades, puisqu'il est démontré chez 12 000 personnes" }
       - { text: "La différence est significative, mais trop petite pour changer la vie des malades", correct: true }
-      - { text: "L'essai est trop petit pour conclure" }
+      - { text: "La différence n'est pas démontrée, car elle est trop petite" }
     explanation: "Deux heures de moins : c'est statistiquement significatif, grâce au grand nombre de personnes, mais pas pertinent pour les malades."
     sources: [clinsig-2021, pvalue-2016]
 
@@ -103,8 +103,8 @@ questions:
     stem: "Mme Lenoir (personnage fictif) est tirée au sort dans le groupe « exercices ». Elle n'en fait aucun. Dans quel groupe l'analyse-t-on, en intention de traiter ?"
     options:
       - { text: "Dans le groupe « exercices »", correct: true }
-      - { text: "Dans le groupe témoin" }
-      - { text: "Dans aucun groupe" }
+      - { text: "Dans le groupe témoin, car elle n'a fait aucun exercice" }
+      - { text: "Dans aucun groupe, car elle n'a pas suivi le protocole" }
       - { text: "Dans un troisième groupe, à part" }
     explanation: "On garde le groupe du tirage au sort, quoi qu'il se passe ensuite. C'est ce qui garde les groupes comparables."
     sources: [itt-2016]
@@ -112,13 +112,13 @@ questions:
   - id: itt-pp-lire
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Un essai : pas de différence en intention de traiter, grande différence per protocole. Quelle conclusion est la plus prudente ?"
+    stem: "Un essai de supériorité : pas de différence significative en intention de traiter, grande différence per protocole. Quelle conclusion est la plus prudente ?"
     options:
       - { text: "Le traitement marche : l'analyse per protocole est plus juste" }
       - { text: "Le bénéfice n'est pas démontré ; ceux qui ont suivi le protocole sont peut-être différents des autres", correct: true }
       - { text: "Les deux analyses se valent : on retient la moyenne des deux" }
       - { text: "Le tirage au sort a échoué" }
-    explanation: "Le per protocole casse la comparabilité du tirage au sort et tend à exagérer l'effet. L'intention de traiter reste l'analyse de référence."
+    explanation: "Le per protocole casse la comparabilité du tirage au sort et tend à exagérer l'effet. Dans un essai de supériorité, l'intention de traiter reste l'analyse de référence."
     sources: [itt-2016]
 
   - id: sousgroupe-q
@@ -148,7 +148,7 @@ questions:
   - id: nnh-calc
     type: calcul
     tracks: [medecine, pharmacie]
-    stem: "Un médicament provoque une hémorragie chez 3,5 % des traités, contre 1,5 % des témoins, sur un an. Combien de personnes traiter pendant un an pour causer une hémorragie de plus ?"
+    stem: "Un médicament provoque une hémorragie chez 3,5 % des traités, contre 1,5 % des témoins, sur un an. La différence est démontrée. Combien de personnes traiter pendant un an pour causer une hémorragie de plus ?"
     answer: "50"
     explanation: "Augmentation absolue : 2 points, soit 0,02. 1 / 0,02 = 50 : c'est le nombre de sujets pour nuire."
     sources: [nnt-2017]
@@ -168,7 +168,7 @@ questions:
   - id: nst-arrondi
     type: calcul
     tracks: [all]
-    stem: "Sur 1 an, un risque passe de 10 % à 7 %. Quel est le nombre de sujets à traiter pendant 1 an, arrondi selon l'usage ?"
+    stem: "Sur 1 an, un risque passe de 10 % à 7 % ; la différence est démontrée. Quel est le nombre de sujets à traiter pendant 1 an, arrondi selon l'usage ?"
     answer: "34"
     explanation: "RRA : 3 points, soit 0,03. 1 / 0,03 = 33,3. On arrondit vers le haut : 34."
     sources: [arr-2016, nnt-2017]
@@ -184,11 +184,35 @@ questions:
   - id: petit-essai
     type: qru
     tracks: [all]
-    stem: "Un essai de 24 personnes trouve 12 points de baisse, IC 95 % de −35 à +11. Quelle phrase est juste ?"
+    stem: "Un essai de 24 personnes compare le risque d'un événement redouté : traité moins témoin, −12 points, IC 95 % de −35 à +11. Un chiffre négatif veut dire moins d'événements avec le traitement. Quelle phrase est juste ?"
     options:
       - { text: "Le traitement est inefficace" }
       - { text: "Le traitement réduit le risque de 12 points, c'est démontré" }
       - { text: "Le traitement est dangereux, car l'intervalle va jusqu'à +11" }
-      - { text: "L'essai manque de puissance : un grand bénéfice comme un danger restent possibles", correct: true }
+      - { text: "L'intervalle est très large : un grand bénéfice comme un danger restent possibles", correct: true }
     explanation: "Peu de personnes, donc un intervalle très large. Il contient 0 : la différence n'est pas démontrée, et l'absence d'effet non plus."
     sources: [pvalue-2016, ich-e9]
+
+  - id: noninf-ic
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Essai de non-infériorité, marge fixée avant : 5 points. Guérisons, nouveau moins ancien : −1 point, IC 95 % de −4 à +2, en intention de traiter comme per protocole. Que conclure ?"
+    options:
+      - { text: "Rien : l'intervalle contient 0" }
+      - { text: "Le nouveau traitement est non inférieur : tout l'intervalle est au-dessus de −5", correct: true }
+      - { text: "Les deux traitements ont exactement le même effet" }
+      - { text: "Le nouveau traitement est inférieur, car −1 est négatif" }
+    explanation: "On compare l'intervalle à la marge, pas à 0. Une perte plus petite que la marge reste possible : non inférieur ne veut pas dire aussi bon. Les deux analyses concordent, ce qui est nécessaire ici."
+    sources: [ich-e9, ema-switching-2000]
+
+  - id: principal-negatif
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Critère principal, les décès : HR 0,95, IC 95 % de 0,82 à 1,10. Parmi dix critères secondaires, un seul est significatif : la fatigue, P = 0,03. Quelle lecture est la plus prudente ?"
+    options:
+      - { text: "L'essai est positif, grâce à la fatigue" }
+      - { text: "Il est prouvé que le traitement ne change rien aux décès" }
+      - { text: "Le bénéfice sur les décès n'est pas démontré, et la fatigue est une piste à vérifier", correct: true }
+      - { text: "La fatigue devient le critère principal" }
+    explanation: "Avec dix critères testés, un résultat significatif peut venir du hasard. Le critère principal se choisit avant l'essai et ne se change pas après avoir vu les résultats. Non significatif ne veut pas dire sans effet."
+    sources: [ich-e9, pvalue-2016]
