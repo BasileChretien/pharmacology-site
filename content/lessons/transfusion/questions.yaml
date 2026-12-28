@@ -6,23 +6,23 @@ questions:
     tracks: [all]
     stem: "Une femme de 84 ans, insuffisante cardiaque, reçoit une deuxième poche. Elle s'essouffle, sa tension monte à 185/95. Que faire en premier ?"
     options:
-      - { text: "Ralentir et surveiller" }
-      - { text: "Donner du paracétamol et poursuivre" }
-      - { text: "Arrêter la transfusion, l'asseoir et appeler le médecin", correct: true }
-      - { text: "Passer la fin de la poche plus vite" }
-    explanation: "Le tableau évoque une surcharge. On arrête d'abord. Oxygène et diurétique viennent ensuite."
+      - { text: "Ralentir la poche, l'asseoir, reprendre la tension dans 15 minutes" }
+      - { text: "Laisser couler la poche, donner de l'oxygène, appeler" }
+      - { text: "Arrêter la poche, garder la voie, l'asseoir, appeler", correct: true }
+      - { text: "Arrêter la poche, retirer la voie, appeler" }
+    explanation: "Le tableau évoque une surcharge. On arrête d'abord : ralentir ne suffit pas. On garde la voie avec un soluté, pour les médicaments. Oxygène et diurétique viennent ensuite."
     sources: [ansm-hemovigilance-2024, has-cgr-2014]
 
   - id: abo-signes
     type: qrm
     tracks: [infirmier, medecine, pharmacie, maieutique]
-    stem: "Trois minutes après le début d'une poche de globules rouges, le patient frissonne et a très mal au dos. Quels gestes sont justes ?"
+    stem: "Trois minutes après le début d'une poche de globules rouges, le patient frissonne et a une forte douleur lombaire (le bas du dos). Quels gestes sont justes ?"
     options:
       - { text: "Arrêter la transfusion", correct: true }
       - { text: "Garder la voie veineuse", correct: true }
       - { text: "Vérifier l'identité, la poche et le carton", correct: true }
-      - { text: "Reprendre plus lentement après dix minutes" }
-    explanation: "Une incompatibilité ABO est possible. On ne reprend pas cette poche."
+      - { text: "Reprendre la même poche plus lentement si la douleur passe" }
+    explanation: "Une incompatibilité ABO est possible. On ne reprend pas cette poche, même si la douleur passe."
     sources: [sfts-hemovigilance-2019, instruction-transfusion-2026]
 
   - id: carton-lecture
@@ -33,8 +33,8 @@ questions:
       - { text: "Le patient est AB et la poche O : compatible", correct: true }
       - { text: "Le patient est O et la poche AB : incompatible" }
       - { text: "Le patient est AB et la poche O : incompatible" }
-      - { text: "Le carton est raté" }
-    explanation: "Une réaction montre que l'antigène est présent. Le patient a A et B. La poche n'en a aucun : elle convient."
+      - { text: "Le patient est AB et la poche AB : compatible" }
+    explanation: "Une réaction montre que l'antigène est présent. Le patient a A et B. La poche n'en a aucun : elle convient. Il reste à vérifier que ces deux groupes sont ceux des documents."
     sources: [instruction-transfusion-2026, has-cgr-2014]
 
   - id: plasma-ab
@@ -54,31 +54,31 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Sous chimiothérapie, une patiente a 15 G/L de plaquettes et 39 °C. Elle ne saigne pas. Que faire pour les plaquettes ?"
     options:
-      - { text: "Attendre 10 G/L" }
-      - { text: "Transfuser, car la fièvre fait passer le seuil à 20 G/L", correct: true }
+      - { text: "Ne pas transfuser : elle est au-dessus de 10 G/L" }
+      - { text: "Transfuser des plaquettes maintenant", correct: true }
       - { text: "Transfuser seulement si elle saigne" }
-      - { text: "Donner du plasma" }
+      - { text: "Transfuser du plasma" }
     explanation: "Sans facteur de risque, le seuil est de 10 G/L. Avec une fièvre à 38,5 °C ou plus, il monte à 20 G/L."
     sources: [has-plaquettes-2015]
 
   - id: dent-plaquettes
     type: qru
     tracks: [odontologie, medecine, pharmacie]
-    stem: "Une extraction dentaire est nécessaire. Le patient a 28 G/L de plaquettes. Quelle est la bonne conduite ?"
+    stem: "Une extraction dentaire est nécessaire. Le patient, sous chimiothérapie, a 28 G/L de plaquettes. Quelle est la bonne conduite ?"
     options:
       - { text: "Extraire au cabinet avec une suture" }
       - { text: "Extraire au cabinet après avoir donné de l'acide tranexamique" }
       - { text: "Organiser le soin à l'hôpital, avec des plaquettes au-dessus de 50 G/L", correct: true }
       - { text: "Extraire après un bain de bouche" }
-    explanation: "Le seuil pour une extraction est de 50 G/L. L'acide tranexamique et la suture aident, mais ne remplacent pas les plaquettes."
+    explanation: "Sous chimiothérapie, le seuil pour une extraction est de 50 G/L. L'acide tranexamique et la suture aident, mais ne remplacent pas les plaquettes."
     sources: [has-plaquettes-2015]
 
   - id: debit-calcul
     type: calcul
     tracks: [infirmier, medecine, pharmacie, maieutique]
-    stem: "Une poche de 300 mL doit passer en 2 heures avec une tubulure de 15 gouttes par mL. Quel débit, en gouttes par minute ? Arrondissez à l'unité."
-    answer: "38"
-    explanation: "300 ÷ 120 = 2,5 mL par minute. 2,5 × 15 = 37,5, soit 38 gouttes par minute."
+    stem: "Une poche de 300 mL doit passer en 2 h 30 avec une tubulure de 15 gouttes par mL. Quel débit moyen, en gouttes par minute ?"
+    answer: "30"
+    explanation: "2 h 30 = 150 minutes. 300 ÷ 150 = 2 mL par minute. 2 × 15 = 30 gouttes par minute."
     sources: [has-cgr-2014]
 
   - id: plasma-calcul
@@ -102,9 +102,9 @@ questions:
     tracks: [infirmier, medecine, pharmacie, maieutique]
     stem: "Pendant une transfusion, la température passe de 37 à 38,6 °C, avec des frissons. La patiente se sent assez bien. Que faire ?"
     options:
-      - { text: "Donner du paracétamol et continuer" }
-      - { text: "Continuer, car c'est toujours bénin" }
-      - { text: "Ralentir de moitié" }
+      - { text: "Donner du paracétamol, continuer, et reprendre la température dans 30 minutes" }
+      - { text: "Continuer : une fièvre isolée est le plus souvent bénigne" }
+      - { text: "Ralentir de moitié et appeler si la fièvre dépasse 39 °C" }
       - { text: "Arrêter, appeler, et chercher une infection ou une incompatibilité", correct: true }
     explanation: "La réaction fébrile bénigne est un diagnostic d'élimination. Le paracétamol donné en continuant masquerait une cause grave."
     sources: [ansm-rfnh-2018, instruction-transfusion-2026]
@@ -115,40 +115,64 @@ questions:
     stem: "Que vérifie-t-on au lit du patient avant chaque poche de globules rouges ?"
     options:
       - { text: "Son identité, qu'il énonce lui-même", correct: true }
-      - { text: "Le groupe, la RAI et le numéro de la poche", correct: true }
+      - { text: "Le numéro et le groupe de la poche : les mêmes que sur la fiche de délivrance", correct: true }
       - { text: "La compatibilité ABO, sur le carton", correct: true }
       - { text: "Le taux de plaquettes du jour" }
-    explanation: "Le contrôle est fait par la personne qui transfuse, pour chaque poche, sans interruption."
+    explanation: "La poche doit correspondre à la fiche de délivrance, et son groupe être compatible avec celui du patient. La RAI, elle, est un document du patient : on vérifie son identité et sa date de validité. La personne qui transfuse fait ce contrôle pour chaque poche, sans interruption."
     sources: [instruction-transfusion-2026]
 
   - id: seuil-tolerance
     type: qru
     tracks: [medecine, pharmacie, infirmier, maieutique]
-    stem: "Une femme de 83 ans, 50 kg, sans maladie du cœur connue, a 8,6 g/dL d'hémoglobine. Elle est essoufflée et a mal dans la poitrine en marchant. Que proposer ?"
+    stem: "Une femme de 83 ans, 50 kg, sans maladie du cœur connue, a 8,6 g/dL d'hémoglobine. Elle est essoufflée et a mal dans la poitrine en marchant. Que proposer pour la transfusion ?"
     options:
       - { text: "Pas de transfusion : elle est au-dessus de 7 g/dL" }
       - { text: "Une poche, lentement, puis réévaluer", correct: true }
       - { text: "Deux poches d'emblée pour dépasser 10 g/dL" }
       - { text: "Du plasma, moins risqué à son âge" }
-    explanation: "L'anémie est mal supportée : le seuil passe à 10 g/dL. À 50 kg, une poche apporte environ 1,5 g/dL : on commence par une."
+    explanation: "L'anémie est mal supportée : le seuil passe à 10 g/dL. À 50 kg, une poche apporte environ 1,5 g/dL : on commence par une. La douleur dans la poitrine peut venir des artères du cœur : le médecin en cherche la cause en même temps."
     sources: [has-cgr-2014, had-cgr-2021]
 
   - id: taco-trali
     type: qru
     tracks: [medecine, pharmacie, infirmier, maieutique]
-    stem: "Deux heures après du plasma, un homme de 45 ans au cœur sain est essoufflé, fiévreux, avec une tension à 90/50. Rien n'évoque une surcharge. À quoi pense-t-on d'abord ?"
+    stem: "Deux heures après du plasma, un homme de 45 ans au cœur sain est essoufflé, avec une tension à 90/50. Ni fièvre, ni plaques, ni signe de surcharge. À quoi pense-t-on d'abord ?"
     options:
       - { text: "Une surcharge (TACO)" }
       - { text: "Une réaction fébrile bénigne" }
       - { text: "Une allo-immunisation" }
       - { text: "Une lésion du poumon (TRALI)", correct: true }
-    explanation: "Moins de 6 heures, tension basse, cœur sain : c'est un tableau de TRALI. On cherche aussi une infection de la poche. Dans la surcharge, la tension monte."
+    explanation: "Moins de 6 heures, tension basse, cœur sain : c'est un tableau de TRALI. La fièvre, fréquente, peut manquer. On cherche aussi, sans attendre, une infection de la poche et une allergie grave. Dans la surcharge, la tension monte."
     sources: [ansm-trali-2023]
 
   - id: gain-calcul
     type: calcul
     tracks: [medecine, pharmacie, infirmier, maieutique]
-    stem: "Une patiente de 50 kg a 6,5 g/dL. À ce poids, une poche apporte environ 1,5 g/dL. Quel taux attend-on après une poche, en g/dL ?"
+    stem: "Une patiente de 50 kg a 6,5 g/dL, sans hémorragie. On prescrit le nombre de poches prévu par la règle, puis on réévalue. À ce poids, une poche apporte environ 1,5 g/dL. Quel taux attend-on à ce moment-là, en g/dL ?"
     answer: "8"
-    explanation: "6,5 + 1,5 = 8 g/dL. C'est une estimation : on contrôle le taux et la tolérance avant de décider d'une autre poche."
-    sources: [had-cgr-2021]
+    explanation: "La règle est une seule poche : 6,5 + 1,5 = 8 g/dL. C'est une estimation : on contrôle le taux et la tolérance avant de décider d'une autre poche."
+    sources: [had-cgr-2021, instruction-transfusion-2026]
+
+  - id: hemolyse-retardee
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Six jours après une transfusion bien passée, une femme a la peau jaune et des urines foncées. Son hémoglobine est retombée. Elle a eu trois enfants. À quoi pense-t-on d'abord ?"
+    options:
+      - { text: "Une incompatibilité ABO" }
+      - { text: "Une hémolyse retardée", correct: true }
+      - { text: "Une surcharge" }
+      - { text: "Une réaction fébrile non hémolytique" }
+    explanation: "Un anticorps acquis pendant une grossesse était devenu indétectable. La transfusion l'a fait revenir en quelques jours. Un accident ABO commence dès les premiers millilitres. On refait une RAI."
+    sources: [sfh-cours-2011, sfts-hemovigilance-2019]
+
+  - id: reeducation-essoufflement
+    type: qru
+    tracks: [reeducation, infirmier]
+    stem: "Un patient de 81 ans a fini sa transfusion il y a une heure. En séance, il s'essouffle dès qu'il s'allonge. Que faire ?"
+    options:
+      - { text: "Le laisser allongé au repos et finir plus doucement" }
+      - { text: "Arrêter la séance et noter le signe dans le dossier pour le lendemain" }
+      - { text: "L'asseoir et prévenir aussitôt le soignant", correct: true }
+      - { text: "Le faire marcher pour aider le retour du sang" }
+    explanation: "Une surcharge peut survenir dans les heures qui suivent. La surveillance dure au moins 2 heures après la fin. À domicile, on appelle le 15."
+    sources: [has-cgr-2014, instruction-transfusion-2026]

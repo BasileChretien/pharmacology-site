@@ -22,7 +22,7 @@ questions:
 
   - id: q-debit
     type: calcul
-    tracks: [all]
+    tracks: [medecine, pharmacie, infirmier, maieutique]
     stem: "Un patient fictif de 80 kg reçoit une perfusion d'HNF à 20 UI/kg/h. La seringue contient 500 UI/mL. Quel est le débit, en mL/h ?"
     answer: "3,2"
     explanation: "20 × 80 = 1 600 UI/h, puis 1 600 ÷ 500 = 3,2 mL/h."
@@ -39,7 +39,7 @@ questions:
   - id: q-tca
     type: qru
     tracks: [all]
-    stem: "Quel examen mesurer si l'on veut contrôler l'effet d'une HBPM ?"
+    stem: "Quel examen demander si l'on veut contrôler l'effet d'une HBPM ?"
     options:
       - { text: "Le TCA" }
       - { text: "L'activité anti-Xa", correct: true }
@@ -67,9 +67,9 @@ questions:
     options:
       - { text: "Des plaquettes passées de 300 à 270 G/L, sans autre signe" }
       - { text: "Des plaquettes passées de 300 à 150 G/L", correct: true }
-      - { text: "Une phlébite apparue sous traitement", correct: true }
+      - { text: "Une thrombose veineuse (phlébite) apparue sous traitement", correct: true }
       - { text: "Une plaque douloureuse au point d'injection", correct: true }
-    explanation: "Une baisse de 30 à 50 % suffit, même au-dessus de 100 G/L. Une thrombose ou une lésion douloureuse au point d'injection sous héparine sont aussi des signes d'alerte."
+    explanation: "Une baisse d'au moins 30 % suffit, même au-dessus de 100 G/L. Une thrombose ou une lésion douloureuse au point d'injection sous héparine sont aussi des signes d'alerte."
     sources: [rcp-hnf, rcp-lovenox]
 
   - id: q-tih-conduite
@@ -82,7 +82,7 @@ questions:
       - { text: "Une antivitamine K seule, tout de suite" }
       - { text: "Aucun produit tant que les plaquettes sont basses" }
     explanation: "La TIH provoque des thromboses : il faut anticoaguler, sans héparine. Une antivitamine K donnée avant la normalisation des plaquettes peut aggraver la thrombose."
-    sources: [rcp-hnf]
+    sources: [rcp-hnf, sfar-tih-2003]
 
   - id: q-protamine
     type: qru
@@ -111,10 +111,10 @@ questions:
     tracks: [maieutique, medecine]
     stem: "Une patiente à la fonction rénale normale a reçu une dose préventive d'énoxaparine à 6 h. À partir de quelle heure une péridurale est-elle possible, au regard de ce délai ?"
     options:
-      - { text: "10 h" }
-      - { text: "18 h", correct: true }
-      - { text: "12 h" }
-      - { text: "6 h le lendemain" }
+      - { text: "À 10 h" }
+      - { text: "À midi" }
+      - { text: "À 18 h", correct: true }
+      - { text: "À 6 h le lendemain" }
     explanation: "Il faut au moins 12 heures après une dose préventive, 24 heures après une dose curative."
     sources: [rcp-lovenox]
 
@@ -135,29 +135,73 @@ questions:
       - { text: "Réduire la dose", correct: true }
       - { text: "Remplacer par le fondaparinux à la même dose" }
       - { text: "Doubler l'intervalle et augmenter chaque dose" }
-    explanation: "Entre 15 et 30 mL/min, la dose d'énoxaparine est réduite, car elle s'accumule. Le fondaparinux est contre-indiqué au-dessous de 30 mL/min."
-    sources: [rcp-lovenox, sfmu-2024]
+    explanation: "Entre 15 et 30 mL/min, la dose d'énoxaparine est réduite, car elle s'accumule. À dose curative, le fondaparinux est contre-indiqué au-dessous de 30 mL/min."
+    sources: [rcp-lovenox, rcp-arixtra]
 
   - id: q-hep-dentaire
     type: qru
     tracks: [odontologie]
     stem: "Un patient sous énoxaparine à dose curative doit avoir des avulsions dans trois quadrants. Que faire ?"
     options:
-      - { text: "Extraire aujourd'hui, sans prévenir personne" }
-      - { text: "Dire au patient de sauter ses injections pendant une semaine" }
-      - { text: "Contacter le prescripteur, qui peut arrêter l'énoxaparine 24 heures avant", correct: true }
-      - { text: "Doser le TCA pour décider" }
-    explanation: "L'acte est à risque élevé : l'arrêt, s'il est décidé, l'est par le prescripteur, 24 heures avant pour une HBPM. Aucun dosage n'est nécessaire avant l'intervention."
-    sources: [sfco-2015]
+      - { text: "Extraire sans rien changer, comme pour une avulsion simple" }
+      - { text: "Demander au patient d'arrêter lui-même 6 heures avant" }
+      - { text: "Voir avec le prescripteur un arrêt 24 heures avant", correct: true }
+      - { text: "Doser le TCA et extraire s'il est normal" }
+    explanation: "Au-delà de deux quadrants, l'acte est à risque élevé : l'arrêt, s'il est décidé, l'est par le prescripteur, 24 heures avant pour une HBPM. Ni TCA ni activité anti-Xa ne sont nécessaires avant l'intervention."
+    sources: [sfco-2015, gihp-2026]
 
   - id: q-hep-mollet
     type: qru
     tracks: [reeducation]
     stem: "Au 9e jour d'héparine après une prothèse de genou, un patient a un mollet nouvellement gonflé et douloureux. Quelle est la bonne lecture ?"
     options:
-      - { text: "L'héparine exclut une phlébite : poursuivre la séance" }
-      - { text: "C'est une suite normale de l'opération" }
-      - { text: "Une phlébite est possible, et même une thrombopénie induite par l'héparine : avis médical en urgence", correct: true }
-      - { text: "C'est un signe de surdosage en héparine" }
-    explanation: "Une thrombose qui apparaît sous héparine fait penser à une TIH, en général entre le 5e et le 21e jour. Il faut arrêter la séance et appeler le médecin."
+      - { text: "Une thrombose veineuse est exclue, puisqu'il reçoit une héparine" }
+      - { text: "C'est une suite normale de l'opération, à revoir à la prochaine séance" }
+      - { text: "Une thrombose veineuse est possible, peut-être par TIH : avis médical urgent", correct: true }
+      - { text: "C'est un signe de surdosage : l'héparine est à diminuer" }
+    explanation: "Une thrombose qui apparaît sous héparine fait penser à une thrombopénie induite par l'héparine (TIH), en général entre le 5e et le 21e jour. Le médecin doit être appelé aussitôt."
     sources: [rcp-hnf, sfar-tih-2003]
+
+  - id: q-tih-baisse
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Au 8e jour d'héparine, les plaquettes d'un patient fictif passent de 280 à 168 G/L. Quelle est la baisse, en pourcentage du chiffre de départ ?"
+    answer: "40"
+    explanation: "280 − 168 = 112, puis 112 ÷ 280 = 40 %. Le chiffre reste au-dessus de 100 G/L, mais une baisse d'au moins 30 % donne l'alerte : contrôle immédiat, et arrêt de l'héparine si la baisse est confirmée."
+    sources: [rcp-hnf]
+
+  - id: q-peridurale-rein
+    type: qru
+    tracks: [medecine, maieutique, infirmier]
+    stem: "Un patient dont la clairance de la créatinine est de 22 mL/min a reçu une dose curative d'énoxaparine. Quel délai envisager avant de retirer son cathéter péridural ?"
+    options:
+      - { text: "Au moins 12 heures" }
+      - { text: "Au moins 24 heures" }
+      - { text: "Au moins 48 heures", correct: true }
+      - { text: "Aucun : le délai ne concerne que la pose" }
+    explanation: "Après une dose curative, le délai est d'au moins 24 heures, pour la pose comme pour le retrait. Entre 15 et 30 mL/min, on envisage de le doubler."
+    sources: [rcp-lovenox]
+
+  - id: q-hep-resistance
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Malgré des doses élevées d'HNF, le TCA d'un patient de réanimation très inflammatoire reste bas. Que faire avant d'augmenter encore la dose ?"
+    options:
+      - { text: "Mesurer l'activité anti-Xa sur le même prélèvement que le TCA", correct: true }
+      - { text: "Mesurer l'INR sur le même prélèvement que le TCA" }
+      - { text: "Injecter de la protamine, puis reprendre l'HNF" }
+      - { text: "Continuer à augmenter la dose jusqu'à un TCA dans la cible" }
+    explanation: "Dans une résistance à l'héparine, la dose s'ajuste sur l'activité anti-Xa. Se fier au seul TCA expose à un surdosage quand la résistance cède."
+    sources: [rcp-hnf]
+
+  - id: q-enox-preventif
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif de 80 kg, à la fonction rénale normale, est hospitalisé pour une maladie aiguë. L'énoxaparine est prescrite pour prévenir une thrombose veineuse. Quelle dose prévoit le résumé des caractéristiques du produit ?"
+    options:
+      - { text: "8 000 UI, 2 fois par jour" }
+      - { text: "8 000 UI, 1 fois par jour" }
+      - { text: "4 000 UI, 1 fois par jour", correct: true }
+      - { text: "12 000 UI, 1 fois par jour" }
+    explanation: "La dose préventive est fixe : 4 000 UI une fois par jour, sans calcul selon le poids. 8 000 UI deux fois par jour (100 UI/kg) et 12 000 UI une fois par jour (150 UI/kg) sont des doses curatives."
+    sources: [rcp-lovenox]

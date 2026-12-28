@@ -10,7 +10,7 @@ questions:
       - { text: "Le facteur II", correct: true }
       - { text: "Le facteur VII", correct: true }
       - { text: "La protéine C", correct: true }
-    explanation: "Les facteurs II, VII, IX et X et les protéines C et S dépendent de la vitamine K. L'antithrombine est le levier des héparines."
+    explanation: "Les facteurs II, VII, IX et X et les protéines C et S dépendent de la vitamine K. L'antithrombine est la cible des héparines."
     sources: [rcp-coumadine]
 
   - id: q-premier
@@ -18,7 +18,7 @@ questions:
     tracks: [all]
     stem: "Parmi les facteurs II, VII, IX et X, lequel baisse le premier sous AVK ? Répondez par « facteur » suivi de son numéro."
     answer: "facteur VII"
-    explanation: "Sa demi-vie est de 6 heures, contre 2 à 3 jours pour les facteurs X et II."
+    explanation: "Sa demi-vie est de 6 heures, contre 2 à 3 jours pour les facteurs X et II. Le facteur IX se situe entre les deux."
     sources: [rcp-coumadine]
 
   - id: q-urgence
@@ -60,12 +60,12 @@ questions:
   - id: q-oubli
     type: qru
     tracks: [all]
-    stem: "Un patient prend son AVK à 19 h. À 23 h, il s'aperçoit de son oubli. Que faire ?"
+    stem: "Un patient doit prendre son AVK chaque soir à 19 h. À 23 h, il s'aperçoit qu'il l'a oublié. Que faire ?"
     options:
       - { text: "Sauter la dose" }
       - { text: "Prendre une double dose demain" }
       - { text: "Prendre la moitié de la dose" }
-      - { text: "Le prendre tout de suite", correct: true }
+      - { text: "Prendre la dose tout de suite", correct: true }
     explanation: "Il n'est en retard que de 4 heures : la dose peut être prise dans les 8 heures. L'oubli se note dans le carnet."
     sources: [rcp-coumadine, carnet-avk]
 
@@ -84,14 +84,14 @@ questions:
   - id: q-surdosage
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Cible 2,5 ; INR à 5 ; aucun saignement. Que prévoient les recommandations de 2024 ?"
+    stem: "Patient sous warfarine, cible 2,5 ; INR à 5 ; aucun saignement. Que faire ?"
     options:
       - { text: "Donner 10 mg de vitamine K" }
       - { text: "Injecter un concentré de complexe prothrombinique" }
-      - { text: "Sauter une prise et contrôler l'INR à 48-72 heures", correct: true }
-      - { text: "Ne rien changer" }
-    explanation: "Entre 4 et 6, on saute une prise, sans vitamine K, et on adapte la dose. On cherche la cause."
-    sources: [sfmu-2024]
+      - { text: "Sauter une prise et contrôler l'INR le lendemain", correct: true }
+      - { text: "Garder la même dose et contrôler l'INR dans un mois" }
+    explanation: "De 4 à moins de 6, on saute une prise, sans vitamine K. L'INR se contrôle le lendemain, on cherche la cause et on adapte la dose si besoin."
+    sources: [rcp-coumadine, rcp-previscan, has-avk-2008]
 
   - id: q-hemorragie
     type: qrm
@@ -101,9 +101,9 @@ questions:
       - { text: "Arrêter la warfarine", correct: true }
       - { text: "Attendre le résultat de l'INR pour traiter" }
       - { text: "Donner un concentré de complexe prothrombinique", correct: true }
-      - { text: "Donner 10 mg de vitamine K", correct: true }
-    explanation: "Les deux traitements se complètent. Dans une hémorragie intracrânienne, on n'attend pas l'INR ; il est contrôlé dans les 30 minutes qui suivent."
-    sources: [sfmu-2024]
+      - { text: "Donner 10 mg de vitamine K, par la bouche ou en intraveineux lent", correct: true }
+    explanation: "Les deux traitements se complètent. Dans une hémorragie intracrânienne, on n'attend pas l'INR, sauf s'il arrive en quelques minutes ; il est contrôlé dans les 30 minutes qui suivent."
+    sources: [rcp-coumadine, has-avk-2008, sfmu-2024]
 
   - id: q-allaitement
     type: qru
@@ -149,7 +149,7 @@ questions:
       - { text: "Contrôler l'INR la semaine suivante" }
       - { text: "Appeler les urgences : un hématome musculaire profond est une hémorragie grave", correct: true }
       - { text: "Masser pour disperser l'hématome" }
-    explanation: "L'hématome musculaire profond et le syndrome de loge figurent parmi les hémorragies graves sous AVK."
+    explanation: "L'hématome musculaire profond figure parmi les hémorragies graves sous AVK. Le sang accumulé peut comprimer ce qui l'entoure : c'est le syndrome de loge."
     sources: [has-avk-2008]
 
   - id: q-epistaxis
@@ -158,8 +158,28 @@ questions:
     stem: "Un patient sous AVK, cible 2,5, saigne du nez ; le saignement cesse après compression. Son INR est à 7. Quel traitement du surdosage ?"
     options:
       - { text: "Un concentré de complexe prothrombinique" }
-      - { text: "La vitamine K seule, à petite dose, par la bouche", correct: true }
+      - { text: "Arrêter l'AVK et donner 1 à 2 mg de vitamine K par la bouche", correct: true }
       - { text: "Aucun, puisque le saignement a cessé" }
       - { text: "Une transfusion" }
-    explanation: "Le saignement n'est pas grave : on corrige le surdosage par la vitamine K, sans concentré de complexe prothrombinique, et on cherche la cause."
-    sources: [sfmu-2024, has-avk-2008]
+    explanation: "Le saignement n'est pas grave : on suit le même tableau que sans saignement. De 6 à moins de 10, on arrête l'AVK et on donne 1 à 2 mg de vitamine K, sans concentré de complexe prothrombinique. L'INR se contrôle le lendemain et on cherche la cause."
+    sources: [rcp-coumadine, has-avk-2008]
+
+  - id: q-ccp-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif de 64 kg, sous AVK, a une hémorragie grave. Son INR n'est pas disponible rapidement. À 25 UI/kg, combien d'UI de concentré de complexe prothrombinique cela représente-t-il ?"
+    answer: "1600"
+    explanation: "25 × 64 = 1 600 UI. Quand l'INR est connu, la dose suit le résumé des caractéristiques du produit. On y associe 10 mg de vitamine K."
+    sources: [has-avk-2008]
+
+  - id: q-valve-choix
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient porteur d'une valve cardiaque mécanique a besoin d'un anticoagulant par la bouche, à long terme. Lequel choisir ?"
+    options:
+      - { text: "Le rivaroxaban" }
+      - { text: "La warfarine", correct: true }
+      - { text: "L'apixaban" }
+      - { text: "La fluindione" }
+    explanation: "Avec une valve mécanique, on choisit un AVK : les anticoagulants oraux directs n'ont pas démontré leur efficacité pour prévenir les thromboses de valve. La fluindione ne sert plus à commencer un traitement."
+    sources: [has-fanv-2018, rcp-previscan]

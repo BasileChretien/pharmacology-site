@@ -53,7 +53,7 @@ cards:
     tracks: [all]
     front: "Combien de temps garde-t-on deux antiagrégants après un syndrome coronarien aigu ?"
     back: "12 mois le plus souvent. Moins si le risque de saigner est élevé. C'est le cardiologue qui décide."
-    sources: [esc-sca-2024, has-scc-2021]
+    sources: [rcp-ticagrelor, sfc-ccf-2023, has-scc-2021]
 
   - id: aap-duree-stent
     tier: 2
@@ -93,15 +93,15 @@ cards:
   - id: aap-dent
     tier: 1
     tracks: [all]
-    front: "Faut-il arrêter un antiagrégant avant d'arracher une dent ?"
-    back: "Non, qu'il y en ait un ou deux. On arrête le saignement sur place."
+    front: "Faut-il arrêter un antiagrégant avant d'arracher une dent simple ?"
+    back: "Non, qu'il y en ait un ou deux : c'est un geste à faible risque. On arrête le saignement sur place."
     sources: [sfco-2015]
 
   - id: aap-dent-haut-risque
     tier: 3
     tracks: [odontologie, medecine]
-    front: "Chirurgie orale à haut risque de saignement sous deux antiagrégants : que faire ?"
-    back: "Demander l'avis du médecin prescripteur : c'est obligatoire."
+    front: "Dent incluse, ou dents de plusieurs quarts de la bouche, sous deux antiagrégants : que faire ?"
+    back: "C'est un geste à haut risque de saignement : l'avis du médecin prescripteur est obligatoire."
     sources: [sfco-2015]
 
   - id: aap-plaquettes
@@ -115,12 +115,33 @@ cards:
     tier: 2
     tracks: [all]
     front: "Pourquoi ne pas donner de l'aspirine à toute personne sans maladie des artères ?"
-    back: "Elle évite quelques accidents, mais augmente les saignements graves, dont ceux du crâne."
-    sources: [aspirine-primaire-2023]
+    back: "Elle évite quelques accidents, mais augmente les saignements graves, dont ceux du crâne. La HAS recommande de ne pas la prescrire (octobre 2026)."
+    sources: [aspirine-primaire-2023, has-rcv-2026]
 
   - id: aap-preeclampsie
     tier: 2
     tracks: [maieutique, medecine]
-    front: "Aspirine contre la prééclampsie, texte français de 2015 : pour qui et quand ?"
-    back: "Femme qui a déjà eu une prééclampsie. Début avant 20 semaines, au moins jusqu'à 35 semaines."
-    sources: [sfhta-grossesse-2015]
+    front: "Aspirine contre la prééclampsie : pour qui, quand et à quelle dose ?"
+    back: "Femme qui a déjà eu une prééclampsie. 100 mg par jour, le soir. Début au mieux avant 16 semaines d'aménorrhée, jamais après 20, jusqu'à 36."
+    sources: [cngof-preeclampsie-2023, rcp-kardegic]
+
+  - id: aap-arret-operation
+    tier: 2
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Avant une grosse opération, combien de jours d'arrêt selon les RCP : clopidogrel, prasugrel, ticagrélor ?"
+    back: "Clopidogrel 7 jours, prasugrel au moins 7 jours, ticagrélor 5 jours. Seulement si le médecin décide l'arrêt."
+    sources: [rcp-clopidogrel-almus, rcp-prasugrel, rcp-ticagrelor]
+
+  - id: aap-aspirine-rein
+    tier: 3
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Aspirine à faible dose : sous quelle clairance de la créatinine est-elle contre-indiquée ?"
+    back: "Sous 30 mL/min. On appelle le prescripteur, qui doit confirmer ou changer."
+    sources: [rcp-kardegic]
+
+  - id: aap-ticagrelor-crane
+    tier: 3
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Quel saignement passé interdit le ticagrélor ?"
+    back: "Un saignement dans le crâne."
+    sources: [rcp-ticagrelor]

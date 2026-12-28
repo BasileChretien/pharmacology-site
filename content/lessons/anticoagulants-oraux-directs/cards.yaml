@@ -39,7 +39,7 @@ cards:
     tier: 2
     tracks: [medecine, pharmacie]
     front: "Phlébite : quelle est la phase de départ de chaque AOD ?"
-    back: "Apixaban : dose double pendant 7 jours. Rivaroxaban : 15 mg 2 fois par jour pendant 21 jours. Dabigatran : au moins 5 jours d'anticoagulant injectable avant."
+    back: "Apixaban : 10 mg 2 fois par jour pendant 7 jours. Rivaroxaban : 15 mg 2 fois par jour pendant 21 jours. Dabigatran : au moins 5 jours d'anticoagulant injectable avant."
     sources: [ema-eliquis, ema-xarelto, ema-pradaxa]
 
   - id: apixaban-criteres
@@ -53,7 +53,7 @@ cards:
     tier: 3
     tracks: [medecine, pharmacie]
     front: "Quand le dabigatran passe-t-il à 110 mg 2 fois par jour ?"
-    back: "À partir de 80 ans, ou avec le vérapamil, dans la fibrillation comme dans la thrombose. À discuter entre 75 et 80 ans ou si la clairance est de 30 à 50 mL/min."
+    back: "À partir de 80 ans, ou avec le vérapamil, dans la fibrillation comme dans la thrombose. À discuter entre 75 et 80 ans, si la clairance est de 30 à 50 mL/min, ou en cas de gastrite, d'œsophagite ou de reflux."
     sources: [ema-pradaxa]
 
   - id: aod-clairance
@@ -102,7 +102,7 @@ cards:
     tier: 3
     tracks: [all]
     front: "Chez quels patients les AOD ne conviennent-ils pas ?"
-    back: "Prothèse valvulaire cardiaque, syndrome des antiphospholipides avec thrombose, grossesse et allaitement, saignement actif important, maladie du foie avec trouble de la coagulation."
+    back: "Pour les trois : saignement actif important, maladie grave du foie, grossesse et allaitement, valve mécanique, syndrome des antiphospholipides avec thrombose. Le mot varie selon le produit. Exemple : prothèse valvulaire qui nécessite un anticoagulant, contre-indiqué avec le dabigatran, non recommandé avec les deux autres."
     sources: [ema-eliquis, ema-xarelto, ema-pradaxa]
 
   - id: aod-depuis-avk
@@ -116,7 +116,7 @@ cards:
     tier: 2
     tracks: [all]
     front: "Hémorragie grave sous AOD : que donner ?"
-    back: "Dabigatran : idarucizumab. Apixaban ou rivaroxaban : concentré de complexe prothrombinique, 25 à 50 UI/kg."
+    back: "Dabigatran : idarucizumab. Apixaban ou rivaroxaban : concentré de complexe prothrombinique, 25 à 50 UI/kg. Saignement dans le crâne ou choc : sans attendre le résultat du dosage, et 50 UI/kg pour le concentré."
     sources: [sfmu-2024]
 
   - id: aod-chirurgie
@@ -130,8 +130,8 @@ cards:
     tier: 3
     tracks: [odontologie]
     front: "Avulsion simple sous AOD : arrêter ? Doser l'INR ?"
-    back: "Ni l'un ni l'autre : l'AOD est poursuivi avec une hémostase locale, et aucun examen ne prédit le saignement. Éviter la clarithromycine."
-    sources: [sfco-2015]
+    back: "Ni l'un ni l'autre : l'AOD est poursuivi avec une hémostase locale, et aucun examen ne prédit le saignement. Clarithromycine : à éviter selon la chirurgie orale ; le RCP du rivaroxaban ne craint l'interaction que chez les patients à haut risque."
+    sources: [sfco-2015, gihp-2026, ema-xarelto]
 
   - id: aod-oubli-apixaban
     tier: 3
@@ -144,12 +144,19 @@ cards:
     tier: 3
     tracks: [medecine,pharmacie,infirmier]
     front: "Passage d'un AOD à une antivitamine K : pourquoi donner les deux quelques jours ?"
-    back: "L'antivitamine K met plusieurs jours à agir. Apixaban et rivaroxaban se poursuivent jusqu'à un INR d'au moins 2, mesuré juste avant la prise suivante d'apixaban ou au moins 24 h après le rivaroxaban."
+    back: "L'antivitamine K met plusieurs jours à agir. L'apixaban (au moins 2 jours) et le rivaroxaban se poursuivent jusqu'à un INR d'au moins 2, mesuré juste avant la prise suivante, et au moins 24 h après la dernière pour le rivaroxaban."
     sources: [ema-eliquis, ema-xarelto]
 
   - id: aod-ecraser
     tier: 3
     tracks: [pharmacie,infirmier]
-    front: "Un patient avale mal : quel AOD peut être écrasé ?"
-    back: "Le comprimé de rivaroxaban, dans de l'eau ou de la compote de pommes. La gélule de dabigatran ne s'ouvre pas."
-    sources: [ema-xarelto, ema-pradaxa]
+    front: "Un patient avale mal : quels AOD peuvent être écrasés ?"
+    back: "Les comprimés d'apixaban et de rivaroxaban, dans de l'eau ou de la compote de pommes. La gélule de dabigatran ne s'ouvre pas."
+    sources: [ema-eliquis, ema-xarelto, ema-pradaxa]
+
+  - id: aod-peridurale
+    tier: 3
+    tracks: [medecine, infirmier, maieutique]
+    front: "Péridurale ou rachianesthésie programmée chez un patient sous AOD : quand arrêter, et pourquoi ?"
+    back: "Dernière prise 5 jours avant (J-5). Le risque est un hématome qui comprime la moelle épinière, avec une paralysie parfois définitive."
+    sources: [gihp-2026, sfmu-2024, ema-eliquis, ema-xarelto]

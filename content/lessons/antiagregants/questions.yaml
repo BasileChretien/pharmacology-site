@@ -6,11 +6,11 @@ questions:
     tracks: [all]
     stem: "Un patient a reçu un stent il y a deux mois, après un infarctus. Il saigne un peu des gencives et veut arrêter ses deux antiagrégants. Que lui dire ?"
     options:
-      - { text: "Arrêter l'aspirine et garder l'autre, qui est plus fort" }
-      - { text: "Arrêter les deux le temps que les gencives guérissent" }
+      - { text: "Arrêter l'aspirine seulement : l'autre suffit à protéger le stent" }
+      - { text: "Arrêter les deux pendant trois jours, puis les reprendre" }
       - { text: "Ne rien arrêter et appeler son cardiologue", correct: true }
-      - { text: "Les prendre un jour sur deux" }
-    explanation: "Un arrêt trop tôt peut boucher le stent. Un saignement léger se surveille."
+      - { text: "Remplacer les deux par de l'ibuprofène le temps que les gencives guérissent" }
+    explanation: "Un arrêt trop tôt, même d'un seul des deux, peut boucher le stent. Un saignement léger se surveille et se signale."
     sources: [rcp-prasugrel, has-scc-2021]
 
   - id: q-cible
@@ -42,7 +42,7 @@ questions:
       - { text: "Oméprazole" }
       - { text: "Ésoméprazole" }
       - { text: "Ils le gênent tous autant" }
-    explanation: "L'oméprazole et l'ésoméprazole freinent nettement le CYP2C19. L'effet du pantoprazole est moindre."
+    explanation: "L'oméprazole et l'ésoméprazole freinent le CYP2C19. L'effet du pantoprazole est moindre."
     sources: [rcp-clopidogrel-almus]
 
   - id: q-prasugrel
@@ -96,34 +96,34 @@ questions:
     options:
       - { text: "Le rassurer sans l'examiner : c'est le ticagrélor" }
       - { text: "Arrêter le ticagrélor" }
-      - { text: "Le faire examiner pour chercher une cause au cœur ou au poumon", correct: true }
+      - { text: "Le faire examiner le jour même pour chercher une cause au cœur ou au poumon", correct: true }
       - { text: "Doubler l'aspirine" }
-    explanation: "Le ticagrélor peut essouffler, mais une insuffisance cardiaque ou une embolie aussi. S'il étouffe ou ne peut plus parler, c'est le 15."
+    explanation: "Le ticagrélor peut essouffler, mais une insuffisance cardiaque ou une embolie aussi. S'il étouffe, ne peut plus parler ou a mal dans la poitrine, c'est le 15."
     sources: [rcp-ticagrelor]
 
   - id: q-primaire
     type: qru
     tracks: [all]
-    stem: "Dans la synthèse de 2023 sur des personnes sans maladie des artères, que faisait l'aspirine ?"
+    stem: "Une personne sans maladie des artères veut prendre de l'aspirine chaque jour « pour protéger son cœur ». À quoi faut-il s'attendre ?"
     options:
-      - { text: "Moins d'accidents vasculaires, mais plus de saignements graves", correct: true }
+      - { text: "Un peu moins d'accidents vasculaires, mais plus de saignements graves", correct: true }
       - { text: "Moins d'accidents vasculaires et moins de saignements" }
       - { text: "Aucun effet, ni bon ni mauvais" }
       - { text: "Plus d'infarctus" }
-    explanation: "Accidents : 10 % de moins. Saignements dans le crâne : un tiers de plus. Autres saignements graves : deux tiers de plus."
-    sources: [aspirine-primaire-2023]
+    explanation: "Pour 1 000 personnes traitées 5 ans environ : 4 accidents de moins, mais 1 saignement dans le crâne et 5 autres saignements graves de plus. La HAS recommande de ne pas la prescrire (octobre 2026)."
+    sources: [aspirine-primaire-2023, has-rcv-2026]
 
   - id: q-ains
     type: qrm
     tracks: [all]
-    stem: "Un patient prend aspirine et ticagrélor. Que peut-on lui donner sans gêner ce traitement ni augmenter nettement le saignement ?"
+    stem: "Un patient prend aspirine et ticagrélor. Que peut-on lui donner sans gêner ce traitement ni ajouter un risque de saignement ?"
     options:
       - { text: "Paracétamol pour un mal de dos", correct: true }
       - { text: "Ibuprofène pour un mal de dos" }
       - { text: "Clarithromycine pour une angine" }
       - { text: "Aspirine 500 mg pour un mal de tête" }
       - { text: "Amoxicilline, si un antibiotique est utile", correct: true }
-    explanation: "L'AINS et l'aspirine à forte dose font saigner. La clarithromycine fait monter le ticagrélor."
+    explanation: "L'AINS et l'aspirine à forte dose font saigner. La clarithromycine bloque le CYP3A4 et fait monter le ticagrélor : contre-indiquée. L'amoxicilline ne figure pas dans les interactions décrites par les RCP de ces deux médicaments."
     sources: [rcp-ticagrelor, rcp-aspirine75]
 
   - id: q-saignement
@@ -153,25 +153,25 @@ questions:
   - id: q-preeclampsie
     type: qru
     tracks: [maieutique]
-    stem: "Une femme enceinte de 11 semaines a eu une prééclampsie à sa première grossesse. Que dit le texte français de 2015 ?"
+    stem: "Une femme enceinte de 11 semaines a eu une prééclampsie à sa première grossesse. Que lui proposer, avec le médecin ?"
     options:
       - { text: "Pas d'aspirine : elle est interdite toute la grossesse" }
-      - { text: "Aspirine à faible dose à commencer avant 20 semaines", correct: true }
-      - { text: "Aspirine à faible dose à commencer à 28 semaines" }
+      - { text: "Aspirine 100 mg le soir, à commencer avant 16 semaines", correct: true }
+      - { text: "Aspirine 100 mg le soir, à commencer à 28 semaines" }
       - { text: "Clopidogrel dès maintenant" }
-    explanation: "On commence avant 20 semaines, au mieux vers la fin du premier trimestre, et on poursuit au moins jusqu'à 35 semaines."
-    sources: [sfhta-grossesse-2015]
+    explanation: "On commence au mieux avant 16 semaines d'aménorrhée, jamais après 20, et on poursuit jusqu'à 36. Au-dessus de 100 mg par jour, l'aspirine est contre-indiquée à partir de 24 semaines."
+    sources: [cngof-preeclampsie-2023, rcp-kardegic]
 
   - id: q-infirmier
     type: qru
     tracks: [infirmier]
-    stem: "Un patient sous deux antiagrégants a des selles noires et le pouls à 115. La prise de 8 h l'attend. Que faire ?"
+    stem: "À l'hôpital, un patient sous deux antiagrégants a des selles noires et le pouls à 115. La prise de 8 h l'attend. Que faire ?"
     options:
       - { text: "Donner la prise et noter dans le dossier" }
       - { text: "Sauter la prise et le signaler à la relève" }
       - { text: "Appeler le médecin tout de suite, avant de donner", correct: true }
       - { text: "Donner la prise avec un repas" }
-    explanation: "Selles noires et pouls rapide : un saignement digestif est probable. La décision est médicale."
+    explanation: "Selles noires et pouls rapide : un saignement digestif est probable. La décision est médicale. Au domicile, ce serait le 15."
     sources: [rcp-ticagrelor, rcp-aspirine75]
 
   - id: q-podologue
@@ -185,3 +185,15 @@ questions:
       - { text: "Demander au patient de sauter la prise du matin" }
     explanation: "Le saignement dure un peu plus, mais se maîtrise en comprimant. L'arrêt, lui, expose à un accident."
     sources: [rcp-aspirine75, has-scc-2021]
+
+  - id: q-avc
+    type: qru
+    tracks: [all]
+    stem: "Une femme de 70 ans a depuis une heure le visage de travers et du mal à parler. Son mari veut lui donner de l'aspirine en attendant. Que lui dire ?"
+    options:
+      - { text: "Oui, un comprimé à croquer : chaque minute compte" }
+      - { text: "Oui, mais seulement une faible dose" }
+      - { text: "Non : le 15, et aucun antiagrégant avant l'imagerie du cerveau", correct: true }
+      - { text: "Non : du clopidogrel, qui fait moins saigner" }
+    explanation: "Les mêmes signes peuvent venir d'une artère bouchée ou d'un saignement. L'aspirine ne se donne que si l'imagerie a écarté un saignement."
+    sources: [rcp-aspirine75]

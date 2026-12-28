@@ -9,8 +9,8 @@ questions:
       - { text: "Une radiographie, puis le facteur si elle est anormale" }
       - { text: "De l'ibuprofène et du repos" }
       - { text: "L'injection de facteur VIII, sans attendre d'examen", correct: true }
-      - { text: "Une mobilisation douce pour chasser le sang" }
-    explanation: "Le facteur arrête le saignement. L'imagerie ne doit pas le retarder."
+      - { text: "Du paracétamol et du froid, puis le facteur demain si le genou reste gonflé" }
+    explanation: "Le facteur arrête le saignement. Ni l'imagerie ni l'attente ne doivent le retarder. Le paracétamol et le froid viennent en plus."
     sources: [pnds-hemophilie-2023]
 
   - id: dose-f8
@@ -40,46 +40,46 @@ questions:
   - id: ig-debit-depart
     type: calcul
     tracks: [infirmier, medecine, pharmacie]
-    stem: "Une perfusion d'immunoglobulines commence à 0,3 mL/kg par heure. Le patient pèse 80 kg. Quel débit, en mL par heure ?"
+    stem: "Une perfusion de Privigen (immunoglobulines) commence à 0,3 mL/kg par heure. Le patient pèse 80 kg. Quel débit, en mL par heure ?"
     answer: "24"
-    explanation: "0,3 × 80 = 24 mL par heure, pendant les 30 premières minutes."
+    explanation: "0,3 × 80 = 24 mL par heure, pendant les 30 premières minutes. Chaque marque a son propre débit de départ."
     sources: [ema-privigen]
 
   - id: ig-frissons
     type: qru
     tracks: [infirmier, medecine, pharmacie]
-    stem: "Une heure après le début des immunoglobulines, le patient a des frissons et mal à la tête. Sa tension est normale. Que faire ?"
+    stem: "Une heure après le début des immunoglobulines, le patient a des frissons et mal à la tête. Sa tension est normale, il respire bien et sa nuque est souple. Que faire ?"
     options:
       - { text: "Continuer au même débit avec du paracétamol" }
       - { text: "Arrêter, prévenir le médecin, puis reprendre plus lentement s'il est d'accord", correct: true }
-      - { text: "Finir plus vite pour écourter" }
+      - { text: "Injecter tout de suite de l'adrénaline dans le muscle" }
       - { text: "Arrêter définitivement ce traitement chez ce patient" }
-    explanation: "Ces réactions dépendent souvent du débit : elles n'interdisent pas la suite. L'effet se note et se déclare à la pharmacovigilance."
-    sources: [sfpc-mds-2018, ema-privigen]
+    explanation: "Ces réactions dépendent souvent du débit : elles n'interdisent pas la suite. L'adrénaline est pour l'allergie grave : souffle court, chute de tension. L'effet se note et se déclare à la pharmacovigilance."
+    sources: [sfpc-mds-2018, ema-privigen, sfmu-anaphylaxie-2016]
 
   - id: ig-mollet
     type: qru
     tracks: [all]
     stem: "Deux jours après des immunoglobulines, une patiente de 72 ans a un mollet gonflé et douloureux. Que faire ?"
     options:
-      - { text: "Masser le mollet" }
-      - { text: "Attendre la fin de la semaine" }
-      - { text: "Poser une contention et revoir dans un mois" }
+      - { text: "L'adresser au kinésithérapeute pour un drainage" }
+      - { text: "Donner du paracétamol et la revoir dans deux jours" }
+      - { text: "Conseiller du repos et des bas de contention" }
       - { text: "Demander un avis médical en urgence", correct: true }
-    explanation: "Les immunoglobulines augmentent le risque de caillot, surtout chez une personne âgée."
+    explanation: "Les immunoglobulines augmentent le risque de caillot, surtout chez une personne âgée. On cherche une phlébite sans attendre, et on ne masse pas."
     sources: [ema-privigen]
 
   - id: vaccin-rougeole
     type: qru
     tracks: [medecine, pharmacie, infirmier, maieutique]
-    stem: "Un enfant a reçu des immunoglobulines il y a un mois. On veut le vacciner contre la rougeole. Que faire ?"
+    stem: "Un nourrisson a reçu des immunoglobulines (0,4 g/kg) il y a un mois, après un contact avec la rougeole. Quand faire son vaccin contre la rougeole, les oreillons et la rubéole ?"
     options:
-      - { text: "Reporter d'au moins 3 mois après la perfusion, parfois d'un an", correct: true }
-      - { text: "Vacciner tout de suite" }
-      - { text: "Doubler la dose de vaccin" }
-      - { text: "Ne plus jamais le vacciner" }
-    explanation: "Les anticorps reçus neutralisent le virus affaibli du vaccin."
-    sources: [ema-privigen]
+      - { text: "Au moins 9 mois après la perfusion", correct: true }
+      - { text: "Tout de suite" }
+      - { text: "3 mois après la perfusion" }
+      - { text: "6 mois après la perfusion" }
+    explanation: "Les anticorps reçus neutralisent le virus affaibli du vaccin. Le délai général est d'au moins 3 mois, mais il est plus long ici : au moins 9 mois après un contact avec la rougeole, et jusqu'à 12 mois chez un nourrisson après 2 g/kg."
+    sources: [calendrier-2026, ema-privigen]
 
   - id: trace-lot
     type: qrm
@@ -90,7 +90,7 @@ questions:
       - { text: "Coller une étiquette dans le dossier", correct: true }
       - { text: "Renvoyer le bordereau complété à la pharmacie", correct: true }
       - { text: "Faire un test ABO sur carton" }
-    explanation: "Le carton sert pour les globules rouges transfusés. L'albumine est un médicament : il n'y a pas de groupe à vérifier."
+    explanation: "Le test ABO sur carton compare, au lit du malade, le sang du patient et celui de la poche : il sert pour les globules rouges transfusés. L'albumine est un médicament : il n'y a pas de groupe à vérifier."
     sources: [sfpc-mds-2018]
 
   - id: anti-d-retard
@@ -99,10 +99,10 @@ questions:
     stem: "Une mère RH négatif d'un bébé RH positif est vue 4 jours après la naissance. Elle n'a pas reçu l'anti-D. Que faire ?"
     options:
       - { text: "Rien, le délai est dépassé" }
-      - { text: "Attendre la grossesse suivante" }
+      - { text: "Attendre la 28e semaine de la grossesse suivante" }
       - { text: "L'injecter sans attendre", correct: true }
-      - { text: "Vacciner la mère" }
-    explanation: "L'idéal est de 72 heures au plus. Au-delà, le produit est quand même donné."
+      - { text: "Injecter l'anti-D au bébé" }
+    explanation: "L'idéal est de 72 heures au plus. Au-delà, le produit est quand même donné, toujours à la mère."
     sources: [rcp-rhophylac]
 
   - id: albumine-chiffre
@@ -140,14 +140,14 @@ questions:
   - id: f9-calcul
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Deux hommes de 70 kg ont une hémophilie sévère, l'un A, l'autre B. On vise 40 % pour les deux. Le premier reçoit 1 400 UI de facteur VIII. Que prévoir pour le second ?"
+    stem: "Deux hommes de 70 kg ont une hémophilie sévère, l'un A, l'autre B. On vise 40 % pour les deux. Le premier reçoit 1 400 UI de facteur VIII. Le second a un facteur IX tiré du plasma : 1 UI/kg monte son taux de 1 %. Que prévoir pour lui ?"
     options:
-      - { text: "1 400 UI de facteur VIII" }
+      - { text: "2 800 UI de facteur VIII" }
       - { text: "700 UI de facteur IX" }
       - { text: "1 400 UI de facteur IX" }
-      - { text: "Au moins 2 800 UI de facteur IX", correct: true }
-    explanation: "Une unité par kilo monte le facteur VIII de 2 %, mais le facteur IX d'environ 1 % : 70 × 40 = 2 800 UI, et davantage avec certains recombinants."
-    sources: [ema-advate, pnds-hemophilie-2023]
+      - { text: "2 800 UI de facteur IX", correct: true }
+    explanation: "70 × 40 ÷ 1 = 2 800 UI. Une unité par kilo monte le facteur VIII de 2 %, mais ce facteur IX de 1 % seulement. Avec un autre produit, on refait le calcul avec sa récupération : environ 0,7 % pour un recombinant standard, 1,3 % pour l'albutrépénonacog alfa chez l'adulte."
+    sources: [ema-advate, pnds-hemophilie-2023, ema-idelvion]
 
   - id: emicizumab-dose
     type: calcul
@@ -165,18 +165,58 @@ questions:
       - { text: "Une destruction des globules rouges", correct: true }
       - { text: "Une méningite aseptique" }
       - { text: "Une allergie au produit" }
-      - { text: "Une surcharge en fer" }
+      - { text: "Un saignement digestif" }
     explanation: "Le flacon contient un peu d'anti-A. À forte dose, chez une personne de groupe A, B ou AB, il peut détruire des globules rouges. On demande une numération."
     sources: [ema-privigen]
 
   - id: ccp-tih
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Hémorragie grave sous antivitamine K. Le patient a eu une thrombopénie induite par l'héparine. Que faut-il vérifier avant de donner un concentré de complexe prothrombinique ?"
+    stem: "Hémorragie grave sous antivitamine K. Dans le dossier du patient : « TIH en 2021 ». Que faut-il vérifier avant de donner un concentré de complexe prothrombinique ?"
     options:
-      - { text: "Son groupe sanguin" }
-      - { text: "Son taux d'albumine" }
+      - { text: "Que ce concentré est du même groupe sanguin que lui" }
+      - { text: "Que son fibrinogène dépasse 1 g/L" }
       - { text: "Que ce concentré ne contient pas d'héparine", correct: true }
-      - { text: "Qu'il est vacciné contre l'hépatite B" }
-    explanation: "Certains concentrés contiennent de l'héparine et sont contre-indiqués après une TIH. L'INR et le poids guident ensuite la dose."
-    sources: [rcp-octaplex]
+      - { text: "Que la vitamine K a déjà fait baisser l'INR" }
+    explanation: "TIH : thrombopénie induite par l'héparine. Certains concentrés contiennent de l'héparine et sont contre-indiqués après une TIH. La vitamine K se donne en même temps, sans attendre son effet. L'INR et le poids guident ensuite la dose."
+    sources: [rcp-octaplex, has-avk-2008]
+
+  - id: emicizumab-saignement
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme a une hémophilie A avec un inhibiteur à taux élevé. Il reçoit de l'émicizumab. Il saigne dans un genou. Quel traitement en premier choix, après appel de son centre ?"
+    options:
+      - { text: "Une dose de plus d'émicizumab" }
+      - { text: "Du facteur VII activé", correct: true }
+      - { text: "Du concentré de complexe prothrombinique activé" }
+      - { text: "Du facteur VIII à la dose habituelle" }
+    explanation: "L'inhibiteur rend le facteur VIII inefficace, et l'émicizumab ne traite pas un saignement déjà là. Le concentré activé est à éviter avec lui : caillots et microangiopathie thrombotique."
+    sources: [pnds-hemophilie-2023, ema-hemlibra]
+
+  - id: dose-f8-depart
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une personne de 50 kg a une hémophilie A mineure, et la desmopressine ne marche pas chez elle. Son taux de facteur VIII est de 10 %. Il faut atteindre 50 %. Quelle dose de facteur VIII, en UI ?"
+    answer: "1000"
+    explanation: "La hausse voulue est 50 − 10 = 40 %. 50 × 40 × 0,5 = 1 000 UI. Oublier le taux de départ donnerait 1 250 UI."
+    sources: [ema-advate]
+
+  - id: tete-hemophile
+    type: qru
+    tracks: [all]
+    stem: "Un enfant hémophile A sévère vient de se cogner fort la tête. Il va bien et joue. Ses parents ont du facteur VIII. Que faire ?"
+    options:
+      - { text: "Le surveiller 24 heures, et injecter au premier signe" }
+      - { text: "Aller d'abord aux urgences, et n'injecter que si le scanner montre du sang" }
+      - { text: "Injecter le facteur tout de suite, puis aller aux urgences", correct: true }
+      - { text: "Injecter le facteur, puis rester à la maison s'il va bien" }
+    explanation: "Un saignement dans la tête peut commencer sans signe. On corrige d'abord le déficit, puis on fait l'imagerie : la conduite est la même avec ou sans signe."
+    sources: [pnds-hemophilie-2023]
+
+  - id: ccp-dose
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Hémorragie grave sous antivitamine K, INR à 5, patient de 70 kg. Le RCP du concentré de complexe prothrombinique donne 35 UI/kg pour un INR de 4 à 6. Quelle dose, en UI ?"
+    answer: "2450"
+    explanation: "70 × 35 = 2 450 UI, sous le maximum de 3 500 UI. On ajoute 10 mg de vitamine K, et on mesure l'INR dans les 30 minutes après l'injection."
+    sources: [rcp-octaplex, has-avk-2008]
