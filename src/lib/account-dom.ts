@@ -1,7 +1,16 @@
 // The optional account on the review page: sign in by e-mail, keep the progress of this
 // device and of the server in step, stop, sign out, delete the account.
 import type { KeyValueStore } from './progress-store';
-import { isEmail, loginMessageSent, SocialError, type SocialErrorKind } from './social';
+import {
+  EMAIL_INCOMPLETE,
+  isEmail,
+  isLoginCode,
+  LOGIN_CODE_MISSING,
+  loginCodeAtHand,
+  loginMessageSent,
+  SocialError,
+  type SocialErrorKind,
+} from './social';
 import type { Progress } from './srs';
 import { mergeProgress, sameProgress, synchronize, type SyncApi } from './sync';
 import { overWithin } from './within';
@@ -90,6 +99,8 @@ export function mountAccount(
   const send = find<HTMLFormElement>('form.envoi');
   const confirm = find<HTMLFormElement>('form.code');
   const emailInput = find<HTMLInputElement>('[name="email"]');
+  const codeInput = confirm?.querySelector<HTMLInputElement>('[name="code"]');
+  const codeError = find('.erreur-code');
   let me: string | null = null;
   let running: Promise<void> | null = null;
   /** Goes up when the reader signs out or erases here: a sync begun before starts no write and says nothing more. */
@@ -288,33 +299,52 @@ export function mountAccount(
     }
   }
 
+  /** Beside the field: on a phone, the status line above the form is out of sight. */
+  function refuseCode(reason: string): void {
+    if (codeError) codeError.textContent = reason;
+    codeInput?.focus();
+  }
+
+  function askForCode(sentence: string): void {
+    const sentTo = find('.envoye');
+    if (sentTo) sentTo.textContent = sentence;
+    if (codeInput) codeInput.value = '';
+    if (codeError) codeError.textContent = '';
+    say('');
+    if (send) send.hidden = true;
+    if (confirm) confirm.hidden = false;
+    sentTo?.focus();
+  }
+
+  // A phone may reload the page while the student reads the message: the code stays usable.
+  find('.deja-code')?.addEventListener('click', () => {
+    const email = emailInput?.value ?? '';
+    if (!isEmail(email)) return say(EMAIL_INCOMPLETE);
+    askForCode(loginCodeAtHand(email));
+  });
+
   send?.addEventListener('submit', (event) => {
     event.preventDefault();
     const email = emailInput?.value ?? '';
-    if (!isEmail(email)) return say('Saisissez une adresse e-mail complète, par exemple prenom@exemple.fr.');
+    if (!isEmail(email)) return say(EMAIL_INCOMPLETE);
     void attempt(async () => {
       await api.sendLoginCode(email, `${location.origin}${location.pathname}`);
-      const sentTo = find('.envoye');
-      if (sentTo) {
-        sentTo.textContent = loginMessageSent(email);
-      }
-      say('');
-      send.hidden = true;
-      if (confirm) confirm.hidden = false;
-      sentTo?.focus();
+      askForCode(loginMessageSent(email));
     });
   });
 
   confirm?.addEventListener('submit', (event) => {
     event.preventDefault();
-    const code = confirm.querySelector<HTMLInputElement>('input')?.value ?? '';
+    const code = codeInput?.value ?? '';
+    if (!isLoginCode(code)) return refuseCode(LOGIN_CODE_MISSING);
+    if (codeError) codeError.textContent = '';
     void attempt(async () => {
       signedInHere = true;
       try {
         await api.confirmLoginCode(emailInput?.value ?? '', code);
       } catch (error) {
         signedInHere = false;
-        throw error;
+        return refuseCode(explain(error, NO_ANSWER));
       }
       confirm.hidden = true;
       if (send) send.hidden = false;
@@ -372,7 +402,7 @@ export function mountAccount(
 
   find('.supprimer-compte')?.addEventListener('click', () => {
     const sure = hooks.ask(
-      'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. La progression de cet appareil est conservée.',
+      'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse. La progression de cet appareil est conservée.',
     );
     if (!sure) return;
     void attempt(async () => {

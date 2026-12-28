@@ -333,7 +333,7 @@ To decide:
 - Site name and domain. Decide before telling students to install the application: an
   installed copy and its progress are tied to the address it was installed from.
 - Sign-in method: decided on 2026-12-09 for the duels page, e-mail link or one-time code,
-  no password. The sync account should reuse it.
+  no password. Since 2026-12-28, the code only: mail filters use up the links. The sync account should reuse it.
 - Which colleagues review, and for which tracks.
 
 ## 10. Continuing education (parked)

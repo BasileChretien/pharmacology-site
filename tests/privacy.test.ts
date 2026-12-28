@@ -27,7 +27,7 @@ const SOURCES: readonly string[] = readdirSync(join(root, 'src'), { withFileType
 const SETTLED: PrivacyFacts = {
   ...PRIVACY,
   contact: 'contact@example.org',
-  mailProvider: 'Exemple Mail',
+  mailProvider: { name: 'Exemple Mail', place: 'à Lyon', keeps: 'Exemple Mail garde votre adresse.', policy: 'https://example.org' },
   autoDeletion: true,
   processingAgreement: true,
 };
@@ -74,6 +74,12 @@ describe('what is not settled', () => {
     expect(retentionText(SETTLED)).toContain('est supprimé automatiquement');
   });
 
+  it('names Scaleway, and what it keeps after the account is gone', () => {
+    expect(mailText(PRIVACY)).toMatch(/^Scaleway .*en France/);
+    expect(PRIVACY.mailProvider?.keeps).toMatch(/adresse e-mail.*même après la suppression du compte/);
+    expect(read('src', 'pages', 'confidentialite', 'index.astro')).toContain('PRIVACY.mailProvider.keeps');
+  });
+
   it('announces the delay the database applies', () => {
     expect(read('supabase', 'migrations', '20261225000000_unused_accounts.sql')).toContain("interval '2 years'");
     expect(retentionText(SETTLED)).toContain('deux ans');
@@ -106,14 +112,29 @@ describe('what deleting the account does not erase', () => {
       read('src', 'pages', 'confidentialite', 'index.astro'),
       read('src', 'pages', 'defis', 'index.astro'),
       read('src', 'lib', 'account-dom.ts'),
+      read('src', 'lib', 'defis-dom.ts'),
     ];
     for (const text of texts) {
       expect(text.replace(/\s+/g, ' ')).toMatch(
         /(?:journal des connexions de Supabase(?:, lui,)?|celui des connexions) peut garder votre adresse e-mail/,
       );
     }
+    for (const text of texts.slice(1)) expect(text.replace(/\s+/g, ' ')).toMatch(/Scaleway.{0,80} garde aussi votre adresse/);
     // The notice speaks of several logs: the duels page must not present one as the only exception.
     expect(texts[1]).toContain('journaux techniques de Supabase');
+  });
+});
+
+describe('the sign-in forms', () => {
+  it('ask for the code in an open field, and announce no link', () => {
+    const forms = SOURCES.filter((text) => text.includes('type="email"'));
+    expect(forms).toHaveLength(2);
+    for (const page of forms) {
+      const code = /<form class="code"[\s\S]*?<\/form>/.exec(page)![0];
+      expect(code).toContain('name="code"');
+      expect(code).not.toContain('<details>');
+      expect(page).not.toMatch(/lien de connexion|lien du message/);
+    }
   });
 });
 

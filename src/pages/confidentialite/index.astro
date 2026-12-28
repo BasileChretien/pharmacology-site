@@ -129,6 +129,14 @@ const updated = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 
         des connexions de Supabase peut garder votre adresse e-mail et la trace de vos connexions après
         la suppression du compte.
       </li>
+      {
+        PRIVACY.mailProvider && (
+          <li>
+            <strong>Les envois d'e-mails ({PRIVACY.mailProvider.name}) :</strong> {PRIVACY.mailProvider.keeps}{' '}
+            <a href={PRIVACY.mailProvider.policy}>Détail chez {PRIVACY.mailProvider.name}</a> (en anglais).
+          </li>
+        )
+      }
     </ul>
 
     <h2>Vos droits</h2>

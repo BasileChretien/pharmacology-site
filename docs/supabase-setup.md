@@ -51,12 +51,58 @@ Under Authentication:
   `http://localhost:4321/defis/` and `http://localhost:4321/revision/`. Without the review
   page's address, the link of the message does not come back to it, and the code works only
   once the template holds one (next point).
-- Emails > Templates: they can be edited only once a custom SMTP provider is set. Until then
-  the message is Supabase's own, in English, with a link and no code: the two pages tell the
-  student to use the link, and keep the code field folded. With a provider, translate the
-  "Magic link" and "Confirm sign up" templates (the second is sent to a new address), keep the
-  link, and add the code, for example `Votre code : {{ .Token }}`.
+- Emails > Templates: they can be edited only once a custom SMTP provider is set (section 3a).
+  Until the two templates of that section are in place, the message is Supabase's own, in English,
+  with a link and no code, while the two pages ask for a code. The link still signs in.
 - Keep "Confirm email" on. No password is ever asked.
+
+## 3a. The e-mail provider: Scaleway
+
+Chosen by Basile on 2026-12-27: Scaleway Transactional Email, which adds no tracking and rewrites
+no link. Set up on 2026-12-28; a sign-in message reached a Gmail inbox that day, signed by the
+domain. To do it again, or for another domain:
+
+1. The domain: `pharmacocampus.app`, at Name.com, paid until 2027-12-27, automatic renewal on.
+2. Scaleway: the project `pharmacocampus`, apart from the others of the organization, on the
+   Essential plan, with the domain added under Transactional Email. The DNS is at Name.com, so the
+   SPF, DKIM and DMARC records are copied there by hand from the console; keep a single SPF record.
+   The MX record the console also lists is left out: it is not required, and mail sent to an
+   address of the domain, such as a contact address, would be lost.
+3. The IAM application `pharmacocampus-smtp`, with the policy `pharmacocampus-smtp-send`: the
+   permission set `TransactionalEmailEmailSmtpCreate`, on that project only. Its API key's secret
+   is the SMTP password: it goes into Supabase only, never into the site, the repository or a chat.
+   **The key expires around 2027-12-28** (one year is the organization's limit): replace it before
+   then, or no sign-in message leaves.
+4. Supabase, Authentication > Emails > SMTP Settings: host `smtp.tem.scaleway.com`, port `465`,
+   user = the ID of the Scaleway project, password = the secret, sender
+   `no-reply@pharmacocampus.app`, name `PharmacoCampus`.
+5. Authentication > Rate Limits: 30 e-mails an hour with a custom provider, too few for a class
+   signing in together. Raise it before opening, within the Scaleway quota.
+6. The two templates below, once the pages that ask for a code are online. Then sign in with a new
+   address and with a known one, and try a university mailbox.
+
+"Magic link" goes to a known address, "Confirm sign up" to a new one. Both get the same text, with
+the code and **no link**: mail filters such as Safe Links (Microsoft Defender) open the link
+before the student and use it up. Supabase's documentation advises the code for that reason. The
+code stays out of the subject, which Scaleway keeps as long as the domain is active.
+
+Subject: `Votre code de connexion`
+
+```html
+<p>Bonjour,</p>
+<p>Voici votre code pour vous connecter au site de pharmacologie :</p>
+<p style="font-size: 24px"><strong>{{ .Token }}</strong></p>
+<p>Saisissez-le sur la page où vous l'avez demandé. Il ne sert qu'une fois.</p>
+<p>Vous n'avez rien demandé ? Ignorez ce message, et ne donnez ce code à personne.</p>
+```
+
+What Scaleway keeps is on the privacy page, from `mailProvider` in `src/lib/privacy.ts`. Scaleway
+plans to shorten that period in 2027: read its page again then.
+
+Sources: Scaleway documentation, Transactional Email (`data-privacy`, read in full on 2026-12-28
+in the `scaleway/docs-content` repository; `smtp-configuration` and
+`generate-api-keys-for-tem-with-iam`, from search extracts); Supabase guides `auth-smtp` and
+`auth-email-templates`.
 
 ## 4. Give the site its two public values
 
@@ -110,8 +156,6 @@ a site (LCEN, "mentions légales"), a separate duty.
 Each point below has its field in `src/lib/privacy.ts`; the page lists it as open until then.
 
 - `contact`: create the contact address, and publish it.
-- `mailProvider`: choose the custom SMTP provider. The built-in sender writes only to the members
-  of the Supabase team, two messages an hour.
 - `processingAgreement`: read and confirm the data processing agreement with Supabase.
 
 Done: `autoDeletion`. The migration was run on the live project on 2026-12-27, and its daily job seen
