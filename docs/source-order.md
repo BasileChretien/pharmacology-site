@@ -32,7 +32,8 @@ October 2026 medical session.
   pregnancy, monitoring. A strategy it does not address goes to level 2, then 3.
 - At the same level, the most recent text that addresses this population and indication wins.
   Example at level 3: for angioplasty, the French cardiologists' text of 2013 (120 minutes, 90 for an
-  extensive infarction seen early) wins over the French consensus conference of 2006 (90 minutes).
+  extensive infarction seen early) wins over the French consensus conference of 2006 (90 minutes), which is
+  published by the HAS but says that it does not commit it, so it is not level 2.
 - The lesson gives the retained answer first. Another opinion stays only if it helps the student,
   in one short sentence that names who holds it.
 - When no level settles the point, the lesson keeps the cautious wording and says it is a caution
