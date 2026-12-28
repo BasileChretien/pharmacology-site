@@ -67,15 +67,15 @@ cards:
     tier: 2
     tracks: [all]
     front: "Comment le nouveau-né métabolise-t-il les médicaments ?"
-    back: "Lentement : ses réactions de phase I et de phase II sont immatures, et la demi-vie des médicaments est allongée."
+    back: "Lentement : la plupart de ses réactions de phase I et de phase II sont immatures, et la demi-vie des médicaments est allongée."
     sources: [cnpm-variabilite-pk]
 
   - id: nouveau-ne-rein
     tier: 2
     tracks: [all]
     front: "Quand la filtration glomérulaire de l'enfant atteint-elle celle de l'adulte ?"
-    back: "Au bout de 6 à 8 mois. Elle est fortement réduite chez le nouveau-né."
-    sources: [cnpm-variabilite-pk]
+    back: "Au bout de 6 à 8 mois, quand on la rapporte à la surface du corps. Elle est fortement réduite chez le nouveau-né."
+    sources: [cnpm-variabilite-pk, enfant-pk-2011]
 
   - id: nourrisson-clairance
     tier: 2
@@ -102,14 +102,14 @@ cards:
     tier: 2
     tracks: [all]
     front: "Comment le risque d'un médicament pour le fœtus change-t-il au cours de la grossesse ?"
-    back: "Le risque de malformation (tératogène) est maximal au début, pendant la formation des organes. Un risque persiste ensuite, surtout pour le cerveau. En fin de grossesse, le médicament peut provoquer un accident chez le nouveau-né."
-    sources: [cnpm-variabilite-pd]
+    back: "Le risque de malformation (tératogène) est maximal au début, pendant la formation des organes. Un risque persiste ensuite, surtout pour le cerveau, et avec certains médicaments pour le rein ou le canal artériel. En fin de grossesse, le médicament peut provoquer un accident chez le nouveau-né."
+    sources: [cnpm-variabilite-pd, rcp-ibuprofene]
 
   - id: allaitement-precaution
     tier: 3
     tracks: [all]
     front: "Que fait-on le plus souvent quand on n'a pas de données sur le passage d'un médicament dans le lait ?"
-    back: "On applique le principe de précaution : éviter le médicament, ou déconseiller l'allaitement si le traitement est nécessaire."
+    back: "On applique le principe de précaution : éviter le médicament, ou interrompre l'allaitement pendant le traitement s'il est nécessaire. Ce choix demande un avis spécialisé."
     sources: [cnpm-variabilite-pd]
 
   - id: insuffisance-renale
@@ -123,22 +123,22 @@ cards:
     tier: 3
     tracks: [all]
     front: "Une insuffisance rénale seulement fonctionnelle, par exemple lors d'une déshydratation, diminue-t-elle l'élimination rénale des médicaments ?"
-    back: "Oui : l'élimination rénale diminue quelle que soit la nature de l'insuffisance rénale."
+    back: "Oui : l'élimination rénale diminue quelle que soit la nature de l'insuffisance rénale, même quand le rein est intact et seulement mal irrigué."
     sources: [cnpm-variabilite-pk]
 
   - id: cockcroft
     tier: 2
     tracks: [all]
     front: "Quelles données la formule de Cockcroft et Gault utilise-t-elle ?"
-    back: "L'âge, le poids, le sexe (par le coefficient K) et la créatininémie. Elle estime la clairance de la créatinine. Pour adapter les posologies des médicaments à élimination urinaire dans la maladie rénale chronique de l'adulte, la HAS demande aujourd'hui la formule CKD-EPI."
-    sources: [cnpm-variabilite-pk, has-mrc-guide]
+    back: "L'âge, le poids, le sexe (par le coefficient K) et la créatininémie. Elle estime la clairance de la créatinine, si la fonction rénale est stable."
+    sources: [cnpm-variabilite-pk, dworakowska-2026]
 
   - id: renale-adaptation
     tier: 2
     tracks: [all]
-    front: "À quoi sert l'estimation de la clairance de la créatinine quand on traite ?"
-    back: "Pour le Collège de pharmacologie, à adapter la dose et le rythme des prises des médicaments éliminés par le rein. Dans la maladie rénale chronique de l'adulte, la HAS demande aujourd'hui de partir du débit de filtration glomérulaire estimé par la formule CKD-EPI."
-    sources: [cnpm-variabilite-pk, has-mrc-guide]
+    front: "Pour adapter une dose au rein, quelle estimation de la fonction rénale choisir ?"
+    back: "D'abord celle que demande le RCP du médicament : Cockcroft et Gault pour le dabigatran, par exemple. Si le RCP n'en demande aucune, le débit de filtration glomérulaire estimé par la formule CKD-EPI, que demande la HAS dans la maladie rénale chronique de l'adulte."
+    sources: [ema-pradaxa, has-mrc-guide]
 
   - id: hepatique-biodisponibilite
     tier: 2
@@ -151,36 +151,43 @@ cards:
     tier: 2
     tracks: [all]
     front: "Pourquoi la fraction libre des médicaments augmente-t-elle dans l'insuffisance hépatique, et qu'est-ce que cela change ?"
-    back: "Le foie fabrique moins d'albumine, la protéine qui les transporte. Or la fraction libre est la seule active."
+    back: "Le foie fabrique moins d'albumine, la protéine qui les transporte. Or la fraction libre est la seule active : une plus grande part du médicament présent dans le sang peut agir. Mais la concentration libre ne monte pas forcément, car la concentration totale peut baisser."
     sources: [cnpm-variabilite-pk]
 
   - id: hepatique-regle
     tier: 3
     tracks: [all]
-    front: "Existe-t-il une règle d'adaptation des doses dans l'insuffisance hépatique ?"
-    back: "Non. L'adaptation est possible mais difficile : il faut surveiller l'apparition d'effets toxiques ou d'une inefficacité."
-    sources: [cnpm-variabilite-pk]
+    front: "Comment adapter les doses dans l'insuffisance hépatique ?"
+    back: "Il n'existe pas de règle générale. On lit le RCP, qui fixe des limites et des contre-indications, parfois selon le score de Child-Pugh. Exemple : l'oxazépam est contre-indiqué dans l'insuffisance hépatique sévère. On surveille l'apparition d'effets toxiques ou d'une inefficacité."
+    sources: [cnpm-variabilite-pk, ema-xarelto, rcp-oxazepam]
 
   - id: metaboliseur-lent
     tier: 2
     tracks: [all]
-    front: "Que se passe-t-il chez un métaboliseur lent, à dose égale ?"
-    back: "Ses concentrations de certains médicaments sont bien plus élevées que celles d'un métaboliseur rapide, et il est plus exposé aux effets indésirables."
-    sources: [cnpm-variabilite-pk]
+    front: "Que se passe-t-il chez un métaboliseur lent, à dose égale, si le médicament est actif par lui-même ?"
+    back: "Ses concentrations de certains médicaments sont bien plus élevées que celles d'un métaboliseur rapide, et il est plus exposé aux effets indésirables. Pour un promédicament, c'est l'inverse : moins de produit actif, donc moins d'effet."
+    sources: [cnpm-variabilite-pk, rcp-codeine, rcp-clopidogrel-almus]
 
   - id: metaboliseur-rapide
     tier: 2
     tracks: [all]
     front: "Qu'appelle-t-on un métaboliseur rapide ?"
-    back: "Une personne qui ne porte pas de variant déficitaire : les deux copies de son gène portent l'allèle dit sauvage."
+    back: "Une personne sans variant déficitaire : les deux copies de son gène portent l'allèle dit sauvage."
     sources: [cnpm-variabilite-pk]
 
   - id: metaboliseur-ultrarapide
     tier: 2
     tracks: [all]
     front: "Qu'est-ce qu'un métaboliseur ultrarapide ?"
-    back: "Une personne qui porte plusieurs copies d'un gène du métabolisme. Elle élimine beaucoup plus vite et a besoin de doses bien supérieures. Décrit pour le CYP2D6."
-    sources: [cnpm-variabilite-pk]
+    back: "Une personne qui porte plusieurs copies d'un gène du métabolisme. Décrit pour le CYP2D6. Elle élimine beaucoup plus vite : si le médicament est actif par lui-même, il lui faut des doses bien supérieures. Si c'est un promédicament comme la codéine, elle risque au contraire l'intoxication."
+    sources: [cnpm-variabilite-pk, rcp-codeine]
+
+  - id: promedicament
+    tier: 2
+    tracks: [all]
+    front: "Qu'est-ce qu'un promédicament ? Donnez deux exemples."
+    back: "Un médicament (ou prodrogue) inactif ou peu actif quand on le prend, qu'une enzyme de l'organisme rend actif. Exemples : la codéine, transformée en morphine par le CYP2D6, et le clopidogrel, activé en partie par le CYP2C19."
+    sources: [rcp-codeine, rcp-clopidogrel-almus]
 
   - id: omeprazole-cyp2c19
     tier: 3
@@ -207,7 +214,7 @@ cards:
     tier: 2
     tracks: [all]
     front: "En combien de temps une inhibition et une induction enzymatiques ont-elles leurs conséquences ?"
-    back: "Inhibition : quelques heures. Induction : quelques jours à quelques semaines."
+    back: "Inhibition : quelques heures. Induction : quelques jours à quelques semaines. Ce sont des ordres de grandeur."
     sources: [cnpm-variabilite-pk]
 
   - id: induction-lente
@@ -221,22 +228,22 @@ cards:
     tier: 2
     tracks: [all]
     front: "Citez des inhibiteurs puissants et des inducteurs du CYP3A4."
-    back: "Inhibiteurs puissants : les antibiotiques macrolides et les antifongiques azolés. Inducteurs : la rifampicine, la carbamazépine et le millepertuis."
-    sources: [cnpm-variabilite-pk]
+    back: "Inhibiteurs puissants : des macrolides (érythromycine, clarithromycine) et des antifongiques azolés (itraconazole, voriconazole). Inducteurs : la rifampicine, la carbamazépine et le millepertuis."
+    sources: [cnpm-variabilite-pk, rcp-simvastatine]
 
   - id: arret-inducteur
     tier: 3
     tracks: [all]
     front: "La dose d'un médicament a été augmentée à cause d'un inducteur enzymatique. On arrête l'inducteur. Quel est le risque ?"
-    back: "Un surdosage du médicament touché quelques jours après l'arrêt, si sa dose n'est pas diminuée."
-    sources: [cnpm-variabilite-pk]
+    back: "Un surdosage du médicament touché, quelques jours à quelques semaines après l'arrêt, si sa dose n'est pas diminuée."
+    sources: [cnpm-variabilite-pk, rcp-leeloo]
 
   - id: arret-inhibiteur
     tier: 3
     tracks: [all]
     front: "La dose d'un médicament a été diminuée à cause d'un inhibiteur enzymatique. On arrête l'inhibiteur. Quel est le risque ?"
-    back: "Un sous-dosage et une perte d'efficacité du médicament touché quelques heures après l'arrêt, si sa dose n'est pas augmentée."
-    sources: [cnpm-variabilite-pk]
+    back: "Un sous-dosage et une perte d'efficacité du médicament touché si sa dose n'est pas augmentée : en quelques heures à quelques jours, parfois plusieurs mois (amiodarone)."
+    sources: [cnpm-variabilite-pk, rcp-fluconazole, rcp-amiodarone]
 
   - id: interaction-pd
     tier: 2
@@ -276,22 +283,22 @@ cards:
   - id: corticoides-matin
     tier: 3
     tracks: [all]
-    front: "Pourquoi les corticoïdes se prennent-ils en une seule prise le matin ?"
-    back: "Chez une personne qui dort la nuit, le cortisol du sang est au plus haut vers 7 heures, et les corticoïdes sont plus efficaces donnés à ce moment."
-    sources: [cnpm-variabilite-generalites]
+    front: "Pourquoi les corticoïdes se prennent-ils de préférence en une seule prise le matin ?"
+    back: "Pour suivre le rythme naturel : chez une personne qui dort la nuit, le cortisol du sang est au plus haut vers 7 heures. Donnés à ce moment, les corticoïdes sont plus efficaces."
+    sources: [cnpm-variabilite-generalites, rcp-prednisone]
 
   - id: tolerance
     tier: 1
     tracks: [all]
     front: "Qu'est-ce que la tolérance à un médicament ?"
-    back: "La diminution de son effet quand on le donne de façon répétée : il faut augmenter la dose pour retrouver l'effet du début."
+    back: "La diminution de son effet quand on le donne de façon répétée : il faudrait une dose plus forte pour retrouver l'effet du début. Augmenter la dose n'est pas toujours la bonne réponse."
     sources: [cnpm-variabilite-pd]
 
   - id: tachyphylaxie
     tier: 1
     tracks: [all]
     front: "Qu'est-ce que la tachyphylaxie ?"
-    back: "Une tolérance qui apparaît rapidement, dès les premières doses."
+    back: "Une tolérance qui s'installe vite, parfois dès les premières doses."
     sources: [cnpm-variabilite-pd]
 
   - id: tolerance-metabolisme
@@ -312,50 +319,50 @@ cards:
     tier: 3
     tracks: [all]
     front: "Pourquoi arrêter progressivement un bêta-bloquant ou un corticoïde pris longtemps ?"
-    back: "Parce que le traitement prolongé a modifié des boucles de régulation de l'organisme : un arrêt progressif leur laisse le temps de se remettre en route."
-    sources: [cnpm-variabilite-pd]
+    back: "Le traitement a modifié des boucles de régulation, qui ont besoin de temps pour se remettre en route. Arrêt brutal d'un bêta-bloquant chez un angineux : troubles du rythme, infarctus, mort subite. D'un corticoïde : insuffisance surrénale aiguë. Les benzodiazépines et les opioïdes s'arrêtent aussi par paliers."
+    sources: [cnpm-variabilite-pd, rcp-propranolol, rcp-prednisone, rcp-oxazepam, rcp-oramorph]
 
   - id: simvastatine
     tier: 3
     tracks: [medecine, pharmacie]
     front: "Que devient la concentration de simvastatine avec un inhibiteur du CYP3A4 ?"
-    back: "Elle monte de près de 20 fois, et la toxicité musculaire est plus fréquente. La pravastatine, non métabolisée, n'est pas touchée."
-    sources: [cnpm-variabilite-pk]
+    back: "Elle monte de près de 20 fois, et la toxicité musculaire est plus fréquente : l'association aux inhibiteurs puissants est contre-indiquée. La pravastatine, presque pas métabolisée par les cytochromes P450, est peu touchée."
+    sources: [cnpm-variabilite-pk, rcp-simvastatine, rcp-pravastatine]
 
   - id: phase-ii-interactions
     tier: 3
     tracks: [medecine, pharmacie]
-    front: "Les enzymes de phase II sont-elles en cause dans les interactions par inhibition enzymatique ?"
-    back: "Non : on ne connaît pas d'inhibiteur puissant de ces enzymes. Seuls les cytochromes P450 sont en cause."
-    sources: [cnpm-variabilite-pk]
+    front: "Les cytochromes P450 sont-ils les seules enzymes en cause dans les interactions par inhibition ? Citez trois exemples."
+    back: "Non. Le valproate inhibe la glucuronoconjugaison de la lamotrigine (posologie à adapter). L'allopurinol inhibe la xanthine oxydase : contre-indiqué avec l'azathioprine. La brivudine inhibe la DPD : contre-indiquée avec le 5-fluorouracile."
+    sources: [rcp-lamotrigine, rcp-azathioprine, rcp-fluorouracile]
 
   - id: polymorphismes-exemples
     tier: 3
     tracks: [medecine, pharmacie]
-    front: "Quel risque court un métaboliseur lent du CYP2C9 sous anticoagulant oral ? Un sujet déficitaire en TPMT sous azathioprine ?"
-    back: "Des accidents hémorragiques plus fréquents pour le premier. Une aplasie médullaire pour le second."
+    front: "Quel risque court un métaboliseur lent du CYP2C9 sous antivitamine K ? Un sujet déficitaire en TPMT sous azathioprine ?"
+    back: "Des accidents hémorragiques plus fréquents pour le premier. Une aplasie médullaire pour le second : la moelle osseuse ne produit plus assez de cellules du sang."
     sources: [cnpm-variabilite-pk]
 
   - id: dpd-uracilemie
     tier: 3
     tracks: [medecine, pharmacie]
     front: "Comment recherche-t-on un déficit en DPD avant une chimiothérapie par fluoropyrimidine, et pourquoi ?"
-    back: "Par la mesure de l'uracilémie. Le sujet déficitaire est exposé à une aplasie médullaire et à une mucite digestive grave : en cas de déficit, le traitement est contre-indiqué ou sa dose de départ adaptée, selon le niveau d'uracilémie."
-    sources: [cnpm-variabilite-pk, has-dpd-uracilemie]
+    back: "Par la mesure de l'uracilémie, obligatoire avant le traitement. Le sujet déficitaire est exposé à une aplasie médullaire et à une mucite digestive grave. À 150 ng/mL ou plus : déficit complet, traitement contre-indiqué. De 16 à moins de 150 ng/mL : déficit partiel, dose de départ réduite à envisager."
+    sources: [cnpm-variabilite-pk, has-dpd-uracilemie, rcp-fluorouracile]
 
   - id: gelule
     tier: 3
     tracks: [pharmacie]
     front: "Peut-on toujours ouvrir une gélule pour faciliter la prise ?"
-    back: "Non : selon la spécialité, cela peut diminuer la biodisponibilité. Il faut le vérifier avant."
-    sources: [cnpm-variabilite-pk]
+    back: "Non : selon la spécialité, cela peut diminuer la biodisponibilité. Il faut le vérifier avant. Le contenu d'une gélule à libération prolongée ne s'écrase jamais : avec la morphine, la dose libérée d'un coup peut être mortelle."
+    sources: [cnpm-variabilite-pk, rcp-skenan]
 
   - id: millepertuis
     tier: 3
     tracks: [pharmacie]
     front: "Pourquoi le millepertuis peut-il faire échouer un autre traitement ?"
-    back: "C'est un inducteur très puissant du CYP3A4 : il fait baisser la concentration des médicaments que cette enzyme métabolise."
-    sources: [cnpm-variabilite-pk]
+    back: "C'est un inducteur très puissant du CYP3A4 : il fait baisser la concentration des médicaments que cette enzyme métabolise. Il est contre-indiqué avec les antivitamines K, la ciclosporine et la pilule au désogestrel."
+    sources: [cnpm-variabilite-pk, rcp-coumadine, rcp-ciclosporine, rcp-cerazette]
 
   - id: gastroenterite
     tier: 3
@@ -375,36 +382,36 @@ cards:
     tier: 3
     tracks: [maieutique]
     front: "Pourquoi être prudent avec les médicaments fortement liés à l'albumine chez le nouveau-né ?"
-    back: "Son albumine est moins abondante, lie moins bien les médicaments, et peut être saturée par la bilirubine à la naissance. Un médicament très lié peut déplacer cette bilirubine, avec un risque d'ictère nucléaire."
+    back: "Son albumine est moins abondante, lie moins bien les médicaments, et peut être saturée par la bilirubine à la naissance. Un médicament très lié peut déplacer cette bilirubine, avec un risque d'ictère nucléaire, une atteinte du cerveau."
     sources: [cnpm-variabilite-pk]
 
   - id: allaitement-moment
     tier: 3
     tracks: [maieutique]
-    front: "À quel moment une femme qui allaite prend-elle son médicament, et pourquoi ?"
-    back: "Dans les 30 à 60 minutes qui suivent une tétée, et 3 à 4 heures avant la suivante : le médicament est ainsi au plus bas dans son sang au moment de la tétée."
-    sources: [cnpm-variabilite-pk]
+    front: "À quel moment une femme qui allaite prend-elle un médicament compatible et de demi-vie courte, et pourquoi ?"
+    back: "Dans les 30 à 60 minutes qui suivent une tétée, et 3 à 4 heures avant la suivante : le médicament est ainsi au plus bas dans son sang au moment de la tétée. L'horaire n'aide presque pas si la demi-vie est longue, et ne permet jamais un médicament contre-indiqué."
+    sources: [cnpm-variabilite-pk, lait-interruption-2026]
 
   - id: foetus-trimestres
     tier: 3
     tracks: [maieutique]
-    front: "Citez des médicaments toxiques pour le fœtus aux deuxième et troisième trimestres."
-    back: "Les inhibiteurs de l'enzyme de conversion et les antagonistes des récepteurs de l'angiotensine II. Les anti-inflammatoires non stéroïdiens exposent à la fermeture du canal artériel."
-    sources: [cnpm-variabilite-pk]
+    front: "Inhibiteurs de l'enzyme de conversion, sartans, anti-inflammatoires non stéroïdiens : à partir de quand sont-ils contre-indiqués pendant la grossesse ?"
+    back: "Inhibiteurs de l'enzyme de conversion et sartans : aux deuxième et troisième trimestres (rein et os du crâne du fœtus). Anti-inflammatoires non stéroïdiens : dès le début du 6e mois, 24 semaines d'aménorrhée, même une seule prise (canal artériel et rein)."
+    sources: [rcp-ramipril, rcp-losartan, rcp-ibuprofene]
 
   - id: macrolides-azoles
     tier: 3
     tracks: [odontologie]
-    front: "Quelles classes d'anti-infectieux sont des inhibiteurs puissants du CYP3A4 ?"
-    back: "Les antibiotiques macrolides et les antifongiques azolés."
-    sources: [cnpm-variabilite-pk]
+    front: "Quels macrolides sont des inhibiteurs puissants du CYP3A4, et avec quelle statine sont-ils contre-indiqués ?"
+    back: "L'érythromycine et la clarithromycine, contre-indiquées avec la simvastatine. Tous les anti-infectieux de ces familles ne se valent pas : l'azithromycine est un inhibiteur faible, le fluconazole un inhibiteur modéré."
+    sources: [rcp-simvastatine, rcp-azithromycine, rcp-fluconazole]
 
   - id: tetracyclines-dents
     tier: 3
     tracks: [odontologie]
-    front: "Quels effets les tétracyclines ont-elles sur les dents de l'enfant ?"
-    back: "Une coloration anormale (dyschromie) ou un défaut de formation (hypoplasie). Elles sont à éviter chez la femme qui allaite : le bourgeon dentaire de l'enfant peut être atteint."
-    sources: [cnpm-variabilite-pd]
+    front: "Quels effets les tétracyclines ont-elles sur les dents de l'enfant, et quand ne pas donner la doxycycline ?"
+    back: "Une coloration anormale (dyschromie) ou un défaut de formation (hypoplasie). La doxycycline est contre-indiquée pendant la grossesse et l'allaitement, et ne devrait pas être donnée avant 8 ans."
+    sources: [cnpm-variabilite-pd, rcp-doxycycline]
 
   - id: age-difficile
     tier: 3

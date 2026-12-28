@@ -65,12 +65,12 @@ questions:
     tracks: [all]
     stem: "Quelles propositions sont exactes à propos du nouveau-né ?"
     options:
-      - { text: "Ses réactions de phase I et de phase II sont immatures", correct: true }
+      - { text: "La plupart de ses réactions de phase I et de phase II sont immatures", correct: true }
       - { text: "Sa filtration glomérulaire est fortement réduite", correct: true }
       - { text: "La demi-vie des médicaments est allongée", correct: true }
       - { text: "Sa clairance, rapportée au poids, dépasse celle de l'adulte" }
       - { text: "Sa filtration glomérulaire atteint celle de l'adulte à 30 jours" }
-    explanation: "À la naissance, le métabolisme et la filtration glomérulaire sont immatures : la demi-vie des médicaments est allongée. La clairance élevée est celle du nourrisson, et la filtration glomérulaire n'atteint celle de l'adulte qu'au bout de 6 à 8 mois."
+    explanation: "À la naissance, le métabolisme et la filtration glomérulaire sont immatures : la demi-vie des médicaments est allongée. La clairance élevée est celle du nourrisson, passé les premiers mois. La filtration glomérulaire, rapportée à la surface du corps, n'atteint celle de l'adulte qu'au bout de 6 à 8 mois."
     sources: [cnpm-variabilite-pk]
 
   - id: q-nourrisson
@@ -120,10 +120,10 @@ questions:
   - id: q-cockcroft-creatininemie
     type: calcul
     tracks: [all]
-    stem: "Patient fictif : un homme de 80 ans, 60 kg. Sa créatininémie, qui était de 123 µmol/L, passe à 246 µmol/L. Avec la formule de Cockcroft et Gault (K = 1,23 pour l'homme), quelle est sa nouvelle clairance de la créatinine, en mL/min, arrondie à l'unité ?"
+    stem: "Deux patients fictifs, à la fonction rénale stable : deux hommes de 80 ans, 60 kg. La créatininémie du premier est de 123 µmol/L, celle du second de 246 µmol/L. Avec la formule de Cockcroft et Gault (K = 1,23 pour l'homme), quelle est la clairance de la créatinine du second, en mL/min, arrondie à l'unité ?"
     answer: "18"
-    explanation: "CLcr = 1,23 × (140 − 80) × 60 / 246 = 18 mL/min. La créatininémie est au dénominateur : quand elle double, la clairance estimée est divisée par deux (elle valait 36 mL/min)."
-    sources: [cnpm-variabilite-pk]
+    explanation: "CLcr = 1,23 × (140 − 80) × 60 / 246 = 18 mL/min. La créatininémie est au dénominateur : quand elle est double, la clairance estimée est deux fois plus basse (celle du premier vaut 36 mL/min). La formule ne vaut que si la fonction rénale est stable."
+    sources: [cnpm-variabilite-pk, dworakowska-2026]
 
   - id: q-cockcroft-donnees
     type: qrm
@@ -138,6 +138,18 @@ questions:
       - { text: "La concentration d'albumine dans le sang" }
     explanation: "La formule utilise l'âge, le poids, le sexe (par le coefficient K) et la créatininémie."
     sources: [cnpm-variabilite-pk]
+
+  - id: q-formule-rein
+    type: qru
+    tracks: [all]
+    stem: "Le RCP du dabigatran fixe ses doses d'après la clairance de la créatinine selon Cockcroft et Gault. Le laboratoire rend un débit de filtration estimé par CKD-EPI. Que faire pour choisir la dose ?"
+    options:
+      - { text: "Calculer la clairance selon Cockcroft et Gault, puisque le RCP la demande", correct: true }
+      - { text: "Utiliser le résultat CKD-EPI, puisque la HAS le demande dans tous les cas" }
+      - { text: "Faire la moyenne des deux résultats" }
+      - { text: "Se fier à la seule créatininémie" }
+    explanation: "On prend l'estimation que demande le RCP du médicament. S'il n'en demande aucune, on prend le débit de filtration glomérulaire estimé par CKD-EPI, que demande la HAS dans la maladie rénale chronique de l'adulte."
+    sources: [ema-pradaxa, has-mrc-guide]
 
   - id: q-hepatique
     type: qrm
@@ -155,13 +167,13 @@ questions:
   - id: q-metaboliseur-lent
     type: qru
     tracks: [all]
-    stem: "Un métaboliseur lent et un métaboliseur rapide reçoivent la même dose d'un médicament éliminé par l'enzyme concernée. Que peut-on prévoir ?"
+    stem: "Un métaboliseur lent et un métaboliseur rapide reçoivent la même dose d'un médicament actif par lui-même et éliminé par l'enzyme concernée. Que peut-on prévoir ?"
     options:
       - { text: "Des concentrations plus élevées chez le métaboliseur lent", correct: true }
       - { text: "Des concentrations plus élevées chez le métaboliseur rapide" }
       - { text: "Les mêmes concentrations, mais plus d'effets indésirables chez le métaboliseur lent" }
       - { text: "Des concentrations plus basses chez le métaboliseur lent, qui a besoin de doses supérieures" }
-    explanation: "Le métaboliseur lent élimine moins vite : à dose égale, ses concentrations sont bien plus élevées et il est plus exposé aux effets indésirables. Le besoin de doses supérieures est celui du métaboliseur ultrarapide."
+    explanation: "Le métaboliseur lent élimine moins vite : à dose égale, ses concentrations sont bien plus élevées et il est plus exposé aux effets indésirables. Le besoin de doses supérieures est celui du métaboliseur ultrarapide. Pour un promédicament, ces conséquences s'inversent."
     sources: [cnpm-variabilite-pk]
 
   - id: q-omeprazole
@@ -179,14 +191,26 @@ questions:
   - id: q-ultrarapide
     type: qru
     tracks: [all]
-    stem: "Qu'est-ce qui caractérise un métaboliseur ultrarapide ?"
+    stem: "Qu'est-ce qui caractérise un métaboliseur ultrarapide, pour un médicament actif par lui-même ?"
     options:
       - { text: "Il porte plusieurs copies du gène et a besoin de doses bien supérieures", correct: true }
       - { text: "Ses deux copies du gène portent un variant déficitaire" }
       - { text: "Il prend un inducteur enzymatique" }
       - { text: "Sa clairance est parfois 10 fois plus basse" }
-    explanation: "Le métaboliseur ultrarapide porte plusieurs copies d'un gène du métabolisme : il élimine beaucoup plus vite. Ce profil est décrit pour le CYP2D6. Deux copies d'un variant déficitaire et une clairance très basse caractérisent le métaboliseur lent."
-    sources: [cnpm-variabilite-pk]
+    explanation: "Le métaboliseur ultrarapide porte plusieurs copies d'un gène du métabolisme : il élimine beaucoup plus vite. Ce profil est décrit pour le CYP2D6. Deux copies d'un variant déficitaire et une clairance très basse caractérisent le métaboliseur lent. Avec un promédicament comme la codéine, le métaboliseur ultrarapide risque au contraire l'intoxication."
+    sources: [cnpm-variabilite-pk, rcp-codeine]
+
+  - id: q-promedicament-codeine
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif est un métaboliseur ultrarapide du CYP2D6. On lui donne de la codéine, que cette enzyme transforme en morphine. Quel est le risque ?"
+    options:
+      - { text: "Une intoxication par la morphine, même à dose habituelle", correct: true }
+      - { text: "Une absence d'effet, car la codéine est éliminée trop vite" }
+      - { text: "Une absence d'effet, car il se forme trop peu de morphine" }
+      - { text: "Aucun, à condition de ne pas dépasser la dose habituelle" }
+    explanation: "La codéine est un promédicament : plus le CYP2D6 est actif, plus il se forme de morphine. Le métaboliseur ultrarapide connu ne doit pas en recevoir : elle est contre-indiquée. C'est le métaboliseur lent, qui forme peu de morphine, qui n'est pas soulagé."
+    sources: [rcp-codeine]
 
   - id: q-inhibition
     type: qru
@@ -217,7 +241,7 @@ questions:
     tracks: [all]
     stem: "La dose d'un médicament A a été augmentée pour compenser un inducteur enzymatique. On arrête l'inducteur sans changer la dose de A. Quel est le risque ?"
     options:
-      - { text: "Un surdosage de A quelques jours après l'arrêt", correct: true }
+      - { text: "Un surdosage de A, quelques jours à quelques semaines après l'arrêt", correct: true }
       - { text: "Une perte d'efficacité de A quelques heures après l'arrêt" }
       - { text: "Aucun : l'effet de l'inducteur persiste après son arrêt" }
       - { text: "Une tolérance à A" }
@@ -229,12 +253,12 @@ questions:
     tracks: [all]
     stem: "La dose d'un médicament A a été diminuée parce que le patient prend un inhibiteur de l'enzyme qui métabolise A. On arrête l'inhibiteur sans changer la dose de A. Quel est le risque ?"
     options:
-      - { text: "Une perte d'efficacité de A quelques heures après l'arrêt", correct: true }
+      - { text: "Une perte d'efficacité de A, en quelques heures à quelques jours, parfois plusieurs mois, selon l'inhibiteur", correct: true }
       - { text: "Un surdosage de A quelques heures après l'arrêt" }
       - { text: "Un surdosage de A quelques jours après l'arrêt" }
       - { text: "Aucun : la dose de A avait déjà été adaptée" }
-    explanation: "Sans l'inhibiteur, l'élimination de A reprend sa vitesse habituelle. La dose, qui avait été diminuée, devient trop faible : il faut penser à l'augmenter."
-    sources: [cnpm-variabilite-pk]
+    explanation: "Sans l'inhibiteur, l'élimination de A reprend sa vitesse habituelle. La dose, qui avait été diminuée, devient trop faible : il faut penser à l'augmenter. Le délai dépend de l'inhibiteur : le fluconazole, par exemple, peut agir encore 4 à 5 jours après son arrêt, et l'amiodarone plusieurs mois."
+    sources: [cnpm-variabilite-pk, rcp-fluconazole, rcp-amiodarone]
 
   - id: q-interaction-pd
     type: qru
@@ -269,7 +293,7 @@ questions:
       - { text: "En fin de journée" }
       - { text: "En milieu de nuit" }
       - { text: "En début d'après-midi" }
-    explanation: "Le cortisol est au plus haut vers 7 heures et au plus bas en fin de journée. Les corticoïdes sont plus efficaces en une seule prise le matin."
+    explanation: "Le cortisol est au plus haut vers 7 heures et au plus bas en fin de journée. Donnés en une seule prise le matin, les corticoïdes suivent ce rythme et sont plus efficaces."
     sources: [cnpm-variabilite-generalites]
 
   - id: q-tolerance
@@ -281,15 +305,15 @@ questions:
       - { text: "L'induction enzymatique" }
       - { text: "La variabilité interindividuelle" }
       - { text: "L'antagonisme" }
-    explanation: "La tolérance est la diminution de l'effet lors de prises répétées. Ici, la concentration n'a pas changé : le médicament n'a donc pas accéléré son propre métabolisme, ce qui ne serait pas une tolérance à proprement parler."
+    explanation: "La tolérance est la diminution de l'effet lors de prises répétées. Ici, la concentration n'a pas changé : la cause est bien pharmacodynamique. Si le médicament avait accéléré son propre métabolisme, sa concentration aurait baissé, et on ne parlerait pas de tolérance."
     sources: [cnpm-variabilite-pd]
 
   - id: q-tachyphylaxie
     type: qroc
     tracks: [all]
-    stem: "Comment appelle-t-on une tolérance qui apparaît rapidement, dès les premières doses ?"
+    stem: "Comment appelle-t-on une tolérance qui s'installe vite, parfois dès les premières doses ?"
     answer: "tachyphylaxie"
-    explanation: "La tachyphylaxie est une tolérance qui apparaît dès les premières doses."
+    explanation: "La tachyphylaxie est une tolérance qui s'installe vite, parfois dès les premières doses."
     sources: [cnpm-variabilite-pd]
 
   - id: q-tolerance-classes
@@ -302,7 +326,7 @@ questions:
       - { text: "Les dérivés nitrés", correct: true }
       - { text: "Les antibiotiques macrolides" }
       - { text: "Les antivitamines K" }
-    explanation: "Les analgésiques opioïdes, les benzodiazépines, les bêta-2 agonistes et les dérivés nitrés donnent une tolérance. Les macrolides et les antivitamines K apparaissent dans la leçon à propos des interactions."
+    explanation: "Les analgésiques opioïdes, les benzodiazépines, les bêta-2 agonistes et les dérivés nitrés donnent une tolérance. Les macrolides et les antivitamines K ne font pas partie de cette liste : ils sont cités dans la leçon pour leurs interactions."
     sources: [cnpm-variabilite-pd]
 
   - id: q-arret-progressif
@@ -314,20 +338,20 @@ questions:
       - { text: "Parce qu'il est un inducteur enzymatique, dont l'effet met quelques jours à disparaître" }
       - { text: "Parce qu'une tachyphylaxie apparaît à l'arrêt" }
       - { text: "Parce que sa demi-vie s'allonge avec la durée du traitement" }
-    explanation: "Un traitement prolongé peut modifier des boucles de régulation de l'organisme, comme l'axe corticotrope. L'arrêt progressif leur laisse le temps de se remettre en route. Cette dépendance ne concerne pas que les psychotropes."
-    sources: [cnpm-variabilite-pd]
+    explanation: "Un traitement prolongé peut modifier des boucles de régulation de l'organisme, comme l'axe corticotrope. L'arrêt progressif leur laisse le temps de se remettre en route. Un arrêt brutal expose à une insuffisance surrénale aiguë."
+    sources: [cnpm-variabilite-pd, rcp-prednisone]
 
   - id: q-statines
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Pourquoi un inhibiteur du CYP3A4 fait-il monter la concentration de simvastatine et pas celle de pravastatine ?"
+    stem: "Pourquoi un inhibiteur du CYP3A4 fait-il monter fortement la concentration de simvastatine, et bien moins celle de pravastatine ?"
     options:
-      - { text: "La simvastatine est métabolisée par le CYP3A4, la pravastatine n'est pas métabolisée", correct: true }
+      - { text: "La simvastatine est métabolisée par le CYP3A4, la pravastatine presque pas par les cytochromes P450", correct: true }
       - { text: "La pravastatine est un inducteur du CYP3A4" }
       - { text: "La simvastatine est éliminée par le rein" }
       - { text: "La pravastatine est métabolisée par une enzyme de phase II, que l'inhibiteur bloque aussi" }
-    explanation: "La simvastatine subit un fort effet de premier passage qui dépend du CYP3A4 : sa concentration monte de près de 20 fois. La pravastatine n'est pas métabolisée et reste inchangée."
-    sources: [cnpm-variabilite-pk]
+    explanation: "La simvastatine subit un fort effet de premier passage qui dépend du CYP3A4 : sa concentration monte de près de 20 fois. La pravastatine est peu touchée. La prudence reste de mise avec l'érythromycine et la clarithromycine, et la ciclosporine multiplie son exposition par 4 environ."
+    sources: [cnpm-variabilite-pk, rcp-pravastatine]
 
   - id: q-polymorphismes
     type: qru
@@ -338,20 +362,20 @@ questions:
       - { text: "Une toxicité musculaire" }
       - { text: "Des accidents hémorragiques" }
       - { text: "Des dyskinésies" }
-    explanation: "Le déficit en TPMT expose à une aplasie médullaire sous azathioprine. La toxicité musculaire est celle de la simvastatine, les accidents hémorragiques ceux des anticoagulants oraux chez le métaboliseur lent du CYP2C9, les dyskinésies celles des neuroleptiques chez le métaboliseur lent du CYP2D6."
+    explanation: "Le déficit en TPMT expose à une aplasie médullaire sous azathioprine. La toxicité musculaire est celle de la simvastatine, les accidents hémorragiques ceux des antivitamines K chez le métaboliseur lent du CYP2C9, les dyskinésies celles des neuroleptiques chez le métaboliseur lent du CYP2D6."
     sources: [cnpm-variabilite-pk]
 
   - id: q-dpd
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Un patient doit commencer une chimiothérapie par 5-fluorouracile. Quel examen est recommandé avant le traitement pour rechercher un déficit en DPD ?"
+    stem: "Un patient doit commencer une chimiothérapie par 5-fluorouracile. Quel examen est obligatoire avant le traitement, pour rechercher un déficit en DPD ?"
     options:
       - { text: "La mesure de l'uracilémie", correct: true }
       - { text: "Le calcul de la clairance de la créatinine" }
       - { text: "La mesure de la créatininémie" }
       - { text: "Aucun : le déficit se révèle par la surveillance des effets indésirables" }
-    explanation: "L'Institut national du cancer et la Haute Autorité de santé recommandent de mesurer l'uracilémie avant une chimiothérapie par fluoropyrimidine. En cas de déficit, le traitement est contre-indiqué ou sa dose de départ est adaptée, selon le niveau d'uracilémie."
-    sources: [has-dpd-uracilemie]
+    explanation: "La prescription et la délivrance dépendent du résultat de cette recherche, faite par la mesure de l'uracilémie. À 150 ng/mL ou plus, le déficit est complet et le traitement contre-indiqué. De 16 à moins de 150 ng/mL, le déficit est partiel et une dose de départ réduite est à envisager."
+    sources: [has-dpd-uracilemie, rcp-fluorouracile]
 
   - id: q-gelule
     type: qru
@@ -360,10 +384,10 @@ questions:
     options:
       - { text: "Il faut d'abord vérifier que cela ne change pas le devenir du médicament pour cette spécialité", correct: true }
       - { text: "Oui : ouvrir une gélule ne change que la vitesse d'absorption, pas la biodisponibilité" }
-      - { text: "Non : ouvrir une gélule diminue la biodisponibilité, quelle que soit la spécialité" }
-      - { text: "Oui, à condition de prendre le contenu au milieu d'un repas" }
-    explanation: "Selon la spécialité, ouvrir la gélule peut diminuer la biodisponibilité ou ne rien changer : il faut le vérifier avant de l'autoriser."
-    sources: [cnpm-variabilite-pk]
+      - { text: "Non : aucune gélule ne s'ouvre, car la biodisponibilité baisse toujours" }
+      - { text: "Oui, à condition d'écraser finement le contenu pour qu'il soit bien absorbé" }
+    explanation: "Selon la spécialité, ouvrir la gélule peut diminuer la biodisponibilité ou ne rien changer : il faut le vérifier avant de l'autoriser. Écraser le contenu d'une gélule à libération prolongée est dangereux : avec la morphine, la dose libérée d'un coup peut être mortelle."
+    sources: [cnpm-variabilite-pk, rcp-skenan]
 
   - id: q-pamplemousse-comptoir
     type: qru
@@ -374,8 +398,8 @@ questions:
       - { text: "Une perte d'efficacité, car la concentration de simvastatine baisse" }
       - { text: "Une moins bonne absorption, car le jus se lie à la simvastatine" }
       - { text: "Une tolérance à la simvastatine" }
-    explanation: "Le jus de pamplemousse inhibe le CYP3A4 de l'intestin, qui dégrade la simvastatine : sa biodisponibilité augmente, avec un risque de toxicité musculaire."
-    sources: [cnpm-variabilite-pk]
+    explanation: "Le jus de pamplemousse inhibe le CYP3A4 de l'intestin, qui dégrade la simvastatine : sa biodisponibilité augmente, avec un risque de toxicité musculaire. On l'évite pendant le traitement."
+    sources: [cnpm-variabilite-pk, rcp-simvastatine]
 
   - id: q-deshydratation
     type: qru
@@ -404,26 +428,26 @@ questions:
   - id: q-allaitement
     type: qru
     tracks: [maieutique]
-    stem: "À quel moment une femme qui allaite prend-elle son médicament ?"
+    stem: "Une femme qui allaite prend un médicament compatible avec l'allaitement et de demi-vie courte. À quel moment le prend-elle ?"
     options:
       - { text: "Dans les 30 à 60 minutes après la tétée, et 3 à 4 heures avant la suivante", correct: true }
       - { text: "Dans les 30 à 60 minutes avant la tétée" }
       - { text: "Pendant la tétée" }
       - { text: "3 à 4 heures après la tétée, juste avant la suivante" }
-    explanation: "Ainsi, le médicament est au plus bas dans le sang de la mère au moment de la tétée, et sa concentration dans le lait est relativement faible."
-    sources: [cnpm-variabilite-pk]
+    explanation: "Ainsi, le médicament est au plus bas dans le sang de la mère au moment de la tétée, et sa concentration dans le lait est relativement faible. Avec une demi-vie longue, l'horaire ne change presque rien. Et il ne rend jamais permis un médicament contre-indiqué."
+    sources: [cnpm-variabilite-pk, lait-interruption-2026]
 
   - id: q-foetus-ains
     type: qru
     tracks: [maieutique]
-    stem: "À quel risque un anti-inflammatoire non stéroïdien expose-t-il le fœtus ?"
+    stem: "À quel risque un anti-inflammatoire non stéroïdien, pris au 7e mois de grossesse, expose-t-il le fœtus ?"
     options:
       - { text: "La fermeture du canal artériel", correct: true }
-      - { text: "Un ictère nucléaire" }
-      - { text: "Une immaturité de la glucuroconjugaison" }
-      - { text: "Une saturation de l'albumine par la bilirubine" }
-    explanation: "Les anti-inflammatoires non stéroïdiens exposent à la fermeture du canal artériel. L'ictère nucléaire est le risque d'un médicament fortement lié à l'albumine chez le nouveau-né, dont il déplace la bilirubine."
-    sources: [cnpm-variabilite-pk]
+      - { text: "Un défaut d'ossification du crâne" }
+      - { text: "Une coloration anormale des dents" }
+      - { text: "Un déplacement de la bilirubine fixée à l'albumine" }
+    explanation: "Les anti-inflammatoires non stéroïdiens exposent à la fermeture du canal artériel et à une atteinte du rein : ils sont contre-indiqués dès le début du 6e mois, même une seule prise. Le défaut d'ossification du crâne est un risque des inhibiteurs de l'enzyme de conversion et des sartans, la coloration des dents un risque des tétracyclines."
+    sources: [cnpm-variabilite-pk, rcp-ibuprofene, rcp-ramipril, rcp-doxycycline]
 
   - id: q-macrolides
     type: qru
@@ -434,20 +458,32 @@ questions:
       - { text: "La rifampicine" }
       - { text: "Le millepertuis" }
       - { text: "La carbamazépine" }
-    explanation: "Les macrolides, comme la clarithromycine, sont des inhibiteurs puissants du CYP3A4. La rifampicine, le millepertuis et la carbamazépine en sont des inducteurs."
-    sources: [cnpm-variabilite-pk]
+    explanation: "La clarithromycine, un macrolide, est un inhibiteur puissant du CYP3A4. La rifampicine, le millepertuis et la carbamazépine en sont des inducteurs."
+    sources: [cnpm-variabilite-pk, rcp-simvastatine]
+
+  - id: q-miconazole-avk
+    type: qru
+    tracks: [odontologie]
+    stem: "Un patient sous warfarine a une mycose de la bouche. On pense à un gel buccal au miconazole. Quelle conduite est exacte ?"
+    options:
+      - { text: "Ne pas le prescrire : l'association est contre-indiquée, même en gel", correct: true }
+      - { text: "Le prescrire : un gel agit sur place et ne passe pas dans le sang" }
+      - { text: "Le prescrire en diminuant de moitié la dose de warfarine" }
+      - { text: "Le prescrire et contrôler l'INR à la fin du traitement" }
+    explanation: "Le miconazole, même en gel buccal, est contre-indiqué avec les antivitamines K : des saignements graves, parfois mortels, ont été rapportés. Il faut un autre traitement. Le fluconazole n'est pas un remplaçant sans risque : il augmente aussi l'effet de la warfarine, et l'INR se contrôle plus souvent, pendant le traitement et 8 jours après son arrêt."
+    sources: [rcp-miconazole-buccal, rcp-coumadine]
 
   - id: q-tetracyclines-dents
     type: qru
     tracks: [odontologie]
-    stem: "Pourquoi les tétracyclines sont-elles à éviter chez la femme qui allaite ?"
+    stem: "Pourquoi les tétracyclines sont-elles contre-indiquées chez la femme qui allaite ?"
     options:
       - { text: "Le bourgeon dentaire de l'enfant peut être atteint, avec un émail définitivement fragile", correct: true }
-      - { text: "Le calcium du lait empêche leur absorption chez la mère" }
-      - { text: "Elles inhibent le CYP3A4 de l'enfant" }
-      - { text: "Elles ne passent pas dans le lait et perdent leur effet" }
-    explanation: "Les tétracyclines exposent l'enfant à une coloration anormale des dents ou à un défaut de leur formation. Chez la femme qui allaite, elles peuvent atteindre le bourgeon dentaire de l'enfant."
-    sources: [cnpm-variabilite-pd]
+      - { text: "Le bourgeon dentaire de l'enfant peut être atteint, mais la tache disparaît à l'arrêt du traitement" }
+      - { text: "Elles déplacent la bilirubine de l'enfant, avec un risque d'ictère nucléaire" }
+      - { text: "Elles diminuent la production de lait" }
+    explanation: "Les tétracyclines exposent l'enfant à une coloration anormale des dents ou à un défaut de leur formation. Chez la femme qui allaite, elles peuvent atteindre le bourgeon dentaire de l'enfant, et la coloration est permanente. La doxycycline est aussi contre-indiquée pendant la grossesse."
+    sources: [cnpm-variabilite-pd, rcp-doxycycline]
 
   - id: q-patient-age
     type: qru

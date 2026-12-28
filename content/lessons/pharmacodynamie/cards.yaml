@@ -31,8 +31,8 @@ cards:
   - id: cible-delai
     tier: 1
     tracks: [all]
-    front: "Une fois la cible atteinte, classez ces cibles de la réponse la plus rapide à la plus lente : récepteur nucléaire, canal ionique, récepteur-enzyme, récepteur."
-    back: "Canal ionique (millisecondes), récepteur (secondes), récepteur-enzyme (minutes), récepteur nucléaire (heures). Ce n'est pas le délai observé chez le patient : le médicament doit d'abord atteindre son site d'action."
+    front: "Une fois la cible atteinte, classez ces cibles de la réponse la plus rapide à la plus lente : récepteur nucléaire, canal ionique, récepteur-enzyme, récepteur couplé à une protéine G."
+    back: "Canal ionique (millisecondes), récepteur couplé à une protéine G (secondes), récepteur-enzyme (minutes), récepteur nucléaire (heures). Ce n'est pas le délai observé chez le patient : le médicament doit d'abord atteindre son site d'action."
     sources: [cnpm-cibles, cnpm-dose-effet]
 
   - id: affinite
@@ -102,7 +102,7 @@ cards:
     tier: 1
     tracks: [all]
     front: "Deux agonistes ont la même activité intrinsèque, mais l'un a une affinité plus forte. Que voit-on sur leurs courbes ?"
-    back: "Le même plateau. La courbe du plus affin est décalée vers la gauche : sa CE50 est plus basse."
+    back: "Le même plateau. La courbe du plus affin est décalée vers la gauche : sa CE50 est plus basse. (Modèle simple, sans récepteurs de réserve.)"
     sources: [cnpm-concentration-effet]
 
   - id: recepteurs-reserve
@@ -137,15 +137,15 @@ cards:
     tier: 3
     tracks: [all]
     front: "Comment se comporte un agoniste partiel en présence d'un agoniste entier ?"
-    back: "Comme un antagoniste compétitif : la courbe de l'agoniste entier est décalée vers la droite, il en faut davantage pour obtenir le même effet."
-    sources: [cnpm-concentration-effet]
+    back: "Comme un antagoniste compétitif : la courbe de l'agoniste entier est décalée vers la droite, il en faut davantage pour obtenir le même effet. Exemple : la buprénorphine, donnée trop tôt à une personne dépendante de l'héroïne ou traitée par la méthadone, peut déclencher un sevrage."
+    sources: [cnpm-concentration-effet, rcp-buprenorphine]
 
   - id: synergie
     tier: 1
     tracks: [all]
     front: "Additive, additive partielle, potentialisatrice : comment qualifie-t-on la synergie de deux médicaments ?"
-    back: "En comparant l'effet de l'association à la somme des effets de chacun pris seul. Égal : additive. Inférieur : additive partielle. Supérieur : potentialisatrice."
-    sources: [cnpm-concentration-effet]
+    back: "En comparant l'effet de l'association à la somme des effets de chacun pris seul. Égal : additive. Inférieur, mais supérieur à l'effet du plus actif seul : additive partielle. Supérieur : potentialisatrice."
+    sources: [cnpm-concentration-effet, these-interactions-2008]
 
   - id: etat-equilibre
     tier: 1
@@ -157,8 +157,8 @@ cards:
   - id: dose-effet
     tier: 3
     tracks: [all]
-    front: "Dans quelle situation peut-on parler de relation dose-effet ?"
-    back: "À l'état d'équilibre, après des administrations répétées : la concentration est alors directement liée à la dose. Après une dose unique, l'effet change avec le temps pour une même dose : on raisonne sur la concentration."
+    front: "Dans quelle situation la relation dose-effet a-t-elle vraiment un sens ?"
+    back: "À l'état d'équilibre, après des administrations répétées : la concentration est alors directement liée à la dose. Après une dose unique, l'effet change avec le temps pour une même dose : on ne peut relier la dose qu'au pic d'effet, et l'on raisonne sur la concentration."
     sources: [cnpm-dose-effet]
 
   - id: dose-standard
@@ -179,15 +179,15 @@ cards:
     tier: 3
     tracks: [all]
     front: "Qu'est-ce que la tolérance à un médicament ?"
-    back: "L'effet semble diminuer alors que le traitement se poursuit. Elle est fréquente lors d'un traitement prolongé par un opioïde ; la baisse du nombre de récepteurs est l'un de ses nombreux mécanismes."
-    sources: [sp-pharmacodynamics]
+    back: "La même dose fait moins d'effet alors que le traitement se poursuit. Elle est fréquente lors d'un traitement prolongé par un opioïde ; la baisse du nombre de récepteurs est l'un de ses nombreux mécanismes. Danger : elle se perd à l'arrêt, et reprendre l'ancienne dose d'opioïde expose à une surdose."
+    sources: [sp-pharmacodynamics, has-opioides-2022]
 
   - id: effet-rebond
     tier: 3
     tracks: [all]
     front: "Pourquoi un bêta-bloquant ne s'arrête-t-il pas brutalement ?"
-    back: "Sous traitement, le nombre de récepteurs bêta-adrénergiques augmente. À l'arrêt brutal, ces récepteurs plus nombreux sont stimulés sans aucun blocage : c'est l'effet rebond, avec un risque d'aggravation de la maladie traitée. L'arrêt se fait par diminution progressive des doses."
-    sources: [cnpm-beta-bloquants]
+    back: "Sous traitement, le nombre de récepteurs bêta-adrénergiques augmente. À l'arrêt brutal, ces récepteurs plus nombreux sont stimulés sans aucun blocage : c'est l'effet rebond, avec un risque d'aggravation de la maladie traitée. Chez l'angineux : troubles du rythme graves, infarctus, mort subite. L'arrêt se fait par diminution progressive des doses."
+    sources: [cnpm-beta-bloquants, rcp-propranolol]
 
   - id: agoniste-inverse
     tier: 2
@@ -200,7 +200,7 @@ cards:
     tier: 2
     tracks: [medecine, pharmacie]
     front: "Que mesure le pA2 ?"
-    back: "La puissance d'un antagoniste compétitif réversible. Plus il est élevé, plus l'antagoniste est puissant."
+    back: "La puissance d'un antagoniste compétitif réversible. C'est le logarithme, changé de signe, de la concentration d'antagoniste (en mol/L) qui oblige à doubler la concentration d'agoniste pour garder le même effet. Plus il est élevé, plus l'antagoniste est puissant."
     sources: [cnpm-concentration-effet]
 
   - id: effet-binaire
@@ -235,15 +235,15 @@ cards:
     tier: 2
     tracks: [maieutique]
     front: "Quel effet un agoniste bêta-adrénergique a-t-il sur un muscle lisse ? Quel muscle lisse, hors des bronches, porte des récepteurs bêta-2 ?"
-    back: "Un relâchement. Le muscle lisse de l'utérus porte aussi des récepteurs bêta-2 adrénergiques, sur lesquels les bêta-2 mimétiques exercent leur effet agoniste."
-    sources: [cnpm-signalisation, cnpm-beta2-mimetiques]
+    back: "Un relâchement. Le muscle lisse de l'utérus porte aussi des récepteurs bêta-2 adrénergiques, sur lesquels les bêta-2 mimétiques exercent leur effet agoniste. Ce n'est pas une indication : formes orales et suppositoires à ne plus utiliser en obstétrique depuis 2013, forme injectable limitée à 48 heures sous supervision d'un spécialiste."
+    sources: [cnpm-signalisation, cnpm-beta2-mimetiques, ema-beta-agonistes-2013]
 
   - id: beta-bloquants-effort
     tier: 3
     tracks: [reeducation]
-    front: "Quels effets indésirables d'un bêta-bloquant surveiller chez un patient en rééducation, et comment ?"
-    back: "Les plus courants sont la bradycardie et l'hypotension ; une fatigabilité musculaire à l'effort est possible. La surveillance est surtout clinique : pouls, pression artérielle assis et debout."
-    sources: [cnpm-beta-bloquants]
+    front: "Patient sous bêta-bloquant en rééducation : comment régler l'effort, et quels effets indésirables surveiller ?"
+    back: "Régler l'effort sur l'essoufflement et le ressenti, pas sur le pouls : la fréquence maximale à l'effort est abaissée. Surveiller la bradycardie et l'hypotension (pouls, pression artérielle assis et debout), la fatigue, les extrémités froides."
+    sources: [cnpm-beta-bloquants, has-aps-hta-2018, rcp-bisoprolol]
 
   - id: cibles-exemples
     tier: 2
@@ -251,3 +251,10 @@ cards:
     front: "Quelle est la cible de l'aspirine ? Et celle des statines ?"
     back: "Deux enzymes : la cyclooxygénase pour l'aspirine, la HMG-CoA réductase pour les statines."
     sources: [cnpm-cibles]
+
+  - id: marge-therapeutique
+    tier: 1
+    tracks: [all]
+    front: "Qu'est-ce que la marge thérapeutique, et comment la chiffre-t-on ?"
+    back: "L'écart entre la dose efficace et la dose toxique. On la chiffre par l'index thérapeutique : dose toxique 50 divisée par dose efficace 50. Étroite, elle laisse peu de place à l'erreur."
+    sources: [ansm-never-events, index-therapeutique-2022]

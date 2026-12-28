@@ -44,15 +44,15 @@ questions:
     options:
       - { text: "Le plus souvent, ils sont moins actifs que le médicament administré", correct: true }
       - { text: "Ils peuvent être plus toxiques que le médicament administré", correct: true }
-      - { text: "Ils sont toujours inactifs" }
+      - { text: "Un métabolite actif vient toujours d'une prodrogue" }
       - { text: "Le métabolite d'une prodrogue est actif", correct: true }
-    explanation: "Les biotransformations donnent le plus souvent des molécules moins actives et moins toxiques, mais un métabolite peut être actif ou plus toxique. Une prodrogue est inactive et son métabolite actif."
-    sources: [cnpm-etapes]
+    explanation: "Les biotransformations donnent le plus souvent des molécules moins actives et moins toxiques, mais un métabolite peut être actif ou plus toxique. Le médicament de départ peut être actif lui aussi, comme le diazépam. Une prodrogue est inactive ou peu active, et son métabolite actif."
+    sources: [cnpm-etapes, sp-metabolism]
 
   - id: q-prodrogue-nom
     type: qroc
     tracks: [all]
-    stem: "Comment appelle-t-on un médicament inactif tel qu'il est administré, dont le métabolite est actif ? Répondez par un seul mot."
+    stem: "Un promédicament est inactif ou peu actif tel qu'il est administré, et son métabolite est actif. Quel est son autre nom ? Répondez par un seul mot."
     answer: "prodrogue"
     explanation: "Une prodrogue n'agit qu'après sa transformation dans l'organisme. Le valganciclovir, par exemple, est une prodrogue du ganciclovir."
     sources: [cnpm-etapes]
@@ -60,13 +60,13 @@ questions:
   - id: q-cyp3a4
     type: qru
     tracks: [all]
-    stem: "Un nouveau médicament est métabolisé par un cytochrome P450, sans que l'on sache encore lequel. Lequel est le plus probable, parce qu'il métabolise à lui seul plus de la moitié des médicaments ?"
+    stem: "Quel cytochrome P450, une fois inhibé, risque de modifier les concentrations du plus grand nombre de médicaments ?"
     options:
       - { text: "Le CYP3A4", correct: true }
       - { text: "Le CYP2D6" }
       - { text: "Le CYP1A2" }
       - { text: "Le CYP2E1" }
-    explanation: "Le CYP3A4 est le plus impliqué. Viennent ensuite, par ordre décroissant, les CYP2D6, 2C9, 1A2 et 2E1."
+    explanation: "Le CYP3A4 est le plus impliqué : il métabolise plus de la moitié des médicaments. Viennent ensuite, par ordre décroissant, les CYP2D6, 2C9, 1A2 et 2E1."
     sources: [cnpm-etapes, sp-elimination]
 
   - id: q-induction-delai
@@ -78,8 +78,8 @@ questions:
       - { text: "Parce que l'inducteur doit d'abord être filtré par le glomérule" }
       - { text: "Parce qu'elle bloque directement l'enzyme" }
       - { text: "Parce que l'inducteur doit d'abord subir un cycle entéro-hépatique" }
-    explanation: "L'inducteur augmente l'expression des gènes des cytochromes : il faut le temps de fabriquer les protéines, soit quelques jours pour atteindre l'effet maximal. L'inhibition, elle, bloque directement l'enzyme et agit vite."
-    sources: [cnpm-etapes, cnpm-variabilite-pk]
+    explanation: "L'inducteur augmente l'expression des gènes des cytochromes : il faut le temps de fabriquer les protéines, soit quelques jours pour que l'effet commence, et en général quelques semaines pour qu'il soit maximal. L'inhibition, elle, bloque directement l'enzyme et agit vite."
+    sources: [cnpm-etapes, rcp-nexplanon]
 
   - id: q-millepertuis
     type: qru
@@ -108,14 +108,14 @@ questions:
   - id: q-inhibition-prodrogue
     type: qru
     tracks: [all]
-    stem: "Un inhibiteur enzymatique bloque l'enzyme qui transforme une prodrogue. Que devient l'effet de cette prodrogue ?"
+    stem: "La codéine doit être transformée en morphine par le CYP2D6 pour calmer la douleur. Un patient prend déjà de la paroxétine, un inhibiteur du CYP2D6. Que faut-il craindre ?"
     options:
-      - { text: "Il diminue", correct: true }
-      - { text: "Il augmente" }
-      - { text: "Il ne change pas" }
-      - { text: "Il apparaît plus vite" }
-    explanation: "Une prodrogue n'agit que par son métabolite. Si l'enzyme est inhibée, il s'en forme moins et l'effet diminue."
-    sources: [cnpm-etapes]
+      - { text: "Une douleur mal calmée, parce qu'il se forme moins de morphine", correct: true }
+      - { text: "Un surdosage en morphine, parce que la codéine s'accumule" }
+      - { text: "Rien : seuls les inducteurs modifient l'effet d'une prodrogue" }
+      - { text: "Un effet plus fort, parce que la paroxétine active elle aussi la codéine" }
+    explanation: "La codéine compte sur son métabolite actif, la morphine, comme une prodrogue. Si l'enzyme est inhibée, il se forme moins de morphine et l'effet contre la douleur peut diminuer. L'accumulation renforce l'effet quand le médicament est actif par lui-même."
+    sources: [cnpm-etapes, rcp-codeine]
 
   - id: q-filtration
     type: qrm
@@ -126,7 +126,7 @@ questions:
       - { text: "Elle ne concerne que la forme libre du médicament", correct: true }
       - { text: "Elle est saturable" }
       - { text: "Elle laisse passer l'albumine" }
-    explanation: "La filtration glomérulaire est passive et ne laisse pas passer les protéines : seule la forme libre est filtrée. Le caractère saturable est celui de la sécrétion tubulaire."
+    explanation: "La filtration glomérulaire est passive et ne laisse pas passer les protéines comme l'albumine : seule la forme libre est filtrée. Le caractère saturable est celui de la sécrétion tubulaire."
     sources: [cnpm-etapes]
 
   - id: q-secretion
@@ -190,7 +190,7 @@ questions:
       - { text: "Elle raccourcit : les prises doivent être rapprochées" }
       - { text: "Elle ne change pas : seule la fonction du foie compte" }
       - { text: "Elle s'allonge, mais sans conséquence, puisque la sécrétion tubulaire compense" }
-    explanation: "Plus la fonction rénale baisse, plus la demi-vie des médicaments éliminés par le rein s'allonge : sans adaptation de la posologie, le médicament s'accumule."
+    explanation: "Plus la fonction rénale baisse, plus la demi-vie des médicaments éliminés par le rein s'allonge : sans adaptation de la posologie, le médicament s'accumule. Le RCP du médicament dit comment adapter la dose."
     sources: [cnpm-variabilite-pk]
 
   - id: q-isoniazide
@@ -208,22 +208,22 @@ questions:
     options:
       - { text: "Une hémorragie", correct: true }
       - { text: "Une thrombose, par perte de l'effet anticoagulant" }
-      - { text: "Aucun, l'induction ne cesse jamais" }
+      - { text: "Aucun, parce que la warfarine n'est pas métabolisée par le foie" }
       - { text: "Une toxicité rénale de la rifampicine" }
-    explanation: "La rifampicine induit le CYP2C9, qui métabolise la warfarine. À son arrêt, l'activité de l'enzyme revient à son niveau de base en quelques jours : la dose augmentée devient trop forte."
-    sources: [cnpm-etapes]
+    explanation: "La rifampicine induit le CYP2C9, qui métabolise la warfarine. À son arrêt, l'activité de l'enzyme redescend peu à peu : la dose augmentée devient trop forte. L'INR se contrôle plus souvent, et la dose s'adapte si besoin pendant la rifampicine et 8 jours après son arrêt."
+    sources: [cnpm-etapes, rcp-rifampicine, rcp-coumadine]
 
   - id: q-statines
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "La simvastatine subit un important effet de premier passage par le CYP3A4. La pravastatine n'est pas métabolisée. Un inhibiteur du CYP3A4 est ajouté. Que deviennent les concentrations plasmatiques des deux statines ?"
+    stem: "La simvastatine subit un important effet de premier passage par le CYP3A4. La pravastatine n'est presque pas métabolisée par les cytochromes. Un inhibiteur puissant du CYP3A4, l'itraconazole, est ajouté. Que deviennent, par ce mécanisme, les concentrations plasmatiques des deux statines ?"
     options:
-      - { text: "Celles de simvastatine s'élèvent fortement, celles de pravastatine ne changent pas", correct: true }
+      - { text: "Celles de simvastatine s'élèvent fortement, celles de pravastatine changent peu", correct: true }
       - { text: "Elles s'élèvent toutes les deux dans la même proportion" }
-      - { text: "Celles de pravastatine s'élèvent fortement, celles de simvastatine ne changent pas" }
+      - { text: "Celles de pravastatine s'élèvent fortement, celles de simvastatine changent peu" }
       - { text: "Elles baissent toutes les deux" }
-    explanation: "Un inhibiteur ne change que le devenir des médicaments métabolisés par l'enzyme qu'il bloque. Les concentrations de simvastatine s'élèvent près de 20 fois, avec une toxicité musculaire plus fréquente ; la pravastatine, qui n'est pas métabolisée, n'est pas concernée."
-    sources: [cnpm-variabilite-pk]
+    explanation: "Un inhibiteur ne change que le devenir des médicaments métabolisés par l'enzyme qu'il bloque. Les concentrations de simvastatine s'élèvent fortement, avec une toxicité musculaire plus fréquente : l'itraconazole est contre-indiqué avec la simvastatine. La pravastatine échappe à ce mécanisme, mais la prudence reste demandée avec la clarithromycine, l'érythromycine et la ciclosporine."
+    sources: [cnpm-variabilite-pk, rcp-simvastatine, rcp-pravastatine]
 
   - id: q-ritonavir
     type: qru
@@ -240,14 +240,14 @@ questions:
   - id: q-miconazole
     type: qru
     tracks: [medecine, pharmacie, odontologie]
-    stem: "Un patient traité par un antivitamine K a besoin d'un antifongique. Que faut-il savoir du miconazole ?"
+    stem: "Un patient traité par un antivitamine K a besoin d'un antifongique. Que faut-il savoir du miconazole en gel buccal ?"
     options:
-      - { text: "L'association est formellement contre-indiquée, à cause du risque d'hémorragie", correct: true }
+      - { text: "L'association est contre-indiquée, même en gel, à cause du risque d'hémorragie", correct: true }
       - { text: "Il diminue l'effet de l'antivitamine K" }
-      - { text: "Il n'interagit pas avec les antivitamines K" }
+      - { text: "En gel, il ne passe pas dans le sang : l'association est possible" }
       - { text: "Il augmente un peu l'effet de l'antivitamine K, sans que cela interdise l'association" }
-    explanation: "Le miconazole inhibe le métabolisme des antivitamines K par les cytochromes P450 et augmente beaucoup leur effet anticoagulant. Le risque d'hémorragie est tel que l'association est formellement contre-indiquée."
-    sources: [cnpm-etapes]
+    explanation: "Le miconazole inhibe le métabolisme des antivitamines K par les cytochromes P450 et augmente beaucoup leur effet anticoagulant. Le risque d'hémorragie est tel que l'association est contre-indiquée, par voie générale comme en gel buccal."
+    sources: [cnpm-etapes, rcp-coumadine, rcp-miconazole-buccal]
 
   - id: q-infirmier
     type: qrm
@@ -294,8 +294,8 @@ questions:
       - { text: "Un surdosage en estrogènes, parce que la rifampicine inhibe leur métabolisme" }
       - { text: "Une perte d'efficacité de la rifampicine, parce que les estrogènes sont des inducteurs" }
       - { text: "Aucun, parce que la rifampicine n'induit que le métabolisme de la warfarine" }
-    explanation: "La rifampicine est un inducteur enzymatique puissant. Elle accélère le métabolisme des estrogènes : des grossesses non désirées sont survenues dans cette situation."
-    sources: [cnpm-variabilite-pk]
+    explanation: "La rifampicine est un inducteur enzymatique puissant. Elle accélère le métabolisme des estrogènes et des progestatifs : des grossesses non désirées sont survenues dans cette situation. Il faut une contraception non hormonale très efficace pendant le traitement et 6 mois après, aussi à cause d'un risque possible sur les gènes."
+    sources: [cnpm-variabilite-pk, rcp-rifampicine]
 
   - id: q-nouveau-ne
     type: qrm
@@ -306,5 +306,17 @@ questions:
       - { text: "La filtration glomérulaire est fortement réduite", correct: true }
       - { text: "La demi-vie des médicaments est allongée à la naissance", correct: true }
       - { text: "La filtration glomérulaire rejoint celle de l'adulte dès la première semaine" }
-    explanation: "Chez le nouveau-né, les réactions de phase I et de phase II sont immatures et la filtration glomérulaire, fortement réduite, ne rejoint celle de l'adulte qu'au bout de 6 à 8 mois. La demi-vie des médicaments est donc allongée à la naissance."
-    sources: [cnpm-variabilite-pk]
+    explanation: "Chez le nouveau-né, les réactions de phase I et de phase II sont immatures (sauf la conjugaison au sulfate) et la filtration glomérulaire est fortement réduite. Rapportée à la surface du corps, elle ne rejoint celle de l'adulte qu'au bout de 6 à 8 mois. La demi-vie des médicaments est donc allongée à la naissance."
+    sources: [cnpm-variabilite-pk, nouveau-ne-ruggiero-2019, enfant-pk-2011]
+
+  - id: q-econazole-avk
+    type: qru
+    tracks: [reeducation, odontologie]
+    stem: "Un patient de 78 ans prend de la warfarine. Une crème à l'éconazole est prescrite pour une mycose dans un pli de la peau. Que faut-il prévoir ?"
+    options:
+      - { text: "Un INR contrôlé plus souvent, pendant la crème et après son arrêt", correct: true }
+      - { text: "Rien : une crème n'a pas d'effet sur un médicament avalé" }
+      - { text: "Une baisse de l'effet de la warfarine, avec un risque de caillot" }
+      - { text: "L'arrêt de la warfarine par le patient lui-même" }
+    explanation: "L'éconazole peut passer dans le sang, surtout dans un pli ou sous un pansement fermé, et augmenter l'effet de l'antivitamine K. L'INR se contrôle plus souvent, et la dose est adaptée si besoin par le médecin."
+    sources: [rcp-econazole, rcp-coumadine]

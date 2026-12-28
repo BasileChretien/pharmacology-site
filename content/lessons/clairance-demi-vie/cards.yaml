@@ -11,8 +11,8 @@ cards:
   - id: cl-somme
     tier: 1
     tracks: [all]
-    front: "Comment obtient-on la clairance totale à partir des clairances d'organe, et que devient-elle si le médicament est éliminé principalement par le rein et que la fonction rénale baisse ?"
-    back: "En les additionnant : clairance rénale + clairance hépatique + autres. Pour un médicament éliminé principalement par le rein, la clairance totale diminue parallèlement à la fonction rénale."
+    front: "Comment obtient-on la clairance totale à partir des clairances d'organe ?"
+    back: "En les additionnant : clairance rénale + clairance hépatique + autres. Pour un médicament éliminé principalement par le rein, la clairance totale diminue avec la fonction rénale, et change peu si seul le foie est atteint."
     sources: [cnpm-parametres]
 
   - id: cl-vitesse
@@ -26,8 +26,8 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quand dit-on qu'une pharmacocinétique est linéaire, et pourquoi est-ce important ?"
-    back: "Quand les paramètres ne varient pas avec la dose : c'est le cas de la majorité des médicaments. Si un processus sature (exemple : métabolisme de la phénytoïne), un changement de dose entraîne des variations imprévisibles des concentrations."
-    sources: [cnpm-parametres]
+    back: "Quand les paramètres ne varient pas avec la dose : c'est le cas de la majorité des médicaments. Si un processus sature (exemple : métabolisme de la phénytoïne), un changement de dose entraîne des variations imprévisibles des concentrations : une hausse modérée de la dose peut les faire beaucoup monter, avec un risque de surdosage."
+    sources: [cnpm-parametres, rcp-phenytoine]
 
   - id: vd-formule
     tier: 1
@@ -89,7 +89,7 @@ cards:
     tier: 1
     tracks: [all]
     front: "Sous perfusion continue, à quoi est égale la concentration à l'équilibre ?"
-    back: "Au débit de perfusion divisé par la clairance."
+    back: "Au débit de perfusion divisé par la clairance. Exemple : 12,5 mg/h avec une clairance de 5 L/h donnent 2,5 mg/L."
     sources: [cnpm-posologie]
 
   - id: dose-entretien
@@ -103,28 +103,28 @@ cards:
     tier: 1
     tracks: [all]
     front: "Comment se calcule une dose de charge, et à quoi sert-elle ?"
-    back: "Volume de distribution × concentration visée. Elle permet d'obtenir d'emblée la concentration visée, sans attendre cinq demi-vies. La clairance n'entre pas dans son calcul."
+    back: "Volume de distribution × concentration visée (divisé par la biodisponibilité hors voie intraveineuse). Elle permet d'obtenir d'emblée la concentration visée, sans attendre cinq demi-vies. La clairance n'entre pas dans son calcul."
     sources: [cnpm-posologie, sp-vd, sp-steady-state]
 
   - id: ir-clairance
     tier: 3
     tracks: [all]
     front: "Quand la fonction rénale baisse, que deviennent la clairance et la demi-vie d'un médicament éliminé principalement par le rein ?"
-    back: "La clairance totale diminue parallèlement à la fonction rénale, et la demi-vie s'allonge puisqu'elle augmente quand la clairance diminue."
+    back: "La clairance totale diminue avec la fonction rénale, et la demi-vie s'allonge puisqu'elle augmente quand la clairance diminue."
     sources: [cnpm-parametres, cnpm-variabilites]
 
   - id: ir-formule-has
     tier: 3
     tracks: [medecine, pharmacie]
-    front: "Selon la HAS, à partir de quelle estimation de la fonction rénale adapte-t-on une posologie ?"
-    back: "Du débit de filtration glomérulaire estimé par la formule CKD-EPI. Selon la HAS, la formule de Cockcroft-Gault ne devrait plus être utilisée pour adapter les posologies des médicaments à élimination urinaire : elle sous-estime le débit de filtration glomérulaire quand la créatinine est dosée par une méthode standardisée."
-    sources: [has-mrc-fiche, has-mrc-guide]
+    front: "À partir de quelle estimation de la fonction rénale adapte-t-on une posologie ?"
+    back: "D'abord celle que nomme le RCP du médicament : Cockcroft-Gault pour le dabigatran. Si le RCP n'en nomme pas, le débit de filtration glomérulaire estimé par CKD-EPI, comme le demande la HAS, désindexé si la surface corporelle est éloignée de 1,73 m²."
+    sources: [ema-pradaxa, has-mrc-fiche, has-mrc-guide]
 
   - id: residuelle-moment
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
-    front: "À quel moment prélève-t-on une concentration résiduelle ?"
-    back: "Juste avant une nouvelle administration, une fois l'état d'équilibre atteint. Un prélèvement fait à un autre moment, ou avant l'équilibre, risque d'être mal interprété."
+    front: "À quel moment prélève-t-on une concentration résiduelle, et quand sert-elle à adapter la posologie ?"
+    back: "Juste avant une nouvelle administration. En suivi habituel, elle ne sert à adapter la posologie qu'une fois l'état d'équilibre atteint. Un prélèvement fait à un autre moment, ou avant l'équilibre, risque d'être mal interprété."
     sources: [cnpm-dosage]
 
   - id: perfusion-delai
@@ -159,5 +159,19 @@ cards:
     tier: 3
     tracks: [reeducation]
     front: "Pourquoi un effet lié à l'accumulation d'un médicament peut-il apparaître plusieurs jours après un changement de dose, surtout chez le patient âgé ?"
-    back: "Parce que les concentrations ne se stabilisent qu'au bout d'environ cinq demi-vies. Chez le patient âgé, l'élimination rénale diminue et une déshydratation peut suffire à conduire au surdosage. À signaler au prescripteur."
+    back: "Parce que les concentrations ne se stabilisent qu'au bout d'environ cinq demi-vies. Chez le patient âgé, l'élimination rénale diminue et une déshydratation peut suffire à conduire au surdosage, surtout avec un médicament éliminé par le rein. À signaler au prescripteur."
     sources: [cnpm-parametres, cnpm-posologie, cnpm-variabilites]
+
+  - id: surdosage-prelevement
+    tier: 3
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Un patient traité présente des signes de surdosage. Faut-il attendre l'état d'équilibre pour doser le médicament ?"
+    back: "Non : on prélève dès les signes, en notant l'heure du prélèvement et celle de la dernière administration. Exemple : sous lithium, la concentration est contrôlée dès le premier signe de toxicité."
+    sources: [biomnis-phenytoine, rcp-lithium-lp]
+
+  - id: lithium-post-partum
+    tier: 3
+    tracks: [maieutique]
+    front: "Le lithium a été poursuivi pendant la grossesse parce qu'il était essentiel. Que devient sa dose après l'accouchement ?"
+    back: "Elle est réajustée rapidement, d'après les doses efficaces d'avant la grossesse, en surveillant la lithiémie. La clairance du lithium avait doublé au troisième trimestre : la dose de fin de grossesse peut devenir trop forte."
+    sources: [rcp-lithium-lp, costantine-2014]

@@ -126,23 +126,23 @@ questions:
     tracks: [all]
     stem: "La phénytoïne a une cinétique non linéaire, par saturation de son métabolisme. Que se passe-t-il quand on augmente sa dose ?"
     options:
-      - { text: "Les concentrations augmentent de façon non proportionnelle, difficile à prévoir", correct: true }
+      - { text: "Les concentrations peuvent augmenter beaucoup plus que la dose, de façon difficile à prévoir", correct: true }
       - { text: "Les concentrations augmentent proportionnellement à la dose" }
-      - { text: "Le plateau ne change pas, seul le délai pour l'atteindre s'allonge" }
-    explanation: "Une pharmacocinétique est linéaire quand les paramètres ne varient pas avec la dose. Quand un processus sature, les modifications de posologie s'accompagnent de variations imprévisibles des concentrations, et les relations de la leçon ne s'appliquent plus."
-    sources: [cnpm-parametres, cnpm-dosage]
+      - { text: "Les concentrations augmentent moins que la dose, car l'élimination s'accélère" }
+    explanation: "Une pharmacocinétique est linéaire quand les paramètres ne varient pas avec la dose. Quand un processus sature, les modifications de posologie s'accompagnent de variations imprévisibles des concentrations, et les relations de la leçon ne s'appliquent plus. Avec la phénytoïne, une hausse modérée de la dose peut entraîner une augmentation importante des concentrations, car l'élimination ralentit : risque de surdosage."
+    sources: [cnpm-parametres, cnpm-dosage, rcp-phenytoine]
 
   - id: q-ir-formule
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Selon la Haute Autorité de santé, sur quelle estimation de la fonction rénale s'appuie l'adaptation des posologies des médicaments à élimination rénale ?"
+    stem: "Le RCP d'un médicament éliminé par le rein demande d'adapter la dose, sans nommer de formule. Selon la Haute Autorité de santé, sur quelle estimation de la fonction rénale s'appuyer ?"
     options:
       - { text: "La créatininémie seule" }
       - { text: "La clairance de la créatinine estimée par la formule de Cockcroft-Gault" }
       - { text: "Le débit de filtration glomérulaire estimé par la formule CKD-EPI", correct: true }
       - { text: "La clairance de la créatinine mesurée" }
-    explanation: "La HAS demande d'adapter les posologies à partir du débit de filtration glomérulaire estimé par CKD-EPI. Selon elle, la formule de Cockcroft-Gault ne devrait plus être utilisée pour cela, car elle sous-estime le débit de filtration glomérulaire quand la créatinine est dosée par une méthode standardisée, et la clairance de la créatinine mesurée ne reflète pas fidèlement la filtration glomérulaire."
-    sources: [has-mrc-fiche, has-mrc-guide]
+    explanation: "La HAS demande d'adapter les posologies à partir du débit de filtration glomérulaire estimé par CKD-EPI. Selon elle, la formule de Cockcroft-Gault ne devrait plus être utilisée pour cela, et la clairance de la créatinine mesurée ne reflète pas fidèlement la filtration glomérulaire. Mais quand le RCP nomme une formule, c'est elle que l'on suit : Cockcroft-Gault pour le dabigatran."
+    sources: [has-mrc-fiche, has-mrc-guide, ema-pradaxa]
 
   - id: q-desindexation
     type: calcul
@@ -155,13 +155,13 @@ questions:
   - id: q-residuelle
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "À quel moment réalise-t-on le prélèvement d'une concentration résiduelle ?"
+    stem: "Un traitement commence, à raison d'une prise toutes les 12 heures. La demi-vie du médicament est de 12 heures et le patient va bien. Quand prélever la concentration résiduelle qui servira à adapter la posologie ?"
     options:
-      - { text: "Juste après l'administration" }
-      - { text: "À mi-chemin entre deux administrations" }
-      - { text: "Juste avant une nouvelle administration, à l'état d'équilibre", correct: true }
-      - { text: "Juste avant la deuxième administration, quel que soit le médicament" }
-    explanation: "La concentration résiduelle se mesure juste avant une nouvelle administration, et le dosage n'est valable pour adapter la posologie que s'il est fait à l'état d'équilibre, soit après environ cinq demi-vies."
+      - { text: "Juste avant la deuxième prise" }
+      - { text: "Juste après une prise, le quatrième jour" }
+      - { text: "Juste avant une prise, le quatrième jour", correct: true }
+      - { text: "À mi-chemin entre deux prises, le quatrième jour" }
+    explanation: "Cinq demi-vies font 5 × 12 = 60 heures : l'équilibre est atteint au cours du troisième jour, bien après la deuxième prise. La concentration résiduelle se mesure juste avant une nouvelle administration, et le dosage n'est valable pour adapter la posologie que s'il est fait à l'état d'équilibre, soit après environ cinq demi-vies."
     sources: [cnpm-dosage, cnpm-parametres]
 
   - id: q-perfusion-delai
@@ -169,11 +169,11 @@ questions:
     tracks: [infirmier]
     stem: "Une perfusion continue d'un médicament fictif de demi-vie 4 heures débute à 8 heures du matin, à débit constant. Vers quelle heure la concentration atteint-elle environ 97 % du plateau ?"
     options:
-      - { text: "Dès les premières minutes, puisque le débit est constant" }
+      - { text: "Vers 20 heures le jour même" }
       - { text: "Vers midi le jour même" }
       - { text: "Vers 16 heures le jour même" }
       - { text: "Vers 4 heures le lendemain matin", correct: true }
-    explanation: "Il faut cinq demi-vies de perfusion pour atteindre environ 97 % du plateau : 5 × 4 = 20 heures après le début, soit 4 heures le lendemain. Midi et 16 heures correspondent à une et deux demi-vies (50 % et 75 % du plateau)."
+    explanation: "Il faut cinq demi-vies de perfusion pour atteindre environ 97 % du plateau : 5 × 4 = 20 heures après le début, soit 4 heures le lendemain. Midi, 16 heures et 20 heures correspondent à une, deux et trois demi-vies (50 %, 75 % et 87,5 % du plateau)."
     sources: [cnpm-posologie]
 
   - id: q-grossesse
@@ -195,7 +195,7 @@ questions:
     options:
       - { text: "Réduire la dose de moitié" }
       - { text: "Ne pas adapter la posologie", correct: true }
-      - { text: "Adapter la dose au débit de filtration glomérulaire, comme pour une antibioprophylaxie prolongée" }
+      - { text: "Adapter la dose au débit de filtration glomérulaire" }
     explanation: "Les antibioprophylaxies pré-opératoires en une prise ne nécessitent pas d'adaptation posologique ; les antibioprophylaxies prolongées post-opératoires sont à adapter au débit de filtration glomérulaire."
     sources: [has-atb-dentaire]
 
@@ -204,9 +204,29 @@ questions:
     tracks: [reeducation]
     stem: "La dose d'un médicament a été augmentée il y a deux jours chez un patient âgé suivi en rééducation. La demi-vie de ce médicament est de 36 heures chez lui. Quelle proposition est exacte ?"
     options:
-      - { text: "Les concentrations continuent de monter : l'équilibre ne sera atteint qu'après une semaine environ", correct: true }
+      - { text: "Les concentrations continuent de monter : l'équilibre sera atteint environ une semaine après l'augmentation", correct: true }
       - { text: "L'équilibre est atteint dès la première prise à la nouvelle dose" }
       - { text: "L'équilibre est atteint depuis 36 heures, soit une demi-vie" }
       - { text: "L'équilibre est atteint d'autant plus vite que la nouvelle dose est forte" }
     explanation: "Après un changement de dose, les concentrations ne se stabilisent qu'au bout d'environ cinq demi-vies : 5 × 36 = 180 heures, soit 7,5 jours. Un effet lié à l'accumulation peut donc apparaître plusieurs jours après la modification, et il mérite d'être signalé au prescripteur."
     sources: [cnpm-parametres, cnpm-posologie]
+
+  - id: q-ir-entretien
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Un médicament fictif a une clairance de 10 L/h, dont 8 L/h de clairance rénale. Le patient recevait 200 mg toutes les 12 heures. Sa fonction rénale baisse de moitié. Quelle dose toutes les 12 heures garde la même concentration moyenne, en mg ?"
+    answer: "120"
+    explanation: "La clairance passe à 4 + 2 = 6 L/h. La dose d'entretien est proportionnelle à la clairance : 200 × 6 / 10 = 120 mg. La dose de charge, elle, ne changerait pas si le volume de distribution est le même."
+    sources: [cnpm-parametres, sp-clearance, sp-steady-state]
+
+  - id: q-surdosage-prelevement
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient sous lithium, dont la dose a été augmentée il y a deux jours, devient somnolent, tremble et manque de coordination. Quand contrôler la concentration de lithium ?"
+    options:
+      - { text: "Au bout de cinq demi-vies, à l'état d'équilibre" }
+      - { text: "Dès maintenant, sans attendre l'équilibre", correct: true }
+      - { text: "Juste avant la prochaine prise, le lendemain soir" }
+      - { text: "Au prochain contrôle prévu, si les signes persistent" }
+    explanation: "Ces signes évoquent un surdosage. Le RCP demande de consulter un médecin et de contrôler la lithiémie dès le premier signe de toxicité. La règle de l'équilibre et de la résiduelle vaut pour le suivi habituel."
+    sources: [rcp-lithium-lp, biomnis-phenytoine]

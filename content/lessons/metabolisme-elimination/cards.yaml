@@ -39,8 +39,8 @@ cards:
     tier: 1
     tracks: [all]
     front: "Un métabolite est-il toujours inactif ?"
-    back: "Non. Il est en général moins actif et moins toxique que le médicament, mais il peut être actif, ou plus toxique."
-    sources: [cnpm-etapes]
+    back: "Non. Il est en général moins actif et moins toxique que le médicament, mais il peut être actif, ou plus toxique. Exemple : une petite part du paracétamol devient un produit toxique, que le foie neutralise à dose normale."
+    sources: [cnpm-etapes, rcp-paracetamol-iv]
 
   - id: diazepam-metabolites
     tier: 2
@@ -52,9 +52,9 @@ cards:
   - id: prodrogue
     tier: 1
     tracks: [all]
-    front: "Qu'est-ce qu'une prodrogue ?"
-    back: "Un médicament inactif tel qu'il est administré, dont le métabolite est actif. Exemple : le valganciclovir, prodrogue du ganciclovir."
-    sources: [cnpm-etapes]
+    front: "Qu'est-ce qu'un promédicament (ou prodrogue) ?"
+    back: "Un médicament inactif ou peu actif tel qu'il est administré, dont le métabolite est actif. Exemple : le valganciclovir, prodrogue du ganciclovir. De même, la codéine doit être transformée en morphine pour calmer la douleur."
+    sources: [cnpm-etapes, rcp-codeine]
 
   - id: phase-1
     tier: 1
@@ -67,7 +67,7 @@ cards:
     tier: 1
     tracks: [all]
     front: "En quoi consiste la phase II du métabolisme, et quelle en est la réaction principale ?"
-    back: "En une conjugaison : un groupement polaire est fixé sur la molécule, ce qui la rend hydrosoluble. La principale est la glucuronoconjugaison, catalysée par les UDP-glucuronyl-transférases (UGT)."
+    back: "En une conjugaison : un groupement, le plus souvent polaire, est fixé sur la molécule, ce qui la rend hydrosoluble. La principale est la glucuronoconjugaison, catalysée par les UDP-glucuronyl-transférases (UGT)."
     sources: [cnpm-etapes]
 
   - id: cyp-oxydation
@@ -88,8 +88,8 @@ cards:
     tier: 1
     tracks: [all]
     front: "Que fait un inducteur enzymatique, et en combien de temps ?"
-    back: "Il augmente la quantité d'enzyme, donc accélère le métabolisme. Le phénomène est lent : il faut quelques jours pour atteindre l'effet maximal, même si les effets peuvent commencer à se voir dès les premières 24 heures avec un inducteur puissant. À l'arrêt, il faut encore quelques jours pour revenir à l'activité de base."
-    sources: [cnpm-etapes, cnpm-variabilite-pk]
+    back: "Il augmente la quantité d'enzyme, donc accélère le métabolisme. Le phénomène est lent : il commence en quelques jours (dès 24 heures avec un inducteur puissant) et il est en général maximal en quelques semaines. Il peut durer environ 4 semaines après l'arrêt."
+    sources: [cnpm-etapes, rcp-nexplanon]
 
   - id: inhibition
     tier: 1
@@ -102,15 +102,15 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quelle est la conséquence d'une induction enzymatique sur l'effet d'un médicament ?"
-    back: "L'effet diminue si les métabolites sont inactifs. L'effet ou la toxicité augmente si les métabolites sont actifs."
-    sources: [cnpm-etapes]
+    back: "Il diminue si le médicament est actif par lui-même et ses métabolites inactifs. L'effet ou la toxicité augmente s'ils viennent des métabolites, comme pour une prodrogue."
+    sources: [cnpm-etapes, rcp-clopidogrel-almus]
 
   - id: inhibition-prodrogue
     tier: 3
     tracks: [all]
     front: "Quelle est la conséquence d'une inhibition enzymatique sur l'effet d'une prodrogue ?"
-    back: "L'effet diminue : il se forme moins de métabolite actif."
-    sources: [cnpm-etapes]
+    back: "L'effet diminue : il se forme moins de métabolite actif. Exemple : la paroxétine peut réduire l'effet de la codéine contre la douleur."
+    sources: [cnpm-etapes, rcp-codeine]
 
   - id: non-medicaments
     tier: 2
@@ -137,7 +137,7 @@ cards:
     tier: 1
     tracks: [all]
     front: "Dans quelle urine un acide faible est-il le mieux excrété ? Et une base faible ?"
-    back: "Un acide faible dans une urine alcaline, une base faible dans une urine acide."
+    back: "Un acide faible dans une urine alcaline, une base faible dans une urine acide : chacun y est surtout sous forme ionisée."
     sources: [sp-elimination]
 
   - id: ph-mecanisme
@@ -179,22 +179,22 @@ cards:
     tier: 2
     tracks: [all]
     front: "Comment évalue-t-on la fonction du rein pour adapter un traitement ?"
-    back: "À partir de la créatininémie. La HAS demande de partir du débit de filtration glomérulaire estimé par la formule CKD-EPI ; selon elle, la formule de Cockcroft et Gault (âge, poids, sexe), décrite par le Collège, ne devrait plus servir à adapter les posologies des médicaments éliminés par le rein. Plus la fonction rénale baisse, plus la demi-vie des médicaments éliminés par le rein s'allonge."
-    sources: [cnpm-variabilite-pk, has-mrc-guide]
+    back: "À partir de la créatininémie. On prend d'abord la formule que nomme le RCP du médicament (Cockcroft-Gault pour le dabigatran). S'il n'en nomme pas, on estime le débit de filtration glomérulaire avec CKD-EPI (HAS)."
+    sources: [has-mrc-guide, ema-pradaxa]
 
   - id: nouveau-ne
     tier: 3
     tracks: [all]
     front: "Pourquoi la demi-vie des médicaments est-elle allongée chez le nouveau-né ?"
-    back: "Parce que les réactions de phase I et de phase II sont immatures et que la filtration glomérulaire est fortement réduite."
-    sources: [cnpm-variabilite-pk]
+    back: "Parce que les réactions de phase I et de phase II sont immatures (sauf la conjugaison au sulfate) et que la filtration glomérulaire est fortement réduite."
+    sources: [cnpm-variabilite-pk, nouveau-ne-ruggiero-2019]
 
   - id: inducteurs-connus
     tier: 2
     tracks: [medecine, pharmacie]
     front: "Citez les inducteurs enzymatiques les plus connus."
-    back: "La rifampicine, le phénobarbital, la carbamazépine et l'alcool (en consommation chronique, inducteur faible)."
-    sources: [cnpm-etapes, cnpm-variabilite-pk]
+    back: "La rifampicine, le phénobarbital, la carbamazépine, la phénytoïne et l'alcool (en consommation chronique, inducteur faible). Sans ordonnance : le millepertuis."
+    sources: [cnpm-etapes, cnpm-variabilite-pk, rcp-clarithromycine]
 
   - id: inhibiteurs-connus
     tier: 2
@@ -206,23 +206,23 @@ cards:
   - id: avk-inducteur
     tier: 3
     tracks: [medecine, pharmacie]
-    front: "Un patient sous warfarine arrête la rifampicine. Quel est le risque ?"
-    back: "Une hémorragie, si la dose de warfarine, augmentée pendant l'induction, n'est pas corrigée."
-    sources: [cnpm-etapes]
+    front: "Un patient prend de la warfarine, dont la dose a été augmentée pendant un traitement par rifampicine. Il arrête la rifampicine. Quel est le risque, et que faire ?"
+    back: "Une hémorragie, si la dose de warfarine n'est pas corrigée. L'INR se contrôle plus souvent, et la dose s'adapte si besoin pendant la rifampicine et 8 jours après son arrêt."
+    sources: [cnpm-etapes, rcp-rifampicine, rcp-coumadine]
 
   - id: avk-miconazole
     tier: 3
     tracks: [medecine, pharmacie, odontologie]
     front: "Peut-on associer le miconazole à un antivitamine K ?"
-    back: "Non, l'association est formellement contre-indiquée : le miconazole inhibe le métabolisme des antivitamines K et augmente beaucoup leur effet anticoagulant."
-    sources: [cnpm-etapes]
+    back: "Non, même en gel buccal : l'association est contre-indiquée. En effet, le miconazole inhibe le métabolisme des antivitamines K et augmente beaucoup leur effet anticoagulant."
+    sources: [cnpm-etapes, rcp-coumadine, rcp-miconazole-buccal]
 
   - id: simvastatine-inhibiteur
     tier: 3
     tracks: [medecine, pharmacie]
-    front: "Pourquoi un inhibiteur du CYP3A4 élève-t-il les concentrations de simvastatine, mais pas celles de pravastatine ?"
-    back: "La simvastatine subit un important effet de premier passage par le CYP3A4 : ses concentrations s'élèvent près de 20 fois, avec une toxicité musculaire plus fréquente. La pravastatine n'est pas métabolisée."
-    sources: [cnpm-variabilite-pk]
+    front: "Pourquoi un inhibiteur puissant du CYP3A4, comme la clarithromycine, est-il contre-indiqué avec la simvastatine ?"
+    back: "La simvastatine subit un important effet de premier passage par le CYP3A4 : ses concentrations s'élèvent fortement (exposition multipliée par 5 ou plus), avec un risque de destruction du muscle (rhabdomyolyse). La pravastatine dépend peu des cytochromes, mais la prudence reste demandée avec la clarithromycine."
+    sources: [cnpm-variabilite-pk, rcp-simvastatine, rcp-pravastatine]
 
   - id: ritonavir-booster
     tier: 2
@@ -235,8 +235,8 @@ cards:
     tier: 3
     tracks: [medecine, pharmacie]
     front: "Quelle différence existe entre acétylateurs rapides et lents de l'isoniazide ?"
-    back: "La demi-vie d'élimination est d'environ 1 heure chez les rapides et d'environ 3 heures chez les lents, chez qui des surdosages peuvent apparaître."
-    sources: [cnpm-etapes]
+    back: "La demi-vie d'élimination est d'environ 1 heure chez les rapides et d'environ 3 heures chez les lents, chez qui des surdosages et des atteintes des nerfs peuvent apparaître."
+    sources: [cnpm-etapes, rcp-isoniazide]
 
   - id: suivi-infirmier
     tier: 3
@@ -262,20 +262,27 @@ cards:
   - id: contraception-rifampicine
     tier: 3
     tracks: [maieutique]
-    front: "Pourquoi la rifampicine expose-t-elle à une grossesse non désirée sous contraception orale ?"
-    back: "C'est un inducteur enzymatique : elle accélère le métabolisme des estrogènes."
-    sources: [cnpm-variabilite-pk]
+    front: "Pourquoi la rifampicine expose-t-elle à une grossesse non désirée sous contraception hormonale, et que faire ?"
+    back: "C'est un inducteur enzymatique : elle accélère le métabolisme des estrogènes et des progestatifs, implant compris. Il faut une contraception non hormonale très efficace pendant le traitement et 6 mois après : l'induction dure environ 4 semaines, et le RCP ajoute une marge pour un risque possible sur les gènes."
+    sources: [cnpm-variabilite-pk, rcp-rifampicine, rcp-nexplanon]
 
   - id: grossesse-elimination
     tier: 3
     tracks: [maieutique]
     front: "Comment la grossesse modifie-t-elle l'élimination des médicaments ?"
-    back: "Le métabolisme hépatique est normal ou augmenté, l'excrétion rénale est augmentée ; la demi-vie est normale ou diminuée."
-    sources: [cnpm-variabilite-pk]
+    back: "Le métabolisme hépatique est normal ou augmenté, l'excrétion rénale est augmentée ; la demi-vie est normale ou diminuée. Un médicament peut devenir insuffisant : les concentrations de lamotrigine peuvent baisser, puis remonter vite après la naissance."
+    sources: [cnpm-variabilite-pk, rcp-lamotrigine]
 
   - id: allaitement-lait
     tier: 3
     tracks: [maieutique]
     front: "Que deviennent les médicaments pris par une femme qui allaite ?"
-    back: "La plupart se retrouvent dans le lait, en partie ou concentrés. L'allaitement ne modifie pas la pharmacocinétique chez la mère."
+    back: "La plupart passent dans le lait, où ils peuvent être moins ou plus concentrés que dans le sang. L'allaitement ne modifie pas la pharmacocinétique chez la mère."
     sources: [cnpm-variabilite-pk]
+
+  - id: interactions-hors-cyp
+    tier: 3
+    tracks: [medecine, pharmacie]
+    front: "Pourquoi l'allopurinol est-il contre-indiqué avec l'azathioprine ?"
+    back: "Il bloque la xanthine oxydase, une enzyme qui n'est pas un cytochrome et qui inactive le produit de l'azathioprine. Celui-ci s'accumule, et la moelle osseuse peut ne plus fabriquer assez de cellules du sang : des morts ont été rapportées."
+    sources: [rcp-azathioprine, rcp-allopurinol]

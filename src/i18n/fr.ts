@@ -299,7 +299,7 @@ export const fr = {
     },
     formula: ['C = \\frac{C_{\\text{départ}}}{\\text{activité de l\'enzyme}}'],
     formulaNote:
-      "Toutes les valeurs sont fictives. Le médicament associé est actif par lui-même, métabolisé par cette seule enzyme, et sa dose ne change pas. Simplification : sa concentration suit l'activité de l'enzyme sans délai. Seule l'allure vient de la leçon : l'induction s'installe et disparaît lentement, l'inhibition agit vite.",
+      "Toutes les valeurs sont fictives. Le médicament associé est actif par lui-même, métabolisé par cette seule enzyme, et sa dose ne change pas. Simplification : sa concentration suit l'activité de l'enzyme sans délai. Seule l'allure vient de la leçon : l'induction s'installe et disparaît lentement, l'inhibition agit vite. L'échelle de temps est raccourcie.",
     describe: {
       reading:
         "Au jour {t} : l'activité de l'enzyme est à {a} % de son niveau de base, et la concentration du médicament associé à {c} % de son niveau de départ.",
@@ -309,7 +309,7 @@ export const fr = {
         during:
           "L'induction s'installe lentement, parce qu'il faut fabriquer de nouvelles protéines : le métabolisme du médicament associé s'accélère et sa concentration baisse.",
         after:
-          "L'inducteur est arrêté, mais l'activité de l'enzyme met encore quelques jours à revenir à son niveau de base : la concentration du médicament associé remonte peu à peu.",
+          "L'inducteur est arrêté, mais l'activité de l'enzyme met du temps à revenir à son niveau de base, en réalité jusqu'à plusieurs semaines : la concentration du médicament associé remonte peu à peu.",
       },
       inhibitor: {
         intro: 'Un inhibiteur enzymatique est commencé au jour {start} et poursuivi.',
