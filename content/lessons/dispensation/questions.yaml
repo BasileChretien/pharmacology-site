@@ -23,8 +23,8 @@ questions:
       - { text: "Toute personne employée par l'officine" }
       - { text: "Les préparateurs, sous leur seule responsabilité" }
       - { text: "Le médecin prescripteur, par l'intermédiaire de l'officine" }
-    explanation: "En officine, seuls les pharmaciens dispensent. Les préparateurs en pharmacie et les étudiants en pharmacie de troisième année peuvent les seconder, sous leur responsabilité et leur contrôle effectif."
-    sources: [onp-quidispense]
+    explanation: "En officine, seuls les pharmaciens dispensent. Les préparateurs en pharmacie, et les étudiants en pharmacie dès la troisième année s'ils ont fait leur stage officinal d'initiation, peuvent les seconder, sous leur responsabilité et leur contrôle effectif."
+    sources: [onp-quidispense, onp-etudiants-2023]
 
   - id: q-etudiant
     type: qru
@@ -35,7 +35,7 @@ questions:
       - { text: "Celles d'un préparateur en pharmacie, sous le contrôle effectif d'un pharmacien", correct: true }
       - { text: "Aucune : il ne peut que ranger les commandes" }
       - { text: "Celles d'un pharmacien titulaire, en son absence" }
-    explanation: "Inscrit en troisième année et son stage officinal d'initiation fait, un étudiant en pharmacie peut travailler en officine. Il y a les prérogatives d'un préparateur : il seconde le pharmacien, sous sa responsabilité et son contrôle effectif."
+    explanation: "Inscrit en troisième année et son stage officinal d'initiation fait, un étudiant en pharmacie peut travailler en officine, en dehors des heures de cours. Il y exerce avec les prérogatives d'un préparateur : il seconde le pharmacien, sous sa responsabilité et son contrôle effectif."
     sources: [onp-quidispense]
 
   - id: q-verifications
@@ -43,11 +43,11 @@ questions:
     tracks: [all]
     stem: "Parmi ces points, lequel le pharmacien vérifie-t-il en présence d'une ordonnance, selon les bonnes pratiques de dispensation ?"
     options:
-      - { text: "Le prix payé par le patient lors de la consultation" }
+      - { text: "Le motif de la consultation, que le prescripteur doit écrire sur toute ordonnance" }
       - { text: "Le diagnostic, qu'il doit confirmer par un examen" }
       - { text: "La qualification du prescripteur au regard des médicaments prescrits", correct: true }
-      - { text: "L'adresse du domicile du prescripteur" }
-    explanation: "Le pharmacien vérifie la validité de l'ordonnance et l'identité du patient, la régularité formelle de l'ordonnance, la qualification du prescripteur selon les médicaments prescrits, et la réalisation des examens auxquels certaines délivrances sont subordonnées."
+      - { text: "L'accord de l'Assurance maladie, avant toute délivrance" }
+    explanation: "Le pharmacien vérifie la validité de l'ordonnance et l'identité du patient, la régularité formelle de l'ordonnance, la qualification du prescripteur selon les médicaments prescrits, et, pour les seuls médicaments dont la délivrance en dépend, l'accord de soins et les examens. Il ne pose pas de diagnostic."
     sources: [onp-bpd]
 
   - id: q-analyse
@@ -55,11 +55,11 @@ questions:
     tracks: [all]
     stem: "Sur une ordonnance fictive, le même principe actif figure deux fois, sous deux noms de marque différents. Quel volet de l'analyse pharmaceutique permet de le repérer ?"
     options:
-      - { text: "La vérification de la qualification du prescripteur" }
-      - { text: "La vérification de l'identité du patient" }
-      - { text: "La vérification de la date de l'ordonnance" }
+      - { text: "La recherche de contre-indications" }
+      - { text: "La vérification des rythmes d'administration" }
+      - { text: "La vérification de la durée du traitement" }
       - { text: "La recherche de redondances", correct: true }
-    explanation: "L'analyse pharmaceutique vérifie les posologies, les doses, les durées, le mode et les rythmes d'administration, et l'absence de contre-indications, d'interactions et de redondances médicamenteuses. Deux médicaments de même principe actif sont une redondance."
+    explanation: "L'analyse pharmaceutique vérifie les posologies, les doses, les durées, le mode et les rythmes d'administration, et l'absence de contre-indications, d'interactions et de redondances médicamenteuses. Deux médicaments de même principe actif sont une redondance : le patient recevrait deux fois la même substance."
     sources: [onp-bpd]
 
   - id: q-redondance-decision
@@ -67,11 +67,11 @@ questions:
     tracks: [all]
     stem: "Sur l'ordonnance d'un patient fictif, une pharmacienne repère deux médicaments de marques différentes qui contiennent le même principe actif. Le médecin est joignable. Quelle suite est conforme aux bonnes pratiques ?"
     options:
-      - { text: "Elle délivre les deux : l'ordonnance n'engage que le prescripteur" }
+      - { text: "Elle délivre les deux, puisque l'ordonnance est régulière, et conseille au patient de les prendre à des heures différentes" }
       - { text: "Elle retire d'elle-même l'un des deux et le remplace par un médicament d'un autre principe actif" }
       - { text: "Elle appelle le médecin et lui propose de n'en garder qu'un ; elle peut mettre son analyse par écrit", correct: true }
-      - { text: "Elle délivre la moitié de chaque boîte" }
-    explanation: "La redondance est repérée par l'analyse pharmaceutique. Le pharmacien peut proposer au prescripteur un traitement mieux adapté ; le prescripteur établit une nouvelle ordonnance ou donne son accord. La mise par écrit de l'analyse est une intervention pharmaceutique, conseillée quand la sécurité du traitement est en jeu. Le pharmacien ne délivre pas un autre médicament sans l'accord exprès et préalable du prescripteur, sauf urgence."
+      - { text: "Elle délivre la moitié de chaque boîte, pour que la dose totale reste celle d'un seul médicament" }
+    explanation: "La redondance est repérée par l'analyse pharmaceutique. Le pharmacien peut proposer au prescripteur un traitement mieux adapté ; le prescripteur établit une nouvelle ordonnance ou donne son accord. La mise par écrit de l'analyse est une intervention pharmaceutique, conseillée quand la sécurité du traitement est en jeu. Le pharmacien ne délivre pas un autre médicament sans l'accord exprès et préalable du prescripteur, sauf urgence et dans l'intérêt du patient."
     sources: [onp-bpd]
 
   - id: q-interactions-automedication
@@ -91,11 +91,11 @@ questions:
     tracks: [all]
     stem: "Un pharmacien fictif estime qu'un médicament prescrit est contre-indiqué chez la patiente qui le demande, et que le lui remettre serait dangereux. Que prévoit la règle ?"
     options:
-      - { text: "Il délivre : l'ordonnance engage le seul prescripteur" }
+      - { text: "Il délivre, après avoir averti la patiente du danger et noté son accord" }
       - { text: "Il refuse de dispenser, informe immédiatement le prescripteur et l'écrit sur l'ordonnance", correct: true }
-      - { text: "Il délivre la moitié de la dose" }
-      - { text: "Il remplace le médicament par un autre de son choix" }
-    explanation: "Le pharmacien refuse de dispenser quand il juge que la santé du patient l'exige. Comme le médicament était prescrit, il prévient aussitôt le prescripteur et écrit son refus sur l'ordonnance. Il ne remplace pas de lui-même le médicament : il lui faudrait l'accord exprès et préalable du prescripteur, sauf urgence."
+      - { text: "Il délivre une quantité réduite, en attendant de joindre le prescripteur" }
+      - { text: "Il remplace le médicament par un autre de la même famille, puis prévient le prescripteur" }
+    explanation: "Le pharmacien refuse de dispenser quand il juge que la santé du patient l'exige. Comme le médicament était prescrit, il prévient aussitôt le prescripteur et écrit son refus sur l'ordonnance. Il ne remplace pas de lui-même le médicament : il lui faudrait l'accord exprès et préalable du prescripteur, sauf urgence et dans l'intérêt du patient."
     sources: [onp-bpd, onp-listes]
 
   - id: q-autre-medicament
@@ -123,11 +123,11 @@ questions:
     tracks: [pharmacie]
     stem: "Qu'inscrit le pharmacien dans le registre comptable des stupéfiants ?"
     options:
-      - { text: "Les ventes de médicaments en libre accès" }
-      - { text: "Les refus de substitution des patients" }
+      - { text: "Chaque sortie de stupéfiant, avec une balance une fois par an" }
+      - { text: "Chaque entrée et chaque sortie de stupéfiant et d'assimilé stupéfiant, avec une balance chaque semaine" }
       - { text: "Chaque entrée et chaque sortie de stupéfiant, avec une balance chaque mois", correct: true }
-      - { text: "Les ouvertures de Dossier Pharmaceutique" }
-    explanation: "Toute entrée et toute sortie de stupéfiant est inscrite au registre comptable, à sa date, avec le nom du médicament et la quantité en unités de prise. Une balance est faite chaque mois et un inventaire chaque année. Le registre est conservé dix ans, comme l'ordonnancier ; la copie de l'ordonnance de stupéfiant l'est trois ans."
+      - { text: "Les seules entrées de stupéfiants : les sorties sont inscrites à l'ordonnancier" }
+    explanation: "Toute entrée et toute sortie de stupéfiant est inscrite au registre comptable, à sa date, avec le nom du médicament et la quantité en unités de prise. Une balance est faite chaque mois et un inventaire chaque année. Les assimilés stupéfiants n'ont pas de registre comptable. Le registre est conservé dix ans, comme l'ordonnancier ; la copie de l'ordonnance de stupéfiant l'est trois ans."
     sources: [md-stup-comptable, md-stup-registre, md-stup-delivrance]
 
   - id: q-conseil-pmf
@@ -147,8 +147,8 @@ questions:
     tracks: [pharmacie]
     stem: "Où les médicaments en libre accès sont-ils présentés dans une officine qui a fait ce choix ?"
     options:
-      - { text: "N'importe où dans la surface de vente" }
-      - { text: "À l'entrée, près de la porte" }
+      - { text: "Dans un espace dédié, à l'écart du comptoir pour préserver la confidentialité" }
+      - { text: "Dans les mêmes rayons que les produits d'hygiène, à condition d'être signalés" }
       - { text: "Derrière le comptoir, hors de portée du public" }
       - { text: "Dans un espace dédié, clairement identifié, à proximité immédiate des postes de dispensation", correct: true }
     explanation: "L'emplacement est imposé pour que le pharmacien garde un contrôle effectif : un espace réservé aux médicaments de médication officinale, signalé comme tel, tout près des postes de dispensation. Le libre accès n'est pas obligatoire : c'est un choix du titulaire."
@@ -157,12 +157,12 @@ questions:
   - id: q-dp
     type: qru
     tracks: [all]
-    stem: "Comment un Dossier Pharmaceutique est-il ouvert, selon la page de l'Ordre des pharmaciens ?"
+    stem: "Comment un Dossier Pharmaceutique est-il ouvert ?"
     options:
       - { text: "Automatiquement, sauf opposition de la personne dans un délai de six semaines", correct: true }
-      - { text: "Sur ordonnance du médecin traitant" }
-      - { text: "Uniquement à la demande écrite du patient" }
-      - { text: "À la première hospitalisation" }
+      - { text: "Par le médecin traitant, avec l'accord de la personne" }
+      - { text: "Par le pharmacien, après l'accord écrit de la personne" }
+      - { text: "Automatiquement, sans que la personne puisse s'y opposer" }
     explanation: "En application d'un décret du 3 avril 2023, l'ouverture d'un Dossier Pharmaceutique est automatique, sauf opposition de la personne dans un délai de six semaines. La personne garde le droit de refuser l'accès à son dossier ou l'inscription d'une dispensation."
     sources: [onp-dp]
 
@@ -171,12 +171,12 @@ questions:
     tracks: [pharmacie]
     stem: "Une patiente fictive signale au comptoir un effet indésirable qu'elle attribue à son nouveau traitement. Quelle obligation le pharmacien a-t-il ?"
     options:
-      - { text: "Aucune : c'est au médecin de s'en occuper" }
+      - { text: "Prévenir le médecin prescripteur, qui est seul tenu de déclarer" }
       - { text: "Signaler sans délai l'effet indésirable suspecté au centre régional de pharmacovigilance", correct: true }
-      - { text: "Arrêter lui-même le traitement" }
-      - { text: "Attendre trois signalements identiques" }
-    explanation: "Dès qu'un effet indésirable est suspecté d'être dû à un médicament, le pharmacien a l'obligation de le signaler sans délai au centre régional de pharmacovigilance, qu'il l'apprenne du patient ou qu'il le repère lui-même lors du suivi. Le patient peut aussi déclarer lui-même, sur le site de l'ANSM."
-    sources: [onp-bpd]
+      - { text: "Déclarer seulement si l'effet est grave" }
+      - { text: "Attendre d'être certain que le médicament est en cause, puis déclarer" }
+    explanation: "Dès qu'un effet indésirable est suspecté d'être dû à un médicament, le pharmacien a l'obligation de le signaler sans délai au centre régional de pharmacovigilance, qu'il l'apprenne du patient ou qu'il le repère lui-même lors du suivi. Un doute suffit, et l'effet n'a pas besoin d'être grave. Médecins, chirurgiens-dentistes, sages-femmes et infirmiers ont la même obligation. Le patient peut aussi déclarer lui-même, sur le portail signalement.social-sante.gouv.fr."
+    sources: [onp-bpd, ansm-declarer]
 
   - id: q-dentiste-champ
     type: qru
@@ -201,3 +201,27 @@ questions:
       - { text: "Un anxiolytique" }
     explanation: "La liste fixée par l'arrêté du 14 septembre 2026 comprend quelques médicaments, dont les antalgiques de palier 1 et les myorelaxants, à l'exclusion des formes injectables. Les stupéfiants sont prescrits par un médecin, un chirurgien-dentiste ou, dans un cas très limité, une sage-femme ; les anxiolytiques ne figurent pas sur la liste."
     sources: [onp-kine, md-stup-prescription]
+
+  - id: q-niveau-interaction
+    type: qru
+    tracks: [all]
+    stem: "M. Roy, patient fictif, présente une ordonnance de kétoprofène. Il prend encore l'ibuprofène acheté sans ordonnance la semaine dernière. Le résumé des caractéristiques du kétoprofène classe les autres anti-inflammatoires non stéroïdiens en « association déconseillée ». Que veut dire ce niveau ?"
+    options:
+      - { text: "L'interdiction est absolue : aucune situation ne permet d'associer les deux" }
+      - { text: "L'association est à éviter le plus souvent, sauf après un examen approfondi du bénéfice et du risque", correct: true }
+      - { text: "L'association est possible sans réserve si les prises sont espacées" }
+      - { text: "Le risque est seulement signalé, sans conduite proposée" }
+    explanation: "L'association déconseillée est à éviter le plus souvent ; si elle est retenue après un examen approfondi du bénéfice et du risque, le patient est surveillé de près. L'interdiction absolue est la contre-indication ; le risque signalé sans conduite pratique est le niveau « à prendre en compte ». Ici, deux anti-inflammatoires non stéroïdiens ensemble augmentent le risque d'ulcère et d'hémorragie digestive : l'ANSM demande de ne pas les associer."
+    sources: [ansm-interactions, rcp-ketoprofene, ansm-ains-2013]
+
+  - id: q-sagefemme-champ
+    type: qru
+    tracks: [maieutique]
+    stem: "Une sage-femme fictive prescrit un médicament à prescription obligatoire qui ne figure pas sur la liste de ce qu'elle peut prescrire. Que fait le pharmacien ?"
+    options:
+      - { text: "Il le délivre, si l'ordonnance porte toutes les mentions" }
+      - { text: "Il le délivre pour un mois, le temps que la patiente voie un médecin" }
+      - { text: "Il ne le délivre pas sur cette ordonnance et prévient la sage-femme", correct: true }
+      - { text: "Il le remplace par un médicament proche qui figure sur la liste" }
+    explanation: "Le pharmacien vérifie la qualification du prescripteur au regard de ce qui est prescrit. Un médicament à prescription obligatoire n'est dispensé que sur l'ordonnance d'un professionnel habilité à le prescrire. Le refus se déduit de cette règle ; ce site conseille aussi d'orienter la patiente vers un médecin. Le pharmacien ne choisit pas lui-même un autre médicament."
+    sources: [onp-bpd, onp-sagefemme]

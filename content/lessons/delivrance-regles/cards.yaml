@@ -4,21 +4,21 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quelles sont les règles générales de délivrance des médicaments des listes I et II ?"
-    back: "Ordonnance de moins de 3 mois pour la première délivrance ; traitement de 12 mois au plus ; quatre semaines ou un mois de 30 jours par délivrance."
+    back: "Ordonnance de moins de 3 mois pour la première délivrance ; traitement de 12 mois au plus ; quatre semaines ou un mois de 30 jours au plus par délivrance. Certains médicaments ont des limites plus strictes : hypnotiques, anxiolytiques, stupéfiants, assimilés, isotrétinoïne."
     sources: [onp-listes]
 
   - id: exceptions-quantite
     tier: 2
     tracks: [all]
-    front: "Quelles sont les deux exceptions à la délivrance d'un mois à la fois ?"
-    back: "Les conditionnements trimestriels, délivrés pour trois mois, et les contraceptifs, délivrés en une fois pour douze semaines quel que soit leur conditionnement."
+    front: "Quelles sont les deux exceptions que l'Ordre des pharmaciens donne à la délivrance d'un mois à la fois ?"
+    back: "Les conditionnements trimestriels, délivrés pour trois mois au plus, et les contraceptifs, délivrés en une fois pour douze semaines quel que soit leur conditionnement."
     sources: [onp-listes]
 
   - id: renouvellement-regle
     tier: 1
     tracks: [all]
     front: "Liste I, liste II : laquelle se renouvelle sans mention du prescripteur ?"
-    back: "La liste II, sauf interdiction expresse du prescripteur. La liste I ne se renouvelle que si le prescripteur l'a écrit, avec le nombre de renouvellements ou la durée du traitement."
+    back: "La liste II, sauf interdiction expresse du prescripteur, et sans dépasser 12 mois de traitement. La liste I ne se renouvelle que si le prescripteur l'a écrit, avec le nombre de renouvellements ou la durée du traitement."
     sources: [onp-listes]
 
   - id: renouvellement-delai
@@ -32,8 +32,8 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quelle est la durée maximale de prescription d'un hypnotique ? D'un anxiolytique ?"
-    back: "4 semaines pour un hypnotique, 12 semaines pour un anxiolytique. Pour le reste, les règles de la liste I s'appliquent : quatre semaines ou 30 jours au plus par délivrance."
-    sources: [md-hypno-delivrance, md-hypno-prescription]
+    back: "4 semaines pour un hypnotique, 12 semaines pour un anxiolytique, sauf le clorazépate à 20 mg : 28 jours. Pour le reste, les règles de la liste I s'appliquent : quatre semaines ou 30 jours au plus par délivrance."
+    sources: [md-hypno-delivrance, md-hypno-prescription, md-tableau-assimiles]
 
   - id: stup-prescription
     tier: 2
@@ -46,14 +46,14 @@ cards:
     tier: 2
     tracks: [all]
     front: "Qu'est-ce que la délivrance fractionnée d'un stupéfiant ?"
-    back: "Le traitement est remis par fractions, dont une décision du directeur général de l'ANSM fixe la durée maximale. Le prescripteur écrit la durée de chaque fraction ; il peut écarter le fractionnement par la mention « délivrance en une seule fois »."
+    back: "Le traitement est remis par fractions, dont une décision du directeur général de l'ANSM fixe la durée maximale. Une fraction est délivrée en totalité si l'ordonnance est présentée dans les trois jours qui suivent la fin de la précédente ; plus tard, seul ce qui en reste est délivré. Le prescripteur écrit la durée de chaque fraction ; il peut écarter le fractionnement par la mention « délivrance en une seule fois »."
     sources: [md-stup-delivrance, md-stup-prescription]
 
   - id: stup-trois-jours
     tier: 1
     tracks: [all]
     front: "Dans quel délai une ordonnance de stupéfiant doit-elle être présentée pour être exécutée en totalité ?"
-    back: "Dans le cas général, dans les trois jours qui suivent sa date. Pour une intervention programmée, depuis le 3 juillet 2022 : entre le troisième jour qui précède l'intervention et les trois jours qui suivent la date prévue de sortie. En cas de fractionnement, une fraction est délivrée en totalité si l'ordonnance est présentée dans les trois jours qui suivent la fin de la précédente. Au-delà de ces délais, seule la durée restant à courir est délivrée."
+    back: "Dans le cas général, dans les trois jours qui suivent sa date. Au-delà, seule la durée restant à courir est délivrée. Pour une intervention programmée, depuis le 3 juillet 2022 : entre le troisième jour qui précède l'intervention et le troisième jour qui suit la date prévue de sortie."
     sources: [md-stup-delivrance]
 
   - id: deconditionnement
@@ -67,15 +67,15 @@ cards:
     tier: 3
     tracks: [pharmacie]
     front: "Que fait le pharmacien quand le porteur d'une ordonnance de stupéfiant n'est pas le malade ?"
-    back: "Il enregistre son nom et son adresse. S'il ne le connaît pas, il demande une justification d'identité, dont il note les références."
+    back: "Il enregistre son nom et son adresse. S'il ne le connaît pas, il demande une pièce d'identité, dont il note les références."
     sources: [md-stup-delivrance]
 
   - id: assimiles-delivrance
     tier: 3
     tracks: [pharmacie]
-    front: "Que sont les « assimilés stupéfiants », et quel est leur délai de présentation ?"
-    back: "Des médicaments des listes I ou II soumis en totalité ou en partie aux règles des stupéfiants. Le délai de présentation reste de 3 mois : la règle des trois jours ne s'applique pas, il n'y a donc pas de déconditionnement pour ce motif. Chaque médicament a ses propres règles."
-    sources: [md-stup-delivrance]
+    front: "Que sont les « assimilés stupéfiants » ? Quel support d'ordonnance, et quel délai de présentation ?"
+    back: "Des médicaments des listes I ou II soumis en totalité ou en partie aux règles des stupéfiants, comme le tramadol, la codéine ou le zolpidem par la bouche. Ordonnance numérique ou, à défaut, sécurisée. Le délai de présentation reste de 3 mois : la règle des trois jours ne s'applique pas, il n'y a donc pas de déconditionnement pour ce motif. Pour le reste, chaque médicament a ses propres règles."
+    sources: [md-stup-delivrance, md-stup-prescription, md-tableau-assimiles]
 
   - id: dispensation-exceptionnelle
     tier: 2
@@ -87,13 +87,20 @@ cards:
   - id: exceptionnelle-exclus
     tier: 3
     tracks: [all]
-    front: "Quels médicaments sont exclus de la dispensation supplémentaire exceptionnelle ?"
-    back: "Les stupéfiants et leurs assimilés, et les médicaments dont la durée de prescription est réduite pour des motifs de santé publique, comme les hypnotiques et les anxiolytiques."
-    sources: [onp-listes, md-hypno-delivrance]
+    front: "Quels médicaments sont exclus de la dispensation supplémentaire exceptionnelle, et que faire alors ?"
+    back: "Les stupéfiants et leurs assimilés, et les médicaments dont la durée de prescription est réduite pour des motifs de santé publique, comme les hypnotiques et les anxiolytiques. Exclu ne veut pas dire à arrêter : l'arrêt brutal d'une benzodiazépine expose à un sevrage. Conseil de la leçon : joindre le prescripteur sans attendre."
+    sources: [onp-listes, md-hypno-delivrance, has-bzd-anxiete-2024]
 
   - id: contraceptif-expire
     tier: 2
     tracks: [maieutique, pharmacie, medecine, infirmier]
     front: "Que permet une ordonnance de contraceptif oral expirée, datant de moins d'un an ?"
-    back: "Une dispensation supplémentaire de six mois au plus, non renouvelable, délivrée par trois mois au plus à la fois. La patiente est informée qu'elle devra consulter un médecin ou une sage-femme pour poursuivre."
-    sources: [onp-listes]
+    back: "Une dispensation supplémentaire de six mois au plus, non renouvelable, délivrée par trois mois au plus à la fois, sauf si la pilule figure sur une liste fixée par arrêté. Un renouvellement par un infirmier compte dans ces six mois. La patiente est informée qu'elle devra consulter un médecin ou une sage-femme pour poursuivre."
+    sources: [onp-listes, sp-ordonnance, has-pilule-officine]
+
+  - id: isotretinoine-delais
+    tier: 3
+    tracks: [all]
+    front: "Isotrétinoïne par la bouche chez une femme qui pourrait être enceinte : quelles limites plus strictes que celles de la liste I ?"
+    back: "Un mois de traitement au plus par ordonnance ; délivrance au plus tard 7 jours après la prescription ; test de grossesse négatif chaque mois, dans les 3 jours qui précèdent la prescription."
+    sources: [rcp-isotretinoine]

@@ -32,7 +32,7 @@ cards:
     tier: 2
     tracks: [all]
     front: "Comment est défini le droit de prescription des sages-femmes ?"
-    back: "Par une liste annexée au code de la santé publique et fixée par décret. Elle range les médicaments selon la personne concernée : les femmes, les nouveau-nés, les partenaires, l'entourage."
+    back: "Par une liste annexée au code de la santé publique et fixée par décret. Elle range les médicaments selon la personne concernée : les femmes, les nouveau-nés, les partenaires, l'entourage. En dehors de cette liste, la sage-femme prescrit aussi des vaccins."
     sources: [csp-annexe-41-4, onp-sagefemme]
 
   - id: sage-femme-tableaux
@@ -46,8 +46,8 @@ cards:
     tier: 3
     tracks: [maieutique]
     front: "Quels vaccins la sage-femme peut-elle prescrire ?"
-    back: "Les vaccins du calendrier des vaccinations, à toutes les personnes pour lesquelles ils sont recommandés, sauf les vaccins vivants atténués chez les personnes immunodéprimées, et le vaccin contre la grippe saisonnière."
-    sources: [onp-sagefemme]
+    back: "Ceux du calendrier des vaccinations, à toutes les personnes pour lesquelles ils sont recommandés, ainsi que les vaccins contre la grippe saisonnière et la covid-19, que la personne soit ciblée ou non. Une exception : pas de vaccin vivant atténué chez une personne immunodéprimée."
+    sources: [onp-sagefemme, sp-vaccination-pro]
 
   - id: sage-femme-stupefiant
     tier: 3
@@ -67,14 +67,14 @@ cards:
     tier: 2
     tracks: [all]
     front: "Prescrire, renouveler, adapter : quelle différence ? Donnez un exemple de chaque geste chez l'infirmier."
-    back: "Prescrire : rédiger une première ordonnance (antalgiques de palier 1). Renouveler : prolonger une ordonnance rédigée par un autre (contraceptifs oraux). Adapter : modifier une prescription existante (posologies dans la prise en charge de la douleur, selon la prescription initiale)."
+    back: "Prescrire : décider d'un traitement et en rédiger l'ordonnance (antalgiques de palier 1). Renouveler : prolonger un traitement déjà prescrit, ici par un autre (contraceptifs oraux). Adapter : modifier une prescription existante (posologies dans la prise en charge de la douleur, selon la prescription initiale)."
     sources: [ide-arrete-2026]
 
   - id: infirmier-vaccins-conditions
     tier: 3
     tracks: [infirmier]
     front: "Quelle démarche l'infirmier doit-il faire avant de prescrire des vaccins ?"
-    back: "Déclarer cette activité à l'Ordre des infirmiers. S'il n'a pas reçu cet enseignement en formation initiale, il joint une attestation de formation, sauf s'il ne prescrit que les vaccins contre la grippe ou la covid-19."
+    back: "Déclarer cette activité à l'Ordre des infirmiers. S'il n'a pas appris à prescrire des vaccins en formation initiale, il joint une attestation de formation, sauf s'il ne prescrit que les vaccins contre la grippe ou la covid-19."
     sources: [ide-arrete-2026]
 
   - id: infirmier-vaccins
@@ -88,8 +88,8 @@ cards:
     tier: 3
     tracks: [infirmier]
     front: "Dans quelles limites l'infirmier renouvelle-t-il une prescription de contraceptifs oraux ?"
-    back: "La prescription date de moins d'un an ; le renouvellement vaut pour six mois au plus, et n'est pas renouvelable. L'arrêté met à part les contraceptifs oraux inscrits sur une liste fixée par le ministre chargé de la santé."
-    sources: [ide-arrete-2026]
+    back: "La prescription date de moins d'un an ; le renouvellement vaut pour six mois au plus, et n'est pas renouvelable. Un contraceptif inscrit sur la liste d'exceptions fixée par arrêté ne peut pas être renouvelé ainsi. Pharmacien et infirmier confondus : six mois au total."
+    sources: [ide-arrete-2026, has-pilule-officine, sp-ordonnance]
 
   - id: ipa-champ
     tier: 2
@@ -123,5 +123,12 @@ cards:
     tier: 2
     tracks: [reeducation]
     front: "Quels médicaments figurent sur la liste des masseurs-kinésithérapeutes (arrêté du 14 septembre 2026) ?"
-    back: "Notamment des antalgiques de palier 1 et des myorelaxants (sans les formes injectables, pour les uns comme pour les autres). Il peut aussi prescrire des substituts nicotiniques, des mucolytiques et des antiseptiques locaux non iodés. La prescription se fait sauf indication contraire du médecin."
-    sources: [onp-kine]
+    back: "Notamment des antalgiques de palier 1 et des myorelaxants (sans les formes injectables, pour les uns comme pour les autres). Il peut aussi prescrire des substituts nicotiniques, des mucolytiques et des antiseptiques locaux non iodés. La prescription se fait sauf indication contraire du médecin. Attention : un mucolytique par la bouche est contre-indiqué avant 2 ans."
+    sources: [onp-kine, rcp-carbocisteine, rcp-acetylcysteine]
+
+  - id: pharmacien-champ
+    tier: 2
+    tracks: [all]
+    front: "Que peut prescrire ou délivrer un pharmacien sans l'ordonnance d'un autre ? Citez les deux cas."
+    back: "Prescrire des vaccins, s'il est formé et a déclaré cette activité à l'Ordre : ceux du calendrier à partir de 11 ans (sauf un vaccin vivant atténué chez une personne immunodéprimée), la grippe à partir de 11 ans, la covid-19 à partir de 5 ans. Délivrer sans ordonnance, s'il est formé et si le test est positif, un antibiotique contre l'angine (à partir de 10 ans) ou la cystite simple (femme de 16 à 65 ans)."
+    sources: [sp-vaccination-pro, sp-trod-antibiotique, ordre-pharmaciens-vaccins]

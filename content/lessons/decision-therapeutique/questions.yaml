@@ -71,10 +71,10 @@ questions:
     stem: "À l'officine, une ordonnance « hors AMM » comporte une dose qui semble dangereuse. Le prescripteur, joint, ne donne pas d'explication convaincante. Que fait le pharmacien ?"
     options:
       - { text: "Il délivre : le prescripteur est seul responsable" }
-      - { text: "Il délivre la moitié de la dose" }
+      - { text: "Il délivre, et note le désaccord sur l'ordonnance" }
       - { text: "Il refuse de délivrer, prévient le prescripteur et l'écrit sur l'ordonnance", correct: true }
       - { text: "Il demande au patient de décider" }
-    explanation: "Sa responsabilité est engagée, hors AMM ou non. Il ne modifie pas la dose de lui-même."
+    explanation: "La responsabilité du pharmacien est engagée, hors AMM ou non. Quand la santé du patient l'exige, il doit refuser : noter son désaccord ne suffit pas."
     sources: [onp-horsamm]
 
   - id: demande-atb
@@ -121,21 +121,21 @@ questions:
       - { text: "Il attend l'accord d'un proche" }
       - { text: "Il donne les soins nécessaires, puis explique dès que possible", correct: true }
       - { text: "Il demande l'autorisation du procureur" }
-      - { text: "Il attend que le patient se réveille" }
+      - { text: "Il attend l'avis écrit d'un deuxième médecin" }
     explanation: "La personne ne peut pas s'exprimer et l'urgence est vitale. La consultation des proches cède devant l'urgence."
     sources: [cnom-art36]
 
   - id: refus-parents
     type: qru
     tracks: [maieutique, infirmier, medecine, pharmacie]
-    stem: "Des parents refusent un traitement important pour leur enfant. Il n'y a pas d'urgence, mais sa santé est menacée. Malgré plusieurs explications, ils maintiennent leur refus. Que fait le médecin ?"
+    stem: "Des parents refusent un traitement important pour leur enfant. Il n'y a pas d'urgence, mais les conséquences pour sa santé peuvent être graves. Malgré plusieurs explications, ils maintiennent leur refus. Que fait le médecin ?"
     options:
       - { text: "Il respecte le refus, comme pour un adulte" }
-      - { text: "Il traite l'enfant sans le dire" }
-      - { text: "Il prévient le procureur", correct: true }
+      - { text: "Il attend que l'enfant soit en danger immédiat" }
+      - { text: "Il délivre les soins indispensables et avise le procureur", correct: true }
       - { text: "Il met fin au suivi" }
-    explanation: "Le droit de refuser pour soi ne permet pas de mettre un enfant en danger. En cas de danger immédiat, le médecin donnerait d'abord les soins."
-    sources: [cnom-art36]
+    explanation: "Le droit de refuser pour soi ne permet pas de mettre un enfant en danger. La loi demande au médecin de délivrer les soins indispensables quand le refus risque d'avoir des conséquences graves ; le procureur peut faire protéger l'enfant."
+    sources: [cnom-art36, cnom-art42, cnom-art43]
 
   - id: inf-compote
     type: qru
@@ -144,10 +144,10 @@ questions:
     options:
       - { text: "Elle l'écrase dans la compote sans le dire" }
       - { text: "Elle laisse le comprimé sur la table et coche « donné »" }
-      - { text: "Elle note sa raison, vérifie le vertige et prévient le prescripteur", correct: true }
+      - { text: "Elle note sa raison, cherche si le vertige est présent et, avec son accord, prévient le prescripteur", correct: true }
       - { text: "Elle lui dit qu'il n'a pas le choix" }
     explanation: "Son refus contient une information : un effet indésirable possible. Le cacher dans la nourriture nie son droit de refuser."
-    sources: [cnom-art36]
+    sources: [cnom-art36, deonto-ide]
 
   - id: reeduc-but
     type: qru
@@ -168,19 +168,43 @@ questions:
     options:
       - { text: "Lui demander ce qui s'est passé pour sa sœur", correct: true }
       - { text: "Lui montrer son propre risque avec et sans traitement, en nombres sur 100", correct: true }
-      - { text: "Lui dire que sans traitement elle aura forcément une attaque" }
+      - { text: "Lui dire que l'anticoagulant ne fait pas saigner, pour la rassurer" }
       - { text: "Lui laisser du temps et fixer un nouveau rendez-vous", correct: true }
-    explanation: "Exagérer le danger n'est pas informer. La peur vient d'une histoire réelle : c'est de là qu'il faut partir."
-    sources: [cnom-art36, sdm-2012, arr-2016]
+    explanation: "Cacher un risque n'est pas informer : l'information doit être loyale. La peur vient d'une histoire réelle : c'est de là qu'il faut partir."
+    sources: [cnom-art36, cnom-art35, sdm-2012, arr-2016]
 
   - id: directives-q
     type: qru
     tracks: [all]
-    stem: "Mme Lang (personnage fictif), 81 ans, ne peut plus parler après un AVC. Son état est stable. Ses directives anticipées, signées l'an dernier, refusent une alimentation par sonde. Sa fille en demande une. Que retenir ?"
+    stem: "Mme Lang (personnage fictif), 81 ans, ne peut plus exprimer sa volonté, par aucun moyen, après un AVC. Son état est stable. Ses directives anticipées, signées l'an dernier, refusent une alimentation par sonde. Sa fille en demande une. Que retenir ?"
     options:
       - { text: "La demande de la fille passe avant le texte" }
-      - { text: "Le texte ne vaut plus rien, puisqu'elle est malade" }
-      - { text: "Le texte s'impose au médecin, sauf s'il est manifestement inapproprié, après une procédure à plusieurs", correct: true }
+      - { text: "Le texte ne vaut plus, car il a été écrit avant l'AVC" }
+      - { text: "Le texte s'impose au médecin, sauf s'il est manifestement inapproprié ou non conforme à la situation, après une procédure collégiale", correct: true }
       - { text: "Le médecin choisit seul entre la fille et le texte" }
     explanation: "Il n'y a pas d'urgence vitale. Les directives disent la volonté de Mme Lang. On écoute la fille et on lui explique, mais elle ne décide pas à la place de sa mère."
     sources: [cnom-art371]
+
+  - id: mineur-secret
+    type: qru
+    tracks: [all]
+    stem: "Inès (personnage fictif), 16 ans, a besoin d'un traitement qui s'impose pour sa santé. Elle ne veut pas que ses parents le sachent. Que fait d'abord le médecin ?"
+    options:
+      - { text: "Il appelle les parents, car elle est mineure" }
+      - { text: "Il refuse de la soigner tant que les parents ne sont pas là" }
+      - { text: "Il cherche à la convaincre d'associer ses parents", correct: true }
+      - { text: "Il la traite aussitôt, sans autre discussion" }
+    explanation: "Si elle maintient son refus, il peut la soigner sans leur accord. Elle est alors accompagnée d'un adulte de son choix."
+    sources: [cnom-art42]
+
+  - id: majeur-protege
+    type: qru
+    tracks: [all]
+    stem: "M. Tessier (personnage fictif), 58 ans, est sous curatelle pour gérer son argent. Le juge n'a rien prévu pour sa santé. Il comprend bien ce qu'on lui propose. Qui décide de son traitement ?"
+    options:
+      - { text: "Son curateur" }
+      - { text: "M. Tessier, seul, après information", correct: true }
+      - { text: "Le juge" }
+      - { text: "Le médecin, avec l'accord de la famille" }
+    explanation: "Un adulte protégé décide seul de sa santé, sauf si le juge a prévu une assistance ou une représentation pour ces décisions."
+    sources: [cnom-art42]

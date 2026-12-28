@@ -6,11 +6,11 @@ questions:
     tracks: [all]
     stem: "Selon le code de déontologie médicale, dans quel cadre le médecin est-il libre de ses prescriptions ?"
     options:
-      - { text: "Sans limite : la liberté de prescription du médecin est un principe absolu" }
+      - { text: "Dans les limites des recommandations de la Haute Autorité de santé, qui le dégagent de sa responsabilité s'il les suit" }
       - { text: "Dans les limites du remboursement : il ne prescrit que ce qui est pris en charge" }
-      - { text: "Dans les limites que fixe le pharmacien, qui valide chaque ligne de l'ordonnance" }
+      - { text: "Dans les limites de la demande du patient, qui choisit parmi les traitements autorisés" }
       - { text: "Dans les limites fixées par la loi et compte tenu des données acquises de la science", correct: true }
-    explanation: "La liberté de prescription du médecin a deux bornes : la loi, et les données acquises de la science. Le code lui demande aussi de s'en tenir à ce que la qualité, la sécurité et l'efficacité des soins rendent nécessaire."
+    explanation: "La liberté de prescription du médecin a deux bornes : la loi, et les données acquises de la science. Le code lui demande aussi de s'en tenir à ce que la qualité, la sécurité et l'efficacité des soins rendent nécessaire. Les recommandations de la Haute Autorité de santé guident le médecin, sans le dégager de sa responsabilité."
     sources: [cnom-art8]
 
   - id: q-complaisance
@@ -19,10 +19,10 @@ questions:
     stem: "Un patient fictif réclame à sa médecin un traitement dont il a lu les mérites sur Internet, et qui ne correspond pas à son cas. Quelle attitude l'Ordre des médecins décrit-il ?"
     options:
       - { text: "Expliquer pourquoi l'information lue s'applique ou non à lui", correct: true }
-      - { text: "Prescrire, puisque le patient est libre de ses choix et les assume" }
-      - { text: "Refuser de poursuivre la consultation" }
-      - { text: "Prescrire une demi-dose pour le satisfaire" }
-    explanation: "Le rôle du médecin est d'expliquer au patient pourquoi ce qu'il a lu vaut ou non pour lui. Sa liberté de prescription se limite à ce que les soins rendent nécessaire, pour leur qualité, leur sécurité et leur efficacité."
+      - { text: "Prescrire, en notant au dossier que le patient l'a demandé et qu'il en assume les risques" }
+      - { text: "Refuser sans discuter : une information lue sur Internet ne se commente pas" }
+      - { text: "Prescrire pour une courte durée, le temps que le patient constate l'absence d'effet" }
+    explanation: "Le rôle du médecin est d'expliquer au patient pourquoi ce qu'il a lu vaut ou non pour lui. Une demande ne suffit pas à justifier une ordonnance : le médecin prescrit ce qui est nécessaire aux soins. L'Ordre ajoute qu'une prescription de complaisance est répréhensible, quand elle rend le médecin complice d'une malhonnêteté du patient ou d'un tiers."
     sources: [cnom-art8]
 
   - id: q-qui-prescrit-dentiste
@@ -45,21 +45,21 @@ questions:
       - { text: "En deux parties : les médicaments de la liste I, puis ceux de la liste II" }
       - { text: "Par trimestre de grossesse, puis par période après l'accouchement" }
       - { text: "En tableaux, d'abord selon la personne à qui le médicament est destiné", correct: true }
-      - { text: "Il n'y a pas de liste : la sage-femme prescrit comme un médecin généraliste" }
+      - { text: "Par classe de médicaments seulement, avec les mêmes droits quel que soit le destinataire" }
     explanation: "La liste annexée au code de la santé publique range les médicaments selon la personne à qui ils sont destinés : les femmes, les nouveau-nés, les partenaires, l'entourage. Le droit de prescription de la sage-femme est donc défini par une liste, et d'abord par le destinataire."
     sources: [csp-annexe-41-4]
 
   - id: q-infirmier-vignette
     type: qru
     tracks: [infirmier]
-    stem: "Une infirmière fictive reçoit une patiente dont la prescription de pilule contraceptive date de huit mois. D'après l'arrêté du 26 juin 2026, que peut-elle faire ?"
+    stem: "Une infirmière fictive reçoit une patiente dont la prescription de pilule contraceptive date de huit mois. Cette pilule ne figure pas sur la liste des exceptions fixée par arrêté. D'après l'arrêté du 26 juin 2026, que peut-elle faire ?"
     options:
       - { text: "Rien : seul un médecin ou une sage-femme renouvelle un contraceptif" }
       - { text: "Prescrire un autre contraceptif oral, pour trois mois, non renouvelable" }
       - { text: "Renouveler la prescription pour un an, ce renouvellement étant renouvelable" }
       - { text: "Renouveler la prescription pour six mois au plus, non renouvelable", correct: true }
-    explanation: "L'infirmier peut renouveler une prescription de contraceptifs oraux datant de moins d'un an, pour une durée maximale de six mois, non renouvelable. Ici la prescription a huit mois : la condition est remplie. Il s'agit d'un renouvellement, non d'une première prescription : l'infirmière ne change pas de contraceptif. L'arrêté met à part les contraceptifs oraux inscrits sur une liste fixée par le ministre chargé de la santé."
-    sources: [ide-arrete-2026]
+    explanation: "L'infirmier peut renouveler une prescription de contraceptifs oraux datant de moins d'un an, pour une durée maximale de six mois, non renouvelable. Ici la prescription a huit mois : la condition est remplie. Il s'agit d'un renouvellement, non d'une première prescription : l'infirmière ne change pas de contraceptif. Si la pilule figurait sur la liste des exceptions, elle ne pourrait pas la renouveler."
+    sources: [ide-arrete-2026, has-pilule-officine]
 
   - id: q-infirmier-liste
     type: qrm
@@ -83,7 +83,7 @@ questions:
       - { text: "Déclarer cette activité à l'Ordre des infirmiers", correct: true }
       - { text: "Demander une autorisation au directeur général de l'ANSM" }
       - { text: "Aucune : ce droit est acquis avec le diplôme d'État" }
-    explanation: "L'infirmier déclare l'activité de prescription de vaccins à l'Ordre des infirmiers. S'il n'a pas reçu cet enseignement pendant sa formation initiale, il joint une attestation de formation, sauf s'il ne prescrit que les vaccins contre la grippe saisonnière ou la covid-19."
+    explanation: "L'infirmier déclare l'activité de prescription de vaccins à l'Ordre des infirmiers. S'il n'a pas appris à prescrire des vaccins pendant sa formation initiale, il joint une attestation de formation, sauf s'il ne prescrit que les vaccins contre la grippe saisonnière ou la covid-19."
     sources: [ide-arrete-2026]
 
   - id: q-podologue
@@ -103,9 +103,45 @@ questions:
     tracks: [reeducation]
     stem: "Dans quelle condition le masseur-kinésithérapeute peut-il prescrire les produits de sa liste ?"
     options:
-      - { text: "Seulement sur demande écrite du pharmacien" }
+      - { text: "Seulement après l'accord écrit du médecin, demandé pour chaque produit" }
       - { text: "Sauf indication contraire du médecin", correct: true }
       - { text: "Seulement pendant la séance, pour les produits qu'il utilise" }
-      - { text: "Seulement à l'hôpital" }
+      - { text: "Seulement pour renouveler un produit déjà prescrit par le médecin" }
     explanation: "Les masseurs-kinésithérapeutes peuvent prescrire les dispositifs médicaux et médicaments de leur liste sauf indication contraire du médecin. Les produits et matériels utilisés pendant la séance n'en font pas partie."
     sources: [onp-kine]
+
+  - id: q-pharmacien-cystite
+    type: qru
+    tracks: [pharmacie]
+    stem: "Une femme fictive de 32 ans, enceinte de trois mois, a des brûlures en urinant. Elle demande à un pharmacien formé de faire le test urinaire et de lui remettre un antibiotique. Que fait-il ?"
+    options:
+      - { text: "Il fait le test et, s'il est positif, délivre l'antibiotique : elle a entre 16 et 65 ans" }
+      - { text: "Il ne fait pas le test et l'oriente vers un médecin : la grossesse est un critère d'exclusion", correct: true }
+      - { text: "Il délivre l'antibiotique sans faire le test, car une grossesse rend le traitement urgent" }
+      - { text: "Il fait le test, mais attend l'accord du médecin traitant pour délivrer l'antibiotique" }
+    explanation: "Le pharmacien formé peut délivrer un antibiotique sans ordonnance contre la cystite simple de la femme de 16 à 65 ans, si le test est positif. Avant le test, il cherche ce qui l'exclut : une grossesse, avérée ou non exclue, en fait partie, comme une immunodépression. La patiente doit donc voir un médecin."
+    sources: [sp-trod-antibiotique]
+
+  - id: q-sage-femme-ains
+    type: qru
+    tracks: [maieutique]
+    stem: "Une femme fictive, enceinte de sept mois, a mal au dos et demande de l'ibuprofène à sa sage-femme. Que peut faire la sage-femme ?"
+    options:
+      - { text: "Le prescrire : les anti-inflammatoires figurent sur sa liste, sans condition" }
+      - { text: "Le prescrire pour une seule prise : le risque n'existe que pour un traitement long" }
+      - { text: "Ne pas le prescrire : il est contre-indiqué à ce terme, et sa liste ne le prévoit pas dans ce cas", correct: true }
+      - { text: "Le prescrire en gel seulement : la contre-indication ne vaut que pour la voie orale" }
+    explanation: "Tous les AINS sont contre-indiqués à partir du début du 6e mois de grossesse, quelle que soit la durée du traitement et quelle que soit la voie, peau comprise. De plus, la liste de la sage-femme ne les prévoit que pour la douleur du post-partum, de l'interruption volontaire de grossesse ou des dysménorrhées primaires. Le paracétamol, lui, est sur sa liste."
+    sources: [ordre-ains-grossesse, csp-annexe-41-4]
+
+  - id: q-ipa-domaine
+    type: qru
+    tracks: [infirmier]
+    stem: "Un infirmier en pratique avancée fictif exerce en soins primaires. Il reçoit un patient qui a une hypertension de grade 1, sans retentissement, et qui n'a pas encore de diagnostic médical. Que lui permet l'arrêté du 25 avril 2025 ?"
+    options:
+      - { text: "Prescrire un antihypertenseur de première ligne, sauf un bêtabloquant", correct: true }
+      - { text: "Prescrire tout antihypertenseur, bêtabloquant compris, et le renouveler seul" }
+      - { text: "Ne rien prescrire : tout antihypertenseur demande un diagnostic médical préalable" }
+      - { text: "Seulement renouveler ou adapter une ordonnance déjà rédigée par un médecin" }
+    explanation: "Dans ce domaine, la liste distingue ce qui se prescrit sans diagnostic médical préalable et ce qui en demande un. Un antihypertenseur de première ligne, pour une hypertension de grade 1 sans retentissement, est dans le premier groupe ; les bêtabloquants en sont exclus. Le renouvellement demande ensuite une concertation médicale."
+    sources: [ipa-arrete-2025]
