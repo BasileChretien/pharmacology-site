@@ -31,10 +31,8 @@ October 2026 medical session.
 - The RCP rules on what an RCP is about: indication, dose, contraindication, interaction,
   pregnancy, monitoring. A strategy it does not address goes to level 2, then 3.
 - At the same level, the most recent text that addresses this population and indication wins.
-- Exception within level 3: a European text wins over an older French one when a later French society
-  text takes it up. The lesson cites that text. Example: 120 minutes for angioplasty, taken up by the
-  French cardiologists in 2013, over the 2006 consensus conference (90 minutes), which says that it
-  does not commit the HAS.
+  Example at level 3: for angioplasty, the French cardiologists' text of 2013 (120 minutes, 90 for an
+  extensive infarction seen early) wins over the French consensus conference of 2006 (90 minutes).
 - The lesson gives the retained answer first. Another opinion stays only if it helps the student,
   in one short sentence that names who holds it.
 - When no level settles the point, the lesson keeps the cautious wording and says it is a caution
