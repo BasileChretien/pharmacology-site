@@ -6,17 +6,17 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Une patiente en insuffisance rénale chronique reçoit de la darbépoétine depuis trois mois, sans manquer d'injection. L'hémoglobine reste à 8,9 g/dL. Ferritine : 20 µg/L. Que faire d'abord ?"
     options:
-      - { text: "Doubler la darbépoétine" }
+      - { text: "Augmenter la darbépoétine de 25 %" }
       - { text: "Corriger le manque de fer", correct: true }
       - { text: "Changer de marque d'EPO" }
-      - { text: "Attendre trois mois de plus à la même dose" }
-    explanation: "L'ordre est donné, mais le matériau manque. On cherche aussi un saignement."
+      - { text: "Garder la même dose et recontrôler dans un mois" }
+    explanation: "L'ordre est donné, mais le matériau manque. On augmente la dose de 25 % seulement une fois le fer vérifié. On cherche aussi un saignement."
     sources: [ema-aranesp]
 
   - id: epo-regle-q
     type: qrm
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Sous EPO, un patient passe de 9,8 à 12,3 g/dL en quatre semaines. Quelles propositions sont justes ?"
+    stem: "Un patient en insuffisance rénale chronique, sous darbépoétine, passe de 9,8 à 12,3 g/dL en quatre semaines. Quelles propositions sont justes ?"
     options:
       - { text: "La montée est trop rapide", correct: true }
       - { text: "On baisse la dose", correct: true }
@@ -30,10 +30,10 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Avant l'injection d'EPO, la tension est à 185/110, contrôlée deux fois. Que faites-vous ?"
     options:
-      - { text: "Injecter la moitié de la dose" }
-      - { text: "Injecter puis reprendre la tension" }
+      - { text: "Injecter la moitié de la dose, puis écrire au médecin" }
+      - { text: "Injecter, car l'hémoglobine est encore basse, et reprendre la tension demain" }
       - { text: "Ne pas injecter et appeler le médecin", correct: true }
-      - { text: "Injecter par la veine" }
+      - { text: "Passer de la voie sous-cutanée à la veine" }
     explanation: "L'hypertension mal contrôlée est une contre-indication : crise hypertensive et convulsions sont possibles."
     sources: [ema-aranesp]
 
@@ -62,13 +62,13 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Cas fictif. Un enfant de 16 kg a avalé 12 comprimés de fer à 80 mg. Quelle dose a-t-il reçue, en mg/kg ?"
     answer: "60"
-    explanation: "12 × 80 = 960 mg ; 960 ÷ 16 = 60 mg/kg. Dès 20 mg/kg, le fer est toxique : 15 ou centre antipoison."
+    explanation: "12 × 80 = 960 mg ; 960 ÷ 16 = 60 mg/kg. Le risque commence à 20 mg/kg et augmente à partir de 60 : 15 ou centre antipoison."
     sources: [rcp-tardyferon]
 
   - id: fer-conseil-q
     type: qrm
     tracks: [all]
-    stem: "Quels conseils donner avec un comprimé de sulfate ferreux ?"
+    stem: "Que dire à un patient qui commence des comprimés de sulfate ferreux ?"
     options:
       - { text: "L'avaler entier avec de l'eau", correct: true }
       - { text: "Le ranger hors de portée des enfants", correct: true }
@@ -98,7 +98,7 @@ questions:
       - { text: "Vendredi à 8 h" }
       - { text: "Vendredi à 15 h", correct: true }
       - { text: "Le jour où les neutrophiles seront au plus bas" }
-    explanation: "Il faut 24 heures au moins. Plus tôt, les cellules poussées à se diviser seraient détruites."
+    explanation: "Il faut 24 heures au moins. Plus tôt, le G-CSF ferait se diviser des cellules que la chimiothérapie détruirait."
     sources: [rcp-filgrastim]
 
   - id: gcsf-rate-q
@@ -116,7 +116,7 @@ questions:
   - id: neutro-hormone-q
     type: qroc
     tracks: [medecine, pharmacie]
-    stem: "Complétez : le filgrastim imite le facteur qui stimule les neutrophiles, dont le sigle est ________."
+    stem: "Le filgrastim et le pegfilgrastim sont des formes d'un même facteur de croissance, celui des neutrophiles. Donnez son sigle."
     answer: "G-CSF"
     explanation: "Granulocyte colony-stimulating factor. Le pegfilgrastim en est la forme de longue durée."
     sources: [rcp-filgrastim]
@@ -130,13 +130,13 @@ questions:
       - { text: "Se fier aux plaquettes du mois dernier" }
       - { text: "Un taux de plaquettes du jour", correct: true }
       - { text: "Une ordonnance d'antibiotique préventif" }
-    explanation: "À l'arrêt, les plaquettes peuvent chuter en peu de temps."
-    sources: [ema-nplate]
+    explanation: "À l'arrêt, les plaquettes peuvent chuter. Pour une extraction, les experts demandent au moins 30 à 50 G/L, au cas par cas, avec le médecin qui suit la maladie."
+    sources: [ema-nplate, pnds-pti-2024]
 
   - id: cas-colon
     type: qrm
     tracks: [medecine, pharmacie]
-    stem: "Homme de 71 ans, sans chimiothérapie, hémoglobine à 9,5 g/dL, ferritine à 9 µg/L, tension à 170/100. Quelles propositions sont justes ?"
+    stem: "Homme de 71 ans, sans chimiothérapie, hémoglobine à 9,5 g/dL, ferritine à 9 µg/L, hypertension confirmée à 170/100. Quelles propositions sont justes ?"
     options:
       - { text: "Commencer du fer", correct: true }
       - { text: "Chercher un saignement du tube digestif", correct: true }
@@ -148,9 +148,9 @@ questions:
   - id: filgrastim-dose-q
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Cas fictif. Filgrastim : 5 µg/kg par jour. Patient de 72 kg. La seringue contient 0,6 mg par mL. Quel volume injecter chaque jour, en mL ?"
+    stem: "Cas fictif. Filgrastim : 5 µg/kg par jour. Patient de 72 kg. La solution contient 0,6 mg par mL, en seringues de 0,5 mL. Quel volume faut-il chaque jour, en mL ?"
     answer: "0,6"
-    explanation: "72 × 5 = 360 µg, soit 0,36 mg. 0,36 ÷ 0,6 = 0,6 mL. En pratique, l'équipe arrondit souvent à une seringue entière."
+    explanation: "72 × 5 = 360 µg, soit 0,36 mg. 0,36 ÷ 0,6 = 0,6 mL. Une seringue de 0,5 mL n'en contient que 300 µg : elle ne suffit pas. On demande au prescripteur et au pharmacien quelle présentation utiliser."
     sources: [rcp-filgrastim]
 
   - id: ferritine-inflammation-q
@@ -162,8 +162,8 @@ questions:
       - { text: "Il faut une EPO sans fer" }
       - { text: "Le fer manque : l'inflammation fait monter la ferritine", correct: true }
       - { text: "Il est en surcharge en fer" }
-    explanation: "Avant une opération, un seul des deux critères suffit : ferritine sous 100 ou saturation sous 20 %."
-    sources: [has-capital-sanguin-2022]
+    explanation: "Avant une opération, un seul des deux critères suffit : ferritine sous 100 ou saturation sous 20 %. C'est le profil d'une carence fonctionnelle : le fer est là, mais l'inflammation le bloque."
+    sources: [has-capital-sanguin-2022, camaschella-2020]
 
   - id: gcsf-fievre-q
     type: qru
@@ -176,3 +176,23 @@ questions:
       - { text: "Une seconde injection de filgrastim le même jour" }
     explanation: "Les os font mal à cause du filgrastim, mais la fièvre se traite comme une neutropénie fébrile jusqu'à preuve du contraire."
     sources: [rcp-filgrastim]
+
+  - id: ferinj-dialyse-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme de 70 ans, 74 kg, est en hémodialyse trois fois par semaine. On lui prescrit 1 000 mg de carboxymaltose ferrique en une perfusion. Que faites-vous ?"
+    options:
+      - { text: "Perfuser 1 000 mg en 15 minutes : c'est sous les 20 mg/kg" }
+      - { text: "Injecter 1 000 mg à la seringue, sans diluer" }
+      - { text: "Ne pas administrer, et appeler le prescripteur : 200 mg par jour au plus", correct: true }
+      - { text: "Donner 500 mg aujourd'hui et 500 mg demain" }
+    explanation: "En hémodialyse, le plafond n'est plus 1 000 mg par semaine : c'est 200 mg par jour au plus."
+    sources: [rcp-ferinject]
+
+  - id: romi-volume-q
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Cas fictif. Romiplostim : 2 µg/kg. La patiente pesait 65 kg au début du traitement ; elle pèse 70 kg aujourd'hui. La solution préparée contient 500 µg par mL. Quel volume injecter, en mL ?"
+    answer: "0,26"
+    explanation: "Chez l'adulte, on garde le poids du début du traitement. 65 × 2 = 130 µg ; 130 ÷ 500 = 0,26 mL. Le volume est très petit : on prend une seringue graduée au centième de mL."
+    sources: [ema-nplate]

@@ -63,14 +63,14 @@ steps:
         sources: ["antidiabetiques#has-dt2-synthese-2024"]
       - id: ei1-inr
         type: qru
-        stem: "Femme sous warfarine, INR (mesure du temps de coagulation) visé entre 2 et 3. L'INR du jour est à 5. Aucun saignement. Que prévoient les recommandations de 2024 ?"
+        stem: "Femme sous warfarine, INR (mesure du temps de coagulation) visé entre 2 et 3. L'INR du jour est à 5. Aucun saignement. Que prévoient le résumé des caractéristiques du produit et la HAS ?"
         options:
           - { text: "Donner 10 mg de vitamine K dans la veine" }
           - { text: "Donner un concentré de complexe prothrombinique" }
-          - { text: "Sauter une prise, puis contrôler l'INR à 48-72 heures", correct: true }
+          - { text: "Sauter une prise, puis contrôler l'INR le lendemain", correct: true }
           - { text: "Garder la même dose et contrôler l'INR dans un mois" }
         explanation: "Entre 4 et 6 sans saignement, on saute une prise, sans vitamine K, on adapte la dose et on cherche la cause. La vitamine K à 10 mg et le concentré prothrombinique sont pour l'hémorragie grave."
-        sources: ["antivitamines-k#sfmu-2024"]
+        sources: ["antivitamines-k#rcp-coumadine", "antivitamines-k#has-avk-2008"]
       - id: ei1-interactions
         type: qrp-longue
         stem: "Homme sous warfarine. Quels médicaments ou produits peuvent faire monter son INR ?"

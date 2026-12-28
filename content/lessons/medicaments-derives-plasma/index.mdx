@@ -43,10 +43,10 @@ sources:
     url: "https://www.ema.europa.eu/fr/documents/product-information/advate-epar-product-information_fr.pdf"
     accessed: 2026-12-24
   - id: ema-hemlibra
-    title: "Hemlibra (émicizumab) : résumé des caractéristiques du produit"
-    publisher: "Agence européenne des médicaments"
-    url: "https://www.ema.europa.eu/fr/documents/product-information/hemlibra-epar-product-information_fr.pdf"
-    accessed: 2026-12-24
+    title: "Hemlibra (émicizumab) : résumé des caractéristiques du produit, annexe de la décision du 26 mars 2026"
+    publisher: "Commission européenne, registre des médicaments"
+    url: "https://ec.europa.eu/health/documents/community-register/2026/20260326169419/anx_169419_fr.pdf"
+    accessed: 2026-12-28
   - id: has-avk-2008
     title: "Prise en charge des surdosages en antivitamines K, des situations à risque hémorragique et des accidents hémorragiques, avril 2008"
     publisher: "GEHT et Haute Autorité de santé"
@@ -91,7 +91,42 @@ sources:
     publisher: "Gynécologie Obstétrique Fertilité et Sénologie"
     url: "https://cngof.fr/app/uploads/2025/11/Allo-immunisation20-20RhC3A9sus20D202024-Prevention20de20l27allo-immunisation20anti20RH1.pdf"
     accessed: 2026-12-24
-updated: 2026-12-24
+  - id: rcp-priorix
+    title: "Priorix (vaccin rougeole, oreillons, rubéole) : résumé des caractéristiques du produit, version du 9 avril 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61896473/extrait"
+    accessed: 2026-12-23
+  - id: rcp-immunoglobuline-hbs
+    title: "Immunoglobuline humaine de l'hépatite B LFB 100 UI/mL, solution injectable (immunoglobuline anti-HBs) : résumé des caractéristiques du produit, version du 21 septembre 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68740103/extrait"
+    accessed: 2026-12-24
+  - id: ema-idelvion
+    title: "Idelvion (albutrépénonacog alfa, facteur IX) : résumé des caractéristiques du produit, annexe de la décision du 6 novembre 2023"
+    publisher: "Commission européenne, registre des médicaments"
+    url: "https://ec.europa.eu/health/documents/community-register/2023/20231106161072/anx_161072_fr.pdf"
+    accessed: 2026-12-28
+  - id: efs-rhd-2023
+    title: "Détermination prénatale du génotype RHD fœtal à partir du sang maternel, fiche pour les praticiens, décembre 2023"
+    publisher: "Établissement français du sang"
+    url: "https://www.efs.sante.fr/sites/default/files/2024-08/Fiche%20Foetal_praticien_2023.pdf"
+    accessed: 2026-12-28
+  - id: sfar-hpp-2019
+    title: "Hémorragie du post-partum, aide cognitive, 2019"
+    publisher: "Société française d'anesthésie et de réanimation"
+    url: "https://sfar.org/wp-content/uploads/2019/09/ac-hemorragie-post-partum.pdf"
+    accessed: 2026-12-28
+  - id: sfmu-anaphylaxie-2016
+    title: "Prise en charge de l'anaphylaxie en médecine d'urgence, recommandations, 2016"
+    publisher: "Société française de médecine d'urgence"
+    url: "https://afpa.org/content/uploads/2017/07/anaphylaxie_sfmu_2016.pdf"
+    accessed: 2026-12-23
+  - id: has-ivg-2021
+    title: "Interruption volontaire de grossesse par méthode médicamenteuse, mise à jour, mars 2021"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2021-03/reco406_recommandations_ivg_medicamenteuse_mel.pdf"
+    accessed: 2026-12-24
+updated: 2026-12-28
 ---
 
 Lucas, 9 ans, 30 kg, personnage fictif, a une **hémophilie A sévère** : son sang ne contient presque pas de **facteur VIII**. Il est tombé de vélo. Son genou gonfle, il est chaud et très douloureux.
@@ -106,23 +141,33 @@ Le plasma est la partie liquide du sang. Il contient de l'**albumine**, des **an
 
 <Explorer
   title="Des milliers de dons, un flacon"
-  task="Passez au second état. Que fait le filtre ?"
+  task="Passez au second état. Que fait le filtre, les deux lignes en pointillés ?"
   variant="scale"
   items={[
-    { label: "Le mélange de plasmas", tick: "Fabrication", scene: "plasma-pool", states: ["Mélangé", "Purifié"], off: "Des plasmas de nombreux donneurs sont mélangés : un germe pourrait s'y trouver.", on: "Des étapes enlèvent ou détruisent les germes avant le flacon.", text: "Un lot peut venir de 5 000 à 40 000 dons. Donneurs choisis, tests, puis élimination et destruction des virus : trois barrières l'une après l'autre." },
+    { label: "Le mélange de plasmas", tick: "Fabrication", scene: "plasma-pool", states: ["Mélangé", "Purifié"], off: "Des plasmas de nombreux donneurs sont mélangés : un germe pourrait s'y trouver.", on: "Filtre et autres étapes enlèvent ou détruisent la plupart des germes avant le flacon.", text: "Un lot peut venir de 5 000 à 40 000 dons. Donneurs choisis, tests, puis élimination et destruction des virus : trois barrières l'une après l'autre." },
   ]}
 />
 
+Deux familles à ne pas confondre. **Labile** veut dire « qui se garde peu ».
+
 | | **Produit sanguin labile** | **Médicament dérivé du plasma** |
 | --- | --- | --- |
-| Exemples | globules rouges, plaquettes, plasma | albumine, immunoglobulines, facteurs, fibrinogène |
+| Exemples | globules rouges, plaquettes, plasma à transfuser (sauf un, voir dessous) | albumine, immunoglobulines, facteurs, fibrinogène |
 | Origine | un ou quelques donneurs | **des milliers** de donneurs |
 | Règles | celles de la **transfusion** | celles d'un **médicament** |
 | Délivré par | site transfusionnel | **pharmacie** |
 | Groupe sanguin | à respecter | sans objet, en règle générale |
 | Effet indésirable signalé à | **hémovigilance** | **pharmacovigilance** |
 
-D'après [[1]](#source-sfpc-mds-2018). Voir [la transfusion](../transfusion/). Un cas à part : un plasma traité par solvant-détergent a le statut de **médicament** depuis 2015. Ses effets se déclarent donc à la **pharmacovigilance**.
+D'après [[1]](#source-sfpc-mds-2018). Voir [la transfusion](../transfusion/). **L'exception** : un plasma à transfuser, traité par solvant-détergent, a le statut de **médicament** depuis 2015. Ses effets se déclarent donc à la **pharmacovigilance**. Son groupe sanguin, lui, reste à respecter.
+
+**Contre les virus, trois barrières** : on choisit les donneurs, on teste les dons, puis la fabrication enlève ou détruit les virus. Selon le produit : **solvant-détergent**, **chauffage** (dont la pasteurisation), **pH acide**, **nanofiltration** (un filtre très fin) [[1]](#source-sfpc-mds-2018).
+
+- **Efficaces** contre les virus **enveloppés** : VIH, hépatites B et C.
+- **Parfois moins sûres, selon le produit**, contre des virus **non enveloppés** : hépatite A et parvovirus B19. Ce dernier peut être grave pendant la grossesse ou en cas de déficit immunitaire.
+- La **vaccination contre les hépatites A et B** est recommandée à une personne qui reçoit souvent ces produits.
+
+D'après [[15]](#source-rcp-octaplex).
 
 **Le risque de transmettre un virus est très faible, pas nul.** On le dit au patient **avant**. À la sortie, la **lettre de liaison** indique ce qu'il a reçu [[1]](#source-sfpc-mds-2018).
 
@@ -135,7 +180,7 @@ D'après [[1]](#source-sfpc-mds-2018). Voir [la transfusion](../transfusion/). U
   task="Passez au second état. Où va l'étiquette ?"
   variant="scale"
   items={[
-    { label: "L'étiquette du lot", tick: "Lot", scene: "lot-label", states: ["Flacon", "Dossier"], off: "L'étiquette du lot est sur le flacon.", on: "Elle est collée dans le dossier.", text: "Si un lot pose problème, on retrouve tous les patients. Et si un patient a un problème, on retrouve le lot, puis les donneurs." },
+    { label: "L'étiquette du lot", tick: "Lot", scene: "lot-label", states: ["Flacon", "Dossier"], off: "L'étiquette du lot est sur le flacon.", on: "Une étiquette est collée dans le dossier. Une autre part à la pharmacie, sur le bordereau.", text: "Si un lot pose problème, on retrouve tous les patients. Et si un patient a un problème, on retrouve le lot, puis les donneurs." },
   ]}
 />
 
@@ -151,7 +196,7 @@ D'après [[1]](#source-sfpc-mds-2018).
   question="Un patient a des frissons pendant une perfusion d'immunoglobulines. À qui déclare-t-on l'effet ?"
   options={["À l'hémovigilance, comme une transfusion", "À personne s'il est bénin", "À la pharmacovigilance", "Au donneur"]}
   correct={2}
-  explication="Les immunoglobulines sont un médicament dérivé du plasma : pharmacovigilance. L'hémovigilance concerne les globules rouges, les plaquettes et le plasma transfusé."
+  explication="Les immunoglobulines sont un médicament dérivé du plasma : pharmacovigilance. L'hémovigilance concerne les produits sanguins labiles : globules rouges, plaquettes, plasma. Seule exception : le plasma traité par solvant-détergent, qui est un médicament."
 />
 
 ## L'albumine
@@ -163,22 +208,34 @@ L'albumine est la protéine la plus abondante du plasma. Elle **retient l'eau** 
   task="Passez au second état. Dans quel sens va l'eau ?"
   variant="scale"
   items={[
-    { label: "L'eau et l'albumine", tick: "Albumine", scene: "albumin-pull", states: ["Peu", "Assez"], off: "Peu d'albumine : l'eau sort du vaisseau vers les tissus.", on: "L'albumine retient l'eau dans le vaisseau.", text: "L'albumine à 20 % attire l'eau environ quatre fois plus que le plasma. Elle agit vite, et peut surcharger le cœur." },
+    { label: "L'eau et l'albumine", tick: "Albumine", scene: "albumin-pull", states: ["Peu", "Assez"], off: "Peu d'albumine : l'eau sort du vaisseau vers les tissus.", on: "L'albumine retient l'eau dans le vaisseau.", text: "Cette force qui attire l'eau s'appelle la pression oncotique. Avec l'albumine à 20 %, elle est environ quatre fois celle du plasma. Le volume de sang monte, et peut surcharger le cœur." },
   ]}
 />
 
-**Quand ?** Pas pour corriger un chiffre bas. Les experts la suggèrent surtout dans la **cirrhose** : ponction de plus de **5 litres d'ascite**, et **infection du liquide d'ascite** [[3]](#source-albumine-2024).
+**Quand ?** Pas pour corriger un chiffre bas. Les experts la suggèrent surtout dans la **cirrhose** [[3]](#source-albumine-2024) :
+
+| Situation | Dose d'albumine [[1]](#source-sfpc-mds-2018) |
+| --- | --- |
+| Ponction de plus de **5 litres d'ascite** | **8 g par litre** d'ascite retiré |
+| **Infection du liquide d'ascite** | **1,5 g/kg** le premier jour, puis **1 g/kg** le troisième jour |
+
+**Syndrome hépatorénal** (le rein se bloque à cause du foie) : dans les essais, tous les patients ont reçu de l'albumine, en plus d'un autre médicament. Son effet propre n'a donc pas été mesuré, et ces experts ne tranchent pas [[3]](#source-albumine-2024).
 
 **Deux concentrations.** À **4 ou 5 %**, elle reste surtout là où on la perfuse et **remplit** les vaisseaux : voir [les solutés de remplissage](../solutes-remplissage/). À **20 %**, elle attire **en plus** l'eau des tissus [[2]](#source-rcp-albumine).
+
+**Contre-indication** : une allergie à l'albumine ou à un autre composant du flacon [[2]](#source-rcp-albumine).
 
 **Prudence** [[2]](#source-rcp-albumine), et pourquoi :
 
 - **insuffisance cardiaque, œdème du poumon, hypertension** : le volume augmente vite, le cœur peut ne pas suivre ;
-- **varices de l'œsophage** : la pression monte dans des veines fragiles ;
-- **anémie sévère** : le sang se dilue encore ;
+- **varices de l'œsophage** : la pression monte dans des veines fragiles. Une personne avec une cirrhose peut en avoir : c'est une précaution, pas une contre-indication. On perfuse sous surveillance ;
+- **tendance à saigner** et **anémie sévère** : le sang se dilue encore ;
+- **anurie** (plus d'urines), à cause du rein ou d'un obstacle : l'eau ne s'élimine plus ;
 - **traumatisme crânien grave** : plus de décès ont été observés avec l'albumine qu'avec une solution salée.
 
-**Demi-vie** : environ **19 jours** [[2]](#source-rcp-albumine).
+**On arrête tout de suite** aux premiers signes de surcharge : mal de tête, souffle court, veines du cou gonflées, tension qui monte [[2]](#source-rcp-albumine).
+
+**Demi-vie** : environ **19 jours** [[2]](#source-rcp-albumine). La moitié de l'albumine perfusée est encore dans le corps après ce temps.
 
 **Calcul.** « 20 % » veut dire 20 g pour 100 mL. Pour donner **40 g** : 40 ÷ 20 × 100 = **200 mL**, soit deux flacons de 100 mL.
 
@@ -198,11 +255,12 @@ Ce sont des **anticorps** déjà faits. Ils agissent de deux façons.
 
 | Usage | Dose |
 | --- | --- |
-| **Déficit immunitaire** | **0,4 g/kg** toutes les 3 à 4 semaines |
-| **Syndrome de Guillain-Barré** | **2 g/kg** en 2 jours, ou **0,4 g/kg par jour** pendant 5 jours si le rein est à risque |
-| **Purpura thrombopénique immunologique** (l'immunité détruit les plaquettes), formes sévères seulement | **1 g/kg** en une fois chez l'adulte (0,8 g/kg chez l'enfant) ; seconde dose à J3 si les signes graves persistent |
+| **Déficit immunitaire** | **0,4 g/kg** toutes les 3 à 4 semaines, à ajuster : le RCP du Privigen va de 0,2 à 0,8 g/kg |
+| **Syndrome de Guillain-Barré** | **0,4 g/kg par jour** pendant 5 jours, soit 2 g/kg en tout (RCP). La liste de l'ANSM admet aussi **2 g/kg en 2 jours**, si le rein n'est pas à risque. Chez l'adulte, elle les réserve aux cas où des échanges plasmatiques sont contre-indiqués ou impossibles dans les 6 heures |
+| **Purpura thrombopénique immunologique** (l'immunité détruit les plaquettes), formes sévères seulement | **1 g/kg** en une fois chez l'adulte (0,8 g/kg chez l'enfant) ; seconde dose au troisième jour si les signes graves persistent |
 | **Maladie de Kawasaki** (inflammation des artères du jeune enfant) | **2 g/kg** en une fois, avec de l'aspirine |
-| **Polyradiculonévrite chronique** (PIDC, une maladie des nerfs) | **2 g/kg** en 2 à 5 jours, puis **1 g/kg** toutes les 3 semaines |
+| **Polyradiculonévrite inflammatoire démyélinisante chronique** (PIDC, une maladie des nerfs) | **2 g/kg** en 2 à 5 jours, puis **1 g/kg** toutes les 3 semaines |
+| **Myasthénie** grave (muscles qui se fatiguent) et **neuropathie motrice multifocale** (maladie des nerfs) | seulement en urgence, ou si les autres traitements échouent ; avis d'un centre spécialisé |
 
 D'après [[6]](#source-ansm-ig-2019) [[5]](#source-ema-privigen). **Syndrome de Guillain-Barré** : paralysie qui monte en quelques jours, quand l'immunité attaque les nerfs.
 
@@ -215,20 +273,39 @@ D'après [[6]](#source-ansm-ig-2019) [[5]](#source-ema-privigen). **Syndrome de 
 - **hydrater avant** : c'est la première protection du rein et des vaisseaux ;
 - **commencer lentement** : 0,3 mL/kg par heure pendant 30 minutes, puis augmenter par paliers si tout va bien, jusqu'à 4,8 mL/kg par heure ;
 - surveiller la **créatinine** et la quantité d'urines ;
-- éviter les **diurétiques de l'anse** en même temps.
+- éviter les **diurétiques de l'anse** en même temps ;
+- **surveiller aussi après la fin** : **1 heure** après une première perfusion, un changement de marque ou une longue pause ; au moins **20 minutes** les autres fois.
+
+**Contre-indications du Privigen** [[5]](#source-ema-privigen) :
+
+- une allergie aux immunoglobulines ou à un composant ;
+- un **déficit en IgA** (une classe d'anticorps) **avec des anticorps anti-IgA** ;
+- une **hyperprolinémie**, maladie héréditaire où la proline s'accumule : le Privigen en contient.
 
 | Effet indésirable | Qui, quand | Conduite |
 | --- | --- | --- |
-| **Maux de tête, frissons, fièvre, nausées** | pendant, surtout si c'est **trop rapide** | arrêter, appeler ; on peut reprendre plus lentement |
-| **Allergie grave** | déficit en IgA (une classe d'anticorps) avec anticorps anti-IgA : **contre-indiqué** chez eux | arrêter, traiter le choc |
-| **Caillot** : phlébite, embolie, infarctus, AVC | personne âgée, diabète, hypertension, antécédent de caillot | prévenir : débit et dose les plus bas possible ; signe : appel **immédiat**, le 15 à domicile |
+| **Maux de tête, frissons, fièvre, nausées** | pendant, surtout si c'est **trop rapide** | arrêter, appeler le médecin ; il peut faire reprendre plus lentement |
+| **Allergie grave** : gorge serrée, souffle court, chute de tension | surtout en cas de déficit en IgA avec anticorps anti-IgA | arrêter, appeler (le 15 à domicile), **adrénaline**, d'abord dans le **muscle** [[23]](#source-sfmu-anaphylaxie-2016). Voir [l'anaphylaxie](../anaphylaxie/) |
+| **Caillot** : phlébite, embolie, infarctus, AVC | personne âgée, obésité, immobilisation, diabète, hypertension, antécédent de caillot | prévenir : débit et dose les plus bas possible ; signe : appel **immédiat**, le 15 à domicile |
 | **Rein** | rein déjà malade, déshydratation, plus de 65 ans | hydrater, surveiller |
-| **Destruction des globules rouges** (hémolyse) | groupes A, B, AB, forte dose, dans les jours qui suivent : le flacon contient un peu d'anti-A et d'anti-B | pâleur, urines foncées : numération |
-| **Méningite aseptique**, sans germe | dans les 2 jours | avis médical **le jour même** : on écarte une vraie méningite |
+| **Destruction des globules rouges** (hémolyse) | groupes A, B, AB, forte dose : le flacon contient un peu d'anti-A et d'anti-B | pâleur, urines foncées : numération |
+| **Méningite aseptique**, sans germe : violent mal de tête, nuque raide, fièvre, gêne à la lumière, somnolence, vomissements | de quelques heures à 2 jours après | **urgence**, le 15 à domicile : ces signes sont aussi ceux d'une méningite infectieuse, à écarter d'abord, avec un examen neurologique et une analyse du liquide céphalorachidien (il entoure le cerveau) |
 
 D'après [[5]](#source-ema-privigen). AVC : accident vasculaire cérébral.
 
-**Elles gênent les vaccins vivants** : rougeole, oreillons, rubéole, varicelle. On attend au moins **3 mois** [[5]](#source-ema-privigen). Pour le vaccin contre la **rougeole** : **9 mois** après une dose donnée à la suite d'un contact, **12 mois** après 2 g/kg [[12]](#source-calendrier-2026). Elles **faussent** aussi des sérologies : on y retrouve les anticorps des donneurs.
+**Elles gênent les vaccins vivants** : rougeole, oreillons, rubéole (ROR) et varicelle. Les anticorps reçus neutralisent le virus affaibli du vaccin. On attend :
+
+| Produit reçu | Délai avant le vaccin |
+| --- | --- |
+| Immunoglobulines, tout vaccin vivant | au moins **3 mois** [[5]](#source-ema-privigen) |
+| **Anti-D** | **3 mois** [[11]](#source-rcp-rhophylac) |
+| Immunoglobulines ou **transfusion**, puis ROR | **3 à 11 mois**, selon la dose d'anticorps reçue [[18]](#source-rcp-priorix) |
+| Immunoglobulines après un **contact avec la rougeole**, puis ROR | au moins **9 mois** [[12]](#source-calendrier-2026) |
+| **2 g/kg** chez un nourrisson, puis ROR | jusqu'à **12 mois** [[12]](#source-calendrier-2026) |
+
+**Et après 0,4 g/kg pour un déficit immunitaire ?** Le RCP du ROR dit 3 à 11 mois selon la dose, sans chiffre pour celle-ci [[18]](#source-rcp-priorix). Celui du Privigen prévient que l'effet peut durer jusqu'à **1 an** contre la rougeole, et fait contrôler les anticorps [[5]](#source-ema-privigen). Par prudence, ce site retient **9 mois**. L'avis du spécialiste est nécessaire : un déficit sévère **contre-indique** ce vaccin [[18]](#source-rcp-priorix).
+
+**Elles faussent des sérologies** : on y retrouve les anticorps des donneurs [[5]](#source-ema-privigen).
 
 **Calcul.** Déficit immunitaire, 70 kg, 0,4 g/kg : 70 × 0,4 = **28 g**. En solution à 100 mg/mL, cela fait **280 mL**. Au début : 0,3 × 70 = **21 mL par heure**.
 
@@ -238,13 +315,25 @@ Elles viennent de donneurs riches en **un** anticorps. Petite dose, un seul but.
 
 | Immunoglobuline | Quand | Dose et délai |
 | --- | --- | --- |
-| **Anti-D** | mère RH négatif : à **28 semaines** environ, puis **après l'accouchement** si le bébé est RH positif ; aussi après un saignement ou une fausse couche (avant 12 semaines, le RCP la prévoit, mais le CNGOF ne la recommande plus depuis 2024 [[17]](#source-anti-d-cngof-2024)) | **300 µg**. Après l'accouchement : au plus tôt, dans les **72 heures** ; plus tard, on la donne **quand même** |
+| **Anti-D** | mère RH négatif, bébé RH positif ou de groupe inconnu : voir la liste plus bas | **300 µg**, au plus tôt, dans les **72 heures** qui suivent l'accouchement ou l'accident ; plus tard, on la donne **quand même** |
 | **Antitétanique** | plaie majeure ou souillée de terre, personne **non à jour** | **250 UI**, plus le vaccin dans l'autre bras |
-| **Anti-HBs** | nouveau-né de mère porteuse de l'antigène HBs | à la naissance, au mieux dans les **12 heures**, plus le vaccin à un autre endroit |
+| **Anti-HBs** | nouveau-né de mère porteuse de l'antigène HBs | **30 à 100 UI/kg** ; la voie dépend de la marque : celle de LFB à 100 UI/mL va dans le **muscle**, jamais dans la veine ; à la naissance, au mieux dans les **12 heures** ; plus le vaccin à un autre endroit |
 
-D'après [[11]](#source-rcp-rhophylac) [[12]](#source-calendrier-2026). **UI** : unités internationales.
+D'après [[11]](#source-rcp-rhophylac) [[12]](#source-calendrier-2026) [[19]](#source-rcp-immunoglobuline-hbs). **UI** : unités internationales.
 
-**L'anti-D, pourquoi ?** Des globules rouges du bébé passent chez la mère. Elle fabriquerait des anticorps contre eux, dangereux pour le **bébé suivant**. L'anti-D les élimine avant qu'elle n'apprenne à les reconnaître. Voir [les complications de la grossesse](../complications-grossesse/) et [le calendrier vaccinal](../calendrier-vaccinal/).
+**L'anti-D, pourquoi ?** Des globules rouges du bébé passent chez la mère. Sans anti-D, elle fabriquerait des anticorps contre eux, dangereux pour le **bébé suivant**. L'anti-D les élimine avant qu'elle n'apprenne à les reconnaître. Voir [les complications de la grossesse](../complications-grossesse/) et [le calendrier vaccinal](../calendrier-vaccinal/).
+
+**L'anti-D, quand ?** 300 µg à chaque fois ; après l'accouchement, 200 µg peuvent suffire **dans la veine** [[11]](#source-rcp-rhophylac) :
+
+- **entre 28 et 30 semaines** d'aménorrhée ; après 30 semaines, sans attendre si elle n'a pas été faite ;
+- **après l'accouchement**, si le bébé est RH positif, même si la dose de 28 semaines a été faite ;
+- **après un accident de la grossesse** : saignement, fausse couche, grossesse extra-utérine, amniocentèse, version (on retourne le bébé), choc sur le ventre.
+
+**Si beaucoup de sang du bébé est passé** (plus de 4 mL), un test le mesure : le **test de Kleihauer** ou la cytométrie de flux. On augmente alors la dose. **On ne la donne pas** au bébé, ni à une mère qui a **déjà** des anticorps anti-D. **Muscle ou veine** ; la veine en cas de trouble de la coagulation, et à envisager si l'indice de masse corporelle est de 30 ou plus [[11]](#source-rcp-rhophylac).
+
+**On peut éviter des injections inutiles.** Dès **11 semaines**, une prise de sang de la mère donne le groupe RHD du bébé. Bébé RH négatif : pas d'injection de prévention. Un résultat négatif se vérifie sur un **second prélèvement**, après 17 semaines et au moins 15 jours plus tard [[21]](#source-efs-rhd-2023).
+
+**Avant 12 semaines, les avis diffèrent. À l'examen : on la donne.** C'est le RCP [[11]](#source-rcp-rhophylac), et la HAS pour toute IVG (200 µg) [[24]](#source-has-ivg-2021). Le CNGOF, collège des gynécologues, ne la recommande plus depuis 2024 : recommandation faible, preuve très basse. Il ne se prononce pas sur la grossesse extra-utérine [[17]](#source-anti-d-cngof-2024). En stage, on suit le protocole du service.
 
 <Verif
   question="Un patient doit recevoir 40 g d'immunoglobulines. Il est pressé et demande d'aller vite. Que répondre ?"
@@ -269,6 +358,16 @@ D'après [[11]](#source-rcp-rhophylac) [[12]](#source-calendrier-2026). **UI** :
 
 Le caillot ne tient pas, faute d'un facteur. Les saignements touchent surtout les **articulations** et les **muscles**. **A** : il manque le facteur **VIII**. **B** : le facteur **IX**.
 
+Le taux de facteur se compte en **% de la normale**. Il dit la gravité, dans la A comme dans la B [[10]](#source-pnds-hemophilie-2023) :
+
+| Forme | Taux de facteur |
+| --- | --- |
+| **Sévère** | moins de 1 % |
+| **Modérée** | 1 à 5 % |
+| **Mineure** | plus de 5 %, et moins de 40 % |
+
+**Hémophilie A mineure : penser à la desmopressine.** Ce n'est pas un dérivé du plasma : elle fait sortir le facteur VIII que le corps a en réserve. Elle ne sert qu'aux personnes chez qui un **test** a montré qu'elle marche. On **limite l'eau pendant 24 heures**, car le sodium peut baisser et provoquer des convulsions. Pas recommandée avant 2 ans. Jamais si l'on craint un saignement dans la tête [[10]](#source-pnds-hemophilie-2023).
+
 **Hémophilie A. Une unité par kilo monte le facteur VIII de 2 %.** D'où la formule [[7]](#source-ema-advate) :
 
 > **Unités = poids (kg) × hausse voulue (%) × 0,5**
@@ -277,60 +376,111 @@ La **hausse voulue**, c'est le taux à atteindre **moins** le taux de départ. D
 
 **Exemple** : 70 kg, forme sévère, 40 % à atteindre : 70 × 40 × 0,5 = **1 400 UI**.
 
-**Hémophilie B : la formule change.** Une unité par kilo monte le facteur IX d'environ **1 %** seulement, et moins encore avec certains recombinants [[10]](#source-pnds-hemophilie-2023). À poids et hausse égaux, il faut donc **au moins deux fois plus** d'unités.
+**Hémophilie B : la formule change.** Elle dépend du produit. On divise par la **récupération** : la hausse obtenue avec 1 UI par kilo.
 
-**Demi-vie** : environ **12 heures** chez l'adulte, plus courte chez l'enfant [[7]](#source-ema-advate). On répète donc les doses.
+> **Unités = poids (kg) × hausse voulue (%) ÷ récupération**
+
+| Facteur IX | Récupération | Pour 70 kg et 40 % de hausse |
+| --- | --- | --- |
+| Tiré du **plasma** | environ 1 % | 70 × 40 ÷ 1 = **2 800 UI** |
+| **Recombinant standard** | environ 0,7 % | 70 × 40 ÷ 0,7 = **4 000 UI** |
+| **Albutrépénonacog alfa** (recombinant lié à l'albumine, action longue), dès 12 ans | 1,3 % | 70 × 40 ÷ 1,3 ≈ **2 150 UI** |
+
+D'après [[10]](#source-pnds-hemophilie-2023) [[20]](#source-ema-idelvion). Avec un facteur IX du plasma ou recombinant standard, il faut donc **au moins deux fois plus** d'unités que de facteur VIII. **Ce n'est pas vrai de tous** : on lit la récupération dans le RCP du produit. Avant 12 ans, celle de l'albutrépénonacog alfa est de 1 %.
+
+**Les premières injections de facteur IX se font à l'hôpital** : une allergie grave est possible, souvent au moment où un inhibiteur apparaît [[10]](#source-pnds-hemophilie-2023).
+
+**Demi-vie du facteur VIII** : environ **12 heures** chez l'adulte, plus courte chez l'enfant [[7]](#source-ema-advate). On répète donc les doses.
 
 | Saignement ou geste | Facteur VIII à atteindre | On répète |
 | --- | --- | --- |
 | **Début** de saignement dans une articulation, un muscle ou la bouche | 20 à 40 % | toutes les 12 à 24 h, au moins 1 jour |
 | Saignement **plus étendu**, articulation déjà gonflée | 30 à 60 % | toutes les 12 à 24 h, 3 à 4 jours ou plus |
 | Saignement qui **menace la vie** : tête, ventre, gorge | 60 à 100 % | toutes les 8 à 24 h |
-| **Petite chirurgie**, dent à extraire | 30 à 60 % (RCP) ; 50 à 80 % (protocole national) | toutes les 24 h, au moins 1 jour |
-| **Grande chirurgie** | 80 à 100 % | toutes les 8 à 24 h, puis 7 jours de plus au moins |
+| **Petite chirurgie**, dent à extraire | **30 à 60 %** (RCP, à retenir) ; le protocole national écrit 50 à 80 % | toutes les 24 h, au moins 1 jour |
+| **Grande chirurgie** | 80 à 100 %, puis **30 à 60 %** après la cicatrisation | toutes les 8 à 24 h jusqu'à la cicatrisation ; puis encore 7 jours au moins, au taux plus bas |
 
-D'après [[7]](#source-ema-advate) [[10]](#source-pnds-hemophilie-2023). Avant 6 ans, on répète plus souvent. Le centre d'hémophilie choisit. **On injecte avant toute radio.** Après un **choc sur la tête** : facteur tout de suite, puis urgences, même sans signe [[10]](#source-pnds-hemophilie-2023).
+D'après [[7]](#source-ema-advate) [[10]](#source-pnds-hemophilie-2023). Avant 6 ans, on répète plus souvent. Le protocole national vise plus haut : 40 à 80 % selon ses tableaux pour une articulation, 80 à 100 % si la vie est menacée. Le centre d'hémophilie choisit. **On injecte avant toute radio.** Après un **choc sur la tête** : facteur tout de suite, puis urgences, même sans signe [[10]](#source-pnds-hemophilie-2023).
 
-**L'inhibiteur**, complication redoutée : le corps fabrique des **anticorps contre le facteur VIII**. Il ne marche plus. Le risque est le plus grand pendant les **50 premiers jours d'exposition** [[7]](#source-ema-advate) : on compte les jours où le patient **reçoit** du facteur, pas les jours du calendrier. **Un saignement qui persiste au-delà de 3 jours malgré les injections : on cherche un inhibiteur**, une infection ou une fracture [[10]](#source-pnds-hemophilie-2023). **Avec un inhibiteur**, on contourne l'étape bloquée : ce sont les **agents by-passants**, l'eptacog alfa activé (facteur VII activé) ou le concentré de complexe prothrombinique **activé** [[10]](#source-pnds-hemophilie-2023).
+**L'inhibiteur**, complication redoutée : le corps fabrique des **anticorps contre le facteur injecté**, qui ne marche plus. Pour le facteur VIII, le risque est le plus grand pendant les **50 premiers jours d'exposition** [[7]](#source-ema-advate) : on compte les jours où le patient **reçoit** du facteur, pas les jours du calendrier. **Un saignement qui persiste au-delà de 3 jours malgré les injections : on cherche un inhibiteur**, une infection ou une fracture [[10]](#source-pnds-hemophilie-2023).
 
-**L'émicizumab** [[8]](#source-ema-hemlibra) prévient les saignements. Il s'injecte **sous la peau** :
+**Avec un inhibiteur à taux élevé**, le facteur est inefficace. On contourne l'étape bloquée avec un **agent by-passant** [[10]](#source-pnds-hemophilie-2023) :
+
+- l'**eptacog alfa activé** : du facteur VII activé, recombinant ;
+- le **concentré de complexe prothrombinique activé** : un mélange de facteurs II, VII, IX et X, en partie déjà activés, tiré du plasma. **À éviter sous émicizumab**, voir plus bas.
+
+**L'émicizumab** [[8]](#source-ema-hemlibra) prévient les saignements dans l'**hémophilie A** : avec un inhibiteur, ou sans inhibiteur si la forme est sévère, ou modérée avec des saignements graves. Il s'injecte **sous la peau** :
 
 - **3 mg/kg par semaine** pendant 4 semaines ;
-- puis **1,5 mg/kg** par semaine, **ou 3** toutes les 2 semaines, **ou 6** toutes les 4 semaines.
+- puis **1,5 mg/kg** par semaine, **ou 3 mg/kg** toutes les 2 semaines, **ou 6 mg/kg** toutes les 4 semaines.
 
 **Deux pièges de l'émicizumab** :
 
 - il **ne traite pas** un saignement déjà là ;
-- il **fausse le TCA** (temps de céphaline activée, qui mesure la vitesse de la coagulation) : il paraît normal ou court [[10]](#source-pnds-hemophilie-2023).
+- il **fausse le TCA** (temps de céphaline activée, qui mesure la vitesse de la coagulation) : il devient **très court** et rassure à tort. Les dosages habituels du facteur VIII et de l'inhibiteur sont faussés aussi : le laboratoire utilise un test **chromogénique à réactifs bovins** [[8]](#source-ema-hemlibra). On le prévient, jusqu'à **6 mois** après la dernière dose.
 
-Et une association dangereuse : le concentré de complexe prothrombinique **activé** peut provoquer des caillots avec lui.
+**Il saigne sous émicizumab ? On appelle le centre d'hémophilie, et on traite** [[10]](#source-pnds-hemophilie-2023) [[8]](#source-ema-hemlibra) :
+
+| Situation | Traitement du saignement |
+| --- | --- |
+| **Sans** inhibiteur | facteur **VIII** |
+| **Avec** inhibiteur | **facteur VII activé** en premier choix |
+| **Concentré de complexe prothrombinique activé** | **à éviter**, sauf si rien d'autre n'est possible, et sur avis du centre |
+
+**Pourquoi l'éviter ?** Avec l'émicizumab, il a provoqué des **caillots** et des **microangiopathies thrombotiques** (des caillots dans les petits vaisseaux), quand la dose dépassait 100 U/kg par 24 heures pendant au moins 24 heures. S'il est indispensable : 50 U/kg au plus pour la première dose, 100 U/kg au plus sur les premières 24 heures. Ces règles valent encore **au moins 6 mois** après l'arrêt de l'émicizumab [[8]](#source-ema-hemlibra).
 
 **À éviter chez toute personne hémophile** [[10]](#source-pnds-hemophilie-2023) :
 
-- l'**aspirine** et les **anti-inflammatoires** comme l'ibuprofène : ils bloquent les plaquettes, le dernier rempart quand un facteur manque. Seuls les **coxibs**, qui les épargnent, se discutent avec le centre ;
+- l'**aspirine** et les **anti-inflammatoires** comme l'ibuprofène : ils bloquent les plaquettes, le dernier rempart quand un facteur manque. Seuls les **coxibs**, des anti-inflammatoires qui bloquent peu les plaquettes, se discutent avec le centre ;
 - l'**injection dans le muscle**. Exception : les **vaccins** restent possibles, sous la peau ou dans le muscle, avec une aiguille fine et une compression prolongée.
 
-**Les antifibrinolytiques** (acide tranexamique) aident beaucoup dans la **bouche**, même en bain de bouche. Ils sont **contre-indiqués** si le sang vient du haut de l'appareil urinaire : un caillot boucherait l'uretère [[10]](#source-pnds-hemophilie-2023).
+**Les antifibrinolytiques** (acide tranexamique) aident beaucoup dans la **bouche**, même en bain de bouche. Ils sont **contre-indiqués** [[10]](#source-pnds-hemophilie-2023) :
+
+- si le sang vient du haut de l'appareil urinaire : un caillot boucherait l'uretère ;
+- avec le concentré de complexe prothrombinique **activé**.
 
 ### Les autres
 
 | Médicament | Quand | À craindre |
 | --- | --- | --- |
-| **Fibrinogène** | hémorragie grave avec fibrinogène bas ; viser plus de **1 g/L** | caillot |
-| **Concentré de complexe prothrombinique** (CCP) : facteurs II, VII, IX et X | hémorragie grave sous **antivitamine K**, avec 10 mg de vitamine K | caillot ; certains contiennent de l'**héparine** : interdits après une thrombopénie induite par l'héparine (TIH) |
+| **Fibrinogène** | hémorragie grave avec fibrinogène bas, de naissance ou acquis (accouchement, chirurgie, traumatisme, foie) | caillot |
+| **Concentré de complexe prothrombinique** (CCP) : facteurs II, VII, IX et X, **non activés** | hémorragie grave sous **antivitamine K**, avec 10 mg de vitamine K par la bouche ou dans la veine, lentement | caillot ; certains contiennent de l'**héparine** : **contre-indiqués** après une thrombopénie induite par l'héparine (TIH) |
+| **Facteur Willebrand** | **maladie de Willebrand**, si la desmopressine ne suffit pas ou est contre-indiquée | anticorps contre ce facteur, surtout dans le type 3 |
+| **Facteur XI**, **facteur XIII** | déficit de naissance en ce facteur | facteur XI : contient de l'héparine, contre-indiqué après une TIH |
+| **Antithrombine**, **protéine C** : elles **freinent** la coagulation | déficit grave, surtout de naissance, avec risque de caillot | saignement |
+| **Inhibiteur de la C1 estérase** | **angio-œdème héréditaire** : traiter ou prévenir une crise | allergie |
+| **Colles à la fibrine** (fibrinogène et thrombine) | sur une plaie opératoire, pour aider à arrêter un saignement ou renforcer une suture | allergie |
 
-D'après [[4]](#source-rcp-fibrinogene) [[9]](#source-has-avk-2008) [[15]](#source-rcp-octaplex).
+D'après [[1]](#source-sfpc-mds-2018) [[4]](#source-rcp-fibrinogene) [[9]](#source-has-avk-2008) [[15]](#source-rcp-octaplex).
 
-**Quelle dose de CCP ?** **25 UI/kg** tout de suite si l'INR n'est pas connu. L'INR mesure l'effet de l'antivitamine K. Connu, il guide la dose. On le recontrôle dans les **30 minutes** [[16]](#source-sfmu-2024). Voir [les antivitamines K](../antivitamines-k/).
+**Fibrinogène : la cible dépend de la situation.**
+
+| Situation | À viser |
+| --- | --- |
+| **Déficit de naissance**, saignement ou opération | plus de **1 g/L**, puis plus de 0,5 g/L jusqu'à la cicatrisation [[4]](#source-rcp-fibrinogene) |
+| **Hémorragie de l'accouchement** | au moins **2 g/L** [[22]](#source-sfar-hpp-2019) |
+
+Dans un manque **acquis**, la première dose est de **1 à 2 g**, à répéter si besoin ; **4 à 8 g** peuvent être nécessaires dans une hémorragie grave de l'accouchement [[4]](#source-rcp-fibrinogene).
+
+**Quelle dose de CCP ?** L'INR mesure l'effet de l'antivitamine K : il guide la dose. Chiffres d'une marque, l'Octaplex [[15]](#source-rcp-octaplex) :
+
+| INR | Dose | Maximum |
+| --- | --- | --- |
+| **Inconnu** | **25 UI/kg** tout de suite [[9]](#source-has-avk-2008) | |
+| 2 à moins de 4 | 25 UI/kg | 2 500 UI |
+| 4 à 6 | 35 UI/kg | 3 500 UI |
+| plus de 6 | 50 UI/kg | 5 000 UI |
+
+**But** : un INR **sous 1,5**. On le mesure dans les **30 minutes après l'injection**, puis 6 à 8 heures plus tard, puis chaque jour [[9]](#source-has-avk-2008). Dans une hémorragie du cerveau, les urgentistes visent 1,2 [[16]](#source-sfmu-2024). Voir [les antivitamines K](../antivitamines-k/).
 
 ## Selon votre filière
 
 <Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
 
 - **Écrire** le nom de marque, la dose totale, le débit, et l'information donnée.
-- **Immunoglobulines** : vérifier la priorité de l'indication, et parfois l'avis spécialisé demandé [[6]](#source-ansm-ig-2019).
-- **Doser sur le poids**, et préciser hémophilie **A ou B** : la formule n'est pas la même.
-- **Pharmacie** : délivrance au nom du patient, enregistrement du lot, retour du bordereau. Un bordereau sans étiquette se réclame [[1]](#source-sfpc-mds-2018).
+- **Immunoglobulines** : vérifier le rang de priorité de l'indication. Pour certaines, la liste demande aussi l'avis d'un centre spécialisé [[6]](#source-ansm-ig-2019).
+- **Doser sur le poids**, et préciser hémophilie **A ou B**, et le **nom du produit** : la formule n'est pas la même.
+- **Pharmacie** : délivrance au nom du patient, enregistrement du lot, retour du bordereau. L'exemplaire rempli, avec l'étiquette du lot, y est conservé [[1]](#source-sfpc-mds-2018).
 
 <Explorer
   title="Situations : médecin et pharmacien"
@@ -338,8 +488,9 @@ D'après [[4]](#source-rcp-fibrinogene) [[9]](#source-has-avk-2008) [[15]](#sour
   variant="scale"
   items={[
     { label: "Albumine à 24 g/L, personne âgée dénutrie", text: "Pas d'albumine perfusée pour ce seul chiffre. On cherche la cause, on nourrit." },
-    { label: "Sérologie de l'hépatite B positive (anti-HBc), sous immunoglobulines", text: "Ces anticorps peuvent venir des donneurs. On compare à une prise de sang d'avant la perfusion." },
-    { label: "Hémophile sous émicizumab, TCA normal", text: "Le TCA ne rassure pas : l'émicizumab le raccourcit. On appelle le centre d'hémophilie avant toute opération. Un TCA long, à l'inverse, fait chercher un oubli ou des anticorps contre le médicament." },
+    { label: "Anti-HBc positifs (la trace d'un contact avec le virus de l'hépatite B), sous immunoglobulines", text: "Ces anticorps peuvent venir des donneurs. On compare à une prise de sang d'avant la perfusion." },
+    { label: "Hémophile avec inhibiteur, sous émicizumab : saignement du genou", text: "Facteur VII activé en premier choix, après appel du centre d'hémophilie. Le concentré de complexe prothrombinique activé est à éviter : risque de caillots." },
+    { label: "Hémophile sous émicizumab, TCA normal", text: "Le TCA ne rassure pas : l'émicizumab le raccourcit beaucoup. On appelle le centre d'hémophilie avant toute opération. Un TCA long, à l'inverse, fait chercher un oubli ou des anticorps contre le médicament." },
   ]}
 />
 
@@ -347,18 +498,22 @@ D'après [[4]](#source-rcp-fibrinogene) [[9]](#source-has-avk-2008) [[15]](#sour
 
 <Bloc filieres="infirmier" titre="Soins infirmiers">
 
-- **Sortir le flacon du froid** à l'avance : un produit froid et rapide donne des réactions.
-- **Reconstituer sans secouer** : on tourne doucement. Pas de solution trouble.
-- **Rien d'autre dans la ligne.** On ne mélange pas.
+- **Avant** : demander une allergie connue, vérifier la date de péremption.
+- **Température** : beaucoup de flacons se gardent entre 2 et 8 °C, d'autres sous 25 °C ; la notice le dit. Ceux du froid se sortent **à l'avance** : un produit froid et rapide donne des réactions. À l'abri de la lumière, jamais au congélateur, sauf quelques colles et le plasma congelé.
+- **Reconstituer sans secouer** les poudres (facteurs, fibrinogène) : on tourne doucement, sans mousse.
+- **On n'injecte pas une solution trouble** ou avec un dépôt.
+- **Rien d'autre dans la ligne.** On ne mélange pas. Le reste du flacon se jette avec les déchets de soins à risque infectieux.
 - **Rester près du patient** au début et à chaque hausse de débit [[1]](#source-sfpc-mds-2018).
-- **IPA** (infirmier en pratique avancée) : les immunoglobulines antitétaniques sont sur la liste des urgences [[14]](#source-ipa-arrete-2025).
+- **Après des immunoglobulines** : surveiller **1 heure** si c'est la première fois, une nouvelle marque ou après une longue pause ; au moins **20 minutes** sinon [[5]](#source-ema-privigen).
+- **Gorge serrée, souffle court, tension qui chute** : arrêter, appeler, préparer l'**adrénaline**, d'abord dans le **muscle** [[23]](#source-sfmu-anaphylaxie-2016).
+- **IPA** (infirmier en pratique avancée), domaine des **urgences** : peut prescrire les immunoglobulines antitétaniques [[14]](#source-ipa-arrete-2025).
 
 <Explorer
   title="Situations : infirmier"
   task="Décidez, puis ouvrez."
   variant="scale"
   items={[
-    { label: "Immunoglobulines : mal de tête et frissons à la deuxième heure", text: "On arrête, on prend les constantes, on appelle. Le médecin décide d'une reprise plus lente." },
+    { label: "Immunoglobulines : mal de tête et frissons à la deuxième heure", text: "On arrête. On mesure la tension, le pouls, la température, la respiration et l'oxygène. On appelle : le médecin décide d'une reprise plus lente. Nuque raide ou gêne à la lumière en plus : c'est une urgence." },
     { label: "Le lot du flacon ne correspond pas au bordereau", text: "On n'injecte pas. On appelle la pharmacie." },
   ]}
 />
@@ -368,18 +523,28 @@ D'après [[4]](#source-rcp-fibrinogene) [[9]](#source-has-avk-2008) [[15]](#sour
 <Bloc filieres="maieutique" titre="Maïeutique">
 
 - **Vous prescrivez** les immunoglobulines **anti-D**, et les **anti-HBs** avec le vaccin chez le nouveau-né d'une mère porteuse de l'antigène HBs [[13]](#source-csp-annexe-41-4).
+- **Proposer le génotype RHD du bébé** dès 11 semaines : s'il est RH négatif, confirmé sur un second prélèvement, pas d'anti-D de prévention [[21]](#source-efs-rhd-2023).
 - **Informer avant** : ce médicament vient du plasma humain. Tracer le lot.
 - **Au-delà de 72 heures** pour l'anti-D : on la fait quand même [[11]](#source-rcp-rhophylac).
-- **Vaccin contre la rougeole, les oreillons et la rubéole** : il est vivant. Le RCP de l'anti-D demande de le reporter, **jusqu'à 3 mois** après l'injection [[11]](#source-rcp-rhophylac). On note la date prévue, pour ne pas l'oublier.
-- **Hémophilie dans la famille** : l'accouchement se prépare avec le centre. Le bébé a un **bilan de coagulation dès que possible** [[10]](#source-pnds-hemophilie-2023).
+- **Vaccin ROR après l'accouchement** (rougeole, oreillons, rubéole ; il est vivant) :
+  - **sans** anti-D ni transfusion : avant la sortie de la maternité, de préférence [[12]](#source-calendrier-2026) ;
+  - **après une anti-D ou une transfusion** : on attend **3 mois** [[11]](#source-rcp-rhophylac), parfois plus après une transfusion [[18]](#source-rcp-priorix). On note la date prévue, pour ne pas l'oublier.
+- **Hémorragie de l'accouchement** : si le saignement continue, on dose le fibrinogène, et on vise au moins **2 g/L** [[22]](#source-sfar-hpp-2019).
+
+**Hémophilie dans la famille** [[10]](#source-pnds-hemophilie-2023). L'accouchement se prépare avec le centre :
+
+- **pendant la grossesse** : le facteur VIII monte, le facteur IX très peu. On les dose à la fin du 2e trimestre, et vers 34 semaines s'ils étaient bas ;
+- **sous 50 %** : un traitement est prévu pour l'accouchement. La **péridurale** demande **plus de 50 %**, de la pose jusqu'aux heures qui suivent le retrait du cathéter ;
+- **après** : la mère saigne plus souvent, le premier jour et jusqu'à 6 semaines ;
+- **le bébé** : **bilan de coagulation dès que possible**. **Vitamine K par la bouche** de préférence : 2 mg à la naissance, au 3e jour et à 1 mois, s'il est né à terme. Le vaccin contre l'hépatite B peut se faire **sous la peau**, avec une compression. L'immunoglobuline anti-HBs aussi, si le muscle est contre-indiqué et s'il n'existe pas de produit pour la veine [[19]](#source-rcp-immunoglobuline-hbs).
 
 <Explorer
   title="Situations : sage-femme"
   task="Décidez, puis ouvrez."
   variant="scale"
   items={[
-    { label: "Elle refuse tout produit venu du sang", text: "On explique le but, le risque pour une future grossesse, le risque très faible de transmission. On écoute, on note, on prévient le médecin. Le choix lui revient." },
-    { label: "Mère conductrice d'hémophilie, garçon à naître", text: "Dossier avec le centre d'hémophilie avant la naissance. On évite la ventouse et le forceps : ils augmentent le risque de saignement dans la tête. Bilan de coagulation du bébé dès la naissance, et avis du centre avant toute injection dans le muscle." },
+    { label: "Elle refuse tout produit venu du sang", text: "On explique le but, le risque pour une future grossesse, le risque très faible de transmission. On écoute, on note, on prévient le médecin. La décision appartient à la patiente." },
+    { label: "Mère conductrice d'hémophilie, garçon à naître", text: "Dossier avec le centre d'hémophilie avant la naissance. On évite la ventouse et le forceps : ils augmentent le risque de saignement dans la tête. Bilan de coagulation du bébé dès la naissance, vitamine K par la bouche, et avis du centre avant toute injection dans le muscle." },
   ]}
 />
 
@@ -429,10 +594,14 @@ D'après [[4]](#source-rcp-fibrinogene) [[9]](#source-has-avk-2008) [[15]](#sour
 - **Des milliers de dons**, plusieurs étapes contre les virus : risque très faible, pas nul. **Informer avant.**
 - **Lot tracé, 40 ans.** Effet indésirable : **pharmacovigilance**.
 - **Albumine** : complications de la cirrhose surtout ; pas pour corriger un simple chiffre.
-- **Immunoglobulines** : remplacer (0,4 g/kg) ou calmer (environ 1 à 2 g/kg) ; **hydrater et aller lentement** ; caillot, rein.
+- **Immunoglobulines** : remplacer (0,4 g/kg) ou calmer (0,8 à 2 g/kg) ; **hydrater et aller lentement** ; caillot, rein, méningite aseptique.
+- **Vaccins vivants** : au moins **3 mois** après des immunoglobulines, une anti-D ou une transfusion. ROR après des immunoglobulines données pour un **contact avec la rougeole** : au moins **9 mois**, jusqu'à 12 chez un nourrisson après 2 g/kg.
 - **Anti-D** : dans les **72 heures**, et même après.
-- **Hémophilie A, facteur VIII** : poids × hausse × 0,5, **avant la radio**. Hémophilie B, facteur IX : au moins le double. Peu efficace ? On cherche un **inhibiteur**.
-- **Émicizumab** : prévient, ne traite pas ; **fausse le TCA**.
+- **Hémophilie A, facteur VIII** : poids × hausse × 0,5, **avant la radio**. Hémophilie B, facteur IX : poids × hausse ÷ récupération, donc souvent au moins le double. Peu efficace ? On cherche un **inhibiteur**.
+- **Émicizumab** : prévient, ne traite pas ; **fausse le TCA** ; le concentré de complexe prothrombinique **activé** est à éviter avec lui.
+- **Fibrinogène** : plus de 1 g/L dans un déficit de naissance, au moins 2 g/L dans l'hémorragie de l'accouchement.
 - **Hémophilie : ni aspirine, ni ibuprofène** ; dans le muscle, seulement les vaccins, avec précautions.
 
-**Et Lucas ?** Un genou chaud et gonflé après une chute : c'est un **saignement dans l'articulation**. **Le facteur VIII d'abord, tout de suite.** Le genou est déjà gonflé : on vise 30 à 60 %. Pour 50 %, par exemple : 30 × 50 × 0,5 = **750 UI**, dose que son centre d'hémophilie confirme. **La radio ensuite**, seulement si le choc a été violent ou si une fracture est à craindre. Puis repos, froid, et **paracétamol**. **Pas d'ibuprofène** : il gênerait les plaquettes. Le lot est noté dans son carnet. Quand la douleur baisse, il rebouge son genou peu à peu. Si le genou n'est pas calmé après 3 jours, on cherche un inhibiteur.
+**Et Lucas ?** Une question d'abord : **s'est-il cogné la tête ?** Si oui, même sans signe : facteur tout de suite, puis urgences. Ses parents sont sûrs que non.
+
+Un genou chaud et gonflé après une chute : c'est un **saignement dans l'articulation**. **Le facteur VIII d'abord, tout de suite.** Le genou est déjà gonflé : on vise 30 à 60 %. Prenons 50 %, un taux dans cette fourchette : 30 × 50 × 0,5 = **750 UI**, dose que son centre d'hémophilie confirme. On répète toutes les **12 à 24 heures**, pendant 3 à 4 jours ou plus, jusqu'à ce que la douleur disparaisse. **La radio ensuite**, seulement si le choc a été violent ou si une fracture est à craindre. Puis repos, froid, et **paracétamol**. **Pas d'ibuprofène** : il gênerait les plaquettes. Le lot est noté dans son carnet. Quand la douleur baisse, il rebouge son genou peu à peu. Si le genou n'est pas calmé après 3 jours, on cherche un inhibiteur.

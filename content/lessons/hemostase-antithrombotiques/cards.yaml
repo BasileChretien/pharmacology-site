@@ -11,7 +11,7 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quelle différence entre hémostase et thrombose ?"
-    back: "L'hémostase arrête un saignement. La thrombose est la formation d'un caillot (thrombus) qui bouche un vaisseau."
+    back: "L'hémostase arrête un saignement. La thrombose est la formation, au mauvais endroit, d'un caillot (thrombus) qui gêne ou bouche la circulation."
     sources: [revue-plaquettes]
 
   - id: plaquettes-signaux
@@ -67,15 +67,15 @@ cards:
     tier: 2
     tracks: [all]
     front: "Comment l'aspirine à faible dose freine-t-elle les plaquettes ?"
-    back: "Elle bloque, en lui fixant un groupe acétyle, la cyclo-oxygénase de la plaquette, qui fabrique beaucoup moins de thromboxane A2."
-    sources: [rcp-kardegic]
+    back: "Elle bloque de façon irréversible, en lui fixant un groupe acétyle, la cyclo-oxygénase de la plaquette (COX-1), qui fabrique beaucoup moins de thromboxane A2."
+    sources: [rcp-kardegic, rcp-aspirine75]
 
   - id: aspirine-duree
     tier: 2
     tracks: [all]
     front: "Pourquoi l'effet antiagrégant de l'aspirine dure-t-il plus que sa présence dans le sang ?"
-    back: "L'activité de l'enzyme ne revient qu'à mesure que des plaquettes neuves remplacent les anciennes. Une plaquette est un fragment de cellule sans noyau."
-    sources: [rcp-kardegic, revue-plaquettes]
+    back: "Le blocage est irréversible, et la plaquette, sans noyau, ne peut pas refaire l'enzyme. L'activité revient à mesure que des plaquettes neuves remplacent les anciennes, qui vivent 7 à 10 jours."
+    sources: [rcp-aspirine75, rcp-kardegic]
 
   - id: clopidogrel-mecanisme
     tier: 2
@@ -116,20 +116,20 @@ cards:
     tier: 3
     tracks: [all]
     front: "Qu'est-ce qu'une double anticoagulation, et à quel moment la redouter ?"
-    back: "Deux anticoagulants donnés ensemble par erreur. Le risque existe lors d'un relais, par exemple quand un comprimé est repris alors que l'héparine continue."
-    sources: [has-eias-2026]
+    back: "Deux anticoagulants donnés ensemble par erreur, souvent lors d'un relais : un anticoagulant oral direct est repris alors que l'héparine continue. Exception voulue : l'héparine se poursuit au début d'une antivitamine K, jusqu'à ce que l'INR soit dans la zone recherchée 2 jours de suite."
+    sources: [has-eias-2026, rcp-heparine, rcp-coumadine]
 
   - id: antithrombotique-dentaire
     tier: 3
     tracks: [odontologie]
     front: "Un patient sous antithrombotique doit avoir une avulsion simple. Arrêter le traitement ?"
-    back: "Non : les recommandations de chirurgie orale de 2015 demandent de le poursuivre et d'assurer l'hémostase locale. Sous un seul antiagrégant, cela vaut même pour un acte à risque élevé."
-    sources: [sfco-2015]
+    back: "Non : on le poursuit et on assure l'hémostase locale. Sous antivitamine K, il faut un INR stable et inférieur à 4, sinon l'acte est reporté. Sous anticoagulant oral direct, avec un autre facteur de risque de saignement, on propose de sauter la prise de la veille au soir et celle du matin. Sous héparine à dose curative, l'avis du médecin prescripteur est obligatoire. Sous un seul antiagrégant, on poursuit même pour un acte à risque élevé."
+    sources: [sfco-2015, gihp-2026]
 
   - id: bitherapie
     tier: 2
     tracks: [all]
-    front: "Quand associe-t-on deux antiagrégants, et à quel prix ?"
+    front: "Citez une situation où l'on associe deux antiagrégants. À quel prix ?"
     back: "Après un syndrome coronaire aigu, par exemple aspirine et clopidogrel. Le risque de saignement augmente."
     sources: [rcp-kardegic, ema-plavix]
 
@@ -137,5 +137,19 @@ cards:
     tier: 3
     tracks: [maieutique,medecine,pharmacie]
     front: "Aspirine et grossesse : quel terme et quelle dose retenir ?"
-    back: "À partir de 24 semaines d'aménorrhée, plus de 100 mg par jour est contre-indiqué. Jusqu'à 100 mg, un usage obstétrical restreint, avec une surveillance spécialisée, paraît sûr."
+    back: "À partir de 24 semaines d'aménorrhée, plus de 100 mg par jour est contre-indiqué. Jusqu'à 100 mg, elle ne s'emploie que sur avis obstétrical, sous surveillance stricte. Jamais en automédication."
     sources: [rcp-kardegic]
+
+  - id: saignement-15
+    tier: 3
+    tracks: [all]
+    front: "Patient sous antithrombotique : quels signes conduisent au 15 ou aux urgences, tout de suite ?"
+    back: "Saignement qui ne s'arrête pas, sang vomi ou craché, sang rouge ou noir dans les selles, mal de tête brutal ou avec un signe neurologique, malaise avec pâleur. Et tout choc à la tête sous anticoagulant ou sous deux antiagrégants, même sans signe."
+    sources: [rcp-previscan, has-avk-2008, sfmu-2024, sfmu-tcl-2022]
+
+  - id: avk-delai
+    tier: 2
+    tracks: [all]
+    front: "Pourquoi une antivitamine K met-elle plusieurs jours à agir pleinement ?"
+    back: "Elle empêche la fabrication de facteurs actifs, mais ne touche pas ceux qui circulent déjà. La demi-vie des facteurs X et II est de 2 à 3 jours : il faut attendre leur disparition."
+    sources: [rcp-coumadine]

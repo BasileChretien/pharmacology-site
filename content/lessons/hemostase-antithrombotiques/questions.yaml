@@ -41,12 +41,12 @@ questions:
     tracks: [all]
     stem: "Un patient arrête l'aspirine à faible dose. Quand ses plaquettes retrouvent-elles leur fonction ?"
     options:
-      - { text: "Dès que l'aspirine a quitté le sang" }
-      - { text: "Dans les six heures" }
-      - { text: "Après une prise de vitamine K" }
-      - { text: "Peu à peu, à mesure que des plaquettes neuves remplacent les anciennes", correct: true }
-    explanation: "L'aspirine bloque durablement la cyclo-oxygénase de chaque plaquette rencontrée. Seules les plaquettes neuves ont une enzyme active."
-    sources: [rcp-kardegic]
+      - { text: "En quelques heures, dès que l'aspirine a quitté le sang" }
+      - { text: "Le lendemain, quand les plaquettes ont refait leur enzyme" }
+      - { text: "Après une prise de vitamine K, qui lève le blocage" }
+      - { text: "Peu à peu, avec l'arrivée de plaquettes neuves", correct: true }
+    explanation: "L'aspirine bloque de façon irréversible la cyclo-oxygénase de la plaquette, qui n'a pas de noyau et ne peut pas en refaire. Seules les plaquettes neuves ont une enzyme active. La vitamine K agit sur des facteurs de la coagulation, pas sur les plaquettes."
+    sources: [rcp-aspirine75, rcp-kardegic, rcp-coumadine]
 
   - id: q-p2y12
     type: qroc
@@ -66,14 +66,14 @@ questions:
       - { text: "L'héparine non fractionnée" }
       - { text: "La warfarine", correct: true }
     explanation: "L'apixaban se fixe sur le facteur Xa, le dabigatran sur la thrombine, et la warfarine agit dans le foie. L'héparine a besoin de l'antithrombine."
-    sources: [ema-xarelto, ema-pradaxa, rcp-coumadine, rcp-heparine]
+    sources: [ema-eliquis, ema-pradaxa, rcp-coumadine, rcp-heparine]
 
   - id: q-saignement
     type: qrm
     tracks: [all]
     stem: "Quels signes doivent faire évoquer un saignement interne chez un patient sous anticoagulant ?"
     options:
-      - { text: "Une toux sèche isolée" }
+      - { text: "Une constipation récente" }
       - { text: "Une pâleur inhabituelle", correct: true }
       - { text: "Un essoufflement anormal", correct: true }
       - { text: "Un mal de tête qui résiste au traitement", correct: true }
@@ -83,26 +83,26 @@ questions:
   - id: q-valve
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Quel anticoagulant oral est contre-indiqué chez un porteur de prothèse valvulaire mécanique qui a besoin d'une anticoagulation ?"
+    stem: "Quel anticoagulant oral convient à un porteur de prothèse valvulaire mécanique ?"
     options:
-      - { text: "La warfarine" }
-      - { text: "Le dabigatran", correct: true }
-      - { text: "L'acénocoumarol" }
-      - { text: "Aucun" }
-    explanation: "Le dabigatran est contre-indiqué. Les antivitamines K, warfarine et acénocoumarol, sont le traitement de cette situation."
-    sources: [ema-pradaxa, rcp-coumadine]
+      - { text: "L'apixaban" }
+      - { text: "Le dabigatran" }
+      - { text: "La warfarine", correct: true }
+      - { text: "Le rivaroxaban" }
+    explanation: "La warfarine, une antivitamine K, est indiquée dans cette situation. Le dabigatran est contre-indiqué ; l'apixaban et le rivaroxaban ne sont pas recommandés."
+    sources: [rcp-coumadine, ema-pradaxa, ema-eliquis, ema-xarelto]
 
   - id: q-relais
     type: qru
     tracks: [infirmier]
-    stem: "Un patient opéré reçoit une héparine en relais. Le chirurgien lui dit de reprendre son anticoagulant oral ce soir. Quel est le premier réflexe ?"
+    stem: "Un patient opéré reçoit une héparine en relais. Le chirurgien lui dit de reprendre ce soir son apixaban, un anticoagulant oral direct. Quel est le premier réflexe ?"
     options:
       - { text: "Donner les deux pour mieux protéger le patient" }
       - { text: "Arrêter les deux jusqu'au lendemain" }
       - { text: "Vérifier si l'héparine doit être arrêtée, et demander une consigne écrite", correct: true }
       - { text: "Donner la moitié de chaque dose" }
-    explanation: "Deux anticoagulants ensemble exposent à l'hémorragie. Dans un cas analysé par la Haute Autorité de santé, un patient a été réhospitalisé pour un hématome après une telle association."
-    sources: [has-eias-2026]
+    explanation: "Une héparine et un anticoagulant oral direct ne se donnent pas ensemble : l'un remplace l'autre. Dans un cas analysé par la Haute Autorité de santé, un patient a été réhospitalisé pour un hématome après une telle association. Avec une antivitamine K, au contraire, l'héparine se poursuit jusqu'à ce que l'INR soit dans la zone recherchée."
+    sources: [has-eias-2026, ema-eliquis, rcp-heparine, rcp-coumadine]
 
   - id: q-aspirine-grossesse
     type: qru
@@ -133,9 +133,33 @@ questions:
     tracks: [reeducation]
     stem: "En séance, un patient sous anticoagulant est pâle, essoufflé et se dit très fatigué depuis deux jours. Que faire ?"
     options:
-      - { text: "Alléger la séance et en reparler la semaine suivante" }
-      - { text: "Lui dire d'arrêter son anticoagulant" }
-      - { text: "Penser à un saignement interne et le faire voir rapidement par un médecin", correct: true }
-      - { text: "Lui conseiller du repos et une alimentation riche en fer" }
-    explanation: "Fatigue, essoufflement et pâleur inhabituels peuvent révéler un saignement interne. Le patient contacte un médecin, sans arrêter seul son traitement."
+      - { text: "Alléger la séance et refaire le point à la suivante" }
+      - { text: "Arrêter la séance et lui dire de sauter sa prise du soir" }
+      - { text: "Arrêter la séance et le faire voir par un médecin le jour même", correct: true }
+      - { text: "Lui dire d'en parler à son prochain contrôle sanguin" }
+    explanation: "Fatigue, essoufflement et pâleur inhabituels peuvent révéler un saignement interne. Le patient voit un médecin le jour même, sans arrêter seul son traitement. S'il fait un malaise, c'est le 15."
     sources: [carnet-avk]
+
+  - id: q-choc-tete
+    type: qru
+    tracks: [all]
+    stem: "Une femme de 70 ans, sous apixaban, tombe et se cogne la tête. Elle va bien et n'a pas de plaie. Que faire ?"
+    options:
+      - { text: "La surveiller chez elle, car elle n'a aucun signe" }
+      - { text: "Appeler le 15 ou la conduire aux urgences", correct: true }
+      - { text: "Lui faire sauter la prochaine prise et attendre" }
+      - { text: "Prendre rendez-vous avec son médecin dans la semaine" }
+    explanation: "Un traitement anticoagulant classe un choc à la tête à risque élevé de saignement dans le crâne, même sans signe. Une surveillance à la maison n'est proposée qu'en l'absence d'anticoagulant."
+    sources: [sfmu-tcl-2022]
+
+  - id: q-dentaire-inr
+    type: qru
+    tracks: [odontologie]
+    stem: "Avulsion simple prévue ce matin chez un patient sous warfarine. Son INR d'hier est à 4,6. Que faire ?"
+    options:
+      - { text: "Faire l'acte avec des sutures et de l'acide tranexamique" }
+      - { text: "Reporter l'acte et prévenir le médecin prescripteur", correct: true }
+      - { text: "Faire sauter la prise du soir et opérer demain matin" }
+      - { text: "Remplacer la warfarine par une héparine, puis opérer" }
+    explanation: "Un acte à faible risque se fait sans arrêter l'antivitamine K, à condition que l'INR soit stable et inférieur à 4. À 4 ou plus, l'acte est reporté et le médecin prescripteur est prévenu."
+    sources: [sfco-2015]
