@@ -30,7 +30,7 @@ questions:
     tracks: [all]
     stem: "Pourquoi teste-t-on aujourd'hui un médicament sur plusieurs espèces animales ?"
     options:
-      - { text: "Pour diviser la durée du développement" }
+      - { text: "Parce qu'une seule espèce ne permet pas d'essayer assez de doses" }
       - { text: "Parce que la souris est plus sensible que toutes les autres espèces" }
       - { text: "Parce qu'une espèce peut être bien moins sensible qu'une autre à un même toxique", correct: true }
       - { text: "Pour remplacer les essais chez l'être humain" }
@@ -58,32 +58,32 @@ questions:
       - { text: "L'ANSM doit autoriser le projet avant le début" }
       - { text: "L'avis favorable d'un CPP est nécessaire, et l'ANSM est informée", correct: true }
       - { text: "Seul l'accord oral des patients est nécessaire" }
-    explanation: "Les trois catégories passent par un comité de protection des personnes. Seule la catégorie 1 demande l'autorisation préalable de l'ANSM."
-    sources: [ansm-essais]
+    explanation: "Les trois catégories passent par un comité de protection des personnes. Seule la catégorie 1 demande l'autorisation préalable de l'ANSM. En catégorie 3, chaque patient est informé et peut s'opposer ; cela ne remplace pas l'avis du comité."
+    sources: [ansm-essais, sfar-riph-2019]
 
   - id: consent-pression
     type: qru
     tracks: [all]
     stem: "Un patient veut quitter un essai clinique. L'équipe a besoin de lui pour finir l'étude. Que doit-elle faire ?"
     options:
-      - { text: "Lui rappeler qu'il a signé" }
-      - { text: "Lui demander d'attendre la fin de l'étude" }
+      - { text: "Lui rappeler que sa signature l'engage jusqu'à la fin de l'étude" }
+      - { text: "Accepter, à condition qu'il donne une raison valable" }
       - { text: "Respecter sa décision, sans faire pression sur lui", correct: true }
-      - { text: "Suspendre ses autres soins" }
-    explanation: "Le consentement est libre. Personne ne doit pousser un patient à entrer dans un essai, ni à y rester."
+      - { text: "Accepter, en le prévenant que ses soins habituels en dépendent" }
+    explanation: "Le consentement est libre. Personne ne doit pousser un patient à entrer dans un essai, ni à y rester. Il peut partir à tout moment, sans perdre ses droits. On peut lui demander pourquoi, mais il n'est pas obligé de répondre."
     sources: [ich-e6-r3]
 
   - id: ema-decide
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Dans la procédure européenne, qui signe l'autorisation de mise sur le marché ?"
+    stem: "Dans la procédure européenne centralisée, qui délivre l'autorisation de mise sur le marché ?"
     options:
       - { text: "L'Agence européenne des médicaments" }
       - { text: "La Commission européenne", correct: true }
-      - { text: "La Commission de la transparence" }
+      - { text: "L'agence du pays de référence, l'ANSM par exemple" }
       - { text: "Chaque pays, pour son territoire" }
-    explanation: "L'agence évalue et recommande. La décision, valable dans toute l'Union, est prise par la Commission européenne."
-    sources: [ema-parcours]
+    explanation: "L'Agence européenne des médicaments évalue et recommande. La décision, valable dans toute l'Union, est prise par la Commission européenne. Un pays de référence existe dans les procédures décentralisée et de reconnaissance mutuelle : là, l'ANSM délivre l'AMM pour la France."
+    sources: [ema-parcours, ansm-amm]
 
   - id: amm-meilleur
     type: qru
@@ -112,9 +112,9 @@ questions:
   - id: asmr-v
     type: qroc
     tracks: [medecine, pharmacie]
-    stem: "Un nouveau comprimé agit exactement comme les médicaments déjà remboursés dans la même maladie. Quel niveau d'ASMR attendre, en chiffre romain ?"
+    stem: "Un nouveau comprimé n'apporte aucun progrès, ni d'efficacité, ni de tolérance, ni d'usage, par rapport aux médicaments déjà remboursés dans la même maladie. Quel niveau d'ASMR attendre, en chiffre romain ?"
     answer: "V"
-    explanation: "De I (majeure) à V (inexistante)."
+    explanation: "L'ASMR va de I (majeure) à V (inexistante). V veut dire : pas de progrès, et non : inefficace."
     sources: [has-doctrine-2023]
 
   - id: regle-3-calc
@@ -142,10 +142,10 @@ questions:
     tracks: [all]
     stem: "Le rofécoxib augmentait le risque d'infarctus. Pourquoi les déclarations spontanées repèrent-elles mal ce type d'effet ?"
     options:
-      - { text: "Il était trop rare pour être vu : moins d'un cas sur 10 000" }
+      - { text: "L'effet était trop rare pour être vu : moins d'un cas sur 10 000" }
       - { text: "L'infarctus est fréquent à cet âge, même sans médicament", correct: true }
       - { text: "Les soignants n'avaient pas le droit de le déclarer" }
-      - { text: "Il n'apparaissait que des années après l'arrêt" }
+      - { text: "L'effet n'apparaissait que des années après l'arrêt" }
     explanation: "Un effet banal ne surprend pas. Il apparaît quand on compare un groupe traité et un groupe non traité."
     sources: [rofecoxib-2026]
 
@@ -154,29 +154,56 @@ questions:
     tracks: [medecine, pharmacie, infirmier, maieutique, odontologie]
     stem: "M. Roux (personnage fictif), 84 ans, reçoit un médicament autorisé depuis six mois, avec une ASMR IV. Il a une insuffisance rénale ; les essais excluaient ces malades. Quelles attitudes sont justes ?"
     options:
-      - { text: "Se méfier davantage : il ne ressemble pas aux participants des essais", correct: true }
-      - { text: "Signaler un effet grave ou inattendu s'il survient", correct: true }
+      - { text: "Calculer ou faire calculer sa fonction rénale, puis vérifier dans le RCP la dose et les contre-indications", correct: true }
+      - { text: "Le surveiller de plus près : il ne ressemble pas aux participants des essais", correct: true }
+      - { text: "Si un effet indésirable est suspecté : le soigner d'abord, puis déclarer, même si l'effet n'est pas grave", correct: true }
+      - { text: "Garder la dose habituelle tant qu'il se sent bien" }
       - { text: "Le rassurer : tous les effets rares sont connus après six mois" }
       - { text: "Savoir que le progrès sur l'existant a été jugé mineur", correct: true }
-    explanation: "Le recul est faible, et ce patient était exclu des essais. L'ASMR IV signifie un progrès mineur. La surveillance et la déclaration complètent ce que les essais n'ont pas pu montrer."
-    sources: [phase4-2016, ema-parcours, has-doctrine-2023]
+    explanation: "Le rein d'abord : à cet âge, une créatinine normale peut cacher un rein qui filtre mal. Le RCP donne la dose et les contre-indications. Le recul est faible, et ces malades étaient exclus des essais : on surveille de plus près. On déclare tout effet indésirable suspecté, grave ou non. L'ASMR IV signifie un progrès mineur."
+    sources: [has-pa-2014, vieillir-pk-2025, phase4-2016, ansm-declarer-pro, has-doctrine-2023]
 
   - id: reeduc-chute
     type: qru
     tracks: [reeducation]
     stem: "Une patiente de 79 ans tombe trois fois en un mois. Elle ne s'est pas blessée. Elle prend depuis cinq semaines un nouveau médicament. Quelle est la bonne attitude ?"
     options:
-      - { text: "Ne rien dire : les chutes sont normales à cet âge" }
+      - { text: "Reprendre des exercices d'équilibre, sans parler du médicament" }
       - { text: "Lui dire d'arrêter le médicament tout de suite" }
       - { text: "L'aider à prévenir son prescripteur le jour même, avec les dates", correct: true }
-      - { text: "Attendre la prochaine consultation, dans deux mois" }
+      - { text: "Noter les chutes, pour la prochaine consultation dans deux mois" }
     explanation: "Un effet banal comme une chute passe facilement inaperçu. Les dates aident le prescripteur à faire le lien. La patiente n'arrête pas seule."
     sources: [ema-parcours]
 
   - id: zero-cas-calc
     type: calcul
     tracks: [all]
-    stem: "Un essai suit 1 500 personnes et ne voit aucun cas d'un effet grave. Avec la règle de trois lue à l'envers, l'effet peut encore toucher jusqu'à 1 personne sur combien, environ ?"
+    stem: "Un essai suit 1 500 personnes et ne voit aucun cas d'un effet grave. Avec la règle de trois lue à l'envers, et 95 % de confiance, l'effet peut encore toucher jusqu'à 1 personne sur combien, environ ?"
     answer: "500"
-    explanation: "3 / 1 500 = 1 / 500. L'absence de cas ne prouve pas l'absence de risque."
-    sources: [phase4-2016]
+    explanation: "3 / 1 500 = 1 / 500. C'est la borne haute de l'intervalle de confiance à 95 %, pas un plafond absolu. L'absence de cas ne prouve pas l'absence de risque."
+    sources: [regle-trois-1995]
+
+  - id: declarer-obligation
+    type: qrm
+    tracks: [all]
+    stem: "Après un médicament récent, une patiente a une éruption étendue avec de la fièvre. Quelles phrases sont justes ?"
+    options:
+      - { text: "On s'occupe d'elle d'abord : pas de dose suivante, et urgences tout de suite", correct: true }
+      - { text: "On déclare d'abord, puis on cherche un avis médical" }
+      - { text: "Le médecin, le chirurgien-dentiste, la sage-femme, le pharmacien et l'infirmier doivent déclarer l'effet suspecté", correct: true }
+      - { text: "Il faut être sûr que le médicament est en cause pour déclarer" }
+      - { text: "La patiente peut déclarer elle-même", correct: true }
+    explanation: "La fièvre avec une éruption est un signe d'alarme : les soins passent avant la déclaration. Un soupçon suffit pour déclarer. Les autres soignants et les patients peuvent aussi le faire."
+    sources: [pnds-ne-adulte-synthese-2023, ansm-declarer-pro, ema-parcours]
+
+  - id: consent-categorie
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Dans une recherche de catégorie 3, qui observe sans rien changer aux soins, quel accord du participant faut-il ?"
+    options:
+      - { text: "Un consentement écrit et signé" }
+      - { text: "Aucun : il n'est ni informé ni consulté" }
+      - { text: "Sa non-opposition, après l'avoir informé", correct: true }
+      - { text: "L'accord de l'ANSM, qui remplace le sien" }
+    explanation: "Catégorie 1 : consentement écrit. Catégorie 2 : consentement exprès. Catégorie 3 : la personne est informée et ne s'oppose pas. L'avis favorable d'un comité de protection des personnes est exigé pour les trois."
+    sources: [sfar-riph-2019, inserm-rech-clinique]

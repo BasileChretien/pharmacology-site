@@ -9,8 +9,8 @@ questions:
       - { text: "Il faut supprimer encore plus de battements pour réduire les morts" }
       - { text: "Améliorer une mesure intermédiaire ne prouve pas un bénéfice pour le malade", correct: true }
       - { text: "Le placebo a réduit le nombre de morts" }
-      - { text: "Un critère de laboratoire est plus fiable que le nombre de morts" }
-    explanation: "Les battements en trop étaient un critère de substitution. Le critère qui compte, la mort, allait dans l'autre sens."
+      - { text: "On ne peut rien dire : ces malades étaient fragiles et seraient morts de toute façon" }
+    explanation: "Les battements en trop étaient un critère de substitution. Le critère qui compte, la mort, allait dans l'autre sens. Le groupe placebo était tout aussi fragile, grâce au tirage au sort, et il y a eu moins de morts."
     sources: [cast-1991, surrogate-2022]
 
   - id: cast-risque
@@ -18,7 +18,7 @@ questions:
     tracks: [medecine, pharmacie]
     stem: "Dans l'essai CAST, 63 des 755 malades traités sont morts, contre 26 des 743 malades sous placebo. Par combien le risque de mourir était-il multiplié avec le médicament ? (une décimale)"
     answer: "2,4"
-    explanation: "63 / 755 = 8,3 % ; 26 / 743 = 3,5 %. Le rapport des deux risques vaut environ 2,4."
+    explanation: "63 / 755 = 8,3 % ; 26 / 743 = 3,5 %. Le rapport des deux risques vaut environ 2,4. L'écart est de 4,8 points : environ 5 morts de plus pour 100 malades traités."
     sources: [cast-1991]
 
   - id: random-role
@@ -62,9 +62,9 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "On compare un comprimé à une injection, en double aveugle. Comment faire ?"
     options:
-      - { text: "Donner le comprimé le matin et l'injection le soir" }
+      - { text: "Donner à un groupe le comprimé, à l'autre l'injection, sans dire le nom du produit" }
       - { text: "Donner à chacun un comprimé et une injection, dont un seul est actif", correct: true }
-      - { text: "Prévenir seulement l'infirmier" }
+      - { text: "Cacher le traitement seulement à la personne qui mesure le résultat" }
       - { text: "Faire deux essais séparés contre placebo" }
     explanation: "C'est le double placebo (double dummy). Personne ne peut deviner, puisque tous reçoivent les deux formes."
     sources: [ich-e9]
@@ -86,10 +86,10 @@ questions:
     tracks: [medecine, pharmacie]
     stem: "Pour laquelle de ces maladies un essai croisé convient-il ?"
     options:
-      - { text: "Une appendicite aiguë" }
-      - { text: "Une migraine chronique, aux crises régulières", correct: true }
+      - { text: "Une angine qui guérit en une semaine" }
+      - { text: "Une migraine ancienne, dont les crises reviennent régulièrement", correct: true }
       - { text: "Une pneumonie" }
-      - { text: "Un infarctus à la phase aiguë" }
+      - { text: "Un cancer qui progresse vite" }
     explanation: "Il faut une maladie durable et stable : le malade doit revenir au même point avant la seconde période. Une maladie qui guérit ou s'aggrave vite ne convient pas."
     sources: [plans-essais-2024]
 
@@ -112,7 +112,7 @@ questions:
     options:
       - { text: "Le traitement réduit nettement la mortalité" }
       - { text: "Le traitement est inutile" }
-      - { text: "La baisse vient des douleurs ; rien ne montre un effet sur les morts", correct: true }
+      - { text: "La baisse vient des douleurs ; cet essai ne montre pas d'effet sur les morts", correct: true }
       - { text: "Le critère composite est interdit dans un essai" }
     explanation: "Il faut regarder chaque événement. L'effet se concentre ici sur le moins grave, ce qui est fréquent avec un critère composite."
     sources: [composite-2010]
@@ -120,7 +120,7 @@ questions:
   - id: noninf-conclure
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Un essai de non-infériorité a une marge de 5 points de perte d'efficacité. L'intervalle de confiance de la différence va d'une perte de 7 points à un gain de 1 point. Que conclure ?"
+    stem: "Un essai de non-infériorité a une marge de 5 points de perte d'efficacité. L'intervalle de confiance à 95 % de la différence va d'une perte de 7 points à un gain de 1 point. Que conclure ?"
     options:
       - { text: "Le nouveau traitement est non inférieur" }
       - { text: "Le nouveau traitement est supérieur" }
@@ -145,7 +145,7 @@ questions:
       - { text: "Demander au praticien de noter le résultat tout de suite" }
       - { text: "Faire mesurer le résultat par une personne qui ignore la technique utilisée", correct: true }
       - { text: "Abandonner le tirage au sort" }
-      - { text: "Ne garder que les malades satisfaits" }
+      - { text: "Faire mesurer deux fois le résultat par le praticien qui traite" }
     explanation: "Le double aveugle est impossible, mais l'évaluateur peut rester en aveugle. Le tirage au sort reste utile."
     sources: [randomisation-2024]
 
@@ -168,9 +168,9 @@ questions:
     options:
       - { text: "Les retirer de l'analyse, puisqu'ils n'ont pas pris le traitement" }
       - { text: "Les remplacer par 30 nouveaux malades mieux portants" }
-      - { text: "Les compter dans le groupe placebo" }
+      - { text: "Les compter dans le groupe placebo, puisqu'ils ne prennent plus le comprimé" }
       - { text: "Continuer à les suivre et les analyser dans leur groupe de départ", correct: true }
-    explanation: "C'est l'intention de traiter. Retirer ceux qui supportent mal le traitement rend le résultat trop beau, et les groupes ne sont plus ceux du tirage au sort."
+    explanation: "C'est l'intention de traiter. Retirer ceux qui supportent mal le traitement peut rendre le résultat trop beau, et les groupes ne sont plus ceux du tirage au sort."
     sources: [itt-2016]
 
   - id: superiorite-negative
@@ -180,7 +180,7 @@ questions:
     options:
       - { text: "C'est exact : pas de différence veut dire équivalents" }
       - { text: "Ce n'est pas démontré : l'essai a pu manquer de malades, et aucune marge n'était fixée", correct: true }
-      - { text: "C'est faux : le plus ancien est forcément meilleur" }
+      - { text: "C'est exact si les deux groupes avaient la même taille" }
       - { text: "C'est exact si l'essai était en double aveugle" }
     explanation: "Ne pas voir une différence n'est pas prouver qu'il n'y en a pas. Une équivalence demande des marges fixées avant."
     sources: [ich-e9]
@@ -207,4 +207,40 @@ questions:
       - { text: "Le premier utilise un placebo" }
       - { text: "Le premier accepte un risque bêta plus grand" }
     explanation: "Une petite différence se distingue mal du hasard : il faut plus de malades. Accepter un risque bêta plus grand en demanderait moins."
+    sources: [ich-e9]
+
+  - id: noninf-itt-pp
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Dans un essai de non-infériorité, un malade sur quatre a arrêté son traitement. L'analyse en intention de traiter conclut « non inférieur ». L'analyse per protocole ne le montre pas. Que conclure ?"
+    options:
+      - { text: "La non-infériorité est montrée : seule l'intention de traiter compte" }
+      - { text: "Le nouveau traitement est inférieur : seul le per protocole compte" }
+      - { text: "On ne conclut pas à la non-infériorité : les deux analyses doivent concorder", correct: true }
+      - { text: "Les deux traitements sont équivalents" }
+    explanation: "Les arrêts de traitement tendent à rapprocher les deux groupes : en intention de traiter, un traitement moins bon peut alors paraître non inférieur. Mais le per protocole casse le tirage au sort. Il faut donc les deux analyses, avec la même conclusion."
+    sources: [ich-e9, noninf-2016, ema-switching-2000]
+
+  - id: urgence-essai
+    type: qru
+    tracks: [all]
+    stem: "À domicile, une personne qui participe à un essai en double aveugle fait un malaise grave. Que faire en premier ?"
+    options:
+      - { text: "Appeler le médecin de l'essai et attendre qu'il lève l'aveugle" }
+      - { text: "Appeler le 15 ou le 112, et dire qu'elle participe à un essai", correct: true }
+      - { text: "Chercher dans la boîte si le comprimé est un placebo" }
+      - { text: "Remplir la fiche d'événement indésirable" }
+    explanation: "Les soins d'abord, comme pour n'importe quel malade. On prévient ensuite le médecin de l'essai, sans attendre sa réponse pour soigner. Il doit pouvoir lever l'aveugle sans retard, si les soins en dépendent. Le signalement vient après. (Le numéro à appeler et l'ordre des appels sont un conseil du site.)"
+    sources: [ich-e6-r3, ich-e9]
+
+  - id: interim-non-prevue
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Une équipe regarde ses résultats tous les mois, sans l'avoir prévu, et arrête l'essai dès que la différence est significative à 5 %. Quel est le principal défaut ?"
+    options:
+      - { text: "Aucun : on peut arrêter dès qu'un résultat est significatif" }
+      - { text: "Le risque de manquer un effet réel augmente à chaque regard" }
+      - { text: "Les groupes ne sont plus ceux du tirage au sort" }
+      - { text: "Le risque de conclure par hasard à un effet dépasse 5 %", correct: true }
+    explanation: "Chaque regard donne au hasard une nouvelle occasion. Une analyse intermédiaire se prévoit dans le protocole, avec des seuils plus stricts, pour que le risque alpha total ne dépasse pas la valeur fixée."
     sources: [ich-e9]
