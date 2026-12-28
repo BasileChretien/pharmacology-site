@@ -8,9 +8,9 @@ questions:
     options:
       - { text: "Oui, si la bouillotte est enveloppée d'un linge" }
       - { text: "Oui, pendant vingt minutes au plus" }
-      - { text: "Oui, à condition de changer le patch après" }
+      - { text: "Non : la chaleur abîme la colle, et le patch ne délivre plus rien" }
       - { text: "Non : la chaleur peut provoquer un surdosage", correct: true }
-    explanation: "Même un coussin chauffant réglé bas a fait plus que doubler l'exposition. Aucune durée n'est donnée comme sûre."
+    explanation: "La chaleur augmente la sortie du médicament et son passage à travers la peau. Même un coussin chauffant réglé bas a fait plus que doubler l'exposition. Aucune durée n'est donnée comme sûre."
     sources: [rcp-fentanyl]
 
   - id: retrait-surveillance
@@ -34,19 +34,19 @@ questions:
       - { text: "L'emplâtre de lidocaïne", correct: true }
       - { text: "Le patch de nicotine" }
       - { text: "Le patch de fentanyl" }
-    explanation: "On découpe l'emplâtre avant d'enlever le film. Couper le patch contraceptif compromet son efficacité."
-    sources: [rcp-versatis, rcp-nicotine-patch, ema-evra]
+    explanation: "On découpe l'emplâtre avant d'enlever le film : il agit sur place. Couper le patch contraceptif compromet son efficacité, et un patch de fentanyl découpé ou abîmé ne s'utilise pas."
+    sources: [rcp-versatis, rcp-nicotine-patch, ema-evra, rcp-fentanyl]
 
   - id: calcul-trinitrine
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Un patient fictif pose son patch de trinitrine à 8 heures. Il fait ses crises surtout dans la journée. Quel horaire de retrait convient ?"
+    stem: "Un patient fictif pose son patch de trinitrine à 8 heures. Il fait ses crises dans la journée. Le patch suivant sera posé le lendemain à 8 heures. Quel horaire de retrait convient ?"
     options:
       - { text: "8 heures, le lendemain" }
       - { text: "20 heures, le même jour", correct: true }
-      - { text: "14 heures, trois jours plus tard" }
+      - { text: "14 heures, le même jour" }
       - { text: "6 heures, le lendemain" }
-    explanation: "De 20 heures à 8 heures, il y a 12 heures sans patch, dans la période où il n'a pas de crise. À 6 heures, la pause ne serait que de 2 heures."
+    explanation: "Il faut 8 à 12 heures sans patch, au moment où il n'a pas de crise. De 20 heures à 8 heures, il y en a 12. Retiré à 6 heures : 2 heures seulement. Retiré à 14 heures : 18 heures, dont l'après-midi, quand il fait ses crises."
     sources: [rcp-discotrine]
 
   - id: collyre-geste
@@ -67,10 +67,10 @@ questions:
     stem: "M. Lenoir (fictif), asthmatique, siffle depuis deux jours. Il a commencé un collyre de timolol lundi. Quelle explication est la plus probable ?"
     options:
       - { text: "Le conservateur du collyre a irrité ses yeux, ce qui fait siffler" }
-      - { text: "Le collyre est descendu du nez jusque dans ses bronches" }
+      - { text: "Le collyre a fait monter la pression dans l'œil, ce qui resserre les bronches" }
       - { text: "Le timolol est passé dans le sang par la muqueuse du nez et a fermé les bronches", correct: true }
       - { text: "La dose d'un collyre est trop faible pour agir ailleurs que dans l'œil" }
-    explanation: "Par cette voie, le médicament évite le foie. L'asthme contre-indique ce collyre : il faut un avis médical immédiat pour changer de traitement."
+    explanation: "Par cette voie, le médicament évite le foie. L'asthme contre-indique ce collyre : pas de nouvelle goutte, et un avis médical immédiat pour changer de traitement. S'il respire mal, il appelle le 15 : des morts par fermeture des bronches ont été rapportées."
     sources: [rcp-timolol, collyre-systemique-2016]
 
   - id: forme-peau
@@ -82,7 +82,7 @@ questions:
       - { text: "Une lotion alcoolique" }
       - { text: "Un gel" }
       - { text: "Une crème huile dans eau" }
-    explanation: "La pommade retient l'eau, assouplit la peau et fait mieux pénétrer le principe actif. La peau épaisse de la plante est sa meilleure indication."
+    explanation: "La pommade retient l'eau, assouplit la peau et fait mieux pénétrer le principe actif. La peau épaisse de la plante y répond bien."
     sources: [vehicules-peau-2021]
 
   - id: spray-saigne
@@ -92,7 +92,7 @@ questions:
     options:
       - { text: "Pencher la tête en arrière pendant la pulvérisation" }
       - { text: "Enfoncer l'embout plus loin dans la narine" }
-      - { text: "Viser la cloison pour protéger les cornets" }
+      - { text: "Viser la cloison, plus solide que la paroi du côté" }
       - { text: "Changer de main et viser vers l'extérieur", correct: true }
     explanation: "Main du même côté : le jet part vers la cloison, fine et pleine de vaisseaux. Si le saignement persiste, elle consulte."
     sources: [nez-spray-2022]
@@ -100,13 +100,13 @@ questions:
   - id: naloxone-inspire
     type: qru
     tracks: [all]
-    stem: "Une personne inconsciente a besoin d'un spray nasal de secours, à dose unique. Quelle erreur rend le spray inutile ?"
+    stem: "Une personne inconsciente a besoin d'un spray nasal de naloxone. Quelle erreur rend le spray inutile ?"
     options:
       - { text: "Le donner dans une seule narine" }
       - { text: "Appuyer une première fois en l'air pour l'essayer", correct: true }
       - { text: "Le donner sans attendre qu'elle inspire" }
       - { text: "Appeler les secours en même temps" }
-    explanation: "Il n'y a qu'une dose. Le test la perd."
+    explanation: "Le dispositif ne contient qu'une dose : le test la perd. Le glucagon nasal suit la même règle."
     sources: [ema-nyxoid, ema-baqsimi]
 
   - id: inhalateur-souffle
@@ -140,9 +140,9 @@ questions:
     options:
       - { text: "La fièvre peut augmenter le passage du fentanyl", correct: true }
       - { text: "L'ancien patch délivre encore du médicament", correct: true }
-      - { text: "Il suffit de retirer l'ancien et de revenir demain" }
+      - { text: "L'ancien patch retiré, son effet s'arrête en une heure" }
       - { text: "Sa conscience et sa respiration sont à évaluer tout de suite", correct: true }
-    explanation: "Deux causes s'ajoutent. Somnolence sous opioïde : on retire les patchs et on appelle les secours si elle répond mal ou respire lentement."
+    explanation: "Deux causes de surdosage s'ajoutent, et elle somnole déjà : on retire les deux patchs, on la stimule et on appelle tout de suite un médecin, ou le 15. Puis au moins 24 heures de surveillance, car la peau libère encore du fentanyl. Le médecin cherche aussi pourquoi elle a de la fièvre."
     sources: [rcp-fentanyl]
 
   - id: debit-patch
@@ -158,23 +158,23 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "M. Perrin (fictif) n'a jamais pris d'opioïde. Il a très mal au dos depuis hier et demande « un patch, comme mon voisin ». Pourquoi le patch de fentanyl ne convient-il pas ?"
     options:
-      - { text: "Il agirait trop vite pour être ajusté" }
-      - { text: "Il ne passe pas la peau chez une personne qui n'en a jamais eu" }
-      - { text: "Il faudrait seulement commencer par deux patchs du plus petit dosage" }
-      - { text: "Il agirait avec retard, et peut arrêter la respiration d'une personne sans opioïde avant", correct: true }
-    explanation: "Deux raisons : l'effet met 6 à 12 heures, et le patient n'est pas habitué aux opioïdes. On commence par un traitement à action rapide."
-    sources: [rcp-fentanyl, fentanyl-patch-2024]
+      - { text: "Il agirait trop vite pour que l'on ait le temps d'ajuster la dose" }
+      - { text: "Il ne traverse pas la peau d'une personne qui n'a jamais pris d'opioïde" }
+      - { text: "Il conviendrait, à condition de commencer par le plus petit dosage" }
+      - { text: "Il agirait trop tard, et pourrait arrêter sa respiration", correct: true }
+    explanation: "Une douleur aiguë est une contre-indication du patch : l'effet met 6 à 12 heures, et le patient n'est pas habitué aux opioïdes. Dans une lombalgie aiguë, la HAS ne recommande d'ailleurs aucun opioïde en première intention."
+    sources: [rcp-fentanyl, fentanyl-patch-2024, has-opioides-2022]
 
   - id: patch-clarithromycine
     type: qru
-    tracks: [medecine, pharmacie, odontologie]
+    tracks: [medecine, pharmacie, infirmier, odontologie]
     stem: "Une patiente fictive, stable sous patch de fentanyl, reçoit de la clarithromycine. Trois jours plus tard, elle somnole. Quel mécanisme ?"
     options:
       - { text: "L'antibiotique augmente le passage à travers la peau" }
       - { text: "L'antibiotique freine le CYP3A4 : le fentanyl est détruit moins vite", correct: true }
       - { text: "L'antibiotique bloque l'élimination du patch par le rein" }
       - { text: "L'antibiotique se fixe sur les mêmes récepteurs que le fentanyl" }
-    explanation: "Le fentanyl est détruit surtout par le CYP3A4. L'association n'est pas recommandée. Ici : évaluer tout de suite la conscience et la respiration."
+    explanation: "Le fentanyl est détruit surtout par le CYP3A4. L'association n'est pas recommandée. Ici : évaluer tout de suite la conscience et la respiration, retirer le patch et appeler un médecin."
     sources: [rcp-fentanyl]
 
   - id: naloxone-rechute
@@ -182,11 +182,11 @@ questions:
     tracks: [all]
     stem: "Une personne fictive reçoit un spray nasal de naloxone, se réveille, puis se rendort vingt minutes plus tard et respire mal. Que faire ?"
     options:
-      - { text: "Donner une deuxième dose dans l'autre narine et rester auprès d'elle", correct: true }
-      - { text: "La laisser dormir : l'antidote a déjà agi" }
+      - { text: "Donner une dose avec un second dispositif dans l'autre narine, prévenir les secours et rester auprès d'elle", correct: true }
+      - { text: "La laisser dormir sur le côté et vérifier sa respiration dans une heure" }
       - { text: "Attendre une heure pour ne pas dépasser la dose" }
       - { text: "Réutiliser le premier spray dans la même narine" }
-    explanation: "La naloxone s'épuise avant beaucoup d'opioïdes. Chaque dispositif ne contient qu'une dose. Les secours doivent déjà être appelés."
+    explanation: "La naloxone s'épuise avant beaucoup d'opioïdes. Chaque dispositif ne contient qu'une dose. Les secours ont dû être appelés dès le début ; on leur signale la rechute."
     sources: [ema-nyxoid]
 
   - id: deux-collyres
@@ -196,7 +196,15 @@ questions:
     options:
       - { text: "Timolol, l'autre collyre aussitôt après, puis la pommade" }
       - { text: "La pommade, puis les deux collyres" }
-      - { text: "L'autre collyre, au moins 15 minutes d'attente, le timolol, puis la pommade", correct: true }
+      - { text: "L'autre collyre, au moins 15 minutes d'attente, le timolol, encore 15 minutes, puis la pommade", correct: true }
       - { text: "Les deux collyres ensemble, puis la pommade 15 minutes plus tard" }
-    explanation: "Le RCP du timolol demande que les autres collyres soient mis au moins 15 minutes avant. La pommade fait écran : elle vient en dernier."
-    sources: [rcp-timolol]
+    explanation: "Le RCP du timolol demande que les autres collyres soient mis au moins 15 minutes avant. La pommade fait écran : elle vient en dernier, au moins 15 minutes après le collyre."
+    sources: [rcp-timolol, rcp-skiacol]
+
+  - id: debit-mg-24h
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patch fictif délivre 12 mg par 24 heures. Il est porté 14 heures, puis retiré. Quelle quantité a-t-il délivrée pendant la pose, en milligrammes ?"
+    answer: "7"
+    explanation: "12 ÷ 24 = 0,5 mg par heure. 0,5 × 14 = 7 mg. Le débit écrit sur la boîte vaut pour 24 heures : on ne le lit pas comme la dose reçue."
+    sources: [rcp-discotrine]

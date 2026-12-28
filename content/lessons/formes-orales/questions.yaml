@@ -16,13 +16,13 @@ questions:
   - id: role-delitant
     type: qru
     tracks: [pharmacie]
-    stem: "La crospovidone est ajoutée à un comprimé pour qu'il éclate au contact de l'eau. Quel est son rôle ?"
+    stem: "À l'essai de désagrégation, les comprimés d'un lot restent entiers trop longtemps. De quel excipient a-t-on pu mettre trop peu ?"
     options:
       - { text: "Liant" }
       - { text: "Diluant" }
       - { text: "Délitant", correct: true }
       - { text: "Lubrifiant" }
-    explanation: "Un délitant pousse les grains voisins ou reprend sa forme au contact de l'eau : le comprimé se défait et le principe actif se dissout plus vite."
+    explanation: "C'est le délitant (la crospovidone, par exemple) qui fait éclater le comprimé : au contact de l'eau, il pousse les grains voisins ou reprend sa forme. Le comprimé se défait, et le principe actif se dissout plus vite. À l'inverse, un excès de lubrifiant, qui repousse l'eau, retarderait le délitement."
     sources: [delitement-2017]
 
   - id: essai-qualite
@@ -125,9 +125,9 @@ questions:
       - { text: "Du jus de fruits, pour son acidité" }
       - { text: "Un soda, pour ses bulles" }
       - { text: "De l'eau gélifiée, 20 mL" }
-      - { text: "De l'eau, 5 à 10 mL", correct: true }
-    explanation: "Sodas et jus de fruits forment des dépôts avec les médicaments et bouchent la sonde. On arrête la nutrition, on rince avec 20 mL d'eau avant, puis avec 5 à 10 mL entre deux médicaments."
-    sources: [broyage-rothschild-2023]
+      - { text: "De l'eau, 10 à 15 mL", correct: true }
+    explanation: "Sodas et jus de fruits forment des dépôts avec les médicaments et bouchent la sonde. On arrête la nutrition, on rince avec 20 mL d'eau avant, puis avec 10 à 15 mL entre deux médicaments, et encore après le dernier. Ce sont des volumes d'adulte : le protocole du service décide."
+    sources: [broyage-rothschild-2023, omedit-broyage]
 
   - id: cas-sublingual
     type: qru
@@ -149,9 +149,9 @@ questions:
       - { text: "Le principe actif s'est dégradé avec le temps" }
       - { text: "Les dernières doses étaient trop diluées" }
       - { text: "Les dernières doses étaient trop concentrées", correct: true }
-      - { text: "Le médicament s'est accumulé dans le corps de l'enfant" }
-    explanation: "Les grains sont restés au fond : les premières doses étaient trop faibles, et les dernières trop fortes."
-    sources: [rcp-amphotericine-orale]
+      - { text: "L'enfant s'est habitué au médicament" }
+    explanation: "Les grains sont restés au fond : les premières doses étaient trop faibles, et les dernières trop fortes. Habitué au médicament, l'enfant aurait moins d'effets, pas davantage."
+    sources: [rcp-amphotericine-orale, psnet-suspension-2003]
 
   - id: dose-recue
     type: calcul
@@ -174,21 +174,53 @@ questions:
     tracks: [medecine, pharmacie]
     stem: "Un principe actif est très peu soluble dans l'eau, mais traverse bien la paroi de l'intestin. Quel changement a le plus de chances d'accélérer son arrivée dans le sang ?"
     options:
-      - { text: "Le broyer plus finement, pour qu'il se dissolve plus vite", correct: true }
+      - { text: "Fabriquer le comprimé avec un principe actif en grains plus fins", correct: true }
       - { text: "Augmenter la quantité de lubrifiant dans le comprimé" }
       - { text: "Remplacer le lactose par un autre diluant de même volume" }
       - { text: "Ajouter un enrobage qui masque son goût" }
-    explanation: "Pour un produit peu soluble, l'étape la plus lente est le plus souvent la dissolution. Des grains plus fins offrent plus de surface au liquide. Un excès de lubrifiant, qui repousse l'eau, ferait l'inverse."
+    explanation: "Pour un produit peu soluble, l'étape la plus lente est le plus souvent la dissolution. Des grains plus fins offrent plus de surface au liquide. Cela se décide à la fabrication : on n'écrase pas le comprimé du patient pour autant. Un excès de lubrifiant, qui repousse l'eau, ferait l'inverse."
     sources: [delitement-2017]
 
   - id: cas-integre-forme
     type: qrm
     tracks: [all]
-    stem: "Une résidente fictive de 82 ans, au régime pauvre en sel, avale de travers depuis peu. Elle prend un antalgique en comprimé LP et du paracétamol en gros comprimé. Quelles propositions sont adaptées ?"
+    stem: "Une résidente fictive de 82 ans, au régime pauvre en sel, avale de travers depuis quelques jours ; en ce moment, elle respire et parle normalement. Elle prend un antalgique en comprimé LP et du paracétamol en gros comprimé. Quelles propositions sont adaptées ?"
     options:
       - { text: "Signaler la fausse route au médecin le jour même", correct: true }
       - { text: "Demander une autre forme pour l'antalgique LP, sans l'écraser", correct: true }
       - { text: "Remplacer le paracétamol par des comprimés effervescents" }
-      - { text: "Couper le comprimé LP en deux s'il porte une rainure" }
-    explanation: "Une forme LP coupée ou écrasée peut libérer toute la dose d'un coup, et une rainure ne suffit pas à l'autoriser : on lit le RCP. L'effervescent apporterait trop de sodium. Une solution buvable épaissie ou une autre voie se discutent avec le médecin et le pharmacien."
-    sources: [broyage-rothschild-2023, ema-excipients-2017, rcp-doliprane-effervescent]
+      - { text: "Couper le comprimé LP en deux parce qu'il porte une rainure, sans lire le RCP" }
+    explanation: "Une forme LP coupée ou écrasée peut libérer toute la dose d'un coup, et une rainure ne suffit pas à l'autoriser : on lit le RCP. L'effervescent apporterait trop de sodium. Pour les deux médicaments, on cherche une autre forme ou une autre voie avec le médecin et le pharmacien ; pour le paracétamol, une forme non effervescente. Le jour même convient ici parce qu'elle ne s'étouffe pas : si un comprimé vient de passer de travers, on appelle tout de suite."
+    sources: [psc-2026, broyage-rothschild-2023, ema-excipients-2017, rcp-doliprane-effervescent]
+
+  - id: cas-sonde-lp
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif prenait 60 mg de morphine en comprimé LP, deux fois par jour. Il a maintenant une sonde de nutrition. Que faire ?"
+    options:
+      - { text: "Écraser le comprimé LP et rincer la sonde deux fois" }
+      - { text: "Donner 60 mg de morphine à libération immédiate, deux fois par jour" }
+      - { text: "Faire refaire l'ordonnance : une autre forme, avec une nouvelle dose par prise et un nouveau nombre de prises", correct: true }
+      - { text: "Couper le comprimé LP en quatre et l'étaler sur la journée" }
+    explanation: "Écrasé ou coupé, un comprimé LP peut libérer toute sa dose d'un coup. Sous forme immédiate, les 120 mg de la journée se répartissent en général en six prises, soit 20 mg toutes les 4 heures : 60 mg en une fois, ce serait trois fois trop. Le prescripteur décide."
+    sources: [broyage-rothschild-2023, rcp-actiskenan]
+
+  - id: volume-enfant
+    type: calcul
+    tracks: [all]
+    stem: "Un enfant fictif pèse 10 kg. On lui prescrit 15 mg/kg de paracétamol, en solution à 30 mg/mL. Quel volume donner, en mL ?"
+    answer: "5"
+    explanation: "10 × 15 = 150 mg ; 150 ÷ 30 = 5 mL. La seringue de la boîte, remplie jusqu'à la graduation « 10 kg », donne ce volume."
+    sources: [rcp-efferalgan-pediatrique]
+
+  - id: benzylique-nouveau-ne
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une solution buvable contient de l'alcool benzylique. On veut la donner à un nouveau-né fictif de 10 jours. Quelle est la règle ?"
+    options:
+      - { text: "La donner, si le traitement dure moins d'une semaine" }
+      - { text: "Ne pas la donner, sauf avis contraire du médecin", correct: true }
+      - { text: "La donner diluée dans un peu d'eau" }
+      - { text: "La donner : seul le passage dans une veine pose problème" }
+    explanation: "Avant 4 semaines de vie, on n'utilise pas un médicament qui en contient, par la bouche ou en injection, sauf avis contraire du médecin : risque de troubles respiratoires graves. La limite d'une semaine vaut pour l'enfant plus grand, avant 3 ans."
+    sources: [ema-excipients-2017]

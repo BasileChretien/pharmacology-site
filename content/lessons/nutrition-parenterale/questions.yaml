@@ -4,13 +4,13 @@ questions:
   - id: choix-voie
     type: qru
     tracks: [all]
-    stem: "Une patiente fictive refuse de manger depuis une dépression sévère. Son intestin est normal, elle accepte une sonde. Quelle voie choisir ?"
+    stem: "Une patiente fictive ne mange presque plus depuis une dépression sévère. Son intestin est normal, elle accepte une sonde. Quelle voie choisir ?"
     options:
       - { text: "La veine, plus rapide" }
       - { text: "La sonde", correct: true }
       - { text: "La veine et la sonde, par principe" }
-      - { text: "Aucune, tant qu'elle refuse de manger" }
-    explanation: "L'intestin fonctionne et on peut y accéder. On commence bas : elle est à risque de renutrition."
+      - { text: "La veine d'abord, la sonde quand elle ira mieux" }
+    explanation: "L'intestin fonctionne et on peut y accéder. Si elle ne mange presque plus depuis plus de 5 jours ou a beaucoup maigri, on cherche aussi un risque de renutrition."
     sources: [np-2022]
 
   - id: calcul-osmolarite
@@ -18,8 +18,8 @@ questions:
     tracks: [medecine, pharmacie]
     stem: "Un litre d'une poche fictive contient 30 g d'acides aminés (10 mOsm par gramme), 80 g de glucose (5 mOsm par gramme) et 20 g de lipides (0,7 mOsm par gramme). Quelle est son osmolarité, sans les sels, en mOsm/L ?"
     answer: "714"
-    explanation: "300 + 400 + 14 = 714. Avant de choisir une petite veine, il faut ajouter les sels : ils peuvent faire dépasser 800."
-    sources: [np-2022]
+    explanation: "300 + 400 + 14 = 714. Avant de choisir une petite veine, il faut compter les sels : ils ajoutent parfois une centaine de mOsm/L, et le total peut dépasser 800."
+    sources: [np-2022, rcp-periolimel]
 
   - id: petite-veine
     type: qru
@@ -38,11 +38,11 @@ questions:
     tracks: [all]
     stem: "On demande d'ajouter du calcium dans une poche ternaire qui contient déjà du phosphate. Que faire ?"
     options:
-      - { text: "L'ajouter, puis vérifier que la poche reste blanche" }
-      - { text: "L'ajouter à la fin de la perfusion" }
-      - { text: "L'ajouter en deux fois, à une heure d'intervalle" }
-      - { text: "Demander d'abord à la pharmacie si les quantités sont compatibles", correct: true }
-    explanation: "Le blanc de l'émulsion cache les cristaux : l'aspect ne rassure pas."
+      - { text: "L'ajouter lentement, puis vérifier que la poche reste blanche et homogène" }
+      - { text: "L'ajouter en petite quantité, puis retourner la poche trois fois" }
+      - { text: "L'ajouter en deux fois, si un filtre est en place sur la ligne" }
+      - { text: "Ne rien ajouter avant l'accord de la pharmacie", correct: true }
+    explanation: "Le blanc de l'émulsion cache les cristaux : l'aspect ne rassure pas. Les quantités et l'ordre des ajouts comptent : la pharmacie les vérifie."
     sources: [particules-2024, rcp-olimel-n7]
 
   - id: retard-debit
@@ -78,8 +78,8 @@ questions:
       - { text: "De la thiamine", correct: true }
       - { text: "De la vitamine K" }
       - { text: "Du fer" }
-    explanation: "Sans vitamine B1, les cellules utilisent mal le sucre : risque pour le cerveau et le cœur."
-    sources: [renutrition-2019]
+    explanation: "Sans vitamine B1, les cellules utilisent mal le sucre : risque pour le cerveau et le cœur. La fiche labellisée SFNCM demande de nourrir 12 heures après le début des vitamines."
+    sources: [renutrition-2019, curie-renutrition-2024]
 
   - id: cas-integre-np
     type: qrm
@@ -87,22 +87,22 @@ questions:
     stem: "M. Brun (fictif), très amaigri, est nourri par la veine depuis deux jours. Il devient confus, ses jambes le lâchent, son cœur s'accélère. Quelles affirmations sont exactes ?"
     options:
       - { text: "Le phosphate, le potassium et le magnésium sont à doser en urgence", correct: true }
-      - { text: "L'apport de calories doit être réduit", correct: true }
+      - { text: "L'apport de calories doit être freiné ou arrêté", correct: true }
       - { text: "L'apport doit être augmenté, car il manque d'énergie" }
       - { text: "La thiamine fait partie du traitement", correct: true }
-    explanation: "Le délai et les signes évoquent un syndrome de renutrition. On freine l'apport et on corrige les sels, sous surveillance du cœur."
-    sources: [renutrition-2019, rcp-olimel-n7]
+    explanation: "Le délai et les signes évoquent un syndrome de renutrition. On freine l'apport, et on l'arrête si le phosphate est au-dessous de 0,32 mmol/L. On corrige les sels, sous surveillance du cœur."
+    sources: [renutrition-2019, curie-renutrition-2024]
 
   - id: ceftriaxone-nn-np
     type: qru
     tracks: [medecine, pharmacie, infirmier, maieutique]
-    stem: "Un nouveau-né fictif de 6 jours reçoit une nutrition parentérale avec du calcium. Une infection est suspectée. Quel antibiotique est contre-indiqué ?"
+    stem: "Un nouveau-né fictif, né à terme, a 6 jours et reçoit une nutrition parentérale avec du calcium. Une infection est suspectée. Quel antibiotique est contre-indiqué ?"
     options:
       - { text: "La ceftriaxone", correct: true }
       - { text: "L'amoxicilline" }
       - { text: "La gentamicine" }
       - { text: "Le céfotaxime" }
-    explanation: "Avec le calcium, elle forme des cristaux dans les poumons et les reins. Des décès de nouveau-nés ont été rapportés."
+    explanation: "Avec le calcium, elle forme des cristaux dans les poumons et les reins : des décès de nouveau-nés ont été rapportés. Chez le prématuré, elle est contre-indiquée jusqu'à 41 semaines d'âge corrigé, même sans calcium. Rincer la tubulure n'y change rien."
     sources: [rcp-ceftriaxone-im]
 
   - id: domicile-frissons
@@ -114,16 +114,16 @@ questions:
       - { text: "Attendre la visite de l'infirmier le lendemain" }
       - { text: "Arrêter la perfusion et appeler le 15 ou le 112", correct: true }
       - { text: "Changer la poche et rebrancher sur la même voie" }
-    explanation: "Une infection du cathéter central peut devenir une infection grave du sang en quelques heures."
+    explanation: "Une infection du cathéter central peut passer dans le sang et devenir grave. Fièvre et frissons peuvent aussi être une réaction à la poche : dans les deux cas, on arrête. On ne retire pas le cathéter soi-même."
     sources: [np-domicile-2024, rcp-olimel-n7]
 
   - id: depart-volume
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Un homme fictif de 60 kg, à très haut risque de renutrition, commence à 10 kcal par kg et par jour. La poche apporte 1,2 kcal par mL. Quel débit régler sur 24 heures, en mL par heure ? Arrondir à l'unité."
-    answer: "21"
-    explanation: "10 × 60 = 600 kcal ; 600 ÷ 1,2 = 500 mL ; 500 ÷ 24 = 20,8, soit 21 mL par heure."
-    sources: [renutrition-2019]
+    stem: "Un homme fictif de 60 kg, à très haut risque de renutrition, commence à 8 kcal par kg et par jour. La poche apporte 1,2 kcal par mL. Quel débit régler sur 24 heures, en mL par heure ? Arrondir à l'unité."
+    answer: "17"
+    explanation: "8 × 60 = 480 kcal ; 480 ÷ 1,2 = 400 mL ; 400 ÷ 24 = 16,7, soit 17 mL par heure. À très haut risque, on commence entre 5 et 10 kcal par kg. À 10, on aurait 600 kcal : la fiche labellisée SFNCM ne dépasse pas 500 kcal par jour au début."
+    sources: [oncopaca-renutrition-2024, curie-renutrition-2024]
 
   - id: debit-maximal
     type: qru
@@ -160,3 +160,35 @@ questions:
       - { text: "Arrêter tout de suite, appeler à l'aide, puis surveiller la glycémie", correct: true }
     explanation: "L'allergie menace la vie dans l'instant. L'hypoglycémie se surveille et se corrige."
     sources: [rcp-olimel-n7, np-2022]
+
+  - id: renutrition-risque
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quels patients fictifs ont un risque élevé, ou très élevé, de syndrome de renutrition ?"
+    options:
+      - { text: "Une femme dont l'IMC est à 15, qui mange un peu chaque jour", correct: true }
+      - { text: "Un homme qui n'a presque rien mangé depuis 17 jours, au poids normal", correct: true }
+      - { text: "Un homme qui a perdu 12 % de son poids en 4 mois et boit beaucoup d'alcool", correct: true }
+      - { text: "Une femme d'IMC 22, à jeun depuis 2 jours avant une opération" }
+    explanation: "IMC au-dessous de 16 : un signe majeur suffit. Plus de 15 jours presque sans manger : le risque est même très élevé. Plus de 10 % du poids et l'alcoolisme : deux signes mineurs. Deux jours de jeûne seuls ne comptent pas."
+    sources: [curie-renutrition-2024, oncopaca-renutrition-2024]
+
+  - id: ajout-vitamines
+    type: qru
+    tracks: [infirmier, pharmacie, medecine]
+    stem: "Les vitamines du jour (Cernevit) sont prescrites avec une poche Olimel N7, qui n'est pas encore branchée. Que faire ?"
+    options:
+      - { text: "Les ajouter dans la poche en asepsie, compatibilité vérifiée, avant de brancher", correct: true }
+      - { text: "Les ajouter à mi-perfusion, pour qu'elles restent moins longtemps dans la poche" }
+      - { text: "Ne pas les donner : la poche contient déjà les vitamines du jour" }
+      - { text: "Les injecter en une minute dans la tubulure de la poche" }
+    explanation: "On ajoute avant de brancher : rien ne s'ajoute à une poche déjà en cours (prudence du site). À part, c'est une injection lente, d'au moins 10 minutes, ou une perfusion. Avant tout, on cherche une allergie à la vitamine B1, au soja ou à l'arachide."
+    sources: [rcp-cernevit, rcp-olimel-n7]
+
+  - id: calcul-lipides
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme fictif de 50 kg reçoit 1 500 mL par jour d'une poche qui contient 40 g de lipides par litre. Combien de grammes de lipides reçoit-il par kg et par jour ?"
+    answer: "1,2"
+    explanation: "1,5 × 40 = 60 g ; 60 ÷ 50 = 1,2 g par kg et par jour. C'est sous le maximum d'Olimel N7, 1,4 g par kg et par jour. Il faut aussi vérifier la limite par heure."
+    sources: [rcp-olimel-n7]

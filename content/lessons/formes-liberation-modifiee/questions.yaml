@@ -6,11 +6,11 @@ questions:
     tracks: [all]
     stem: "Une patiente fictive, bien soulagée, retrouve un comprimé d'oxycodone LP dans ses selles. Que lui dire ?"
     options:
-      - { text: "De reprendre un comprimé tout de suite" }
-      - { text: "De le couper en deux dès demain" }
+      - { text: "De reprendre un comprimé : celui-ci n'a pas été absorbé" }
+      - { text: "De demander une dose plus forte, puisque le comprimé ressort" }
       - { text: "De continuer comme prévu : la matrice est vide", correct: true }
       - { text: "De prendre ses comprimés pendant le repas pour qu'ils se dissolvent mieux" }
-    explanation: "La matrice ne se dissout pas et sort vide. Reprendre une dose doublerait la quantité d'opioïde."
+    explanation: "La matrice ne se dissout pas et sort vide. Reprendre une dose doublerait la quantité d'opioïde. Si la douleur revient ou en cas de diarrhée importante, on appelle le jour même."
     sources: [rcp-oxycodone]
 
   - id: lp-elimination
@@ -20,7 +20,7 @@ questions:
     options:
       - { text: "La clairance diminue" }
       - { text: "Le pic est plus bas et plus tardif", correct: true }
-      - { text: "La dose totale absorbée double" }
+      - { text: "Le pic est plus haut et plus tardif" }
       - { text: "Le volume de distribution augmente" }
     explanation: "La forme agit sur l'arrivée dans le sang. Clairance et volume dépendent du médicament et du patient, pas du comprimé."
     sources: [ema-lib-modifiee-2014]
@@ -50,17 +50,17 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Après une surdose de morphine LP, un patient fictif se réveille grâce à la naloxone. Pourquoi ne pas le laisser partir ?"
     options:
-      - { text: "La naloxone est un opioïde qui s'accumule" }
+      - { text: "La naloxone s'accumule et peut l'endormir à son tour" }
       - { text: "Le médicament continue à passer dans le sang, plus longtemps que n'agit la naloxone", correct: true }
-      - { text: "La naloxone détruit la morphine et abîme le foie" }
-      - { text: "Le réveil prouve qu'il n'avait pas pris de morphine" }
+      - { text: "La naloxone fait absorber plus vite la morphine encore dans l'intestin" }
+      - { text: "La naloxone empêche le rein d'éliminer la morphine" }
     explanation: "La naloxone agit peu de temps. Or la forme LP augmente encore la quantité de morphine pendant 12 heures après la prise : la respiration peut ralentir de nouveau."
     sources: [rcp-skenan]
 
   - id: mecanisme-pompe
     type: qru
     tracks: [pharmacie, medecine]
-    stem: "Un comprimé libère presque la même quantité chaque heure, quel que soit le pH, et sa coque percée sort intacte. De quel système s'agit-il ?"
+    stem: "Un comprimé libère presque la même quantité chaque heure, quel que soit le pH, et sa coque sort intacte dans les selles. De quel système s'agit-il ?"
     options:
       - { text: "Une pompe osmotique", correct: true }
       - { text: "Une matrice hydrophile" }
@@ -88,9 +88,9 @@ questions:
     options:
       - { text: "Oui, le film protège entièrement l'estomac" }
       - { text: "Oui, si le comprimé est pris au milieu du repas" }
-      - { text: "Oui, si le comprimé est écrasé pour agir plus vite" }
-      - { text: "Non : le risque de saignement persiste, il faut un avis médical", correct: true }
-    explanation: "L'aspirine agit aussi une fois dans le sang : le film ne change rien à cet effet, et le RCP garde les mêmes mises en garde."
+      - { text: "Oui, car une dose de 75 mg est trop faible pour faire saigner" }
+      - { text: "Non : après un saignement digestif, elle est contre-indiquée ; il en parle à son médecin", correct: true }
+    explanation: "L'aspirine agit aussi une fois dans le sang : le film ne change rien à cet effet. Le RCP de l'aspirine gastro-résistante à 75 mg (Biogaran) la contre-indique en cas de saignement digestif, présent ou passé. D'autres aspirines ont une règle un peu différente : c'est au médecin d'en décider. S'il en prend déjà sur ordonnance, il ne l'arrête pas seul : il appelle son médecin."
     sources: [rcp-aspirine75]
 
   - id: depot-effet
@@ -110,12 +110,12 @@ questions:
     tracks: [medecine, infirmier, pharmacie]
     stem: "Une heure après une injection de pamoate d'olanzapine, un patient fictif devient très somnolent et confus. À quoi penser d'abord ?"
     options:
-      - { text: "À une phlébite du bras" }
+      - { text: "À une allergie à l'huile du dépôt" }
       - { text: "Au passage d'une partie du produit dans le sang", correct: true }
       - { text: "À une libération trop lente du dépôt" }
-      - { text: "À un manque de médicament" }
-    explanation: "Au contact du sang, le sel se dissout vite et donne des signes de surdosage. C'est la raison des 3 heures de surveillance."
-    sources: [nap-retard-2021]
+      - { text: "À une rechute de sa maladie" }
+    explanation: "Au contact du sang, le sel se dissout vite et donne des signes de surdosage. C'est la raison des 3 heures de surveillance. On appelle le médecin tout de suite, et on surveille jusqu'à la disparition des signes. Ce produit ne contient pas d'huile."
+    sources: [nap-retard-2021, ema-zypadhera]
 
   - id: liposome-confusion
     type: qru
@@ -123,7 +123,7 @@ questions:
     stem: "L'amphotéricine B liposomale prescrite manque. Il reste la forme classique dans l'armoire. Que faire ?"
     options:
       - { text: "L'utiliser à la même dose, puisque le principe actif est le même" }
-      - { text: "L'utiliser à dose double, car elle est moins efficace" }
+      - { text: "L'utiliser à la même dose, en surveillant le rein chaque jour" }
       - { text: "Appeler le prescripteur et la pharmacie : les deux ne s'échangent pas dose pour dose", correct: true }
       - { text: "L'utiliser à la même dose, mais en perfusion plus lente" }
     explanation: "Le liposome change la répartition dans le corps, donc la dose et la toxicité, pour le rein surtout."
@@ -135,16 +135,16 @@ questions:
     stem: "Mme Roy (fictive), 80 ans, avale mal depuis un accident vasculaire cérébral. Son aide écrase tous ses comprimés, dont une nifédipine LP. Elle a des vertiges une heure après la prise. Quelles affirmations sont exactes ?"
     options:
       - { text: "La dose de la journée a pu arriver d'un coup et faire chuter la tension", correct: true }
-      - { text: "Le prescripteur doit être prévenu le jour même", correct: true }
+      - { text: "Le prescripteur doit être prévenu tout de suite", correct: true }
       - { text: "Couper le comprimé en deux moitiés réglerait le problème" }
       - { text: "La liste complète est à revoir avec le pharmacien", correct: true }
-    explanation: "On l'allonge et on mesure sa tension tout de suite. Le comprimé ne doit être ni coupé, ni croqué, ni écrasé. D'autres médicaments de la liste peuvent poser le même problème."
-    sources: [rcp-nifedipine-lp30, rcp-skenan]
+    explanation: "On l'allonge et on mesure sa tension tout de suite. Elle perd connaissance, parle mal, a un bras faible ou ne va pas mieux : 15 ou 112. Le comprimé ne doit être ni coupé, ni croqué, ni écrasé. D'autres médicaments de la liste peuvent poser le même problème."
+    sources: [rcp-nifedipine-lp30, omedit-broyage, psc-2026]
 
   - id: depot-arret-calcul
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Un dépôt injectable fictif a une demi-vie apparente de 3 semaines. La concentration est de 8 µg/L au moment où l'on décide d'arrêter. Quelle sera-t-elle au bout de 9 semaines, en µg/L ?"
+    stem: "Un dépôt injectable fictif a une demi-vie apparente de 3 semaines. La concentration est de 8 µg/L le jour prévu pour l'injection suivante, qui n'est pas faite. Quelle sera-t-elle 9 semaines plus tard, en µg/L ?"
     answer: "1"
     explanation: "9 semaines = 3 demi-vies : 8, puis 4, puis 2, puis 1 µg/L. Un effet indésirable peut donc durer des semaines après l'arrêt."
     sources: [nap-retard-2021]
@@ -172,3 +172,23 @@ questions:
       - { text: "Non conforme : moins de 10 % devait être sorti", correct: true }
     explanation: "Le film doit tenir dans l'acide : moins de 10 % en 2 heures. Ici, il laisse passer trop de principe actif."
     sources: [ema-lib-modifiee-2014]
+
+  - id: gastro-ecrase
+    type: qru
+    tracks: [all]
+    stem: "Une aide à domicile écrase le comprimé gastro-résistant d'un patient fictif. Le médicament est détruit par l'acide. Quel est le risque principal ?"
+    options:
+      - { text: "Le médicament agit plus fort, car il est absorbé dans l'estomac" }
+      - { text: "Le médicament est détruit dans l'estomac et devient moins efficace", correct: true }
+      - { text: "Le médicament agit plus longtemps, car la poudre colle à l'estomac" }
+      - { text: "Aucun, si la poudre est mélangée à un aliment acide" }
+    explanation: "Écraser casse le film : l'acide atteint le médicament. Un aliment acide n'y change rien : seul un film entier protège le médicament. On demande une autre forme."
+    sources: [omedit-broyage, enrobage-2022]
+
+  - id: relais-lp-immediat
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif prend 30 mg de morphine LP deux fois par jour. Il avale mal les gélules. Le prescripteur passe à une solution buvable de morphine, à libération immédiate, à dose quotidienne égale, une prise toutes les 4 heures. Quelle dose par prise, en mg ?"
+    answer: "10"
+    explanation: "30 × 2 = 60 mg par jour ; 24 h ÷ 4 h = 6 prises ; 60 ÷ 6 = 10 mg par prise. Donner 30 mg de forme immédiate en une prise ferait trois fois la dose prévue."
+    sources: [rcp-actiskenan]

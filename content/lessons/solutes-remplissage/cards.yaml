@@ -17,7 +17,7 @@ cards:
   - id: rem-vingt
     tier: 2
     tracks: [all]
-    front: "Sur 1 litre de cristalloïde, combien reste-t-il environ dans les vaisseaux après l'équilibre ?"
+    front: "Sur 1 litre de sérum salé ou de Ringer lactate, combien reste-t-il environ dans les vaisseaux après l'équilibre ?"
     back: "Environ 200 mL, soit 20 %. Le reste va entre les cellules."
     sources: [perfusion-2025]
 
@@ -25,7 +25,7 @@ cards:
     tier: 1
     tracks: [all]
     front: "Pourquoi le glucose à 5 % ne remplit-il pas ?"
-    back: "Le sucre est consommé. Il reste de l'eau, qui se répand jusque dans les cellules."
+    back: "Le sucre est consommé. Il reste de l'eau, qui se répand partout, surtout dans les cellules."
     sources: [perfusion-2025]
 
   - id: rem-balance
@@ -38,9 +38,9 @@ cards:
   - id: rem-sepsis
     tier: 2
     tracks: [medecine, pharmacie, infirmier]
-    front: "Choc septique : quel soluté en premier, et quelle quantité de départ proposent les experts ?"
-    back: "Un cristalloïde balancé, au moins 30 mL/kg dans les trois premières heures."
-    sources: [sfar-remplissage-2021, sepsis-2021]
+    front: "Choc septique : quel soluté en premier, et quelle première dose ?"
+    back: "Un cristalloïde balancé, 10 à 20 mL/kg en 15 à 20 minutes. On réexamine avant chaque nouvelle dose : la HAS ne retient plus une dose fixe de 30 mL/kg."
+    sources: [sfar-remplissage-2021, has-sepsis-reco-2025]
 
   - id: rem-cerveau
     tier: 3
@@ -94,30 +94,30 @@ cards:
   - id: rem-stop
     tier: 1
     tracks: [all]
-    front: "Pendant un remplissage, quel signe fait arrêter tout de suite ?"
-    back: "L'essoufflement, ou une saturation qui baisse : le liquide va dans les poumons."
-    sources: [rcp-albumine, perfusion-2025]
+    front: "Pendant un remplissage, quels signes font arrêter tout de suite ?"
+    back: "Essoufflement, crépitants, saturation qui baisse, veines du cou gonflées : c'est la surcharge, le liquide va dans les poumons."
+    sources: [rcp-albumine, has-sepsis-reco-2025]
 
   - id: rem-noradrenaline
     tier: 2
     tracks: [medecine, pharmacie, infirmier]
-    front: "Choc septique : la tension reste basse malgré le remplissage. Quel médicament en premier ?"
-    back: "La noradrénaline, pour une tension moyenne d'environ 65 mmHg."
-    sources: [sepsis-2021]
+    front: "Choc septique : la tension reste basse malgré le remplissage. Quel médicament en premier, et quand ?"
+    back: "La noradrénaline, pour une tension moyenne d'environ 65 mmHg. Elle n'attend ni la fin du volume prévu, ni la voie centrale."
+    sources: [sepsis-2021, has-sepsis-reco-2025]
 
   - id: rem-ceftriaxone
     tier: 3
     tracks: [medecine, pharmacie, infirmier, maieutique]
     front: "Ceftriaxone et Ringer lactate : quelle règle ?"
-    back: "Jamais mélangés ni en même temps, même sur deux voies : des cristaux se forment avec le calcium."
+    back: "Jamais mélangés ni en même temps, à tout âge, même sur deux veines : des cristaux se forment avec le calcium. Ceftriaxone contre-indiquée chez le prématuré jusqu'à 41 semaines d'âge corrigé, et chez le nouveau-né à terme avec jaunisse, albumine basse, acidose ou calcium dans la veine."
     sources: [rcp-ceftriaxone-iv]
 
   - id: rem-alcalose
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
     front: "Vomissements prolongés avec alcalose : pourquoi pas de Ringer lactate, et que choisir ?"
-    back: "Il est contre-indiqué dans l'alcalose et peut l'aggraver (lactate). On choisit du sérum salé à 0,9 %."
-    sources: [rcp-ringer-lactate]
+    back: "Il est contre-indiqué : le corps transforme son lactate en bicarbonate, ce qui aggrave l'alcalose. On choisit du sérum salé à 0,9 %."
+    sources: [rcp-ringer-lactate, rcp-nacl]
 
   - id: rem-ringer-digoxine
     tier: 3
@@ -125,3 +125,10 @@ cards:
     front: "Quel médicament du cœur contre-indique le Ringer lactate, et pourquoi ?"
     back: "La digoxine : le calcium peut provoquer un trouble grave du rythme."
     sources: [rcp-ringer-lactate]
+
+  - id: rem-sodium-bas
+    tier: 3
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Sodium du sang trop bas : à quelle vitesse le remonter, et pourquoi ?"
+    back: "Pas plus de 10 mmol/L en 24 heures, puis 8 mmol/L par 24 heures. Trop vite, le cerveau peut être abîmé pour toujours (démyélinisation osmotique)."
+    sources: [rdp-hyponatremie-2024, rcp-nacl]

@@ -9,7 +9,7 @@ questions:
       - { text: "Au plus 2 % des flacons du lot peuvent être contaminés" }
       - { text: "Le lot atteint un niveau d'assurance de stérilité de 10⁻⁶" }
       - { text: "Le lot est stérile, mais peut contenir des endotoxines" }
-      - { text: "Rien de plus que : ces 10 flacons ne contenaient pas de microbe détecté", correct: true }
+      - { text: "Aucun microbe n'a été détecté dans ces 10 flacons ; les autres restent inconnus", correct: true }
     explanation: "Quelques flacons contaminés sur 500 ont de fortes chances d'échapper à l'essai. La garantie vient de l'ensemble des étapes."
     sources: [bpp-2023]
 
@@ -21,8 +21,8 @@ questions:
       - { text: "La filtration à 0,22 µm, puis la répartition" }
       - { text: "L'autoclave, flacons déjà remplis et fermés", correct: true }
       - { text: "L'oxyde d'éthylène" }
-      - { text: "La chaleur sèche, flacons remplis" }
-    explanation: "La stérilisation terminale à la chaleur est la méthode de choix. La chaleur sèche ferait s'évaporer la solution."
+      - { text: "La chaleur sèche à 160 °C, flacons déjà remplis" }
+    explanation: "La stérilisation terminale à la chaleur est la méthode de choix. La chaleur sèche convient au verre vide, aux huiles et à certaines poudres, pas à une solution aqueuse."
     sources: [gmp-annex1-2022]
 
   - id: endotoxines-filtre
@@ -43,11 +43,11 @@ questions:
     stem: "Dans un cabinet, le cycle d'autoclave s'est arrêté avant la fin. Les sachets ont changé de couleur. Que faire ?"
     options:
       - { text: "Utiliser les instruments, puisque la couleur a viré" }
-      - { text: "Utiliser seulement ceux du milieu de la charge" }
-      - { text: "Les essuyer avec un désinfectant puis les utiliser" }
+      - { text: "Les utiliser si les sachets sont secs et intacts" }
+      - { text: "Les réserver aux soins qui ne font pas saigner" }
       - { text: "Recommencer un cycle complet", correct: true }
-    explanation: "La couleur dit que les sachets ont été chauffés, pas qu'ils l'ont été assez longtemps."
-    sources: [gmp-annex1-2022]
+    explanation: "La couleur dit que les sachets sont passés dans l'autoclave, pas qu'ils ont été chauffés assez longtemps. Un seul contrôle manquant suffit : la charge n'est pas stérile."
+    sources: [gmp-annex1-2022, dgs-dentaire-2006]
 
   - id: cascade-porte
     type: qru
@@ -57,8 +57,8 @@ questions:
       - { text: "Pour garder la différence de pression et empêcher l'air sale d'entrer", correct: true }
       - { text: "Pour laisser au désinfectant des mains le temps de sécher" }
       - { text: "Pour que l'air du couloir équilibre la pression de la salle propre" }
-      - { text: "Pour garder la même température dans toutes les salles" }
-    explanation: "Sans différence de pression, l'air ne va plus du propre vers le sale. Un blocage alterné des portes l'empêche."
+      - { text: "Pour que la salle propre reste à une pression plus basse que le couloir" }
+    explanation: "Avec les deux portes ouvertes, la différence de pression disparaît, et l'air ne va plus du propre vers le sale. Un blocage alterné empêche donc l'ouverture des deux portes à la fois."
     sources: [bpp-2023]
 
   - id: isolateur-choix
@@ -83,19 +83,19 @@ questions:
       - { text: "Limiter ses mouvements et les faire lentement", correct: true }
       - { text: "Désinfecter les surfaces au début et à la fin du travail", correct: true }
     explanation: "Tout ce qui passe entre le filtre et le flacon y fait tomber des particules. Les gestes brusques cassent le flux."
-    sources: [bpp-2023]
+    sources: [bpp-2023, gmp-annex1-2022]
 
   - id: service-ordre
     type: qru
     tracks: [infirmier, maieutique, medecine]
-    stem: "On prélève une deuxième fois dans le même flacon, dix minutes plus tard, pour le même patient. Que faire du bouchon ?"
+    stem: "Un flacon à doses multiples, avec conservateur, a déjà été percé ce matin. On y prélève une nouvelle dose. Que faire du bouchon ?"
     options:
       - { text: "Rien : il a déjà été désinfecté" }
-      - { text: "Souffler dessus pour ôter la poussière" }
+      - { text: "L'essuyer avec une compresse sèche" }
       - { text: "Le désinfecter de nouveau et le laisser sécher", correct: true }
       - { text: "Le percer au même endroit, sans le toucher" }
-    explanation: "L'oubli de la deuxième désinfection est un écart observé dans les services."
-    sources: [sterile-services-2021]
+    explanation: "On désinfecte avant chaque perforation, et l'oubli de la deuxième est un écart observé dans les services. Un flacon sans conservateur, lui, ne se garde pas."
+    sources: [sterile-services-2021, has-cabinet-argumentaire-2007, ema-qr-conservation]
 
   - id: preparer-avance
     type: qru
@@ -106,8 +106,8 @@ questions:
       - { text: "Un microbe entré à la préparation a des heures pour se multiplier", correct: true }
       - { text: "Le froid du réfrigérateur rend les microbes résistants" }
       - { text: "Aucun, si les seringues sont étiquetées et gardées au froid" }
-    explanation: "S'y ajoutent la perte de stabilité et l'erreur de patient. Une préparation du service s'administre sans attendre."
-    sources: [bpp-2023, sterile-services-2021]
+    explanation: "S'y ajoutent la perte de stabilité du médicament et les confusions d'étiquette. La HAS le dit : ne jamais préparer à l'avance."
+    sources: [has-administration, ema-qr-conservation]
 
   - id: outbreak-lecon
     type: qrm
@@ -116,7 +116,7 @@ questions:
     options:
       - { text: "Une erreur à la pharmacie peut toucher des centaines de patients", correct: true }
       - { text: "La garantie vient du procédé et des contrôles, pas du seul aspect du flacon", correct: true }
-      - { text: "Une injection sans conservateur est la seule cause possible d'infection" }
+      - { text: "Préparer en grande série rend chaque flacon plus sûr" }
       - { text: "Le numéro de lot permet de rappeler les flacons", correct: true }
     explanation: "Plus on prépare en série, plus une seule faute a de conséquences. Près de la moelle, l'exigence est la plus forte."
     sources: [preparations-erreurs-2021]
@@ -126,12 +126,12 @@ questions:
     tracks: [all]
     stem: "Trente minutes après le début d'une perfusion préparée dans le service, un patient fictif frissonne et a 39,2 °C. Que faire d'abord ?"
     options:
-      - { text: "Ralentir la perfusion et attendre une heure" }
-      - { text: "Jeter la poche et la tubulure aussitôt" }
+      - { text: "Terminer la poche, puis faire des hémocultures" }
+      - { text: "Rincer la tubulure, puis continuer plus lentement" }
       - { text: "Donner du paracétamol et finir la poche" }
-      - { text: "Arrêter la perfusion, garder la voie, appeler", correct: true }
-    explanation: "Une contamination par des microbes ou des endotoxines est possible. La poche et la tubulure sont gardées pour analyse."
-    sources: [bpp-2023]
+      - { text: "Arrêter la perfusion, ne pas rincer la ligne, appeler", correct: true }
+    explanation: "Une contamination par des microbes ou des endotoxines est possible. Rincer pousserait vers la veine ce que contient la ligne. La poche et la tubulure sont gardées pour analyse. Le cathéter peut aussi être en cause : court et suspect, on le retire ; central, le médecin décide. Malaise, tension basse, confusion ou essoufflement : sepsis possible, l'équipe d'urgence ou le 15 sans délai."
+    sources: [has-sfhh-2005, srlf-catheters-2020, has-sepsis-reco-2025]
 
   - id: detection-essai
     type: calcul
@@ -164,3 +164,11 @@ questions:
       - { text: "La libérer si elle est administrée dans l'heure" }
     explanation: "Une contamination ne se voit pas toujours. Le filtre était la seule barrière : si son intégrité n'est pas prouvée, la stérilité ne l'est pas."
     sources: [ema-sterilisation-2019, bpp-2023]
+
+  - id: reduction-decimale
+    type: calcul
+    tracks: [pharmacie]
+    stem: "Exercice fictif. Une poche contient 1 000 microbes. À 121 °C, il faut 1,5 minute pour diviser leur nombre par 10 (valeur D). Combien de minutes à 121 °C faut-il pour atteindre une probabilité de 10⁻⁶ ?"
+    answer: "13,5"
+    explanation: "De 10³ à 10⁻⁶, il faut diviser par 10 neuf fois : 9 × 1,5 = 13,5 minutes. Le cycle de référence, 15 minutes à 121 °C, suffit. Un F₀ de 8 minutes ne suffirait pas ici."
+    sources: [gmp-annex1-2022, ema-sterilisation-2019]

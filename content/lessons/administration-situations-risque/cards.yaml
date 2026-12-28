@@ -18,21 +18,28 @@ cards:
     tier: 3
     tracks: [all]
     front: "Les erreurs sont-elles plus fréquentes avec les médicaments à risque ?"
-    back: "Non, selon la définition utilisée à l'étranger, que rapporte le guide de la HAS. C'est le risque de dommage pour le patient qui est plus élevé."
+    back: "Non, pas plus qu'avec les autres médicaments. Mais une erreur risque davantage de causer un dommage au patient, et ses conséquences peuvent être plus graves."
     sources: [has-administration]
 
   - id: electrolytes-concentres
     tier: 3
     tracks: [infirmier, pharmacie]
     front: "Que demande le guide de la HAS pour les électrolytes concentrés, comme le chlorure de potassium ?"
-    back: "Sauf cas particulier, les retirer des armoires des services. S'ils y restent : les ranger à part, avec une étiquette « doit être dilué », et faire une double vérification de la préparation."
+    back: "Sauf cas particulier, les retirer des armoires des services et des chariots d'urgence. S'ils y restent : les ranger à part, avec une étiquette « doit être dilué », et faire une double vérification de la préparation."
     sources: [has-administration]
+
+  - id: kcl-jamais-pur
+    tier: 1
+    tracks: [all]
+    front: "Chlorure de potassium concentré dans la veine : quelle est la règle, et pourquoi ?"
+    back: "Jamais pur, jamais injecté directement : le cœur peut s'arrêter. On le dilue toujours, chez l'adulte à 4 g de KCl par litre au plus, puis on le perfuse lentement, sans dépasser 1 g de KCl par heure. Plus vite, c'est une décision de soins intensifs."
+    sources: [ansm-kcl, rcp-kcl]
 
   - id: never-events
     tier: 3
     tracks: [all]
     front: "Que sont les « never events » ?"
-    back: "Des incidents graves, le plus souvent évitables, qui ne devraient jamais se produire. La liste nationale compte seize situations, par exemple l'erreur d'administration du chlorure de potassium injectable ou de l'insuline."
+    back: "Des incidents graves, le plus souvent évitables, qui ne devraient jamais se produire. La liste publiée par le ministère en 2024 en compte seize, et l'ANSM la complète. Exemples : l'erreur d'administration du chlorure de potassium injectable ou de l'insuline."
     sources: [ansm-never-events]
 
   - id: double-verification
@@ -45,15 +52,15 @@ cards:
   - id: double-verification-quand
     tier: 2
     tracks: [infirmier]
-    front: "Quand le guide de la HAS demande-t-il une double vérification ?"
-    back: "En cas de doute sur un calcul ; pour la liste de médicaments à risque de l'établissement ; pour un médicament à risque en perfusion réglée par une pompe ; pour la voie intrathécale ; en pédiatrie dès qu'un calcul de dose est fait."
-    sources: [has-administration]
+    front: "Quand la HAS demande-t-elle une double vérification ?"
+    back: "Au moindre doute ; et toujours pour un médicament à risque (y compris en perfusion réglée par une pompe ou une seringue électrique), un injectable, une préparation à reconstituer, la voie intrathécale, et tout calcul de dose chez l'enfant ou le nouveau-né."
+    sources: [has-administration, has-flash-calcul]
 
   - id: double-verification-urgence
     tier: 3
     tracks: [infirmier, medecine]
     front: "En urgence, par quoi la double vérification est-elle remplacée ?"
-    back: "Par une annonce à voix haute de la prescription, avant toute administration."
+    back: "Par une annonce orale : on répète la prescription à voix haute, avant toute administration."
     sources: [has-administration]
 
   - id: stockage-casier
@@ -67,21 +74,21 @@ cards:
     tier: 2
     tracks: [infirmier, pharmacie]
     front: "Qu'appelle-t-on la dotation d'une unité de soins ?"
-    back: "Le stock de médicaments de l'unité, dans lequel l'infirmier prélève. Le guide de la HAS demande une liste de dotation pour besoins urgents, adaptée en nature et en quantité, et révisée chaque année."
+    back: "Le stock de médicaments gardé dans l'unité, où l'infirmier prélève. Le guide de la HAS demande que sa liste, dite « pour besoins urgents », soit adaptée en nature et en quantité, et révisée chaque année."
     sources: [has-administration]
 
   - id: traitement-personnel
     tier: 2
     tracks: [all]
     front: "Que deviennent les médicaments personnels du patient à son admission ?"
-    back: "Il est informé qu'il doit les remettre aux professionnels : c'est la règle que reprend le guide de 2013. Depuis 2022, la HAS propose un cadre pour sécuriser l'auto-administration par le patient hospitalisé."
-    sources: [has-administration, has-paam]
+    back: "Le patient les remet aux professionnels, et ne garde aucun médicament qui n'a pas été prescrit dans l'établissement. Depuis un arrêté d'octobre 2022, il peut prendre lui-même les médicaments prescrits, s'il est volontaire et si un médecin l'a décidé."
+    sources: [has-administration, has-paam-guide]
 
   - id: ecraser-comprime
     tier: 3
     tracks: [all]
     front: "Pourquoi ne faut-il pas écraser un comprimé sans vérifier ?"
-    back: "Sa forme est étudiée pour qu'il agisse au mieux : l'écraser peut changer la dose reçue, l'efficacité ou la tolérance. Certaines formes ne doivent jamais l'être, et le soignant s'expose lui aussi."
+    back: "Sa forme est étudiée pour qu'il agisse au mieux : l'écraser peut changer la dose reçue, l'efficacité ou la tolérance. Dans des études en pédiatrie, plus de 70 % des médicaments broyés, écrasés ou coupés ne correspondaient plus à la dose prescrite. Et le soignant s'expose lui aussi."
     sources: [omedit-broyage, has-administration]
 
   - id: ecraser-lp
@@ -109,29 +116,29 @@ cards:
     tier: 2
     tracks: [all]
     front: "Un patient avale mal ses comprimés : que fait-on avant d'écraser ?"
-    back: "On le signale au médecin, on cherche avec lui ou avec le pharmacien une autre forme ou une autre voie. Sinon, on vérifie que le médicament peut être écrasé : RCP, liste du service, pharmacien en cas de doute."
+    back: "On le signale au médecin, on cherche avec lui ou avec le pharmacien une autre forme ou une autre voie. Sinon, on vérifie que le RCP prévoit l'écrasement. S'il ne dit rien, l'avis du pharmacien est nécessaire."
     sources: [omedit-broyage, has-administration]
 
   - id: ecraser-qui-comment
     tier: 3
     tracks: [infirmier]
     front: "Qui écrase un comprimé, et comment ?"
-    back: "L'infirmier, sur prescription : c'est un acte technique, non une aide à la prise. Les médicaments sont écrasés un à un, juste avant l'administration, et donnés dans de l'eau ou de l'eau gélifiée."
+    back: "L'infirmier, sur prescription : c'est un acte technique, qu'il ne délègue pas à un aide-soignant. Les médicaments sont écrasés un à un, juste avant l'administration, et donnés dans de l'eau ou de l'eau gélifiée."
     sources: [omedit-broyage, omedit-normandie-broyage]
 
   - id: ecraser-soignant
     tier: 3
     tracks: [infirmier, pharmacie]
     front: "Quels risques l'écrasement fait-il courir au soignant, et comment s'en protéger ?"
-    back: "Allergie, par les particules inhalées ou déposées sur la peau ; toxicité avec certains médicaments, comme les anticancéreux pris par la bouche. L'OMéDIT recommande des gants, un masque et une blouse."
+    back: "Allergie, par les particules inhalées ou déposées sur la peau ; toxicité avec certains médicaments, comme les anticancéreux pris par la bouche. Gants, masque et blouse. Une femme enceinte ou qui allaite n'écrase pas un produit tératogène."
     sources: [omedit-broyage]
 
   - id: ecraser-chiffres
     tier: 3
     tracks: [all]
-    front: "Quelles données situent le problème des comprimés écrasés ?"
-    back: "En pédiatrie, dans des études, plus de 70 % des médicaments broyés, écrasés ou coupés ne correspondaient plus à la dose prescrite. Chez les personnes âgées en institution, le broyage concerne une personne sur trois et porte dans 40 % des cas sur des formes non écrasables."
-    sources: [has-administration, omedit-normandie-broyage]
+    front: "Chez les personnes âgées en institution, à quelle fréquence écrase-t-on des comprimés, et avec quelle erreur ?"
+    back: "Selon une étude française, l'écrasement concerne une personne sur trois. Dans 40 % des cas, il porte sur des formes qu'il ne faut pas écraser."
+    sources: [omedit-normandie-broyage]
 
   - id: had-pilulier
     tier: 3
@@ -151,5 +158,5 @@ cards:
     tier: 3
     tracks: [pharmacie]
     front: "Quand peut-on modifier une forme pharmaceutique, d'après l'OMéDIT Centre-Val de Loire ?"
-    back: "Si le résumé des caractéristiques du produit (RCP) le prévoit. Dans les autres cas, un avis pharmaceutique est nécessaire."
+    back: "Si le résumé des caractéristiques du produit (RCP) le prévoit. S'il ne dit rien, un avis pharmaceutique est nécessaire. S'il l'interdit, on cherche une autre forme."
     sources: [omedit-broyage]
