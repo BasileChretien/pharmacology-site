@@ -1,6 +1,7 @@
 // An enzyme inducer or inhibitor is added to a treatment: activity of the enzyme over the days,
-// and the concentration of a drug that this enzyme metabolises. Every number is fictitious;
-// only the pace comes from the lesson: induction is slow to come and to go, inhibition is quick.
+// and the concentration of a drug that this enzyme metabolises. Every number is fictitious
+// and the time scale is shortened: real induction can take weeks to peak and to fade. Only the
+// contrast comes from the lesson: induction is slow to come and to go, inhibition is quick.
 import type { Strings } from '../i18n';
 import { fill, numberFormatter, type Control, type DiagramState, type View } from './diagram';
 import { functionPath, linearScale, samples, type Frame } from './plot';

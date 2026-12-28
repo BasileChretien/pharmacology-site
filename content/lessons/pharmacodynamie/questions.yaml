@@ -34,7 +34,7 @@ questions:
       - { text: "De l'ordre de la milliseconde" }
       - { text: "Quelques secondes" }
       - { text: "Quelques heures" }
-    explanation: "Il faut de l'ordre de la milliseconde pour un canal ionique, quelques secondes pour un récepteur, quelques minutes pour un récepteur-enzyme, quelques heures quand la transcription de l'ADN est en jeu. Chez le patient s'ajoute le temps que met le médicament à atteindre son site d'action."
+    explanation: "Il faut environ une milliseconde pour un canal ionique, quelques secondes pour un récepteur couplé à une protéine G, quelques minutes pour un récepteur-enzyme, quelques heures quand la transcription de l'ADN est en jeu. Chez le patient s'ajoute le temps que met le médicament à atteindre son site d'action."
     sources: [cnpm-cibles, cnpm-dose-effet]
 
   - id: q-puissance
@@ -82,7 +82,7 @@ questions:
     tracks: [all]
     stem: "Un médicament fictif suit la relation E = Emax × C / (CE50 + C). Sa CE50 est de 3 mg/L. Quelle concentration, en mg/L, donne 75 % de l'effet maximal ?"
     answer: "9"
-    explanation: "On cherche C tel que C / (3 + C) = 0,75. Donc C = 0,75 × 3 + 0,75 × C, soit 0,25 × C = 2,25 et C = 9 mg/L. Il faut trois fois la CE50 pour passer de 50 à 75 % de l'effet maximal."
+    explanation: "On cherche C tel que C / (3 + C) = 0,75. Donc C = 0,75 × 3 + 0,75 × C, soit 0,25 × C = 2,25 et C = 9 mg/L. Avec un coefficient de Hill de 1, comme ici, il faut trois fois la CE50 pour passer de 50 à 75 % de l'effet maximal."
     sources: [cnpm-dose-effet]
 
   - id: q-hill
@@ -90,7 +90,7 @@ questions:
     tracks: [all]
     stem: "Un médicament fictif a un effet maximal de 100 %, une CE50 de 2 mg/L et un coefficient de Hill de 2, donc E = Emax × C² / (CE50² + C²). Quel est l'effet, en pourcentage, à la concentration de 6 mg/L ?"
     answer: "90"
-    explanation: "E = 100 × 6² / (2² + 6²) = 100 × 36 / 40 = 90 %. Avec un coefficient de Hill de 1, la même concentration donne 75 %. À 1 mg/L, on passe à l'inverse de 33 % à 20 % : une pente plus forte rapproche l'effet du « tout ou rien »."
+    explanation: "E = 100 × 6² / (2² + 6²) = 100 × 36 / 40 = 90 %. Avec un coefficient de Hill de 1, la même concentration donne 75 %. À l'inverse, à 1 mg/L, on passe de 33 % à 20 % : une pente plus forte rapproche l'effet du « tout ou rien »."
     sources: [cnpm-dose-effet]
 
   - id: q-agoniste-partiel
@@ -113,20 +113,20 @@ questions:
       - { text: "Il la réduit moins que le second", correct: true }
       - { text: "Il la réduit davantage que le second" }
       - { text: "Il la réduit autant que le second" }
-      - { text: "Il l'accélère autant que l'adrénaline" }
+      - { text: "Il ne la modifie pas, car les deux effets s'annulent" }
     explanation: "Un agoniste partiel stimule un peu les récepteurs bêta-adrénergiques, moins que l'adrénaline et la noradrénaline. En pratique, la fréquence et le débit cardiaques sont moins réduits."
     sources: [cnpm-beta-bloquants, cnpm-concentration-effet]
 
   - id: q-affinite
     type: qru
     tracks: [all]
-    stem: "Deux agonistes du même récepteur ont la même affinité. L'activité intrinsèque du second est plus faible. Que montrent leurs courbes concentration-effet ?"
+    stem: "Dans le modèle simple, sans récepteurs de réserve, deux agonistes du même récepteur ont la même affinité. L'activité intrinsèque du second est plus faible. Que montrent leurs courbes concentration-effet ?"
     options:
       - { text: "La même CE50, et un plateau plus bas pour le second", correct: true }
       - { text: "Le même plateau, et une CE50 plus élevée pour le second" }
       - { text: "La même CE50, et un plateau plus haut pour le second" }
       - { text: "Une CE50 plus élevée et un plateau plus bas pour le second" }
-    explanation: "À affinité égale, les CE50 sont identiques. L'activité intrinsèque plus faible abaisse le plateau. Affinité et activité intrinsèque sont indépendantes."
+    explanation: "À affinité égale, et sans récepteurs de réserve, les CE50 sont identiques. L'activité intrinsèque plus faible abaisse le plateau. Affinité et activité intrinsèque sont indépendantes."
     sources: [cnpm-concentration-effet]
 
   - id: q-competitif
@@ -185,25 +185,26 @@ questions:
       - { text: "Potentialisatrice", correct: true }
       - { text: "Additive" }
       - { text: "Additive partielle" }
-    explanation: "La somme des effets pris séparément est de 25 unités. L'effet de l'association (40) lui est supérieur : la synergie est potentialisatrice. À 25 unités elle serait additive ; en dessous, additive partielle."
-    sources: [cnpm-concentration-effet]
+      - { text: "Aucune : c'est un antagonisme" }
+    explanation: "La somme des effets pris séparément est de 25 unités. L'effet de l'association (40) lui est supérieur : la synergie est potentialisatrice. À 25 unités elle serait additive ; entre 15 et 25, additive partielle. Au-dessous de 15, l'association ferait moins que B seul : ce serait un antagonisme."
+    sources: [cnpm-concentration-effet, these-interactions-2008]
 
   - id: q-dose-effet
     type: qru
     tracks: [all]
-    stem: "Pourquoi ne peut-on pas parler de relation dose-effet après une dose unique ?"
+    stem: "Pourquoi est-il difficile de parler de relation dose-effet après une dose unique ?"
     options:
       - { text: "Parce que la concentration, donc l'effet, change au cours du temps pour une même dose", correct: true }
       - { text: "Parce que la concentration est alors directement liée à la dose" }
       - { text: "Parce que la concentration reste constante après une dose unique" }
       - { text: "Parce que l'état d'équilibre est atteint dès la première dose" }
-    explanation: "Après une dose unique, la concentration monte puis redescend et l'effet suit : une même dose donne des effets différents selon le moment. On pourrait tout au plus relier la dose à l'effet maximal observé. À l'état d'équilibre, la concentration est directement liée à la dose."
+    explanation: "Après une dose unique, la concentration monte puis redescend et l'effet suit : une même dose donne des effets différents selon le moment. On peut tout au plus relier la dose au pic d'effet. À l'état d'équilibre, la concentration est directement liée à la dose."
     sources: [cnpm-dose-effet]
 
   - id: q-tolerance
     type: qru
     tracks: [all]
-    stem: "Un patient reçoit un opioïde depuis longtemps, et l'effet de la même dose semble diminuer. Comment s'appelle ce phénomène ?"
+    stem: "Un patient reçoit un opioïde depuis longtemps, et la même dose fait moins d'effet. Comment s'appelle ce phénomène ?"
     options:
       - { text: "La tolérance", correct: true }
       - { text: "L'effet rebond" }
@@ -221,8 +222,8 @@ questions:
       - { text: "Le nombre de récepteurs a baissé sous traitement, et l'adrénaline n'agit plus" }
       - { text: "Le bêta-bloquant est un antagoniste irréversible, et les récepteurs restent bloqués" }
       - { text: "Une tolérance au bêta-bloquant s'est installée" }
-    explanation: "L'exposition prolongée à un antagoniste fait en général augmenter le nombre de récepteurs. À l'arrêt brutal d'un bêta-bloquant, ces récepteurs plus nombreux sont stimulés sans aucun blocage : c'est l'effet rebond. L'arrêt se fait donc par diminution progressive des doses."
-    sources: [cnpm-beta-bloquants, sp-pharmacodynamics]
+    explanation: "L'exposition prolongée à un antagoniste fait en général augmenter le nombre de récepteurs. À l'arrêt brutal d'un bêta-bloquant, ces récepteurs plus nombreux sont stimulés sans aucun blocage : c'est l'effet rebond. Chez l'angineux, l'arrêt brutal peut entraîner des troubles du rythme graves, un infarctus ou une mort subite. L'arrêt se fait donc par diminution progressive des doses."
+    sources: [cnpm-beta-bloquants, sp-pharmacodynamics, rcp-propranolol]
 
   - id: q-agoniste-inverse
     type: qru
@@ -257,7 +258,7 @@ questions:
       - { text: "Elle oscille entre un minimum et un maximum" }
       - { text: "Elle continue de monter tant que dure la perfusion" }
       - { text: "Elle passe par un maximum puis redescend" }
-    explanation: "En perfusion à débit constant, la concentration d'équilibre, une fois atteinte, est permanente pendant toute la perfusion. L'oscillation entre un minimum et un maximum est le propre des prises séparées (voie orale, intramusculaire, bolus intraveineux)."
+    explanation: "En perfusion à débit constant, la concentration d'équilibre, une fois atteinte, est constante pendant toute la perfusion. L'oscillation entre un minimum et un maximum est le propre des prises séparées (voie orale, intramusculaire, bolus intraveineux)."
     sources: [cnpm-dose-effet]
 
   - id: q-anesthesiques
@@ -295,3 +296,35 @@ questions:
       - { text: "Les antagonistes calciques" }
     explanation: "L'aspirine inhibe la cyclooxygénase et les statines la HMG-CoA réductase. La fluoxétine a pour cible un transporteur, celui qui assure la recapture de la sérotonine. Les antagonistes calciques ont pour cible un canal ionique."
     sources: [cnpm-cibles]
+
+  - id: q-index-therapeutique
+    type: calcul
+    tracks: [all]
+    stem: "Un médicament fictif a une dose efficace 50 de 5 mg et une dose toxique 50 de 15 mg. Quel est son index thérapeutique ?"
+    answer: "3"
+    explanation: "Index thérapeutique = dose toxique 50 / dose efficace 50 = 15 / 5 = 3. Le triple de la dose efficace 50 suffit à provoquer un effet toxique chez la moitié des personnes. Plus l'index est grand, plus le médicament est sûr."
+    sources: [index-therapeutique-2022]
+
+  - id: q-naloxone
+    type: qru
+    tracks: [all]
+    stem: "Un patient en surdose de méthadone, un opioïde d'action longue, reçoit de la naloxone dans la veine. Il se réveille et respire bien. Que prévoir ?"
+    options:
+      - { text: "Continuer la surveillance : l'effet de la naloxone peut s'épuiser avant celui de l'opioïde", correct: true }
+      - { text: "Arrêter la surveillance : la naloxone a éliminé l'opioïde" }
+      - { text: "Arrêter la surveillance : la naloxone bloque le récepteur de façon irréversible" }
+      - { text: "Continuer la surveillance : la naloxone va activer à son tour le récepteur" }
+    explanation: "La naloxone est un antagoniste compétitif : elle déplace l'opioïde de son récepteur, sans l'éliminer et sans activer le récepteur. Dans la veine, elle agit 20 à 30 minutes environ. Quand son effet s'épuise, l'opioïde encore présent peut de nouveau ralentir la respiration."
+    sources: [ema-nyxoid, rcp-naloxone, rcp-buprenorphine]
+
+  - id: q-agoniste-partiel-sevrage
+    type: qru
+    tracks: [all]
+    stem: "Une personne dépendante prend de l'héroïne, un agoniste des récepteurs opioïdes. Deux heures plus tard, elle prend de la buprénorphine, un agoniste partiel des mêmes récepteurs. Que craindre ?"
+    options:
+      - { text: "Un syndrome de sevrage : la buprénorphine prend la place de l'héroïne et active moins le récepteur", correct: true }
+      - { text: "Rien : deux agonistes du même récepteur ont toujours le même effet maximal" }
+      - { text: "Un effet rebond : le nombre de récepteurs a augmenté sous héroïne" }
+      - { text: "Une tolérance immédiate : la buprénorphine détruit les récepteurs" }
+    explanation: "Face à un agoniste entier, un agoniste partiel se comporte comme un antagoniste compétitif. Prise moins de 6 heures après l'héroïne, la buprénorphine peut déclencher un syndrome de sevrage : on attend les premiers signes de manque avant de la donner."
+    sources: [rcp-buprenorphine, cnpm-concentration-effet]

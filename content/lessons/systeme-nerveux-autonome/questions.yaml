@@ -7,8 +7,8 @@ questions:
     options:
       - { text: "Le muscle cardiaque, les muscles lisses et les glandes", correct: true }
       - { text: "Les muscles du squelette, sous la commande de la volonté" }
-      - { text: "Uniquement le rythme du cœur" }
-      - { text: "Uniquement la digestion" }
+      - { text: "Le muscle cardiaque et les muscles du squelette, mais pas les glandes" }
+      - { text: "Les glandes et les muscles lisses, mais pas le muscle cardiaque" }
     explanation: "Le système nerveux autonome règle, sans la volonté, le muscle cardiaque, les muscles lisses et les glandes."
     sources: [sp-sna]
 
@@ -101,12 +101,12 @@ questions:
     tracks: [all]
     stem: "Que libère la médullosurrénale dans le sang ?"
     options:
-      - { text: "De l'adrénaline", correct: true }
-      - { text: "De l'acétylcholine" }
-      - { text: "De la rénine" }
-      - { text: "De l'insuline" }
-    explanation: "Les cellules de la médullosurrénale libèrent de l'adrénaline dans la circulation, ce qui étend l'action du sympathique à de nombreux organes."
-    sources: [sp-sna]
+      - { text: "De l'adrénaline et de la noradrénaline", correct: true }
+      - { text: "De l'acétylcholine, comme les neurones préganglionnaires" }
+      - { text: "De la noradrénaline seule, comme les neurones postganglionnaires" }
+      - { text: "De la rénine, qui fait monter la pression artérielle" }
+    explanation: "Les cellules de la médullosurrénale libèrent de l'adrénaline, et aussi de la noradrénaline, dans la circulation, ce qui étend l'action du sympathique à de nombreux organes. La rénine vient du rein."
+    sources: [sp-sna, openstax-sna, cnpm-beta-bloquants]
 
   - id: q-recepteurs
     type: qru
@@ -165,8 +165,8 @@ questions:
       - { text: "Le blocage des récepteurs bêta-1 et bêta-2 à parts égales" }
       - { text: "La sélectivité pour les récepteurs bêta-2" }
       - { text: "Le blocage des récepteurs alpha-1" }
-    explanation: "Les bronches portent des récepteurs bêta-2. Un bêta-bloquant cardiosélectif, sélectif des récepteurs bêta-1, diminue le risque de bronchoconstriction. L'asthme contre-indique les bêta-bloquants non cardiosélectifs, et l'asthme sévère tous les bêta-bloquants."
-    sources: [cnpm-beta-bloquants]
+    explanation: "Les bronches portent des récepteurs bêta-2. Un bêta-bloquant cardiosélectif, sélectif des récepteurs bêta-1, diminue le risque de bronchoconstriction. Il ne supprime pas le risque : on l'évite, sauf si un motif clinique le justifie, à la dose la plus faible possible et sous surveillance étroite. L'asthme contre-indique les bêta-bloquants non cardiosélectifs, et l'asthme sévère tous les bêta-bloquants."
+    sources: [cnpm-beta-bloquants, rcp-bisoprolol]
 
   - id: q-beta2-mimetique
     type: qru
@@ -201,20 +201,20 @@ questions:
       - { text: "La constipation", correct: true }
       - { text: "La mydriase", correct: true }
       - { text: "La diarrhée" }
-    explanation: "Les effets atropiniques viennent du blocage des récepteurs muscariniques : bouche sèche, constipation, troubles pour uriner, mydriase, troubles de l'accommodation."
+    explanation: "Les effets atropiniques viennent du blocage des récepteurs muscariniques : bouche sèche, constipation, difficultés à uriner, mydriase, troubles de l'accommodation."
     sources: [cnpm-anticholinergiques]
 
   - id: q-atropiniques-age
     type: qru
     tracks: [all]
-    stem: "Chez quel patient les effets atropiniques centraux, comme la confusion, sont-ils surtout à craindre ?"
+    stem: "Une patiente fictive de 84 ans devient confuse. Elle prend un antidépresseur tricyclique, et on vient d'ajouter de l'oxybutynine pour sa vessie. Quelle explication chercher parmi ses médicaments ?"
     options:
-      - { text: "Le sujet âgé", correct: true }
-      - { text: "L'adolescent" }
-      - { text: "L'adulte jeune" }
-      - { text: "Ils ne dépendent pas de l'âge" }
-    explanation: "La confusion, le délire, les hallucinations et les troubles de la mémoire surviennent surtout chez le sujet âgé."
-    sources: [cnpm-anticholinergiques]
+      - { text: "Les effets atropiniques des deux médicaments s'additionnent", correct: true }
+      - { text: "L'oxybutynine augmente l'acétylcholine dans le cerveau" }
+      - { text: "L'antidépresseur supprime l'effet de l'oxybutynine" }
+      - { text: "Aucune : les effets atropiniques ne touchent que la bouche et l'intestin" }
+    explanation: "Les deux médicaments bloquent les récepteurs muscariniques, et leurs effets indésirables s'additionnent. La confusion, le délire, les hallucinations et les troubles de la mémoire surviennent surtout chez le sujet âgé. Une confusion peut avoir d'autres causes : on les cherche aussi."
+    sources: [cnpm-anticholinergiques, rcp-trihexyphenidyle, rcp-oxybutynine]
 
   - id: q-anticholinesterasique
     type: qru
@@ -237,7 +237,7 @@ questions:
       - { text: "L'adrénaline" }
       - { text: "La dobutamine" }
       - { text: "L'isoprénaline" }
-    explanation: "La noradrénaline a un effet majeur sur les récepteurs alpha, mineur sur les récepteurs bêta-1 et aucun sur les récepteurs bêta-2. L'adrénaline a aussi un effet modéré sur les récepteurs bêta-2. La dobutamine et l'isoprénaline n'ont pas d'effet alpha."
+    explanation: "La noradrénaline a un effet majeur sur les récepteurs alpha, plus faible sur les récepteurs bêta-1 et aucun sur les récepteurs bêta-2. L'adrénaline a aussi un effet modéré sur les récepteurs bêta-2. La dobutamine et l'isoprénaline n'ont pas d'effet alpha."
     sources: [cnpm-catecholamines]
 
   - id: q-asi
@@ -261,8 +261,8 @@ questions:
       - { text: "Elle est toujours corrigée plus vite" }
       - { text: "Ses signes d'alerte sont plus marqués" }
       - { text: "Elle ne peut plus survenir, car le bêta-bloquant diminue la sécrétion d'insuline" }
-    explanation: "Lors d'une hypoglycémie, l'adrénaline stimule des récepteurs bêta et le foie produit du glucose. Le bêta-bloquant freine cette réponse, et il peut masquer les palpitations et les tremblements qui alertent le patient. Il peut donc aggraver une hypoglycémie, bien qu'il diminue la sécrétion d'insuline."
-    sources: [cnpm-beta-bloquants]
+    explanation: "Lors d'une hypoglycémie, l'adrénaline stimule des récepteurs bêta et le foie produit du glucose. Le bêta-bloquant freine cette réponse, et il peut masquer les palpitations et les tremblements qui alertent le patient. Il peut donc aggraver une hypoglycémie, bien qu'il diminue la sécrétion d'insuline. L'absence de signe ne rassure pas : au moindre doute, on mesure la glycémie."
+    sources: [cnpm-beta-bloquants, rcp-propranolol]
 
   - id: q-surveillance-beta-bloquant
     type: qrm
@@ -283,8 +283,8 @@ questions:
     options:
       - { text: "Il se relâche", correct: true }
       - { text: "Il se contracte" }
-      - { text: "Aucun : l'utérus ne porte pas de récepteurs bêta-2" }
-      - { text: "Il se contracte, puis se relâche" }
+      - { text: "Il ne change pas : seule l'ocytocine agit sur lui" }
+      - { text: "Il se contracte, comme celui des vaisseaux sous l'effet alpha" }
     explanation: "La stimulation des récepteurs bêta-2 relâche le muscle lisse de l'utérus. La tocolyse est la suppression des contractions de l'utérus par un médicament."
     sources: [cnpm-beta-bloquants, cnpm-tocolytiques]
 
@@ -293,12 +293,12 @@ questions:
     tracks: [odontologie]
     stem: "Un patient sous anticholinergique se plaint d'une bouche sèche. Quels autres médicaments peuvent accentuer cet effet ?"
     options:
-      - { text: "Les antihistaminiques et les antispasmodiques", correct: true }
+      - { text: "Les antihistaminiques et les antidépresseurs tricycliques", correct: true }
       - { text: "Les anticholinestérasiques" }
       - { text: "Les bêta-2 mimétiques" }
       - { text: "Les alpha-bloquants" }
-    explanation: "Les antihistaminiques et les antispasmodiques ont aussi des propriétés anticholinergiques : leurs effets indésirables s'ajoutent."
-    sources: [cnpm-anticholinergiques]
+    explanation: "Les antihistaminiques, les antispasmodiques et les antidépresseurs tricycliques ont aussi des propriétés anticholinergiques : leurs effets indésirables s'ajoutent."
+    sources: [cnpm-anticholinergiques, rcp-trihexyphenidyle]
 
   - id: q-lever
     type: qru
@@ -340,14 +340,14 @@ questions:
   - id: q-beta2-tachycardie
     type: qru
     tracks: [all]
-    stem: "Un patient a le cœur qui bat vite après l'inhalation d'un bêta-2 mimétique. Quelle explication retenir ?"
+    stem: "Un patient a le cœur qui bat vite après avoir inhalé un bêta-2 mimétique, à la dose habituelle. Comment un médicament sélectif des récepteurs bêta-2 peut-il agir sur le cœur ?"
     options:
       - { text: "L'oreillette porte des récepteurs bêta-2", correct: true }
-      - { text: "Le médicament manque de sélectivité et stimule les récepteurs bêta-1" }
+      - { text: "Le cœur ne porte que des récepteurs bêta-1, et le médicament les stimule tous" }
       - { text: "Le médicament bloque les récepteurs muscariniques du cœur" }
       - { text: "Le médicament stimule les récepteurs alpha du cœur" }
-    explanation: "La tachycardie sous bêta-2 mimétique ne vient pas d'un manque de sélectivité : des récepteurs bêta-2 existent dans l'oreillette. Cet effet est peu fréquent après inhalation et, le plus souvent, passager."
-    sources: [cnpm-beta2]
+    explanation: "Des récepteurs bêta-2 existent aussi dans l'oreillette du cœur : la tachycardie ne prouve donc pas un manque de sélectivité. Cet effet est fréquent et, le plus souvent, passager."
+    sources: [cnpm-beta2, rcp-salbutamol]
 
   - id: q-mydriase
     type: qroc
@@ -366,8 +366,8 @@ questions:
       - { text: "Le médicament s'accumule dans l'organisme après l'arrêt" }
       - { text: "Les récepteurs bêta ont disparu pendant le traitement" }
       - { text: "Les récepteurs alpha-1 se bloquent à leur tour" }
-    explanation: "Sous bêta-bloquant, les cellules portent davantage de récepteurs bêta. À l'arrêt brutal, les catécholamines les stimulent sans frein, ce qui peut aggraver la maladie traitée. Les doses se diminuent donc peu à peu."
-    sources: [cnpm-beta-bloquants]
+    explanation: "Sous bêta-bloquant, les cellules portent davantage de récepteurs bêta. À l'arrêt brutal, les catécholamines les stimulent sans frein, ce qui peut aggraver la maladie traitée. Chez un patient qui a un angor, cela peut aller jusqu'à des troubles du rythme graves, un infarctus ou une mort subite. Les doses se diminuent donc peu à peu."
+    sources: [cnpm-beta-bloquants, rcp-propranolol]
 
   - id: q-decongestionnant
     type: qru
@@ -398,8 +398,8 @@ questions:
       - { text: "Ils restent le traitement de référence" }
       - { text: "Ils s'emploient en association avec l'atosiban" }
       - { text: "Ils sont réservés aux patientes qui ont une maladie du cœur" }
-    explanation: "Ces bêta-2 mimétiques ont longtemps été le traitement de référence. Leur balance bénéfice/risque est défavorable face à l'atosiban et à la nifédipine : en stimulant les récepteurs bêta d'autres tissus, ils peuvent donner tachycardie, troubles du rythme, hyperglycémie et hypokaliémie."
-    sources: [cnpm-tocolytiques]
+    explanation: "Ces bêta-2 mimétiques ont longtemps été le traitement de référence. Leur balance bénéfice/risque est défavorable face à l'atosiban et à la nifédipine : en stimulant les récepteurs bêta d'autres tissus, ils peuvent donner tachycardie, troubles du rythme, hyperglycémie et hypokaliémie. Une maladie des artères coronaires contre-indique le salbutamol dans cet usage."
+    sources: [cnpm-tocolytiques, prematurite-cngof-2016, rcp-salbutamol-perfusion]
 
   - id: q-anesthesique-adrenaline
     type: qru
@@ -412,3 +412,15 @@ questions:
       - { text: "Elle stimule les récepteurs bêta-2 et relâche les muscles" }
     explanation: "L'adrénaline resserre les vaisseaux par les récepteurs alpha. L'anesthésique passe moins vite dans le sang : l'anesthésie dure plus longtemps et la toxicité de l'anesthésique diminue. La vasoconstriction locale a ses propres effets indésirables."
     sources: [cnpm-anesthesiques-locaux, cnpm-catecholamines]
+
+  - id: q-dentaire-beta-bloquant
+    type: qru
+    tracks: [odontologie]
+    stem: "Un patient fictif sous propranolol a besoin d'une anesthésie dentaire. L'anesthésique contient de l'adrénaline. Quel risque prévoir ?"
+    options:
+      - { text: "Une montée de la pression artérielle et un ralentissement du cœur", correct: true }
+      - { text: "Une chute de la pression artérielle, car les récepteurs alpha sont bloqués" }
+      - { text: "Aucun, car le propranolol bloque tous les effets de l'adrénaline" }
+      - { text: "Une anesthésie plus courte, car les vaisseaux se dilatent" }
+    explanation: "Le propranolol bloque les récepteurs bêta-1 et bêta-2, pas les récepteurs alpha : l'adrénaline resserre les vaisseaux sans contrepoids. Le RCP de l'articaïne avec adrénaline demande de réduire la dose. On aspire avant d'injecter, lentement."
+    sources: [rcp-articaine, cnpm-beta-bloquants]

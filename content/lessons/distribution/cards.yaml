@@ -4,7 +4,7 @@ cards:
   - id: dist-definition
     tier: 1
     tracks: [all]
-    front: "Quels sont les deux temps de la distribution d'un médicament ?"
+    front: "Quelles sont les deux étapes de la distribution d'un médicament ?"
     back: "Le transport dans le sang, puis le passage dans les tissus."
     sources: [cnpm-etapes]
 
@@ -32,8 +32,8 @@ cards:
   - id: liaison-forte
     tier: 1
     tracks: [all]
-    front: "À partir de quel pourcentage de liaison aux protéines considère-t-on qu'un médicament est fortement lié ?"
-    back: "Au-delà de 75 %."
+    front: "Selon le Collège national de pharmacologie médicale, au-delà de quel pourcentage de liaison aux protéines un médicament est-il fortement lié ?"
+    back: "75 %."
     sources: [cnpm-etapes]
 
   - id: liaison-facteurs
@@ -137,7 +137,7 @@ cards:
   - id: vd-variation
     tier: 1
     tracks: [all]
-    front: "À dose égale, que devient la concentration d'un médicament quand son volume de distribution augmente ?"
+    front: "À dose égale, que devient la concentration d'un médicament juste après une injection intraveineuse, quand son volume de distribution augmente ?"
     back: "Elle diminue. Elle augmente quand le volume de distribution diminue."
     sources: [cnpm-parametres]
 
@@ -145,15 +145,15 @@ cards:
     tier: 3
     tracks: [all]
     front: "Un médicament en déplace un autre de sa liaison aux protéines du plasma. Pourquoi les conséquences cliniques sont-elles faibles ?"
-    back: "Parce que la forme libre est aussi celle qui est éliminée : la part éliminée augmente elle aussi et les concentrations ne changent que de façon passagère. Le médicament détaché se fixe aussi sur une autre protéine."
+    back: "Parce que la forme libre est aussi celle qui est éliminée : la quantité éliminée augmente elle aussi et les concentrations ne changent que de façon passagère. Le médicament détaché se fixe aussi sur une autre protéine."
     sources: [cnpm-etapes]
 
   - id: hypoalbuminemie
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
-    front: "Hypoalbuminémie sévère et médicament très lié : que peut-on observer sur ses concentrations sanguines ?"
-    back: "Des concentrations plus faibles que chez un sujet sain."
-    sources: [cnpm-etapes]
+    front: "Hypoalbuminémie sévère et médicament très lié : la concentration totale est basse. Faut-il augmenter la dose ?"
+    back: "Pas sur ce seul chiffre. La liaison baisse et la fraction libre augmente : la concentration totale peut être basse alors que la forme libre, seule active, ne l'est pas. Pour la phénytoïne, il est préférable de mesurer la concentration libre."
+    sources: [cnpm-etapes, rcp-prodilantin]
 
   - id: vd-exemples
     tier: 3
@@ -166,15 +166,22 @@ cards:
     tier: 3
     tracks: [medecine, pharmacie]
     front: "Que devient le volume de distribution d'un médicament liposoluble chez le sujet obèse ? Donnez un exemple."
-    back: "Il augmente. Exemple : le propofol."
-    sources: [cnpm-parametres]
+    back: "Il augmente. Exemple : le propofol. Cela ne veut pas dire que la dose se calcule sur le poids total : la concentration pourrait être trop forte."
+    sources: [cnpm-parametres, erstad-2020]
 
   - id: poids-dose
     tier: 3
     tracks: [infirmier]
     front: "Pourquoi une dose par kilogramme se calcule-t-elle, selon le médicament, sur le poids total ou sur le poids idéal ?"
-    back: "Parce que le volume de distribution change avec la corpulence selon le médicament : celui d'un médicament liposoluble augmente chez le sujet obèse."
-    sources: [cnpm-parametres]
+    back: "Parce que tous les médicaments ne gagnent pas la graisse. Un médicament hydrophile qui se distribue dans la masse maigre se dose sur le poids idéal ; le volume de distribution d'un médicament liposoluble augmente chez le sujet obèse. Certains, comme la gentamicine, demandent un poids corrigé, entre les deux."
+    sources: [cnpm-parametres, cnpm-variabilites, rcp-gentamicine]
+
+  - id: gentamicine-poids-corrige
+    tier: 3
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Sur quel poids calcule-t-on la dose de gentamicine chez l'adulte obèse ?"
+    back: "Sur le poids corrigé : poids idéal + 0,43 × (poids total − poids idéal)."
+    sources: [rcp-gentamicine]
 
   - id: grossesse-vd
     tier: 3

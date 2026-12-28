@@ -7,10 +7,10 @@ questions:
     stem: "Quelle proposition définit la biodisponibilité d'un médicament ?"
     options:
       - { text: "La part de la dose qui arrive sous forme inchangée dans la circulation générale, et la vitesse de cette arrivée", correct: true }
-      - { text: "Le volume de plasma totalement épuré du médicament par unité de temps" }
-      - { text: "La fraction du médicament liée aux protéines plasmatiques" }
-      - { text: "Le temps nécessaire pour que la concentration plasmatique diminue de moitié" }
-    explanation: "La biodisponibilité associe une quantité (la fraction F) et une vitesse (Cmax, Tmax). Les autres propositions définissent la clairance, la fixation protéique et la demi-vie."
+      - { text: "La part de la dose qui traverse la barrière digestive, transformée ensuite ou non par le foie" }
+      - { text: "La part de la dose qui se dissout dans le tube digestif, et la vitesse de cette dissolution" }
+      - { text: "La part de la dose qui est transformée par l'intestin et le foie avant la circulation générale" }
+    explanation: "La biodisponibilité associe une quantité (la fraction F) et une vitesse (Cmax, Tmax). F compte ce qui arrive inchangé, donc après la libération, la résorption et le premier passage. Les autres propositions décrivent la résorption, la libération et l'effet de premier passage."
     sources: [cnpm-etapes, cnpm-parametres]
 
   - id: q-etapes
@@ -40,13 +40,24 @@ questions:
   - id: q-acide-faible
     type: qru
     tracks: [all]
-    stem: "Où la résorption d'un acide faible est-elle favorisée ?"
+    stem: "Où un acide faible est-il le plus sous forme non ionisée ?"
     options:
-      - { text: "Dans l'estomac, où il est surtout sous forme non ionisée", correct: true }
-      - { text: "Dans l'intestin, où il est surtout sous forme non ionisée" }
-      - { text: "Dans l'estomac, où il est surtout sous forme ionisée" }
-    explanation: "Un acide faible est essentiellement non ionisé en milieu acide, et seule la forme non ionisée traverse la membrane."
-    sources: [cnpm-etapes]
+      - { text: "Dans l'estomac, où le pH est le plus bas", correct: true }
+      - { text: "Dans l'intestin, où le pH est plus élevé" }
+      - { text: "Autant dans l'un que dans l'autre : le pH ne change que les bases faibles" }
+    explanation: "Un acide faible est essentiellement non ionisé en milieu acide, et seule la forme non ionisée traverse la membrane : cela favorise sa résorption dans l'estomac. La plus grande partie est pourtant le plus souvent résorbée dans l'intestin grêle, par sa surface bien plus grande."
+    sources: [cnpm-etapes, cahyani-2025]
+
+  - id: q-site-resorption
+    type: qru
+    tracks: [all]
+    stem: "L'aspirine est un acide faible, surtout non ionisé dans l'estomac. Où serait-elle pourtant résorbée pour la plus grande part ?"
+    options:
+      - { text: "Au début de l'intestin grêle", correct: true }
+      - { text: "Dans l'estomac, car un acide faible ne traverse que là" }
+      - { text: "Dans le gros intestin, car le pH y est le plus élevé" }
+    explanation: "Le pH dit où la forme non ionisée est la plus abondante, pas où passe la plus grande quantité. L'estomac a une surface limitée et le médicament le quitte vite ; la surface de l'intestin grêle est immense. Pour l'aspirine, ce lieu est l'explication la plus probable de sa résorption rapide ; il n'est pas prouvé."
+    sources: [cahyani-2025, levitt-2013]
 
   - id: q-pgp
     type: qru
@@ -62,13 +73,13 @@ questions:
   - id: q-prodrogue
     type: qru
     tracks: [all]
-    stem: "Un médicament fictif est une prodrogue, transformée lors du premier passage hépatique. Que produit pour lui cette transformation ?"
+    stem: "Un médicament fictif est un promédicament (ou prodrogue), transformé lors du premier passage hépatique. Que fait apparaître cette transformation ?"
     options:
       - { text: "La forme active du médicament", correct: true }
       - { text: "Une perte de médicament actif, comme pour les autres médicaments" }
-      - { text: "Rien : une prodrogue atteint la circulation générale sous forme inchangée pour agir" }
-    explanation: "Une prodrogue est inactive et c'est son métabolite qui est actif. Quand la transformation a lieu lors du premier passage, celui-ci fait apparaître la forme active : il n'est pas toujours une perte."
-    sources: [cnpm-etapes]
+      - { text: "Rien : un promédicament atteint la circulation générale sous forme inchangée pour agir" }
+    explanation: "Un promédicament est inactif ou peu actif, et c'est son métabolite qui est actif. Quand la transformation a lieu lors du premier passage, celui-ci fait apparaître la forme active : il n'est pas toujours une perte."
+    sources: [cnpm-etapes, ema-bioequivalence-2010]
 
   - id: q-epp
     type: qrm
@@ -110,6 +121,14 @@ questions:
     explanation: "Dose orale = dose intraveineuse / F. Quand F est proche de 1, la dose orale est proche de la dose intraveineuse. Le double correspondrait à une biodisponibilité de 50 %."
     sources: [cnpm-parametres]
 
+  - id: q-relais-inverse
+    type: calcul
+    tracks: [all]
+    stem: "Un patient fictif avale 60 mg de morphine par jour. Selon le document officiel du médicament (RCP), la dose intraveineuse est le tiers de la dose orale. Quelle dose intraveineuse, en mg par jour, donne la même exposition ?"
+    answer: "20"
+    explanation: "60 / 3 = 20 mg. La biodisponibilité orale de la morphine est de 30 % par rapport à la voie intraveineuse. Injecter les 60 mg tels quels donnerait environ trois fois trop de morphine : un surdosage."
+    sources: [rcp-skenan]
+
   - id: q-tmax
     type: qru
     tracks: [all]
@@ -140,9 +159,20 @@ questions:
       - { text: "La vitesse de la vidange gastrique", correct: true }
       - { text: "Un repas riche en graisses", correct: true }
       - { text: "Des vomissements", correct: true }
-      - { text: "La vitesse d'injection" }
-    explanation: "Le pH de l'estomac, la vidange gastrique, les mouvements de l'intestin, l'alimentation et les vomissements font varier l'absorption orale. La vitesse d'injection ne concerne que la voie intraveineuse."
+      - { text: "La fixation du médicament aux protéines du sang" }
+    explanation: "Le pH de l'estomac, la vidange gastrique, les mouvements de l'intestin, l'alimentation et les vomissements font varier l'absorption orale. La fixation aux protéines du sang vient après : elle concerne un médicament déjà absorbé."
     sources: [cnpm-etapes, cnpm-variabilite-pk]
+
+  - id: q-chelation
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif avale en même temps un comprimé de ciprofloxacine (antibiotique) et un comprimé de fer. Quel est le risque ?"
+    options:
+      - { text: "Moins de ciprofloxacine dans le sang, car le fer la fixe dans le tube digestif", correct: true }
+      - { text: "Plus de ciprofloxacine dans le sang, car le fer inhibe les enzymes de l'intestin" }
+      - { text: "Aucun, car deux médicaments ne se gênent pas dans la diffusion passive" }
+    explanation: "Le fer, le calcium, le magnésium ou l'aluminium réduisent l'absorption de la ciprofloxacine : la part fixée (chélation) n'est pas résorbée. On prend la ciprofloxacine 1 à 2 heures avant eux, ou au moins 4 heures après."
+    sources: [rcp-ciprofloxacine]
 
   - id: q-cirrhose
     type: qru
@@ -156,12 +186,16 @@ questions:
     sources: [cnpm-variabilite-pk]
 
   - id: q-pamplemousse
-    type: calcul
+    type: qru
     tracks: [medecine, pharmacie]
-    stem: "Avec le jus de pamplemousse, la biodisponibilité de la félodipine passe de 15 à 45 %. Par combien l'exposition est-elle multipliée ?"
-    answer: "3"
-    explanation: "45 / 15 = 3. Le jus de pamplemousse inhibe le cytochrome P450 3A4 de l'intestin, donc l'effet de premier passage intestinal."
-    sources: [cnpm-etapes]
+    stem: "La biodisponibilité orale de la félodipine est de 15 %. Un patient prend sa dose habituelle avec du jus de pamplemousse, et cette biodisponibilité passe à 45 %. Que devient l'exposition, et pourquoi ?"
+    options:
+      - { text: "Elle triple, car le jus inhibe une enzyme de l'intestin", correct: true }
+      - { text: "Elle triple, car le jus accélère la vidange de l'estomac" }
+      - { text: "Elle est divisée par trois, car le jus stimule une enzyme de l'intestin" }
+      - { text: "Elle ne change pas, car la dose avalée est la même" }
+    explanation: "45 / 15 = 3. Le jus de pamplemousse inhibe le cytochrome P450 3A4 de l'intestin, donc l'effet de premier passage intestinal. La félodipine ne se prend pas en même temps que ce jus."
+    sources: [cnpm-etapes, rcp-felodipine]
 
   - id: q-interactions
     type: qru
@@ -174,26 +208,37 @@ questions:
     explanation: "Une biodisponibilité de 15 % peut être multipliée par trois, comme celle de la félodipine avec le jus de pamplemousse ; une biodisponibilité de 90 % ne peut guère augmenter."
     sources: [cnpm-etapes]
 
+  - id: q-inducteur
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Une personne greffée prend du tacrolimus. Elle ajoute du millepertuis, un inducteur du CYP3A4. Quel est le risque principal ?"
+    options:
+      - { text: "Le tacrolimus baisse, et la greffe risque d'être rejetée", correct: true }
+      - { text: "Le tacrolimus monte, avec un risque de surdosage, comme avec le pamplemousse" }
+      - { text: "Rien ne change, car le millepertuis est une plante" }
+    explanation: "Un inducteur augmente la quantité d'enzyme : moins de tacrolimus arrive et reste dans le sang. Le RCP du tacrolimus demande d'éviter le millepertuis. Le pamplemousse, lui, inhibe l'enzyme et fait monter le tacrolimus : il est aussi à éviter."
+    sources: [rcp-tacrolimus]
+
   - id: q-bioequivalence
     type: qrm
     tracks: [pharmacie]
-    stem: "Sur quels paramètres porte la comparaison de deux formes pour établir leur bioéquivalence ?"
+    stem: "Bioéquivalence de deux formes orales à libération immédiate : pour la plupart des médicaments, quels paramètres doivent respecter l'intervalle de 80,00 à 125,00 % ?"
     options:
-      - { text: "La fraction absorbée (F)", correct: true }
+      - { text: "L'aire sous la courbe (ASC)", correct: true }
       - { text: "La concentration maximale (Cmax)", correct: true }
-      - { text: "Le délai du pic (Tmax)", correct: true }
+      - { text: "Le délai du pic (Tmax)" }
       - { text: "Le volume de distribution" }
       - { text: "La demi-vie d'élimination" }
-    explanation: "La biodisponibilité relative compare F, Cmax et Tmax de deux formes données par la même voie. Des paramètres comparables, avec un écart maximal admis de 20 % sur chacun, définissent la bioéquivalence."
-    sources: [cnpm-parametres]
+    explanation: "Pour l'ASC et pour Cmax, c'est l'intervalle de confiance à 90 % du rapport entre les deux formes qui doit tenir entre 80,00 et 125,00 %. Tmax est relevé, mais n'entre pas dans ce critère, sauf cas où il est important que l'effet commence vite."
+    sources: [ich-m13a]
 
   - id: q-f-relative
     type: calcul
     tracks: [pharmacie]
-    stem: "Un comprimé fictif et un sirop de référence sont donnés par voie orale, à la même dose. L'aire sous la courbe est de 45 mg·h/L avec le comprimé et de 50 mg·h/L avec le sirop. Quelle est la fraction absorbée relative du comprimé, en pourcentage ?"
+    stem: "Un comprimé fictif et un sirop de référence sont donnés par voie orale, à la même dose. L'aire sous la courbe est de 45 mg·h/L avec le comprimé et de 50 mg·h/L avec le sirop. Quelle est la biodisponibilité relative (F_R) du comprimé, en pourcentage ?"
     answer: "90"
-    explanation: "À doses égales, la fraction absorbée relative = ASC de la forme étudiée / ASC de la forme de référence = 45 / 50 = 0,9, soit 90 %. L'écart de 10 % est inférieur aux 20 % admis ; il reste à comparer les Cmax et les Tmax."
-    sources: [cnpm-parametres]
+    explanation: "À doses égales, F_R = ASC de la forme étudiée / ASC de la forme de référence = 45 / 50 = 0,9, soit 90 %. Cette valeur ne suffit pas à conclure à la bioéquivalence : il faut que l'intervalle de confiance à 90 % du rapport tienne entre 80,00 et 125,00 %, pour l'ASC et pour Cmax."
+    sources: [cnpm-parametres, ich-m13a]
 
   - id: q-forme
     type: qru
@@ -203,8 +248,8 @@ questions:
       - { text: "Ouvrir la gélule et mélanger son contenu à l'alimentation" }
       - { text: "Vérifier si cette forme peut être ouverte, car cela peut changer fortement l'exposition", correct: true }
       - { text: "Doubler l'intervalle entre deux prises" }
-    explanation: "La vitesse de résorption tient à la façon dont le médicament est fabriqué. Une gélule ouverte n'est plus la forme prévue, et l'exposition du patient au médicament peut être très différente, par exemple avec un pic de concentration plus élevé et plus précoce."
-    sources: [cnpm-voies, cnpm-etapes]
+    explanation: "La vitesse de résorption tient à la façon dont le médicament est fabriqué. Une gélule ouverte n'est plus la forme prévue, et l'exposition du patient au médicament peut être très différente. On vérifie dans le résumé des caractéristiques du produit (RCP) et la liste des médicaments écrasables, puis on prévient le médecin et le pharmacien : une autre forme existe peut-être. Écraser les microgranules d'une gélule de morphine à libération prolongée peut être mortel."
+    sources: [cnpm-voies, rcp-skenan, omedit-deglutition-2024, broyage-rothschild-2023]
 
   - id: q-gastroresistant-ecrase
     type: qru
@@ -212,9 +257,9 @@ questions:
     stem: "Un comprimé gastrorésistant est écrasé avant d'être donné. Quel est le risque propre à cette forme ?"
     options:
       - { text: "Le principe actif n'est plus protégé et l'acidité de l'estomac peut le détruire", correct: true }
-      - { text: "La libération devient prolongée" }
+      - { text: "La dose prévue pour toute la journée est libérée d'un coup" }
       - { text: "Le médicament échappe à l'effet de premier passage hépatique" }
-    explanation: "L'enrobage gastrorésistant protège un principe actif détruit en milieu acide et déplace sa libération vers l'intestin. Écrasé, le comprimé n'assure plus cette protection."
+    explanation: "Libérer d'un coup la dose de la journée est le risque d'une forme à libération prolongée. L'enrobage gastrorésistant protège un principe actif détruit en milieu acide et déplace sa libération vers l'intestin. Écrasé, le comprimé n'assure plus cette protection."
     sources: [cnpm-etapes]
 
   - id: q-nouveau-ne
@@ -233,9 +278,9 @@ questions:
     tracks: [odontologie, reeducation]
     stem: "Un patient qui applique un médicament localement décrit un effet inattendu, à distance du site d'application. Quelle lecture est exacte ?"
     options:
-      - { text: "Le traitement local ne peut pas être en cause, puisqu'il agit sur place" }
+      - { text: "Le traitement local n'est pas en cause : la voie locale sert à supprimer les effets à distance" }
       - { text: "Le traitement local peut être en cause : un passage du médicament dans le sang est toujours possible", correct: true }
-      - { text: "Le traitement local ne peut être en cause que s'il est appliqué sur une muqueuse, pas sur la peau" }
+      - { text: "Le traitement local est en cause seulement s'il est appliqué sur une muqueuse, car la peau est étanche" }
     explanation: "La voie locale apporte le médicament là où l'on veut qu'il agisse et limite les effets à distance, mais un passage dans le sang reste toujours possible, à travers une muqueuse comme à travers la peau."
     sources: [cnpm-etapes, cnpm-voies]
 

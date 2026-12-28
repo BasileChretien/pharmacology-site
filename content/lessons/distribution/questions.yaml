@@ -7,8 +7,8 @@ questions:
     stem: "Dans le plasma, quelle forme d'un médicament peut atteindre sa cible ?"
     options:
       - { text: "La forme libre", correct: true }
-      - { text: "La forme liée à l'albumine" }
-      - { text: "Les deux formes, de la même façon" }
+      - { text: "La forme liée, que l'albumine transporte jusqu'à la cible" }
+      - { text: "Les deux formes, car la liaison est réversible" }
     explanation: "Seule la forme libre est active. La forme liée ne traverse pas les membranes : elle constitue une réserve."
     sources: [cnpm-etapes]
 
@@ -23,13 +23,13 @@ questions:
   - id: q-liaison-forte
     type: qru
     tracks: [all]
-    stem: "À partir de quel pourcentage de liaison aux protéines plasmatiques considère-t-on qu'un médicament est fortement lié ?"
+    stem: "Selon le Collège national de pharmacologie médicale, au-delà de quel pourcentage de liaison aux protéines plasmatiques un médicament est-il fortement lié ?"
     options:
       - { text: "50 %" }
       - { text: "75 %", correct: true }
       - { text: "90 %" }
       - { text: "95 %" }
-    explanation: "On considère qu'un médicament est fortement lié quand son pourcentage de liaison dépasse 75 %."
+    explanation: "Le Collège retient un pourcentage de liaison supérieur à 75 %. C'est une convention."
     sources: [cnpm-etapes]
 
   - id: q-deplacement
@@ -40,7 +40,7 @@ questions:
       - { text: "Une hausse durable de la forme libre du médicament déplacé, donc de son effet" }
       - { text: "Un changement passager des concentrations, sans grande conséquence clinique", correct: true }
       - { text: "Une élimination ralentie du médicament déplacé, car sa forme libre n'est pas éliminée" }
-    explanation: "La forme libre est aussi celle qui est éliminée : quand sa part augmente, la part éliminée augmente elle aussi, et les concentrations ne changent que de façon passagère. La première réponse est l'idée ancienne."
+    explanation: "La forme libre est aussi celle qui est éliminée : quand sa part augmente, la quantité éliminée augmente elle aussi, et les concentrations ne changent que de façon passagère. La première réponse est l'idée ancienne."
     sources: [cnpm-etapes]
 
   - id: q-tissus
@@ -63,9 +63,21 @@ questions:
     options:
       - { text: "Non ionisée : c'est la forme qui franchit les membranes", correct: true }
       - { text: "Ionisée : c'est la forme qui franchit les membranes" }
-      - { text: "Non ionisée : cette forme ne franchit pas les membranes" }
+      - { text: "Ionisée : il traverse mal les membranes dans ce milieu" }
     explanation: "Un acide faible est surtout non ionisé en milieu acide, et seule la forme non ionisée franchit les membranes. Une base faible, au contraire, est très fortement ionisée en milieu acide."
     sources: [cnpm-etapes]
+
+  - id: q-base-milieu
+    type: qru
+    tracks: [all]
+    stem: "Une base faible fictive a un pKa de 8. Elle passe d'un milieu à pH 7,4 à un milieu à pH 6,4. Que devient son passage à travers les membranes ?"
+    options:
+      - { text: "Il diminue : elle est davantage ionisée", correct: true }
+      - { text: "Il augmente : elle est moins ionisée" }
+      - { text: "Il ne change pas : le pKa est resté le même" }
+      - { text: "Il ne change pas : à ces deux pH, elle est entièrement ionisée" }
+    explanation: "Plus le milieu est acide, plus une base faible est ionisée, et seule la forme non ionisée traverse. Ici, la forme non ionisée passe d'environ 20 % à environ 2,5 %. Le pKa ne change pas, mais c'est l'écart entre le pH et le pKa qui compte."
+    sources: [cnpm-etapes, openstax-tampons]
 
   - id: q-irrigation
     type: qrm
@@ -122,6 +134,14 @@ questions:
     explanation: "La dose de charge se calcule en multipliant le volume de distribution par la concentration voulue à l'équilibre."
     sources: [cnpm-posologie]
 
+  - id: q-dose-deux-etapes
+    type: calcul
+    tracks: [all]
+    stem: "Le volume de distribution d'un médicament fictif est de 0,5 L/kg. Chez un patient de 70 kg, quelle dose de charge, en mg, faut-il pour atteindre d'emblée 10 mg/L ?"
+    answer: "350"
+    explanation: "D'abord le volume : 0,5 × 70 = 35 L. Puis la dose : concentration voulue × volume de distribution = 10 × 35 = 350 mg."
+    sources: [cnpm-parametres, cnpm-posologie]
+
   - id: q-vd-lecture
     type: qru
     tracks: [all]
@@ -131,17 +151,17 @@ questions:
       - { text: "Le second", correct: true }
       - { text: "Les deux ont le même, puisque la dose est la même" }
     explanation: "Volume de distribution = dose / concentration initiale. À dose égale, la concentration la plus basse correspond au volume de distribution le plus grand : le second médicament s'est davantage distribué dans les tissus."
-    sources: [cnpm-etapes]
+    sources: [cnpm-etapes, cnpm-parametres]
 
   - id: q-vd-variation
     type: qru
     tracks: [all]
-    stem: "Chez un patient, le volume de distribution d'un médicament est plus grand que d'habitude. À dose égale, que devient sa concentration ?"
+    stem: "Chez un patient, le volume de distribution d'un médicament est plus grand que d'habitude. À dose égale, que devient sa concentration juste après une injection intraveineuse ?"
     options:
-      - { text: "Elle augmente" }
-      - { text: "Elle diminue", correct: true }
-      - { text: "Elle ne change pas" }
-    explanation: "Une augmentation du volume de distribution s'accompagne d'une baisse de la concentration ; une diminution, d'une hausse."
+      - { text: "Elle est plus haute : le médicament occupe plus de place" }
+      - { text: "Elle est plus basse : la même quantité se répartit dans un volume plus grand", correct: true }
+      - { text: "Elle est la même : seule la dose fixe la concentration" }
+    explanation: "Concentration initiale = dose / volume de distribution. Si le volume augmente, la concentration baisse ; s'il diminue, elle monte."
     sources: [cnpm-parametres]
 
   - id: q-exemples
@@ -158,22 +178,23 @@ questions:
   - id: q-obese
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Chez le sujet obèse, que devient le volume de distribution d'un médicament liposoluble comme le propofol ?"
+    stem: "Chez le sujet obèse, que devient le volume de distribution d'un médicament liposoluble comme le propofol, et que peut-on en déduire pour la dose ?"
     options:
-      - { text: "Il augmente", correct: true }
-      - { text: "Il diminue" }
-      - { text: "Il ne change pas" }
-    explanation: "Le volume de distribution d'un médicament liposoluble augmente chez le sujet obèse. C'est pourquoi la posologie se calcule, selon le médicament, sur le poids total ou sur le poids idéal."
-    sources: [cnpm-parametres]
+      - { text: "Il augmente, mais cela ne suffit pas pour choisir le poids total", correct: true }
+      - { text: "Il augmente : la dose se calcule donc sur le poids total" }
+      - { text: "Il diminue : la dose se calcule donc sur le poids idéal" }
+      - { text: "Il ne change pas : le poids utilisé n'a pas d'importance" }
+    explanation: "Le volume de distribution d'un médicament liposoluble augmente chez le sujet obèse. Mais une dose de propofol calculée sur le poids total peut donner une concentration trop forte. Le poids à utiliser se vérifie pour chaque médicament : total, idéal ou corrigé."
+    sources: [cnpm-parametres, erstad-2020]
 
   - id: q-dosage-total
     type: qru
     tracks: [medecine, pharmacie, infirmier]
     stem: "Pourquoi la concentration totale d'un médicament suffit-elle souvent pour suivre un traitement ?"
     options:
-      - { text: "Parce que la forme liée est la forme active" }
+      - { text: "Parce que la forme liée finit toujours par agir sur la cible" }
       - { text: "Parce que forme liée et forme libre restent souvent dans la même proportion", correct: true }
-      - { text: "Parce que la forme libre ne peut pas être éliminée" }
+      - { text: "Parce que la forme libre est trop faible pour compter dans l'effet" }
     explanation: "Seule la forme libre diffuse et agit, mais les deux formes restent souvent dans la même proportion : la concentration totale reflète alors la concentration libre."
     sources: [cnpm-etapes]
 
@@ -182,11 +203,23 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Un patient insuffisant hépatique a une albumine basse. On dose la concentration totale d'un médicament fortement lié. Comment lire le résultat ?"
     options:
-      - { text: "Comme d'habitude : forme liée et forme libre gardent toujours la même proportion" }
+      - { text: "Comme d'habitude : le dosage mesure déjà la forme active" }
       - { text: "Avec précaution : la liaison aux protéines diminue et la fraction libre augmente", correct: true }
       - { text: "Avec précaution : la fraction libre diminue quand l'albumine baisse" }
     explanation: "Dans l'insuffisance hépatique, l'albumine baisse : la liaison aux protéines diminue et la fraction libre augmente. La concentration totale doit alors être interprétée avec précaution, surtout pour un médicament fortement lié."
     sources: [cnpm-variabilites]
+
+  - id: q-albumine-cas
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Mme D., personnage fictif, est dénutrie. Son albumine est très basse. Elle prend de la phénytoïne et n'a pas eu de crise. Sa concentration totale est sous la valeur habituelle. Que faire ?"
+    options:
+      - { text: "Augmenter la dose : la concentration totale est trop basse" }
+      - { text: "Ne pas augmenter la dose sur ce seul chiffre, et demander si possible la concentration libre", correct: true }
+      - { text: "Doubler la prochaine prise, puis refaire le même dosage" }
+      - { text: "Ne pas tenir compte de l'albumine : elle ne change que la forme liée" }
+    explanation: "Quand l'albumine est basse, la fraction libre augmente : la concentration totale peut ne pas refléter la forme libre, la seule active. Augmenter la dose pourrait exposer à un surdosage. Il est préférable de mesurer la concentration libre."
+    sources: [rcp-prodilantin]
 
   - id: q-poids-dose
     type: calcul
@@ -201,10 +234,10 @@ questions:
     tracks: [maieutique]
     stem: "Pendant la grossesse, que devient le volume de distribution des médicaments hydrophiles ?"
     options:
-      - { text: "Il augmente", correct: true }
-      - { text: "Il diminue" }
-      - { text: "Il ne change pas" }
-    explanation: "Le volume sanguin maternel augmente de 40 à 50 %, et le volume de distribution des médicaments hydrophiles augmente."
+      - { text: "Il augmente, car l'eau de l'organisme et le volume de sang augmentent", correct: true }
+      - { text: "Il diminue, car l'albumine baisse" }
+      - { text: "Il ne change pas, car ces médicaments restent dans le sang" }
+    explanation: "L'eau de l'organisme et le volume de sang (40 à 50 % de plus) augmentent : les médicaments hydrophiles s'y diluent, et leur volume de distribution augmente."
     sources: [costantine-2014]
 
   - id: q-grossesse-fraction-libre
