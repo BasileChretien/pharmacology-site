@@ -24,18 +24,18 @@ questions:
   - id: q-dose-sepsis
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Femme de 60 kg en choc septique. Quel volume de cristalloïde correspond à 30 mL/kg, en mL ?"
-    answer: "1800"
-    explanation: "30 × 60 = 1 800 mL, dans les trois premières heures, en réexaminant après chaque dose."
-    sources: [sepsis-2021]
+    stem: "Femme de 60 kg en choc septique. Le médecin prescrit une première dose de 10 mL/kg de cristalloïde. Quel volume, en mL ?"
+    answer: "600"
+    explanation: "10 × 60 = 600 mL, en 15 à 20 minutes. On réexamine avant toute nouvelle dose."
+    sources: [has-sepsis-reco-2025]
 
   - id: q-debit
     type: calcul
     tracks: [infirmier, medecine, pharmacie]
-    stem: "Une poche de 500 mL doit passer en 30 minutes sur une pompe. Quel débit régler, en mL/h ?"
+    stem: "Une poche de 500 mL doit passer en 30 minutes. Quel débit régler, en mL/h ?"
     answer: "1000"
     explanation: "500 mL en une demi-heure, c'est 1 000 mL en une heure."
-    sources: [sfar-remplissage-2021]
+    sources: [omedit-calcul-elearning]
 
   - id: q-crane
     type: qru
@@ -106,9 +106,9 @@ questions:
       - { text: "Potassium du sang trop haut", correct: true }
       - { text: "Patient sous digoxine", correct: true }
       - { text: "Insuffisance cardiaque décompensée", correct: true }
-      - { text: "Femme enceinte en bonne santé" }
-      - { text: "Patient sous paracétamol" }
-    explanation: "Il contient du potassium et du calcium, et il ajoute du volume."
+      - { text: "Acidose légère après une diarrhée" }
+      - { text: "Femme enceinte sans autre maladie" }
+    explanation: "Il contient du potassium et du calcium, et il ajoute du volume. L'acidose légère à modérée est une indication, sauf si elle est lactique."
     sources: [rcp-ringer-lactate]
 
   - id: q-suite
@@ -140,8 +140,8 @@ questions:
       - { text: "Pas de remplissage à l'aveugle : avis de l'obstétricien et de l'anesthésiste", correct: true }
       - { text: "Du glucose à 5 % à volonté" }
       - { text: "De l'albumine à 20 % en première intention" }
-    explanation: "Le sérum salé est contre-indiqué en cas de rétention sévère d'eau et de sel, comme dans la prééclampsie. Le risque est l'œdème du poumon."
-    sources: [rcp-nacl]
+    explanation: "Le remplissage systématique n'est pas recommandé dans la prééclampsie sévère. Le risque est l'œdème du poumon. Le sérum salé est contre-indiqué si la rétention d'eau et de sel est sévère."
+    sources: [sfar-pre-eclampsie-2020, rcp-nacl]
 
   - id: q-ionogramme
     type: qru
@@ -164,8 +164,8 @@ questions:
       - { text: "Arrêter le remplissage et commencer la noradrénaline, même par une veine du pli du coude", correct: true }
       - { text: "Passer à un amidon" }
       - { text: "Attendre la pose d'une voie centrale avant tout vasopresseur" }
-    explanation: "Les poumons se remplissent. Les 30 mL/kg sont un repère, pas une obligation. Retarder le vasopresseur fait perdre du temps."
-    sources: [sepsis-2021]
+    explanation: "Les poumons se remplissent. La HAS ne demande plus une dose fixe de 30 mL/kg : on s'adapte à chaque patient. La noradrénaline n'attend pas la voie centrale."
+    sources: [has-sepsis-reco-2025, sepsis-2021]
 
   - id: q-gouttes
     type: calcul
@@ -182,7 +182,7 @@ questions:
     options:
       - { text: "L'adrénaline dans le muscle de la cuisse", correct: true }
       - { text: "Lever les jambes et attendre" }
-      - { text: "Un verre d'eau sucrée" }
+      - { text: "Un corticoïde dans le muscle" }
       - { text: "Un antihistaminique seul" }
     explanation: "C'est une allergie grave. L'adrénaline passe avant le remplissage et tout autre traitement."
     sources: [sfmu-anaphylaxie-2016]
@@ -197,4 +197,41 @@ questions:
       - { text: "Augmenter vous-même le débit de la perfusion" }
       - { text: "Continuer la séance assis sans rien dire" }
     explanation: "Il manque sans doute encore de volume. Le débit se règle sur prescription."
-    sources: [sfar-remplissage-2021]
+    sources: [rdp-hyponatremie-2024]
+
+  - id: q-ceftriaxone
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un adulte en choc septique reçoit du Ringer lactate au bras droit. On prescrit de la ceftriaxone dans la veine. Que faire ?"
+    options:
+      - { text: "La passer en même temps au bras gauche" }
+      - { text: "La diluer dans la poche de Ringer lactate" }
+      - { text: "La passer en même temps sur la même tubulure, lentement" }
+      - { text: "Arrêter le Ringer lactate, rincer ou changer la tubulure, puis la passer", correct: true }
+    explanation: "Avec le calcium, des cristaux se forment. Jamais en même temps, même sur deux veines. Après 28 jours de vie, l'un après l'autre est possible. Pour continuer à remplir pendant ce temps, il faut un soluté sans calcium."
+    sources: [rcp-ceftriaxone-iv]
+
+  - id: q-hemorragie
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Choc hémorragique, saignement non contrôlé. Quelles conduites sont justes ?"
+    options:
+      - { text: "Arrêter le saignement en priorité", correct: true }
+      - { text: "Remplir juste assez pour tenir l'objectif de tension", correct: true }
+      - { text: "Remplir jusqu'à une tension normale" }
+      - { text: "Attendre l'hémoglobine avant de demander du sang" }
+      - { text: "Ajouter de la noradrénaline si la systolique reste sous 80 mmHg malgré le remplissage", correct: true }
+    explanation: "Trop de liquide dilue le sang et aggrave le saignement. En urgence vitale, le sang se demande sans attendre les résultats."
+    sources: [sfar-choc-hemorragique-2015, sfar-aide-hemorragie-2019]
+
+  - id: q-hpp
+    type: qru
+    tracks: [maieutique, medecine]
+    stem: "Vingt minutes après la naissance, une femme a perdu 1 100 mL de sang. L'ocytocine n'a pas suffi. Pouls à 124, tension à 88/50. Quelle conduite pour le remplissage ?"
+    options:
+      - { text: "Du glucose à 5 %, pour nourrir l'utérus" }
+      - { text: "Pas de remplissage tant que l'hémoglobine n'est pas connue" }
+      - { text: "Un cristalloïde réchauffé, en préparant déjà la transfusion", correct: true }
+      - { text: "Une gélatine en premier, car elle reste plus longtemps" }
+    explanation: "Le saignement persiste et il y a des signes de gravité : on remplit avec un cristalloïde. Il dilue le sang, donc la transfusion se prépare tôt. La sulprostone est donnée dans les 30 minutes, si rien ne l'interdit."
+    sources: [hpp-cngof-2015, hpp-cngof-2014]

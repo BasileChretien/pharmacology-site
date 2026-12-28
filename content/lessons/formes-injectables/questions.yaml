@@ -9,8 +9,8 @@ questions:
       - { text: "Reconstituer avec ce solvant et injecter très lentement" }
       - { text: "Reconstituer avec ce solvant, puis diluer dans une poche de perfusion" }
       - { text: "Demander la présentation intraveineuse à la pharmacie", correct: true }
-      - { text: "Injecter dans le muscle, sans prévenir le prescripteur" }
-    explanation: "Dans une veine, la lidocaïne atteint d'un coup le cœur et le cerveau. Changer de voie est une décision du prescripteur."
+      - { text: "Injecter dans le muscle : la dose est la même" }
+    explanation: "Dans une veine, la lidocaïne atteint d'un coup le cœur et le cerveau. Injecter lentement ou diluer ne lève pas l'interdiction. Changer de voie est une décision du prescripteur."
     sources: [rcp-ceftriaxone-im]
 
   - id: forme-laiteuse
@@ -22,7 +22,7 @@ questions:
       - { text: "Jeter les deux et recommencer, en étiquetant", correct: true }
       - { text: "Injecter les deux dans le muscle, par prudence" }
       - { text: "Demander à un collègue de les reconnaître à l'œil" }
-    explanation: "Rien ne permet de les distinguer avec certitude. Une suspension dans une veine peut boucher des vaisseaux. Une seringue s'étiquette dès qu'elle est remplie."
+    explanation: "Rien ne permet de les distinguer avec certitude : une suspension que l'on vient d'agiter n'a pas encore de dépôt. Une suspension dans une veine peut boucher des vaisseaux. Une seringue s'étiquette dès qu'elle est remplie."
     sources: [rcp-propofol, rcp-benzathine]
 
   - id: suspension-artere
@@ -32,7 +32,7 @@ questions:
     options:
       - { text: "Elle s'injecte profondément dans le muscle", correct: true }
       - { text: "On aspire avant d'injecter", correct: true }
-      - { text: "On peut la passer en perfusion si on la dilue assez" }
+      - { text: "On peut la passer en perfusion lente si on la dilue" }
       - { text: "Dans une artère, elle peut provoquer une gangrène", correct: true }
     explanation: "C'est une suspension : diluer ne dissout pas ses grains, qui peuvent toujours boucher un vaisseau. Le RCP n'admet que le muscle."
     sources: [rcp-benzathine]
@@ -58,7 +58,7 @@ questions:
       - { text: "La ceftriaxone peut être donnée après rinçage de la tubulure" }
       - { text: "La ceftriaxone est contre-indiquée", correct: true }
       - { text: "La ceftriaxone est possible à demi-dose" }
-    explanation: "À 28 jours ou moins, elle est contre-indiquée si l'enfant reçoit ou doit recevoir du calcium dans la veine. Donner les deux produits l'un après l'autre, tubulure rincée, n'est admis qu'au-delà de cet âge."
+    explanation: "À 28 jours ou moins, elle est contre-indiquée si l'enfant reçoit ou doit recevoir du calcium dans la veine. Donner les deux produits l'un après l'autre, tubulure rincée, n'est admis qu'au-delà de cet âge, et hors ancien prématuré de moins de 41 semaines d'âge corrigé."
     sources: [rcp-ceftriaxone-im]
 
   - id: solvant-amiodarone
@@ -70,20 +70,20 @@ questions:
       - { text: "Glucose à 5 %", correct: true }
       - { text: "Ringer lactate" }
       - { text: "Eau pour préparations injectables" }
-    explanation: "Le RCP demande exclusivement du glucose à 5 %. L'eau pure est hypotonique : elle ferait éclater les globules rouges."
+    explanation: "Le RCP demande exclusivement du glucose à 5 %, pour des raisons qui tiennent à la solution elle-même : cela exclut le chlorure de sodium et le Ringer lactate. L'eau pure est en plus hypotonique : elle ferait éclater les globules rouges."
     sources: [rcp-amiodarone-iv]
 
   - id: ampoule-cristaux
     type: qru
     tracks: [all]
-    stem: "Une ampoule normalement limpide contient de petits cristaux. Que faire ?"
+    stem: "Une ampoule d'amiodarone, normalement limpide, contient de petits cristaux. Que faire ?"
     options:
       - { text: "La réchauffer dans la main, et l'injecter si elle redevient limpide" }
       - { text: "Injecter lentement en surveillant le patient" }
       - { text: "Prélever le liquide du dessus, sans les cristaux" }
       - { text: "Ne pas l'injecter, la garder et appeler la pharmacie", correct: true }
-    explanation: "Un aspect inhabituel suffit pour ne pas injecter. Le produit est gardé : il aidera à comprendre, et d'autres ampoules du lot peuvent être touchées."
-    sources: [rcp-amiodarone-iv, particules-2024]
+    explanation: "Le RCP de l'amiodarone demande de ne pas utiliser une ampoule qui contient des cristaux. On ne réchauffe un produit que si son RCP le prévoit, comme celui du mannitol à 20 %. Le produit est gardé : il aidera à comprendre, et d'autres ampoules du lot peuvent être touchées."
+    sources: [rcp-amiodarone-iv, rcp-mannitol]
 
   - id: limpide-suffit
     type: qru
@@ -100,13 +100,13 @@ questions:
   - id: emulsion-duree
     type: qrm
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Perfusion de propofol : quelles règles sont exactes ?"
+    stem: "Perfusion de propofol non dilué : quelles règles sont exactes ?"
     options:
       - { text: "Le flacon est utilisé dès son ouverture", correct: true }
       - { text: "La seringue et la tubulure sont changées au plus tard à 12 heures", correct: true }
       - { text: "Un filtre contre les microbes est placé sur la ligne" }
       - { text: "Un flacon entamé peut servir au patient suivant" }
-    explanation: "Le RCP demande de ne pas le passer à travers un filtre antimicrobien. Un flacon ne sert qu'à un patient."
+    explanation: "Le RCP demande de ne pas le passer à travers un filtre antimicrobien. Un flacon ne sert qu'à un patient. Dilué, le propofol se garde parfois moins longtemps : 6 heures pour ce produit."
     sources: [rcp-propofol]
 
   - id: proteine-secouer
@@ -114,7 +114,7 @@ questions:
     tracks: [infirmier, pharmacie, medecine]
     stem: "Un anticorps en lyophilisat doit être reconstitué. Quel geste est correct ?"
     options:
-      - { text: "Secouer fort jusqu'à dissolution complète" }
+      - { text: "Agiter 20 secondes, comme une suspension" }
       - { text: "Ajouter le solvant en jet au centre de la poudre" }
       - { text: "Laisser couler le solvant, puis tourner doucement", correct: true }
       - { text: "Chauffer le flacon sous l'eau chaude" }
@@ -142,16 +142,16 @@ questions:
       - { text: "Le filtre retiendrait le principe actif", correct: true }
       - { text: "Le filtre laisserait passer les bactéries" }
       - { text: "Le filtre ajouterait des endotoxines" }
-    explanation: "Les grains sont plus gros que les pores. On prépare donc la suspension à partir de constituants déjà stériles, en atmosphère protégée."
-    sources: [bpp-2023]
+    explanation: "Les grains sont plus gros que les pores. Si la suspension n'est pas stérilisée dans son récipient final, on la prépare et on la répartit dans une zone d'air très propre (classe A)."
+    sources: [bpp-2023, gmp-annex1-2022]
 
   - id: volume-final
     type: calcul
     tracks: [all]
     stem: "Médicament fictif : on ajoute 4,6 mL de solvant à un flacon de 500 mg. Le volume final est de 5 mL. L'enfant pèse 14 kg et doit recevoir 20 mg/kg. Quel volume prélever, en mL ?"
     answer: "2,8"
-    explanation: "Dose : 14 × 20 = 280 mg. Concentration : 500 mg ÷ 5 mL (volume final, pas volume ajouté) = 100 mg/mL. Volume : 280 ÷ 100 = 2,8 mL."
-    sources: [rcp-ceftriaxone-iv]
+    explanation: "Dose : 14 × 20 = 280 mg. Concentration : 500 mg ÷ 5 mL (volume final, pas volume ajouté) = 100 mg/mL. Volume : 280 ÷ 100 = 2,8 mL. La poudre prend de la place : le RCP d'un vrai produit donne le volume ou la concentration à utiliser."
+    sources: [rcp-ceftriaxone-im]
 
   - id: huile-veine
     type: qru
@@ -174,5 +174,37 @@ questions:
       - { text: "On peut les donner l'un après l'autre en rinçant bien la tubulure entre les deux", correct: true }
       - { text: "La ceftriaxone est contre-indiquée à tout âge dès qu'il faut du calcium" }
       - { text: "On peut les mélanger dans la poche si le liquide reste limpide" }
-    explanation: "Après 28 jours de vie, l'administration successive est possible : veines différentes, ou tubulure changée ou rincée au chlorure de sodium. Avant, la contre-indication est complète. Des cristaux peuvent être trop petits pour être vus."
+    explanation: "Après 28 jours de vie (et hors ancien prématuré de moins de 41 semaines d'âge corrigé), l'administration successive est possible : veines différentes, ou tubulure changée ou rincée au chlorure de sodium. Jusqu'à 28 jours, la ceftriaxone est contre-indiquée dès qu'il faut du calcium dans la veine. Des cristaux peuvent être trop petits pour être vus."
     sources: [rcp-ceftriaxone-im]
+
+  - id: kcl-a-diluer
+    type: qru
+    tracks: [all]
+    stem: "Une ampoule porte la mention : chlorure de potassium 10 %, voie intraveineuse, solution à diluer. Que peut-on en faire ?"
+    options:
+      - { text: "L'injecter directement dans la veine, mais lentement" }
+      - { text: "La diluer, puis la perfuser lentement", correct: true }
+      - { text: "L'injecter dans le muscle, pour éviter le cœur" }
+      - { text: "L'injecter pure, par une veine centrale" }
+    explanation: "La voie intraveineuse n'autorise pas l'injection directe. Une montée rapide du potassium peut arrêter le cœur : ce produit se dilue toujours, puis se perfuse lentement. La seule voie prévue est la veine."
+    sources: [rcp-kcl]
+
+  - id: ancien-premature
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un enfant fictif, né à 30 semaines de grossesse, a maintenant 40 jours. Il ne reçoit pas de calcium et n'a pas de jaunisse. Peut-on lui donner de la ceftriaxone ?"
+    options:
+      - { text: "Oui, puisqu'il a plus de 28 jours" }
+      - { text: "Oui, puisqu'il ne reçoit pas de calcium" }
+      - { text: "Oui, si la tubulure est bien rincée" }
+      - { text: "Non, elle est encore contre-indiquée", correct: true }
+    explanation: "40 jours font 5 semaines et 5 jours. Âge corrigé : 30 semaines + 5 semaines et 5 jours = 35 semaines et 5 jours, donc moins de 41. Chez le prématuré, la contre-indication vaut avec ou sans calcium."
+    sources: [rcp-ceftriaxone-im]
+
+  - id: amiodarone-volume
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Exercice de calcul, patient fictif. Une perfusion d'amiodarone ne doit pas être plus diluée que 2 ampoules de 150 mg dans 500 mL. Pour une seule ampoule de 150 mg, quel est le volume total maximal, en mL ?"
+    answer: "250"
+    explanation: "Concentration minimale : 300 mg ÷ 500 mL = 0,6 mg/mL. Volume maximal : 150 mg ÷ 0,6 mg/mL = 250 mL, dans du glucose à 5 % seulement."
+    sources: [rcp-amiodarone-iv]

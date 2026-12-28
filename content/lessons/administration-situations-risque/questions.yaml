@@ -5,10 +5,10 @@ questions:
   - id: q-rcp
     type: qroc
     tracks: [all]
-    stem: "Par quel sigle de trois lettres désigne-t-on le document officiel, annexé à l'autorisation d'un médicament, qui précise comment le reconstituer et s'il peut être broyé ?"
+    stem: "Par quel sigle de trois lettres désigne-t-on le document officiel, annexé à l'autorisation d'un médicament, que l'on lit avant d'écraser un comprimé ?"
     answer: "RCP"
-    explanation: "Le résumé des caractéristiques du produit (RCP). Le guide de la HAS demande de s'y conformer pour reconstituer un médicament, et de veiller aux pratiques qu'il contre-indique, à propos du solvant ou du broyage des comprimés par exemple."
-    sources: [has-administration]
+    explanation: "Le résumé des caractéristiques du produit (RCP). On écrase un comprimé seulement si le RCP le prévoit ; s'il ne dit rien, l'avis du pharmacien est nécessaire. Le guide de la HAS demande aussi de s'y conformer pour reconstituer un médicament, par exemple pour le choix du solvant."
+    sources: [has-administration, omedit-broyage]
 
   - id: q-medicament-a-risque
     type: qru
@@ -16,10 +16,10 @@ questions:
     stem: "Qu'est-ce qui caractérise un médicament à risque, selon le guide de la HAS ?"
     options:
       - { text: "Les erreurs y sont beaucoup plus fréquentes qu'avec les autres médicaments" }
-      - { text: "Une erreur y cause un dommage plus grave", correct: true }
+      - { text: "Une erreur risque d'y avoir des conséquences plus graves", correct: true }
       - { text: "Il ne peut être préparé qu'à la pharmacie, jamais dans le service" }
       - { text: "Il n'est jamais administré sans la présence d'un médecin" }
-    explanation: "Avec un médicament à risque, une erreur peut avoir des conséquences graves ; la marge thérapeutique est le plus souvent étroite. Le guide rapporte la définition utilisée à l'étranger : les erreurs n'y sont pas plus fréquentes qu'avec les autres médicaments, c'est le risque de dommage pour le patient qui est plus élevé."
+    explanation: "Avec un médicament à risque, une erreur peut avoir des conséquences graves ; la marge thérapeutique est le plus souvent étroite. Les erreurs n'y sont pas plus fréquentes qu'avec les autres médicaments : c'est le risque de dommage pour le patient qui est plus élevé."
     sources: [has-administration]
 
   - id: q-classer-a-risque
@@ -44,9 +44,21 @@ questions:
       - { text: "Les laisser en place, en limitant leur nombre à quelques ampoules par casier" }
       - { text: "Les ranger avec les solutés de perfusion, pour les avoir à portée de main" }
       - { text: "Les garder dans le chariot d'urgence, où elles seront plus vite accessibles" }
-      - { text: "Les retirer du service ou, à défaut, les ranger à part avec une étiquette", correct: true }
-    explanation: "Sauf cas particulier, le guide demande de retirer les électrolytes concentrés des armoires des services et des chariots d'urgence. S'il faut les garder : rangement séparé, étiquette « doit être dilué », double vérification de la préparation."
-    sources: [has-administration]
+      - { text: "Les retirer de l'armoire, sauf cas particulier", correct: true }
+    explanation: "Sauf cas particulier, le guide demande de retirer les électrolytes concentrés des armoires des services et des chariots d'urgence. S'il faut les garder : rangement séparé, étiquette « doit être dilué », double vérification de la préparation. Injecté pur, le chlorure de potassium peut arrêter le cœur."
+    sources: [has-administration, ansm-kcl]
+
+  - id: q-kcl-seringue
+    type: qru
+    tracks: [all]
+    stem: "Une prescription fictive indique seulement : « chlorure de potassium 1 g IV ». L'ampoule contient une solution concentrée. Que fait-on ?"
+    options:
+      - { text: "On l'injecte à la seringue, très lentement, dans la tubulure" }
+      - { text: "On fait préciser la dilution et le débit avant de préparer", correct: true }
+      - { text: "On l'injecte dans un muscle, pour protéger la veine" }
+      - { text: "On la perfuse telle quelle, avec une pompe réglée au plus bas" }
+    explanation: "Le chlorure de potassium concentré n'est jamais donné pur, ni à la seringue ni à la pompe : le cœur peut s'arrêter. Il se dilue toujours, puis se perfuse lentement dans une veine. Dans un muscle ou sous la peau, il peut détruire les tissus. La prescription doit donner la dose, le soluté et son volume, et le débit."
+    sources: [ansm-kcl, ansm-kcl-formation, rcp-kcl]
 
   - id: q-never-events
     type: qru
@@ -56,8 +68,8 @@ questions:
       - { text: "Des effets indésirables rares, que rien ne permet de prévoir" }
       - { text: "Des incidents graves qui ne devraient jamais se produire", correct: true }
       - { text: "Des médicaments qui ne doivent jamais être prescrits à l'hôpital" }
-      - { text: "Des erreurs sans conséquence, qu'il est inutile de déclarer" }
-    explanation: "Pour l'ANSM, ce sont des incidents graves qui n'ont pas lieu d'arriver, et que l'on peut le plus souvent éviter. Ils touchent souvent des médicaments dont la marge thérapeutique est étroite. La liste nationale en compte seize, dont l'erreur d'administration du chlorure de potassium injectable."
+      - { text: "Des erreurs arrêtées à temps, avant d'atteindre le patient" }
+    explanation: "Pour l'ANSM, ce sont des incidents graves qui n'ont pas lieu d'arriver, et que l'on peut le plus souvent éviter. Ils touchent souvent des médicaments dont la marge thérapeutique est étroite. La liste publiée par le ministère en 2024 en compte seize, dont l'erreur d'administration du chlorure de potassium injectable."
     sources: [ansm-never-events]
 
   - id: q-double-verification
@@ -72,16 +84,24 @@ questions:
     explanation: "La double vérification est un contrôle croisé entre deux professionnels, fait de façon indépendante : le second refait lui-même le contrôle et, si besoin, le calcul. Le guide la demande en pédiatrie dès qu'un calcul de dose est fait. Regarder travailler une collègue n'est pas un contrôle indépendant."
     sources: [has-administration]
 
+  - id: q-calcul-controle
+    type: calcul
+    tracks: [all]
+    stem: "Exercice fictif. La prescription demande 30 mg de médicament X. L'ampoule contient 100 mg dans 5 mL. Votre collègue annonce avoir trouvé 15 mL. Vous refaites le calcul de votre côté : quel volume faut-il prélever, en mL ?"
+    answer: "1,5"
+    explanation: "Règle de trois : V = 30 × 5 / 100 = 1,5 mL. Ou par la concentration : 100 mg / 5 mL = 20 mg par mL, puis 30 / 20 = 1,5 mL. Votre collègue s'est trompé d'un facteur dix : 15 mL, c'est le volume de trois ampoules, donc 300 mg. On n'administre rien tant que les deux résultats diffèrent. Pour bien faire, le premier professionnel ne donne pas son résultat avant que le second ait fini."
+    sources: [omedit-calcul-memo, has-administration]
+
   - id: q-double-verification-urgence
     type: qru
     tracks: [infirmier, medecine]
     stem: "En situation d'urgence, par quoi le guide de la HAS remplace-t-il la procédure de double vérification ?"
     options:
-      - { text: "Une annonce à voix haute de la prescription, avant d'administrer", correct: true }
-      - { text: "Une vérification par le pharmacien, le lendemain matin" }
+      - { text: "La prescription répétée à voix haute, avant d'administrer", correct: true }
+      - { text: "Une vérification du calcul par le pharmacien, après l'urgence" }
       - { text: "Une signature des deux professionnels, après l'administration" }
-      - { text: "Rien : l'urgence dispense de toute vérification" }
-    explanation: "L'urgence ne supprime pas tout contrôle : à la place de la double vérification, le guide fait annoncer la prescription à voix haute, c'est-à-dire la répéter, avant d'administrer quoi que ce soit."
+      - { text: "Un seul contrôle, fait en silence par celui qui administre" }
+    explanation: "L'urgence ne supprime pas tout contrôle : à la place de la double vérification, le guide fait annoncer la prescription, c'est-à-dire la répéter à voix haute, avant d'administrer quoi que ce soit."
     sources: [has-administration]
 
   - id: q-double-verification-had
@@ -92,7 +112,7 @@ questions:
       - { text: "Elle est supprimée, puisque l'infirmier est seul" }
       - { text: "À distance, par téléphone ou par photo", correct: true }
       - { text: "Elle est faite après coup, à la visite suivante" }
-      - { text: "Elle est confiée à un voisin du patient" }
+      - { text: "L'infirmier refait lui-même son calcul une seconde fois" }
     explanation: "Le guide propose un contact téléphonique avec un professionnel de l'HAD, qui fait décrire la préparation pour contre-vérifier le calcul et les concordances ; les photos servent pour les branchements et le réglage des pompes. Le patient peut être sollicité quand c'est possible."
     sources: [has-administration]
 
@@ -111,14 +131,14 @@ questions:
   - id: q-traitement-personnel
     type: qru
     tracks: [all]
-    stem: "M. V., patient fictif, est hospitalisé avec un sac contenant ses médicaments habituels. Que prévoit la règle que reprend le guide de la HAS de 2013 ?"
+    stem: "M. V., patient fictif, est hospitalisé avec un sac contenant ses médicaments habituels. Rien d'autre n'a été décidé. Que deviennent ces médicaments ?"
     options:
       - { text: "Il les garde dans sa table de nuit et les prend comme à la maison" }
       - { text: "Ils sont jetés à l'admission, pour éviter les doublons" }
       - { text: "Il les garde, et l'infirmier note chaque prise qu'il déclare" }
       - { text: "Il les remet aux professionnels à l'admission", correct: true }
-    explanation: "L'établissement informe le patient de la nécessité de transmettre son traitement personnel aux professionnels à l'admission : aucun médicament n'est laissé à sa disposition en dehors de ceux prescrits dans l'établissement. Depuis, un arrêté de 2022 a fait évoluer la réglementation, et la HAS propose un cadre pour sécuriser l'auto-administration par le patient hospitalisé, qu'elle considère comme une situation à risque."
-    sources: [has-administration, has-paam]
+    explanation: "Le patient remet son traitement personnel aux professionnels à l'admission. Il ne garde aucun médicament qui n'a pas été prescrit dans l'établissement. Remettre n'est pas arrêter : le médecin décide de la suite de chaque traitement. Depuis un arrêté d'octobre 2022, le patient peut prendre lui-même des médicaments prescrits à l'hôpital, mais seulement s'il est volontaire, après une évaluation et avec l'accord d'un médecin noté dans le dossier."
+    sources: [has-administration, has-paam-guide]
 
   - id: q-ecraser-gastro
     type: qru
@@ -139,7 +159,7 @@ questions:
     options:
       - { text: "Écraser tous ses comprimés ensemble et les mélanger à une compote" }
       - { text: "Le signaler au médecin et chercher une autre forme", correct: true }
-      - { text: "Couper chaque comprimé en deux, ce qui est toujours sans risque" }
+      - { text: "Couper chaque comprimé en deux avec un coupe-comprimé" }
       - { text: "Ouvrir les gélules et écraser leur contenu, qui passera mieux" }
     explanation: "Avant d'écraser, on signale la difficulté au médecin et on demande, à lui ou au pharmacien, s'il existe une autre forme ou une autre voie. Le broyage doit rester l'exception ; il se prescrit. Écraser plusieurs médicaments ensemble expose à des incompatibilités."
     sources: [omedit-broyage]
@@ -151,15 +171,27 @@ questions:
     options:
       - { text: "Oui : ce qui se coupe peut aussi s'écraser" }
       - { text: "Oui, à condition de l'écraser très finement" }
-      - { text: "Non, sauf s'il est à libération prolongée" }
+      - { text: "Non, sauf si l'on écrase séparément chaque moitié" }
       - { text: "Non : sécable ne veut pas dire broyable", correct: true }
-    explanation: "Un comprimé peut être sécable sans pouvoir être écrasé : c'est le cas de certains comprimés gastro-résistants. On vérifie dans le RCP ou sur la liste du service, et on appelle le pharmacien en cas de doute."
-    sources: [omedit-broyage, has-administration]
+    explanation: "Un comprimé peut être sécable sans pouvoir être écrasé : c'est le cas de certains comprimés gastro-résistants. On vérifie que le RCP prévoit l'écrasement ; s'il ne dit rien, l'avis du pharmacien est nécessaire."
+    sources: [omedit-broyage]
+
+  - id: q-gelule-morphine-lp
+    type: qru
+    tracks: [all]
+    stem: "M. R., patient fictif, prend de la morphine en gélules à libération prolongée (Skenan LP). Il n'arrive plus à avaler les gélules. Son médecin veut garder ce médicament. Qu'est-ce qui est possible ?"
+    options:
+      - { text: "Écraser le contenu de la gélule, pour qu'il passe mieux" }
+      - { text: "Ouvrir la gélule, car toutes les gélules LP s'ouvrent" }
+      - { text: "Ouvrir la gélule sans écraser les billes : son RCP le prévoit", correct: true }
+      - { text: "Lui faire croquer la gélule, puis boire un verre d'eau" }
+    explanation: "Le RCP de Skenan LP prévoit de mélanger le contenu à une purée, une confiture ou un yaourt. Les microgranules restent entiers : écrasés ou croqués, ils libèrent la morphine d'un coup, et la dose peut être mortelle. Ce n'est pas vrai de toutes les gélules LP : on lit le RCP de chacune."
+    sources: [rcp-skenan, omedit-broyage]
 
   - id: q-biodisponibilite
     type: qroc
     tracks: [all]
     stem: "Quel mot désigne la vitesse et l'importance du passage du principe actif dans la circulation générale, que l'écrasement d'un comprimé peut modifier ?"
     answer: "biodisponibilité"
-    explanation: "La biodisponibilité. L'OMéDIT Centre-Val de Loire rapporte que l'écrasement peut la diminuer ou l'augmenter selon le médicament."
+    explanation: "La biodisponibilité. L'OMéDIT Centre-Val de Loire rapporte que l'écrasement peut la diminuer (pantoprazole) ou l'augmenter (lévothyroxine, clopidogrel)."
     sources: [omedit-broyage]

@@ -10,8 +10,8 @@ questions:
       - { text: "Ne pas brancher, et appeler le prescripteur", correct: true }
       - { text: "Brancher à demi-vitesse" }
       - { text: "Brancher après un rinçage de 20 mL" }
-    explanation: "Un midline finit dans une veine du bras. Au-dessus de 800 mOsm/L, il faut une voie centrale, quelle que soit la vitesse."
-    sources: [omedit-perf-2025]
+    explanation: "Un midline finit dans une veine du bras. À 1 150 mOsm/L, on est bien au-dessus des repères (800 à 900) : il faut une voie centrale, quelle que soit la vitesse. On le vérifie dans le RCP de la poche."
+    sources: [omedit-perf-2025, sf2h-2019]
 
   - id: choix-6-semaines
     type: qru
@@ -91,16 +91,16 @@ questions:
     stem: "On retire un cathéter posé dans une veine du cou. Quels gestes limitent l'entrée d'air ?"
     options:
       - { text: "Allonger le patient, tête plus basse", correct: true }
-      - { text: "Lui demander de bloquer son souffle en poussant", correct: true }
+      - { text: "Retirer pendant qu'il souffle, ou qu'il bloque son souffle en poussant", correct: true }
       - { text: "L'asseoir pour qu'il respire mieux" }
       - { text: "Poser un pansement étanche à l'air", correct: true }
-    explanation: "Assis, la pression dans la veine du cou peut devenir plus basse que celle de l'air : l'air est aspiré."
-    sources: [benetti-2025, hug-cva-2025]
+    explanation: "Assis, la pression dans la veine du cou peut devenir plus basse que celle de l'air : l'air est aspiré. Après le retrait, il reste allongé 10 minutes."
+    sources: [has-flash-cvc-2023, aphp-embolies-2019, hug-cva-2025]
 
   - id: sous-peau-debit
     type: calcul
     tracks: [infirmier, medecine, pharmacie]
-    stem: "Une dame doit recevoir 1 200 mL de sérum physiologique sous la peau en 16 heures. Quel est le débit, en mL par heure ?"
+    stem: "Une dame doit recevoir 1 200 mL de sérum physiologique sous la peau, à un seul endroit, en 16 heures. Quel est le débit, en mL par heure ?"
     answer: "75"
     explanation: "1 200 ÷ 16 = 75 mL par heure, soit 1,25 mL par minute. C'est sous la limite de 3 mL par minute et de 1,5 litre par endroit."
     sources: [sf2h-2019]
@@ -113,9 +113,9 @@ questions:
       - { text: "Un homme en état de choc" }
       - { text: "Une femme de 88 ans qui boit peu depuis 3 jours, tension normale", correct: true }
       - { text: "Un homme en insuffisance cardiaque décompensée, œdèmes des jambes" }
-      - { text: "Une femme à qui l'on veut donner 4 g/L de potassium" }
-    explanation: "C'est une voie lente, pour une déshydratation légère ou modérée. Elle est contre-indiquée dans les trois autres cas."
-    sources: [sf2h-2019, omedit-perf-2025]
+      - { text: "Une femme à qui l'on veut donner 4 g/L de chlorure de potassium" }
+    explanation: "C'est une voie lente, pour une déshydratation légère ou modérée. Le choc et l'insuffisance cardiaque décompensée la contre-indiquent. Le chlorure de potassium n'est autorisé que dans la veine : sous la peau, il peut la détruire."
+    sources: [sf2h-2019, omedit-perf-2025, ansm-kcl-formation]
 
   - id: glisse-marche
     type: qru
@@ -138,8 +138,8 @@ questions:
       - { text: "Attendre que la tension baisse" }
       - { text: "Poser vite un second cathéter, plus large, en gardant le premier", correct: true }
       - { text: "Demander un PICC" }
-    explanation: "24 G est très fin. On garde ce que l'on a, et on ajoute une voie large tant que les veines sont encore pleines."
-    sources: [sf2h-2019]
+    explanation: "24 G est très fin. On garde ce que l'on a, et on ajoute une voie large tant que les veines sont encore pleines. Dans un choc hémorragique opératoire, la SFAR demande deux voies de 14 ou 16 G."
+    sources: [sf2h-2019, sfar-aide-hemorragie-2019]
 
   - id: dentiste-picc
     type: qru
@@ -208,3 +208,27 @@ questions:
     answer: "33"
     explanation: "1 000 × 20 = 20 000 gouttes, en 10 × 60 = 600 minutes. 20 000 ÷ 600 = 33 gouttes par minute."
     sources: [sf2h-2019]
+
+  - id: fievre-court
+    type: qru
+    tracks: [infirmier, medecine, maieutique, pharmacie]
+    stem: "Un cathéter court est posé depuis 3 jours. Le patient a 38,9 °C, et le point de ponction est rouge et sensible. La perfusion est arrêtée et le médecin est prévenu. Que fait-on du cathéter ?"
+    options:
+      - { text: "On le garde : un cathéter ne se retire jamais sans hémocultures" }
+      - { text: "On le rince avec 20 mL, puis on le ferme" }
+      - { text: "On le garde 24 heures sous antibiotique" }
+      - { text: "On le retire", correct: true }
+    explanation: "Une complication locale, ou une infection générale dont il peut être la source : un cathéter court se retire. C'est pour un PICC ou une chambre que l'on attend la décision du médecin."
+    sources: [has-sfhh-2005, sf2h-2019]
+
+  - id: air-debranche
+    type: qru
+    tracks: [infirmier, medecine, reeducation]
+    stem: "Un patient assis porte un cathéter central au cou. Sa tubulure se débranche. Il s'essouffle et devient confus. Le clamp est maintenant fermé. Comment l'installer en attendant l'équipe d'urgence ?"
+    options:
+      - { text: "Assis, penché en avant, pour l'aider à respirer" }
+      - { text: "Couché sur le côté gauche", correct: true }
+      - { text: "Couché sur le côté droit" }
+      - { text: "Debout, pour que l'air remonte" }
+    explanation: "On craint une embolie gazeuse. La HAS demande le côté gauche ou, à défaut, le dos. La tête en bas sert à prévenir, pendant le retrait."
+    sources: [has-flash-cvc-2023, aphp-embolies-2019]
