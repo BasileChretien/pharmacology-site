@@ -4,7 +4,7 @@ cards:
     tier: 1
     tracks: [all]
     front: "Qu'est-ce qu'un médicament générique ?"
-    back: "Un médicament conçu à partir de la molécule d'un médicament de référence dont le brevet est tombé dans le domaine public, de même composition en principes actifs et de même forme pharmaceutique, qui démontre la même efficacité thérapeutique (même biodisponibilité). Ses excipients peuvent différer."
+    back: "Un médicament de même composition en principes actifs (nature et quantité), de même forme pharmaceutique et de même biodisponibilité qu'un médicament de référence dont le brevet est tombé dans le domaine public. Ses excipients peuvent différer."
     sources: [ansm-generiques]
 
   - id: bioequivalence
@@ -18,7 +18,7 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quelles sont les trois conditions de la substitution par un générique ?"
-    back: "Le médicament délivré appartient au même groupe générique que le médicament prescrit ; le prescripteur ne s'y est pas opposé par la mention « non substituable » ; il n'y a pas de dépense supplémentaire pour l'assurance maladie."
+    back: "Le médicament délivré appartient au même groupe générique que le médicament prescrit ; le prescripteur ne l'a pas exclue par une mention « non substituable » expresse et justifiée ; il n'y a pas de dépense supplémentaire pour l'assurance maladie."
     sources: [ansm-generiques, onp-generique]
 
   - id: groupe-generique
@@ -39,8 +39,8 @@ cards:
     tier: 2
     tracks: [medecine, pharmacie, odontologie, maieutique]
     front: "Dans quelles situations le prescripteur peut-il écrire « non substituable » pour écarter un générique ?"
-    back: "MTE : médicament à marge thérapeutique étroite chez un patient stabilisé. EFG : enfant de moins de 6 ans, sans générique de forme adaptée. CIF : contre-indication formelle à un excipient à effet notoire présent dans tous les génériques et absent du médicament de référence. La mention est justifiée, pour chaque médicament."
-    sources: [onp-generique, ansm-generiques]
+    back: "MTE : médicament à marge thérapeutique étroite de la liste officielle, chez un patient stabilisé, hors phase d'adaptation. EFG : enfant de moins de 6 ans, sans générique de forme adaptée, alors que le médicament de référence convient. CIF : contre-indication formelle et démontrée à un excipient à effet notoire présent dans tous les génériques disponibles et absent du médicament de référence. La mention est justifiée, pour chaque médicament. Pour un hybride, seuls EFG et CIF existent."
+    sources: [onp-generique, ansm-generiques, onp-hybride]
 
   - id: marge-etroite
     tier: 2
@@ -66,9 +66,16 @@ cards:
   - id: refus-generique
     tier: 2
     tracks: [all]
-    front: "Que se passe-t-il si le patient refuse le générique, sans mention « non substituable » ?"
-    back: "Le pharmacien respecte sa volonté. Le patient perd le tiers payant pour ce médicament : il le paie à la pharmacie, puis l'assurance maladie le rembourse sur la base du prix du générique le plus cher."
-    sources: [onp-generique, ansm-generiques]
+    front: "Que se passe-t-il si le patient refuse la substitution, sans mention « non substituable » ?"
+    back: "Le pharmacien respecte sa volonté. Le patient perd le tiers payant pour ce médicament : il le paie à la pharmacie, puis l'assurance maladie le rembourse, pour un générique sur la base du prix du générique le plus cher. Depuis le 1er septembre 2026, il perd aussi le tiers payant s'il refuse un hybride ou un biosimilaire substituable, sauf si le médicament d'origine ne coûte pas plus cher."
+    sources: [onp-generique, ansm-generiques, onp-tiers-payant-2026]
+
+  - id: double-prise
+    tier: 3
+    tracks: [all]
+    front: "Après une substitution, quel danger guette un patient qui a gardé son ancienne boîte ?"
+    back: "Prendre les deux médicaments : les noms diffèrent, mais le principe actif et la dose sont les mêmes. On en déduit que la dose prise est doublée. On compare les noms des principes actifs. L'ANSM conseille aux soignants d'inscrire sur la nouvelle boîte le nom du médicament précédent."
+    sources: [ansm-generiques, ansm-personnes-agees]
 
   - id: hybride-definition
     tier: 2
@@ -81,19 +88,19 @@ cards:
     tier: 2
     tracks: [all]
     front: "Qu'est-ce qu'un médicament biosimilaire ?"
-    back: "Un médicament biologique de même composition en principe actif et de même forme pharmaceutique qu'un médicament biologique de référence autorisé en Europe depuis plus de huit ans, dont le brevet est tombé dans le domaine public. Il n'est pas identique à ce médicament : ce n'est pas un générique."
-    sources: [md-bio-criteres]
+    back: "Un médicament biologique de même composition en principe actif, en nature et en quantité, et de même forme pharmaceutique qu'un médicament biologique de référence autorisé en Europe depuis plus de huit ans, dont le brevet est tombé dans le domaine public. Il lui est très semblable sans être identique, et les petites différences ne changent ni l'efficacité ni la sécurité : ce n'est pas un générique."
+    sources: [md-bio-criteres, ema-biosimilaires-guide]
 
   - id: interchangeabilite
     tier: 2
     tracks: [all]
     front: "Quelle différence entre interchangeabilité et substitution d'un médicament biologique ?"
-    back: "L'interchangeabilité est un acte médical, à l'initiative du prescripteur. La substitution est faite par le pharmacien, à l'intérieur d'un groupe biologique similaire où un arrêté l'autorise."
-    sources: [ansm-biosimilaires, md-bio-delivrance]
+    back: "L'interchangeabilité est un acte médical, à l'initiative du prescripteur. La substitution est faite par le pharmacien, à l'intérieur d'un groupe biologique similaire inscrit sur une liste fixée par arrêté. Les insulines asparte, glargine et lispro n'y figurent pas."
+    sources: [ansm-biosimilaires, md-bio-delivrance, ansm-avis-insulines]
 
   - id: biosimilaire-substitution-gestes
     tier: 3
     tracks: [pharmacie]
     front: "Que fait le pharmacien quand il substitue un biosimilaire ?"
-    back: "Il informe le patient, écrit sur l'ordonnance le nom du médicament délivré, informe le prescripteur, enregistre le nom et le numéro de lot, et assure la continuité avec le même médicament aux dispensations suivantes."
-    sources: [md-bio-delivrance]
+    back: "Il informe le patient et lui rappelle les règles de conservation, l'aide à se servir du nouveau stylo ou de la nouvelle seringue si le dispositif change, écrit sur l'ordonnance le nom du médicament délivré, informe le prescripteur, enregistre le nom et le numéro de lot, et assure la continuité avec le même médicament aux dispensations suivantes."
+    sources: [md-bio-delivrance, ansm-avis-denosumab]

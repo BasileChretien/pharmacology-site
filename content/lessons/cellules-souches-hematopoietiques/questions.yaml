@@ -6,12 +6,12 @@ questions:
     tracks: [all]
     stem: "Vingt-cinq jours après une allogreffe, une femme a des plaques rouges sur les paumes et une diarrhée abondante. Quel mécanisme explique le mieux ce tableau ?"
     options:
-      - { text: "Ses propres anticorps détruisent les cellules greffées" }
+      - { text: "Ses propres lymphocytes attaquent les cellules greffées, et sa peau avec" }
       - { text: "Les lymphocytes du donneur attaquent sa peau et son intestin", correct: true }
-      - { text: "Sa leucémie envahit la peau et l'intestin" }
-      - { text: "La chimiothérapie du conditionnement brûle encore la peau" }
-    explanation: "Peau et intestin, avant 100 jours, après une allogreffe : c'est le tableau d'une GVH aiguë. On cherche aussi une infection."
-    sources: [aladag-2020, ema-jakavi]
+      - { text: "Une allergie à la ciclosporine touche sa peau et son intestin" }
+      - { text: "Le conditionnement abîme encore sa peau et son intestin" }
+    explanation: "Peau et intestin, avant 100 jours, après une allogreffe : c'est le tableau d'une GVH aiguë. Le conditionnement donne plutôt une mucite, la bouche et le tube digestif à vif. On cherche aussi une infection."
+    sources: [aladag-2020, ema-jakavi, sawyer-2024]
 
   - id: autogreffe-myelome
     type: qrm
@@ -74,7 +74,7 @@ questions:
       - { text: "Un excès de nutrition parentérale" }
       - { text: "Une GVH chronique" }
       - { text: "Une mucite" }
-    explanation: "Poids, foie douloureux, jaunisse et ventre gonflé dans les trois premières semaines : c'est le tableau typique. Le défibrotide traite les formes graves."
+    explanation: "Poids, foie douloureux, jaunisse et ventre gonflé dans les trois premières semaines : c'est le tableau typique. Le défibrotide traite les formes sévères, sans attendre qu'un organe lâche."
     sources: [sawyer-2024, ema-defitelio]
 
   - id: poche-irradiee
@@ -110,19 +110,19 @@ questions:
       - { text: "Oui, à demi-dose" }
       - { text: "Pas maintenant : ce vaccin est vivant", correct: true }
       - { text: "Inutile : ses vaccins d'enfance le protègent" }
-    explanation: "Un vaccin vivant attend au moins 24 mois, l'arrêt de l'immunosuppresseur et l'absence de GVH. Et l'immunité d'avant la greffe est en grande partie effacée. On vaccine l'entourage."
-    sources: [ifversen-2021]
+    explanation: "Un vaccin vivant attend au moins 24 mois, et aussi 3 mois sans immunosuppresseur et sans GVH. Et l'immunité d'avant la greffe est en grande partie effacée. On vaccine l'entourage."
+    sources: [sfgm-tc-vaccins-2024, hcsp-immunodeprimes-2014]
 
   - id: cordon-famille
     type: qru
     tracks: [maieutique]
     stem: "Un couple veut payer un laboratoire pour garder le sang du cordon de son bébé, « au cas où il aurait une leucémie ». Quelle réponse est exacte ?"
     options:
-      - { text: "En France, ce n'est pas autorisé dans ce but, et ses propres cellules n'attaqueraient pas la leucémie", correct: true }
-      - { text: "C'est possible dans toutes les maternités, sur demande écrite" }
-      - { text: "C'est utile surtout pour les leucémies de l'enfant" }
-      - { text: "C'est autorisé si la famille paie elle-même" }
-    explanation: "L'effet contre la leucémie vient d'un donneur différent. Le couple peut donner la poche à tous, dans une maternité du réseau."
+      - { text: "Ce n'est pas autorisé en France dans ce but", correct: true }
+      - { text: "C'est possible dans les maternités du réseau, sur demande écrite" }
+      - { text: "C'est conseillé s'il y a eu une leucémie dans la famille" }
+      - { text: "C'est autorisé si la famille paie la conservation" }
+    explanation: "Ce serait aussi peu utile : l'effet contre la leucémie vient d'un donneur différent. Seule exception : un frère ou une sœur déjà malade, sur prescription. Le couple peut donner la poche à tous, dans une maternité du réseau."
     sources: [abm-cordon-2010, abm-cordon-2017]
 
   - id: dents-j-moins
@@ -142,19 +142,19 @@ questions:
     tracks: [reeducation]
     stem: "Vous avez un rhume. Vous devez voir un patient en chambre protégée, dix jours après sa greffe. Que faites-vous ?"
     options:
-      - { text: "J'y vais avec un masque et je me lave les mains" }
-      - { text: "J'y vais, mais dix minutes seulement" }
-      - { text: "Je prends un antibiotique avant d'y aller" }
-      - { text: "Je n'y vais pas, et je me fais remplacer", correct: true }
-    explanation: "Un virus banal pour vous peut être mortel pour lui. Le masque ne suffit pas à rendre la visite sûre."
+      - { text: "J'y vais avec un masque, une blouse et des mains désinfectées" }
+      - { text: "J'y vais, mais je reste à deux mètres et je raccourcis la séance" }
+      - { text: "J'attends d'être sans fièvre, puis j'y vais dans la journée" }
+      - { text: "Je n'y vais pas, et je préviens le service", correct: true }
+    explanation: "Un virus banal pour vous peut être mortel pour lui. On attend la fin de tous les signes avant de revenir."
     sources: [ifversen-2021]
 
   - id: cas-marc
     type: qrm
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Trente jours après une allogreffe, un homme a une éruption étendue et une diarrhée. Une GVH aiguë est confirmée. Quelles décisions sont justes ?"
+    stem: "Trente jours après une allogreffe, un homme a une éruption étendue et une diarrhée. Une GVH aiguë de grade 3 est confirmée. Quelles décisions sont justes ?"
     options:
-      - { text: "Commencer un corticoïde à 1 ou 2 mg/kg par jour", correct: true }
+      - { text: "Commencer un corticoïde, l'équivalent de 1 à 2 mg/kg de prednisone par jour", correct: true }
       - { text: "Continuer la ciclosporine", correct: true }
       - { text: "Arrêter tout immunosuppresseur, pour mieux lutter contre les infections" }
       - { text: "Prévoir le ruxolitinib si le corticoïde ne suffit pas", correct: true }
@@ -174,9 +174,58 @@ questions:
     tracks: [all]
     stem: "Dix mois après une allogreffe, une femme a la bouche sèche, les yeux qui piquent et la peau des avant-bras dure. Elle s'essouffle à la montée des escaliers. À quoi penser d'abord ?"
     options:
-      - { text: "Aux effets tardifs de la chimiothérapie seule, à surveiller" }
+      - { text: "À des effets tardifs de l'irradiation, à montrer au centre le jour même" }
       - { text: "À une GVH chronique, à montrer au centre le jour même", correct: true }
-      - { text: "À un rejet de la greffe par son corps" }
-      - { text: "À une allergie à un médicament récent" }
+      - { text: "À un rejet de la greffe, à montrer au centre le jour même" }
+      - { text: "À une allergie à un médicament, à montrer au centre le jour même" }
     explanation: "Bouche, œil, peau dure et poumon, des mois après : c'est le tableau d'une GVH chronique. L'essoufflement impose un avis rapide."
     sources: [choe-2026, inamoto-2017, dean-2022]
+
+  - id: autogreffe-irradie
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Un homme a reçu une autogreffe il y a six semaines, pour un myélome, sans irradiation du corps. Il a besoin de globules rouges. Quelle phrase est exacte ?"
+    options:
+      - { text: "La poche doit être irradiée, comme après une allogreffe", correct: true }
+      - { text: "La poche peut être ordinaire : ce sont ses propres cellules souches" }
+      - { text: "La poche peut être ordinaire : l'aplasie est terminée" }
+      - { text: "La poche doit être irradiée, comme l'était son greffon" }
+    explanation: "Après une autogreffe, les globules rouges sont irradiés pendant au moins 3 mois (1 an après une irradiation de tout le corps). Le greffon, lui, n'est jamais irradié : on tuerait les cellules souches."
+    sources: [has-cgr-2014]
+
+  - id: ruxo-fluconazole
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Une femme prend du ruxolitinib, 10 mg deux fois par jour, pour une GVH. On doit ajouter du fluconazole, 200 mg par jour. Que fait-on du ruxolitinib ?"
+    options:
+      - { text: "On garde la même dose, avec une numération par mois" }
+      - { text: "On augmente la dose, car le fluconazole l'élimine plus vite" }
+      - { text: "On diminue la dose d'environ la moitié, en deux prises par jour", correct: true }
+      - { text: "On garde la même dose, en une seule prise par jour" }
+    explanation: "Le fluconazole bloque deux enzymes, le CYP2C9 et le CYP3A4 : le ruxolitinib monte. On surveille plus souvent la numération, par exemple deux fois par semaine. Plus de 200 mg de fluconazole par jour est à éviter."
+    sources: [ema-jakavi]
+
+  - id: mycophenolate-grossesse
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Une femme de 29 ans, allogreffée il y a 3 ans, arrête le mycophénolate aujourd'hui. Elle voudrait un enfant. Que lui dire de la contraception ?"
+    options:
+      - { text: "Elle peut l'arrêter aujourd'hui, avec le médicament" }
+      - { text: "Elle la garde encore 6 mois", correct: true }
+      - { text: "Elle la garde encore 30 jours" }
+      - { text: "Elle est inutile : la greffe rend toujours stérile" }
+    explanation: "Le mycophénolate donne des fausses couches et des malformations. La contraception dure pendant le traitement et 6 mois après. Une grossesse reste possible après une greffe : elle se prépare avec le centre."
+    sources: [ema-cellcept, inamoto-2017]
+
+  - id: conditionnement-prevention
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient reçoit du busulfan puis du cyclophosphamide à forte dose avant sa greffe. Quelles préventions sont justes ?"
+    options:
+      - { text: "Un anticonvulsivant pendant le busulfan", correct: true }
+      - { text: "Beaucoup de liquide pendant le cyclophosphamide", correct: true }
+      - { text: "Du mesna pour protéger la vessie", correct: true }
+      - { text: "Du mesna pour empêcher les convulsions" }
+      - { text: "Peu de liquide, pour ménager la vessie" }
+    explanation: "Le busulfan à forte dose peut donner des convulsions : la prévention est systématique. Le cyclophosphamide peut faire saigner la vessie : on fait uriner beaucoup et on donne du mesna."
+    sources: [rcp-busulfan, rcp-cyclophosphamide]

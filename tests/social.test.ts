@@ -4,6 +4,7 @@ import {
   NOUNS,
   formatCode,
   isEmail,
+  isLoginCode,
   linkReturn,
   markAnswered,
   normaliseCode,
@@ -69,6 +70,14 @@ describe('friend code', () => {
 
   it('is shown in groups', () => {
     expect(formatCode('A1B2C3D4E5')).toBe('A1B2-C3D4-E5');
+  });
+});
+
+describe('isLoginCode', () => {
+  it('accepts the digits of a message, spaces included, and nothing else', () => {
+    // Supabase lets the owner choose a length from 6 to 10 digits.
+    for (const typed of ['123456', ' 123 456 ', '1234567890']) expect(isLoginCode(typed)).toBe(true);
+    for (const typed of ['', '12345', '12345678901', 'C1E7-C1F9-58']) expect(isLoginCode(typed)).toBe(false);
   });
 });
 

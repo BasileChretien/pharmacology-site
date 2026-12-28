@@ -28,26 +28,26 @@ questions:
   - id: q-trimestriel
     type: qru
     tracks: [all]
-    stem: "Un médicament fictif existe en conditionnement trimestriel. Pour quelle durée le pharmacien peut-il le délivrer en une fois ?"
+    stem: "Un médicament fictif de la liste I, pris une fois par jour, n'existe qu'en boîtes de 90 comprimés. L'ordonnance le prescrit pour 6 mois, avec la mention du renouvellement. Que remet le pharmacien la première fois ?"
     options:
-      - { text: "Un mois seulement" }
-      - { text: "Trois mois", correct: true }
-      - { text: "Six mois" }
-      - { text: "Douze mois" }
-    explanation: "Une boîte trimestrielle peut être remise en une fois pour la durée qu'elle couvre, sans dépasser trois mois. C'est l'une des deux exceptions à la règle du mois, l'autre étant les contraceptifs, délivrés pour douze semaines."
+      - { text: "30 comprimés, en ouvrant la boîte : la limite est d'un mois" }
+      - { text: "Une boîte, soit trois mois de traitement", correct: true }
+      - { text: "Deux boîtes, soit les six mois prescrits" }
+      - { text: "Rien : seule une boîte d'un mois peut être délivrée" }
+    explanation: "Une boîte trimestrielle peut être remise en une fois pour la durée qu'elle couvre, sans dépasser trois mois. C'est l'une des deux exceptions à la règle du mois que donne l'Ordre des pharmaciens, l'autre étant les contraceptifs, délivrés pour douze semaines."
     sources: [onp-listes]
 
   - id: q-hypno-duree
     type: qru
     tracks: [all]
-    stem: "Une ordonnance fictive prescrit un hypnotique pour 8 semaines. Que remarque le pharmacien ?"
+    stem: "Une ordonnance fictive prescrit pour 8 semaines un hypnotique de la liste I, indiqué dans l'insomnie. Que constate le pharmacien ?"
     options:
       - { text: "Rien : un hypnotique peut être prescrit jusqu'à 12 semaines" }
       - { text: "Rien : la limite est de 12 mois, comme pour toute la liste I" }
       - { text: "La durée dépasse le maximum de 4 semaines prévu pour un hypnotique", correct: true }
       - { text: "L'ordonnance aurait dû être présentée dans les trois jours" }
-    explanation: "Les hypnotiques et les anxiolytiques suivent les règles de la liste I, avec une durée de prescription limitée : 4 semaines pour un hypnotique, 12 semaines pour un anxiolytique. Le délai de trois jours concerne les stupéfiants."
-    sources: [md-hypno-delivrance, md-hypno-prescription]
+    explanation: "Les hypnotiques et les anxiolytiques suivent les règles de la liste I, avec une durée de prescription limitée : 4 semaines pour un hypnotique, 12 semaines pour un anxiolytique, sauf le clorazépate à 20 mg, limité à 28 jours. Le délai de trois jours concerne les stupéfiants. L'ordonnance n'est donc pas conforme : le pharmacien peut être amené à refuser la délivrance ; il en informe alors le prescripteur."
+    sources: [md-hypno-delivrance, md-hypno-prescription, md-tableau-assimiles, onp-listes]
 
   - id: q-stup-delai
     type: qru
@@ -68,8 +68,8 @@ questions:
     options:
       - { text: "Il délivre des boîtes entières pour 28 jours" }
       - { text: "Il peut avoir à déconditionner, pour ne délivrer que le nombre d'unités de la durée restant à courir", correct: true }
-      - { text: "Il demande au patient de payer un supplément" }
-      - { text: "Il détruit l'ordonnance" }
+      - { text: "Il ne délivre rien : l'ordonnance n'est plus valable" }
+      - { text: "Il délivre une seule boîte entière, quelle que soit la durée prescrite" }
     explanation: "Dix jours après la date, le délai de trois jours du cas général est dépassé : seule la durée de prescription qui reste à courir est délivrée. Elle ne correspond pas forcément à des boîtes entières ; le pharmacien ouvre alors une boîte pour remettre le nombre exact d'unités."
     sources: [md-stup-delivrance]
 
@@ -104,15 +104,15 @@ questions:
     options:
       - { text: "Il refuse : seul le malade peut venir" }
       - { text: "Il délivre sans rien noter" }
-      - { text: "Il demande une justification d'identité et en note les références, avec le nom et l'adresse du porteur", correct: true }
-      - { text: "Il appelle la police" }
+      - { text: "Il demande une pièce d'identité et en note les références, avec le nom et l'adresse du porteur", correct: true }
+      - { text: "Il note seulement le nom et l'adresse du porteur, sans demander de pièce d'identité" }
     explanation: "Quand la personne qui apporte l'ordonnance n'est pas le malade, son nom et son adresse sont enregistrés. Ici, le pharmacien ne la connaît pas : il lui demande en plus de justifier de son identité, et note les références du justificatif."
     sources: [md-stup-delivrance]
 
   - id: q-exceptionnelle-quantite
     type: qru
     tracks: [all]
-    stem: "L'ordonnance renouvelable de Mme V., patiente fictive, pour un traitement chronique prescrit six mois, a expiré le 2 juin. Elle se présente le 10 juin ; son prochain rendez-vous médical est dans quatre mois. Que permet au plus la dispensation supplémentaire exceptionnelle, selon la règle décrite aujourd'hui ?"
+    stem: "L'ordonnance renouvelable de Mme V., patiente fictive, pour un traitement chronique prescrit six mois, a expiré le 2 juin. Elle se présente le 10 juin ; son prochain rendez-vous médical est dans quatre mois. Que permet au plus la dispensation supplémentaire exceptionnelle ?"
     options:
       - { text: "Un mois de traitement, une seule fois" }
       - { text: "Trois mois de traitement, par délivrances d'un mois", correct: true }
@@ -142,8 +142,8 @@ questions:
       - { text: "Oui, pour une boîte" }
       - { text: "Oui, pour un mois" }
       - { text: "Oui, si le médecin est informé ensuite" }
-    explanation: "Cette procédure ne s'applique ni aux stupéfiants et à leurs assimilés, ni aux médicaments dont la durée de prescription a été réduite pour un motif de santé publique. Les hypnotiques et les anxiolytiques sont l'exemple que donne la fiche de l'Ordre."
-    sources: [onp-listes, md-hypno-delivrance]
+    explanation: "Cette procédure ne s'applique ni aux stupéfiants et à leurs assimilés, ni aux médicaments dont la durée de prescription a été réduite pour un motif de santé publique. Les hypnotiques et les anxiolytiques sont l'exemple que donne la fiche de l'Ordre. Cela ne veut pas dire que le patient doit arrêter seul : l'arrêt brutal d'une benzodiazépine prise au long cours expose à un syndrome de sevrage. Conseil de la leçon : le pharmacien joint le prescripteur sans attendre, pour une nouvelle ordonnance ou une consultation rapide."
+    sources: [onp-listes, md-hypno-delivrance, has-bzd-anxiete-2024]
 
   - id: q-sagefemme-contraceptif
     type: qru
@@ -156,3 +156,39 @@ questions:
       - { text: "Douze mois" }
     explanation: "Les contraceptifs peuvent être délivrés en une seule fois pour douze semaines, quel que soit leur conditionnement : c'est une exception à la règle du mois. Les six mois sont la durée de la dispensation supplémentaire sur une ordonnance de contraceptif oral expirée."
     sources: [onp-listes, onp-sagefemme]
+
+  - id: q-assimile-delai
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive de tramadol par la bouche, numérique, est datée du 2 mai et prescrit 28 jours de traitement. Le patient la présente pour la première fois le 14 mai. Que peut délivrer le pharmacien ?"
+    options:
+      - { text: "Seulement la durée qui reste à courir, comme pour un stupéfiant" }
+      - { text: "La totalité des 28 jours : pour un assimilé, le délai de présentation est de 3 mois", correct: true }
+      - { text: "Rien : le délai de trois jours est dépassé" }
+      - { text: "Rien : le tramadol exige une ordonnance sécurisée sur papier" }
+    explanation: "Le tramadol par la bouche est un assimilé stupéfiant. Une partie des règles des stupéfiants s'y applique, comme le support : ordonnance numérique ou, à défaut, sécurisée. Mais le délai de présentation reste de 3 mois, comme pour les listes I et II : rien n'est retranché. Ici, 28 jours ne dépassent ni la quantité permise par délivrance, ni la durée maximale de 12 semaines."
+    sources: [md-stup-delivrance, md-tableau-assimiles]
+
+  - id: q-intervention-programmee
+    type: qru
+    tracks: [all]
+    stem: "Un stupéfiant est prescrit à une patiente fictive en vue d'une opération programmée le 15 septembre ; la sortie est prévue le 17 septembre. L'ordonnance, datée du 1er septembre, porte ces deux dates. À quelle date peut-elle être présentée pour être exécutée en totalité ?"
+    options:
+      - { text: "Le 3 septembre" }
+      - { text: "Le 9 septembre" }
+      - { text: "Le 13 septembre", correct: true }
+      - { text: "Le 25 septembre" }
+    explanation: "Pour une intervention programmée, l'ordonnance est présentée entre le troisième jour qui précède l'intervention, ici le 12 septembre, et le troisième jour qui suit la date prévue de sortie, ici le 20 septembre. Le 3 septembre conviendrait dans le cas général, où le délai part de la date de l'ordonnance."
+    sources: [md-stup-delivrance, md-stup-prescription]
+
+  - id: q-stup-chevauchement
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive de stupéfiant, délivrée en totalité, couvre la période du 1er au 28 octobre. Le 18 octobre, le patient apporte une nouvelle ordonnance du même médecin pour le même médicament, datée du jour, sans mention particulière. Que fait le pharmacien ?"
+    options:
+      - { text: "Il l'exécute : elle est présentée dans les trois jours qui suivent sa date" }
+      - { text: "Il l'exécute pour la durée qui reste à courir jusqu'au 28 octobre" }
+      - { text: "Il ne l'exécute pas : la période est déjà couverte, et le médecin n'a pas écrit de mention expresse", correct: true }
+      - { text: "Il l'exécute si le patient dit avoir perdu ses boîtes" }
+    explanation: "Pendant la période déjà couverte par une ordonnance de stupéfiant, une nouvelle ordonnance ne peut être ni établie ni exécutée par les mêmes praticiens, sauf si le prescripteur en décide autrement par une mention expresse sur l'ordonnance. Respecter le délai de trois jours ne suffit pas."
+    sources: [md-stup-delivrance]

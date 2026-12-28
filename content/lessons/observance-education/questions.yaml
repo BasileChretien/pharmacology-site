@@ -4,13 +4,13 @@ questions:
   - id: hta-resistante
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Hôpital, premier jour. Un homme reçoit enfin ses quatre antihypertenseurs, donnés par l'infirmier. Le soir : 88/50, malaise. Chez lui, il était à 170. Quelle explication d'abord ?"
+    stem: "Hôpital, premier jour. Un homme reçoit ses quatre antihypertenseurs, donnés par l'infirmier. Le soir : 88/50, malaise. En ville, sa tension restait à 170, et ses doses ont été augmentées trois fois cette année. Quelle explication d'abord ?"
     options:
       - { text: "Chez lui, il n'en prenait qu'une partie", correct: true }
       - { text: "Une allergie à l'un des quatre" }
-      - { text: "L'air de l'hôpital fait baisser la tension" }
-      - { text: "Une erreur du tensiomètre de la maison" }
-    explanation: "Les doses ont été montées pour un traitement qui n'était pas pris. Le jour où tout est donné, c'est trop. L'infirmier prévient le médecin, qui allège et en parle avec lui."
+      - { text: "Le repos au lit, qui double l'effet des médicaments" }
+      - { text: "Un médicament périmé dans l'armoire du service" }
+    explanation: "Les doses ont été montées pour un traitement qui n'était pas pris. Le jour où tout est donné, c'est trop. L'infirmier prévient le médecin tout de suite, avant la dose suivante. Le médecin allège, puis en parle avec lui."
     sources: [oms-observance-2003]
 
   - id: mpr-calcul
@@ -39,9 +39,9 @@ questions:
     stem: "Quelle question donne la réponse la plus fiable ?"
     options:
       - { text: "« Avez-vous bien pris votre traitement ces derniers temps ? »" }
-      - { text: "« Combien de fois avez-vous oublié en un an ? »" }
+      - { text: "« Beaucoup de gens en manquent. Et vous, combien sur les 12 derniers mois ? »" }
       - { text: "« Beaucoup de gens en manquent. Et vous, combien sur les 7 derniers jours ? »", correct: true }
-      - { text: "« Pourquoi oubliez-vous certaines prises ? »" }
+      - { text: "« Pourquoi oubliez-vous certaines prises, alors que c'est important ? »" }
     explanation: "On normalise, on demande un nombre, sur une période courte. Un an, on ne s'en souvient pas ; « pourquoi » accuse ; « bien pris » souffle le oui."
     sources: [mesures-2015]
 
@@ -99,11 +99,11 @@ questions:
     stem: "Garçon de 15 ans, épilepsie. Ses parents répondent à toutes les questions. Il regarde ses chaussures. Que faites-vous ?"
     options:
       - { text: "Vous lui posez vos questions devant ses parents" }
-      - { text: "Vous proposez un moment seul avec lui", correct: true }
+      - { text: "Vous proposez un moment seul", correct: true }
       - { text: "Vous donnez aux parents un pilulier à surveiller" }
       - { text: "Vous lui remettez une brochure à lire plus tard" }
-    explanation: "C'est son traitement. Seul, il dira peut-être ce qui gêne : les sorties, la fatigue, le regard des autres."
-    sources: [oms-observance-2003]
+    explanation: "C'est lui qui prend le traitement. Seul, il dira peut-être ce qui gêne : les sorties, la fatigue, le regard des autres."
+    sources: [oms-observance-2003, cnom-art42]
 
   - id: pilulier-cas
     type: qru
@@ -126,8 +126,8 @@ questions:
       - { text: "Vous respectez son choix sans en parler" }
       - { text: "Vous appelez le prescripteur tout de suite, avec elle", correct: true }
       - { text: "Vous notez l'information pour le prochain bilan" }
-    explanation: "En deux jours, elle n'est presque plus protégée contre l'AVC. C'est urgent, mais la reprise et la dose se décident avec le prescripteur."
-    sources: [oms-observance-2003, ema-eliquis]
+    explanation: "En deux jours, elle n'est presque plus protégée contre l'AVC. C'est urgent, mais la reprise et la dose se décident avec le prescripteur. Au moindre signe d'AVC (visage, bras ou parole), c'est le 15."
+    sources: [oms-observance-2003, ema-eliquis, has-fa-2014]
 
   - id: dentiste-anticoag
     type: qru
@@ -137,9 +137,9 @@ questions:
       - { text: "Vous le félicitez et vous extrayez la dent" }
       - { text: "Vous appelez le médecin avant tout geste, pour la reprise et le plan", correct: true }
       - { text: "Vous lui donnez deux comprimés d'avance" }
-      - { text: "Vous reportez de six mois, sans prévenir personne" }
-    explanation: "L'arrêt sans avis expose à un caillot. On rétablit la protection avec le médecin, puis on programme le soin."
-    sources: [ema-eliquis]
+      - { text: "Vous reportez l'extraction de six mois et vous le laissez sans anticoagulant" }
+    explanation: "L'arrêt sans avis expose à un caillot. Avec son accord, vous appelez le médecin pour rétablir la protection, puis vous programmez le soin. Pour une extraction à faible risque de saignement, il est recommandé de poursuivre l'anticoagulant."
+    sources: [ema-eliquis, sfco-2015]
 
   - id: sage-femme-arret
     type: qru
@@ -150,20 +150,20 @@ questions:
       - { text: "Vous lui dites que c'est irresponsable" }
       - { text: "Vous écoutez sa peur, vous expliquez le risque de l'asthme mal soigné, avis médical le jour même", correct: true }
       - { text: "Vous attendez le deuxième trimestre" }
-    explanation: "Un asthme mal contrôlé menace la mère et l'enfant plus que le traitement inhalé. On part de sa peur, sans juger."
-    sources: [oms-observance-2003]
+    explanation: "Un asthme mal contrôlé menace la mère et l'enfant plus que le traitement inhalé. On part de sa peur, sans juger, et le traitement de fond se garde sans baisser les doses. Si le souffle lui manque pour parler, c'est un signe de détresse respiratoire : le 15."
+    sources: [asthme-splf-2021]
 
   - id: effet-genant
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Homme de 52 ans : « Depuis le bêtabloquant, j'ai des troubles de l'érection. J'en prends un sur deux. » Quelle réponse aide le plus ?"
+    stem: "Homme de 52 ans, traité pour une hypertension : « Depuis le bêtabloquant, j'ai des troubles de l'érection. J'en prends un sur deux. » Quelle réponse aide le plus ?"
     options:
-      - { text: "« C'est un effet connu, il passera sans doute. Continuez. »" }
-      - { text: "« Alors arrêtez-le dès aujourd'hui. »" }
+      - { text: "« C'est un effet connu, il passera sans doute. Continuez à en prendre un sur deux. »" }
+      - { text: "« Alors arrêtez-le dès aujourd'hui, et nous en reparlerons dans un mois. »" }
       - { text: "« Mettez une alarme pour ne plus en oublier. »" }
-      - { text: "« Merci de me le dire. Il existe d'autres traitements, voyons lequel. »", correct: true }
-    explanation: "Il n'oublie pas : il évite un effet. On cherche une autre solution avec le médecin, sans arrêt brusque."
-    sources: [oms-observance-2003]
+      - { text: "« Merci de me le dire. Voyons avec le médecin quel autre traitement choisir. »", correct: true }
+    explanation: "Il n'oublie pas : il évite un effet. On cherche une autre solution avec le médecin, sans arrêt brusque : le bêtabloquant se baisse peu à peu."
+    sources: [oms-observance-2003, rcp-bisoprolol]
 
   - id: automed-cas
     type: qru
@@ -171,11 +171,11 @@ questions:
     stem: "Femme de 66 ans sous apixaban. Mal de dents : elle a acheté de l'ibuprofène et en prend depuis deux jours. Que faites-vous ?"
     options:
       - { text: "Vous lui dites de le prendre pendant les repas" }
-      - { text: "Vous lui dites d'arrêter l'ibuprofène, et vous appelez son médecin ou la pharmacie pour un autre antalgique", correct: true }
+      - { text: "Vous lui dites d'arrêter l'ibuprofène, vous cherchez un saignement et vous proposez un autre antalgique avec un avis professionnel", correct: true }
       - { text: "Vous lui dites d'arrêter l'apixaban le temps du traitement" }
       - { text: "Vous ne dites rien : il est vendu sans ordonnance" }
-    explanation: "Ibuprofène et anticoagulant ensemble font saigner. Vendu sans ordonnance ne veut pas dire sans danger. L'apixaban, lui, ne s'arrête pas seul."
-    sources: [automed-dents-2025, ema-eliquis]
+    explanation: "Ibuprofène et anticoagulant ensemble augmentent le risque de saignement. En cas d'infection dentaire, l'ANSM conseille plutôt le paracétamol. La dent, elle, demande un dentiste. L'apixaban ne s'arrête pas sans avis médical."
+    sources: [automed-dents-2025, ema-eliquis, ansm-ains-infections]
 
   - id: oubli-apixaban-q
     type: qru
@@ -186,5 +186,29 @@ questions:
       - { text: "Le prendre maintenant, puis celui de 20 h à l'heure habituelle", correct: true }
       - { text: "Attendre demain 8 h pour repartir du bon pied" }
       - { text: "En prendre deux maintenant" }
-    explanation: "La dose du matin se prend dès qu'on s'en aperçoit. Celle du soir reste à 20 h. Sauter laisserait 24 heures presque sans protection."
+    explanation: "La dose du matin se prend dès qu'on s'en aperçoit. Celle du soir reste à 20 h. La sauter ferait 24 heures entre deux prises, avec une protection qui baisse. Pour une seule dose oubliée, il applique cette règle ; s'il en manque plusieurs, il appelle."
     sources: [ema-eliquis]
+
+  - id: hypo-volant-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Chauffeur de bus sous gliclazide, il n'a pas déjeuné. Au volant : sueurs, tremblements, vue qui se trouble. Que doit-il faire ?"
+    options:
+      - { text: "Finir la ligne, puis manger au dépôt" }
+      - { text: "Boire un soda sans sucre en continuant de rouler" }
+      - { text: "S'arrêter, prendre du sucre, et attendre avant de repartir", correct: true }
+      - { text: "S'arrêter, prendre du sucre, et repartir aussitôt" }
+    explanation: "Il s'arrête dès les premiers signes. Un édulcorant n'a aucun effet. Même quand la glycémie remonte, le cerveau récupère un peu plus tard : il contrôle sa glycémie et attend avant de reprendre."
+    sources: [rcp-gliclazide, has-dt2-synthese-2025]
+
+  - id: etp-cadre-q
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quelles affirmations sur un programme d'ETP en France sont justes ?"
+    options:
+      - { text: "Il est déclaré à l'ARS avant de commencer", correct: true }
+      - { text: "Son équipe comprend au moins un médecin", correct: true }
+      - { text: "Son coordonnateur est obligatoirement un médecin" }
+      - { text: "Le laboratoire qui exploite le médicament peut le mener" }
+    explanation: "Le coordonnateur peut être un autre professionnel de santé, ou le représentant mandaté d'une association de patients agréée. Une entreprise qui exploite un médicament ne peut ni élaborer ni mener un programme."
+    sources: [ars-etp-2023]

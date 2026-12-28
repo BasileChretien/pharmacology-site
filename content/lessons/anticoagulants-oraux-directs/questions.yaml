@@ -10,7 +10,7 @@ questions:
       - { text: "Le dabigatran", correct: true }
       - { text: "Le rivaroxaban" }
       - { text: "La warfarine" }
-    explanation: "L'apixaban et le rivaroxaban bloquent le facteur Xa. La warfarine agit dans le foie."
+    explanation: "L'apixaban et le rivaroxaban bloquent le facteur Xa. La warfarine n'est pas directe : elle empêche le foie de fabriquer les formes actives de plusieurs facteurs."
     sources: [ema-pradaxa, ema-eliquis, ema-xarelto, rcp-coumadine]
 
   - id: q-surveillance
@@ -31,8 +31,8 @@ questions:
     stem: "Pourquoi prendre le rivaroxaban 20 mg pendant un repas ?"
     options:
       - { text: "Il est mieux absorbé", correct: true }
-      - { text: "Il est moins absorbé, donc plus sûr" }
-      - { text: "Il protège l'estomac" }
+      - { text: "Le repas abaisse son pic, donc le risque de saignement" }
+      - { text: "Le repas évite les douleurs d'estomac" }
       - { text: "Le repas ralentit son élimination" }
     explanation: "À jeun, la biodisponibilité du comprimé de 20 mg est de 66 % : une part de la dose est perdue."
     sources: [ema-xarelto]
@@ -117,19 +117,19 @@ questions:
     tracks: [odontologie]
     stem: "Avant une avulsion simple chez un patient sous apixaban, quel examen de sang prédit le saignement ?"
     options:
-      - { text: "Aucun", correct: true }
-      - { text: "L'INR" }
-      - { text: "Le TCA" }
-      - { text: "La numération des plaquettes" }
-    explanation: "Les recommandations de 2015 indiquent qu'aucun examen ne prédit le risque hémorragique lié à un AOD. Le traitement est poursuivi, avec une hémostase locale."
-    sources: [sfco-2015]
+      - { text: "Aucun examen ne le prédit", correct: true }
+      - { text: "L'INR, s'il date de moins de 24 heures" }
+      - { text: "Le TCA, s'il est allongé" }
+      - { text: "La concentration d'apixaban, mesurée le matin même" }
+    explanation: "Les recommandations de 2015 indiquent qu'aucun examen ne prédit le risque hémorragique lié à un AOD. Le traitement est poursuivi, avec une hémostase locale, ce que confirment celles d'avril 2026."
+    sources: [sfco-2015, gihp-2026]
 
   - id: q-cockcroft
     type: calcul
     tracks: [medecine,pharmacie]
     stem: "Une femme fictive de 80 ans pèse 60 kg ; sa créatinine est à 96 µmol/L. Calculez sa clairance selon Cockcroft et Gault, en mL/min (k = 1,04)."
     answer: "39"
-    explanation: "(140 − 80) × 60 × 1,04 ÷ 96 = 39 mL/min. Pour le dabigatran, cette valeur demande une dose choisie selon le patient."
+    explanation: "(140 − 80) × 60 × 1,04 ÷ 96 = 39 mL/min. Sous dabigatran, son âge suffit déjà : à partir de 80 ans, la dose est de 110 mg 2 fois par jour. Le rein est à surveiller, car le dabigatran est contre-indiqué au-dessous de 30 mL/min."
     sources: [ema-pradaxa]
 
   - id: q-inducteur-ep
@@ -161,9 +161,45 @@ questions:
     tracks: [reeducation]
     stem: "Un patient sous apixaban après une phlébite dit oublier souvent ses prises. Son mollet est de nouveau gonflé et douloureux. Que craindre d'abord ?"
     options:
-      - { text: "Un surdosage" }
-      - { text: "Une allergie" }
+      - { text: "Un hématome dû à un surdosage" }
+      - { text: "Un effet indésirable de l'apixaban" }
       - { text: "Une nouvelle thrombose", correct: true }
-      - { text: "Une interaction avec l'alimentation" }
+      - { text: "Une séquelle de la première phlébite, sans urgence" }
     explanation: "La protection baisse vite après un oubli : la demi-vie de l'apixaban est d'environ 12 heures. Il faut un avis médical en urgence."
     sources: [ema-eliquis]
+
+  - id: q-crane-apixaban
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient sous apixaban arrive aux urgences ; le scanner montre une hémorragie dans le crâne. Le dosage de l'apixaban demande une heure. Que faire pour l'anticoagulant ?"
+    options:
+      - { text: "Attendre le dosage, puis décider" }
+      - { text: "Donner l'idarucizumab" }
+      - { text: "Donner un concentré de complexe prothrombinique sans attendre le dosage", correct: true }
+      - { text: "Donner de la vitamine K et contrôler l'INR" }
+    explanation: "Dans le crâne ou en cas de choc, on neutralise sans attendre, sauf si le résultat arrive en quelques minutes. L'idarucizumab ne capte que le dabigatran, et l'INR ne mesure pas l'effet d'un AOD."
+    sources: [sfmu-2024]
+
+  - id: q-arret-operation
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient sous dabigatran pour une fibrillation auriculaire, avec une clairance de la créatinine à 40 mL/min, sera opéré d'une prothèse de hanche. Que proposent les recommandations françaises d'avril 2026 ?"
+    options:
+      - { text: "Dernière prise la veille au matin, sans relais" }
+      - { text: "Dernière prise à J-3, puis héparine jusqu'à la veille" }
+      - { text: "Dernière prise à J-5, sans relais par héparine", correct: true }
+      - { text: "Poursuivre, car l'effet du dabigatran est court" }
+    explanation: "Le geste est à risque élevé et le rein élimine moins : J-5 au lieu de J-3. Le RCP prévoit lui aussi un arrêt long, 4 jours avant. Le relais par héparine n'est pas proposé."
+    sources: [gihp-2026, ema-pradaxa]
+
+  - id: q-grossesse-aod
+    type: qru
+    tracks: [maieutique, medecine]
+    stem: "Une femme sous rivaroxaban après une phlébite découvre qu'elle est enceinte. Quelle conduite ?"
+    options:
+      - { text: "Arrêter seule le rivaroxaban, puis consulter à la première échographie" }
+      - { text: "Avis médical rapide pour passer à une héparine", correct: true }
+      - { text: "Passer à l'apixaban, permis pendant la grossesse" }
+      - { text: "Poursuivre à demi-dose" }
+    explanation: "Le rivaroxaban est contre-indiqué pendant la grossesse, et l'apixaban est à éviter. Arrêter sans remplacer expose à une nouvelle thrombose. L'anticoagulant de la femme enceinte est une héparine."
+    sources: [ema-xarelto, ema-eliquis, has-fanv-2018]

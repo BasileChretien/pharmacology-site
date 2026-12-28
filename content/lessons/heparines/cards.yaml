@@ -11,7 +11,7 @@ cards:
     tier: 1
     tracks: [all]
     front: "HNF, HBPM, fondaparinux : que bloque chacun, avec l'antithrombine ?"
-    back: "L'HNF : la thrombine et le facteur Xa. L'HBPM : surtout le facteur Xa. Le fondaparinux : le facteur Xa seul."
+    back: "L'HNF : la thrombine et le facteur Xa. Une HBPM : surtout le facteur Xa. Le fondaparinux : le facteur Xa seul."
     sources: [rcp-hnf, rcp-lovenox, sfmu-2024]
 
   - id: hnf-demi-vie
@@ -25,8 +25,8 @@ cards:
     tier: 2
     tracks: [all]
     front: "Quelle héparine ne dépend pas du rein aux doses usuelles ?"
-    back: "L'HNF. Les HBPM et le fondaparinux s'accumulent en cas d'insuffisance rénale."
-    sources: [rcp-hnf, rcp-lovenox, sfmu-2024]
+    back: "L'HNF. L'énoxaparine et le fondaparinux s'accumulent en cas d'insuffisance rénale. La tinzaparine n'est pas recommandée au-dessous de 30 mL/min, même si son RCP ne décrit pas d'accumulation au-dessus de 20 mL/min."
+    sources: [rcp-hnf, rcp-lovenox, rcp-innohep, sfmu-2024]
 
   - id: hnf-controle
     tier: 2
@@ -46,7 +46,7 @@ cards:
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
     front: "À quelle heure prélever le sang sous héparine calcique sous-cutanée ?"
-    back: "Entre deux injections : 6 heures après la première s'il y en a deux par jour, 4 heures s'il y en a trois."
+    back: "Exactement entre deux injections : 6 heures après une injection s'il y en a deux par jour, 4 heures s'il y en a trois."
     sources: [rcp-calciparine]
 
   - id: hep-unites
@@ -59,16 +59,16 @@ cards:
   - id: hep-resistance
     tier: 3
     tracks: [medecine, pharmacie]
-    front: "Résistance à l'HNF : quelle cause principale, et quel test utiliser ?"
-    back: "Une activité de l'antithrombine inférieure à 60 %, ou une héparine retenue par les protéines du sang. On ajuste sur l'activité anti-Xa, pas sur le seul TCA."
+    front: "Résistance à l'HNF : quelles sont les deux grandes causes, et quel test utiliser ?"
+    back: "Une activité de l'antithrombine inférieure à 60 %, ou une héparine retenue par les protéines du sang. On mesure le TCA et l'activité anti-Xa sur le même prélèvement, et on ajuste sur l'activité anti-Xa."
     sources: [rcp-hnf]
 
   - id: hbpm-cinetique
     tier: 2
     tracks: [all]
     front: "Pourquoi une ou deux injections d'énoxaparine par jour suffisent-elles ?"
-    back: "Elle est absorbée à près de 100 % sous la peau, et sa demi-vie est de 5 à 7 heures."
-    sources: [rcp-lovenox]
+    back: "Sa demi-vie est assez longue : 5 heures après une dose, 7 heures après des doses répétées, contre 1 à 2 heures pour l'HNF dans la veine."
+    sources: [rcp-lovenox, rcp-hnf]
 
   - id: hbpm-interchangeables
     tier: 3
@@ -81,15 +81,15 @@ cards:
     tier: 3
     tracks: [medecine, pharmacie]
     front: "Énoxaparine et insuffisance rénale : quels seuils ?"
-    back: "Dose réduite entre 15 et 30 mL/min ; non recommandée au-dessous de 15 mL/min, sauf dans un circuit d'hémodialyse."
+    back: "Entre 15 et 30 mL/min : 2 000 UI par jour en préventif, 100 UI/kg une seule fois par jour en curatif ; non recommandée au-dessous de 15 mL/min, sauf dans un circuit d'hémodialyse."
     sources: [rcp-lovenox]
 
   - id: fonda-traits
     tier: 2
     tracks: [all]
     front: "Trois particularités du fondaparinux ?"
-    back: "Demi-vie longue (17 heures), élimination uniquement rénale (contre-indiqué au-dessous de 30 mL/min), pas d'antidote."
-    sources: [sfmu-2024]
+    back: "Demi-vie longue (17 heures), élimination uniquement rénale, pas d'antidote. Il est contre-indiqué au-dessous de 20 mL/min à la dose de 2,5 mg, et au-dessous de 30 mL/min à dose curative."
+    sources: [sfmu-2024, rcp-arixtra]
 
   - id: tih-paradoxe
     tier: 2
@@ -102,15 +102,15 @@ cards:
     tier: 3
     tracks: [all]
     front: "Quand penser à une TIH ?"
-    back: "Plaquettes sous 100 G/L ou en baisse de 30 à 50 %, entre le 5e et le 21e jour, ou thrombose qui apparaît sous héparine. Plus tôt si le patient a déjà reçu de l'héparine."
-    sources: [rcp-hnf]
+    back: "Plaquettes sous 100 G/L ou en baisse d'au moins 30 %, surtout entre le 5e et le 21e jour ; thrombose qui apparaît sous héparine ; lésion douloureuse au point d'injection. Plus tôt si le patient a déjà reçu de l'héparine."
+    sources: [rcp-hnf, rcp-lovenox]
 
   - id: tih-conduite
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
     front: "TIH suspectée et baisse des plaquettes confirmée : que faire ?"
-    back: "Arrêter l'héparine sans attendre les tests, demander un avis spécialisé en urgence, passer à un anticoagulant d'une autre classe si l'anticoagulation reste nécessaire. Pas d'antivitamine K avant la normalisation des plaquettes."
-    sources: [rcp-hnf]
+    back: "Arrêter toute héparine, rinçures de cathéter comprises, sans attendre les tests ; demander un avis spécialisé en urgence ; passer à un anticoagulant d'une autre classe si l'anticoagulation reste nécessaire. Pas d'antivitamine K avant la normalisation des plaquettes."
+    sources: [rcp-hnf, sfar-tih-2003]
 
   - id: protamine-effet
     tier: 2
@@ -129,8 +129,8 @@ cards:
   - id: peridurale-delai
     tier: 3
     tracks: [medecine, maieutique, infirmier]
-    front: "Quel délai entre une injection d'énoxaparine et une péridurale ?"
-    back: "Au moins 12 heures après une dose préventive, 24 heures après une dose curative ; on envisage de doubler ces délais si la clairance est de 15 à 30 mL/min."
+    front: "Énoxaparine et péridurale : quels délais avant la pose ou le retrait du cathéter, et avant la dose suivante ?"
+    back: "Au moins 12 heures après une dose préventive, 24 heures après une dose curative ; on envisage de doubler ces délais si la clairance est de 15 à 30 mL/min. Dose suivante : au moins 4 heures après la ponction ou le retrait."
     sources: [rcp-lovenox]
 
   - id: injection-geste
@@ -150,9 +150,9 @@ cards:
   - id: hep-dentaire
     tier: 3
     tracks: [odontologie]
-    front: "Acte dentaire à haut risque hémorragique : quels délais d'arrêt, décidés par le prescripteur ?"
-    back: "6 à 8 heures avant pour une HNF, 24 heures avant pour une HBPM. Pour un acte à faible risque, l'héparine est poursuivie."
-    sources: [sfco-2015]
+    front: "Héparine à dose curative, acte dentaire à haut risque hémorragique : quels délais d'arrêt, décidés par le prescripteur ?"
+    back: "HNF en perfusion : 6 à 8 heures avant. HBPM : 24 heures avant. HNF sous la peau : par prudence, 24 heures aussi. Pour un acte à faible risque, ou à dose préventive, l'héparine est poursuivie."
+    sources: [sfco-2015, gihp-2026]
 
   - id: hep-longueur
     tier: 2
@@ -165,8 +165,8 @@ cards:
     tier: 3
     tracks: [medecine,pharmacie]
     front: "Thrombopénie sous héparine : que distingue-t-on entre type I et type II ?"
-    back: "Type I : précoce, bénigne, non immunologique, régresse malgré la poursuite. Type II, la TIH : immunologique, en général plus tardive, avec un risque de thrombose."
-    sources: [sfar-tih-2003]
+    back: "Type I : précoce, bénigne, non immunologique, régresse même si l'héparine continue. Type II, la TIH : immunologique, en général plus tardive, avec un risque de thrombose."
+    sources: [rcp-hnf, gihp-tih-2019]
 
   - id: protamine-rebond
     tier: 3
