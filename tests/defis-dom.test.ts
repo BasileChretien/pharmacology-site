@@ -61,9 +61,15 @@ it('asks for the code of the message, and sends none that cannot be one', async 
   expect(find('form.code').hidden).toBe(false);
   expect(find('.envoye').textContent).toContain('Saisissez ici le code');
   await submit('form.code');
-  expect(find('.etat').textContent).toContain('Saisissez le code');
+  expect(find('.erreur-code').textContent).toContain('Saisissez le code');
   expect(confirm).not.toHaveBeenCalled();
-  find<HTMLInputElement>('form.code [name="code"]').value = '123 456';
+  const code = find<HTMLInputElement>('form.code [name="code"]');
+  code.value = '000000';
   await submit('form.code');
-  expect(confirm).toHaveBeenCalledTimes(1);
+  expect(find('.erreur-code').textContent).toContain('faux ou a expiré');
+  expect(document.activeElement).toBe(code);
+  code.value = '123 456';
+  await submit('form.code');
+  expect(confirm).toHaveBeenCalledTimes(2);
+  expect(find('.erreur-code').textContent).toBe('');
 });

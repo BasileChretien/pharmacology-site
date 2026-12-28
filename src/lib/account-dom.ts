@@ -91,6 +91,7 @@ export function mountAccount(
   const confirm = find<HTMLFormElement>('form.code');
   const emailInput = find<HTMLInputElement>('[name="email"]');
   const codeInput = confirm?.querySelector<HTMLInputElement>('[name="code"]');
+  const codeError = find('.erreur-code');
   let me: string | null = null;
   let running: Promise<void> | null = null;
   /** Goes up when the reader signs out or erases here: a sync begun before starts no write and says nothing more. */
@@ -289,6 +290,12 @@ export function mountAccount(
     }
   }
 
+  /** Beside the field: on a phone, the status line above the form is out of sight. */
+  function refuseCode(reason: string): void {
+    if (codeError) codeError.textContent = reason;
+    codeInput?.focus();
+  }
+
   send?.addEventListener('submit', (event) => {
     event.preventDefault();
     const email = emailInput?.value ?? '';
@@ -300,6 +307,7 @@ export function mountAccount(
         sentTo.textContent = loginMessageSent(email);
       }
       if (codeInput) codeInput.value = '';
+      if (codeError) codeError.textContent = '';
       say('');
       send.hidden = true;
       if (confirm) confirm.hidden = false;
@@ -310,15 +318,16 @@ export function mountAccount(
   confirm?.addEventListener('submit', (event) => {
     event.preventDefault();
     const code = codeInput?.value ?? '';
-    if (!isLoginCode(code)) return say(LOGIN_CODE_MISSING);
+    if (!isLoginCode(code)) return refuseCode(LOGIN_CODE_MISSING);
     void attempt(async () => {
       signedInHere = true;
       try {
         await api.confirmLoginCode(emailInput?.value ?? '', code);
       } catch (error) {
         signedInHere = false;
-        throw error;
+        return refuseCode(explain(error, NO_ANSWER));
       }
+      if (codeError) codeError.textContent = '';
       confirm.hidden = true;
       if (send) send.hidden = false;
       await refresh();

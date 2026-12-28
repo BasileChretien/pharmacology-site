@@ -379,6 +379,12 @@ class DefisPage {
     const confirm = this.find<HTMLFormElement>('form.code');
     const email = (): string => this.find<HTMLInputElement>('[name="email"]').value;
     const codeInput = this.find<HTMLInputElement>('form.code [name="code"]');
+    const codeError = this.find('.erreur-code');
+    // Beside the field: on a phone, the status line above the form is out of sight.
+    const refuseCode = (reason: string): void => {
+      codeError.textContent = reason;
+      codeInput.focus();
+    };
     send.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!isEmail(email())) return this.say('Saisissez une adresse e-mail complète, par exemple prenom@exemple.fr.');
@@ -387,6 +393,7 @@ class DefisPage {
         const sentTo = this.find('.envoye');
         sentTo.textContent = loginMessageSent(email());
         codeInput.value = '';
+        codeError.textContent = '';
         send.hidden = true;
         confirm.hidden = false;
         sentTo.focus();
@@ -395,9 +402,14 @@ class DefisPage {
     confirm.addEventListener('submit', (event) => {
       event.preventDefault();
       const code = codeInput.value;
-      if (!isLoginCode(code)) return this.say(LOGIN_CODE_MISSING);
+      if (!isLoginCode(code)) return refuseCode(LOGIN_CODE_MISSING);
       void this.attempt(async () => {
-        await this.client.confirmLoginCode(email(), code);
+        try {
+          await this.client.confirmLoginCode(email(), code);
+        } catch (error: unknown) {
+          return refuseCode(ERRORS[error instanceof SocialError ? error.kind : 'network']);
+        }
+        codeError.textContent = '';
         await this.refresh();
       });
     });

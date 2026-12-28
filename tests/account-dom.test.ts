@@ -14,7 +14,7 @@ const SECTION = `<section class="compte">
   <div data-vue="chargement"></div>
   <div data-vue="connexion" hidden>
     <form class="envoi"><input type="email" name="email" /><button type="submit">Recevoir le lien</button></form>
-    <form class="code" hidden><p class="envoye" tabindex="-1"></p><input type="text" name="code" />
+    <form class="code" hidden><p class="envoye" tabindex="-1"></p><input type="text" name="code" /><p class="erreur-code"></p>
       <button type="submit">Se connecter</button><button type="button" class="autre-adresse">Changer</button></form>
   </div>
   <div data-vue="connecte" hidden><strong class="adresse"></strong>
@@ -136,7 +136,8 @@ describe('signing in', () => {
     const confirm = vi.spyOn(page.api, 'confirmLoginCode');
     for (const typed of ['', '12', 'ABC123']) {
       await page.signIn(typed);
-      expect(page.status()).toContain('Saisissez le code');
+      expect(page.find('.erreur-code').textContent).toContain('Saisissez le code');
+      expect(document.activeElement).toBe(page.find('[name="code"]'));
     }
     expect(confirm).not.toHaveBeenCalled();
   });
@@ -170,7 +171,8 @@ describe('signing in', () => {
   it('says so when the code is wrong, and stays signed out', async () => {
     const page = await mount();
     await page.signIn('000000');
-    expect(page.status()).toContain('faux ou a expiré');
+    // Beside the field: on a phone, the status line above the form is out of sight.
+    expect(page.find('.erreur-code').textContent).toContain('faux ou a expiré');
     expect(page.shown()).toEqual(['connexion']);
     expect(localStorage.getItem(LINKED_KEY)).toBeNull();
   });
