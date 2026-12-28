@@ -30,17 +30,18 @@ questions:
       - { text: "L'éplérénone" }
       - { text: "L'indapamide", correct: true }
       - { text: "La spironolactone" }
-    explanation: "L'anse et les thiazidiques envoient du sodium en aval, où le rein l'échange contre du potassium. Les deux autres bloquent cet échange."
-    sources: [rcp-furosemide, rcp-indapamide, rcp-spironolactone, rcp-eplerenone]
+      - { text: "L'amiloride" }
+    explanation: "L'anse et les thiazidiques envoient du sodium en aval, où le rein l'échange contre du potassium. Les trois autres freinent cet échange."
+    sources: [rcp-furosemide, rcp-indapamide, rcp-spironolactone, rcp-eplerenone, rcp-amiloride]
 
   - id: q-dose-repetee
     type: qru
     tracks: [medecine, pharmacie, infirmier]
     stem: "Une première dose de furosémide par la veine n'a aucun effet, vessie vide. Quelle est la suite logique ?"
     options:
-      - { text: "La même dose toutes les heures" }
+      - { text: "La même dose, une deuxième fois" }
       - { text: "Une dose plus forte, prescrite par le médecin", correct: true }
-      - { text: "Un comprimé à la même dose" }
+      - { text: "La même dose, mais en comprimé" }
     explanation: "Sous le seuil, la même dose reste sans effet. La recommandation est de doubler la dose si la première ne répond pas."
     sources: [loop-2025]
 
@@ -71,9 +72,10 @@ questions:
     options:
       - { text: "L'hydrochlorothiazide" }
       - { text: "Le furosémide", correct: true }
-      - { text: "La spironolactone à forte dose" }
-    explanation: "Sous 30 mL/min, l'hydrochlorothiazide est contre-indiqué. Le furosémide reste efficace quand le rein filtre mal. La spironolactone ferait monter le potassium."
-    sources: [rcp-hydrochlorothiazide, rcp-furosemide, has-hta-2016]
+      - { text: "La spironolactone" }
+      - { text: "L'indapamide" }
+    explanation: "Sous 30 mL/min, l'hydrochlorothiazide et l'indapamide sont contre-indiqués. Le furosémide reste efficace quand le rein filtre mal. La spironolactone ferait monter le potassium : elle est contre-indiquée si l'insuffisance rénale est sévère."
+    sources: [rcp-hydrochlorothiazide, rcp-indapamide, rcp-furosemide, rcp-spironolactone, has-hta-2016]
 
   - id: q-hyperkaliemie
     type: qrm
@@ -96,12 +98,12 @@ questions:
       - { text: "Recontrôler dans un mois" }
       - { text: "Arrêter la spironolactone et prévenir le médecin tout de suite", correct: true }
     explanation: "Un jour sur deux est la réponse au-dessus de 5,5. À partir de 6, on arrête."
-    sources: [rcp-spironolactone]
+    sources: [rcp-spironolactone, ic-revue-2026]
 
   - id: q-foie
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Un homme fictif cirrhotique, sous furosémide depuis une semaine, devient somnolent et confus. À quoi penser d'abord ?"
+    stem: "Un homme fictif atteint de cirrhose, sous furosémide depuis une semaine, devient somnolent et confus. À quoi penser d'abord ?"
     options:
       - { text: "Une allergie au furosémide" }
       - { text: "Une encéphalopathie hépatique", correct: true }
@@ -119,7 +121,7 @@ questions:
       - { text: "La spironolactone" }
       - { text: "L'acétazolamide", correct: true }
       - { text: "Le furosémide" }
-    explanation: "Pour le furosémide, le texte parle d'une allergie croisée théorique et non validée. La spironolactone n'est pas un sulfamide."
+    explanation: "Pour le furosémide, le texte parle d'une allergie croisée théorique et non validée. Le texte de la spironolactone ne met pas en garde contre une allergie aux sulfamides."
     sources: [rcp-indapamide, rcp-acetazolamide, rcp-furosemide, rcp-spironolactone]
 
   - id: q-trois-coups
@@ -139,11 +141,11 @@ questions:
     tracks: [all]
     stem: "Un homme fictif de 79 ans prend indapamide et ramipril. Il vomit depuis hier. Quel conseil ?"
     options:
-      - { text: "Continuer, et doubler la dose s'il gonfle" }
+      - { text: "Continuer les deux, boire plus, et rappeler dans une semaine si rien ne change" }
       - { text: "Appeler son médecin aujourd'hui : une pause est possible, avec une prise de sang", correct: true }
       - { text: "Prendre de l'ibuprofène pour le mal de tête" }
-    explanation: "Il perd de l'eau et l'indapamide lui en fait perdre encore. Le ramipril, lui, fait baisser la pression dans le filtre du rein. L'ibuprofène ajouterait un risque de plus."
-    sources: [has-hta-2016, rcp-indapamide, triple-2022]
+    explanation: "Il perd de l'eau et l'indapamide lui en fait perdre encore. Le ramipril, lui, ouvre l'artère qui sort du filtre du rein : la pression y baisse. L'ibuprofène ajouterait un risque de plus."
+    sources: [has-hta-2016, rcp-indapamide, triple-2022, creat-2017]
 
   - id: q-grossesse
     type: qru
@@ -162,8 +164,31 @@ questions:
     stem: "Un homme fictif sous plusieurs médicaments a les seins gonflés et douloureux. Lequel accuser d'abord ?"
     options:
       - { text: "Le furosémide" }
-      - { text: "Le bisoprolol" }
+      - { text: "L'indapamide" }
       - { text: "Le ramipril" }
       - { text: "La spironolactone", correct: true }
     explanation: "Elle se fixe aussi au récepteur des hormones mâles."
     sources: [rcp-spironolactone]
+
+  - id: q-magnesium
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une femme fictive sous indapamide a un potassium à 3,0 mmol/L. Elle reçoit du potassium, mais il ne remonte pas. Que faut-il doser ?"
+    options:
+      - { text: "Le calcium" }
+      - { text: "Le magnésium", correct: true }
+      - { text: "L'acide urique" }
+      - { text: "Le glucose" }
+    explanation: "Les thiazidiques et apparentés font aussi perdre du magnésium. Tant qu'il est bas, le potassium peut ne pas remonter."
+    sources: [rcp-indapamide]
+
+  - id: q-lithium
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme fictif sous lithium commence l'hydrochlorothiazide. Que risque-t-il ?"
+    options:
+      - { text: "Un lithium trop bas, donc une rechute" }
+      - { text: "Un lithium trop haut, donc toxique", correct: true }
+      - { text: "Rien : les deux ne se gênent pas" }
+    explanation: "Le rein élimine moins de lithium, comme lors d'un régime sans sel. L'association est déconseillée ; si elle est inévitable, on surveille de près le lithium du sang et on adapte sa dose."
+    sources: [rcp-hydrochlorothiazide]

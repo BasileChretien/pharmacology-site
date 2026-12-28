@@ -7,23 +7,23 @@ questions:
     stem: "Un patient angineux a mal en marchant. Il s'assoit et prend une dose de trinitrine, puis une deuxième. Cinq minutes après celle-ci, il a toujours mal. Que faire ?"
     options:
       - { text: "Prendre une troisième dose et attendre 15 minutes" }
-      - { text: "Se faire conduire chez son médecin" }
+      - { text: "Se faire conduire aux urgences par un proche" }
       - { text: "Coller un patch de trinitrine" }
       - { text: "Appeler le 15", correct: true }
-    explanation: "Une douleur qui dure 5 minutes après la deuxième dose peut être un infarctus. Le patch agit trop lentement."
+    explanation: "Une douleur qui dure 5 minutes après la deuxième dose peut être un infarctus. Le patch agit trop lentement. On ne prend pas la route : le 15 envoie une équipe avec un ECG."
     sources: [has-scc-2021, rcp-discotrine]
 
   - id: q-interdit
     type: qrm
     tracks: [all]
-    stem: "Dans quelles situations ne donne-t-on pas de trinitrine ?"
+    stem: "Dans quelles situations la trinitrine est-elle contre-indiquée, ou en général à éviter ?"
     options:
       - { text: "Le patient a pris du sildénafil hier soir", correct: true }
       - { text: "La tension est à 7/4, la peau est froide", correct: true }
       - { text: "Le patient prend du bisoprolol" }
-      - { text: "L'infarctus touche le ventricule droit", correct: true }
+      - { text: "L'infarctus touche le ventricule droit, sans signe de défaillance du ventricule gauche", correct: true }
       - { text: "Le patient a eu mal à la tête la dernière fois" }
-    explanation: "Le mal de tête est un effet attendu. Dans les trois autres cas, la tension peut s'effondrer."
+    explanation: "Le sildénafil et la tension très basse sont des contre-indications. L'infarctus du ventricule droit est une situation où la notice déconseille en général le spray. Dans les trois cas, la tension peut s'effondrer. Le mal de tête est un effet attendu, et le bisoprolol n'empêche pas la trinitrine."
     sources: [rcp-natispray]
 
   - id: q-patch
@@ -81,9 +81,9 @@ questions:
   - id: q-abyss
     type: calcul
     tracks: [medecine, pharmacie]
-    stem: "AβYSS : 23,8 % d'accidents chez ceux qui arrêtent le bêtabloquant, 21,1 % chez ceux qui continuent. Combien d'accidents de plus pour 1 000 patients qui arrêtent ?"
+    stem: "AβYSS : 23,8 % des patients ont eu un accident dans le groupe qui arrête le bêtabloquant, 21,1 % dans le groupe qui continue. Quel est l'écart observé, en nombre de patients pour 1 000 ?"
     answer: "27"
-    explanation: "23,8 − 21,1 = 2,7 %, soit 27 pour 1 000 sur environ 3 ans."
+    explanation: "23,8 − 21,1 = 2,7 %, soit 27 patients pour 1 000 sur environ 3 ans (l'essai, qui n'arrondit qu'à la fin, écrit 2,8 %). C'est un écart observé, pas un danger prouvé : l'essai conclut seulement qu'il n'a pas démontré que l'arrêt fait aussi bien."
     sources: [abyss-2024]
 
   - id: q-protege
@@ -105,10 +105,10 @@ questions:
     stem: "Infarctus il y a deux ans, FEVG à 60 %, aucune crise. Le patient veut arrêter son bêtabloquant. Quelle réponse est juste ?"
     options:
       - { text: "Les essais ont montré qu'il doit le prendre à vie" }
-      - { text: "Il peut l'arrêter seul, d'un coup" }
-      - { text: "Il faut le remplacer par du vérapamil" }
-      - { text: "Les essais se contredisent : décision du cardiologue, et arrêt progressif", correct: true }
-    explanation: "AβYSS n'a pas démontré que l'arrêt était aussi sûr ; SMART-DECISION l'a démontré, avec d'autres patients et d'autres critères."
+      - { text: "Sa FEVG est normale : il peut l'arrêter dès demain, sans palier" }
+      - { text: "L'arrêt est prouvé dangereux chez tous les patients : on refuse" }
+      - { text: "L'arrêt se discute avec le cardiologue ; s'il est décidé, il est progressif", correct: true }
+    explanation: "AβYSS n'a pas démontré que l'arrêt était aussi sûr ; SMART-DECISION l'a démontré, avec d'autres patients et d'autres critères. La question reste ouverte, et un arrêt brutal peut déclencher une crise."
     sources: [abyss-2024, smart-decision-2026, rcp-bisoprolol]
 
   - id: q-spasme
@@ -132,19 +132,19 @@ questions:
       - { text: "Ibuprofène en cas de douleur" }
       - { text: "Diltiazem" }
       - { text: "Un deuxième bêtabloquant" }
-    explanation: "Le patient doit avoir de quoi traiter une crise. L'ibuprofène peut gêner l'aspirine, le diltiazem ne va pas avec le bisoprolol."
-    sources: [has-scc-2021]
+    explanation: "Le patient doit avoir de quoi traiter une crise. L'ibuprofène peut gêner l'aspirine, et le diltiazem est déconseillé avec le bisoprolol."
+    sources: [has-scc-2021, rcp-aspirine75]
 
   - id: q-infirmier
     type: qru
     tracks: [infirmier]
-    stem: "Un patient hospitalisé dit que sa poitrine se serre. Tension 14/8. Après avoir appelé, quel geste ne doit pas attendre la fin de la douleur ?"
+    stem: "Un patient hospitalisé dit que sa poitrine se serre. Tension 14/8. Vous avez appelé le médecin. Que faites-vous en premier, en l'attendant ?"
     options:
-      - { text: "Une radiographie du thorax" }
-      - { text: "Un dosage du cholestérol" }
-      - { text: "Un ECG", correct: true }
+      - { text: "Le laisser se reposer, et faire l'ECG quand la douleur est passée" }
+      - { text: "Une prise de sang pour la troponine, et un ECG si elle est élevée" }
+      - { text: "Un ECG tout de suite", correct: true }
       - { text: "La pose d'un patch de trinitrine" }
-    explanation: "L'ECG se fait en urgence. Une anomalie peut ne se voir que pendant la douleur."
+    explanation: "L'ECG se fait en urgence. Une anomalie peut ne se voir que pendant la douleur. La troponine peut être normale au début, et le patch ne traite pas la crise."
     sources: [esc-sca-2024]
 
   - id: q-sage-femme
@@ -152,12 +152,12 @@ questions:
     tracks: [maieutique]
     stem: "À 34 semaines, une femme de 41 ans, fumeuse, a une douleur entre les épaules, des sueurs et du mal à respirer. Que faire ?"
     options:
-      - { text: "La rassurer : c'est le poids du ventre" }
+      - { text: "L'allonger, contrôler la tension et le rythme du bébé, et réévaluer dans deux heures" }
       - { text: "Appeler le médecin et demander un ECG tout de suite", correct: true }
       - { text: "Donner un antiacide et la revoir demain" }
       - { text: "Coller un patch de trinitrine" }
-    explanation: "La douleur entre les épaules et l'essoufflement peuvent être les signes d'un syndrome coronarien aigu, surtout chez une femme."
-    sources: [esc-sca-2024]
+    explanation: "La douleur entre les épaules et l'essoufflement peuvent être les signes d'un syndrome coronarien aigu, surtout chez une femme. L'infarctus de la grossesse survient surtout au troisième trimestre et après l'accouchement."
+    sources: [esc-sca-2024, idm-grossesse-2022]
 
   - id: q-dentiste
     type: qru
@@ -177,8 +177,41 @@ questions:
     stem: "Pendant le vélo, un patient angineux se tient la mâchoire et grimace. Que faire d'abord ?"
     options:
       - { text: "Arrêter l'effort et l'asseoir", correct: true }
-      - { text: "Baisser un peu la résistance et continuer" }
-      - { text: "Masser la mâchoire" }
-      - { text: "Attendre la fin de la série" }
+      - { text: "Baisser la résistance, et arrêter si la douleur augmente" }
+      - { text: "Lui faire prendre sa trinitrine en continuant à pédaler doucement" }
+      - { text: "Lui demander s'il a mal aux dents, et finir la série" }
     explanation: "L'angor peut se sentir dans la mâchoire. On arrête, puis la trinitrine selon son ordonnance."
     sources: [has-scc-2021]
+
+  - id: q-tadalafil
+    type: qru
+    tracks: [all]
+    stem: "Un patient angineux a mal dans la poitrine. Il a pris du tadalafil hier matin, il y a 30 heures. Son spray de trinitrine est dans sa poche. Que faire ?"
+    options:
+      - { text: "Une pulvérisation : le délai de 24 heures est passé" }
+      - { text: "Une demi-dose de trinitrine, assis" }
+      - { text: "Pas de trinitrine : on appelle le 15 et on signale le tadalafil", correct: true }
+      - { text: "Pas de trinitrine : on attend que les 48 heures soient passées" }
+    explanation: "24 heures, c'est le minimum estimé pour le sildénafil. Pour le tadalafil, c'est 48 heures au moins, et sous contrôle médical. La douleur, elle, n'attend pas : le 15."
+    sources: [rcp-tadalafil, rcp-natispray]
+
+  - id: q-thrombolyse-interdits
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Infarctus avec sus-décalage. Une thrombolyse par altéplase est envisagée. Quels éléments la contre-indiquent ?"
+    options:
+      - { text: "Un AVC hémorragique il y a dix ans", correct: true }
+      - { text: "Un accouchement il y a six jours", correct: true }
+      - { text: "Une prothèse de hanche posée il y a deux mois", correct: true }
+      - { text: "Un diabète traité par metformine" }
+      - { text: "Une appendicite opérée il y a trois ans" }
+    explanation: "Un AVC hémorragique contre-indique l'altéplase, même ancien. L'accouchement compte pendant 10 jours, une grosse opération pendant 3 mois."
+    sources: [rcp-actilyse]
+
+  - id: q-delai
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Infarctus avec sus-décalage depuis 1 heure. L'équipe du 15 arrive à 10 h 10 : c'est le premier contact médical. L'hôpital qui fait l'angioplastie prévoit d'ouvrir l'artère à 11 h 55. Quel est le délai à comparer au seuil de 120 minutes ? (en minutes)"
+    answer: "105"
+    explanation: "De 10 h 10 à 11 h 55, il y a 105 minutes. C'est sous 120 : on choisit l'angioplastie. Mais c'est plus que le but de 90 minutes avec transfert : chaque étape doit aller plus vite."
+    sources: [esc-sca-critique-2024, stemi-delais-2025]

@@ -31,18 +31,22 @@ questions:
     stem: "Sous amlodipine, un homme fictif a un seul mollet gonflé, chaud et douloureux depuis hier. À quoi penser d'abord ?"
     options:
       - { text: "À l'amlodipine" }
-      - { text: "À un manque de potassium" }
-      - { text: "À une phlébite", correct: true }
+      - { text: "À une insuffisance cardiaque" }
+      - { text: "À une phlébite (thrombose veineuse profonde)", correct: true }
     explanation: "L'amlodipine gonfle les deux côtés. Un seul mollet douloureux demande un avis médical le jour même."
-    sources: [oedeme-dhp-2022]
+    sources: [oedeme-dhp-2022, rcp-leeloo]
 
   - id: q-equilibre
-    type: calcul
+    type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Chez une patiente fictive, la demi-vie de l'amlodipine est de 48 heures. Combien de jours faut-il pour cinq demi-vies ?"
-    answer: "10"
-    explanation: "5 × 48 h = 240 h, soit 10 jours. La quantité dans le sang ne monte plus. Pour changer la dose, on attend en pratique des semaines, avec des mesures de tension."
-    sources: [rcp-amlodipine]
+    stem: "Une patiente fictive prend de l'amlodipine 5 mg depuis deux jours. Sa tension est encore à 152/92, elle va bien. La demi-vie est de 48 heures. Que penser ?"
+    options:
+      - { text: "Le médicament est inefficace : il faut en changer" }
+      - { text: "C'est trop tôt : l'équilibre demande environ 10 jours, puis on juge sur des semaines", correct: true }
+      - { text: "Il faut doubler la dose dès aujourd'hui" }
+      - { text: "L'équilibre est atteint : la dose est bonne" }
+    explanation: "Cinq demi-vies : 5 × 48 h = 240 h, soit 10 jours. La quantité dans le sang ne monte plus ensuite. Pour changer la dose, on attend en pratique des semaines, avec des mesures de tension."
+    sources: [rcp-amlodipine, has-hta-2016]
 
   - id: q-simva
     type: qru
@@ -60,11 +64,11 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Dans quelles situations le vérapamil est-il contre-indiqué ?"
     options:
-      - { text: "Un cœur qui se contracte mal", correct: true }
+      - { text: "Une insuffisance cardiaque avec une fraction d'éjection à 30 %", correct: true }
       - { text: "Une constipation passagère" }
-      - { text: "Un bloc auriculo-ventriculaire du 2e degré, sans pacemaker", correct: true }
+      - { text: "Un bloc auriculo-ventriculaire du 2e degré, sans stimulateur cardiaque", correct: true }
       - { text: "La prise d'ivabradine", correct: true }
-    explanation: "Il ralentit le cœur et le rend moins fort. La constipation est un effet à surveiller, pas une contre-indication."
+    explanation: "Il ralentit le cœur et le rend moins fort. Sous 35 % de fraction d'éjection, il est contre-indiqué. La constipation est un effet à surveiller, pas une contre-indication."
     sources: [rcp-verapamil]
 
   - id: q-gencive
@@ -74,21 +78,21 @@ questions:
     options:
       - { text: "Le ramipril" }
       - { text: "La nifédipine", correct: true }
-      - { text: "L'hydrochlorothiazide" }
+      - { text: "La simvastatine" }
       - { text: "Le bisoprolol" }
-    explanation: "C'est l'inhibiteur calcique le plus souvent en cause. Une bonne hygiène dentaire limite l'effet."
+    explanation: "C'est l'inhibiteur calcique le plus souvent en cause. Les IEC et les bêtabloquants le font moins souvent. Une bonne hygiène dentaire limite l'effet."
     sources: [gencive-2021]
 
   - id: q-grossesse
     type: qrm
     tracks: [medecine, pharmacie, maieutique, infirmier]
-    stem: "Quels médicaments le consensus français propose-t-il en premier contre l'hypertension de la grossesse ?"
+    stem: "Quels médicaments le consensus français suggère-t-il en première intention contre l'hypertension de la grossesse ?"
     options:
       - { text: "La nicardipine", correct: true }
       - { text: "La nifédipine", correct: true }
       - { text: "Le ramipril" }
       - { text: "Le labétalol", correct: true }
-    explanation: "S'y ajoute l'alpha-méthyldopa. Les IEC et les sartans ne doivent pas être utilisés pendant la grossesse."
+    explanation: "S'y ajoute l'alpha-méthyldopa. Le ramipril est un IEC. Les IEC et les sartans ne doivent pas être utilisés pendant la grossesse."
     sources: [sfhta-grossesse-2015]
 
   - id: q-jus
@@ -96,7 +100,7 @@ questions:
     tracks: [all]
     stem: "Quel fruit, mangé ou en jus, n'est pas recommandé avec l'amlodipine ?"
     answer: "pamplemousse"
-    explanation: "Il freine l'enzyme qui détruit le médicament : la tension peut trop baisser."
+    explanation: "Il freine l'enzyme qui détruit le médicament : la tension peut trop baisser. Cela vaut pour le fruit comme pour le jus."
     sources: [rcp-amlodipine]
 
   - id: q-association
@@ -106,7 +110,7 @@ questions:
     options:
       - { text: "Un bêtabloquant" }
       - { text: "Le vérapamil" }
-      - { text: "Un IEC", correct: true }
+      - { text: "Un IEC, comme le ramipril", correct: true }
       - { text: "Une autre -dipine" }
     explanation: "Associé à l'amlodipine, un IEC réduit ces œdèmes. L'association est aussi logique contre l'hypertension."
     sources: [oedeme-dhp-2022, has-hta-2016]
@@ -118,7 +122,31 @@ questions:
     options:
       - { text: "Le vérapamil monte : pouls très lent" }
       - { text: "Le vérapamil chute : il perd son effet", correct: true }
-      - { text: "Rien, c'est une plante" }
-      - { text: "Le potassium monte" }
+      - { text: "Le vérapamil ne change pas, mais la tension chute" }
+      - { text: "Le millepertuis monte : confusion" }
     explanation: "L'association est contre-indiquée. La plupart des autres interactions du vérapamil font au contraire monter l'autre médicament."
     sources: [rcp-verapamil]
+
+  - id: q-betabloquant
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive de 78 ans sous bisoprolol reçoit en plus du vérapamil. Trois jours après, elle a des vertiges et un pouls à 38. Que s'est-il passé ?"
+    options:
+      - { text: "Le vérapamil a perdu son effet à cause du bisoprolol" }
+      - { text: "Les deux ralentissent le cœur : leurs effets se sont ajoutés", correct: true }
+      - { text: "C'est une tachycardie réflexe" }
+      - { text: "C'est l'effet habituel des « -dipines »" }
+    explanation: "Cette association est déconseillée : cœur très lent, bloc, défaillance. Le risque est plus grand chez la personne âgée et au début. C'est une urgence. Le diltiazem expose au même danger."
+    sources: [rcp-verapamil, rcp-diltiazem, rcp-bisoprolol]
+
+  - id: q-ordonnance
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On veut ajouter du diltiazem chez un homme fictif. Quels médicaments de son ordonnance posent problème ?"
+    options:
+      - { text: "La nifédipine LP", correct: true }
+      - { text: "La simvastatine 40 mg", correct: true }
+      - { text: "La colchicine", correct: true }
+      - { text: "Le ramipril" }
+    explanation: "Nifédipine : association contre-indiquée, la tension peut s'effondrer. Simvastatine : 20 mg par jour au plus. Colchicine : association déconseillée, elle s'accumule. Avec le ramipril, on surveille la tension, car les effets s'ajoutent."
+    sources: [rcp-diltiazem, rcp-simvastatine]

@@ -31,9 +31,9 @@ cards:
   - id: lip-fortes
     tier: 2
     tracks: [medecine, pharmacie, infirmier]
-    front: "Quelles sont les deux statines fortes ?"
-    back: "L'atorvastatine et la rosuvastatine. À forte dose, le LDL baisse d'environ la moitié."
-    sources: [lipides-2025]
+    front: "Quelles statines, et à quelles doses, font un traitement de forte intensité ?"
+    back: "L'atorvastatine de 40 à 80 mg, la rosuvastatine de 20 à 40 mg. Le LDL baisse d'environ la moitié."
+    sources: [ctt-muscle-2022, lipides-2025]
 
   - id: lip-simva-soir
     tier: 2
@@ -53,15 +53,15 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quels signes font craindre une rhabdomyolyse sous statine ?"
-    back: "Douleur forte, faiblesse, urines foncées, fièvre ou malaise. Arrêt et avis le jour même."
+    back: "Douleur forte, faiblesse, urines foncées, fièvre ou malaise. On arrête et on demande un avis médical tout de suite. Une faiblesse nouvelle seule : avis le jour même."
     sources: [rcp-atorvastatine, ctt-muscle-2022]
 
   - id: lip-cpk
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
     front: "À partir de quelle CPK interrompt-on la statine chez un patient qui a mal ?"
-    back: "Plus de 5 fois la normale. On ne la dose pas après un effort."
-    sources: [rcp-atorvastatine]
+    back: "Plus de 5 fois la normale. En dessous, si les signes sont sévères et gênent chaque jour, on envisage l'arrêt ; avec la rosuvastatine, on interrompt. On ne la dose pas après un effort."
+    sources: [rcp-atorvastatine, rcp-rosuvastatine]
 
   - id: lip-clarithro
     tier: 3
@@ -74,8 +74,15 @@ cards:
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
     front: "Simvastatine et amlodipine : quelle limite ?"
-    back: "20 mg de simvastatine par jour au plus. Pareil avec le vérapamil, le diltiazem et l'amiodarone ; avec celle-ci, mieux vaut passer à la pravastatine ou à la rosuvastatine (pas à l'atorvastatine)."
-    sources: [rcp-simvastatine, rcp-amiodarone]
+    back: "20 mg de simvastatine par jour au plus. Même limite avec le vérapamil et le diltiazem."
+    sources: [rcp-simvastatine]
+
+  - id: lip-amiodarone
+    tier: 3
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Amiodarone chez un patient sous simvastatine ou atorvastatine : que faire ?"
+    back: "Changer de statine : la pravastatine ou la rosuvastatine ne passent pas par le CYP3A4. Si on garde la simvastatine : 20 mg par jour au plus."
+    sources: [rcp-amiodarone, rcp-simvastatine]
 
   - id: lip-rosuva-rein
     tier: 3
@@ -95,8 +102,8 @@ cards:
     tier: 2
     tracks: [all]
     front: "Comment agit l'ézétimibe, et quand l'ajouter ?"
-    back: "Il bloque l'entrée du cholestérol dans l'intestin (NPC1L1). On l'ajoute si la statine bien prise ne suffit pas."
-    sources: [rcp-ezetimibe, has-scc-2021]
+    back: "Il freine l'absorption du cholestérol dans l'intestin (NPC1L1). On l'ajoute si la statine bien prise ne suffit pas, ou d'emblée après un infarctus récent."
+    sources: [rcp-ezetimibe, has-scc-2021, lipides-2025]
 
   - id: lip-pcsk9
     tier: 2
@@ -104,6 +111,13 @@ cards:
     front: "Comment agit un anti-PCSK9 comme l'évolocumab ?"
     back: "Il capture la PCSK9, qui fait détruire les récepteurs du LDL. Injection sous-cutanée toutes les deux semaines ou chaque mois."
     sources: [ema-repatha]
+
+  - id: lip-fenofibrate
+    tier: 2
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Comment agit le fénofibrate, et que fait-il surtout baisser ?"
+    back: "Il active le PPAR alpha, et la lipoprotéine lipase détruit plus vite les particules riches en triglycérides. Il baisse surtout les triglycérides."
+    sources: [rcp-fenofibrate]
 
   - id: lip-fibrate-avk
     tier: 3
@@ -114,7 +128,7 @@ cards:
 
   - id: lip-resine
     tier: 3
-    tracks: [all]
+    tracks: [medecine, pharmacie, infirmier, maieutique]
     front: "Quand prendre un autre médicament si on prend de la colestyramine ?"
     back: "Au moins 1 à 2 h avant la résine, ou 4 h après : elle retient les autres médicaments."
     sources: [rcp-questran]

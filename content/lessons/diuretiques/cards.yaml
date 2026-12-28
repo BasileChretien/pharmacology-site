@@ -18,8 +18,8 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quels diurétiques font baisser le potassium, lesquels le font monter ?"
-    back: "Baisse : diurétiques de l'anse et thiazidiques. Hausse : épargneurs de potassium (spironolactone, éplérénone)."
-    sources: [rcp-furosemide, rcp-hydrochlorothiazide, rcp-spironolactone]
+    back: "Baisse (hypokaliémie) : diurétiques de l'anse, thiazidiques, acétazolamide. Hausse (hyperkaliémie) : épargneurs de potassium (spironolactone, éplérénone, amiloride)."
+    sources: [rcp-furosemide, rcp-hydrochlorothiazide, rcp-spironolactone, rcp-eplerenone, rcp-amiloride, rcp-acetazolamide]
 
   - id: diuretiques-seuil
     tier: 2
@@ -32,14 +32,14 @@ cards:
     tier: 2
     tracks: [medecine, pharmacie, infirmier]
     front: "Furosémide par la veine : délai d'effet et vitesse d'injection ?"
-    back: "Effet dès 5 minutes. Injection directe en 4 à 6 minutes, ou perfusion à 4 mg par minute au plus : trop vite, il abîme l'oreille."
+    back: "Effet dès 5 minutes. Injection directe en 4 à 6 minutes, ou perfusion à 4 mg par minute au plus : trop vite, il menace l'oreille, surtout à très forte dose."
     sources: [rcp-furosemide-inj]
 
   - id: diuretiques-thiazidique-rein
     tier: 2
     tracks: [all]
     front: "Sous quelle clairance l'hydrochlorothiazide est-il contre-indiqué, et par quoi le remplacer ?"
-    back: "Sous 30 mL/min. On passe à un diurétique de l'anse."
+    back: "Sous 30 mL/min. On passe souvent à un diurétique de l'anse."
     sources: [rcp-hydrochlorothiazide, has-hta-2016]
 
   - id: diuretiques-thiazidique-dose
@@ -81,15 +81,15 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quand contrôler le potassium sous spironolactone ?"
-    back: "Avant, puis une à deux semaines après le début et après chaque changement de dose. Ensuite régulièrement, et à chaque déshydratation."
+    back: "Avant, puis une à deux semaines après le début et après chaque changement de dose. Dans l'insuffisance cardiaque avec un IEC : chaque semaine le premier mois, puis chaque mois. En plus, à chaque événement : déshydratation, infection."
     sources: [rcp-spironolactone]
 
   - id: diuretiques-spiro-seuils
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
     front: "Insuffisance cardiaque sous spironolactone : que faire à 5,7 puis à 6 mmol/L de potassium ?"
-    back: "Au-dessus de 5,5 : 25 mg un jour sur deux. À 6 ou plus : arrêt."
-    sources: [rcp-spironolactone]
+    back: "Au-dessus de 5,5 : 25 mg un jour sur deux. À 6 ou plus : arrêt, et appel immédiat du médecin."
+    sources: [rcp-spironolactone, ic-revue-2026]
 
   - id: diuretiques-spiro-seins
     tier: 2
@@ -102,14 +102,14 @@ cards:
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
     front: "Pourquoi éviter un diurétique chez un patient sous lithium ?"
-    back: "Le rein élimine moins de lithium : il s'accumule et devient toxique. Association déconseillée."
-    sources: [rcp-furosemide, rcp-indapamide]
+    back: "Le rein élimine moins de lithium : il s'accumule et devient toxique. Association déconseillée avec le furosémide et les thiazidiques. Avec la spironolactone, on surveille le lithium du sang."
+    sources: [rcp-furosemide, rcp-indapamide, rcp-hydrochlorothiazide, rcp-spironolactone]
 
   - id: diuretiques-deshydratation
     tier: 1
     tracks: [all]
     front: "Diarrhée chez une personne âgée sous diurétique : que faire ?"
-    back: "Appeler le médecin : une pause du diurétique (et de l'IEC ou du sartan) est souvent utile, avec une prise de sang."
+    back: "Appeler le médecin le jour même : il peut suspendre pour un temps le diurétique (et l'IEC ou le sartan), avec une prise de sang."
     sources: [has-hta-2016]
 
   - id: diuretiques-grossesse
@@ -118,3 +118,17 @@ cards:
     front: "Pourquoi pas de diurétique pour les chevilles gonflées de la grossesse ?"
     back: "Cet œdème est normal. Le diurétique peut réduire le sang qui arrive au placenta."
     sources: [rcp-furosemide]
+
+  - id: diuretiques-trois-coups
+    tier: 1
+    tracks: [all]
+    front: "Pourquoi un AINS est-il dangereux avec un diurétique et un IEC ou un sartan ?"
+    back: "Trois coups sur le filtre du rein : moins de volume, l'artère d'entrée serrée, l'artère de sortie ouverte. Le rein peut cesser de filtrer (insuffisance rénale aiguë)."
+    sources: [triple-2022, creat-2017, loop-2025]
+
+  - id: diuretiques-amiloride
+    tier: 2
+    tracks: [medecine, pharmacie, infirmier]
+    front: "À quoi sert surtout l'amiloride, et quand est-il contre-indiqué ?"
+    back: "Ajouté à un diurétique qui fait perdre du potassium, il évite l'hypokaliémie. Contre-indiqué si le potassium dépasse 5,5 mmol/L, et avec un autre épargneur de potassium ou du potassium (sauf hypokaliémie)."
+    sources: [rcp-amiloride]
