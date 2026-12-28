@@ -125,7 +125,7 @@ export function isLoginCode(typed: string): boolean {
   return /^\d{6,10}$/.test(typed.replace(/\s/g, ''));
 }
 
-export const LOGIN_CODE_MISSING = 'Saisissez le code reçu par e-mail : il ne contient que des chiffres.';
+export const LOGIN_CODE_MISSING = 'Saisissez le code complet reçu par e-mail : au moins six chiffres, sans lettre.';
 
 /** `expired` covers a link used before: the service gives both the same code. */
 export type LinkProblem = 'expired' | 'failed';
@@ -157,6 +157,13 @@ export function linkProblem(hash: string): string | undefined {
 export function loginMessageSent(email: string): string {
   return `Un message vient d'être envoyé à ${email.trim()}. Saisissez ici le code qu'il contient. S'il n'arrive pas en quelques minutes, regardez dans les indésirables.`;
 }
+
+/** What a page says to a student who already has a code, for example after the page was reloaded. */
+export function loginCodeAtHand(email: string): string {
+  return `Saisissez ici le dernier code envoyé à ${email.trim()}.`;
+}
+
+export const EMAIL_INCOMPLETE = 'Saisissez une adresse e-mail complète, par exemple prenom@exemple.fr.';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

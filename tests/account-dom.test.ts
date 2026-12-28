@@ -13,7 +13,8 @@ const SECTION = `<section class="compte">
   <p class="etat-compte"></p>
   <div data-vue="chargement"></div>
   <div data-vue="connexion" hidden>
-    <form class="envoi"><input type="email" name="email" /><button type="submit">Recevoir le lien</button></form>
+    <form class="envoi"><input type="email" name="email" /><button type="submit">Recevoir un code</button>
+      <button type="button" class="deja-code">J'ai déjà un code</button></form>
     <form class="code" hidden><p class="envoye" tabindex="-1"></p><input type="text" name="code" /><p class="erreur-code"></p>
       <button type="submit">Se connecter</button><button type="button" class="autre-adresse">Changer</button></form>
   </div>
@@ -131,12 +132,38 @@ describe('signing in', () => {
     expect(document.activeElement).toBe(sent);
   });
 
+  it('takes a code received before the page was reloaded, without sending another', async () => {
+    const page = await mount();
+    const send = vi.spyOn(page.api, 'sendLoginCode');
+    await page.click('.deja-code');
+    expect(page.status()).toContain('adresse e-mail complète');
+    expect(page.find('form.code').hidden).toBe(true);
+    page.find<HTMLInputElement>('[name="email"]').value = 'eleve@exemple.fr';
+    await page.click('.deja-code');
+    expect(page.status()).toBe('');
+    expect(page.find('form.code').hidden).toBe(false);
+    page.find<HTMLInputElement>('[name="code"]').value = '123456';
+    page.submit('form.code');
+    await settle();
+    expect(send).not.toHaveBeenCalled();
+    expect(page.shown()).toEqual(['connecte']);
+  });
+
+  it('forgets the last refusal as soon as another code is sent to the server', async () => {
+    const page = await mount();
+    await page.signIn('000000');
+    vi.spyOn(page.api, 'confirmLoginCode').mockReturnValue(new Promise(() => {}));
+    page.submit('form.code');
+    await settle();
+    expect(page.find('.erreur-code').textContent).toBe('');
+  });
+
   it('asks for the code without calling the server when the field holds none', async () => {
     const page = await mount();
     const confirm = vi.spyOn(page.api, 'confirmLoginCode');
     for (const typed of ['', '12', 'ABC123']) {
       await page.signIn(typed);
-      expect(page.find('.erreur-code').textContent).toContain('Saisissez le code');
+      expect(page.find('.erreur-code').textContent).toContain('Saisissez le code complet');
       expect(document.activeElement).toBe(page.find('[name="code"]'));
     }
     expect(confirm).not.toHaveBeenCalled();

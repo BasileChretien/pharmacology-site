@@ -4,12 +4,14 @@ import { DUEL_SIZE, compare, draw, inviteMessage, pendingLabel, eligible, outcom
 import { el, playDuel, recap, scoreboard, type Players } from './duel-play-dom';
 import type { Question } from './schemas';
 import {
+  EMAIL_INCOMPLETE,
   SocialError,
   formatCode,
   isEmail,
   isLoginCode,
   linkProblem,
   LOGIN_CODE_MISSING,
+  loginCodeAtHand,
   loginMessageSent,
   markAnswered,
   normaliseCode,
@@ -385,31 +387,40 @@ class DefisPage {
       codeError.textContent = reason;
       codeInput.focus();
     };
+    const askForCode = (sentence: string): void => {
+      const sentTo = this.find('.envoye');
+      sentTo.textContent = sentence;
+      codeInput.value = '';
+      codeError.textContent = '';
+      send.hidden = true;
+      confirm.hidden = false;
+      sentTo.focus();
+    };
     send.addEventListener('submit', (event) => {
       event.preventDefault();
-      if (!isEmail(email())) return this.say('Saisissez une adresse e-mail complète, par exemple prenom@exemple.fr.');
+      if (!isEmail(email())) return this.say(EMAIL_INCOMPLETE);
       void this.attempt(async () => {
         await this.client.sendLoginCode(email(), `${location.origin}${location.pathname}`);
-        const sentTo = this.find('.envoye');
-        sentTo.textContent = loginMessageSent(email());
-        codeInput.value = '';
-        codeError.textContent = '';
-        send.hidden = true;
-        confirm.hidden = false;
-        sentTo.focus();
+        askForCode(loginMessageSent(email()));
       });
+    });
+    // A phone may reload the page while the student reads the message: the code stays usable.
+    this.find('.deja-code').addEventListener('click', () => {
+      if (!isEmail(email())) return this.say(EMAIL_INCOMPLETE);
+      this.say('');
+      askForCode(loginCodeAtHand(email()));
     });
     confirm.addEventListener('submit', (event) => {
       event.preventDefault();
       const code = codeInput.value;
       if (!isLoginCode(code)) return refuseCode(LOGIN_CODE_MISSING);
+      codeError.textContent = '';
       void this.attempt(async () => {
         try {
           await this.client.confirmLoginCode(email(), code);
         } catch (error: unknown) {
           return refuseCode(ERRORS[error instanceof SocialError ? error.kind : 'network']);
         }
-        codeError.textContent = '';
         await this.refresh();
       });
     });
@@ -478,7 +489,7 @@ class DefisPage {
     });
     this.find('.supprimer').addEventListener('click', () => {
       const sure = window.confirm(
-        'Supprimer votre compte, vos amis et vos duels ? Cette action est immédiate et ne peut pas être annulée.',
+        'Supprimer votre compte, vos amis et vos duels ? Cette action est immédiate et ne peut pas être annulée. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse.',
       );
       if (!sure) return;
       void this.attempt(async () => {

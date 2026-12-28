@@ -112,6 +112,7 @@ describe('what deleting the account does not erase', () => {
       read('src', 'pages', 'confidentialite', 'index.astro'),
       read('src', 'pages', 'defis', 'index.astro'),
       read('src', 'lib', 'account-dom.ts'),
+      read('src', 'lib', 'defis-dom.ts'),
     ];
     for (const text of texts) {
       expect(text.replace(/\s+/g, ' ')).toMatch(

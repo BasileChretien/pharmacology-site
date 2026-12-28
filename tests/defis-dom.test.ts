@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
+import { SocialError } from '../src/lib/social';
 import { DemoClient } from '../src/lib/social-demo';
 
 const client = new DemoClient();
@@ -61,7 +62,7 @@ it('asks for the code of the message, and sends none that cannot be one', async 
   expect(find('form.code').hidden).toBe(false);
   expect(find('.envoye').textContent).toContain('Saisissez ici le code');
   await submit('form.code');
-  expect(find('.erreur-code').textContent).toContain('Saisissez le code');
+  expect(find('.erreur-code').textContent).toContain('Saisissez le code complet');
   expect(confirm).not.toHaveBeenCalled();
   const code = find<HTMLInputElement>('form.code [name="code"]');
   code.value = '000000';
@@ -72,4 +73,34 @@ it('asks for the code of the message, and sends none that cannot be one', async 
   await submit('form.code');
   expect(confirm).toHaveBeenCalledTimes(2);
   expect(find('.erreur-code').textContent).toBe('');
+});
+
+it('takes a code after a reload or a refused resend, and forgets the last refusal', async () => {
+  await client.signOut();
+  document.body.innerHTML = markup();
+  const root = document.querySelector<HTMLElement>('#defis')!;
+  await mountDefis(root);
+  const find = <T extends HTMLElement>(selector: string): T => root.querySelector<T>(selector)!;
+  const send = vi.spyOn(client, 'sendLoginCode').mockRejectedValue(new SocialError('too_many_requests'));
+  find<HTMLInputElement>('[name="email"]').value = 'eleve@exemple.fr';
+  find('form.envoi').dispatchEvent(new Event('submit', { cancelable: true }));
+  await settle();
+  expect(find('.etat').textContent).toContain('Trop de demandes');
+  expect(find('form.code').hidden).toBe(true);
+  find('.deja-code').click();
+  expect(find('form.code').hidden).toBe(false);
+  expect(find('.etat').textContent).toBe('');
+  expect(send).toHaveBeenCalledTimes(1);
+
+  const code = find<HTMLInputElement>('form.code [name="code"]');
+  code.value = '12345';
+  find('form.code').dispatchEvent(new Event('submit', { cancelable: true }));
+  await settle();
+  expect(find('.erreur-code').textContent).toContain('code complet');
+  code.value = '123456';
+  vi.spyOn(client, 'confirmLoginCode').mockReturnValue(new Promise(() => {}));
+  find('form.code').dispatchEvent(new Event('submit', { cancelable: true }));
+  await settle();
+  expect(find('.erreur-code').textContent).toBe('');
+  vi.restoreAllMocks();
 });
