@@ -7,11 +7,11 @@ questions:
     stem: "Quelles conditions la substitution par un générique doit-elle remplir ?"
     options:
       - { text: "Le générique appartient au même groupe générique que le médicament prescrit", correct: true }
-      - { text: "Le prescripteur ne s'y est pas opposé par la mention « non substituable »", correct: true }
+      - { text: "Le prescripteur ne l'a pas exclue par une mention « non substituable » justifiée", correct: true }
       - { text: "Elle n'entraîne pas de dépense supplémentaire pour l'assurance maladie", correct: true }
       - { text: "Le générique contient exactement les mêmes excipients" }
-      - { text: "Le patient a plus de 18 ans" }
-    explanation: "La substitution se fait à l'intérieur d'un même groupe générique, si le prescripteur ne s'y est pas opposé, et sans dépense supplémentaire pour l'assurance maladie. Le générique peut contenir des excipients différents."
+      - { text: "Le prescripteur a donné son accord avant la délivrance" }
+    explanation: "La substitution se fait à l'intérieur d'un même groupe générique, si le prescripteur ne l'a pas exclue par une mention justifiée, et sans dépense supplémentaire pour l'assurance maladie. Le générique peut contenir des excipients différents, et l'accord préalable du prescripteur n'est pas demandé."
     sources: [ansm-generiques, onp-generique]
 
   - id: q-hors-repertoire
@@ -29,13 +29,13 @@ questions:
   - id: q-excipient
     type: qru
     tracks: [all]
-    stem: "Une patiente fictive est allergique à un excipient à effet notoire. Le générique disponible en contient, alors que le médicament prescrit n'en contient pas. Que retenir ?"
+    stem: "Une patiente fictive est allergique à un excipient à effet notoire. Le générique disponible en contient, alors que le médicament prescrit n'en contient pas. Que fait le pharmacien ?"
     options:
-      - { text: "La substitution est toujours interdite quand les excipients diffèrent" }
-      - { text: "Les excipients n'ont aucune importance" }
-      - { text: "La substitution n'est possible que si, après renseignement, la personne ne risque pas de réagir à cet excipient : ici, ce générique ne convient pas", correct: true }
-      - { text: "Le pharmacien doit délivrer le générique dans tous les cas" }
-    explanation: "Quand le générique contient un excipient à effet notoire que le médicament prescrit n'a pas, le pharmacien se renseigne d'abord : la substitution n'est possible que si la personne ne risque pas de réagir à cet excipient. Une allergie connue écarte donc ce générique."
+      - { text: "Il délivre ce générique, puisque son principe actif est le même que celui du médicament prescrit" }
+      - { text: "Il délivre ce générique et conseille à la patiente de surveiller l'apparition d'une réaction" }
+      - { text: "Il ne délivre pas ce générique, car la patiente risque de réagir à cet excipient", correct: true }
+      - { text: "Il ne délivre aucun générique, à elle comme aux autres, dès que les excipients diffèrent" }
+    explanation: "Quand le générique contient un excipient à effet notoire que le médicament prescrit n'a pas, le pharmacien se renseigne d'abord : la substitution n'est possible que si la personne ne risque pas de réagir à cet excipient. Une allergie connue écarte donc ce générique, mais pas un générique dépourvu de cet excipient."
     sources: [ansm-generiques]
 
   - id: q-non-substituable-efg
@@ -55,11 +55,11 @@ questions:
     tracks: [all]
     stem: "Mme S., patiente fictive, est stabilisée depuis longtemps avec un médicament de référence dont le principe actif figure sur la liste des médicaments à marge thérapeutique étroite. Son ordonnance ne dit rien de la substitution. Le pharmacien estime qu'un changement de médicament pourrait la déséquilibrer. Que peut-il faire ?"
     options:
-      - { text: "Il doit substituer, puisque le prescripteur n'a rien écrit" }
-      - { text: "Il refuse de dispenser" }
-      - { text: "Il attend l'accord écrit du médecin avant de délivrer le médicament prescrit" }
+      - { text: "Il délivre un générique, puisque le prescripteur n'a rien écrit, et note sur l'ordonnance le nom délivré" }
+      - { text: "Il délivre le médicament prescrit, écrit « non substituable (CIF) » sur l'ordonnance et informe la patiente" }
+      - { text: "Il attend l'accord écrit du médecin avant de délivrer le médicament prescrit ou un générique" }
       - { text: "Il délivre le médicament prescrit, écrit « non substituable (MTE-PH) » sur l'ordonnance et informe le prescripteur", correct: true }
-    explanation: "Pour un médicament à marge thérapeutique étroite, dont la dose efficace est très proche de la dose toxique, le pharmacien peut écarter lui-même la substitution, même si le prescripteur ne l'a pas exclue. Il l'écrit sur l'ordonnance, par la mention « non substituable (MTE-PH) », et prévient le prescripteur."
+    explanation: "Pour un médicament à marge thérapeutique étroite, dont la dose efficace est très proche de la dose toxique, le pharmacien peut écarter lui-même la substitution, même si le prescripteur ne l'a pas exclue. Il l'écrit sur l'ordonnance, par la mention « non substituable (MTE-PH) », et prévient le prescripteur. Le code CIF, lui, concerne un excipient, et c'est le prescripteur qui l'écrit."
     sources: [onp-generique, ansm-never-events]
 
   - id: q-refus-generique
@@ -67,12 +67,12 @@ questions:
     tracks: [all]
     stem: "M. B., patient fictif, refuse le générique que lui propose le pharmacien. L'ordonnance ne porte pas la mention « non substituable ». Que se passe-t-il ?"
     options:
-      - { text: "Le pharmacien impose le générique" }
-      - { text: "Le médicament prescrit est délivré sans aucune conséquence" }
-      - { text: "Le pharmacien refuse toute délivrance" }
+      - { text: "Le pharmacien délivre le générique, car le refus n'est pas prévu" }
+      - { text: "Le médicament prescrit est délivré, avec le tiers payant habituel" }
+      - { text: "Le pharmacien attend une nouvelle ordonnance pour délivrer" }
       - { text: "Le pharmacien respecte sa volonté ; M. B. ne bénéficie pas du tiers payant pour ce médicament", correct: true }
-    explanation: "Le refus du patient s'impose au pharmacien. La conséquence est financière : pas de tiers payant pour ce médicament. M. B. le paie à la pharmacie, et l'assurance maladie le rembourse ensuite sur la base du prix du générique le plus cher."
-    sources: [onp-generique, ansm-generiques]
+    explanation: "Le refus du patient s'impose au pharmacien. La conséquence est financière : pas de tiers payant pour ce médicament. M. B. le paie à la pharmacie, et l'assurance maladie le rembourse ensuite sur la base du prix du générique le plus cher. Depuis le 1er septembre 2026, le patient perd aussi le tiers payant s'il refuse un hybride ou un biosimilaire substituable."
+    sources: [onp-generique, ansm-generiques, onp-tiers-payant-2026]
 
   - id: q-biosimilaire
     type: qru
@@ -89,35 +89,59 @@ questions:
   - id: q-biosimilaire-substitution
     type: qru
     tracks: [pharmacie, medecine]
-    stem: "Un pharmacien fictif reçoit une ordonnance pour un médicament biologique de référence. Il dispose d'un biosimilaire du même groupe biologique similaire, mais ce groupe ne figure pas sur la liste fixée par arrêté, et aucun autre arrêté n'y autorise la substitution. Peut-il substituer ?"
+    stem: "Un pharmacien fictif reçoit une ordonnance pour un médicament biologique de référence. Il dispose d'un biosimilaire du même groupe biologique similaire, mais ce groupe ne figure pas sur la liste fixée par arrêté. Peut-il substituer ?"
     options:
       - { text: "Oui, si le patient est d'accord" }
-      - { text: "Non : la substitution n'est permise que dans les groupes où un arrêté l'autorise", correct: true }
+      - { text: "Non : la substitution n'est permise que dans les groupes de cette liste", correct: true }
       - { text: "Oui : tout biosimilaire se substitue comme un générique" }
       - { text: "Oui, à condition d'enregistrer le numéro de lot" }
-    explanation: "Le pharmacien ne substitue un biosimilaire que dans un groupe où un arrêté le permet : un groupe inscrit sur la liste ou, s'il n'y est pas inscrit deux ans après le remboursement de son premier biosimilaire, un groupe pour lequel un autre arrêté autorise la substitution. S'y ajoutent les autres conditions : biosimilaire du même groupe que le médicament prescrit, pas d'exclusion par le prescripteur, pas de dépense supplémentaire. Tous les médicaments biologiques ne sont donc pas substituables."
-    sources: [md-bio-delivrance, md-bio-prescription]
+    explanation: "Le pharmacien ne substitue un biosimilaire que dans un groupe inscrit sur la liste fixée par arrêté : 14 groupes depuis l'arrêté du 22 octobre 2026. S'y ajoutent les autres conditions : biosimilaire du même groupe que le médicament prescrit, pas d'exclusion par le prescripteur, et pas de dépense supérieure à celle du biosimilaire le plus cher du groupe. Tous les médicaments biologiques ne sont donc pas substituables par le pharmacien : les insulines asparte, glargine et lispro, par exemple, ne le sont pas."
+    sources: [md-bio-delivrance, senat-plfss-2027, ansm-avis-insulines]
 
   - id: q-classer-generique-hybride
     type: qru
     tracks: [all]
-    stem: "Un médicament fictif reprend le principe actif d'un médicament de référence, mais sous une autre forme pharmaceutique. De quelle catégorie peut-il relever ?"
+    stem: "Un médicament fictif reprend le principe actif d'un médicament de référence, mais il se donne par une autre voie d'administration. De quelle catégorie peut-il relever ?"
     options:
       - { text: "Générique" }
       - { text: "Hybride", correct: true }
       - { text: "Biosimilaire" }
       - { text: "Médicament de référence" }
-    explanation: "Le générique a la même forme pharmaceutique que le médicament de référence. L'ANSM définit l'hybride comme le médicament qui ne répond pas à la définition du générique parce qu'il diffère du médicament de référence par la forme, le dosage, la voie d'administration ou les indications : c'est la catégorie dont ce médicament peut relever. Le biosimilaire concerne les médicaments biologiques."
-    sources: [ansm-hybrides, ansm-generiques]
+    explanation: "Le générique a la même forme pharmaceutique que le médicament de référence. L'ANSM définit l'hybride comme le médicament qui ne répond pas à la définition du générique parce qu'il diffère du médicament de référence par la forme, le dosage, la voie d'administration ou les indications : c'est la catégorie dont ce médicament peut relever. Attention à la forme : un comprimé et une gélule à libération immédiate comptent comme une même forme, et l'un peut être le générique de l'autre. Le biosimilaire concerne les médicaments biologiques."
+    sources: [ansm-hybrides, ansm-generiques, an-reponse-15557]
 
   - id: q-infirmier-conformite
     type: qru
     tracks: [infirmier]
     stem: "Une infirmière fictive prépare les médicaments d'un patient à son domicile. La boîte rapportée de la pharmacie porte un autre nom que celui de l'ordonnance. Que fait-elle d'abord ?"
     options:
-      - { text: "Elle donne le médicament : le pharmacien a déjà tout vérifié" }
-      - { text: "Elle vérifie que le médicament délivré est conforme à la prescription, en cherchant sur l'ordonnance le nom que le pharmacien y a écrit", correct: true }
-      - { text: "Elle écarte la boîte et la remplace par un autre médicament du patient" }
-      - { text: "Elle attend le prochain renouvellement" }
+      - { text: "Elle donne le médicament, car le pharmacien a déjà contrôlé l'ordonnance et la boîte" }
+      - { text: "Elle cherche sur l'ordonnance le nom du médicament délivré, que le pharmacien y a écrit", correct: true }
+      - { text: "Elle écarte cette boîte et donne au patient ce qui reste de l'ancienne boîte" }
+      - { text: "Elle ne donne rien et attend la prochaine visite du patient à la pharmacie" }
     explanation: "Le code de déontologie des infirmiers demande de vérifier que le médicament délivré est conforme à la prescription, et d'en contrôler le dosage et la date de péremption. Après une substitution, le pharmacien écrit sur l'ordonnance le nom du médicament qu'il a délivré. Si un doute persiste sur la prescription, l'infirmière la vérifie auprès de son auteur."
     sources: [deonto-ide, ansm-generiques]
+
+  - id: q-double-prise
+    type: qru
+    tracks: [all]
+    stem: "M. R., patient fictif de 78 ans, montre deux boîtes qu'il prend chaque matin : son médicament habituel, et un médicament remis la semaine dernière. Les noms de marque diffèrent, mais le principe actif et le dosage sont les mêmes. Quel est le risque ?"
+    options:
+      - { text: "Aucun : un générique est moins dosé que son médicament de référence" }
+      - { text: "Une dose doublée : les deux boîtes contiennent le même traitement", correct: true }
+      - { text: "Une perte d'effet : les deux médicaments s'annulent" }
+      - { text: "Aucun, si les excipients des deux médicaments sont différents" }
+    explanation: "Un générique a la même composition en principe actif, en nature et en quantité, que son médicament de référence. Prendre les deux, c'est prendre deux fois la dose. On compare les principes actifs, pas les noms de marque. Pour éviter cette confusion, le pharmacien écrit sur l'ordonnance le nom du médicament délivré, et l'ANSM conseille d'inscrire sur la nouvelle boîte le nom du précédent."
+    sources: [ansm-generiques, ansm-personnes-agees]
+
+  - id: q-hybride-codes
+    type: qrm
+    tracks: [medecine, pharmacie, odontologie, maieutique]
+    stem: "Quels codes un prescripteur peut-il utiliser pour exclure la substitution par un médicament hybride ?"
+    options:
+      - { text: "MTE : marge thérapeutique étroite" }
+      - { text: "EFG : enfant de moins de 6 ans, sans hybride de forme adaptée", correct: true }
+      - { text: "CIF : contre-indication à un excipient à effet notoire", correct: true }
+      - { text: "MTE-PH : marge thérapeutique étroite, décision du pharmacien" }
+    explanation: "Pour un hybride, deux situations seulement sont prévues : EFG et CIF. MTE et MTE-PH appartiennent aux règles du générique ; MTE-PH est en outre une mention du pharmacien, non du prescripteur."
+    sources: [onp-hybride, onp-generique]

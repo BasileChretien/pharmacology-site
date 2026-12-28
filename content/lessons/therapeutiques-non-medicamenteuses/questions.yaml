@@ -24,14 +24,14 @@ questions:
   - id: apa-prescripteur
     type: qru
     tracks: [infirmier, medecine, pharmacie, reeducation]
-    stem: "Un patient essoufflé et sédentaire demande de l'APA à son kinésithérapeute. Que peut faire ce dernier ?"
+    stem: "Un patient essoufflé et sédentaire n'a jamais eu d'APA. Il en demande à son kinésithérapeute. Pour cette première prescription, que peut faire ce dernier ?"
     options:
-      - { text: "La prescrire lui-même" }
-      - { text: "Refuser : ce n'est pas son métier" }
-      - { text: "L'orienter vers son médecin, qui évalue et prescrit ; il pourra ensuite la dispenser", correct: true }
-      - { text: "L'inscrire sans évaluation dans un club de sport" }
-    explanation: "La prescription est médicale et suit une évaluation du risque. Le kinésithérapeute fait partie des professionnels qui dispensent l'APA."
-    sources: [has-apa-2022]
+      - { text: "La prescrire lui-même, puisqu'il a le droit de la renouveler" }
+      - { text: "L'adresser à un enseignant en APA, qui la prescrira" }
+      - { text: "L'orienter vers son médecin, qui évalue et prescrit", correct: true }
+      - { text: "Commencer les séances, et demander la prescription ensuite" }
+    explanation: "La première prescription suit une évaluation du risque. Le kinésithérapeute peut ensuite dispenser l'APA, la renouveler une fois ou l'adapter, sauf indication contraire du médecin. L'infirmier en pratique avancée peut aussi prescrire l'APA. L'enseignant en APA la dispense, il ne la prescrit pas."
+    sources: [has-apa-2022, omk-apa-2023, ipa-arrete-2025]
 
   - id: effort-stop
     type: qru
@@ -41,9 +41,9 @@ questions:
       - { text: "Diminuer la résistance et continuer" }
       - { text: "Attendre la fin de la séance pour en parler" }
       - { text: "Arrêter immédiatement et appeler le 15", correct: true }
-      - { text: "Lui faire boire de l'eau sucrée et reprendre" }
-    explanation: "Une douleur dans la poitrine à l'effort est une alerte cardiaque jusqu'à preuve du contraire."
-    sources: [has-apa-2022]
+      - { text: "Arrêter, puis reprendre plus doucement si la douleur passe" }
+    explanation: "Une douleur dans la poitrine à l'effort est une alerte cardiaque jusqu'à preuve du contraire, même si elle passe au repos. Appeler le 15 est ici un conseil de prudence de ce site ; le guide de la HAS demande de signaler au médecin toute douleur dans la poitrine à l'effort."
+    sources: [has-aps-2022]
 
   - id: dos-aigu
     type: qru
@@ -60,13 +60,13 @@ questions:
   - id: enfant-piqure
     type: qrm
     tracks: [infirmier, medecine, pharmacie, maieutique, odontologie]
-    stem: "Une enfant de 6 ans doit avoir une prise de sang. Quelles attitudes diminuent sa douleur et sa peur ?"
+    stem: "Une enfant de 6 ans doit avoir une prise de sang. Quelles attitudes sont adaptées ?"
     options:
       - { text: "La laisser assise contre son père", correct: true }
       - { text: "Lui proposer une vidéo pendant le geste", correct: true }
-      - { text: "La tenir fermement à trois dès le début" }
-      - { text: "Lui montrer longuement l'aiguille pour l'habituer" }
-    explanation: "La distraction et la présence d'un parent aident. La contrainte et la vue de l'aiguille augmentent la peur du soin suivant."
+      - { text: "La tenir fermement dès le début, pour que ce soit plus vite fini" }
+      - { text: "Lui promettre qu'elle ne sentira rien" }
+    explanation: "La distraction diminue la douleur en moyenne, et un parent la rassure. La contrainte peut aggraver la peur du soin suivant ; une promesse fausse lui fait perdre confiance."
     sources: [distraction-2021, placebo-2024]
 
   - id: nn-geste
@@ -78,7 +78,7 @@ questions:
       - { text: "La tétée pendant le geste, si elle le souhaite", correct: true }
       - { text: "Une crème anesthésiante posée juste avant le geste" }
       - { text: "Une solution sucrée donnée juste après le geste" }
-    explanation: "La tétée fait un peu mieux que le peau contre peau, déjà efficace. La crème anesthésiante n'a pas montré d'effet au talon, même posée une heure avant. La solution sucrée se donne environ 2 minutes avant, pas après."
+    explanation: "Dans une méta-analyse, la tétée fait un peu mieux que le peau contre peau, déjà efficace. La crème anesthésiante n'a pas montré d'effet au talon, même posée une heure avant. La solution sucrée se donne environ 2 minutes avant, pas après."
     sources: [peau-2025, sucrose-2008, rcp-emla]
 
   - id: creme-q
@@ -114,8 +114,8 @@ questions:
       - { text: "Classe IIa" }
       - { text: "Classe IIb" }
       - { text: "Classe III", correct: true }
-    explanation: "Elle reste dans le corps, longtemps, et son échec est grave : c'est le niveau de risque le plus élevé."
-    sources: [ansm-classes-dm]
+    explanation: "Un implant laissé longtemps dans le corps est en général de classe IIb. Mais le règlement européen cite à part les prothèses articulaires, comme celle de la hanche : classe III, le niveau de risque le plus élevé."
+    sources: [ansm-classes-dm, ue-2017-745]
 
   - id: ce-q
     type: qru
@@ -156,13 +156,13 @@ questions:
   - id: odo-reeduc-implant
     type: qru
     tracks: [odontologie, reeducation]
-    stem: "Une attelle neuve se casse et blesse légèrement la main du patient. Après l'avoir soigné, que fait-on de l'attelle ?"
+    stem: "Une attelle neuve se casse et coupe la main du patient, qu'il faut opérer. Après l'avoir soigné, que fait-on de l'attelle ?"
     options:
       - { text: "On la jette" }
       - { text: "On la répare et on la rend au patient" }
       - { text: "On la garde avec son emballage et son numéro, et on déclare l'incident", correct: true }
       - { text: "On la renvoie au fabricant sans rien noter" }
-    explanation: "Le dispositif et son numéro permettent de chercher un défaut du lot. Déclarer peut protéger d'autres patients."
+    explanation: "Il a fallu opérer : l'incident est grave, et le déclarer est obligatoire. Le dispositif et son numéro permettent de chercher un défaut du lot. Déclarer peut protéger d'autres patients."
     sources: [ansm-declarer, ansm-materiovigilance-2022]
 
   - id: cas-bpco-apa
@@ -173,16 +173,16 @@ questions:
       - { text: "Une évaluation médicale, avec le risque pour le cœur, avant de commencer", correct: true }
       - { text: "Un programme de 2 à 3 séances par semaine pendant 3 mois", correct: true }
       - { text: "Arrêter ses inhalateurs quand il commence" }
-      - { text: "Des comptes rendus réguliers au médecin prescripteur", correct: true }
-    explanation: "L'activité s'ajoute aux médicaments. Une activité seul et sans évaluation ne serait pas sûre pour lui."
-    sources: [has-apa-2022, has-aps-2022]
+      - { text: "Des comptes rendus réguliers au médecin prescripteur, avec l'accord de M. Kernel", correct: true }
+    explanation: "L'activité s'ajoute aux médicaments. Commencer seul, sans évaluation, ne serait pas sûr pour lui. Le professionnel qui dispense l'APA remet ses comptes rendus au patient et, avec son accord, au médecin."
+    sources: [has-apa-2022, has-aps-2022, omk-apa-2023]
 
   - id: creme-calc
     type: calcul
     tracks: [infirmier, medecine, pharmacie]
     stem: "La prise de sang d'une enfant de 6 ans est prévue à 10 h 15. La crème anesthésiante doit rester 1 heure, et il faut 5 minutes pour l'enlever et installer l'enfant. Combien de minutes avant 10 h 15 faut-il la poser au plus tard ?"
     answer: "65"
-    explanation: "60 + 5 = 65 minutes, soit à 9 h 10 au plus tard. On note l'heure de pose sur le pansement."
+    explanation: "60 + 5 = 65 minutes, soit à 9 h 10 au plus tard. À 6 ans, la crème peut rester de 1 à 5 heures : un peu plus tôt ne gêne pas. Avant 1 an, on l'enlève au bout d'une heure. On note l'heure de pose sur le pansement."
     sources: [rcp-emla]
 
   - id: effort-ci-q
@@ -197,6 +197,18 @@ questions:
     explanation: "Son insuffisance cardiaque est décompensée : contre-indication absolue tant qu'elle n'est pas stabilisée, et il doit voir un médecin rapidement."
     sources: [has-aps-2022]
 
+  - id: compression-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique, reeducation]
+    stem: "Quatre patients fictifs attendent des bas de compression. Chez lequel sont-ils contre-indiqués ?"
+    options:
+      - { text: "Une femme qui a des varices de plus de 3 mm" }
+      - { text: "Un homme avec une artériopathie des jambes et un IPS à 0,5", correct: true }
+      - { text: "Une femme dont l'ulcère veineux vient de cicatriser" }
+      - { text: "Un homme avec un œdème chronique d'origine veineuse" }
+    explanation: "Sous 0,6 d'IPS, le sang arrive déjà mal : la compression est contre-indiquée. Les trois autres situations sont des indications. Entre 0,6 et 0,9, le bénéfice et le risque se réévaluent régulièrement."
+    sources: [has-compression-2010]
+
   - id: implant-dent
     type: qru
     tracks: [odontologie]
@@ -206,5 +218,5 @@ questions:
       - { text: "Un incident non grave, car la vie n'est pas en danger" }
       - { text: "Un effet indésirable de médicament, à déclarer en pharmacovigilance" }
       - { text: "Un incident à déclarer en matériovigilance, avec le numéro et les fragments gardés", correct: true }
-    explanation: "Le dispositif a échoué et impose une intervention. On déclare, on garde les morceaux, et l'identifiant permet de retrouver le lot."
+    explanation: "Le dispositif a échoué et impose une intervention : l'incident est grave, et le déclarer est obligatoire. On déclare, on garde les morceaux, et l'identifiant permet de retrouver le lot."
     sources: [ansm-materiovigilance-2022, ansm-declarer]

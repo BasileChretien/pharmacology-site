@@ -60,22 +60,22 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quelle est la durée maximale de prescription d'un anxiolytique de la liste I ?"
-    back: "12 semaines. Si le médicament est à la fois hypnotique et anxiolytique et porte l'indication « insomnie », c'est la limite de 4 semaines qui s'applique."
-    sources: [md-hypno-prescription]
+    back: "12 semaines, sauf le clorazépate par voie orale à partir de 20 mg par unité : c'est un assimilé stupéfiant, limité à 28 jours. Si le médicament est à la fois hypnotique et anxiolytique et porte l'indication « insomnie », c'est la limite de 4 semaines qui s'applique. Ce sont des plafonds, pas des durées conseillées."
+    sources: [md-hypno-prescription, md-tableau-assimiles]
 
   - id: stup-prescripteurs
     tier: 2
     tracks: [all]
     front: "Qui peut prescrire un stupéfiant, et dans quelles limites ?"
-    back: "Le médecin, sauf quand la première prescription est réservée à certains médecins (méthadone, méthylphénidate) ; le chirurgien-dentiste pour ce qui est nécessaire à l'art dentaire ; la sage-femme pour le chlorhydrate de morphine en ampoules de 10 mg, deux au plus par patiente."
-    sources: [md-stup-prescription, md-tableau-stup]
+    back: "Le médecin, sauf quand la première prescription est réservée à certains médecins (méthadone, méthylphénidate) ; le chirurgien-dentiste pour ce qui est nécessaire à l'art dentaire ; la sage-femme pour le chlorhydrate de morphine en ampoules injectables de 10 mg, deux au plus par patiente. Selon Meddispar, l'infirmier en pratique avancée peut renouveler ou adapter une ordonnance médicale, pour les maladies qu'il suit ; il ne prescrit lui-même que ce qui figure sur la liste de son domaine."
+    sources: [md-stup-prescription, md-tableau-stup, ipa-arrete-2025]
 
   - id: ipa-stupefiants
     tier: 3
     tracks: [infirmier]
-    front: "Que disent la page de Meddispar (1er décembre 2025) et l'arrêté du 25 avril 2025 sur l'infirmier en pratique avancée et les stupéfiants ou assimilés ?"
-    back: "Meddispar : il peut renouveler ou adapter une ordonnance médicale, pour les maladies dont il assure le suivi. L'arrêté : il peut prescrire lui-même les médicaments de la liste de son domaine d'intervention, où figurent des assimilés (codéine, tramadol en oncologie). Règle pratique : chercher le médicament dans la liste du domaine ; s'il n'y est pas, renouveler ou adapter seulement."
-    sources: [md-stup-prescription, ipa-arrete-2025, md-tableau-assimiles]
+    front: "Que peut faire un infirmier en pratique avancée pour un stupéfiant ou un assimilé ?"
+    back: "Selon Meddispar, renouveler ou adapter une ordonnance médicale, pour les maladies dont il assure le suivi. Prescrire lui-même seulement un médicament de la liste de son domaine (arrêté du 25 avril 2025) : par exemple, en oncologie et après un diagnostic médical, la codéine, la dihydrocodéine et le tramadol. L'arrêté n'emploie pas le mot « stupéfiant » ; des précisions du ministère sont attendues."
+    sources: [md-stup-prescription, ipa-arrete-2025, md-tableau-assimiles, onp-ipa-2026]
 
   - id: stup-supports
     tier: 1
@@ -95,8 +95,8 @@ cards:
     tier: 3
     tracks: [medecine, odontologie, maieutique]
     front: "Que doit écrire le prescripteur quand il utilise une ordonnance sécurisée papier pour un stupéfiant ?"
-    back: "Le motif qui l'a empêché d'établir une ordonnance numérique."
-    sources: [md-stup-prescription]
+    back: "Pourquoi l'ordonnance n'est pas numérique, en choisissant un des motifs admis : par exemple téléservices indisponibles, connexion insuffisante, impossibilité technique, patient impossible à identifier. La liste est fermée."
+    sources: [md-stup-prescription, md-ordonnance-numerique-2024]
 
   - id: toutes-lettres
     tier: 1
@@ -116,7 +116,7 @@ cards:
     tier: 2
     tracks: [all]
     front: "Qu'est-ce que l'interdiction de chevauchement ?"
-    back: "Le même prescripteur ne peut pas établir une nouvelle ordonnance de stupéfiant pendant la période déjà couverte par la précédente, sauf s'il l'écrit expressément sur l'ordonnance. Sans cette mention, la nouvelle ordonnance n'est pas non plus exécutée à la pharmacie."
+    back: "Une nouvelle ordonnance de stupéfiant ne peut être ni établie ni exécutée par les mêmes praticiens pendant la période déjà couverte par la précédente, sauf si le prescripteur l'écrit expressément sur l'ordonnance."
     sources: [md-stup-prescription, md-stup-delivrance]
 
   - id: fractionnement
@@ -137,15 +137,15 @@ cards:
     tier: 3
     tracks: [medecine, pharmacie]
     front: "Que doit porter une ordonnance de stupéfiant établie en vue d'une intervention programmée ?"
-    back: "La date de l'intervention, la date prévue de sortie de l'établissement, et la période pendant laquelle le pharmacien peut délivrer : du troisième jour avant l'intervention au troisième jour après la date prévue de sortie."
+    back: "La date de l'intervention, la date prévue de sortie de l'établissement, et la période pendant laquelle le pharmacien peut délivrer. Pour être exécutée en totalité, ou pour la totalité de la première fraction, l'ordonnance est présentée entre le troisième jour avant l'intervention et le troisième jour après la date prévue de sortie."
     sources: [md-stup-prescription, md-stup-delivrance]
 
   - id: nom-pharmacien
     tier: 3
     tracks: [medecine, pharmacie]
     front: "Pour quels médicaments le nom du pharmacien doit-il figurer sur l'ordonnance pour la prise en charge par l'assurance maladie ?"
-    back: "La buprénorphine par voie orale à haut dosage, la méthadone et le méthylphénidate. La liste, issue d'un arrêté de 2008, nomme aussi le flunitrazépam, absent des tableaux de Meddispar du 14 novembre 2025."
-    sources: [md-stup-prescription, md-tableau-stup, md-tableau-assimiles]
+    back: "La buprénorphine par voie orale à haut dosage, la méthadone et le méthylphénidate. La liste, issue d'un arrêté de 2008, nomme aussi le flunitrazépam, dont la spécialité n'est plus commercialisée depuis 2013."
+    sources: [md-stup-prescription, md-tableau-stup, md-tableau-assimiles, md-rohypnol-2013]
 
   - id: ide-avant-administration
     tier: 2
@@ -165,5 +165,19 @@ cards:
     tier: 3
     tracks: [maieutique]
     front: "Quels antalgiques de la liste des sages-femmes sont des « assimilés stupéfiants » par voie orale, et quelles règles cela entraîne-t-il ?"
-    back: "Le tramadol, seul ou associé au paracétamol, et la codéine associée au paracétamol : ordonnance numérique ou, à défaut, sécurisée, posologie et dosage en toutes lettres, 12 semaines au plus. Ces antalgiques figurent dans l'annexe 41-4 (version en vigueur depuis le 30 octobre 2026) ; la page de Meddispar du 1er décembre 2025 ne cite, pour la sage-femme, que la morphine injectable."
-    sources: [csp-annexe-41-4, md-tableau-assimiles, md-stup-prescription]
+    back: "Le tramadol, seul ou associé au paracétamol, et la codéine associée au paracétamol : ordonnance numérique ou, à défaut, sécurisée, posologie et dosage en toutes lettres, 12 semaines au plus. Pas de codéine si la femme allaite : elle est contre-indiquée. Pas de tramadol non plus, sauf prise unique ou allaitement interrompu pendant le traitement. Ces antalgiques figurent dans l'annexe 41-4 (version en vigueur depuis le 30 octobre 2026) ; la page de Meddispar du 1er décembre 2025 ne cite, pour la sage-femme, que la morphine injectable."
+    sources: [csp-annexe-41-4, md-tableau-assimiles, md-stup-prescription, rcp-paracetamol-codeine, rcp-tramadol-paracetamol]
+
+  - id: stup-detention-registre
+    tier: 2
+    tracks: [pharmacie]
+    front: "À la pharmacie de ville, comment garde-t-on et trace-t-on un stupéfiant ? Et un assimilé ?"
+    back: "Stupéfiant : armoire ou local qui ne contient rien d'autre, fermé à clef, avec alerte ou sécurité renforcée ; registre comptable des entrées et des sorties, balance chaque mois, inventaire chaque année, registre conservé dix ans. Assimilé : rangé avec les autres médicaments, hors d'accès du public, sans comptabilité spécifique."
+    sources: [md-stup-detention, md-stup-comptable]
+
+  - id: stup-etat-recapitulatif
+    tier: 2
+    tracks: [infirmier, maieutique]
+    front: "Dans un service de soins, que note-t-on sur l'état récapitulatif après avoir administré un stupéfiant ?"
+    back: "L'établissement et le service, la date et l'heure, le nom et le prénom du malade, le médicament et sa forme, la dose administrée, le prescripteur, puis l'identité et la signature de la personne qui a administré. L'état est daté et signé par le médecin, puis adressé à la pharmacie de l'hôpital, qui le conserve trois ans."
+    sources: [omedit-normandie-stup-bloc]

@@ -7,7 +7,7 @@ questions:
     stem: "Un médicament fictif contient deux substances : l'une est classée comme stupéfiant, l'autre est inscrite sur la liste I. Quel régime suit-il ?"
     options:
       - { text: "Celui des stupéfiants, le plus strict des deux", correct: true }
-      - { text: "Celui de la liste I, parce qu'une seule des deux substances est un stupéfiant" }
+      - { text: "Celui de la liste I, si la dose de stupéfiant est la plus faible des deux" }
       - { text: "Celui de la substance présente en plus grande quantité" }
       - { text: "Celui de la liste II, appliqué par défaut aux associations" }
     explanation: "Quand un médicament contient plusieurs substances de classements différents, il suit le régime le plus strict, dans cet ordre : stupéfiant, liste I, liste II. Les médicaments qui contiennent un stupéfiant suivent la réglementation la plus stricte pour leur détention, leur prescription, leur délivrance et leur traçabilité."
@@ -41,14 +41,14 @@ questions:
   - id: q-anxiolytique-duree
     type: qru
     tracks: [all]
-    stem: "Une médecin fictive prescrit un anxiolytique de la liste I, qui n'a pas l'indication « insomnie ». Pour quelle durée maximale ?"
+    stem: "Une médecin fictive prescrit un anxiolytique de la liste I, qui n'a pas l'indication « insomnie » et qui n'est pas un assimilé stupéfiant. Pour quelle durée maximale ?"
     options:
       - { text: "4 semaines" }
       - { text: "12 semaines", correct: true }
       - { text: "6 mois" }
       - { text: "12 mois" }
-    explanation: "Les anxiolytiques de la liste I ne peuvent pas être prescrits pour plus de 12 semaines. La limite de 4 semaines concerne les hypnotiques indiqués dans l'insomnie ; celle de 12 mois est la règle ordinaire."
-    sources: [md-hypno-prescription, onp-listes]
+    explanation: "Les anxiolytiques de la liste I ne peuvent pas être prescrits pour plus de 12 semaines. La limite de 4 semaines concerne les hypnotiques indiqués dans l'insomnie ; celle de 12 mois est la règle ordinaire. Une exception : le clorazépate par voie orale à partir de 20 mg par unité, assimilé stupéfiant, est limité à 28 jours. Ces durées sont des plafonds, pas des durées conseillées."
+    sources: [md-hypno-prescription, onp-listes, md-tableau-assimiles]
 
   - id: q-stup-sage-femme
     type: qru
@@ -83,7 +83,7 @@ questions:
       - { text: "Elle peut le prescrire sur une ordonnance ordinaire, puisque ce n'est pas un stupéfiant" }
       - { text: "Elle ne peut que renouveler une ordonnance médicale de tramadol" }
       - { text: "Elle peut le prescrire et le renouveler seule, sans concertation médicale" }
-    explanation: "La liste « oncologie » de l'arrêté du 25 avril 2025 comprend, après un diagnostic médical, les antalgiques de palier 2 : codéine, dihydrocodéine, tramadol. Meddispar classe le tramadol oral parmi les assimilés stupéfiants : support numérique ou sécurisé, toutes lettres, 12 semaines au plus. Les prescriptions de cette liste ne peuvent pas être renouvelées sans concertation médicale."
+    explanation: "La liste « oncologie » de l'arrêté du 25 avril 2025 comprend, après un diagnostic médical, les antalgiques de palier 2 (les opioïdes faibles) : codéine, dihydrocodéine, tramadol. Meddispar classe le tramadol oral parmi les assimilés stupéfiants : support numérique ou sécurisé, toutes lettres, 12 semaines au plus. Les prescriptions de cette liste ne peuvent pas être renouvelées sans concertation médicale."
     sources: [ipa-arrete-2025, md-tableau-assimiles]
 
   - id: q-stup-supports
@@ -104,11 +104,11 @@ questions:
     stem: "Une médecin fictive doit prescrire un stupéfiant, mais elle ne peut pas établir d'ordonnance numérique ce jour-là. Que fait-elle ?"
     options:
       - { text: "Elle rédige une ordonnance ordinaire et y ajoute la mention « stupéfiant »" }
-      - { text: "Elle rédige une ordonnance sécurisée papier et y écrit le motif qui l'a empêchée d'établir une ordonnance numérique", correct: true }
-      - { text: "Elle rédige une ordonnance sécurisée papier, sans autre mention que la prescription" }
+      - { text: "Elle rédige une ordonnance sécurisée papier et y indique, parmi les motifs admis, pourquoi elle n'est pas numérique", correct: true }
+      - { text: "Elle rédige une ordonnance sécurisée papier ; aucun motif n'est demandé si la posologie est en toutes lettres" }
       - { text: "Elle reporte la prescription : seule l'ordonnance numérique est admise depuis 2023" }
-    explanation: "Quand l'ordonnance numérique n'est pas possible, le prescripteur rédige une ordonnance sécurisée papier (papier filigrané blanc, mentions imprimées à l'avance en bleu, numéro de lot, carré pour le nombre de médicaments prescrits) et y écrit le motif."
-    sources: [md-stup-prescription]
+    explanation: "Quand l'ordonnance numérique n'est pas possible, le prescripteur rédige une ordonnance sécurisée papier (papier filigrané blanc, mentions imprimées à l'avance en bleu, numéro de lot, carré pour le nombre de médicaments prescrits) et y indique le motif, choisi dans une liste fermée : par exemple, des téléservices indisponibles."
+    sources: [md-stup-prescription, md-ordonnance-numerique-2024]
 
   - id: q-toutes-lettres
     type: qru
@@ -131,8 +131,8 @@ questions:
       - { text: "C'est possible, avec une mention expresse de chevauchement" }
       - { text: "C'est possible sur ordonnance sécurisée papier seulement" }
       - { text: "C'est interdit : la durée de traitement prescrite ne dépasse pas 28 jours", correct: true }
-    explanation: "Il est interdit de prescrire un stupéfiant pour une durée supérieure à 28 jours ; cette durée est réduite à 14 ou à 7 jours pour certains médicaments. La mention « délivrance en une seule fois » écarte le fractionnement, pas la limite de durée."
-    sources: [md-stup-prescription]
+    explanation: "Il est interdit de prescrire un stupéfiant pour une durée supérieure à 28 jours ; cette durée est réduite à 14 ou à 7 jours pour certains médicaments. La mention « délivrance en une seule fois » écarte le fractionnement, pas la limite de durée. Pour le voyage, le patient emporte l'original de l'ordonnance, se renseigne sur les règles du pays et demande l'autorisation de transport nécessaire ; au-delà de la durée maximale, il organise la suite de son traitement sur place."
+    sources: [md-stup-prescription, md-stup-transport]
 
   - id: q-methadone-sirop
     type: qru
@@ -157,7 +157,7 @@ questions:
   - id: q-delai-presentation
     type: qru
     tracks: [all]
-    stem: "M. D., patient fictif, reçoit le même jour deux ordonnances : l'une pour un stupéfiant, prescrit pour 28 jours, l'autre pour du tramadol par voie orale, assimilé stupéfiant. Il se présente à la pharmacie dix jours plus tard. Que se passe-t-il ?"
+    stem: "M. D., patient fictif, reçoit le même jour deux ordonnances : l'une pour un stupéfiant, prescrit pour 28 jours sans fractionnement, l'autre pour du tramadol par voie orale, assimilé stupéfiant. Il se présente à la pharmacie dix jours plus tard. Que se passe-t-il ?"
     options:
       - { text: "Les deux ordonnances sont exécutées en totalité" }
       - { text: "Le stupéfiant n'est délivré que pour la durée qui reste à courir ; le tramadol est délivré normalement", correct: true }
@@ -175,8 +175,8 @@ questions:
       - { text: "Le médecin peut la rédiger sans rien préciser, puisque c'est le même prescripteur" }
       - { text: "Le médecin ne peut la rédiger qu'avec la mention « délivrance en une seule fois »" }
       - { text: "Seul un médecin hospitalier peut la rédiger" }
-    explanation: "Le même prescripteur ne peut pas établir une nouvelle ordonnance pendant la période déjà couverte par une précédente ordonnance de stupéfiant, sauf s'il en décide autrement par une mention expresse indiquant le chevauchement."
-    sources: [md-stup-prescription]
+    explanation: "Une nouvelle ordonnance de stupéfiant ne peut être ni établie ni exécutée par les mêmes praticiens pendant la période déjà couverte par la précédente, sauf si le prescripteur en décide autrement par une mention expresse indiquant le chevauchement. Attention à la date : le délai de 3 jours pour présenter la nouvelle ordonnance part du jour où elle est établie, pas de la fin de la précédente."
+    sources: [md-stup-prescription, md-stup-delivrance]
 
   - id: q-nom-pharmacien
     type: qru
@@ -187,7 +187,7 @@ questions:
       - { text: "Le nom du pharmacien chargé de la délivrance", correct: true }
       - { text: "Le motif du recours à l'ordonnance papier" }
       - { text: "La date des derniers examens de surveillance" }
-    explanation: "Pour la buprénorphine orale à haut dosage, la méthadone et le méthylphénidate, le patient indique à son médecin, à chaque prescription, le nom du pharmacien qui délivrera ; le médecin l'inscrit sur l'ordonnance. La liste de 2008 nomme aussi le flunitrazépam."
+    explanation: "Pour la buprénorphine orale à haut dosage, la méthadone et le méthylphénidate, le patient indique à son médecin, à chaque prescription, le nom du pharmacien qui délivrera ; le médecin l'inscrit sur l'ordonnance. La liste de 2008 nomme aussi le flunitrazépam, dont la spécialité n'est plus commercialisée."
     sources: [md-stup-prescription]
 
   - id: q-ide-doute
@@ -199,7 +199,7 @@ questions:
       - { text: "Vérifier la prescription auprès de son auteur avant d'administrer", correct: true }
       - { text: "Corriger lui-même la dose, puis en informer le médecin" }
       - { text: "Demander au pharmacien de modifier l'ordonnance" }
-    explanation: "L'infirmier applique la prescription médicale, mais s'il a un doute, il la vérifie auprès de son auteur ou, si c'est impossible, auprès d'un autre membre de la profession concernée. Le guide de la Haute Autorité de santé rappelle, pour les médicaments injectables à risque : « haut risque : exige une double vérification »."
+    explanation: "L'infirmier applique la prescription médicale, mais s'il a un doute, il la vérifie auprès de son auteur ou, si c'est impossible, auprès d'un autre membre de la profession concernée : un autre médecin, si le prescripteur est médecin. Une fois le doute levé, il fait contrôler la préparation par une seconde personne : le guide de la Haute Autorité de santé rappelle, pour les médicaments injectables à risque, « haut risque : exige une double vérification »."
     sources: [deonto-ide, has-guide-administration]
 
   - id: q-sage-femme-tramadol
@@ -211,8 +211,8 @@ questions:
       - { text: "Celles d'un assimilé stupéfiant : ordonnance numérique ou sécurisée, toutes lettres, 12 semaines au plus", correct: true }
       - { text: "Celles d'un stupéfiant : 28 jours au plus et délivrance fractionnée" }
       - { text: "Aucune : la sage-femme ne peut prescrire que le chlorhydrate de morphine injectable" }
-    explanation: "La liste d'antalgiques des sages-femmes comprend le tramadol et son association au paracétamol. Meddispar classe le tramadol oral, seul ou en association, parmi les assimilés stupéfiants : ordonnance numérique ou sécurisée, posologie et dosage en toutes lettres, 12 semaines au plus, sans fractionnement. La page de Meddispar du 1er décembre 2025 ne cite, pour la sage-femme, que la morphine injectable : les deux sources ne s'accordent pas, et la leçon suit l'annexe, plus récente."
-    sources: [csp-annexe-41-4, md-tableau-assimiles, md-stup-prescription]
+    explanation: "La liste d'antalgiques des sages-femmes comprend le tramadol et son association au paracétamol. Meddispar classe le tramadol oral, seul ou en association, parmi les assimilés stupéfiants : ordonnance numérique ou sécurisée, posologie et dosage en toutes lettres, 12 semaines au plus, sans fractionnement. Si la patiente allaite, le tramadol ne doit pas être utilisé, ou l'allaitement est interrompu pendant le traitement ; après une prise unique, l'arrêt n'est généralement pas nécessaire. La page de Meddispar du 1er décembre 2025 ne cite, pour la sage-femme, que la morphine injectable : les deux sources ne s'accordent pas, et la leçon suit l'annexe, plus récente."
+    sources: [csp-annexe-41-4, md-tableau-assimiles, md-stup-prescription, rcp-tramadol-paracetamol]
 
   - id: q-dentiste-stup
     type: qru
@@ -235,5 +235,30 @@ questions:
       - { text: "Que l'ordonnance est celle d'un médicament d'exception" }
       - { text: "Qu'il peut lui-même renouveler ce traitement s'il suit le patient" }
       - { text: "Que le médicament est réservé à l'usage hospitalier" }
-    explanation: "L'ordonnance sécurisée et la posologie en toutes lettres signalent un stupéfiant ou un assimilé. Le masseur-kinésithérapeute ne fait pas partie de leurs prescripteurs, qui sont le médecin, le chirurgien-dentiste, la sage-femme et, dans certaines limites, l'infirmier en pratique avancée : sa liste comprend, pour la douleur, les antalgiques de palier 1 hors formes injectables."
-    sources: [md-stup-prescription, ipa-arrete-2025, onp-kine]
+    explanation: "Le papier sécurisé et la posologie en toutes lettres font penser à un stupéfiant ou à un assimilé ; un QR code, lui, se trouve sur toute ordonnance numérique. Le masseur-kinésithérapeute ne fait pas partie de leurs prescripteurs, qui sont le médecin, le chirurgien-dentiste, la sage-femme et, dans certaines limites, l'infirmier en pratique avancée : sa liste comprend, pour la douleur, les antalgiques de palier 1 hors formes injectables."
+    sources: [md-stup-prescription, ipa-arrete-2025, onp-kine, onp-ordonnance-numerique]
+
+  - id: q-stup-rangement
+    type: qrm
+    tracks: [pharmacie]
+    stem: "Une pharmacie de ville fictive reçoit une commande de morphine en gélules, un stupéfiant, et de tramadol par voie orale, un assimilé. Quelles affirmations sont exactes ?"
+    options:
+      - { text: "La morphine va dans une armoire ou un local fermé à clef, qui ne contient rien d'autre que des stupéfiants", correct: true }
+      - { text: "L'entrée de la morphine est inscrite au registre comptable des stupéfiants", correct: true }
+      - { text: "Le tramadol doit être rangé dans la même armoire que la morphine" }
+      - { text: "Le tramadol doit être inscrit au registre comptable des stupéfiants" }
+      - { text: "Un vol de morphine est signalé sans délai à la police, à l'agence régionale de santé et à l'ANSM", correct: true }
+    explanation: "Un stupéfiant est détenu à part, sous clef, avec une alerte ou une sécurité renforcée ; chaque entrée et chaque sortie est inscrite au registre comptable, et tout vol est signalé sans délai. Un assimilé se range avec les autres médicaments, hors d'accès du public, et n'a pas de comptabilité spécifique."
+    sources: [md-stup-detention, md-stup-comptable]
+
+  - id: q-ide-etat-recapitulatif
+    type: qru
+    tracks: [infirmier, maieutique]
+    stem: "Dans un service hospitalier fictif, une soignante vient d'injecter la morphine prescrite à un patient. Que doit-elle faire pour la traçabilité de ce stupéfiant ?"
+    options:
+      - { text: "Noter seulement le nombre d'ampoules sorties de l'armoire, à la fin de la journée" }
+      - { text: "Remplir l'état récapitulatif : date et heure, malade, médicament, dose, prescripteur, puis son identité et sa signature", correct: true }
+      - { text: "Demander au pharmacien de remplir l'état récapitulatif lors de la prochaine livraison" }
+      - { text: "Écrire la dose dans le dossier du patient ; un stupéfiant ne demande pas d'autre trace" }
+    explanation: "Chaque administration d'un stupéfiant est inscrite sur un état récapitulatif, avec l'identité et la signature de la personne qui a administré. L'état, daté et signé par le médecin, est adressé à la pharmacie de l'établissement, qui le conserve trois ans. La Haute Autorité de santé rapporte une erreur d'ampoule de morphine passée inaperçue parce que cette trace manquait."
+    sources: [omedit-normandie-stup-bloc, has-flash-morphiniques]

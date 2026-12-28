@@ -16,13 +16,13 @@ questions:
   - id: johnson-lire
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Dans l'étude sur les cancers curables, le hazard ratio de décès passe de 2,08 à 1,39 (IC de 0,83 à 2,33) quand on tient compte des refus de traitement. Que suggère ce changement ?"
+    stem: "Dans l'étude sur les cancers curables, le hazard ratio de décès passe de 2,08 à 1,39 (IC de 0,83 à 2,33) quand on tient compte des retards et des refus de traitement. Que suggère ce changement ?"
     options:
       - { text: "Les produits utilisés étaient toxiques" }
       - { text: "La surmortalité s'explique en bonne partie par les traitements refusés", correct: true }
       - { text: "La médecine complémentaire est sans aucun risque" }
       - { text: "La surmortalité s'explique par l'âge des patients" }
-    explanation: "Après prise en compte des refus, l'écart n'est plus significatif. Le danger vient surtout de ce qui n'a pas été fait."
+    explanation: "Après prise en compte des refus, l'écart n'est plus significatif. Une bonne part du danger semble venir de ce qui n'a pas été fait. Mais l'intervalle reste large : cela ne prouve pas que le reste est sans risque."
     sources: [johnson-2018]
 
   - id: placebo-qrm
@@ -57,14 +57,14 @@ questions:
       - { text: "L'homéopathie est efficace, car 54 essais comptent plus que 3" }
       - { text: "Un effet supérieur au placebo n'est pas démontré", correct: true }
       - { text: "L'homéopathie est dangereuse en elle-même" }
-      - { text: "Il faut augmenter les doses" }
+      - { text: "L'homéopathie marche, mais seulement dans certaines maladies" }
     explanation: "Le petit effet vient des essais les moins fiables et peut refléter leurs biais. Le nombre d'essais ne remplace pas leur qualité."
     sources: [homeo-2017]
 
   - id: ch-calc
     type: calcul
     tracks: [medecine, pharmacie]
-    stem: "Un tube contient au départ 6 × 10 puissance 20 molécules. Combien en reste-t-il, en moyenne, dans le même volume après 10 CH ? (nombre entier)"
+    stem: "Un tube contient au départ 6 × 10 puissance 20 molécules. On dilue 10 fois de suite au centième (10 CH), en gardant à chaque fois un tube de même volume. Combien de molécules reste-t-il, en moyenne, dans le dernier tube ? (nombre entier)"
     answer: "6"
     explanation: "10 CH = 100 puissance 10 = 10 puissance 20. 6 × 10 puissance 20 divisé par 10 puissance 20 = 6 molécules. Deux dilutions de plus, et il n'en reste très probablement aucune."
     sources: [homeo-2017]
@@ -90,20 +90,20 @@ questions:
       - { text: "Un taux de ciclosporine trop bas et un rejet", correct: true }
       - { text: "Aucune interaction, car c'est une plante" }
       - { text: "Une toxicité de la ciclosporine pour le rein" }
-    explanation: "Le millepertuis accélère l'élimination de la ciclosporine. Le centre de greffe doit être appelé le jour même : c'est lui qui organise l'arrêt et les dosages."
-    sources: [sjw-2020]
+    explanation: "Le millepertuis accélère l'élimination de la ciclosporine. Le centre de greffe doit être appelé le jour même : c'est lui qui organise l'arrêt et les dosages. L'association est contre-indiquée."
+    sources: [sjw-2020, rcp-ciclosporine]
 
   - id: millep-contra
     type: qrm
     tracks: [maieutique, medecine, pharmacie]
-    stem: "Une patiente sous contraception orale prend du millepertuis depuis un mois. Que lui dire ?"
+    stem: "Une patiente sous pilule prend du millepertuis depuis un mois. Que lui dire ?"
     options:
       - { text: "La contraception peut être moins efficace", correct: true }
-      - { text: "Utiliser un préservatif et en parler rapidement à un professionnel", correct: true }
+      - { text: "Utiliser un préservatif et appeler un professionnel le jour même", correct: true }
       - { text: "Doubler la dose de sa contraception" }
       - { text: "Continuer les deux, car les plantes agissent trop faiblement" }
-    explanation: "Doubler la dose de soi-même n'est pas une solution validée. On cherche aussi pourquoi elle prend cette plante : une déprime mérite un vrai soin."
-    sources: [sjw-2020]
+    explanation: "L'association est contre-indiquée. Préservatif pendant la prise de la plante et 28 jours après. Doubler la dose de soi-même n'est pas une solution validée. Un rapport récent sans autre protection : on discute une contraception d'urgence. On cherche aussi pourquoi elle prend cette plante : une déprime mérite un vrai soin."
+    sources: [sjw-2020, rcp-millepertuis, rcp-leeloo]
 
   - id: foie-q
     type: qru
@@ -134,12 +134,12 @@ questions:
     tracks: [all]
     stem: "Un patient atteint d'un cancer vous dit qu'un « thérapeute » lui interdit la chimiothérapie. Quelle est la meilleure attitude ?"
     options:
-      - { text: "« Cet homme est un escroc, vous êtes naïf. »" }
-      - { text: "« C'est votre choix. » et ne plus en parler" }
-      - { text: "L'écouter, dire clairement le risque, prévenir l'oncologue avec son accord, et demander conseil à l'Ordre ou à la Miviludes", correct: true }
-      - { text: "Le menacer d'arrêter le suivi" }
-    explanation: "Se moquer ou se retirer renforce l'emprise. On garde le lien, on informe, et on ne reste pas seul."
-    sources: [cnom-sectaire]
+      - { text: "« Cet homme vous trompe : ne le revoyez plus, et n'en parlons plus. »" }
+      - { text: "« C'est votre choix », sans revenir sur le risque" }
+      - { text: "L'écouter, dire clairement le risque, prévenir l'oncologue avec son accord", correct: true }
+      - { text: "Appeler l'oncologue sans le lui dire, pour ne pas le braquer" }
+    explanation: "Se moquer ou se retirer renforce l'emprise. On garde le lien, on informe, et on ne reste pas seul : l'Ordre et la Miviludes conseillent. Appeler en cachette ne convient pas : le patient doit être informé, et donner son accord si le collègue est hors de l'équipe de soins."
+    sources: [cnom-sectaire, cnom-art4]
 
   - id: soin-mots
     type: qru
@@ -150,7 +150,7 @@ questions:
       - { text: "« Vous ne sentirez rien du tout. »" }
       - { text: "« Vous allez sentir une pression. Dites-moi si vous voulez une pause. »", correct: true }
       - { text: "« Les autres patients pleurent souvent. »" }
-    explanation: "Promettre l'absence de douleur est faux. Annoncer une forte douleur l'augmente. On décrit la sensation et on redonne du contrôle."
+    explanation: "Promettre l'absence de douleur est faux. Annoncer une forte douleur l'augmente. On décrit la sensation, et on propose une pause : le patient garde ainsi un certain contrôle."
     sources: [placebo-2024]
 
   - id: cas-integratif
@@ -159,11 +159,11 @@ questions:
     stem: "Mme Petit (personnage fictif), 52 ans, commence une chimiothérapie. Elle veut faire du yoga, prendre du millepertuis, et sauter une cure sur deux « pour se reposer ». Quelles réponses sont justes ?"
     options:
       - { text: "Le yoga, en plus du traitement : oui, si son état le permet", correct: true }
-      - { text: "Pas de millepertuis : il peut diminuer l'effet de certaines chimiothérapies", correct: true }
-      - { text: "Sauter une cure sur deux est sans conséquence" }
+      - { text: "Pas de millepertuis : il est contre-indiqué avec plusieurs anticancéreux, comme l'irinotécan ou le cyclophosphamide", correct: true }
+      - { text: "Sauter une cure sur deux est possible, si elle se repose vraiment" }
       - { text: "Parler de sa fatigue à l'équipe, qui peut adapter le traitement", correct: true }
-    explanation: "On accepte ce qui s'ajoute sans nuire, on écarte ce qui interagit, et on traite la vraie raison : ici, la fatigue. Elle ne change pas seule le rythme des cures."
-    sources: [cam-2022, sjw-2020, rcp-irinotecan, johnson-2018]
+    explanation: "On accepte ce qui s'ajoute sans nuire, on écarte ce qui interagit, et on traite la vraie raison : ici, la fatigue. Mme Petit ne change pas seule le rythme des cures."
+    sources: [cam-2022, rcp-millepertuis, rcp-irinotecan, johnson-2018]
 
   - id: millep-depression
     type: qru
@@ -174,5 +174,29 @@ questions:
       - { text: "Un effet nocebo" }
       - { text: "Un excès de sérotonine, par addition des deux effets", correct: true }
       - { text: "Un sevrage de la sertraline" }
-    explanation: "C'est un syndrome sérotoninergique possible : on arrête la plante et on appelle un médecin tout de suite. L'association est à éviter."
-    sources: [rcp-sertraline]
+    explanation: "C'est un syndrome sérotoninergique possible, qui peut être grave : on appelle le 15, et on ne reprend ni la plante ni la sertraline sans avis médical. Les deux ne s'associent pas."
+    sources: [rcp-sertraline, rcp-millepertuis]
+
+  - id: millep-arret-inr
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "M. Lenoir (personnage fictif) prend de la warfarine et, depuis deux mois, du millepertuis. Son INR est stable et il va bien. Que faire ?"
+    options:
+      - { text: "Lui dire d'arrêter le millepertuis ce soir et revoir l'INR au prochain contrôle prévu" }
+      - { text: "Laisser les deux, puisque l'INR est stable" }
+      - { text: "Appeler le prescripteur le jour même : il organise l'arrêt, avec un INR avant et après", correct: true }
+      - { text: "Arrêter la warfarine et garder le millepertuis" }
+    explanation: "L'association est contre-indiquée, mais la plante ne s'arrête pas d'un coup : sans elle, la warfarine est éliminée moins vite. Son taux remonte, et l'INR avec lui : risque de saignement."
+    sources: [rcp-coumadine, sjw-2020]
+
+  - id: signaler-accord
+    type: qrm
+    tracks: [all]
+    stem: "Un patient sous l'emprise d'un « guérisseur » subit un grave préjudice. Dans quels cas un soignant peut-il le signaler au procureur ?"
+    options:
+      - { text: "Le patient est adulte, capable de se protéger, et il est d'accord", correct: true }
+      - { text: "Le patient est mineur, même sans son accord", correct: true }
+      - { text: "Le patient ne peut pas se protéger à cause de son état psychique, même sans son accord", correct: true }
+      - { text: "Le patient est adulte et capable de se protéger : on signale en cachette, sans rien lui dire" }
+    explanation: "L'accord est la règle. Il n'est pas nécessaire pour un mineur, ni pour une personne hors d'état de se protéger à cause de son âge ou de son état physique ou psychique. Si l'accord est impossible à obtenir, on informe la personne du signalement."
+    sources: [onp-derives-sectaires]
