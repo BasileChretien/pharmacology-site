@@ -1,7 +1,7 @@
 // The optional account on the review page: sign in by e-mail, keep the progress of this
 // device and of the server in step, stop, sign out, delete the account.
 import type { KeyValueStore } from './progress-store';
-import { isEmail, loginMessageSent, SocialError, type SocialErrorKind } from './social';
+import { isEmail, isLoginCode, LOGIN_CODE_MISSING, loginMessageSent, SocialError, type SocialErrorKind } from './social';
 import type { Progress } from './srs';
 import { mergeProgress, sameProgress, synchronize, type SyncApi } from './sync';
 import { overWithin } from './within';
@@ -90,6 +90,7 @@ export function mountAccount(
   const send = find<HTMLFormElement>('form.envoi');
   const confirm = find<HTMLFormElement>('form.code');
   const emailInput = find<HTMLInputElement>('[name="email"]');
+  const codeInput = confirm?.querySelector<HTMLInputElement>('[name="code"]');
   let me: string | null = null;
   let running: Promise<void> | null = null;
   /** Goes up when the reader signs out or erases here: a sync begun before starts no write and says nothing more. */
@@ -298,6 +299,7 @@ export function mountAccount(
       if (sentTo) {
         sentTo.textContent = loginMessageSent(email);
       }
+      if (codeInput) codeInput.value = '';
       say('');
       send.hidden = true;
       if (confirm) confirm.hidden = false;
@@ -307,7 +309,8 @@ export function mountAccount(
 
   confirm?.addEventListener('submit', (event) => {
     event.preventDefault();
-    const code = confirm.querySelector<HTMLInputElement>('input')?.value ?? '';
+    const code = codeInput?.value ?? '';
+    if (!isLoginCode(code)) return say(LOGIN_CODE_MISSING);
     void attempt(async () => {
       signedInHere = true;
       try {
@@ -372,7 +375,7 @@ export function mountAccount(
 
   find('.supprimer-compte')?.addEventListener('click', () => {
     const sure = hooks.ask(
-      'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. La progression de cet appareil est conservée.',
+      'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse. La progression de cet appareil est conservée.',
     );
     if (!sure) return;
     void attempt(async () => {

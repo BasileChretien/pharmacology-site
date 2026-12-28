@@ -7,7 +7,9 @@ import {
   SocialError,
   formatCode,
   isEmail,
+  isLoginCode,
   linkProblem,
+  LOGIN_CODE_MISSING,
   loginMessageSent,
   markAnswered,
   normaliseCode,
@@ -376,6 +378,7 @@ class DefisPage {
     const send = this.find<HTMLFormElement>('form.envoi');
     const confirm = this.find<HTMLFormElement>('form.code');
     const email = (): string => this.find<HTMLInputElement>('[name="email"]').value;
+    const codeInput = this.find<HTMLInputElement>('form.code [name="code"]');
     send.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!isEmail(email())) return this.say('Saisissez une adresse e-mail complète, par exemple prenom@exemple.fr.');
@@ -383,6 +386,7 @@ class DefisPage {
         await this.client.sendLoginCode(email(), `${location.origin}${location.pathname}`);
         const sentTo = this.find('.envoye');
         sentTo.textContent = loginMessageSent(email());
+        codeInput.value = '';
         send.hidden = true;
         confirm.hidden = false;
         sentTo.focus();
@@ -390,7 +394,8 @@ class DefisPage {
     });
     confirm.addEventListener('submit', (event) => {
       event.preventDefault();
-      const code = confirm.querySelector<HTMLInputElement>('input')?.value ?? '';
+      const code = codeInput.value;
+      if (!isLoginCode(code)) return this.say(LOGIN_CODE_MISSING);
       void this.attempt(async () => {
         await this.client.confirmLoginCode(email(), code);
         await this.refresh();

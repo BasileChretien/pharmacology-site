@@ -120,6 +120,13 @@ export function isEmail(typed: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed.trim());
 }
 
+/** Whether the text typed can be the one-time code of a message: Supabase sends 6 to 10 digits. */
+export function isLoginCode(typed: string): boolean {
+  return /^\d{6,10}$/.test(typed.replace(/\s/g, ''));
+}
+
+export const LOGIN_CODE_MISSING = 'Saisissez le code reçu par e-mail : il ne contient que des chiffres.';
+
 /** `expired` covers a link used before: the service gives both the same code. */
 export type LinkProblem = 'expired' | 'failed';
 
@@ -133,8 +140,8 @@ export function linkReturn(hash: string): 'signed-in' | LinkProblem | null {
 
 const LINK_PROBLEMS: Record<LinkProblem, string> = {
   expired:
-    "Ce lien de connexion a expiré ou a déjà servi : il ne fonctionne qu'une fois. Saisissez votre adresse pour en recevoir un nouveau.",
-  failed: "La connexion par ce lien n'a pas abouti. Réessayez dans quelques minutes, en demandant un nouveau lien.",
+    "Ce lien de connexion a expiré ou a déjà servi : il ne fonctionne qu'une fois. Saisissez votre adresse pour recevoir un code.",
+  failed: "La connexion par ce lien n'a pas abouti. Réessayez dans quelques minutes, en demandant un code.",
 };
 
 /** The sentence for a sign-in link that did not work; undefined on any other visit. */
@@ -144,11 +151,11 @@ export function linkProblem(hash: string): string | undefined {
 }
 
 /**
- * What a page says once the sign-in message has left. Only the link is promised: Supabase's
- * built-in message holds no code, and the student is signed in where the link is opened.
+ * What a page says once the sign-in message has left. The message holds a code and no link: mail
+ * filters open links before the student and use them up (docs/supabase-setup.md, section 3a).
  */
 export function loginMessageSent(email: string): string {
-  return `Un message vient d'être envoyé à ${email.trim()}. Ouvrez-le sur cet appareil et cliquez sur le lien qu'il contient : vous serez connecté dans le navigateur où il s'ouvre. Le message peut être en anglais ; s'il n'arrive pas, regardez dans les indésirables.`;
+  return `Un message vient d'être envoyé à ${email.trim()}. Saisissez ici le code qu'il contient. S'il n'arrive pas en quelques minutes, regardez dans les indésirables.`;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

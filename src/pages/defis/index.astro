@@ -49,30 +49,25 @@ const key = import.meta.env.PUBLIC_SUPABASE_KEY ?? '';
       <h2 tabindex="-1">Se connecter</h2>
       <p>
         Pour avoir des amis, il faut un compte. Il ne demande qu'une adresse e-mail, sans mot de passe : vous
-        recevez un lien de connexion.
+        recevez un code de connexion.
       </p>
       <form class="envoi" novalidate>
         <label class="champ">
           <span>Adresse e-mail</span>
           <input type="email" name="email" autocomplete="email" inputmode="email" required />
         </label>
-        <button type="submit">Recevoir le lien de connexion</button>
+        <button type="submit">Recevoir un code de connexion</button>
       </form>
       <PrivacyNote />
       <form class="code" novalidate hidden>
         <p class="envoye" tabindex="-1"></p>
-        <details>
-          <summary>Le message contient aussi un code ?</summary>
-          <label class="champ">
-            <span>Code reçu par e-mail</span>
-            <input type="text" name="code" autocomplete="one-time-code" inputmode="numeric" />
-          </label>
-          <div class="choices">
-            <button type="submit">Se connecter avec le code</button>
-          </div>
-        </details>
+        <label class="champ">
+          <span>Code reçu par e-mail</span>
+          <input type="text" name="code" autocomplete="one-time-code" inputmode="numeric" />
+        </label>
         <div class="choices">
-          <button type="button" class="autre-adresse">Changer d'adresse</button>
+          <button type="submit">Se connecter</button>
+          <button type="button" class="autre-adresse">Changer d'adresse ou redemander un code</button>
         </div>
       </form>
       <p class="meta">
@@ -142,7 +137,8 @@ const key = import.meta.env.PUBLIC_SUPABASE_KEY ?? '';
           Aucun texte libre. Vos amis voient votre pseudonyme et les duels que vous partagez. La suppression du
           compte efface tout cela immédiatement, y compris ces duels dans la liste de vos amis. Les
           journaux techniques de Supabase, eux, suivent leurs propres durées : celui des connexions peut garder
-          votre adresse e-mail et la trace de vos connexions.
+          votre adresse e-mail et la trace de vos connexions. Scaleway, qui envoie les codes de connexion,
+          garde aussi votre adresse et la date de chaque envoi.
         </p>
         <div class="choices">
           <button type="button" class="exporter">Exporter mes données</button>

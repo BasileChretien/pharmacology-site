@@ -1,5 +1,5 @@
 // Sign-in by e-mail for the pages that have an account (duels, progress sync), on Supabase.
-// Browser only. No password exists: a message carries a link and, if its template says so, a one-time code.
+// Browser only. No password exists: a message carries a one-time code (its template is set in Supabase).
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { SocialError } from './social';
 import { overWithin } from './within';
@@ -64,7 +64,7 @@ export class AuthClient {
     });
   }
 
-  /** Sends a message with a sign-in link (and a one-time code, if its template has one). */
+  /** Sends the sign-in message. `returnTo` serves only a template that also holds a link. */
   async sendLoginCode(email: string, returnTo: string): Promise<void> {
     const { error } = await this.supabase.auth.signInWithOtp({
       email: email.trim(),

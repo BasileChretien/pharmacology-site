@@ -2,13 +2,23 @@
 // tests/privacy.test.ts holds the two lists to the code: a new table, or a storage key written
 // as a KEY constant or passed as text to the storage, fails there until it is described here.
 
+export interface MailProvider {
+  name: string;
+  /** Where it processes the messages, as a complement: "en France". */
+  place: string;
+  /** What it keeps and for how long, as a full sentence. */
+  keeps: string;
+  /** Its own page on the matter, which the two fields above are taken from. */
+  policy: string;
+}
+
 export interface PrivacyFacts {
   /** The controller: who decides why and how the data are used. */
   controller: string;
   /** Published contact address. Null until Basile has created and given it. */
   contact: string | null;
   /** The service that sends the sign-in messages. Null until chosen. */
-  mailProvider: string | null;
+  mailProvider: MailProvider | null;
   /**
    * True only once supabase/migrations/20261225000000_unused_accounts.sql has been run on the
    * live database and its daily job seen there: the page then promises the deletion.
@@ -24,11 +34,18 @@ export interface PrivacyFacts {
 export const PRIVACY: PrivacyFacts = {
   controller: 'Basile Chrétien',
   contact: null,
-  mailProvider: null,
+  // From Scaleway's page (`policy`), read on 2026-12-28: "Data retention" and "Data transfers".
+  mailProvider: {
+    name: 'Scaleway',
+    place: 'en France',
+    keeps:
+      "Le contenu d'un message est effacé dès sa remise, ou après l'échec de l'envoi, et ses sauvegardes chiffrées au bout de 7 jours. Votre adresse e-mail, l'objet et la date de chaque message sont gardés tant que le site utilise ce service, même après la suppression du compte.",
+    policy: 'https://www.scaleway.com/en/docs/transactional-email/reference-content/data-privacy/',
+  },
   autoDeletion: true,
   processingAgreement: false,
   minimumAge: 15,
-  updated: '2026-12-27',
+  updated: '2026-12-28',
 };
 
 export interface StoredItem {
@@ -113,7 +130,7 @@ export function contactText(facts: PrivacyFacts): string {
 
 export function mailText(facts: PrivacyFacts): string {
   return facts.mailProvider
-    ? `${facts.mailProvider} envoie les messages de connexion et reçoit pour cela votre adresse e-mail.`
+    ? `${facts.mailProvider.name} envoie les messages de connexion et reçoit pour cela votre adresse e-mail. Il les traite ${facts.mailProvider.place}.`
     : "Le service qui enverra les messages de connexion n'est pas encore choisi. Il recevra votre adresse e-mail et sera nommé ici avant l'ouverture. D'ici là, l'envoi passe par le service d'essai de Supabase.";
 }
 

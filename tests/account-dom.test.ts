@@ -117,16 +117,28 @@ describe('signing in', () => {
     expect(page.ask).not.toHaveBeenCalled();
   });
 
-  it('tells the reader to use the link of the message, not to look for a code', async () => {
+  it('tells the reader to type the code of the message, and starts with an empty field', async () => {
     const page = await mount();
     page.find<HTMLInputElement>('[name="email"]').value = ' eleve@exemple.fr ';
+    page.find<HTMLInputElement>('[name="code"]').value = '111111';
     page.submit('form.envoi');
     await settle();
     const sent = page.find('.envoye');
     expect(sent.textContent).toContain('envoyé à eleve@exemple.fr.');
-    expect(sent.textContent).toContain('cliquez sur le lien');
-    expect(sent.textContent).not.toContain('code');
+    expect(sent.textContent).toContain('Saisissez ici le code');
+    expect(sent.textContent).not.toContain('lien');
+    expect(page.find<HTMLInputElement>('[name="code"]').value).toBe('');
     expect(document.activeElement).toBe(sent);
+  });
+
+  it('asks for the code without calling the server when the field holds none', async () => {
+    const page = await mount();
+    const confirm = vi.spyOn(page.api, 'confirmLoginCode');
+    for (const typed of ['', '12', 'ABC123']) {
+      await page.signIn(typed);
+      expect(page.status()).toContain('Saisissez le code');
+    }
+    expect(confirm).not.toHaveBeenCalled();
   });
 
   it('explains a sign-in link that did not work, unless the reader is signed in anyway', async () => {

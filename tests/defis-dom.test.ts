@@ -45,3 +45,25 @@ it('says that signing out is in progress, and takes one click only', async () =>
   expect(status.textContent).toBe('');
   expect(button.disabled).toBe(false);
 });
+
+it('asks for the code of the message, and sends none that cannot be one', async () => {
+  document.body.innerHTML = markup();
+  const root = document.querySelector<HTMLElement>('#defis')!;
+  await mountDefis(root);
+  const find = <T extends HTMLElement>(selector: string): T => root.querySelector<T>(selector)!;
+  const submit = async (form: string): Promise<void> => {
+    find(form).dispatchEvent(new Event('submit', { cancelable: true }));
+    await settle();
+  };
+  const confirm = vi.spyOn(client, 'confirmLoginCode');
+  find<HTMLInputElement>('[name="email"]').value = 'eleve@exemple.fr';
+  await submit('form.envoi');
+  expect(find('form.code').hidden).toBe(false);
+  expect(find('.envoye').textContent).toContain('Saisissez ici le code');
+  await submit('form.code');
+  expect(find('.etat').textContent).toContain('Saisissez le code');
+  expect(confirm).not.toHaveBeenCalled();
+  find<HTMLInputElement>('form.code [name="code"]').value = '123 456';
+  await submit('form.code');
+  expect(confirm).toHaveBeenCalledTimes(1);
+});
