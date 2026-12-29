@@ -10,9 +10,9 @@ cards:
   - id: opi-naloxone-quand
     tier: 1
     tracks: [all]
-    front: "Quand la naloxone s'impose-t-elle à l'hôpital ?"
-    back: "Moins de 8 respirations par minute avec une conscience altérée."
-    sources: [has-opioides-2022]
+    front: "À l'hôpital, quand la naloxone s'impose-t-elle, et quels gestes passent avant elle ?"
+    back: "Moins de 8 respirations par minute avec une conscience altérée. Avant elle : ballon à 6 par minute ou moins si un pouls est perçu ; sans pouls perçu, ou au moindre doute, massage et ventilation."
+    sources: [has-opioides-2022, pse-2026]
 
   - id: opi-naloxone-duree
     tier: 2
@@ -31,9 +31,23 @@ cards:
   - id: opi-gestes
     tier: 1
     tracks: [all]
-    front: "Surdose d'opioïde hors de l'hôpital : quels gestes, dans quel ordre ?"
-    back: "Appeler le 15, puis regarder la respiration. Retirer un éventuel patch. Respiration absente : massage cardiaque, et naloxone par une autre personne ou dès que possible (ordre : conseil du site). Très lente ou mauvaise : naloxone, sans attendre un chiffre, puis position latérale de sécurité dès qu'elle respire seule. Correcte, mais elle ne se réveille pas : naloxone, puis position latérale de sécurité. Rester jusqu'aux secours."
-    sources: [has-opioides-2022, rcp-prenoxad, rcp-fentanyl, ema-nyxoid, erc-special-2025]
+    front: "Surdose d'opioïde possible, hors de l'hôpital. La personne ne répond pas et ne respire pas normalement (absente, lente, gasps). Que faire ?"
+    back: "Appeler le 15. Masser tout de suite, défibrillateur dès qu'il est là. La naloxone vient après le début du massage, au mieux par une autre personne. Quatre respirations par minute, ce n'est pas une respiration normale."
+    sources: [psc-2026, pse-2026, erc-special-2025]
+
+  - id: opi-gestes-respire
+    tier: 1
+    tracks: [all]
+    front: "Surdose d'opioïde possible, hors de l'hôpital. La personne ne répond pas, mais respire normalement. Que faire ?"
+    back: "Appeler le 15. Naloxone du kit, puis sur le côté. Pas de kit sous la main : sur le côté tout de suite. Retirer un éventuel patch. Surveiller sa respiration jusqu'aux secours : si elle devient anormale, on masse."
+    sources: [has-opioides-2022, psc-2026, ema-nyxoid, rcp-fentanyl]
+
+  - id: opi-gestes-repond
+    tier: 1
+    tracks: [all]
+    front: "Surdose d'opioïde possible, hors de l'hôpital. La personne répond encore, mais respire lentement ou mal. Que faire ?"
+    back: "Appeler le 15, la stimuler, ne pas la quitter, et donner le kit de naloxone sans attendre l'accord du 15. Si elle est seulement somnolente et respire normalement : le 15, stimuler, surveiller, kit prêt."
+    sources: [rcp-prenoxad, has-opioides-2022]
 
   - id: opi-deuxieme-dose
     tier: 1
@@ -46,8 +60,8 @@ cards:
     tier: 2
     tracks: [medecine, pharmacie, infirmier]
     front: "Pourquoi donner la naloxone par petites doses à l'hôpital ?"
-    back: "Pour rétablir la respiration sans supprimer toute l'antalgie, et sans déclencher un sevrage brutal."
-    sources: [rcp-naloxone, has-opioides-2022]
+    back: "Pour rétablir la respiration sans supprimer toute l'antalgie, et sans déclencher un sevrage brutal. En surdose, chez l'adulte : 0,1 mg à la fois ; après une anesthésie ou une sédation : 0,04 mg."
+    sources: [rcp-naloxone, has-opioides-2022, sedation-urgence-2010]
 
   - id: opi-tolerance-perdue
     tier: 3
@@ -67,19 +81,19 @@ cards:
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
     front: "Pourquoi attendre des signes de manque avant la première buprénorphine ?"
-    back: "Prise trop tôt, elle peut chasser l'opioïde du récepteur, et elle l'active moins : elle peut provoquer un sevrage."
-    sources: [has-opioides-2022]
+    back: "Prise trop tôt, elle peut chasser l'opioïde du récepteur, et elle l'active moins : elle peut provoquer un sevrage. Au moins 6 heures après l'héroïne. Après la méthadone : descendre d'abord à 30 mg par jour au plus, puis attendre en général 24 heures au moins."
+    sources: [has-opioides-2022, rcp-buprenorphine]
 
   - id: opi-naloxone-limites
     tier: 3
     tracks: [all]
-    front: "Avec quels deux opioïdes la naloxone ne suffit-elle souvent pas ?"
-    back: "La buprénorphine, fixée très fort au récepteur, et le tramadol, dont les convulsions ne répondent pas à la naloxone."
+    front: "Buprénorphine et tramadol : quelle est la limite de la naloxone pour chacun ?"
+    back: "Buprénorphine : fixée très fort au récepteur, elle cède mal ; on ventile. Tramadol : ses convulsions ne répondent pas à la naloxone ; diazépam dans la veine."
     sources: [rcp-prenoxad, rcp-tramadol]
 
   - id: opi-naloxone-nouveau-ne
     tier: 3
     tracks: [maieutique, medecine]
     front: "Quel danger de la naloxone chez le nouveau-né d'une mère dépendante aux opioïdes ?"
-    back: "Un sevrage brutal, avec convulsions, parfois mortel. Petites doses selon le poids, en milieu médicalisé."
+    back: "Un sevrage brutal, avec convulsions, parfois mortel. On l'aide d'abord à respirer. Petites doses selon le poids, en milieu médicalisé."
     sources: [rcp-prenoxad]

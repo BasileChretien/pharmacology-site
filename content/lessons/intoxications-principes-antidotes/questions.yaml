@@ -4,7 +4,7 @@ questions:
   - id: appel-soeur
     type: qru
     tracks: [all]
-    stem: "Une femme a avalé volontairement deux boîtes de médicaments il y a 20 minutes. Elle parle normalement. Que fait son conjoint en premier ?"
+    stem: "Une femme a avalé volontairement des médicaments il y a 20 minutes. Elle parle normalement. Que fait son conjoint en premier ?"
     options:
       - { text: "Il lui donne un grand verre de lait" }
       - { text: "Il la fait vomir, car la prise est récente" }
@@ -30,20 +30,20 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Homme de 70 kg, vu 30 minutes après la prise. Dans quel cas le charbon activé est-il adapté ?"
     options:
-      - { text: "40 comprimés de lithium, patient bien éveillé" }
+      - { text: "Une dose toxique de lithium, patient bien éveillé" }
       - { text: "5 g de vérapamil, patient bien éveillé", correct: true }
       - { text: "5 g de vérapamil, patient qui ne répond plus, non intubé" }
       - { text: "Un verre de déboucheur, patient bien éveillé" }
-    explanation: "Le lithium ne colle pas au charbon. Le patient inconscient risque la fausse route. Le déboucheur est caustique. Reste la dose toxique d'un produit capté, chez un patient éveillé."
+    explanation: "Le lithium ne colle pas au charbon. Le patient inconscient risque la fausse route. Le déboucheur est caustique. Reste la dose toxique d'un produit capté, chez un patient éveillé. Il va tout de même en réanimation : ce médicament du cœur peut le faire s'aggraver."
     sources: [srlf-2020, rcp-charbon]
 
   - id: charbon-calcul
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Un enfant de 14 kg, bien éveillé, vient d'avaler une dose toxique d'un produit que le charbon capte. La suspension contient 25 g de charbon pour 125 mL. Quel volume donner, en mL, à 1 g/kg ?"
-    answer: "70"
-    explanation: "1 g/kg × 14 kg = 14 g. La suspension contient 25 ÷ 125 = 0,2 g par mL. 14 ÷ 0,2 = 70 mL."
-    sources: [srlf-2020]
+    stem: "Un enfant fictif de 8 ans, bien éveillé, vient d'avaler une dose toxique d'un produit que le charbon capte. Le médecin prescrit 30 g de charbon. La suspension contient 25 g de charbon pour 125 mL. Quel volume donner, en mL ?"
+    answer: "150"
+    explanation: "La suspension contient 25 ÷ 125 = 0,2 g par mL. 30 ÷ 0,2 = 150 mL. De 5 à 12 ans, la dose va de 25 à 50 g. Avant 5 ans, le charbon est contre-indiqué."
+    sources: [rcp-charbon]
 
   - id: dialyse-choix
     type: qru
@@ -80,7 +80,7 @@ questions:
   - id: flumazenil-ecg
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Femme de 40 ans, comateuse. À ses côtés : une boîte vide de lorazépam et une boîte vide d'amitriptyline. Le flumazénil ?"
+    stem: "Femme de 40 ans, comateuse. À ses côtés, des emballages vides de lorazépam et d'amitriptyline. Le flumazénil ?"
     options:
       - { text: "Indiqué, car le lorazépam explique le coma" }
       - { text: "Contre-indiqué, à cause de l'amitriptyline", correct: true }
@@ -98,8 +98,8 @@ questions:
       - { text: "Une nouvelle prise de méthadone, cachée" }
       - { text: "Une résistance du récepteur à la naloxone" }
       - { text: "La naloxone s'est épuisée avant la méthadone", correct: true }
-    explanation: "La naloxone agit 20 à 30 minutes. On reprend la titration, puis une perfusion continue."
-    sources: [srlf-2020]
+    explanation: "La naloxone agit 20 à 30 minutes. On le stimule, on lui donne de l'oxygène et on appelle ; à 6 par minute ou moins, on ventile au ballon. On reprend la titration, puis on passe à une perfusion continue."
+    sources: [srlf-2020, pse-2026]
 
   - id: naloxone-calcul
     type: calcul
@@ -112,7 +112,7 @@ questions:
   - id: incendie-antidote
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Une femme est sortie d'un appartement en feu, couverte de suie, inconsciente. Quel antidote l'équipe du SMUR donne-t-elle dès le doute ?"
+    stem: "Une femme est sortie d'un appartement en feu, couverte de suie, inconsciente. Quel antidote l'équipe médicale envoyée par le 15 donne-t-elle dès le doute ?"
     options:
       - { text: "La déféroxamine" }
       - { text: "L'hydroxocobalamine", correct: true }
@@ -179,3 +179,27 @@ questions:
       - { text: "La N-acétylcystéine" }
     explanation: "Signes anticholinergiques et QRS large : un tricyclique est probable. Le bicarbonate force le canal sodium. Le flumazénil pourrait la faire convulser."
     sources: [srlf-2020]
+
+  - id: inconscient-gestes
+    type: qru
+    tracks: [all]
+    stem: "Un homme est allongé près d'un emballage de morphine. Il ne répond pas. On l'a mis sur le dos et on a libéré ses voies aériennes : il fait encore un bruit de ronflement, avec de longs arrêts entre deux souffles. Le 15 est au bout du fil, en haut-parleur. Que fait le témoin ?"
+    options:
+      - { text: "Il le met sur le côté et surveille" }
+      - { text: "Il commence le massage cardiaque", correct: true }
+      - { text: "Il cherche un kit de naloxone" }
+      - { text: "Il lui fait boire de l'eau" }
+    explanation: "Il ne répond pas et ne respire pas normalement : on le traite comme un arrêt cardiaque. Une autre personne peut chercher le défibrillateur et le kit. On ne met sur le côté que si la respiration est normale."
+    sources: [psc-2026, pse-2026]
+
+  - id: monoxyde-gestes
+    type: qru
+    tracks: [all]
+    stem: "Un soir d'hiver, une mère, son fils et la grand-mère ont tous mal à la tête et des nausées. Le chauffage au gaz tourne. Que font-ils en premier ?"
+    options:
+      - { text: "Ils prennent du paracétamol et attendent le matin" }
+      - { text: "Ils ouvrent une fenêtre et vont se coucher" }
+      - { text: "Ils sortent tous, puis appellent le 18, le 15 ou le 112", correct: true }
+      - { text: "Ils mesurent leur oxygène au doigt pour se rassurer" }
+    explanation: "Plusieurs malades au même endroit : on pense au monoxyde de carbone. On ouvre en passant, on sort, on appelle dehors. L'oxymètre de doigt rassure à tort. On ne rentre pas sans l'accord des secours."
+    sources: [sante-fr-co, pse-2026]

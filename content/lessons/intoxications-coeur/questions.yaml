@@ -4,9 +4,9 @@ questions:
   - id: leo-dose
     type: calcul
     tracks: [all]
-    stem: "Une enfant de 16 kg a avalé 3 comprimés d'hydroxychloroquine à 200 mg. Quelle dose a-t-elle reçue, en mg/kg ?"
+    stem: "Une enfant de 16 kg a avalé 600 mg d'hydroxychloroquine. Quelle dose a-t-elle reçue, en mg/kg ?"
     answer: "37,5"
-    explanation: "3 × 200 = 600 mg. 600 ÷ 16 = 37,5 mg/kg, au-dessus des 25 mg/kg toxiques. De toute façon, on appelle le 15 quelle que soit la dose."
+    explanation: "600 ÷ 16 = 37,5 mg/kg, au-dessus des 25 mg/kg toxiques. De toute façon, on appelle le 15 quelle que soit la dose."
     sources: [rcp-hydroxychloroquine]
 
   - id: attente-enfant
@@ -88,18 +88,18 @@ questions:
   - id: glucagon-stock
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Bêtabloquant en surdose. On prescrit un bolus de 8 mg de glucagon, puis 10 mg par heure pendant 6 heures. Une trousse contient 1 mg. Combien de trousses prévoir ?"
-    answer: "68"
-    explanation: "8 + (10 × 6) = 68 mg, donc 68 trousses de 1 mg. Le stock d'un service n'y suffit souvent pas : on appelle la pharmacie tout de suite."
-    sources: [srlf-2020, rcp-glucagon]
+    stem: "Bêtabloquant en surdose. On prescrit 8 mg de glucagon en 10 minutes, puis 4 mg par heure pendant 6 heures. Une trousse contient 1 mg. Combien de trousses prévoir ?"
+    answer: "32"
+    explanation: "8 + (4 × 6) = 32 mg, donc 32 trousses de 1 mg. Le stock d'un service n'y suffit souvent pas : on appelle la pharmacie tout de suite."
+    sources: [rcp-propranolol, rcp-glucagon]
 
   - id: insuline-calcul
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Surdose de vérapamil chez une femme de 60 kg. Insuline : 1 UI/kg/h. La seringue contient 500 UI dans 50 mL. Quel débit en mL/h ?"
+    stem: "Surdose de vérapamil chez une femme de 60 kg. La première dose d'insuline est faite et le glucose coule. On prescrit la suite : 1 UI/kg/h. La seringue contient 500 UI dans 50 mL. Quel débit en mL/h ?"
     answer: "6"
-    explanation: "60 UI par heure. La seringue contient 500 ÷ 50 = 10 UI par mL. 60 ÷ 10 = 6 mL/h."
-    sources: [srlf-2020]
+    explanation: "60 UI par heure. La seringue contient 500 ÷ 50 = 10 UI par mL. 60 ÷ 10 = 6 mL/h. L'insuline forte commence par 1 UI/kg d'un coup, et ne va jamais sans glucose : 20 à 30 g par heure."
+    sources: [srlf-2020, sfmu-cardiotropes-2014]
 
   - id: ecg-porte
     type: qru
@@ -119,23 +119,23 @@ questions:
     stem: "Surdose de sotalol : pouls à 40, QT très long, torsades répétées. Quelle mesure est adaptée ?"
     options:
       - { text: "Le glucagon seul" }
-      - { text: "Un autre bêtabloquant pour calmer le cœur" }
+      - { text: "Le chlorure de calcium dans la veine" }
       - { text: "Une émulsion lipidique en premier" }
       - { text: "L'isoprénaline pour accélérer le cœur", correct: true }
-    explanation: "Un cœur rapide raccourcit le QT. Le glucagon ne vise pas le QT. Le sotalol n'est pas soluble dans le gras : l'émulsion n'aide pas."
+    explanation: "Un cœur rapide raccourcit le QT. Le glucagon ne vise pas le QT, et le calcium répond aux inhibiteurs calciques. Le sotalol n'est pas soluble dans le gras : l'émulsion n'aide pas."
     sources: [srlf-2020, rcp-sotalol]
 
   - id: bronches-qrm
     type: qrm
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Un enfant asthmatique a avalé plusieurs comprimés de propranolol. Que surveille-t-on ?"
+    stem: "Un enfant asthmatique a avalé une dose inconnue de propranolol. Que surveille-t-on ?"
     options:
       - { text: "Le pouls et la tension", correct: true }
       - { text: "La respiration et les sifflements", correct: true }
       - { text: "La glycémie", correct: true }
-      - { text: "La lithiémie" }
-    explanation: "Le propranolol ralentit le cœur, serre les bronches et peut faire baisser le sucre. La lithiémie ne concerne que le lithium."
-    sources: [rcp-propranolol]
+      - { text: "Le taux de propranolol dans le sang, avant de traiter" }
+    explanation: "Le propranolol ralentit le cœur, serre les bronches et peut faire baisser le sucre. On traite sur les signes : le propranolol ne fait pas partie des produits que les experts font doser."
+    sources: [rcp-propranolol, srlf-2020]
 
   - id: digoxine-tous
     type: qru
@@ -151,14 +151,14 @@ questions:
   - id: fab-calcul
     type: calcul
     tracks: [medecine, pharmacie]
-    stem: "Intoxication chronique à la digoxine : 8 ng/mL chez une femme de 70 kg, sans arrêt du cœur. Avec la formule du RCP des Fab (dose entière, flacons de 40 mg), combien de flacons préparer ?"
+    stem: "Intoxication chronique à la digoxine : 8 ng/mL chez une femme de 70 kg, sans arrêt du cœur. Avec la formule du texte des Fab importés (dose entière, flacons de 40 mg), combien de flacons préparer ?"
     answer: "6"
     explanation: "8 × 70 ÷ 100 = 5,6, arrondi au flacon supérieur : 6 flacons."
     sources: [rcp-digifab]
   - id: digoxine-ecg-chronique
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Deux patients sous surveillance pour digoxine. A : 86 ans, traité, furosémide, potassium à 2,9. B : 30 ans, boîte avalée, potassium à 5,9. Quelle lecture est juste ?"
+    stem: "Deux patients sous surveillance pour digoxine. A : 86 ans, traité, furosémide, potassium à 2,9. B : 30 ans, prise massive, potassium à 5,9. Quelle lecture est juste ?"
     options:
       - { text: "Chez A et B, le potassium est un simple détail" }
       - { text: "Chez A, il aggrave ; chez B, il mesure la gravité", correct: true }
@@ -166,3 +166,36 @@ questions:
       - { text: "Chez A, il mesure la gravité ; chez B, il protège" }
     explanation: "Bas, il laisse la place à la digoxine sur la pompe. Haut, il montre que beaucoup de pompes sont bloquées. Pas de calcium dans la veine."
     sources: [rcp-digoxine, srlf-2020]
+  - id: digoxine-demi-dose
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Prise massive de digoxine il y a 7 heures. Pouls à 56 après atropine, bloc du 1er degré, potassium à 4,8 mmol/L, tension à 125/75. Que propose la règle des experts français ?"
+    options:
+      - { text: "Pas d'anticorps : ce potassium est normal" }
+      - { text: "Une demi-dose d'anticorps", correct: true }
+      - { text: "Une dose entière d'anticorps" }
+      - { text: "Attendre un potassium au-dessus de 5,5 mmol/L" }
+    explanation: "Un seul critère suffit pour la demi-dose : un bloc, quel que soit son degré, ou un potassium à 4,5 mmol/L ou plus. La dose entière attend un signe plus grave : potassium à 5,5 ou plus, pouls à 40 ou moins, trouble du rythme ventriculaire, choc."
+    sources: [srlf-2020]
+  - id: calcium-et-digoxine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme de 78 ans, prise massive de vérapamil. Pouls à 38, tension à 70/40. Son ordonnance porte aussi de la digoxine. On va injecter du chlorure de calcium. Que dites-vous ?"
+    options:
+      - { text: "On injecte : le choc passe avant tout" }
+      - { text: "On injecte, mais plus lentement" }
+      - { text: "On remplace par du gluconate de calcium" }
+      - { text: "On n'injecte pas : il prend de la digoxine", correct: true }
+    explanation: "Le calcium dans la veine est formellement contre-indiqué chez un patient sous digoxine, quel que soit le sel ou la vitesse. L'équipe passe aux autres traitements, comme l'insuline à forte dose avec du glucose, et dose la digoxine. L'adrénaline se discute avec le réanimateur : on l'évite si la digoxine est elle aussi en excès (conseil du site)."
+    sources: [rcp-chlorure-calcium, rcp-digoxine, srlf-2020]
+  - id: nicardipine-rapide
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Erreur de débit : nicardipine en excès. Tension à 65/35 malgré le remplissage, pouls à 125, l'échographie montre un cœur qui pompe bien. Quelle amine d'abord ?"
+    options:
+      - { text: "La noradrénaline", correct: true }
+      - { text: "L'adrénaline" }
+      - { text: "L'isoprénaline" }
+      - { text: "Aucune : le pouls rapide protège" }
+    explanation: "La nicardipine relâche surtout les vaisseaux et le cœur accélère pour compenser. La noradrénaline resserre les vaisseaux. L'adrénaline est préférée quand le cœur est lent ou mal conduit."
+    sources: [srlf-2020, rcp-loxen-iv]

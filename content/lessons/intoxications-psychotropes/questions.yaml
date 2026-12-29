@@ -10,7 +10,7 @@ questions:
       - { text: "Syndrome sérotoninergique", correct: true }
       - { text: "Syndrome anticholinergique" }
       - { text: "Sevrage de la sertraline" }
-    explanation: "Début en heures après un ajout, peau moite, diarrhée et clonus. Le syndrome malin raidit, sans clonus. L'anticholinergique donne une peau sèche."
+    explanation: "Début en heures après un ajout, peau trempée, diarrhée et clonus. Le syndrome malin raidit, sans clonus. L'anticholinergique donne une peau sèche."
     sources: [toxidromes-2025]
 
   - id: calmer-qui
@@ -36,13 +36,13 @@ questions:
   - id: tricyclique-dose
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Une femme a avalé 40 comprimés d'amitriptyline à 25 mg il y a une heure. Elle va bien. Quelle est la bonne lecture ?"
+    stem: "Une femme a pris 1 000 mg d'amitriptyline il y a une heure. Elle va bien. Quelle est la bonne lecture ?"
     options:
       - { text: "Dose sans danger, elle peut rentrer" }
       - { text: "Dose modérée, un ECG demain suffit" }
       - { text: "Dose qui peut être grave, hôpital et ECG maintenant", correct: true }
       - { text: "Dose grave, mais le danger est passé" }
-    explanation: "40 × 25 = 1 000 mg, au-dessus de 750 mg. Les signes viennent dans les heures qui suivent : elle va bien parce qu'il est tôt."
+    explanation: "1 000 mg, c'est plus que 750 mg, la dose à partir de laquelle une forme grave est à craindre. Même plus bas, on irait à l'hôpital. Les signes viennent dans les heures qui suivent : elle va bien parce qu'il est tôt."
     sources: [rcp-amitriptyline]
 
   - id: flumazenil-choix
@@ -50,23 +50,24 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Chez quel patient comateux le flumazénil est-il le plus défendable, pour éviter une intubation ?"
     options:
-      - { text: "Épileptique connu, boîte vide de clobazam" }
-      - { text: "Boîtes vides de lorazépam et de clomipramine" }
-      - { text: "Boîte vide de zopiclone et d'oxazépam, ECG normal, sans épilepsie", correct: true }
+      - { text: "Épilepsie ancienne et bien équilibrée, surdose de clobazam" }
+      - { text: "Surdose de lorazépam et de clomipramine, tension normale" }
+      - { text: "Surdose de zopiclone et d'oxazépam, prescrits depuis une semaine, ECG normal", correct: true }
       - { text: "Alprazolam à forte dose chaque jour depuis 15 ans" }
-    explanation: "L'épilepsie et le tricyclique le contre-indiquent, selon les experts français. L'usage ancien et fort expose à des convulsions. Reste le patient sans ces trois risques."
-    sources: [srlf-2020]
+    explanation: "L'épilepsie et le tricyclique le contre-indiquent, selon les experts français. L'usage ancien et fort expose à des convulsions. Reste le patient sans ces trois risques, dont l'ECG a été lu. Le flumazénil agit aussi sur la zopiclone."
+    sources: [srlf-2020, rcp-flumazenil]
 
   - id: serotonine-prise
     type: qrm
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Syndrome sérotoninergique avec 40 °C. Que fait-on ?"
+    stem: "Syndrome sérotoninergique avec 40 °C et confusion. Que fait-on ?"
     options:
       - { text: "On arrête tous les médicaments de la sérotonine", correct: true }
-      - { text: "On refroidit avec de la glace et de l'eau", correct: true }
+      - { text: "On refroidit par l'extérieur", correct: true }
       - { text: "On donne du paracétamol toutes les 4 heures" }
       - { text: "On donne une benzodiazépine", correct: true }
-    explanation: "Le paracétamol agit sur la fièvre d'une infection. Ici, la chaleur vient des muscles et du cerveau."
+      - { text: "On appelle la réanimation, avant même la cyproheptadine", correct: true }
+    explanation: "Fièvre haute et confusion : forme grave, la réanimation vient en premier. Le paracétamol agit sur la fièvre d'une infection. Ici, la chaleur vient des muscles et du cerveau."
     sources: [toxidromes-2025]
 
   - id: malin-premier
@@ -84,7 +85,7 @@ questions:
   - id: lithium-aigu-chronique
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Deux patients ont 3 mmol/L de lithium. A vient d'avaler une boîte pour la première fois. B en prend depuis 8 ans et vomit depuis 5 jours. Lequel a le plus de lithium dans le cerveau maintenant ?"
+    stem: "Deux patients ont 3 mmol/L de lithium. A vient de prendre une dose toxique, sans en avoir jamais pris avant. B en prend depuis 8 ans et vomit depuis 5 jours. Lequel a sans doute le plus de lithium dans le cerveau maintenant ?"
     options:
       - { text: "A, car il a tout pris d'un coup" }
       - { text: "B, car le lithium a eu le temps d'entrer", correct: true }
@@ -108,19 +109,19 @@ questions:
   - id: valproate-dialyse
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Coma calme, pupilles serrées, ammoniaque très haute, valproate à 1 500 mg/L. Quelle association proposer ?"
+    stem: "Coma calme, pupilles serrées, ammoniémie très haute, valproate à 1 500 mg/L. Quelle association proposer ?"
     options:
       - { text: "Naloxone et charbon répété" }
       - { text: "Flumazénil et surveillance simple" }
       - { text: "L-carnitine et hémodialyse", correct: true }
       - { text: "Bicarbonate et glucagon" }
-    explanation: "La carnitine vise l'ammoniaque. Au-dessus de 1 300 mg/L, l'hémodialyse est recommandée."
+    explanation: "La carnitine vise l'ammoniémie. Au-dessus de 1 300 mg/L, l'hémodialyse est recommandée."
     sources: [srlf-2020, rcp-valproate-lp]
 
   - id: quetiapine-tension
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Surdose de quétiapine, tension à 75/40 malgré le remplissage. Quelle amine choisir ?"
+    stem: "Surdose de quétiapine, le cœur bat, tension à 75/40 malgré le remplissage. Quelle amine choisir ?"
     options:
       - { text: "L'adrénaline" }
       - { text: "La noradrénaline", correct: true }
@@ -146,8 +147,9 @@ questions:
       - { text: "À un manque de sertraline" }
       - { text: "À une surdose d'opioïde simple" }
       - { text: "À une gastro-entérite" }
-    explanation: "Deux médicaments qui augmentent la sérotonine, de la sueur et un clonus. Un opioïde seul donnerait un sommeil et une respiration lente. On arrête et on appelle."
+    explanation: "Deux médicaments qui augmentent la sérotonine, de la sueur et un clonus. Un opioïde seul donnerait un sommeil et une respiration lente. On ne donne pas la prise suivante et on appelle le 15."
     sources: [toxidromes-2025]
+
   - id: lithium-diarrhee-tous
     type: qru
     tracks: [all]
@@ -159,3 +161,51 @@ questions:
       - { text: "Lui faire doubler la dose perdue" }
     explanation: "La perte d'eau fait garder le lithium par le rein. Le tremblement plus fort annonce l'intoxication. La démarche ivre montre que le cerveau est touché : c'est le 15."
     sources: [rcp-lithium]
+
+  - id: flumazenil-resedation
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme a pris trop de diazépam. Le flumazénil l'a réveillé il y a une heure. Il s'endort de nouveau et respire plus lentement. Quelle est l'explication la plus probable ?"
+    options:
+      - { text: "Il a repris du diazépam en cachette" }
+      - { text: "Le flumazénil l'a lui-même endormi" }
+      - { text: "Le flumazénil s'est éliminé avant le diazépam", correct: true }
+      - { text: "Le diazépam n'était pas la cause du coma" }
+    explanation: "La demi-vie du flumazénil est d'environ une heure, bien plus courte que celle du diazépam. On libère les voies aériennes, on aide à respirer si besoin et on appelle. L'équipe peut refaire une injection ou une perfusion."
+    sources: [rcp-flumazenil, rcp-diazepam]
+
+  - id: lithium-chronique-coma
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Une femme de 76 ans sous lithium depuis 12 ans prend un AINS depuis dix jours. Elle est dans le coma, ses reins ne suivent plus. Lithiémie : 2,6 mmol/L. Et la dialyse ?"
+    options:
+      - { text: "Inutile : il faut dépasser 4 mmol/L" }
+      - { text: "À discuter tout de suite, malgré ce taux", correct: true }
+      - { text: "À décider si un second taux dépasse 5 mmol/L" }
+      - { text: "Inutile : un diurétique suffira" }
+    explanation: "Sous traitement au long cours, le cerveau est déjà imprégné. Un coma ou un rein défaillant fait discuter la dialyse même sous 4 mmol/L. L'AINS a fait monter le lithium ; un diurétique le ferait monter encore."
+    sources: [srlf-2020, rcp-lithium]
+
+  - id: enfant-tricyclique
+    type: qru
+    tracks: [all]
+    stem: "Un enfant de 3 ans a avalé de la clomipramine de sa grand-mère. Il joue normalement. Que fait-on ?"
+    options:
+      - { text: "On appelle le 15 : hôpital, même s'il va bien", correct: true }
+      - { text: "On le fait vomir, puis on le surveille à la maison" }
+      - { text: "On lui donne du lait et on attend 4 heures" }
+      - { text: "On appelle le médecin s'il s'endort" }
+    explanation: "Chez l'enfant, une prise de clomipramine peut être mortelle quelle que soit la dose, et les signes peuvent tarder. On n'attend pas, on ne fait pas vomir, et le lait n'est pas un antidote."
+    sources: [rcp-clomipramine, centres-antipoison]
+
+  - id: coma-dabord
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Coma calme, une boîte de lorazépam à côté. Le patient respire. Que fait-on avant de penser au flumazénil ?"
+    options:
+      - { text: "On libère les voies aériennes et on surveille la respiration", correct: true }
+      - { text: "On mesure la glycémie", correct: true }
+      - { text: "On fait un ECG", correct: true }
+      - { text: "On donne du charbon par la bouche" }
+    explanation: "La respiration passe avant tout. Un manque de sucre peut imiter ce coma et se corrige vite. L'ECG cherche un tricyclique, qui interdit le flumazénil. Le charbon est dangereux chez un patient endormi et non intubé."
+    sources: [toxidromes-2025, srlf-2020]

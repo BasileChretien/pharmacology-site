@@ -17,6 +17,7 @@ questions:
       - { text: "Une respiration lente", correct: true }
       - { text: "Des pupilles très larges" }
       - { text: "Une conscience altérée", correct: true }
+      - { text: "Des pupilles très serrées", correct: true }
       - { text: "Une diarrhée" }
     explanation: "Les pupilles sont serrées, et non larges. Des pupilles larges et une diarrhée font plutôt penser à un sevrage."
     sources: [has-opioides-2022, rcp-naloxone]
@@ -54,14 +55,14 @@ questions:
   - id: q-temoin
     type: qru
     tracks: [all]
-    stem: "Chez lui, un homme sous morphine ne répond plus et ne respire plus. Sa femme a appelé le 15 et vient de lui donner la naloxone nasale. Que faire tout de suite ?"
+    stem: "Chez lui, un homme sous morphine ne répond plus et ne respire plus. Sa femme a appelé le 15. Un spray de naloxone est rangé dans la cuisine. Que faire tout de suite ?"
     options:
-      - { text: "Attendre 3 minutes l'effet de la naloxone" }
+      - { text: "Donner d'abord la naloxone et attendre 3 minutes son effet" }
       - { text: "Le mettre en position latérale de sécurité" }
       - { text: "Commencer le massage cardiaque", correct: true }
       - { text: "Lui donner à boire pour le réveiller" }
-    explanation: "La position latérale est pour une personne qui respire. Sans respiration, on masse, sans attendre l'antidote, avec l'aide du 15."
-    sources: [has-opioides-2022]
+    explanation: "La position latérale est pour une personne qui respire. Sans respiration, on masse, avec l'aide du 15. La naloxone vient après le début du massage : sa femme peut aller la chercher."
+    sources: [psc-2026, pse-2026, erc-special-2025]
 
   - id: q-myosis-seul
     type: qru
@@ -81,28 +82,49 @@ questions:
     options:
       - { text: "Aucun : c'est aussi un opioïde" }
       - { text: "Un sevrage brutal, car elle peut chasser l'héroïne et active moins le récepteur", correct: true }
-      - { text: "Une perte définitive de l'effet de la buprénorphine" }
-    explanation: "La buprénorphine est un agoniste partiel, fixé très fort. On attend les premiers signes de manque."
-    sources: [has-opioides-2022]
+      - { text: "Une surdose immédiate, car les effets des deux opioïdes s'additionnent" }
+    explanation: "La buprénorphine est un agoniste partiel, fixé très fort. On attend les premiers signes de manque, et au moins 6 heures après l'héroïne."
+    sources: [has-opioides-2022, rcp-buprenorphine]
 
   - id: q-quatre-par-minute
     type: qru
     tracks: [all]
-    stem: "Une femme sous méthadone ne répond pas. Elle respire 4 fois par minute. Le 15 est au téléphone et vous avez un kit de naloxone. Que faire d'abord ?"
+    stem: "Une femme sous méthadone ne répond pas. Elle respire 4 fois par minute, avec un bruit de gorge. Vous êtes témoin, sans matériel. Le 15 est au téléphone et un kit de naloxone est dans le sac. Que faire d'abord ?"
     options:
       - { text: "La mettre sur le côté et attendre les secours, puisqu'elle respire" }
-      - { text: "Donner la naloxone, et décrire cette respiration au 15", correct: true }
+      - { text: "Donner la naloxone et attendre 2 à 3 minutes son effet" }
+      - { text: "Commencer le massage cardiaque ; la naloxone vient après", correct: true }
       - { text: "Attendre de voir ses pupilles avant de décider" }
-    explanation: "Quatre respirations par minute ne suffisent pas pour vivre. On donne l'antidote, on suit les consignes du 15, et on masse si la respiration s'arrête."
-    sources: [has-opioides-2022, rcp-prenoxad]
+    explanation: "Une respiration lente, bruyante, inefficace chez une personne qui ne répond pas se traite comme un arrêt cardiaque. On masse tout de suite, et l'antidote ne retarde jamais le massage. Une équipe avec du matériel, qui sent un pouls, ventile au ballon."
+    sources: [psc-2026, pse-2026]
 
   - id: q-morphine-lp-rein
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Un homme en insuffisance rénale fait une surdose de morphine à libération prolongée. Deux doses de naloxone l'ont réveillé. Une heure plus tard, il se rendort et respire 8 fois par minute. Pourquoi ?"
+    stem: "Un homme en insuffisance rénale fait une surdose de morphine à libération prolongée. Deux doses de naloxone l'ont réveillé. Une heure plus tard, il se rendort et respire 6 fois par minute. Pourquoi ?"
     options:
       - { text: "La naloxone ne fait plus effet, alors que la morphine est toujours là", correct: true }
       - { text: "Il est devenu tolérant à la naloxone" }
       - { text: "La naloxone, à dose répétée, endort" }
-    explanation: "La forme LP libère de la morphine pendant 12 heures, et le rein malade élimine mal son produit actif. La naloxone agit 20 à 30 minutes : il faut des doses répétées ou une perfusion."
-    sources: [rcp-skenan, rcp-naloxone]
+    explanation: "On appelle et on ventile d'abord au ballon, si un pouls est perçu. S'il ne répond pas et qu'aucun pouls n'est perçu, ou au moindre doute, on masse. La forme LP libère de la morphine pendant 12 heures, et le rein malade élimine mal son produit actif. La naloxone agit 20 à 30 minutes : il faut des doses répétées ou une perfusion."
+    sources: [rcp-skenan, rcp-naloxone, pse-2026]
+
+  - id: q-enfant-dose
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "À l'hôpital, un enfant de 20 kg est en surdose d'opioïde. On l'aide à respirer. Les experts français donnent 10 microgrammes/kg de naloxone dans la veine par injection. Quelle dose pour une injection, en mg ?"
+    answer: "0,2"
+    explanation: "10 × 20 = 200 microgrammes, soit 0,2 mg. Après une anesthésie, la dose est 5 à 10 fois plus petite : 1 à 2 microgrammes/kg."
+    sources: [srlf-2020, rcp-naloxone]
+
+  - id: q-geste-volontaire
+    type: qrm
+    tracks: [all]
+    stem: "Une femme a pris volontairement trop d'un médicament qui associe codéine et paracétamol. La naloxone l'a bien réveillée, elle dit aller mieux et veut rentrer. Que faut-il encore ?"
+    options:
+      - { text: "Une surveillance : la surdose peut revenir", correct: true }
+      - { text: "Un dosage du paracétamol, à partir de la 4e heure", correct: true }
+      - { text: "Une évaluation psychiatrique avant la sortie", correct: true }
+      - { text: "Rien de plus : le réveil prouve que le danger est passé" }
+    explanation: "La naloxone n'agit ni sur le paracétamol ni sur la souffrance qui a conduit au geste. L'évaluation psychiatrique est systématique après une prise volontaire. Le 3114 répond jour et nuit."
+    sources: [srlf-2020, sfmu-psychiatrie-2021, rcp-prenoxad, sante-fr-crise]
