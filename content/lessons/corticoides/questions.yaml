@@ -43,11 +43,11 @@ questions:
     stem: "Une femme fictive de 70 ans commence 20 mg de prednisone par jour pour plusieurs mois. Quand penser à son os ?"
     options:
       - { text: "Après un an, si la densité a baissé" }
-      - { text: "À la première fracture" }
+      - { text: "Seulement si elle s'est déjà cassé un os" }
       - { text: "Dès le début du traitement", correct: true }
-      - { text: "À l'arrêt du traitement" }
-    explanation: "Le risque de fracture monte en 3 à 6 mois, souvent avant que la densité ne change."
-    sources: [bbc-2022]
+      - { text: "Au bout de six mois, si la dose dépasse encore 7,5 mg" }
+    explanation: "Le risque de fracture monte en 3 à 6 mois, souvent avant que la densité ne change. À 70 ans et à 20 mg par jour, un médicament de l'os est à envisager tout de suite."
+    sources: [bbc-2022, has-osteoporose-2023, sfr-grio-cortisonique-2014]
 
   - id: q-infection
     type: qru
@@ -89,8 +89,8 @@ questions:
     stem: "Une semaine après le début de 60 mg de prednisone, un patient fictif sans fièvre a plus de globules blancs à la prise de sang. Il se sent bien et son examen est normal. Quelle lecture est juste ?"
     options:
       - { text: "Le corticoïde peut l'expliquer seul, mais on reste attentif à une infection", correct: true }
-      - { text: "C'est la preuve d'une infection grave" }
-      - { text: "C'est impossible : un corticoïde fait toujours baisser les globules blancs" }
+      - { text: "Une infection est certaine : on commence un antibiotique" }
+      - { text: "Le corticoïde les fait baisser : l'analyse est à refaire" }
     explanation: "Les globules blancs collés aux parois passent dans le sang. Comme le corticoïde masque aussi la fièvre, on examine quand même."
     sources: [rcp-prednisone]
 
@@ -115,3 +115,36 @@ questions:
       - { text: "Des étirements, puis il réévalue dans un mois" }
     explanation: "Une vertèbre a pu se tasser sans choc. On fait examiner avant de mobiliser."
     sources: [rcp-prednisone, bbc-2022]
+
+  - id: q-anguillule
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme fictif de 60 ans, né aux Antilles, doit commencer 50 mg de prednisone par jour pour plusieurs mois. Rien ne presse. Que faire pour l'anguillule ?"
+    options:
+      - { text: "Un examen des selles, et un traitement avant la prednisone, même si l'examen est négatif", correct: true }
+      - { text: "Un examen des selles, et un traitement seulement s'il est positif" }
+      - { text: "Commencer la prednisone, et traiter s'il a mal au ventre" }
+    explanation: "Le RCP demande l'examen et un traitement systématique avant le corticoïde. Sous corticoïde, ce petit ver peut se multiplier de façon mortelle."
+    sources: [rcp-prednisone]
+
+  - id: q-contact-varicelle
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive sous 30 mg de prednisone depuis deux mois a gardé hier un enfant qui a la varicelle. Elle va bien. Que lui dire ?"
+    options:
+      - { text: "Appeler un médecin tout de suite, sans attendre de boutons", correct: true }
+      - { text: "Se faire vacciner contre la varicelle cette semaine" }
+      - { text: "Arrêter la prednisone et surveiller les boutons" }
+    explanation: "Des immunoglobulines peuvent la protéger, au mieux dans les 4 jours, jusqu'à 10 jours, même si elle a déjà eu la varicelle. Le vaccin, vivant, est contre-indiqué à cette dose. L'arrêt brutal serait dangereux."
+    sources: [rcp-hydrocortisone, hcsp-postexposition-2016, ansm-varitect, calendrier-2026, rcp-prednisone]
+
+  - id: q-avk
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif sous antivitamine K commence de la prednisone pour un mois. Comment surveiller l'INR ?"
+    options:
+      - { text: "Au 8e jour, puis tous les 15 jours, et encore après l'arrêt", correct: true }
+      - { text: "Une fois, à la fin du mois de prednisone" }
+      - { text: "Comme d'habitude : la prednisone n'a pas d'effet sur l'INR" }
+    explanation: "La prednisone peut changer l'effet de l'antivitamine K, et elle fait saigner par elle-même. On surveille aussi les saignements."
+    sources: [rcp-prednisone]

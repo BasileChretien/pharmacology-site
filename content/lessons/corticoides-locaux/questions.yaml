@@ -12,13 +12,13 @@ questions:
   - id: q-force
     type: qru
     tracks: [all]
-    stem: "Laquelle de ces crèmes est la plus forte ?"
+    stem: "Un patient fictif a deux tubes : « butyrate d'hydrocortisone 0,1 % » et « hydrocortisone 0,5 % ». Lequel est le plus fort ?"
     options:
-      - { text: "Butyrate d'hydrocortisone à 0,1 %" }
-      - { text: "Bétaméthasone à 0,1 %" }
-      - { text: "Clobétasol à 0,05 %", correct: true }
-    explanation: "La force dépend de la molécule, pas du pourcentage. Le clobétasol est du niveau le plus fort."
-    sources: [rcp-clobetasol, rcp-betamethasone-creme, rcp-hydrocortisone-creme]
+      - { text: "L'hydrocortisone à 0,5 % : elle est cinq fois plus dosée" }
+      - { text: "Aucun : c'est la même hydrocortisone" }
+      - { text: "Le butyrate d'hydrocortisone à 0,1 %", correct: true }
+    explanation: "La force dépend de la molécule entière, pas du pourcentage. Le butyrate est de niveau modéré, l'hydrocortisone seule est de niveau faible."
+    sources: [rcp-hydrocortisone-creme, rcp-cortapaisyl]
 
   - id: q-passage
     type: qrm
@@ -27,7 +27,7 @@ questions:
     options:
       - { text: "Une application sous une couche", correct: true }
       - { text: "Une peau abîmée", correct: true }
-      - { text: "Une petite plaque du coude, peau non fendue, traitée 5 jours" }
+      - { text: "Une petite plaque du coude, sans pansement, traitée 5 jours" }
       - { text: "Une grande surface traitée des mois", correct: true }
     explanation: "Fermer, abîmer, étendre et prolonger augmentent le passage."
     sources: [rcp-hydrocortisone-creme]
@@ -35,9 +35,9 @@ questions:
   - id: q-candidose
     type: qroc
     tracks: [all]
-    stem: "Un corticoïde inhalé peut donner une infection de la bouche due au champignon Candida. Quel est son nom, tiré de celui du champignon ?"
+    stem: "Une patiente fictive prend un corticoïde inhalé et ne se rince pas la bouche. Sa langue brûle et porte un voile blanc. Comment s'appelle cette infection, que l'on nomme aussi « muguet » ?"
     answer: "candidose"
-    explanation: "Dans la bouche, on l'appelle aussi muguet. On la prévient en se rinçant la bouche après chaque prise."
+    explanation: "C'est un champignon, Candida. On la prévient en se rinçant la bouche après chaque prise."
     sources: [rcp-budesonide]
 
   - id: q-asthme
@@ -54,12 +54,12 @@ questions:
   - id: q-genou
     type: qru
     tracks: [all]
-    stem: "Trois jours après une infiltration, le genou d'une patiente fictive est rouge, gonflé, très douloureux ; elle a 38,7 °C. Que faire ?"
+    stem: "Trois jours après une infiltration, le genou d'une patiente fictive est rouge, chaud et gonflé. Elle n'a pas de fièvre. Que faire ?"
     options:
-      - { text: "Une nouvelle infiltration" }
-      - { text: "Du repos et un contrôle dans une semaine" }
-      - { text: "L'adresser en urgence", correct: true }
-    explanation: "Une infection de l'articulation est possible. On ne la traite ni par le repos, ni par un nouveau corticoïde."
+      - { text: "Un AINS, et la revoir si la fièvre apparaît" }
+      - { text: "Du repos et du froid : sans fièvre, ce n'est pas une infection" }
+      - { text: "Un avis médical le jour même", correct: true }
+    explanation: "Une infection de l'articulation est possible, même sans fièvre : le corticoïde peut en cacher les signes. Avec de la fièvre, des frissons ou un malaise : urgences."
     sources: [rcp-triamcinolone]
 
   - id: q-visage
@@ -76,14 +76,14 @@ questions:
   - id: q-cumul
     type: qrm
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Un patient fictif est très fatigué et a la tension basse. Quels traitements récents faut-il chercher ?"
+    stem: "Un patient fictif est épuisé, vomit et a la tension basse. Le 15 est appelé. Quels traitements récents faut-il signaler, car ils peuvent freiner la surrénale ?"
     options:
       - { text: "Une infiltration il y a 3 semaines", correct: true }
       - { text: "Un inhalateur de corticoïde à forte dose", correct: true }
       - { text: "Du paracétamol la semaine dernière" }
       - { text: "Une crème très forte sur une grande surface", correct: true }
-    explanation: "Tout corticoïde, même local, peut freiner la surrénale. Le paracétamol ne le fait pas."
-    sources: [ese-corticoides-2024]
+    explanation: "Tout corticoïde, même local, peut freiner la surrénale. Le paracétamol ne le fait pas. On appelle d'abord le 15 ou le 112, on cherche ensuite."
+    sources: [ese-corticoides-2024, sfe-fiche-insuffisance-surrenale]
 
   - id: q-corticophobie
     type: qru
@@ -95,3 +95,36 @@ questions:
       - { text: "Arrêter le corticoïde" }
     explanation: "Le traitement n'a pas échoué : il n'a pas été appliqué. La peur de la cortisone est une cause fréquente."
     sources: [ftu-2025]
+
+  - id: q-oeil-rouge
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif a un œil rouge et douloureux. Il veut finir un collyre à la dexaméthasone de l'an dernier. Pourquoi refuser ?"
+    options:
+      - { text: "Un herpès de la cornée est possible, et le corticoïde peut l'aggraver", correct: true }
+      - { text: "Un corticoïde n'agit pas dans l'œil" }
+      - { text: "Il faut seulement une dose plus forte" }
+    explanation: "Jamais de collyre au corticoïde sur un œil rouge sans diagnostic. On fait d'abord examiner l'œil."
+    sources: [rcp-dexafree]
+
+  - id: q-cobicistat
+    type: qru
+    tracks: [all]
+    stem: "Avant une infiltration du genou, un patient fictif dit prendre un traitement du VIH qui contient du cobicistat. Que faire ?"
+    options:
+      - { text: "Faire l'infiltration : le produit reste dans l'articulation" }
+      - { text: "Lui faire sauter son traitement du VIH ce jour-là" }
+      - { text: "Ne pas la faire, et appeler le prescripteur pour une autre solution", correct: true }
+    explanation: "Le cobicistat bloque la destruction du corticoïde : risque de syndrome de Cushing et de surrénale freinée. L'infiltration n'est pas recommandée. On n'arrête jamais seul un traitement du VIH."
+    sources: [has-vih-2024, ese-corticoides-2024]
+
+  - id: q-nourrisson
+    type: qru
+    tracks: [all]
+    stem: "Les joues d'un nourrisson fictif de 6 mois ont de l'eczéma. Sa mère veut y mettre son propre Dermoval (clobétasol). Que lui répondre ?"
+    options:
+      - { text: "Oui, mais une seule fois par jour" }
+      - { text: "Non : le clobétasol est contre-indiqué chez le nourrisson. Un médecin choisit un niveau adapté", correct: true }
+      - { text: "Non : aucun corticoïde n'est permis avant 12 ans" }
+    explanation: "Le niveau très fort est contre-indiqué chez le nourrisson. Un niveau modéré comme Locoid est possible dès 3 mois, sur prescription, 7 jours au plus en général."
+    sources: [rcp-clobetasol, rcp-hydrocortisone-creme]

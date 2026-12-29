@@ -245,7 +245,12 @@ sources:
     publisher: "Société française de chirurgie orale"
     url: "https://societechirorale.com/wp-content/uploads/2024/05/CEEP-info-patient-Fiche-Fiche-antiresorptif-osseux-cancero.pdf"
     accessed: 2026-12-29
-updated: 2026-12-29
+  - id: psc-2026
+    title: "Premiers secours citoyen (PSC), recommandations et références techniques nationales, juillet 2026"
+    publisher: "Ministère de l'Intérieur, Direction générale de la sécurité civile, securite-civile.interieur.gouv.fr"
+    url: "https://www.securite-civile.interieur.gouv.fr/sites/securitecivile/files/medias/documents/2026-07/References-techniques-nationales-PSC_juillet-2026.pdf"
+    accessed: 2026-12-29
+updated: 2026-12-30
 ---
 
 Un médicament est donné pour ses bénéfices, mais il a aussi des risques : on parle de balance
@@ -861,14 +866,16 @@ L'**adrénaline** est le traitement de première intention du choc anaphylactiqu
 [[17]](#source-sfmu-anaphylaxie-2016).
 
 1. **Arrêter le médicament** : on coupe la perfusion. On garde la voie veineuse (conseil du site).
-2. **Appeler** : à l'hôpital, le médecin et l'équipe d'urgence (conseil du site) ; ailleurs, le **15**
-   ou le **112**.
-3. **Adrénaline dans le muscle, sur le côté de la cuisse, le plus tôt possible** : 0,01 mg/kg, 0,5 mg
+2. **Adrénaline dans le muscle, sur le côté de la cuisse, le plus tôt possible** : 0,01 mg/kg, 0,5 mg
    au plus. On peut recommencer après 5 à 10 minutes. N'importe qui peut injecter le **stylo du
    patient**. À la seringue, c'est le médecin, ou l'infirmier sur prescription ou selon le protocole
    d'urgence du service.
+3. **Appeler**, pendant que l'on injecte ou juste après : à l'hôpital, le médecin et l'équipe
+   d'urgence (conseil du site) ; ailleurs, le **15** ou le **112**.
 4. **Allonger, jambes levées** ; demi-assis s'il manque d'air sans malaise ; sur le côté gauche si elle
-   est enceinte ; en position latérale de sécurité s'il est inconscient. On ne le met pas debout.
+   est enceinte ; en position latérale de sécurité s'il est inconscient mais respire
+   normalement. On ne le met pas debout. S'il ne répond pas et ne respire pas, ou pas normalement :
+   **massage cardiaque** tout de suite et défibrillateur [[47]](#source-psc-2026).
 
 Source : [[17]](#source-sfmu-anaphylaxie-2016). Les gestes, les doses et le stylo sont détaillés dans la leçon
 [L'anaphylaxie](../anaphylaxie/). L'antihistaminique et le corticoïde ne sont pas le traitement
@@ -879,15 +886,15 @@ d'urgence [[17]](#source-sfmu-anaphylaxie-2016).
   task="Dites chaque geste avant de l'ouvrir."
   items={[
     { label: "1. Arrêter", text: "On coupe la perfusion, on ne donne plus le médicament. On garde la voie veineuse." },
-    { label: "2. Appeler", text: "À l'hôpital, le médecin et l'équipe d'urgence. Ailleurs, le 15 ou le 112." },
     {
-      label: "3. Adrénaline",
+      label: "2. Adrénaline",
       scene: "pen-thigh",
       states: ["J'approche", "J'appuie"],
       text: "Une cuisse couverte d'un pantalon, et un stylo d'adrénaline.",
       off: "Le stylo vise le côté de la cuisse.",
       on: "Il est appuyé à travers le tissu : l'adrénaline va dans le muscle.",
     },
+    { label: "3. Appeler", text: "Pendant l'injection, ou juste après. À l'hôpital, le médecin et l'équipe d'urgence. Ailleurs, le 15 ou le 112." },
     {
       label: "4. Allonger",
       scene: "leg-raise",
@@ -1208,9 +1215,10 @@ propre leçon.
   [[1]](#source-cnpm-effets-indesirables). En pratique : plaques, lèvres ou langue gonflées, toux,
   sifflement, malaise, tension basse.
 - **Ces signes pendant une injection ou une perfusion** : **arrêter** le produit, garder la voie
-  veineuse, **appeler** le médecin et l'équipe d'urgence, **allonger** le patient (demi-assis s'il
-  manque d'air sans malaise), sortir l'**adrénaline**. Elle s'injecte dans le muscle de la cuisse, sur
-  prescription ou selon le protocole d'urgence du service [[17]](#source-sfmu-anaphylaxie-2016). Le geste est
+  veineuse, **injecter l'adrénaline** dans le muscle de la cuisse dès que la respiration ou la tension
+  est touchée, sur prescription ou selon le protocole d'urgence du service, pendant qu'un collègue
+  **appelle** le médecin et l'équipe d'urgence. Puis **allonger** le patient (demi-assis s'il manque
+  d'air sans malaise) [[17]](#source-sfmu-anaphylaxie-2016). Le geste est
   détaillé dans [L'anaphylaxie](../anaphylaxie/). On note l'heure **ensuite**.
 - La personne âgée et la personne dont les reins fonctionnent mal sont exposées à la toxicité
   par accumulation : le tableau ressemble à celui d'une intoxication aiguë
@@ -1421,8 +1429,8 @@ propre leçon.
   indésirable. Beaucoup d'interactions sont évitables : on relit l'ordonnance entière.
 - Anaphylaxie : une sensibilisation silencieuse, puis un accident dans les minutes ou les
   heures qui suivent une prise. Elle est possible dès la première prise connue.
-- Devant une anaphylaxie, avec ou sans IgE : arrêter le médicament, appeler (le 15 ou le 112 en
-  ville), **adrénaline dans le muscle de la cuisse**, allonger.
+- Devant une anaphylaxie, avec ou sans IgE : arrêter le médicament, **adrénaline dans le muscle
+  de la cuisse** pendant qu'on appelle (le 15 ou le 112 en ville), allonger.
 - Après : tous les suspects évités dès maintenant, deux stylos d'adrénaline, bilan allergologique à
   distance. Le médicament en cause n'est plus prescrit, sauf exception à l'hôpital.
 - **Éruption avec peau douloureuse, cloques, fièvre ou bouche à vif : arrêt du suspect et urgences**. Le

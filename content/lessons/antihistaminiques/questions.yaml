@@ -35,7 +35,7 @@ questions:
   - id: q-rein
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Un patient fictif filtre à 40 mL/min. Quelle dose de cétirizine ?"
+    stem: "Un patient fictif filtre à 40 mL/min. Aucun autre traitement ne convient. Quelle dose de cétirizine ?"
     options:
       - { text: "10 mg par jour" }
       - { text: "5 mg par jour", correct: true }
@@ -51,15 +51,15 @@ questions:
     options:
       - { text: "Un potassium bas", correct: true }
       - { text: "Une prise avec un autre médicament qui allonge le QT", correct: true }
-      - { text: "Une tension artérielle bien équilibrée par un sartan" }
-      - { text: "Une mort subite dans la famille proche", correct: true }
-    explanation: "Les trois autres situations favorisent les torsades de pointes. L'hypertension équilibrée, seule, n'est pas une contre-indication."
+      - { text: "Une rhinite allergique au pollen" }
+      - { text: "Une mort subite d'origine cardiaque dans la famille", correct: true }
+    explanation: "Un potassium bas, un autre médicament du QT et une mort subite d'origine cardiaque dans la famille augmentent le risque de torsades de pointes. Une pathologie cardiovasculaire connue, un QT long et un pouls très lent la contre-indiquent aussi."
     sources: [rcp-hydroxyzine]
 
   - id: q-dose-max
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Un patient fictif de 82 ans reçoit des comprimés d'hydroxyzine à 25 mg. Combien de comprimés par jour ne faut-il jamais dépasser ?"
+    stem: "Un patient fictif de 82 ans reçoit des comprimés d'hydroxyzine à 25 mg. Quel est le nombre maximal de comprimés par jour ?"
     answer: "2"
     explanation: "La dose maximale est de 50 mg par jour chez la personne âgée : 50 ÷ 25 = 2. Mieux vaut encore l'éviter à cet âge."
     sources: [rcp-hydroxyzine]
@@ -67,13 +67,13 @@ questions:
   - id: q-ramipril
     type: qru
     tracks: [medecine, pharmacie, infirmier, odontologie]
-    stem: "Une femme fictive sous ramipril a la langue qui gonfle depuis une heure. Pas de plaque, pas de démangeaison. Que faire ?"
+    stem: "Une femme fictive sous ramipril a la langue qui gonfle depuis une heure. Pas de plaque, pas de démangeaison, pas de malaise ; elle respire bien. Que faire ?"
     options:
       - { text: "Donner une cétirizine et la revoir demain" }
-      - { text: "Appeler le 15 en citant le ramipril", correct: true }
+      - { text: "Appeler le 15 en citant le ramipril, et ne plus en donner", correct: true }
       - { text: "Donner un corticoïde et la laisser rentrer" }
-    explanation: "Un angiœdème à bradykinine est possible. L'antihistaminique et le corticoïde le traitent mal, et la gorge peut se fermer."
-    sources: [sfmu-anaphylaxie-2016]
+    explanation: "Un angiœdème à bradykinine est possible. L'antihistaminique et le corticoïde agissent mal, et la gorge peut se fermer. Elle ne reprendra plus jamais d'inhibiteur de l'enzyme de conversion. Un sifflement, un malaise ou une tension basse feraient injecter l'adrénaline dans le muscle de la cuisse, sans attendre."
+    sources: [sfmu-anaphylaxie-2016, rcp-ramipril, pnds-aoh-2021]
 
   - id: q-paumes
     type: qru
@@ -94,7 +94,7 @@ questions:
       - { text: "Une cétirizine" }
       - { text: "Un corticoïde" }
       - { text: "De l'adrénaline dans le muscle de la cuisse", correct: true }
-    explanation: "Peau, respiration et malaise : c'est une anaphylaxie. L'antihistaminique ne remonte ni la tension ni les bronches."
+    explanation: "Peau, respiration et malaise : c'est une anaphylaxie. L'antihistaminique ne remonte pas la tension et n'ouvre pas les bronches."
     sources: [sfmu-anaphylaxie-2016]
 
   - id: q-urticaire
@@ -105,5 +105,27 @@ questions:
       - { text: "Ajouter un second antihistaminique" }
       - { text: "Prednisone tous les jours pendant six mois" }
       - { text: "Augmenter la même molécule, jusqu'à 4 fois la dose", correct: true }
-    explanation: "On augmente avant de changer. Cet usage dépasse la dose du RCP : il se fait sur prescription."
-    sources: [urticaire-2026]
+    explanation: "On augmente avant de changer. C'est hors AMM : sur ordonnance, après avoir vérifié le rein, car la cétirizine s'élimine par lui."
+    sources: [urticaire-2026, sfd-ucs-2019, rcp-cetirizine]
+
+  - id: q-toux-enfant
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un père fictif demande un sirop à l'oxomémazine pour la toux sèche de son fils de 18 mois. Que répondre ?"
+    options:
+      - { text: "Oui, à demi-dose" }
+      - { text: "Non : elle est contre-indiquée avant 2 ans", correct: true }
+      - { text: "Oui, mais seulement le soir, pour qu'il dorme" }
+    explanation: "L'oxomémazine est un antihistaminique de première génération, contre-indiqué avant 2 ans. On cherche la cause de la toux."
+    sources: [rcp-oxomemazine]
+
+  - id: q-macrolide
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Une femme fictive prend de la mizolastine pour son rhume des foins. On lui prescrit de la clarithromycine, un macrolide. Son rein filtre bien. Que proposer ?"
+    options:
+      - { text: "Garder la mizolastine : elle est de deuxième génération" }
+      - { text: "Remplacer la mizolastine par l'hydroxyzine" }
+      - { text: "Remplacer la mizolastine par la cétirizine, avec l'accord du médecin", correct: true }
+    explanation: "La mizolastine est contre-indiquée avec un macrolide pris par la bouche. L'hydroxyzine allonge aussi le QT. La cétirizine n'a pas cette alerte."
+    sources: [rcp-mizolastine, rcp-hydroxyzine, rcp-cetirizine]

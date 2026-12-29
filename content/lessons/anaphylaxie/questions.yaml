@@ -47,7 +47,7 @@ questions:
     stem: "Une femme fictive en anaphylaxie, enceinte de 8 mois, se sent partir. Quelle position ?"
     options:
       - { text: "Sur le côté gauche", correct: true }
-      - { text: "Debout, soutenue" }
+      - { text: "Sur le dos, jambes à plat" }
       - { text: "Assise, tête entre les genoux" }
     explanation: "Sur le côté gauche, l'utérus ne comprime plus la grosse veine : le sang revient au cœur."
     sources: [sfmu-anaphylaxie-2016]
@@ -83,7 +83,7 @@ questions:
       - { text: "Une anaphylaxie qui commence" }
       - { text: "Un malaise vagal", correct: true }
       - { text: "Une urticaire" }
-    explanation: "Pouls lent, aucun allergène, retour rapide à la normale. On surveille quand même : au moindre signe de peau ou de respiration, on change d'avis."
+    explanation: "Pouls lent, aucun allergène connu, retour rapide à la normale. On surveille quand même : au moindre signe de peau ou de respiration, on change d'avis."
     sources: [sfmu-anaphylaxie-2016]
 
   - id: q-surveillance
@@ -93,14 +93,15 @@ questions:
     options:
       - { text: "16 h, s'il se sent bien" }
       - { text: "20 h : six heures après le début" }
+      - { text: "21 h : six heures après la fin des signes" }
       - { text: "3 h du matin : douze heures après la fin des signes", correct: true }
-    explanation: "Six heures après la fin des signes est le minimum. Une atteinte grave de la circulation demande 12 à 24 heures."
-    sources: [sfmu-anaphylaxie-2016]
+    explanation: "On compte depuis la fin des signes. Six heures (21 h) suffisent pour une réaction sans gravité. Un choc est une atteinte grave de la circulation : 12 à 24 heures, donc 3 h du matin au plus tôt."
+    sources: [sfmu-anaphylaxie-2016, has-anaphylaxie-2013]
 
   - id: q-dilution
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "On dilue 1 mg d'adrénaline dans 20 mL. Combien de mL contiennent 50 µg ?"
+    stem: "On ajoute 19 mL de sérum salé à une ampoule de 1 mg (1 mL) d'adrénaline : 20 mL au total. Combien de mL contiennent 50 µg ?"
     answer: "1"
     explanation: "1 mg = 1 000 µg. 1 000 ÷ 20 = 50 µg par mL. Cette petite dose dans la veine est réservée à une équipe entraînée."
     sources: [sfmu-anaphylaxie-2016]
@@ -123,3 +124,35 @@ questions:
       - { text: "Passer à un corticoïde" }
     explanation: "On répète après 5 à 10 minutes si la réponse est insuffisante, et on remplit rapidement : 20 mL/kg."
     sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-stylo-poids
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un enfant fictif de 27 kg sort de l'hôpital après une anaphylaxie. Selon les RCP actuels, que prescrire ?"
+    options:
+      - { text: "Un stylo de 150 µg" }
+      - { text: "Deux stylos de 150 µg", correct: true }
+      - { text: "Deux stylos de 300 µg" }
+      - { text: "Deux stylos de 500 µg" }
+    explanation: "De 15 à 30 kg : 150 µg. Au-dessus de 30 kg : 300 µg. Et toujours deux stylos, car une seule injection peut ne pas suffire."
+    sources: [rcp-epipen, rcp-anapen, rcp-jext]
+
+  - id: q-tension-enfant
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un enfant fictif de 6 ans vient de manger une cacahuète. Au-dessous de quelle pression systolique (en mmHg) sa tension est-elle basse ?"
+    answer: "82"
+    explanation: "De 1 à 10 ans : 70 + (2 × l'âge), soit 70 + 12 = 82 mmHg. Chez l'enfant, la tension chute tard : un malaise ou un corps tout mou compte déjà comme « circulation touchée », et on n'attend pas le tensiomètre."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-arret
+    type: qru
+    tracks: [all]
+    stem: "Après une piqûre de guêpe et une injection d'adrénaline, un homme fictif ne répond plus. Il ne respire que par quelques gros soupirs espacés. Que faire ?"
+    options:
+      - { text: "Le mettre en position latérale de sécurité et attendre les secours" }
+      - { text: "Lui lever les jambes et prendre sa tension" }
+      - { text: "Masser le cœur tout de suite, faire appeler le 15 et chercher un défibrillateur", correct: true }
+      - { text: "Attendre 5 minutes, puis utiliser le second stylo" }
+    explanation: "Il ne répond pas et ne respire pas normalement : c'est un arrêt cardiaque. La position latérale est pour celui qui respire normalement."
+    sources: [psc-2026]

@@ -14,18 +14,18 @@ questions:
     tracks: [all]
     stem: "Un adulte fictif a pris 40 mg de prednisone pendant 5 jours pour une crise d'asthme. Comment arrêter ?"
     options:
-      - { text: "Par paliers de 1 mg par mois" }
+      - { text: "Par paliers de 10 % tous les 8 à 15 jours" }
       - { text: "Sans palier", correct: true }
       - { text: "Après un dosage du cortisol" }
-    explanation: "En 5 jours, la surrénale n'a pas eu le temps de s'endormir. Les deux textes sont d'accord."
-    sources: [ese-corticoides-2024, rcp-prednisone]
+    explanation: "Moins de 10 jours : arrêt sans palier, selon le RCP de la prednisone. Les paliers de 10 % valent à partir de 10 jours."
+    sources: [rcp-prednisone]
 
   - id: q-dix-pourcent
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Un patient fictif passe à 9 mg de prednisone par jour, avec des comprimés de 5 mg et de 1 mg. Combien de comprimés prend-il en tout chaque matin, au minimum ?"
-    answer: "5"
-    explanation: "Un comprimé de 5 mg et quatre de 1 mg : 5 comprimés. Neuf comprimés de 1 mg feraient la même dose, mais on se trompe plus facilement."
+    stem: "Un patient fictif prend 20 mg de prednisone par jour. Son ordonnance baisse la dose de 10 %, avec des comprimés de 5 mg et de 1 mg. Combien de comprimés entiers prend-il en tout chaque matin, au minimum ?"
+    answer: "6"
+    explanation: "10 % de 20 mg font 2 mg : la nouvelle dose est 18 mg. Trois comprimés de 5 mg et trois de 1 mg : 6 comprimés. On l'écrit en milligrammes et en nombre de comprimés."
     sources: [rcp-prednisone]
 
   - id: q-signes
@@ -43,10 +43,10 @@ questions:
   - id: q-urgence
     type: qru
     tracks: [all]
-    stem: "Une femme fictive a arrêté seule sa prednisone il y a une semaine, après un an. Elle vomit, elle est confuse, sa tension est à 70/40 mmHg. Que donner en premier ?"
+    stem: "Une femme fictive a arrêté seule sa prednisone il y a une semaine, après un an. Elle vomit, elle est confuse, sa tension est à 70/40 mmHg. Le 15 est prévenu. Que donner en premier ?"
     options:
       - { text: "Un antivomitif par la bouche" }
-      - { text: "Rien avant le résultat du cortisol" }
+      - { text: "Du sérum salé seul, puis un corticoïde si le cortisol revient bas" }
       - { text: "De l'hydrocortisone par injection, et du sérum salé", correct: true }
       - { text: "Un comprimé de prednisone" }
     explanation: "C'est une insuffisance surrénale aiguë jusqu'à preuve du contraire. On traite avant le laboratoire, par la veine ou le muscle : le comprimé serait vomi."
@@ -57,10 +57,10 @@ questions:
     tracks: [all]
     stem: "Une femme fictive prend 15 mg de prednisone par jour depuis un an. Elle a 38,5 °C et une angine ; elle mange et boit, sa tension est normale. Que prévoit la règle du petit stress ?"
     options:
-      - { text: "Doubler la dose" }
-      - { text: "Garder 15 mg et surveiller", correct: true }
+      - { text: "Doubler la dose, sans examen si elle va mieux" }
+      - { text: "Garder 15 mg, et la faire examiner le jour même", correct: true }
       - { text: "Redescendre à 5 mg pour aider ses défenses" }
-    explanation: "À partir de 10 mg par jour, un petit stress est en général couvert. Si elle vomit ou si sa tension baisse, tout change : injection."
+    explanation: "À partir de 10 mg par jour, un petit stress est en général couvert. Mais le corticoïde peut masquer une infection : toute fièvre se fait examiner le jour même (conseil du site). Si elle vomit, a la diarrhée ou la tension basse, tout change : injection."
     sources: [ese-corticoides-2024]
 
   - id: q-cortisol-inter
@@ -71,8 +71,8 @@ questions:
       - { text: "Garder la dose et redoser dans quelques semaines à quelques mois", correct: true }
       - { text: "Arrêter aujourd'hui" }
       - { text: "Passer à 20 mg" }
-    explanation: "Entre 150 et 300 nmol/L, la surrénale se réveille mais ne suffit peut-être pas encore."
-    sources: [ese-corticoides-2024]
+    explanation: "Dans tous les textes, 220 nmol/L est un résultat intermédiaire : la surrénale se réveille mais ne suffit peut-être pas encore. Le spécialiste peut demander un test de stimulation."
+    sources: [ese-corticoides-2024, sfe-insuffisance-surrenale-2018]
 
   - id: q-sevrage
     type: qru
@@ -93,5 +93,38 @@ questions:
       - { text: "Qu'il ne prend plus rien depuis la veille" }
       - { text: "Qu'une hydrocortisone injectable est prescrite", correct: true }
       - { text: "Qu'il a pris 10 mg de prednisone la veille au soir" }
-    explanation: "Une opération sous anesthésie générale est un stress important : 100 mg d'hydrocortisone au début, puis 200 mg sur 24 heures."
-    sources: [ese-corticoides-2024]
+    explanation: "Une opération sous anesthésie générale est un stress important : 100 mg d'hydrocortisone au début, puis 200 mg sur 24 heures. Le RCP donne en exemple 300 mg ce jour-là."
+    sources: [ese-corticoides-2024, rcp-hydrocortisone]
+
+  - id: q-deux-semaines
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive a pris 40 mg de prednisone par jour pendant 2 semaines. La maladie est calme. Comment arrêter ?"
+    options:
+      - { text: "Sans palier : la cure a duré moins de 3 semaines" }
+      - { text: "Par paliers, sur prescription", correct: true }
+      - { text: "Sans palier, après un dosage du cortisol" }
+    explanation: "À partir de 10 jours, le RCP demande des paliers. La recommandation de 2024 accepte un arrêt sans palier jusqu'à 3 à 4 semaines, avec un niveau de preuve très faible : le RCP passe d'abord."
+    sources: [rcp-prednisone, ese-corticoides-2024]
+
+  - id: q-apres-arret
+    type: qru
+    tracks: [all]
+    stem: "Un homme fictif a fini il y a 3 mois un an de prednisone. Il sera opéré demain sous anesthésie générale. Que faire ?"
+    options:
+      - { text: "Rien : il ne prend plus de corticoïde" }
+      - { text: "Reprendre 5 mg de prednisone le matin de l'opération" }
+      - { text: "Le dire à l'anesthésiste : une hydrocortisone injectable peut être nécessaire", correct: true }
+    explanation: "La surrénale met le plus souvent 6 à 12 mois à se réveiller. Une opération est un stress important : 5 mg par la bouche ne suffisent pas."
+    sources: [rcp-prednisone, uness-insuffisance-surrenale, ese-corticoides-2024]
+
+  - id: q-enfant-dose
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un enfant fictif de 3 ans a une insuffisance surrénale. Il vomit, il est pâle et somnolent. Quelle première dose d'hydrocortisone injectable, selon la HAS ?"
+    options:
+      - { text: "25 mg" }
+      - { text: "50 mg", correct: true }
+      - { text: "100 mg" }
+    explanation: "Moins de 1 an : 25 mg. De 1 à 6 ans : 50 mg. Au-delà de 6 ans : 100 mg. On appelle le 15 ou le 112, et on mesure son sucre : il peut être bas."
+    sources: [has-pnds-hypophyse-2021]
