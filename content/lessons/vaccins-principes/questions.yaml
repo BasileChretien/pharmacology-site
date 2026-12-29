@@ -22,8 +22,8 @@ questions:
       - { text: "Au moins 4 semaines après le vaccin de la varicelle", correct: true }
       - { text: "Dans un an" }
       - { text: "Jamais, les deux vaccins s'opposent" }
-    explanation: "Deux vaccins vivants viraux se font le même jour, ou à 4 semaines d'écart."
-    sources: [calendrier-2026]
+    explanation: "Deux vaccins vivants faits de virus se font le même jour, ou à 4 semaines d'écart. Les RCP du ROR et de la varicelle écrivent un mois."
+    sources: [calendrier-2026, rcp-priorix, rcp-varivax]
 
   - id: dose-ancienne
     type: qru
@@ -43,9 +43,9 @@ questions:
     stem: "Quatre jours après son vaccin rotavirus, un nourrisson pleure par crises, vomit et a du sang dans la couche. Que dire aux parents ?"
     options:
       - { text: "D'aller aux urgences maintenant", correct: true }
-      - { text: "D'attendre 24 heures, c'est un effet banal" }
-      - { text: "De donner du paracétamol et une soupe de carottes" }
-      - { text: "De noter les signes pour la prochaine consultation" }
+      - { text: "De reprendre rendez-vous demain si les pleurs continuent" }
+      - { text: "De donner du paracétamol et des solutés de réhydratation" }
+      - { text: "De ne plus faire les doses suivantes, sans autre mesure" }
     explanation: "Ces signes évoquent une invagination de l'intestin, plus fréquente dans les 7 jours après ce vaccin."
     sources: [ema-rotarix]
 
@@ -66,11 +66,11 @@ questions:
     tracks: [medecine, pharmacie, infirmier, maieutique]
     stem: "Un vaccin hexavalent a gelé contre la paroi du réfrigérateur. Il a dégelé et paraît normal. Que faire ?"
     options:
-      - { text: "L'utiliser dans l'heure" }
+      - { text: "L'utiliser dans les 8 heures" }
       - { text: "Le secouer puis l'utiliser" }
       - { text: "Le remettre à 5 °C pour demain" }
-      - { text: "Ne pas l'utiliser et contacter la pharmacie", correct: true }
-    explanation: "Un vaccin qui a gelé peut avoir perdu son effet, même s'il paraît intact."
+      - { text: "L'isoler, sans l'utiliser", correct: true }
+    explanation: "Son RCP dit de ne pas le congeler. Un vaccin qui a gelé peut avoir perdu son effet, même s'il paraît intact. On l'isole et on contacte la pharmacie."
     sources: [rcp-priorix, ema-hexyon]
 
   - id: immunodeprime-grippe
@@ -90,7 +90,7 @@ questions:
     tracks: [medecine, pharmacie, infirmier, maieutique]
     stem: "Complétez en un mot : le BCG s'injecte strictement par voie…"
     answer: "intradermique"
-    explanation: "Injecté trop profond, il favorise l'ulcération, l'abcès et l'inflammation des ganglions."
+    explanation: "Injecté trop profond, il risque plus de donner une plaie qui suinte, un abcès ou des ganglions gonflés."
     sources: [rcp-bcg]
 
   - id: ror-grossesse
@@ -120,9 +120,9 @@ questions:
   - id: ror-date-arret
     type: calcul
     tracks: [medecine, pharmacie, infirmier, maieutique]
-    stem: "Une femme a reçu son dernier rituximab le 1er mars. Combien de mois au minimum doit-elle attendre avant un vaccin vivant ?"
-    answer: "6"
-    explanation: "Après le rituximab : 6 mois au moins, donc pas avant le 1er septembre. Après la plupart des autres traitements : 3 mois au moins."
+    stem: "Une femme a reçu son dernier rituximab le 1er mars. Nous sommes le 1er juin. Combien de mois au minimum doit-elle encore attendre avant un vaccin vivant ?"
+    answer: "3"
+    explanation: "Après le rituximab : 6 mois au moins, donc pas avant le 1er septembre. Trois mois sont passés, il en reste trois. Après les autres traitements : 3 mois au moins, sauf délai plus long dans leur RCP."
     sources: [hcsp-immunodeprimes-2014]
 
   - id: nourrisson-expose
@@ -134,8 +134,8 @@ questions:
       - { text: "Le rotavirus" }
       - { text: "Le pneumocoque", correct: true }
       - { text: "Le BCG" }
-    explanation: "Rotavirus et BCG sont vivants. L'anticorps de la mère circule encore chez le bébé : il faut attendre 5 mois après la dernière injection."
-    sources: [ema-humira, calendrier-2026]
+    explanation: "Rotavirus et BCG sont vivants. L'anticorps de la mère circule encore chez le bébé : il faut attendre 5 mois après la dernière injection. Avec l'infliximab, ce serait 12 mois après la naissance."
+    sources: [ema-humira, ema-infliximab, calendrier-2026]
 
   - id: plaques-sifflement
     type: qru
@@ -148,3 +148,27 @@ questions:
       - { text: "Du salbutamol inhalé seul" }
     explanation: "Peau et voies respiratoires touchées en quelques minutes : c'est une anaphylaxie. L'adrénaline passe avant tout le reste, avec l'appel du 15."
     sources: [ema-comirnaty]
+
+  - id: enfant-corticoide
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un enfant de 20 kg prend 30 mg de prednisone par jour depuis trois semaines. Il lui manque une dose de ROR. Que faire ?"
+    options:
+      - { text: "Vacciner : il est sous le seuil de 2 mg/kg par jour" }
+      - { text: "Ne pas faire le ROR maintenant", correct: true }
+      - { text: "Vacciner avec une demi-dose" }
+      - { text: "Arrêter la prednisone aujourd'hui, puis vacciner demain" }
+    explanation: "Il reçoit 1,5 mg/kg par jour. Mais au-delà de 10 kg, le seuil est de plus de 20 mg par jour, depuis plus de 2 semaines : le ROR, vivant, est contre-indiqué. On n'arrête jamais seul un corticoïde."
+    sources: [calendrier-2026]
+
+  - id: anti-d-puis-ror
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Une mère RH négatif reçoit une anti-D après l'accouchement. Elle n'a eu qu'une dose de ROR. Quand faire la seconde ?"
+    options:
+      - { text: "Avant la sortie de la maternité" }
+      - { text: "À 4 semaines, comme entre deux vaccins vivants" }
+      - { text: "Trois mois après l'anti-D", correct: true }
+      - { text: "Après la fin de l'allaitement" }
+    explanation: "L'anti-D est une immunoglobuline : elle peut affaiblir l'effet d'un vaccin vivant pendant 3 mois. Sans anti-D ni transfusion, on vaccine de préférence avant la sortie. L'allaitement n'empêche rien."
+    sources: [rcp-rhophylac, calendrier-2026]

@@ -8,9 +8,9 @@ questions:
     options:
       - { text: "Linge non lavé", correct: true }
       - { text: "Contact non traité", correct: true }
-      - { text: "Une allergie au médicament" }
-      - { text: "Seconde dose oubliée", correct: true }
-    explanation: "Traiter la personne ne suffit pas."
+      - { text: "La démangeaison habituelle après un traitement réussi" }
+      - { text: "Seconde prise prévue par le prescripteur, mais oubliée", correct: true }
+    explanation: "Traiter la personne ne suffit pas : le linge et les contacts se traitent le même jour. La démangeaison peut durer 4 semaines, mais elle ne creuse pas de nouveaux sillons. La seconde prise n'est pas dans tous les textes : le prescripteur la décide ; s'il l'a prévue, on ne l'oublie pas."
     sources: [omedit-gale-2025]
 
   - id: q-pa-mains
@@ -44,14 +44,14 @@ questions:
   - id: q-pa-bebe
     type: qru
     tracks: [medecine, pharmacie, maieutique, infirmier]
-    stem: "Nourrisson de 5 mois, 7 kg, gale. Quel traitement ?"
+    stem: "Nourrisson fictif de 5 mois, 7 kg, gale. Quel traitement, sous étroite surveillance médicale ?"
     options:
-      - { text: "Ivermectine, un comprimé" }
-      - { text: "Aucun avant 2 ans" }
-      - { text: "Ivermectine, un demi-comprimé" }
-      - { text: "Perméthrine en crème, à la dose de son âge", correct: true }
-    explanation: "L'ivermectine demande 15 kg ; la perméthrine est possible dès 2 mois."
-    sources: [omedit-gale-2025]
+      - { text: "Ivermectine, un demi-comprimé écrasé, une fois" }
+      - { text: "Perméthrine, 3,75 g, du cou aux orteils seulement" }
+      - { text: "Perméthrine, 30 g, visage et cuir chevelu compris" }
+      - { text: "Perméthrine, 3,75 g, visage et cuir chevelu compris", correct: true }
+    explanation: "L'ivermectine demande 15 kg ; la perméthrine est possible dès 2 mois. De 2 mois à 1 an : 3,75 g, une noisette. Chez l'enfant, on traite aussi le visage, les oreilles et le cuir chevelu, sauf autour des yeux et de la bouche."
+    sources: [rcp-permethrine, omedit-gale-2025]
 
   - id: q-pa-prurit
     type: qru
@@ -86,7 +86,7 @@ questions:
       - { text: "L'albendazole", correct: true }
       - { text: "Le métronidazole" }
       - { text: "La spiramycine" }
-    explanation: "Test de grossesse avant de commencer, contraception pendant le traitement."
+    explanation: "Test de grossesse avant de commencer. Contraception pendant le traitement, puis 6 mois après chez la femme, 3 mois après chez l'homme."
     sources: [rcp-albendazole]
 
   - id: q-pa-poux
@@ -98,19 +98,19 @@ questions:
       - { text: "Un spray" }
       - { text: "Un peigne fin", correct: true }
       - { text: "Un second traitement après 7 à 10 jours", correct: true }
-    explanation: "Le spray peut déclencher une crise."
+    explanation: "Le spray est contre-indiqué en cas d'asthme. La lotion de diméticone se tient loin de toute flamme."
     sources: [poux-sfd-2019, poux-inrs-2024]
 
   - id: q-pa-loa
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Avant l'ivermectine, pourquoi demander un séjour en Afrique centrale ?"
+    stem: "Gale. Avant de prendre l'ivermectine prescrite, une femme dit avoir vécu en forêt, en Afrique centrale. Que faire ?"
     options:
-      - { text: "La gale y résiste à l'ivermectine" }
-      - { text: "Le paludisme empêche son absorption" }
-      - { text: "Il faut y doubler la dose" }
-      - { text: "Un ver de là-bas la rend dangereuse", correct: true }
-    explanation: "Chez une personne qui porte beaucoup de Loa loa, des atteintes graves du cerveau ont été décrites."
+      - { text: "La donner : ce séjour ne change rien" }
+      - { text: "En donner la moitié, puis surveiller" }
+      - { text: "La donner avec un repas, pour la diluer" }
+      - { text: "Ne pas la donner avant l'avis d'un spécialiste", correct: true }
+    explanation: "Chez une personne qui porte beaucoup de vers Loa loa, des atteintes graves du cerveau ont été décrites. Le RCP demande des précautions particulières ; attendre l'avis d'un spécialiste est le conseil du site. Une crème convient contre la gale."
     sources: [rcp-ivermectine]
 
   - id: q-pa-cible
@@ -121,9 +121,9 @@ questions:
       - { text: "Ivermectine : canaux chlorure", correct: true }
       - { text: "Perméthrine : canaux sodium", correct: true }
       - { text: "Albendazole : tubuline", correct: true }
-      - { text: "Ivermectine : ribosome" }
-    explanation: "Le ribosome est la cible de certains antibiotiques."
-    sources: [rcp-ivermectine, rcp-permethrine, rcp-albendazole]
+      - { text: "Praziquantel : fabrication des folates" }
+    explanation: "Le praziquantel agit sur l'enveloppe du schistosome. Les folates sont la cible de la pyriméthamine et de la sulfadiazine."
+    sources: [rcp-ivermectine, rcp-permethrine, rcp-albendazole, rcp-praziquantel, rcp-pyrimethamine]
 
   - id: q-pa-anguille
     type: qru
@@ -168,3 +168,35 @@ questions:
     answer: "4"
     explanation: "40 × 60 = 2 400 mg. 2 400 ÷ 600 = 4 comprimés."
     sources: [rcp-praziquantel]
+
+  - id: q-pa-contact
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Le compagnon d'une personne qui a la gale dort avec elle. Il n'a aucun signe. Le médecin choisit l'ivermectine. Quel plan ?"
+    options:
+      - { text: "Rien tant qu'il n'a pas de signe" }
+      - { text: "Une prise, le même jour que la personne malade", correct: true }
+      - { text: "Une prise, une semaine après la personne malade" }
+      - { text: "Une prise chaque semaine pendant un mois" }
+    explanation: "Un contact de peau prolongé se traite le même jour, même sans signe. Pour un contact sans signe, la fiche de l'OMéDIT (2025) ne prévoit pas de seconde prise."
+    sources: [omedit-gale-2025, hcsp-gale-2012]
+
+  - id: q-pa-cristaux
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Toxoplasmose pendant la grossesse, traitée par pyriméthamine et sulfadiazine. Au jour 6 : douleur du bas du dos et urines rouges. À quoi penser d'abord ?"
+    options:
+      - { text: "À la couleur normale des urines sous ce traitement" }
+      - { text: "À un manque de fer dû à la pyriméthamine" }
+      - { text: "À des cristaux de sulfadiazine dans les voies urinaires", correct: true }
+      - { text: "À une bilharziose, à traiter par le praziquantel" }
+    explanation: "La sulfadiazine peut former des cristaux et des calculs. Appel le jour même (délai : conseil du site). On les prévient en buvant assez pour uriner 2 litres par jour, avec des urines rendues alcalines sur ordonnance."
+    sources: [rcp-sulfadiazine]
+
+  - id: q-pa-amibe-enfant
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Amibiase. Enfant fictif de 20 kg, métronidazole 30 mg/kg par jour, en 3 prises. Combien de mg par prise ?"
+    answer: "200"
+    explanation: "30 × 20 = 600 mg par jour. 600 ÷ 3 = 200 mg par prise, pendant 7 jours. Avant 6 ans : pas de comprimé, une autre forme."
+    sources: [rcp-metronidazole]

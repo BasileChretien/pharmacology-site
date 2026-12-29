@@ -8,10 +8,10 @@ questions:
     options:
       - { text: "Choisir un corticoïde à action plus longue" }
       - { text: "Arrêter le ritonavir la veille" }
-      - { text: "Appeler le prescripteur avant : le geste n'est pas recommandé", correct: true }
-      - { text: "La faire, la dose reste locale" }
-    explanation: "Le ritonavir bloque la destruction du corticoïde."
-    sources: [has-vih-2024]
+      - { text: "Appeler le prescripteur avant le geste", correct: true }
+      - { text: "La faire : la dose reste locale" }
+    explanation: "Le ritonavir bloque la destruction du corticoïde : l'infiltration n'est pas recommandée. Un autre corticoïde détruit par la même enzyme s'accumulerait aussi. Et on n'arrête jamais seul une partie du traitement."
+    sources: [has-vih-2024, ema-darunavir]
 
   - id: q-vih-etapes
     type: qrm
@@ -30,9 +30,9 @@ questions:
     tracks: [all]
     stem: "Test confirmé, 620 CD4/µL, aucun signe. Faut-il traiter ?"
     options:
-      - { text: "Oui, comme toute personne qui vit avec le VIH", correct: true }
-      - { text: "Non, on attend 200 CD4" }
-      - { text: "Non, on attend un signe" }
+      - { text: "Oui, dès maintenant et à vie", correct: true }
+      - { text: "Non, on attend que les CD4 passent sous 200/µL" }
+      - { text: "Non, on attend un premier signe" }
       - { text: "Oui, pendant 6 mois seulement" }
     explanation: "Le traitement protège la personne et évite la transmission."
     sources: [has-vih-2024]
@@ -64,7 +64,7 @@ questions:
   - id: q-vih-abc
     type: qroc
     tracks: [medecine, pharmacie]
-    stem: "Complétez : le médicament du VIH que l'on ne donne qu'après un test HLA-B*57:01 est l'…"
+    stem: "Quel médicament du VIH ne se donne qu'après un test HLA-B*57:01 ?"
     answer: "abacavir"
     explanation: "L'allergie peut être mortelle, surtout à la reprise."
     sources: [has-vih-2024]
@@ -108,7 +108,7 @@ questions:
   - id: q-vih-grossesse
     type: qru
     tracks: [maieutique, medecine, pharmacie, infirmier]
-    stem: "Test positif à 27 semaines de grossesse. Quand traiter ?"
+    stem: "Test positif à 27 SA (semaines d'aménorrhée). Quand traiter ?"
     options:
       - { text: "Après l'accouchement" }
       - { text: "Après un mois de bilan" }
@@ -132,10 +132,10 @@ questions:
   - id: q-vih-calcul
     type: calcul
     tracks: [pharmacie, infirmier, medecine]
-    stem: "Rifampicine pendant 24 semaines. Le dolutégravir passe à 50 mg deux fois par jour, jusqu'à 2 semaines après la fin de la rifampicine. Combien de comprimés à 50 mg faut-il pour toute cette période ?"
+    stem: "Rifampicine pendant 24 semaines. Le dolutégravir passe à 50 mg deux fois par jour, jusqu'à 2 semaines après la fin de la rifampicine. Tout le dolutégravir est pris en comprimés de 50 mg seul, sans comprimé combiné. Combien de comprimés faut-il pour toute cette période ?"
     answer: "364"
-    explanation: "24 + 2 = 26 semaines, soit 182 jours. 182 × 2 = 364 comprimés."
-    sources: [has-vih-2024]
+    explanation: "24 + 2 = 26 semaines, soit 182 jours. 182 × 2 = 364 comprimés. Sous Dovato, qui contient déjà 50 mg de dolutégravir, il en faudrait 182 : un comprimé seul par jour, environ 12 heures après Dovato."
+    sources: [has-vih-2024, ema-dolutegravir-lamivudine]
 
   - id: q-vih-soin
     type: qru
@@ -158,8 +158,8 @@ questions:
       - { text: "Le darunavir avec le cobicistat" }
       - { text: "Le dolutégravir, 50 mg deux fois par jour", correct: true }
       - { text: "La doravirine à dose habituelle" }
-    explanation: "La carbamazépine est un inducteur. Avec le dolutégravir, doubler la dose suffit. Le bictégravir n'est pas recommandé, et le darunavir avec cobicistat est contre-indiqué."
-    sources: [ema-dolutegravir-lamivudine, ema-bictegravir, ema-darunavir]
+    explanation: "La carbamazépine est un inducteur. Avec le dolutégravir, on double la dose, si le virus ne résiste pas aux inhibiteurs de l'intégrase. Le bictégravir n'est pas recommandé. La doravirine et le darunavir avec cobicistat sont contre-indiqués."
+    sources: [ema-dolutegravir-lamivudine, ema-dolutegravir, ema-bictegravir, ema-darunavir, ema-doravirine]
 
   - id: q-vih-creat
     type: qru
@@ -167,8 +167,20 @@ questions:
     stem: "Un mois après le début du dolutégravir, la créatinine a un peu monté, puis reste stable. Il ne prend pas de ténofovir et va bien. Votre première idée ?"
     options:
       - { text: "Une atteinte du rein : arrêt immédiat" }
-      - { text: "Un effet attendu : le rein en rejette moins, mais filtre aussi bien", correct: true }
-      - { text: "Une allergie qui commence" }
-      - { text: "Une résistance du virus" }
-    explanation: "Le dolutégravir et le bictégravir freinent la sortie de la créatinine dans l'urine. On contrôle, sans arrêter seul. Sous TDF, on chercherait une vraie atteinte du rein."
+      - { text: "Un effet attendu du médicament, sans atteinte du rein", correct: true }
+      - { text: "Une allergie qui commence : arrêt immédiat" }
+      - { text: "Une déshydratation causée par le médicament" }
+    explanation: "Le dolutégravir et le bictégravir freinent la sortie de la créatinine dans l'urine, mais le rein filtre aussi bien. On contrôle, sans arrêter seul. Sous TDF, on chercherait une vraie atteinte du rein."
     sources: [ema-dolutegravir-lamivudine, has-vih-2024]
+
+  - id: q-vih-abc-allergie
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une femme fictive prend de l'abacavir depuis 11 jours. Son test HLA-B*57:01 était négatif. Ce matin : fièvre, plaques sur la peau, mal de ventre. Son comprimé du jour n'est pas encore pris. Que lui dire ?"
+    options:
+      - { text: "Le prendre, puis consulter dans la semaine" }
+      - { text: "Ne pas le prendre, et appeler le médecin tout de suite", correct: true }
+      - { text: "Le prendre : un test négatif écarte cette allergie" }
+      - { text: "Sauter ce comprimé, et reprendre demain si la fièvre tombe" }
+    explanation: "Un test négatif n'écarte pas l'allergie. Au moindre soupçon, on arrête aussitôt, et on ne reprend jamais d'abacavir : la réaction revient en quelques heures et peut tuer. Malaise ou gêne pour respirer : le 15 (conseil du site)."
+    sources: [rcp-abacavir-lamivudine]

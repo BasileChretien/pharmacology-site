@@ -8,10 +8,10 @@ questions:
     options:
       - { text: "L'amphotéricine B en bains de bouche" }
       - { text: "Le gel buccal de miconazole", correct: true }
-      - { text: "Le retrait du dentier la nuit, sans médicament en attendant l'avis" }
-      - { text: "L'arrêt des plats acides en attendant l'avis" }
-    explanation: "Le gel est avalé peu à peu. Le miconazole fait s'accumuler la warfarine : des saignements mortels sont décrits."
-    sources: [rcp-miconazole-buccal]
+      - { text: "La nystatine en suspension" }
+      - { text: "Le brossage du dentier et son retrait la nuit" }
+    explanation: "Le gel est avalé peu à peu. Le miconazole fait s'accumuler la warfarine : des saignements mortels sont décrits. La nystatine et l'amphotéricine B, elles, ne passent presque pas dans le sang."
+    sources: [rcp-miconazole-buccal, rcp-nystatine, rcp-amphotericine-orale]
 
   - id: q-fg-cibles
     type: qrm
@@ -42,11 +42,11 @@ questions:
     tracks: [medecine, pharmacie, infirmier, reeducation]
     stem: "Avant ou pendant la terbinafine par la bouche, que dites-vous ?"
     options:
-      - { text: "« Une prise de sang du foie avant »", correct: true }
+      - { text: "« Une prise de sang avant, pour vérifier le foie »", correct: true }
       - { text: "« Vous pouvez perdre le goût »", correct: true }
       - { text: "« On continue jusqu'à ce que l'ongle soit parfait »" }
       - { text: "« Yeux jaunes : on arrête et on appelle »", correct: true }
-    explanation: "L'ongle sain finit de pousser après l'arrêt."
+    explanation: "Le bilan du foie se fait avant, puis après 4 à 6 semaines. Le goût peut disparaître un temps. Des yeux jaunes signalent le foie. Et l'on n'attend pas un ongle parfait : l'ongle sain finit de pousser après l'arrêt."
     sources: [rcp-terbinafine]
 
   - id: q-fg-enceinte
@@ -55,16 +55,16 @@ questions:
     stem: "Enceinte de 20 semaines, mycose vaginale. Que choisir ?"
     options:
       - { text: "Un traitement local", correct: true }
-      - { text: "Fluconazole 150 mg chaque semaine" }
-      - { text: "Itraconazole" }
-      - { text: "Voriconazole" }
-    explanation: "Par la bouche, le fluconazole expose à plus de fausses couches ; l'itraconazole est contre-indiqué."
-    sources: [rcp-fluconazole, rcp-fenticonazole]
+      - { text: "Fluconazole 150 mg par la bouche, une dose" }
+      - { text: "Terbinafine par la bouche" }
+      - { text: "Aucun traitement avant l'accouchement" }
+    explanation: "Par la bouche, le fluconazole a été associé à plus de fausses couches : pas pendant la grossesse, sauf nécessité absolue. La terbinafine par la bouche n'agit pas sur la mycose vaginale. Un traitement local comme le fenticonazole est possible, sous la surveillance d'un médecin."
+    sources: [rcp-fluconazole, rcp-fenticonazole, rcp-terbinafine]
 
   - id: q-fg-coeur
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Quel antifongique est contre-indiqué en insuffisance cardiaque, sauf infection qui met la vie en jeu ?"
+    stem: "Quel antifongique est contre-indiqué en insuffisance cardiaque, sauf infection sévère ou qui met la vie en jeu ?"
     options:
       - { text: "Terbinafine" }
       - { text: "Éconazole" }
@@ -76,9 +76,9 @@ questions:
   - id: q-fg-calcul
     type: calcul
     tracks: [infirmier, pharmacie, medecine]
-    stem: "Amphotéricine B liposomale, 3 mg/kg par jour. Adulte fictif de 70 kg. Une fois reconstitué, le flacon contient 4 mg/mL. Quel volume prélever, en mL ?"
+    stem: "Amphotéricine B liposomale, 3 mg/kg par jour. Adulte fictif de 70 kg. Une fois reconstitués, les flacons de 50 mg contiennent une suspension à 4 mg/mL. Quel volume prélever au total, en mL ?"
     answer: "52,5"
-    explanation: "3 × 70 = 210 mg. 210 ÷ 4 = 52,5 mL, à diluer ensuite dans du glucose à 5 %."
+    explanation: "3 × 70 = 210 mg. 210 ÷ 4 = 52,5 mL, à diluer ensuite dans du glucose à 5 %. Il faut 5 flacons de 50 mg (210 ÷ 50 = 4,2)."
     sources: [rcp-amphotericine-b]
 
   - id: q-fg-calc2
@@ -98,8 +98,20 @@ questions:
       - { text: "Glucose à 5 %", correct: true }
       - { text: "Ringer lactate" }
       - { text: "Glucose à 5 % avec du chlorure de sodium" }
-    explanation: "Le sérum salé la fait précipiter."
-    sources: [rcp-amphotericine-b]
+    explanation: "Elle n'est pas compatible avec le chlorure de sodium : glucose seulement. La caspofungine, c'est l'inverse : sérum salé ou Ringer-lactate, jamais de glucose."
+    sources: [rcp-amphotericine-b, rcp-caspofungine]
+
+  - id: q-fg-caspo-prep
+    type: qru
+    tracks: [infirmier, pharmacie, medecine]
+    stem: "Vous préparez une perfusion de caspofungine. Quelle poche prenez-vous ?"
+    options:
+      - { text: "Glucose à 5 %, 250 mL" }
+      - { text: "Glucose à 10 %, 250 mL" }
+      - { text: "Chlorure de sodium à 0,9 %, 250 mL", correct: true }
+      - { text: "Celle de l'amphotéricine B liposomale : c'est la même" }
+    explanation: "La caspofungine n'est pas stable dans le glucose. L'amphotéricine B liposomale, elle, ne supporte pas le chlorure de sodium. On relit le soluté à chaque préparation."
+    sources: [rcp-caspofungine, rcp-amphotericine-b]
 
   - id: q-fg-bebe
     type: qru
@@ -110,7 +122,7 @@ questions:
       - { text: "Il ne tue pas Candida chez le nourrisson" }
       - { text: "Il fait vomir avant l'âge de 4 mois" }
       - { text: "Il peut boucher la gorge : risque d'étouffement", correct: true }
-    explanation: "Contre-indiqué avant 4 mois."
+    explanation: "Contre-indiqué avant 4 mois (5 à 6 mois s'il est né prématuré). Le médecin peut choisir un autre produit, comme la nystatine en suspension."
     sources: [rcp-miconazole-buccal]
 
   - id: q-fg-savon
@@ -124,14 +136,14 @@ questions:
   - id: q-fg-seche
     type: qru
     tracks: [all]
-    stem: "Mycose entre les orteils, crème depuis 5 jours, ça ne gratte plus. Que conseiller ?"
+    stem: "Mycose entre les orteils, éconazole en poudre depuis 5 jours, ça ne gratte plus. Que conseiller ?"
     options:
       - { text: "Arrêter, c'est guéri" }
-      - { text: "Passer à un antibiotique" }
+      - { text: "Finir la semaine, puis arrêter" }
       - { text: "Continuer jusqu'à la fin prévue, et sécher entre les orteils", correct: true }
-      - { text: "Mettre un pansement fermé" }
-    explanation: "Les signes partent avant le champignon."
-    sources: [rcp-econazole]
+      - { text: "Remplacer la poudre par un savon acide" }
+    explanation: "Les signes partent avant le champignon : l'éconazole se poursuit 2 à 4 semaines. La cure d'une semaine, c'est celle de la terbinafine en crème."
+    sources: [rcp-econazole-poudre, rcp-lamisilate]
 
   - id: q-fg-interac
     type: qrm
@@ -163,7 +175,7 @@ questions:
     stem: "Candidémie traitée par caspofungine depuis 5 jours. Le patient va mieux. Le laboratoire répond : Candida krusei. Pourquoi ne pas passer au fluconazole ?"
     options:
       - { text: "Le fluconazole ne se donne pas par la bouche" }
-      - { text: "Le fluconazole ne va pas dans le sang" }
+      - { text: "Le fluconazole ne s'associe jamais à une échinocandine reçue avant" }
       - { text: "Cette levure est résistante au fluconazole", correct: true }
       - { text: "Il faut attendre 2 semaines avant tout relais" }
     explanation: "C. krusei et C. auris résistent au fluconazole. Le nom de la levure décide du relais."
@@ -174,9 +186,21 @@ questions:
     tracks: [infirmier, medecine, pharmacie]
     stem: "Cinquième jour d'amphotéricine B liposomale. La créatinine monte, le potassium est à 2,9 mmol/L. Que faire ?"
     options:
-      - { text: "Attendre le bilan de la fin du traitement" }
-      - { text: "Passer la perfusion en 10 minutes" }
-      - { text: "Diluer la prochaine dose dans du sérum salé" }
+      - { text: "Refaire le bilan dans 48 heures avant d'appeler" }
+      - { text: "Passer la dose du jour, puis appeler" }
+      - { text: "Diluer la prochaine dose dans du sérum salé, pour protéger le rein" }
       - { text: "Appeler le médecin tout de suite : le potassium bas menace le rythme du cœur", correct: true }
-    explanation: "L'amphotéricine B abîme le rein, qui perd le potassium. On corrige, et l'on surveille l'électrocardiogramme."
+    explanation: "L'amphotéricine B abîme le rein, qui perd le potassium. Le médecin corrige le potassium, surveille l'électrocardiogramme, et discute de baisser la dose, d'espacer ou d'arrêter."
     sources: [rcp-amphotericine-b]
+
+  - id: q-fg-catheter
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une hémoculture pousse à Candida chez un patient fictif qui porte un cathéter central. Que fait-on ?"
+    options:
+      - { text: "On commence une échinocandine tout de suite", correct: true }
+      - { text: "On attend une deuxième hémoculture positive pour traiter" }
+      - { text: "On retire le cathéter tout de suite", correct: true }
+      - { text: "On demande un fond d'œil et une échographie du cœur", correct: true }
+    explanation: "Une seule hémoculture positive suffit pour traiter. On refait ensuite des cultures : le traitement dure 14 jours après la première négative."
+    sources: [spilf-candidemies-2024]

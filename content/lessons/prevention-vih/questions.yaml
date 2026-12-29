@@ -4,7 +4,7 @@ questions:
   - id: q-pv-attendre
     type: qru
     tracks: [all]
-    stem: "Piqûre à 23 h avec une aiguille creuse, patient au virus détectable. Quand commencer ?"
+    stem: "Piqûre samedi à 23 h avec une aiguille creuse, patient au virus détectable. Quand commencer ?"
     options:
       - { text: "Lundi, après la prise de sang" }
       - { text: "Dans 72 heures" }
@@ -22,7 +22,7 @@ questions:
       - { text: "Patient source traité depuis 2 ans, virus sous 50 le mois dernier", correct: true }
       - { text: "Crachat sur la joue", correct: true }
       - { text: "Coupure avec un bistouri souillé, patient au virus détectable" }
-    explanation: "La coupure souillée avec un virus détectable est une indication."
+    explanation: "La coupure souillée avec un virus détectable est une indication. Pour la seringue du parc : pas de TPE, mais on lave et l'on consulte pour l'hépatite B et le tétanos."
     sources: [has-tpe-2024]
 
   - id: q-pv-vagin
@@ -40,19 +40,19 @@ questions:
   - id: q-pv-primo
     type: qru
     tracks: [medecine, pharmacie, infirmier, maieutique]
-    stem: "Il demande la PrEP. Rapport à risque il y a 3 semaines, fièvre et éruption depuis 2 jours. Que faire ?"
+    stem: "Un homme fictif demande la PrEP. Rapport à risque il y a 3 semaines, fièvre et éruption depuis 2 jours. Que faire ?"
     options:
       - { text: "Deux comprimés tout de suite" }
       - { text: "Pas de PrEP : chercher une primo-infection, avec une charge virale", correct: true }
       - { text: "Un TPE de 30 jours" }
       - { text: "Attendre la fin de la fièvre, puis PrEP" }
     explanation: "Deux médicaments ne suffisent pas à traiter un VIH installé, et le virus peut devenir résistant."
-    sources: [has-prep-2024]
+    sources: [has-prep-2024, rcp-tenofovir-emtricitabine]
 
   - id: q-pv-demande
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "PrEP à la demande : première prise vendredi à 20 h. Quand prendre les deux comprimés suivants ?"
+    stem: "PrEP à la demande : première prise vendredi à 20 h, un seul rapport, à 23 h. Quand sont les deux prises suivantes, d'un comprimé chacune ?"
     options:
       - { text: "Samedi et dimanche vers 20 h", correct: true }
       - { text: "Vendredi à minuit et samedi à midi" }
@@ -94,7 +94,7 @@ questions:
       - { text: "Le rein", correct: true }
       - { text: "Chlamydia, gonocoque et syphilis", correct: true }
       - { text: "Le taux de ténofovir dans le sang" }
-    explanation: "À 1 mois, puis tous les 3 à 6 mois. On ne dose pas le médicament."
+    explanation: "À 1 mois, puis tous les 3 à 6 mois. Le dosage du médicament ne fait pas partie de ce bilan."
     sources: [has-prep-2024]
 
   - id: q-pv-podo
@@ -104,10 +104,10 @@ questions:
     options:
       - { text: "Finir le soin, laver, appeler demain" }
       - { text: "Appeler, puis laver après le retour d'appel" }
-      - { text: "Laver à l'eau et au savon, désinfecter, appeler tout de suite", correct: true }
+      - { text: "Laver à l'eau et au savon, désinfecter 5 minutes, avis médical dans l'heure", correct: true }
       - { text: "Mettre un pansement et surveiller" }
-    explanation: "L'heure compte : le TPE se décide aux urgences ou avec le référent."
-    sources: [has-tpe-2024]
+    explanation: "L'heure compte : le TPE se décide aux urgences ou avec le référent. On ne fait pas saigner."
+    sources: [inrs-aes-775, has-tpe-2024]
 
   - id: q-pv-hbv
     type: qru
@@ -124,7 +124,7 @@ questions:
   - id: q-pv-weekend
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "PrEP à la demande, hépatite B exclue. Il prend 2 comprimés vendredi à 18 h. Rapports vendredi soir, samedi soir et dimanche soir. Jusqu'à quel jour prend-il un comprimé ?"
+    stem: "PrEP à la demande, hépatite B exclue. Il prend 2 comprimés vendredi à 18 h. Rapports vendredi à 22 h, samedi soir et dimanche soir. Jusqu'à quel jour prend-il un comprimé ?"
     options:
       - { text: "Dimanche" }
       - { text: "Lundi" }
@@ -148,14 +148,14 @@ questions:
   - id: q-pv-carba
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "TPE prescrit : TDF, lamivudine et doravirine. Le patient prend de la carbamazépine. Que faites-vous ?"
+    stem: "TPE prescrit : TDF, lamivudine et doravirine. Le patient, adulte, prend de la carbamazépine. Vous appelez le référent. Quel schéma tient compte de l'interaction ?"
     options:
-      - { text: "Délivrer, et doubler la doravirine de vous-même" }
-      - { text: "Arrêter la carbamazépine pendant 30 jours" }
-      - { text: "Attendre lundi l'avis du spécialiste" }
-      - { text: "Appeler tout de suite pour un autre schéma", correct: true }
-    explanation: "La carbamazépine fait détruire la doravirine : l'association est contre-indiquée. L'horloge du TPE continue de tourner."
-    sources: [ema-doravirine, has-tpe-2024]
+      - { text: "Le même, avec la doravirine doublée" }
+      - { text: "TAF, emtricitabine et bictégravir, une fois par jour" }
+      - { text: "Le même, en arrêtant la carbamazépine 30 jours" }
+      - { text: "TDF, emtricitabine et dolutégravir 50 mg deux fois par jour", correct: true }
+    explanation: "La carbamazépine fait détruire la doravirine : l'association est contre-indiquée. Le bictégravir n'est pas recommandé non plus. Le RCP du dolutégravir prévoit 50 mg deux fois par jour. Le référent décide, tout de suite : l'horloge du TPE tourne."
+    sources: [ema-doravirine, ema-dolutegravir, ema-bictegravir]
 
   - id: q-pv-heure
     type: calcul
@@ -164,3 +164,27 @@ questions:
     answer: "30"
     explanation: "De mardi 21 h à mercredi 15 h : 18 heures. 48 − 18 = 30 heures. Mais on n'attend pas : l'idéal était 4 heures."
     sources: [has-tpe-2024]
+
+  - id: q-pv-bistouri
+    type: qru
+    tracks: [all]
+    stem: "Coupure avec un bistouri souillé. Le patient est parti, son statut est impossible à connaître. Que faire ?"
+    options:
+      - { text: "Un TPE de 30 jours, par précaution" }
+      - { text: "Laver, désinfecter, et ne voir personne" }
+      - { text: "Laver, désinfecter, avis médical dans l'heure ; en principe, pas de TPE", correct: true }
+      - { text: "Laver, désinfecter, et un test dans 12 semaines, sans autre avis" }
+    explanation: "La HAS ne recommande pas le TPE dans ce cas. L'avis reste utile : il classe l'accident, fait le bilan du premier jour et pense à l'hépatite B."
+    sources: [has-tpe-2024, inrs-aes-775]
+
+  - id: q-pv-cab
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Demande de cabotégravir injectable, adulte séronégatif. Lequel de ces points le contre-indique ?"
+    options:
+      - { text: "Un débit de filtration à 35 mL/min" }
+      - { text: "Un traitement par carbamazépine", correct: true }
+      - { text: "Un rapport vaginal réceptif" }
+      - { text: "Un oubli fréquent des comprimés" }
+    explanation: "La carbamazépine fait chuter le taux de cabotégravir. Le rein malade et l'oubli des comprimés sont, au contraire, des raisons de le choisir."
+    sources: [ema-cabotegravir, has-prep-2024]

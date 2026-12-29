@@ -6,12 +6,12 @@ questions:
     tracks: [all]
     stem: "Une femme veut un coricide pour son mari diabétique, qui « ne sent presque plus ses pieds ». Que répondre ?"
     options:
-      - { text: "Oui, à condition de ne pas dépasser 5 jours" }
+      - { text: "Oui, 5 jours au plus, en protégeant bien la peau autour" }
       - { text: "Oui, s'il n'a pas mal pendant l'application" }
-      - { text: "Non : un podologue ou un médecin doit voir ce pied", correct: true }
-      - { text: "Oui, une fois par jour au lieu de deux" }
-    explanation: "Sans douleur pour l'alerter, l'acide peut creuser une plaie. Réduire la dose ou la durée ne rend pas le pied sensible."
-    sources: [iwgdf-2019-fr, rcp-coricide]
+      - { text: "Non : c'est un podologue qui traite ce cor", correct: true }
+      - { text: "Oui, après avoir ramolli le cor dans un bain chaud" }
+    explanation: "Sans douleur pour l'alerter, l'acide peut creuser une plaie. Réduire la durée ne rend pas le pied sensible, et un bain chaud peut le brûler. La HAS exclut tout produit chimique sur un cor dès que le pied sent moins."
+    sources: [has-pied-risque-2025, iwgdf-2019-fr]
 
   - id: plaie-jour
     type: qru
@@ -19,11 +19,11 @@ questions:
     stem: "Un homme diabétique découvre une ampoule ouverte au talon. Elle ne fait pas mal. Quand prévenir ?"
     options:
       - { text: "Le jour même", correct: true }
-      - { text: "Si elle devient douloureuse" }
+      - { text: "Dans la semaine, si elle ne sèche pas" }
       - { text: "Au prochain renouvellement d'ordonnance" }
-      - { text: "Après un mois sans guérison" }
-    explanation: "Une plaie indolore sur un pied insensible s'aggrave en silence. On la signale le jour même, et on retire l'appui."
-    sources: [iwgdf-2019-fr]
+      - { text: "Dès que du pus ou une rougeur apparaît" }
+    explanation: "Une plaie indolore sur un pied insensible s'aggrave en silence. On la signale le jour même, on retire l'appui, et l'équipe spécialisée la voit en 24 à 48 heures."
+    sources: [iwgdf-2019-fr, has-dt2-messages-2025]
 
   - id: plaie-infectee
     type: qrm
@@ -42,12 +42,12 @@ questions:
     tracks: [all]
     stem: "Pied diabétique : la rougeur a doublé depuis hier et la personne a 38,6 °C. Que faire ?"
     options:
-      - { text: "Mettre une crème antibiotique et surveiller 3 jours" }
-      - { text: "Changer de pansement et revoir la plaie lundi" }
-      - { text: "Faire tremper le pied dans un antiseptique" }
+      - { text: "Commencer une crème antibiotique et revoir le lendemain" }
+      - { text: "Prendre rendez-vous avec le podologue dans les 48 heures" }
+      - { text: "Poser un pansement absorbant et supprimer l'appui à la maison" }
       - { text: "L'adresser aux urgences", correct: true }
-    explanation: "Fièvre et rougeur qui s'étend vite : l'infection est grave. Une équipe entraînée doit la voir dans les 24 heures."
-    sources: [iwgdf-2019-fr, spilf-pied-2023]
+    explanation: "Fièvre et rougeur qui s'étend vite : l'infection est grave. On y va tout de suite. Le délai de 24 à 48 heures vaut pour une plaie sans signe de gravité, et la crème antibiotique n'est pas recommandée."
+    sources: [has-dt2-messages-2025, iwgdf-2019-fr, spilf-pied-2023]
 
   - id: verrue-application
     type: qrm
@@ -66,10 +66,10 @@ questions:
     tracks: [all]
     stem: "Un patient met son vernis à l'amorolfine tous les jours. Que lui dire ?"
     options:
-      - { text: "C'est le bon rythme pour un ongle de pied" }
-      - { text: "Une fois par semaine suffit : le rythme quotidien est celui du ciclopirox", correct: true }
-      - { text: "Il faut deux applications par jour" }
-      - { text: "Une fois par mois suffit pour un ongle de pied" }
+      - { text: "C'est le bon rythme pour un ongle de pied ; pour une main, une fois par semaine" }
+      - { text: "Une fois par semaine : le rythme quotidien est celui du ciclopirox", correct: true }
+      - { text: "Une fois par jour le premier mois, puis une fois par semaine" }
+      - { text: "Une fois par mois suffit, car le vernis reste longtemps dans l'ongle" }
     explanation: "Les deux vernis se ressemblent, pas leur rythme."
     sources: [rcp-amorolfine-pro, rcp-ciclopirox-vernis]
 
@@ -88,38 +88,38 @@ questions:
   - id: creme-avk
     type: qru
     tracks: [all]
-    stem: "Un homme sous warfarine commence une crème à l'éconazole entre les orteils. Quelle précaution ?"
+    stem: "Un homme sous warfarine commence une poudre à l'éconazole entre les orteils. Quelle précaution ?"
     options:
-      - { text: "Aucune, une crème ne passe jamais dans le sang" }
+      - { text: "Aucune, une poudre ne passe jamais dans le sang" }
       - { text: "Arrêter la warfarine pendant la cure" }
-      - { text: "Espacer la crème et la warfarine de 2 heures" }
-      - { text: "Contrôler l'INR plus souvent", correct: true }
-    explanation: "L'éconazole peut augmenter l'effet de l'AVK, même par la peau."
-    sources: [rcp-econazole-creme]
+      - { text: "Contrôler l'INR une seule fois, un mois après la fin" }
+      - { text: "Contrôler l'INR plus souvent, pendant la cure et après", correct: true }
+    explanation: "L'éconazole peut augmenter l'effet de l'AVK, même par la peau. La dose d'AVK s'adapte pendant la cure et après son arrêt."
+    sources: [rcp-econazole-poudre, rcp-econazole-creme]
 
   - id: pansement-choix
     type: qru
     tracks: [infirmier, medecine, pharmacie, reeducation]
-    stem: "Une plaie chronique coule beaucoup. Quel pansement choisir ?"
+    stem: "La plaie d'un pied diabétique coule beaucoup. Elle n'est pas infectée. Quel pansement choisir ?"
     options:
       - { text: "Un alginate ou une hydrofibre", correct: true }
       - { text: "Un hydrogel" }
       - { text: "Un pansement vaseliné seul" }
       - { text: "Un hydrogel et un hydrocolloïde ensemble" }
-    explanation: "Il faut absorber. L'hydrogel, lui, apporte de l'eau."
-    sources: [has-pansements-2011]
+    explanation: "Il faut absorber. L'hydrogel, lui, apporte de l'eau. Quand la chair est rouge et se comble, un hydrocellulaire convient aussi."
+    sources: [sfd-pied-2024, has-pansements-2011]
 
   - id: podologue-liste
     type: qrm
     tracks: [reeducation, pharmacie, medecine]
     stem: "Que peut prescrire un pédicure-podologue ?"
     options:
-      - { text: "Un verrucide à l'acide salicylique, non listé", correct: true }
-      - { text: "Un vernis au ciclopirox, non listé", correct: true }
-      - { text: "Emla crème, inscrit sur la liste II" }
+      - { text: "Un verrucide à l'acide salicylique", correct: true }
+      - { text: "Un vernis au ciclopirox", correct: true }
+      - { text: "Emla, une crème anesthésique" }
       - { text: "La terbinafine en comprimé" }
-    explanation: "Sa liste ne contient que des produits externes, sans substance vénéneuse sauf exceptions."
-    sources: [podo-arrete-2008, rcp-emla, rcp-bifonazole-uree]
+    explanation: "Sa liste ne contient que des produits externes. Emla est sur la liste II : il faut une ordonnance du médecin. Seules les faibles doses prévues par le code font exception."
+    sources: [podo-arrete-2008, rcp-emla, rcp-duofilm, rcp-ciclopirox-vernis]
 
   - id: cure-decharge
     type: qroc
@@ -132,13 +132,13 @@ questions:
   - id: verrue-enceinte
     type: qru
     tracks: [maieutique, pharmacie, medecine, reeducation]
-    stem: "Une femme enceinte a plusieurs grandes verrues au pied. Elle veut les traiter à l'acide salicylique. Que lui dire ?"
+    stem: "Une femme enceinte de 30 semaines d'aménorrhée a plusieurs grandes verrues au pied. Elle veut les traiter à l'acide salicylique. Que lui dire ?"
     options:
-      - { text: "C'est sans risque, puisque c'est sur la peau" }
-      - { text: "Ce traitement n'est pas recommandé ici : l'exception vise une seule petite lésion", correct: true }
-      - { text: "C'est possible après le premier trimestre" }
-      - { text: "C'est possible si elle espace les applications" }
-    explanation: "Sur une grande surface, l'acide salicylique passe dans le sang."
+      - { text: "C'est possible : sur la peau, l'acide ne passe pas dans le sang" }
+      - { text: "C'est à éviter : on attend, ou le médecin choisit autre chose", correct: true }
+      - { text: "C'est possible, car le premier trimestre est passé" }
+      - { text: "C'est possible si elle traite les verrues une par une" }
+    explanation: "Sur une grande surface, l'acide salicylique passe dans le sang. À partir de 24 semaines, il peut abîmer le cœur, les poumons et les reins du bébé. L'exception des RCP ne vise qu'une seule petite lésion, en cure courte."
     sources: [rcp-duofilm, rcp-coricide]
 
   - id: surface
@@ -160,3 +160,27 @@ questions:
       - { text: "Une mycose de la peau" }
     explanation: "Les points noirâtres sont de petits vaisseaux. Le cor enfonce un cône de peau dure ; le durillon s'étale. Une lésion brune qui change se montre au médecin."
     sources: [rcp-duofilm, rcp-kerafilm]
+
+  - id: orteils-maceres
+    type: qru
+    tracks: [all]
+    stem: "Entre deux orteils, la peau est blanche, molle et humide, et cela gratte. L'homme est en bonne santé. Quelle forme d'éconazole est prévue pour ce pli ?"
+    options:
+      - { text: "La crème, en couche épaisse" }
+      - { text: "La poudre, après avoir bien séché", correct: true }
+      - { text: "La crème, sous un pansement fermé" }
+      - { text: "Aucune : l'éconazole ne traite pas les orteils" }
+    explanation: "Ce pli est macéré : la crème est prévue pour les plis non macérés. La poudre se met 2 à 3 fois par jour, 2 à 4 semaines."
+    sources: [rcp-econazole-poudre, rcp-econazole-creme]
+
+  - id: talon-noir
+    type: qru
+    tracks: [all]
+    stem: "Une femme diabétique a le talon noir et sec. Le pied est froid, et elle n'a pas mal. Que faire d'abord ?"
+    options:
+      - { text: "Ramollir la croûte noire avec un hydrogel" }
+      - { text: "Demander un avis au podologue dans la semaine" }
+      - { text: "L'adresser aux urgences tout de suite", correct: true }
+      - { text: "Réchauffer le pied et revoir le lendemain" }
+    explanation: "Peau noire et pied froid : le sang n'arrive peut-être plus. On couvre à sec et on n'attend pas. L'absence de douleur ne rassure pas."
+    sources: [iwgdf-2019-fr, has-dt2-messages-2025]
