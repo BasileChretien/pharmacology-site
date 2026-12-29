@@ -46,16 +46,16 @@ questions:
       - { text: "Gabapentine" }
       - { text: "Valproate", correct: true }
       - { text: "Fosphénytoïne", correct: true }
-    explanation: "Ces trois molécules sont des deuxièmes lignes. La troisième ligne est l'anesthésie."
-    sources: [eme-fiche-2022, eme-sfmu-2014]
+    explanation: "On en choisit une seule. Le phénobarbital en est une autre. La troisième ligne est l'anesthésie."
+    sources: [srlf-sfmu-eme-2018, eme-fiche-2022, eme-sfmu-2014]
 
   - id: q-midazolam-im
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
     stem: "État de mal, pas de veine. Homme fictif de 60 kg. Midazolam 0,15 mg/kg dans le muscle. Quelle dose, en mg ?"
     answer: "9"
-    explanation: "0,15 × 60 = 9 mg."
-    sources: [eme-fiche-2022]
+    explanation: "0,15 × 60 = 9 mg. Cette dose ne se répète pas."
+    sources: [srlf-sfmu-eme-2018, eme-fiche-2022]
 
   - id: q-urgence-inducteur
     type: qru
@@ -66,8 +66,8 @@ questions:
       - { text: "Une plaquette de pilule prise en une fois" }
       - { text: "Un DIU au cuivre", correct: true }
       - { text: "Un implant posé le jour même" }
-    explanation: "La phénytoïne est un inducteur : elle fait détruire plus vite les hormones, dont celles du comprimé d'urgence. Le DIU au cuivre n'en contient pas."
-    sources: [has-epilepsies-2020]
+    explanation: "La phénytoïne est un inducteur : elle fait détruire plus vite les hormones, dont celles du comprimé d'urgence. Le DIU au cuivre n'en contient pas ; il se pose dans les 5 jours. S'il est impossible, le RCP du lévonorgestrel prévoit une double dose (3 mg), dans les 72 heures."
+    sources: [has-epilepsies-2020, contraception-cngof-2018, rcp-norlevo]
 
   - id: q-grossesse-choix
     type: qrm
@@ -90,7 +90,7 @@ questions:
       - { text: "Continuez comme avant jusqu'à la première échographie" }
       - { text: "Prenez de l'acide folique : il annule le risque du valproate" }
       - { text: "Continuez ce soir ; vous verrez le spécialiste en urgence", correct: true }
-    explanation: "Le risque pour l'enfant est réel, mais une grande crise menace aussi la mère et le fœtus. L'acide folique ne prévient pas les malformations dues au valproate."
+    explanation: "Le risque pour l'enfant est réel, mais une grande crise menace aussi la mère et le fœtus. Il n'est pas démontré que l'acide folique évite les malformations dues au valproate."
     sources: [rcp-valproate-lp, has-epilepsies-2020]
 
   - id: q-post-partum
@@ -138,16 +138,16 @@ questions:
       - { text: "Valproate dans la veine" }
       - { text: "Lamotrigine par la bouche" }
       - { text: "Carbamazépine par la bouche" }
-    explanation: "C'est une éclampsie jusqu'à preuve du contraire : 4 g en 20 à 30 minutes, puis perfusion continue."
-    sources: [rcp-magnesium]
+    explanation: "C'est une éclampsie jusqu'à preuve du contraire : 4 g en 20 à 30 minutes, puis perfusion continue. On surveille le réflexe du genou, la respiration et les urines, avec le gluconate de calcium prêt à côté."
+    sources: [rcp-magnesium, magnesium-cngof-2011]
 
   - id: q-levetiracetam-charge
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
     stem: "État de mal, deuxième ligne. Femme fictive de 55 kg. Lévétiracétam 40 mg/kg dans la veine. Le flacon contient 100 mg par mL. Combien de mL prélever ?"
     answer: "22"
-    explanation: "40 × 55 = 2 200 mg. À 100 mg par mL : 22 mL, à diluer puis à passer en 10 minutes."
-    sources: [eme-fiche-2022]
+    explanation: "40 × 55 = 2 200 mg. À 100 mg par mL : 22 mL, à diluer puis à passer en 10 minutes, d'après la recommandation de 2018 sur l'état de mal. Le RCP, lui, décrit une perfusion de 15 minutes. C'est sous le plafond de 4 g."
+    sources: [srlf-sfmu-eme-2018, eme-fiche-2022, ema-keppra]
 
   - id: q-topiramate-pilule
     type: qrm
@@ -158,5 +158,45 @@ questions:
       - { text: "La pilule seule suffit" }
       - { text: "Un DIU, ou la pilule avec un préservatif", correct: true }
       - { text: "La contraception s'arrête le même jour que le topiramate" }
-    explanation: "Contraception hautement efficace obligatoire, et jusqu'à 4 semaines après l'arrêt. Le topiramate peut diminuer l'efficacité de la pilule."
+    explanation: "Contraception hautement efficace obligatoire, et au moins 4 semaines après l'arrêt. Le topiramate peut diminuer l'efficacité de la pilule."
     sources: [rcp-topiramate]
+
+  - id: q-levetiracetam-plafond
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "État de mal, deuxième ligne. Homme fictif de 100 kg. Le médecin demande du lévétiracétam à 60 mg/kg, dans la limite du plafond. Quelle dose totale donne-t-on, en grammes ?"
+    answer: "4"
+    explanation: "60 × 100 = 6 000 mg, soit 6 g. Le plafond est de 4 g : on s'arrête là."
+    sources: [srlf-sfmu-eme-2018]
+
+  - id: q-fosphenytoine-duree
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "État de mal chez une femme fictive de 40 ans et 80 kg. Fosphénytoïne à 15 mg EP/kg, sans dépasser 150 mg EP par minute. Quelle est la durée minimale de la perfusion, en minutes ?"
+    answer: "8"
+    explanation: "15 × 80 = 1 200 mg EP. 1 200 ÷ 150 = 8 minutes au moins, sous scope et tensiomètre. Tout se compte en mg EP. Après 65 ans, on va moins vite."
+    sources: [rcp-fosphenytoine, srlf-sfmu-eme-2018]
+
+  - id: q-magnesium-reflexe
+    type: qru
+    tracks: [medecine, maieutique, infirmier]
+    stem: "Femme fictive sous perfusion de sulfate de magnésium après une éclampsie. Son réflexe du genou a disparu. Que faites-vous d'abord ?"
+    options:
+      - { text: "Je note le résultat et je le contrôle dans 30 minutes" }
+      - { text: "J'accélère la perfusion : la dose est trop faible" }
+      - { text: "J'arrête la perfusion et j'appelle", correct: true }
+      - { text: "Je donne une benzodiazépine pour éviter une nouvelle convulsion" }
+    explanation: "C'est le premier signe d'un excès de magnésium. La respiration, puis le cœur, sont menacés ensuite. L'antidote est le gluconate de calcium, 1 g dans la veine."
+    sources: [rcp-magnesium, magnesium-cngof-2011]
+
+  - id: q-vitamine-k-inducteur
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Naissance à terme, bébé fictif de 3,2 kg. Sa mère prend de la carbamazépine. Quelle vitamine K à la naissance ?"
+    options:
+      - { text: "Aucune, si la coagulation de la mère est normale" }
+      - { text: "1 mg en injection", correct: true }
+      - { text: "2 mg par la bouche, comme pour tous" }
+      - { text: "Aucune, si la mère en a reçu avant l'accouchement" }
+    explanation: "Le RCP prévoit l'injection pour le bébé de toute mère sous antiépileptique. Le risque de saigner est plus net avec un inducteur comme la carbamazépine. La vitamine K prise par la mère ne remplace pas cette injection. Une coagulation normale chez la mère ne garantit pas celle du bébé."
+    sources: [rcp-vitamine-k-nourrisson, rcp-vitamine-k-mere, rcp-carbamazepine]

@@ -4,14 +4,14 @@ questions:
   - id: q-premiere-semaine
     type: qru
     tracks: [all]
-    stem: "Homme fictif de 22 ans, sertraline depuis 6 jours. Il est agité, et parle de mourir depuis hier. Que faites-vous ?"
+    stem: "Homme fictif de 22 ans, sertraline depuis 6 jours. Il est agité, et parle de mourir depuis hier. Il n'a ni plan ni moyen, et sa sœur est près de lui. Que faites-vous ?"
     options:
       - { text: "Attendre 3 semaines : l'effet n'est pas encore là" }
       - { text: "Obtenir un avis médical le jour même et prévenir l'entourage", correct: true }
       - { text: "Doubler la dose" }
       - { text: "Lui conseiller d'arrêter seul" }
-    explanation: "Avant 25 ans, le risque de comportement suicidaire est plus grand sous antidépresseur. Des idées nouvelles ne s'attendent pas."
-    sources: [has-depression-2017, rcp-sertraline]
+    explanation: "Avant 25 ans, le risque de comportement suicidaire est plus grand sous antidépresseur. Devant des idées nouvelles, on n'attend pas. S'il avait un plan ou un moyen, ce serait le 15."
+    sources: [has-depression-2017, rcp-sertraline, sante-fr-crise]
 
   - id: q-leger
     type: qru
@@ -55,10 +55,10 @@ questions:
     stem: "Patient fictif sous venlafaxine et tramadol. Quels signes font penser à un syndrome sérotoninergique ?"
     options:
       - { text: "Secousses musculaires", correct: true }
-      - { text: "Constipation isolée" }
+      - { text: "Réflexes absents, peau sèche" }
       - { text: "Fièvre et sueurs", correct: true }
       - { text: "Agitation, confusion", correct: true }
-    explanation: "Tête, muscles, corps. Côté ventre, c'est plutôt une diarrhée."
+    explanation: "Tête, muscles, corps. Les réflexes sont trop vifs, et la peau est en sueur. Pas de prise suivante, et le 15."
     sources: [rcp-sertraline, rcp-clomipramine]
 
   - id: q-serotonine-comptoir
@@ -67,9 +67,9 @@ questions:
     stem: "Patiente fictive sous escitalopram. Elle demande une plante pour le moral. Laquelle déconseillez-vous à cause de la sérotonine ?"
     options:
       - { text: "La valériane" }
-      - { text: "Le tilleul" }
+      - { text: "La passiflore" }
       - { text: "Le millepertuis", correct: true }
-      - { text: "La menthe" }
+      - { text: "La mélisse" }
     explanation: "Le millepertuis pousse la sérotonine. Associé à un ISRS, il peut donner un syndrome sérotoninergique."
     sources: [rcp-sertraline]
 
@@ -78,8 +78,8 @@ questions:
     tracks: [medecine, pharmacie]
     stem: "Un patient fictif arrête un IMAO irréversible. Combien de jours, au moins, faut-il attendre avant la première prise de sertraline ? Répondez en jours."
     answer: "14"
-    explanation: "Deux semaines, car l'effet d'un IMAO irréversible dure après l'arrêt. Dans l'autre sens, 7 jours pour la sertraline."
-    sources: [rcp-sertraline]
+    explanation: "Deux semaines, d'après le RCP de la sertraline, car l'effet d'un IMAO irréversible dure après l'arrêt. Le RCP de l'iproniazide demande 15 jours : on suit le produit arrêté. Dans l'autre sens, 7 jours pour la sertraline."
+    sources: [rcp-sertraline, rcp-iproniazide]
 
   - id: q-qt
     type: qrm
@@ -101,8 +101,8 @@ questions:
       - { text: "Infarctus il y a deux semaines", correct: true }
       - { text: "Prostate avec risque de rétention d'urine", correct: true }
       - { text: "Risque connu de glaucome par fermeture de l'angle", correct: true }
-      - { text: "Migraine sans aura" }
-    explanation: "Effets sur le cœur et effets atropiniques."
+      - { text: "Douleur des nerfs après un zona" }
+    explanation: "Effets sur le cœur et effets atropiniques. La douleur des nerfs, elle, est une indication."
     sources: [rcp-clomipramine]
 
   - id: q-surdose
@@ -114,13 +114,13 @@ questions:
       - { text: "Escitalopram" }
       - { text: "Venlafaxine" }
       - { text: "Clomipramine", correct: true }
-    explanation: "Risque de décès en surdose : tricyclique, puis venlafaxine, puis ISRS. Tous vont à l'hôpital."
+    explanation: "Risque de décès en surdose : tricyclique, puis venlafaxine, puis ISRS. Dans tous les cas, le 15, sans attendre les signes."
     sources: [rcp-venlafaxine, rcp-clomipramine]
 
   - id: q-enzyme-tamoxifene
     type: qroc
     tracks: [medecine, pharmacie]
-    stem: "Complétez : la paroxétine empêche le tamoxifène de devenir actif, car elle freine l'enzyme CYP…"
+    stem: "Complétez : la paroxétine réduit la transformation du tamoxifène en sa forme active, car elle freine l'enzyme CYP…"
     answer: "2D6"
     explanation: "Le métabolite actif baisse de 65 à 75 %. On choisit un autre antidépresseur, autant que possible."
     sources: [rcp-paroxetine]
@@ -160,11 +160,11 @@ questions:
   - id: q-duree
     type: qru
     tracks: [all]
-    stem: "Homme fictif de 40 ans, en rémission depuis un mois sous escitalopram. Il veut arrêter. Que lui dit-on ?"
+    stem: "Homme fictif de 40 ans, premier épisode dépressif, en rémission depuis un mois sous escitalopram. Il veut arrêter. Que lui dit-on ?"
     options:
-      - { text: "Oui, tout de suite : la rémission est une guérison" }
-      - { text: "Le garder à vie, dans tous les cas" }
-      - { text: "Continuer 6 mois à demi-dose dès maintenant" }
+      - { text: "Arrêter dès maintenant, car la rémission est déjà une guérison" }
+      - { text: "Garder le traitement à vie, car toute dépression revient à l'arrêt" }
+      - { text: "Passer à demi-dose dès maintenant, puis continuer ainsi 6 mois" }
       - { text: "Continuer 6 mois à 1 an après la rémission, puis descendre doucement", correct: true }
     explanation: "Arrêter tôt expose à la rechute. Arrêter d'un coup expose au sevrage."
     sources: [has-depression-2017, rcp-escitalopram]
@@ -204,3 +204,39 @@ questions:
       - { text: "La lithiémie" }
     explanation: "Un échec apparent a souvent une cause simple. Ensuite seulement, on monte la dose ou on change."
     sources: [has-depression-2017]
+
+  - id: q-surdose-geste
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 45 ans. Elle dit avoir avalé une boîte d'amitriptyline il y a 30 minutes. Elle parle normalement et ne se plaint de rien. Que fait-on en premier ?"
+    options:
+      - { text: "La surveiller 4 heures à la maison, et appeler si un signe vient" }
+      - { text: "La faire vomir, puis appeler son médecin traitant" }
+      - { text: "Appeler le 15 tout de suite, et rester avec elle", correct: true }
+      - { text: "L'emmener chez son médecin traitant dans la matinée" }
+    explanation: "Les signes graves viennent dans les heures qui suivent : coma, convulsions, troubles du rythme. On n'attend pas, et on ne fait pas vomir."
+    sources: [rcp-clomipramine, srlf-2020, centres-antipoison]
+
+  - id: q-serotonine-ou-malin
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif sous venlafaxine. Du tramadol est ajouté ce matin. Ce soir : fièvre, sueurs, confusion, réflexes très vifs et clonus. Quel diagnostic d'abord ?"
+    options:
+      - { text: "Syndrome malin des neuroleptiques" }
+      - { text: "Syndrome sérotoninergique", correct: true }
+      - { text: "Syndrome de sevrage de la venlafaxine" }
+      - { text: "Hyponatrémie" }
+    explanation: "Un produit de la sérotonine vient d'être ajouté, avec un clonus et des réflexes vifs. Le syndrome malin suit plutôt un antipsychotique, avec une raideur de tout le corps. Dans les deux cas, le 15."
+    sources: [toxidromes-2025, rcp-tramadol]
+
+  - id: q-citalopram-rein
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Femme fictive de 78 ans, clairance de la créatinine à 15 mL/min. On lui prescrit du citalopram 20 mg. Que dit le RCP ?"
+    options:
+      - { text: "Aucune adaptation n'est demandée" }
+      - { text: "Il est contre-indiqué", correct: true }
+      - { text: "On peut monter à 40 mg par paliers" }
+      - { text: "On le donne un jour sur deux" }
+    explanation: "Le citalopram est contre-indiqué sous 20 mL/min. Après 65 ans, avec un rein suffisant, la dose maximale est de 20 mg par jour."
+    sources: [rcp-citalopram]

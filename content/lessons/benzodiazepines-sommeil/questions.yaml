@@ -8,7 +8,7 @@ questions:
     options:
       - { text: "Le rassurer : c'est un simple rebond" }
       - { text: "Reprendre une demi-dose à la maison et le revoir dans un mois" }
-      - { text: "L'adresser à l'hôpital : c'est un sevrage grave", correct: true }
+      - { text: "Appeler le 15 pour l'hôpital : c'est un sevrage grave", correct: true }
       - { text: "Lui donner du zolpidem" }
     explanation: "Hallucinations, confusion ou convulsion pendant un sevrage : hospitalisation."
     sources: [has-arret-bzd-2015, rcp-bromazepam]
@@ -19,10 +19,10 @@ questions:
     stem: "Femme fictive de 84 ans, anxiété sévère. Une benzodiazépine est retenue pour quelques semaines. Quelle prescription ?"
     options:
       - { text: "Oxazépam 10 mg, une à deux fois par jour", correct: true }
-      - { text: "Diazépam 10 mg, deux fois par jour" }
-      - { text: "Clorazépate 50 mg par jour" }
+      - { text: "Diazépam 5 mg par jour : à petite dose, sa durée ne compte plus" }
+      - { text: "Clorazépate 10 mg par jour, en une seule prise plus simple" }
       - { text: "Oxazépam et bromazépam, à petite dose chacun" }
-    explanation: "Demi-vie courte, pas de métabolite actif, environ la moitié de la dose habituelle, une seule molécule."
+    explanation: "Demi-vie courte, pas de métabolite actif, environ la moitié de la dose habituelle, une seule molécule. Même à petite dose, le diazépam et le clorazépate s'accumulent : la HAS juge les demi-vies longues inappropriées à cet âge."
     sources: [rcp-oxazepam, has-bzd-anxiete-2024]
 
   - id: q-contre-indications
@@ -31,11 +31,11 @@ questions:
     stem: "Quelles situations contre-indiquent une benzodiazépine ?"
     options:
       - { text: "L'apnée du sommeil", correct: true }
-      - { text: "L'hypertension traitée" }
+      - { text: "Le glaucome à angle fermé" }
       - { text: "La myasthénie", correct: true }
       - { text: "L'insuffisance respiratoire sévère", correct: true }
-    explanation: "Elles freinent le souffle et relâchent les muscles. L'insuffisance hépatique sévère est la quatrième."
-    sources: [rcp-oxazepam]
+    explanation: "Elles freinent le souffle et relâchent les muscles. L'insuffisance hépatique sévère est la quatrième. Le glaucome à angle fermé contre-indique l'hydroxyzine ; avec le lorazépam, le RCP demande la prudence."
+    sources: [rcp-oxazepam, rcp-lorazepam, rcp-hydroxyzine]
 
   - id: q-duree-zolpidem
     type: calcul
@@ -67,7 +67,7 @@ questions:
       - { text: "inutile, car le clorazépate n'est pas une benzodiazépine" }
       - { text: "indiqué à dose double" }
     explanation: "La benzodiazépine masque la toxicité du tricyclique. La retirer la démasque."
-    sources: [rcp-flumazenil]
+    sources: [rcp-flumazenil, srlf-2020]
 
   - id: q-reendormi
     type: qru
@@ -97,8 +97,8 @@ questions:
       - { text: "Elle relâche les muscles", correct: true }
       - { text: "Elle endort", correct: true }
       - { text: "À la même quantité dans le sang, son effet est plus fort à cet âge", correct: true }
-      - { text: "Elle fait monter la tension" }
-    explanation: "Trois raisons pour diviser la dose, et pour chercher à s'en passer."
+      - { text: "Sa demi-vie s'allonge toujours avec l'âge, même pour l'oxazépam" }
+    explanation: "Trois raisons pour diviser la dose, et pour chercher à s'en passer. La demi-vie de l'oxazépam ne change pas avec l'âge ; son effet, si."
     sources: [rcp-oxazepam, has-bzd-anxiete-2024]
 
   - id: q-premiere-prise-conduite
@@ -106,10 +106,10 @@ questions:
     tracks: [all]
     stem: "Zopiclone à 23 heures. À partir de quelle heure peut-on envisager de conduire, d'après le RCP ?"
     options:
-      - { text: "5 heures" }
-      - { text: "7 heures" }
-      - { text: "11 heures", correct: true }
-      - { text: "9 heures" }
+      - { text: "5 h, le lendemain matin" }
+      - { text: "7 h, le lendemain matin" }
+      - { text: "9 h, le lendemain matin" }
+      - { text: "11 h, le lendemain matin", correct: true }
     explanation: "12 heures après la prise, si l'on ne se sent plus somnolent."
     sources: [rcp-zopiclone]
 
@@ -122,20 +122,20 @@ questions:
       - { text: "C'est un effet de l'arrêt, il passe ; on aurait dû descendre par paliers", correct: true }
       - { text: "C'est un sevrage grave : allez aux urgences" }
       - { text: "Remplacez-le par de la doxylamine chaque soir" }
-    explanation: "Le rebond est transitoire. Le confondre avec un besoin fait reprendre pour des années."
+    explanation: "On vérifie d'abord qu'il n'y a pas de signe de sevrage : tremblements, confusion, hallucinations, convulsion. Sinon, c'est un rebond, et il est transitoire. Le confondre avec un besoin fait reprendre pour des années."
     sources: [rcp-zolpidem, has-arret-bzd-2015]
 
   - id: q-bebe-mou
     type: qru
     tracks: [maieutique, medecine, pharmacie, infirmier]
-    stem: "Nouveau-né fictif mou, qui tète mal. Sa mère a pris du lorazépam les dernières semaines. L'explication la plus probable ?"
+    stem: "Nouveau-né fictif mou, qui tète mal. Sa mère a pris du lorazépam les dernières semaines. Le médecin a écarté une infection. L'explication la plus probable ?"
     options:
-      - { text: "Une infection, sans autre examen" }
+      - { text: "Un sevrage du lorazépam" }
       - { text: "Un manque de vitamine K" }
-      - { text: "Un excès de sucre dans le sang" }
+      - { text: "Une réaction paradoxale" }
       - { text: "Le médicament encore présent chez le bébé", correct: true }
-    explanation: "Ces signes d'imprégnation sont réversibles, mais peuvent durer 1 à 3 semaines."
-    sources: [rcp-lorazepam, rcp-oxazepam]
+    explanation: "Ces signes d'imprégnation sont réversibles, mais peuvent durer 1 à 3 semaines. Un sevrage donnerait plutôt un bébé agité, qui tremble. De la fièvre avant 1 mois ferait suspecter une infection grave : urgences pédiatriques sans délai."
+    sources: [rcp-lorazepam, rcp-oxazepam, has-sepsis-2025]
 
   - id: q-hydroxyzine-qt
     type: qru
@@ -146,7 +146,7 @@ questions:
       - { text: "Le cholestérol" }
       - { text: "La TSH" }
       - { text: "L'INR" }
-    explanation: "Elle est contre-indiquée en cas de QT long ou de facteur de risque connu, comme un potassium bas."
+    explanation: "Elle est contre-indiquée en cas de QT long ou de facteur de risque connu, comme un potassium bas ou un autre médicament du QT. Et à cet âge, elle n'est pas recommandée : on cherche d'abord une autre solution."
     sources: [rcp-hydroxyzine]
 
   - id: q-daridorexant
@@ -154,11 +154,11 @@ questions:
     tracks: [medecine, pharmacie]
     stem: "Daridorexant : quelles affirmations sont justes ?"
     options:
-      - { text: "Il renforce le GABA" }
+      - { text: "Sa dose reste de 50 mg avec l'érythromycine, un inhibiteur modéré du CYP3A4" }
       - { text: "Il est contre-indiqué en cas de narcolepsie", correct: true }
       - { text: "Il est contre-indiqué avec la clarithromycine", correct: true }
       - { text: "Il peut être arrêté sans descente", correct: true }
-    explanation: "Il bloque l'orexine. La clarithromycine est un inhibiteur puissant du CYP3A4."
+    explanation: "La clarithromycine est un inhibiteur puissant du CYP3A4. Avec un inhibiteur modéré, la dose est de 25 mg."
     sources: [ema-quviviq]
 
   - id: q-deux-bzd
@@ -172,3 +172,39 @@ questions:
       - { text: "La zopiclone doit être remplacée par du zolpidem" }
     explanation: "La HAS demande de ne pas associer plusieurs benzodiazépines ou apparentés."
     sources: [has-bzd-insomnie-2024, rcp-oxazepam]
+
+  - id: q-surdose-premier-geste
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive trouvée endormie chez elle, une boîte vide d'oxazépam et une bouteille de vin à côté. Elle respire. Que faites-vous d'abord ?"
+    options:
+      - { text: "La laisser dormir : une benzodiazépine ne tue pas" }
+      - { text: "La faire vomir, puis appeler son médecin" }
+      - { text: "Appeler le 15 ou le 112, la mettre sur le côté et rester", correct: true }
+      - { text: "Chercher du flumazénil à la pharmacie" }
+    explanation: "Seule, une benzodiazépine tue rarement ; avec l'alcool, le souffle peut s'arrêter. Faire vomir quelqu'un qui dort risque d'envoyer le vomi dans les poumons. Le flumazénil se donne à l'hôpital, après un ECG."
+    sources: [centres-antipoison, rcp-oxazepam, rcp-flumazenil]
+
+  - id: q-morphine-respiration
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Mme Lenoir, opérée de la hanche, reçoit de la morphine. Son oxazépam du soir est prescrit. Elle respire 9 fois par minute et se réveille mal. Que faites-vous ?"
+    options:
+      - { text: "Donner l'oxazépam seul et repasser dans une heure" }
+      - { text: "Ne donner ni l'un ni l'autre, la stimuler, appeler le médecin tout de suite, préparer oxygène et naloxone", correct: true }
+      - { text: "Donner la morphine seule : la douleur passe avant" }
+      - { text: "Injecter du flumazénil sans attendre le médecin" }
+    explanation: "Moins de 10 respirations par minute : c'est une alerte. Moins de 8 avec une conscience altérée : la naloxone s'impose."
+    sources: [has-opioides-2022, rcp-oxazepam]
+
+  - id: q-plan-descente
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 80 ans, zopiclone 7,5 mg chaque soir depuis 5 ans, seul médicament de cette famille. Il veut arrêter. Quel plan ?"
+    options:
+      - { text: "Arrêt ce soir : la demi-vie est courte" }
+      - { text: "Diazépam à la place, puis arrêt du diazépam" }
+      - { text: "7,5 mg un soir sur deux pendant un an" }
+      - { text: "Baisser par marches jusqu'à 3,75 mg, puis moins, puis zéro, avec une visite à chaque baisse", correct: true }
+    explanation: "Après 65 ans, la dose recommandée est de 3,75 mg : c'est la première étape à atteindre, pas la première marche. On commence par une baisse d'environ 25 %. Le diazépam, à demi-vie longue, est inapproprié à cet âge. L'arrêt brutal expose au sevrage."
+    sources: [rcp-zopiclone, has-arret-bzd-2015, has-arret-bzd-2007, has-bzd-anxiete-2024]

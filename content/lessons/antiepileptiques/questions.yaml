@@ -22,7 +22,7 @@ questions:
       - { text: "Éthosuximide" }
       - { text: "Carbamazépine", correct: true }
       - { text: "Gabapentine", correct: true }
-    explanation: "La HAS cite aussi l'oxcarbazépine, la prégabaline et le vigabatrin. L'éthosuximide est le premier choix."
+    explanation: "La HAS cite aussi l'oxcarbazépine, la prégabaline et la vigabatrine. L'éthosuximide est le premier choix."
     sources: [has-epilepsies-2020]
 
   - id: q-eruption
@@ -34,13 +34,13 @@ questions:
       - { text: "Prenez un antihistaminique et rappelez demain" }
       - { text: "Continuez : l'éruption du début est presque toujours bénigne" }
       - { text: "Baissez la dose de moitié et attendez le rendez-vous" }
-    explanation: "Syndrome de Stevens-Johnson possible. L'arrêt précoce améliore le pronostic."
+    explanation: "Syndrome de Stevens-Johnson possible. Il ne prend pas la dose suivante : l'arrêt précoce améliore le pronostic. Aux urgences, on remplace le médicament pour éviter une crise."
     sources: [rcp-lamotrigine, rcp-carbamazepine]
 
   - id: q-lamo-vpa
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "On ajoute la lamotrigine chez une adulte fictive déjà sous valproate. Pourquoi commencer à 12,5 mg par jour ?"
+    stem: "On ajoute la lamotrigine chez une adulte fictive déjà sous valproate. Pourquoi commencer à 12,5 mg par jour (25 mg un jour sur deux) ?"
     options:
       - { text: "Le valproate détruit la lamotrigine" }
       - { text: "Le valproate freine l'élimination de la lamotrigine", correct: true }
@@ -56,9 +56,9 @@ questions:
     options:
       - { text: "Carbamazépine", correct: true }
       - { text: "Lévétiracétam" }
-      - { text: "Gabapentine" }
+      - { text: "Oxcarbazépine", correct: true }
       - { text: "Phénytoïne", correct: true }
-    explanation: "Ce sont des inducteurs enzymatiques, comme le phénobarbital. L'oxcarbazépine rend aussi la pilule inefficace, et le topiramate peut la gêner."
+    explanation: "Ce sont des inducteurs enzymatiques, comme le phénobarbital. L'oxcarbazépine est un inducteur plus faible, mais elle rend aussi la pilule inefficace. Le topiramate peut en diminuer l'efficacité. Avec la carbamazépine : un DIU, ou deux méthodes dont une barrière ; le préservatif seul ne suffit pas. Le lévétiracétam a peu d'échanges avec les autres."
     sources: [rcp-carbamazepine, rcp-phenytoine, rcp-oxcarbazepine, rcp-topiramate]
 
   - id: q-penem
@@ -124,9 +124,9 @@ questions:
   - id: q-depart-mgkg
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Adulte fictif de 60 kg. Le valproate est prescrit à 10 mg/kg par jour pour commencer, en deux prises égales. Quelle dose par prise, en mg ?"
-    answer: "300"
-    explanation: "10 × 60 = 600 mg par jour, soit 300 mg par prise."
+    stem: "Adulte fictif de 50 kg. Le valproate est prescrit à 10 mg/kg par jour pour commencer, en deux prises égales. Quelle dose par prise, en mg ?"
+    answer: "250"
+    explanation: "10 × 50 = 500 mg par jour, soit 250 mg par prise : un demi-comprimé sécable de 500 mg."
     sources: [rcp-valproate-lp]
 
   - id: q-hugo-relais
@@ -138,7 +138,7 @@ questions:
       - { text: "Rien : les deux médicaments s'ignorent" }
       - { text: "La lamotrigine monte : on réévalue sa dose", correct: true }
       - { text: "La lamotrigine disparaît en une journée" }
-    explanation: "L'inducteur détruisait la lamotrigine. Sans lui, sa demi-vie passe d'environ 14 à 33 heures : elle s'accumule."
+    explanation: "La carbamazépine détruisait la lamotrigine. Sans elle, sa demi-vie passe d'environ 14 à 33 heures : elle s'accumule."
     sources: [rcp-lamotrigine]
 
   - id: q-phenytoine-taux
@@ -164,3 +164,27 @@ questions:
       - { text: "Vérifier qu'il a pris ses comprimés le matin", correct: true }
     explanation: "Le valproate peut baisser les plaquettes. Le tramadol abaisse le seuil des crises. On n'interrompt pas l'antiépileptique."
     sources: [rcp-valproate-lp, rcp-tramadol]
+
+  - id: q-phenytoine-albumine
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Femme fictive de 78 ans sous phénytoïne, dénutrie, albumine basse. Elle titube et ses yeux battent. Phénytoïne totale : 9 mg/L (repère 5 à 12). Que fait-on d'abord ?"
+    options:
+      - { text: "On écarte la phénytoïne : le taux total est dans la zone" }
+      - { text: "On augmente la dose, car l'albumine basse fait baisser son effet" }
+      - { text: "On mesure la phénytoïne libre : le taux total peut tromper", correct: true }
+      - { text: "On redose la phénytoïne totale dans trois mois" }
+    explanation: "Seule la part libre agit. Quand l'albumine est basse, cette part augmente alors que le taux total paraît normal : une surdose reste possible."
+    sources: [rcp-fosphenytoine, rcp-phenytoine]
+
+  - id: q-idees-suicidaires
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif sous topiramate depuis un mois. Il vous dit qu'il pense à mourir. Il n'a ni projet précis, ni moyen à portée de main. Que faites-vous ?"
+    options:
+      - { text: "Je lui dis d'arrêter le topiramate dès ce soir" }
+      - { text: "J'organise un avis médical le jour même et je donne le 3114", correct: true }
+      - { text: "Je le note pour le rendez-vous du mois prochain" }
+      - { text: "Je n'en parle pas, pour ne pas lui donner l'idée" }
+    explanation: "Tous les antiépileptiques exposent à une légère hausse des idées suicidaires. On pose la question, on fait voir un médecin le jour même (conseil du site). Avec un projet précis ou un moyen à portée de main : le 15. L'arrêt brutal expose aux crises."
+    sources: [rcp-topiramate, sante-fr-crise]

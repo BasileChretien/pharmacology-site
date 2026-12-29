@@ -18,11 +18,11 @@ questions:
     tracks: [all]
     stem: "Homme fictif sous lithium. Diarrhée, gros tremblement, il marche comme s'il avait bu. Que faites-vous ?"
     options:
-      - { text: "On fait doser la lithiémie demain et on continue d'ici là" }
-      - { text: "On remplace le lithium par un AINS" }
-      - { text: "On suspend la prise suivante et on l'adresse tout de suite", correct: true }
+      - { text: "On fait doser la lithiémie demain, puis on appelle son médecin" }
+      - { text: "On le fait boire beaucoup et on le surveille à la maison" }
+      - { text: "On ne donne pas la prise suivante et on appelle le 15", correct: true }
       - { text: "On ajoute un diurétique" }
-    explanation: "Surdose probable. Lithiémie en urgence, eau et sel corrigés, dialyse si c'est grave."
+    explanation: "Surdose probable, et la marche ivre montre que le cerveau souffre : c'est le 15. À l'hôpital : lithiémie, eau et sel corrigés, dialyse si c'est grave. Un diurétique ferait monter la lithiémie."
     sources: [rcp-lithium]
 
   - id: q-lp-matin
@@ -43,10 +43,10 @@ questions:
     stem: "Patient fictif sous lithium, entorse légère. Quel antidouleur ?"
     options:
       - { text: "Paracétamol", correct: true }
-      - { text: "Ibuprofène" }
-      - { text: "Naproxène" }
-      - { text: "Kétoprofène" }
-    explanation: "Les AINS diminuent l'élimination du lithium par le rein."
+      - { text: "Ibuprofène, à petite dose" }
+      - { text: "Célécoxib, un coxib" }
+      - { text: "Kétoprofène, deux jours seulement" }
+    explanation: "Tous les AINS, coxibs compris, diminuent l'élimination du lithium par le rein. Une petite dose ou une cure courte ne fait pas exception dans le RCP."
     sources: [rcp-lithium]
 
   - id: q-clairance-arret
@@ -54,7 +54,7 @@ questions:
     tracks: [medecine, pharmacie]
     stem: "Homme fictif sous lithium, 70 ans, 70 kg, créatinine 153 µmol/L. Cockcroft et Gault : (140 − âge) × poids × 1,23 ÷ créatinine. Quelle clairance, en mL/min, arrondie à l'entier ?"
     answer: "39"
-    explanation: "70 × 70 × 1,23 ÷ 153 ≈ 39 mL/min. À 40 ou moins, on discute l'arrêt du lithium avec le néphrologue."
+    explanation: "70 × 70 × 1,23 ÷ 153 ≈ 39 mL/min. À 40 ou moins, le psychiatre et le néphrologue discutent l'arrêt du lithium."
     sources: [rcp-lithium]
 
   - id: q-demi-vie
@@ -72,9 +72,9 @@ questions:
     options:
       - { text: "La TSH", correct: true }
       - { text: "La calcémie", correct: true }
-      - { text: "L'INR" }
+      - { text: "Les transaminases" }
       - { text: "La créatinine", correct: true }
-    explanation: "Thyroïde, parathyroïde, rein. Et l'ECG."
+    explanation: "Thyroïde, parathyroïde, rein. Et l'ECG. Le foie ne transforme pas le lithium : son bilan se surveille plutôt sous valproate."
     sources: [rcp-lithium]
 
   - id: q-valproate-attestation
@@ -86,8 +86,8 @@ questions:
       - { text: "Un bilan du foie du jour" }
       - { text: "Rien de plus" }
       - { text: "Une attestation d'information partagée de moins d'un an", correct: true }
-    explanation: "Elle remplace le formulaire d'accord de soins depuis janvier 2025."
-    sources: [ansm-valproate-2025, ansm-valproate-guide]
+    explanation: "Elle remplace le formulaire d'accord de soins depuis le 6 janvier 2025."
+    sources: [ansm-valproate-2025, ansm-valproate-guide-2026]
 
   - id: q-valproate-enceinte
     type: qru
@@ -95,7 +95,7 @@ questions:
     stem: "Patiente fictive sous Depakote. Test de grossesse positif ce matin. Quelle conduite ?"
     options:
       - { text: "Continuer jusqu'à l'accouchement" }
-      - { text: "La mettre en urgence en lien avec le spécialiste, qui arrête et remplace", correct: true }
+      - { text: "Contacter immédiatement le spécialiste, qui arrête et remplace", correct: true }
       - { text: "Arrêter seule et attendre l'échographie du 3e mois" }
       - { text: "Passer au Depamide" }
     explanation: "Contre-indiqué pendant la grossesse. Le Depamide donne la même substance dans le corps."
@@ -152,3 +152,27 @@ questions:
     answer: "sodium"
     explanation: "Quand le corps manque de sodium, le rein le garde, et garde aussi le lithium."
     sources: [rcp-lithium]
+
+  - id: q-lamotrigine-reprise
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive, lamotrigine seule, 200 mg par jour pour un trouble bipolaire. Elle l'a oubliée pendant trois semaines de voyage. Que lui dites-vous ?"
+    options:
+      - { text: "Reprendre 200 mg ce soir" }
+      - { text: "Ne rien reprendre avant d'avoir joint le médecin : on recommence en bas", correct: true }
+      - { text: "Reprendre 100 mg ce soir, puis 200 mg demain" }
+      - { text: "Prendre 400 mg ce soir pour rattraper" }
+    explanation: "Au-delà de cinq demi-vies, environ 7 jours quand elle est seule, on refait en général toute la montée. Reprendre trop haut expose à une éruption grave."
+    sources: [rcp-lamotrigine]
+
+  - id: q-psychose-postpartum
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive, à la maison, 6 jours après la naissance. Elle ne dort plus, se dit en pleine forme, puis affirme que le bébé a été échangé. Que faites-vous d'abord ?"
+    options:
+      - { text: "On la rassure : c'est un baby blues" }
+      - { text: "On prend rendez-vous avec un psychiatre cette semaine" }
+      - { text: "On la laisse se reposer seule avec son bébé" }
+      - { text: "On appelle le 15, et un adulte reste avec elle et avec le bébé", correct: true }
+    explanation: "Idées délirantes après une naissance : psychose du post-partum, urgence vitale pour la mère et le bébé. Hospitalisation en urgence."
+    sources: [sante-fr-postpartum, revprat-item-69]
