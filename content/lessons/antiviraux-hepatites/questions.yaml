@@ -22,7 +22,7 @@ questions:
       - { text: "Prendre rendez-vous avec le cardiologue cette semaine" }
       - { text: "Avancer la prochaine prise" }
       - { text: "Continuer : c'est la fatigue habituelle du traitement" }
-    explanation: "Bradycardie sévère décrite avec cette association."
+    explanation: "Bradycardie sévère décrite avec cette association. Un malaise suffit pour appeler, même si le pouls n'est pas bas."
     sources: [ema-sofosbuvir-velpatasvir]
 
   - id: q-hv-nom
@@ -32,9 +32,9 @@ questions:
     options:
       - { text: "Sofosbuvir : polymérase NS5B", correct: true }
       - { text: "Pibrentasvir : NS5A", correct: true }
-      - { text: "Velpatasvir : neuraminidase" }
+      - { text: "Velpatasvir : protéase NS3/4A" }
       - { text: "Glécaprévir : protéase NS3/4A", correct: true }
-    explanation: "Le velpatasvir vise NS5A, comme le pibrentasvir. La neuraminidase appartient au virus de la grippe."
+    explanation: "Le velpatasvir vise NS5A, comme le pibrentasvir : même fin de nom, -asvir. La protéase est la cible des -prévir."
     sources: [ema-sofosbuvir-velpatasvir, ema-glecaprevir-pibrentasvir]
 
   - id: q-hv-b
@@ -46,7 +46,7 @@ questions:
       - { text: "Les deux virus ont la même enzyme" }
       - { text: "Le virus B peut se réveiller quand le virus C disparaît", correct: true }
       - { text: "La loi impose un vaccin avant" }
-    explanation: "Des cas mortels ont été décrits."
+    explanation: "Des cas mortels ont été décrits. On demande l'antigène HBs, les anti-HBs et les anti-HBc."
     sources: [ema-glecaprevir-pibrentasvir]
 
   - id: q-hv-ordo
@@ -67,7 +67,7 @@ questions:
     stem: "Comment prendre Maviret ?"
     options:
       - { text: "Un comprimé matin, midi et soir" }
-      - { text: "Trois comprimés à jeun" }
+      - { text: "Trois comprimés ensemble, à jeun, une fois par jour" }
       - { text: "Trois comprimés au coucher, 4 heures après le repas" }
       - { text: "Trois comprimés ensemble, avec un repas, une fois par jour", correct: true }
     explanation: "Les trois comprimés forment une seule dose. On les prend avec de la nourriture."
@@ -84,7 +84,7 @@ questions:
   - id: q-hv-oubli
     type: qru
     tracks: [all]
-    stem: "Il n'a plus d'entécavir depuis dix jours et se sent bien. Le bon conseil ?"
+    stem: "Un patient fictif n'a plus d'entécavir depuis dix jours et se sent bien. Le bon conseil ?"
     options:
       - { text: "Attendre le prochain rendez-vous dans 3 mois" }
       - { text: "Appeler le spécialiste le jour même", correct: true }
@@ -102,8 +102,8 @@ questions:
       - { text: "De l'entécavir" }
       - { text: "Le vaccin contre l'hépatite B", correct: true }
       - { text: "Du sofosbuvir" }
-    explanation: "Une protection immédiate et une protection durable."
-    sources: [rcp-ig-hbs, rcp-engerix]
+    explanation: "Une protection immédiate et une protection durable, si possible dans les 12 heures. Une prise de sang dès 9 mois vérifie le résultat."
+    sources: [calendrier-2026, hcsp-postexposition-2016]
 
   - id: q-hv-dent
     type: qru
@@ -120,7 +120,7 @@ questions:
   - id: q-hv-retard
     type: qru
     tracks: [all]
-    stem: "Elle prend son comprimé d'Epclusa chaque jour à 8 heures. Hier, elle l'a oublié. Il est 6 heures du matin, le lendemain. Que faire ?"
+    stem: "Une patiente fictive prend Epclusa chaque jour à 8 heures. Elle a oublié la dose d'hier. Il est 6 heures ce matin. Que faire ?"
     options:
       - { text: "Le prendre maintenant, puis un autre à 8 heures" }
       - { text: "Prendre deux comprimés à 8 heures" }
@@ -138,8 +138,8 @@ questions:
       - { text: "Donné sans traitement du VIH, il peut rendre ce virus résistant", correct: true }
       - { text: "L'entécavir guérit le VIH, et la dose change" }
       - { text: "Le VIH empêche l'absorption de l'entécavir" }
-    explanation: "Sans traitement antirétroviral en même temps, l'entécavir n'est pas recommandé."
-    sources: [ema-entecavir]
+    explanation: "Sans traitement antirétroviral en même temps, l'entécavir ne doit pas être utilisé. Le test se fait aussi avant le ténofovir."
+    sources: [ema-entecavir, rcp-tenofovir]
 
   - id: q-hv-grossesse
     type: qru
@@ -151,4 +151,40 @@ questions:
       - { text: "Attendre le test de grossesse positif pour en parler" }
       - { text: "Voir le spécialiste avant : le ténofovir disoproxil, lui, est possible pendant la grossesse", correct: true }
     explanation: "L'entécavir n'est pas pris pendant la grossesse, sauf nécessité absolue. L'arrêter seule expose à une flambée."
+    sources: [rcp-tenofovir, ema-entecavir]
+
+  - id: q-hv-vertige
+    type: qru
+    tracks: [all]
+    stem: "Epclusa commencé hier, amiodarone arrêtée il y a deux mois. Le patient a des étourdissements ; son pouls est à 64. Que faire ?"
+    options:
+      - { text: "Le rassurer : son pouls est normal et l'amiodarone est arrêtée" }
+      - { text: "Appeler le 15 et citer les deux médicaments", correct: true }
+      - { text: "Recompter le pouls demain matin, avant la prochaine prise" }
+      - { text: "Sauter un comprimé d'Epclusa, puis reprendre après-demain" }
+    explanation: "L'amiodarone reste des mois dans le corps. Un étourdissement suffit : on n'attend pas que le pouls soit bas. Le RCP demande un médecin en urgence ; le 15 est un conseil du site."
+    sources: [ema-sofosbuvir-velpatasvir]
+
+  - id: q-hv-profil
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Avant un traitement de l'hépatite C : antigène HBs négatif, anti-HBc positif, anti-HBs négatif. Que conclure ?"
+    options:
+      - { text: "Personne vaccinée : aucune surveillance" }
+      - { text: "Hépatite B chronique certaine : ténofovir à vie" }
+      - { text: "Personne jamais en contact avec le virus B : vaccin seulement" }
+      - { text: "Contact ancien avec le virus B : il peut se réveiller, on surveille", correct: true }
+    explanation: "Le vaccin ne donne pas d'anti-HBc. La HAS demande de surveiller les transaminases et l'ADN du virus B chaque mois, jusqu'à 12 semaines après la fin du traitement."
+    sources: [has-vhc-2024, has-vhb-2023]
+
+  - id: q-hv-rein
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Hépatite B jamais traitée, adulte, clairance de la créatinine à 25 mL/min. Que dit le RCP du ténofovir disoproxil 245 mg ?"
+    options:
+      - { text: "Un comprimé par jour, sans changement" }
+      - { text: "Un comprimé toutes les 48 heures, comme à 40 mL/min" }
+      - { text: "Non recommandé, sauf s'il n'y a aucun autre choix", correct: true }
+      - { text: "Deux comprimés par jour, car le rein l'élimine mal" }
+    explanation: "Sous 30 mL/min, il n'est pas recommandé. L'entécavir est possible, avec une dose réduite ou des prises espacées."
     sources: [rcp-tenofovir, ema-entecavir]

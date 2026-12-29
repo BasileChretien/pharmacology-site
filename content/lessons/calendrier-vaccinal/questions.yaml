@@ -40,7 +40,7 @@ questions:
   - id: senior-automne
     type: qrm
     tracks: [all]
-    stem: "Une femme de 78 ans, sans maladie chronique, a reçu à 75 ans son rappel dTcaP, son premier vaccin depuis l'âge de 45 ans. Que lui proposer cet automne ?"
+    stem: "Une femme de 78 ans, sans maladie chronique, a reçu son rappel dTcaP à 75 ans. Elle n'a eu aucun autre vaccin depuis ses 45 ans. Que lui proposer cet automne ?"
     options:
       - { text: "La grippe et la covid", correct: true }
       - { text: "Le pneumocoque, en une dose", correct: true }
@@ -66,10 +66,10 @@ questions:
     tracks: [medecine, pharmacie, infirmier, maieutique]
     stem: "Une femme enceinte de 26 semaines a été vaccinée contre la coqueluche il y a deux ans, pendant sa première grossesse. Que faire ?"
     options:
-      - { text: "Rien, le vaccin protège 10 ans" }
-      - { text: "La vacciner de nouveau", correct: true }
+      - { text: "Rien avant 5 ans d'écart" }
+      - { text: "La vacciner de nouveau, pendant cette grossesse", correct: true }
       - { text: "Doser les anticorps d'abord" }
-      - { text: "Attendre l'accouchement" }
+      - { text: "La vacciner juste après l'accouchement" }
     explanation: "Le but est de donner des anticorps à ce bébé-ci. Le vaccin se fait à chaque grossesse."
     sources: [calendrier-2026]
 
@@ -90,20 +90,20 @@ questions:
     tracks: [medecine, pharmacie, infirmier, maieutique]
     stem: "Un bébé de 8 mois a été gardé hier avec un enfant qui a la rougeole. Son immunité est normale. Que faire ?"
     options:
-      - { text: "Attendre ses 12 mois" }
-      - { text: "Lui donner un antibiotique" }
+      - { text: "Attendre ses 12 mois pour faire le ROR" }
+      - { text: "Lui faire un ROR dans les 10 jours après le contact" }
       - { text: "Lui faire un ROR dans les 72 heures après le contact", correct: true }
-      - { text: "L'isoler sans rien faire d'autre" }
-    explanation: "Entre 6 et 11 mois, une dose dans les 72 heures peut éviter la maladie. Il recevra ensuite les deux doses habituelles."
-    sources: [calendrier-2026]
+      - { text: "Doser ses anticorps, puis décider la semaine suivante" }
+    explanation: "Entre 6 et 11 mois, une dose dans les 72 heures peut éviter la maladie. Après 72 heures, ce n'est plus le vaccin mais des immunoglobulines, 6 jours au plus après le contact. Il recevra ensuite les deux doses habituelles."
+    sources: [calendrier-2026, hcsp-postexposition-2016]
 
   - id: hbs-etudiant
     type: qru
     tracks: [all]
     stem: "Une étudiante en soins infirmiers a un taux d'anti-HBs de 180 UI/L, mesuré il y a quatre ans. Que faire pour son attestation ?"
     options:
-      - { text: "Refaire les trois doses" }
-      - { text: "Faire un rappel tous les cinq ans" }
+      - { text: "Doser aussi les anti-HBc avant de conclure" }
+      - { text: "Faire une dose de rappel, car le résultat est ancien" }
       - { text: "Refaire le dosage chaque année" }
       - { text: "Rien de plus : ce résultat suffit", correct: true }
     explanation: "Un taux supérieur à 100 UI/L, même ancien, prouve l'immunisation. Les rappels systématiques ne sont pas recommandés."
@@ -164,3 +164,51 @@ questions:
       - { text: "Les immunoglobulines seules" }
     explanation: "Il a plus de 65 ans et son rappel date de 13 ans : il n'est pas à jour. La plaie est petite et propre : le vaccin suffit."
     sources: [calendrier-2026]
+
+  - id: plaie-jamais-vaccine
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 34 ans, jamais vacciné, se blesse avec une bêche pleine de terre. Il reçoit un vaccin dans un bras et des immunoglobulines dans l'autre. Que faire ensuite ?"
+    options:
+      - { text: "Rien : il est à jour pour 20 ans" }
+      - { text: "Une seconde injection d'immunoglobulines à 2 mois" }
+      - { text: "Une dose à 2 mois, puis une autre au moins 6 mois après", correct: true }
+      - { text: "Un seul rappel, à 45 ans" }
+    explanation: "Une seule dose ne protège pas durablement. Il faut 3 doses en tout : on donne la date de la suivante avant le départ."
+    sources: [calendrier-2026]
+
+  - id: rougeole-enceinte
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une femme enceinte de 20 semaines, jamais vaccinée et qui n'a jamais eu la rougeole, a passé la soirée d'avant-hier avec un malade. Que faire ?"
+    options:
+      - { text: "Lui faire un ROR, car on est dans les 72 heures" }
+      - { text: "L'adresser en urgence pour des immunoglobulines, 6 jours au plus après le contact", correct: true }
+      - { text: "Attendre les premiers boutons pour consulter" }
+      - { text: "Lui faire un ROR après l'accouchement, sans rien d'autre" }
+    explanation: "Le ROR est vivant : contre-indiqué pendant la grossesse. Les immunoglobulines la protègent si elles sont données dans les 6 jours. On appelle avant de se déplacer. Le ROR se fera après la naissance, au moins 9 mois après les immunoglobulines."
+    sources: [calendrier-2026, hcsp-postexposition-2016]
+
+  - id: asplenie-fievre
+    type: qru
+    tracks: [all]
+    stem: "Une femme de 40 ans n'a plus de rate depuis 6 ans. Ses vaccins sont à jour. Ce soir, elle a 38,3 °C, sans autre signe. Que lui dire ?"
+    options:
+      - { text: "Prendre du paracétamol et consulter dans 48 heures" }
+      - { text: "Attendre 38,5 °C avant d'appeler" }
+      - { text: "Aller aux urgences tout de suite, et dire qu'elle n'a plus de rate", correct: true }
+      - { text: "Ne pas s'inquiéter : ses vaccins la protègent" }
+    explanation: "Le risque d'infection foudroyante dure toute la vie, et les vaccins ne couvrent pas tout. Toute fièvre est une urgence : un antibiotique injectable est commencé sans attendre."
+    sources: [sfar-splenectomie-2010, pnds-pti-2024]
+
+  - id: vrs-33-semaines
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "En novembre, une femme enceinte de 33 semaines, première grossesse, immunité normale, veut protéger son bébé de la bronchiolite. Elle a reçu le dTcaP il y a 5 jours. Que proposer ?"
+    options:
+      - { text: "Abrysvo aujourd'hui même" }
+      - { text: "Abrysvo dans 9 jours au plus tôt", correct: true }
+      - { text: "Arexvy dans 9 jours au plus tôt" }
+      - { text: "mRESVIA après 36 semaines" }
+    explanation: "Il faut au moins deux semaines entre le dTcaP et le vaccin du VRS : 5 + 9 = 14 jours. Elle sera alors à 34 semaines passées, avant la limite de 36. Seul Abrysvo est fait pour la grossesse. L'autre choix est l'anticorps donné au bébé."
+    sources: [calendrier-2026, ema-abrysvo, ema-arexvy, ema-mresvia]

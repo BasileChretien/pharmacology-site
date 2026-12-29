@@ -18,23 +18,23 @@ questions:
     tracks: [medecine, pharmacie]
     stem: "Pourquoi l'aciclovir épargne-t-il les cellules saines ?"
     options:
-      - { text: "Il n'y entre pas" }
+      - { text: "Il ne traverse pas leur membrane" }
       - { text: "Elles le rejettent aussitôt vers le sang" }
       - { text: "Elles n'ont pas l'enzyme virale qui l'active", correct: true }
-      - { text: "Il est détruit dans l'intestin" }
+      - { text: "Leur ADN polymérase le détruit aussitôt" }
     explanation: "La thymidine kinase du virus fait la première étape de l'activation."
     sources: [rcp-valaciclovir]
 
   - id: q-av-confus
     type: qru
     tracks: [all]
-    stem: "Une dame fictive de 84 ans, troisième jour de valaciclovir, voit des animaux dans sa chambre. Que faire ?"
+    stem: "Une dame fictive de 84 ans, troisième jour de valaciclovir, voit des animaux dans sa chambre. Pas de fièvre, elle urine et se réveille bien. Que faire ?"
     options:
       - { text: "Donner la moitié de la dose suivante et attendre demain" }
-      - { text: "Poursuivre : le zona fait délirer" }
+      - { text: "Poursuivre la même dose : le zona suffit à faire délirer à cet âge" }
       - { text: "Penser à une démence et prendre rendez-vous à la consultation mémoire" }
       - { text: "Suspendre la dose suivante et appeler le jour même", correct: true }
-    explanation: "Accumulation possible (rein, manque d'eau). Le médecin écarte aussi une encéphalite."
+    explanation: "Accumulation possible (rein, manque d'eau). Le médecin écarte aussi une encéphalite. Avec de la fièvre, une convulsion, un réveil difficile ou presque plus d'urines : le 15."
     sources: [rcp-valaciclovir]
 
   - id: q-av-rein
@@ -92,15 +92,15 @@ questions:
   - id: q-av-riton
     type: qroc
     tracks: [medecine, pharmacie]
-    stem: "Complétez : dans Paxlovid, le médicament qui bloque le CYP3A est le …"
+    stem: "Un patient sous colchicine reçoit Paxlovid par erreur. Lequel des deux médicaments de la boîte fait monter la colchicine ?"
     answer: "ritonavir"
-    explanation: "Le nirmatrelvir attaque le virus ; le ritonavir le fait durer."
+    explanation: "Le nirmatrelvir attaque le virus. Le ritonavir bloque le CYP3A : il fait durer le nirmatrelvir, et la colchicine aussi."
     sources: [ema-nirmatrelvir]
 
   - id: q-av-nirs
     type: qru
     tracks: [maieutique, infirmier, medecine, pharmacie]
-    stem: "Un bébé fictif de 6,1 kg, première saison du VRS. Nirsévimab ?"
+    stem: "Un bébé fictif de 6,1 kg, première saison du VRS, mère non vaccinée contre ce virus. Nirsévimab ?"
     options:
       - { text: "50 mg" }
       - { text: "100 mg, une fois", correct: true }
@@ -112,7 +112,7 @@ questions:
   - id: q-av-labial
     type: qru
     tracks: [odontologie, pharmacie, medecine]
-    stem: "Bouton de fièvre qui commence à picoter, rein normal. Combien de temps le valaciclovir à 2 000 mg deux fois par jour ?"
+    stem: "Bouton de fièvre qui commence à picoter, rein normal. Combien de temps dure le traitement par valaciclovir, 2 000 mg deux fois par jour ?"
     options:
       - { text: "1 jour", correct: true }
       - { text: "5 jours" }
@@ -141,28 +141,28 @@ questions:
       - { text: "La semaine prochaine" }
       - { text: "Aujourd'hui", correct: true }
       - { text: "Après la chute des croûtes" }
-      - { text: "Dans quatre jours, si cela persiste" }
+      - { text: "Dans quatre jours, si les vésicules s'étendent" }
     explanation: "Le traitement commence dans les 72 heures après l'éruption."
     sources: [rcp-valaciclovir]
 
   - id: q-av-ordo
     type: qrm
     tracks: [medecine, pharmacie]
-    stem: "Covid-19 au deuxième jour, 71 ans, personnage fictif. Ordonnance : apixaban 5 mg deux fois par jour, simvastatine, paracétamol. On envisage le Paxlovid. Que faut-il régler avant la première prise ?"
+    stem: "Covid-19 au deuxième jour, 71 ans, personnage fictif, dernière créatinine inconnue. Ordonnance : apixaban 5 mg deux fois par jour, simvastatine, paracétamol. On envisage le Paxlovid. Que faut-il régler avant la première prise ?"
     options:
       - { text: "La simvastatine : l'association est contre-indiquée", correct: true }
-      - { text: "L'apixaban : son taux monte, la dose est à revoir", correct: true }
+      - { text: "L'apixaban : son taux monte, le médecin renonce à l'association ou réduit la dose", correct: true }
       - { text: "Le paracétamol : l'association est contre-indiquée" }
       - { text: "Le rein : la dose de nirmatrelvir en dépend", correct: true }
-    explanation: "Le ritonavir bloque le CYP3A et la P-gp. C'est le médecin qui suspend, réduit ou renonce."
-    sources: [ema-nirmatrelvir]
+    explanation: "Le ritonavir bloque le CYP3A et la P-gp. L'association avec l'apixaban n'est pas recommandée par le RCP de l'apixaban ; si le médecin la garde, celui de Paxlovid divise la dose par deux. Sans créatinine, on ne connaît pas la dose de Paxlovid."
+    sources: [ema-nirmatrelvir, ema-eliquis]
 
   - id: q-av-debit
     type: calcul
     tracks: [infirmier, medecine, pharmacie]
-    stem: "Une poche de 100 mL contient 500 mg d'aciclovir. Elle doit passer en une heure au moins. Quel débit maximal, en mL/h ?"
-    answer: "100"
-    explanation: "100 mL en 1 heure : 100 mL/h. À 5 mg/mL, on est juste à la concentration maximale."
+    stem: "Une poche de 240 mL au total contient 800 mg d'aciclovir. Le service la passe en 1 h 30. Quel débit, en mL/h ?"
+    answer: "160"
+    explanation: "240 / 1,5 = 160 mL/h. Deux vérifications : plus d'une heure, et 800 / 240 = 3,3 mg/mL, sous la limite de 5 mg/mL."
     sources: [rcp-aciclovir-iv]
 
   - id: q-av-dent-rein
@@ -176,3 +176,51 @@ questions:
       - { text: "500 mg une fois" }
     explanation: "Entre 30 et 49 mL/min, la dose est réduite de moitié."
     sources: [rcp-valaciclovir]
+
+  - id: q-av-cockcroft
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Zona, femme fictive de 78 ans, 48 kg, créatinine 130 µmol/L. Cockcroft chez la femme : (140 − âge) × poids × 1,04 / créatinine. Quelle dose de valaciclovir ?"
+    options:
+      - { text: "1 000 mg trois fois par jour" }
+      - { text: "1 000 mg deux fois par jour" }
+      - { text: "1 000 mg une fois par jour", correct: true }
+      - { text: "500 mg une fois par jour" }
+    explanation: "62 × 48 × 1,04 / 130 = 23,8, soit 24 mL/min. Entre 10 et 29 mL/min : une prise de 1 000 mg par jour."
+    sources: [rcp-valaciclovir]
+
+  - id: q-av-enceph
+    type: qru
+    tracks: [all]
+    stem: "Un homme fictif de 45 ans a 39 °C, tient des propos incohérents depuis ce matin, puis convulse. Que faire d'abord ?"
+    options:
+      - { text: "Demander une consultation de neurologie dans la semaine" }
+      - { text: "Donner du valaciclovir par la bouche et surveiller à domicile" }
+      - { text: "Appeler le 15 et rester près de lui", correct: true }
+      - { text: "Faire baisser la fièvre, puis appeler s'il convulse encore" }
+    explanation: "Encéphalite possible. À l'hôpital, l'aciclovir en perfusion commence sans attendre les résultats."
+    sources: [rcp-aciclovir-iv]
+
+  - id: q-av-osel-rein
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Grippe en EHPAD. Une résidente fictive exposée hier n'a aucun signe. Sa clairance est à 25 mL/min. Quelle dose d'oseltamivir pour la protéger ?"
+    options:
+      - { text: "75 mg une fois par jour" }
+      - { text: "30 mg deux fois par jour" }
+      - { text: "30 mg une fois par jour" }
+      - { text: "30 mg un jour sur deux", correct: true }
+    explanation: "Après un contact, entre 10 et 30 mL/min : 30 mg un jour sur deux. La prise quotidienne de 30 mg est la dose pour soigner."
+    sources: [ema-oseltamivir]
+
+  - id: q-av-contact-varicelle
+    type: qru
+    tracks: [maieutique, infirmier, medecine, pharmacie]
+    stem: "Une femme fictive enceinte de 20 semaines, jamais vaccinée, ne se souvient pas d'avoir eu la varicelle. Hier, elle a gardé un enfant qui en est couvert. Que faire ?"
+    options:
+      - { text: "La vacciner aujourd'hui, dans les 3 jours" }
+      - { text: "Avis médical aujourd'hui, prise de sang en urgence, anticorps si elle n'est pas protégée", correct: true }
+      - { text: "Attendre deux semaines : on agit si des boutons sortent" }
+      - { text: "La rassurer : le risque ne concerne que la fin de la grossesse" }
+    explanation: "Les anticorps se donnent au mieux dans les 4 jours, jusqu'à 10 jours. Le vaccin est vivant : contre-indiqué pendant la grossesse."
+    sources: [calendrier-2026, hcsp-postexposition-2016, cnr-vzv-jni-2025]
