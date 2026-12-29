@@ -19,10 +19,10 @@ questions:
     stem: "Tuberculose du poumon, bacille sensible, évolution simple. Quel schéma ?"
     options:
       - { text: "Quatre médicaments 2 mois, puis deux médicaments 4 mois", correct: true }
-      - { text: "Deux médicaments 6 mois" }
+      - { text: "Quatre médicaments 2 mois, puis deux médicaments 7 mois" }
       - { text: "Quatre médicaments 6 mois" }
       - { text: "Quatre médicaments 2 mois, puis isoniazide seul 4 mois" }
-    explanation: "L'entretien associe la rifampicine et l'isoniazide."
+    explanation: "L'entretien associe la rifampicine et l'isoniazide : 6 mois en tout. Neuf mois, c'est pour les cas particuliers, comme une culture encore positive à 2 mois. L'éthambutol peut s'arrêter avant 2 mois si la sensibilité est prouvée."
     sources: [tb-reco-2025]
 
   - id: q-tb-rif
@@ -31,10 +31,10 @@ questions:
     stem: "Sous rifampicine, que dites-vous au patient ?"
     options:
       - { text: "Vos larmes et vos urines vont devenir orange", correct: true }
-      - { text: "Prenez-la un jour sur deux si vous êtes fatigué" }
+      - { text: "Arrêtez-la si vos larmes changent de couleur" }
       - { text: "Votre contraception hormonale ne protège plus assez", correct: true }
       - { text: "Montrez la liste de tous vos médicaments", correct: true }
-    explanation: "Elle colore les liquides du corps et fait détruire beaucoup de médicaments, dont les hormones. Prise un jour sur deux, elle expose à un syndrome pseudo-grippal et à une chute des plaquettes."
+    explanation: "Elle colore les liquides du corps et fait détruire beaucoup de médicaments, dont les hormones. La couleur est attendue : on n'arrête pas pour cela. Prise un jour sur deux, elle expose à un syndrome pseudo-grippal et à une chute des plaquettes."
     sources: [rcp-rifampicine]
 
   - id: q-tb-vue
@@ -58,16 +58,16 @@ questions:
       - { text: "Une atteinte du foie : on ne prend plus rien et on appelle le jour même", correct: true }
       - { text: "Une crise de goutte" }
       - { text: "Une gastro-entérite : on continue" }
-    explanation: "L'orange de la rifampicine est isolé, sans jaunisse ni vomissement."
-    sources: [rcp-isoniazide, rcp-rifampicine]
+    explanation: "L'orange de la rifampicine est isolé, sans jaunisse ni vomissement. Avec une somnolence, une confusion ou un saignement, on appellerait le 15."
+    sources: [rcp-isoniazide, rcp-pyrazinamide, rcp-rifampicine]
 
   - id: q-tb-calcul
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
     stem: "Adulte fictif de 72 kg. Dose quotidienne de pyrazinamide à 25 mg/kg, en mg ?"
     answer: "1800"
-    explanation: "25 × 72 = 1 800 mg."
-    sources: [tb-reco-2025]
+    explanation: "25 × 72 = 1 800 mg. Les comprimés font 500 mg : le médecin arrondit, entre 3 et 4 comprimés par jour."
+    sources: [tb-reco-2025, rcp-pyrazinamide]
 
   - id: q-tb-calcul-r
     type: calcul
@@ -86,7 +86,7 @@ questions:
       - { text: "Elle n'est pas contagieuse", correct: true }
       - { text: "On élimine d'abord une tuberculose maladie", correct: true }
       - { text: "Un ou deux médicaments peuvent suffire", correct: true }
-    explanation: "Peu de bacilles, contenus par les défenses : le risque de résistance est faible."
+    explanation: "Les défenses contiennent le bacille : aucun signe, aucune contagion. Peu de bacilles, donc peu de risque de résistance : un ou deux médicaments suffisent. Mais donnés par erreur à une maladie, ils la rendraient résistante."
     sources: [hcsp-itl-2019]
 
   - id: q-tb-aod
@@ -134,8 +134,8 @@ questions:
       - { text: "Le pyrazinamide", correct: true }
       - { text: "La rifampicine" }
       - { text: "L'éthambutol" }
-    explanation: "L'équipe spécialisée décide. La tuberculose, elle, se traite pendant la grossesse."
-    sources: [rcp-pyrazinamide, rcp-isoniazide, rcp-ethambutol, rcp-rifampicine]
+    explanation: "Le RCP du pyrazinamide liste la grossesse parmi ses contre-indications. On traite quand même, sans lui : rifampicine, isoniazide et éthambutol 2 mois, puis rifampicine et isoniazide 7 mois. L'équipe spécialisée confirme."
+    sources: [tb-jni-2026, rcp-pyrazinamide, rcp-isoniazide, rcp-ethambutol, rcp-rifampicine]
 
   - id: q-tb-corti
     type: qru
@@ -154,12 +154,12 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Troisième semaine de quadrithérapie. Transaminases à 2 fois la normale. Le patient fictif mange bien et n'a aucun signe. Que fait-on ?"
     options:
-      - { text: "On arrête tout et on appelle le 15" }
+      - { text: "On arrête les quatre médicaments jusqu'au retour à la normale" }
       - { text: "On arrête seulement la rifampicine" }
       - { text: "On continue, on refait le dosage et le médecin juge", correct: true }
       - { text: "On ne surveille plus : c'est sans importance" }
-    explanation: "Sous 3 fois la normale et sans signe, le RCP ne demande pas d'arrêt d'office. L'évolution et l'état du patient décident."
-    sources: [rcp-isoniazide]
+    explanation: "Sous 3 fois la normale et sans signe, le RCP ne demande pas d'arrêt d'office. L'évolution et l'état du patient décident. À 3 fois ou plus, on arrête."
+    sources: [rcp-isoniazide, rcp-pyrazinamide]
 
   - id: q-tb-m2
     type: qru
@@ -172,3 +172,27 @@ questions:
       - { text: "Prolonger la phase à deux médicaments, 9 mois au total", correct: true }
     explanation: "Deux mois de quadrithérapie, puis sept mois de bithérapie."
     sources: [tb-reco-2025]
+
+  - id: q-tb-purpura
+    type: qru
+    tracks: [all]
+    stem: "Quatrième mois, sous rifampicine et isoniazide. Une patiente fictive a de petites taches rouges sur les jambes et un violent mal de tête. Que faire ?"
+    options:
+      - { text: "Arrêter la rifampicine et prendre rendez-vous dans la semaine" }
+      - { text: "Arrêter la rifampicine et appeler le 15", correct: true }
+      - { text: "Continuer et faire doser les plaquettes" }
+      - { text: "Arrêter l'isoniazide et ajouter de la vitamine B6" }
+    explanation: "Les plaquettes ont pu chuter. Des hémorragies cérébrales mortelles sont décrites quand la rifampicine est continuée ou reprise : on ne la redonne jamais. Le mal de tête impose le 15 (conseil du site)."
+    sources: [rcp-rifampicine]
+
+  - id: q-tb-interruption
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif a arrêté tous ses médicaments pendant 3 semaines, au cours du premier mois. Il va bien. Que propose-t-on ?"
+    options:
+      - { text: "Il reprend seul, à la dose habituelle" }
+      - { text: "On ajoute 3 semaines à la fin du traitement" }
+      - { text: "Il double les doses pendant 3 semaines" }
+      - { text: "L'équipe reprend le traitement à zéro", correct: true }
+    explanation: "Plus de 2 semaines d'arrêt pendant les 2 premiers mois : on repart de zéro (avis d'experts). La rifampicine se reprend à dose croissante."
+    sources: [tb-jni-2026, rcp-rifampicine]

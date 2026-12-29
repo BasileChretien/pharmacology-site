@@ -28,14 +28,14 @@ questions:
   - id: q-choc
     type: qru
     tracks: [all]
-    stem: "Choc sous amoxicilline il y a 15 ans. Que peut-on lui donner ce soir sans avis d'allergologue ?"
+    stem: "Angine à streptocoque. Choc sous amoxicilline il y a 15 ans. Que peut-on lui donner ce soir sans avis d'allergologue ?"
     options:
-      - { text: "De la ceftriaxone" }
-      - { text: "De la cloxacilline" }
-      - { text: "Un antibiotique d'une autre famille", correct: true }
+      - { text: "Du cefpodoxime, une céphalosporine" }
+      - { text: "De la pénicilline V, plus étroite" }
+      - { text: "De la clarithromycine, un macrolide", correct: true }
       - { text: "De l'amoxicilline à petite dose" }
-    explanation: "Une réaction grave, même ancienne, ferme toute la famille avant l'avis spécialisé."
-    sources: [spilf-allergie-2026]
+    explanation: "Une réaction grave, même ancienne, ferme toute la famille avant l'avis spécialisé. La HAS choisit alors la clarithromycine, après vérification des interactions."
+    sources: [spilf-allergie-2026, has-angine-adulte-2025]
 
   - id: q-croise
     type: qrm
@@ -71,15 +71,15 @@ questions:
       - { text: "Ceftriaxone", correct: true }
       - { text: "Cloxacilline" }
     explanation: "La ceftriaxone sort aussi par la bile. On la limite à 2 g sous 10 mL/min seulement."
-    sources: [rcp-amoxicilline, rcp-ceftriaxone, rcp-cefixime]
+    sources: [rcp-amoxicilline, rcp-ceftriaxone, rcp-cefixime, rcp-cloxacilline]
 
   - id: q-listeria
     type: qroc
     tracks: [medecine, pharmacie]
     stem: "Complétez : dans une méningite où l'on craint Listeria, on ajoute à la ceftriaxone l'…"
     answer: "amoxicilline"
-    explanation: "Les céphalosporines ne touchent pas Listeria."
-    sources: [rcp-ceftriaxone, rcp-amoxicilline]
+    explanation: "Les céphalosporines ne touchent pas Listeria. La SPILF ajoute aussi la gentamicine."
+    sources: [rcp-cefotaxime, spilf-meningites-2018]
 
   - id: q-clox
     type: qru
@@ -90,7 +90,7 @@ questions:
       - { text: "Au coucher, avec du lait" }
       - { text: "À n'importe quelle heure" }
       - { text: "Trente minutes avant le repas", correct: true }
-    explanation: "La nourriture gêne son absorption."
+    explanation: "Son RCP demande de la prendre de préférence une demi-heure avant le repas. Au milieu du repas, c'est le pivmécillinam."
     sources: [rcp-cloxacilline]
 
   - id: q-mono
@@ -102,7 +102,7 @@ questions:
       - { text: "Éruption fréquente dans ce contexte : on arrête, sans étiqueter « allergique » d'emblée", correct: true }
       - { text: "Il faut doubler la dose" }
       - { text: "C'est une varicelle" }
-    explanation: "Le RCP demande d'éviter l'amoxicilline en cas de mononucléose, à cause de cette éruption."
+    explanation: "Le RCP demande d'éviter l'amoxicilline en cas de mononucléose, à cause de cette éruption. On décrit le signe et la date dans le dossier."
     sources: [rcp-amoxicilline]
 
   - id: q-clav
@@ -148,3 +148,27 @@ questions:
       - { text: "Réaction sans gravité : on passe à la céfazoline" }
     explanation: "Une réaction retardée peut être grave : bulles, muqueuses, fièvre, visage gonflé. Elle ferme toute la famille."
     sources: [spilf-allergie-2026]
+
+  - id: q-purpura
+    type: qru
+    tracks: [all]
+    stem: "Étudiant fictif : fièvre, très fatigué, taches violettes qui s'étendent et ne s'effacent pas quand on appuie. Que faire en premier ?"
+    options:
+      - { text: "Un rendez-vous chez le médecin dans la journée" }
+      - { text: "Une ponction lombaire, puis l'antibiotique" }
+      - { text: "Appeler le 15 en disant « fièvre et purpura »", correct: true }
+      - { text: "Déclarer le cas à l'agence régionale de santé" }
+    explanation: "Le soin passe avant tout. Si un purpura fulminans est suspecté, la ceftriaxone se donne sur place, immédiatement, même si la tension est normale. La déclaration vient ensuite."
+    sources: [has-sepsis-reco-2025, sfmu-purpura-2015, dgs-urgent-iim-2025]
+
+  - id: q-sgb-allergie
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Femme fictive enceinte, streptocoque B positif. Boutons sans gravité, sans urticaire, sous amoxicilline il y a 3 ans. Quelle piste pour l'accouchement, sur avis médical ?"
+    options:
+      - { text: "La céfazoline, dont le bras est différent", correct: true }
+      - { text: "Un test de réintroduction à l'amoxicilline avant le terme" }
+      - { text: "La pénicilline G, puisque ce n'est pas de l'amoxicilline" }
+      - { text: "Aucun antibiotique" }
+    explanation: "La réaction n'était pas grave : la céfazoline reste possible, avec prudence. Le test est contre-indiqué pendant la grossesse, et toutes les pénicillines sont écartées."
+    sources: [spilf-allergie-2026, rcp-cefazoline, anaes-infection-neonatale-2001]
