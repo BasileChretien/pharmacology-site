@@ -4,14 +4,14 @@ questions:
   - id: q-nausee
     type: qru
     tracks: [all]
-    stem: "Homme fictif sous lévodopa, il vomit. Quel médicament est contre-indiqué ?"
+    stem: "Homme fictif de 52 ans, cœur sain, sous lévodopa et rien d'autre. Il vomit. Quel médicament est contre-indiqué ?"
     options:
-      - { text: "Le paracétamol" }
-      - { text: "Le métoclopramide", correct: true }
-      - { text: "Une solution de réhydratation" }
+      - { text: "La dompéridone, 10 mg, pendant trois jours" }
+      - { text: "Le métoclopramide, même une seule fois", correct: true }
       - { text: "L'oméprazole" }
-    explanation: "Neuroleptique caché : il bloque les récepteurs de la dopamine."
-    sources: [rcp-levodopa-benserazide, rcp-metoclopramide]
+      - { text: "Une solution de réhydratation" }
+    explanation: "Le métoclopramide est un neuroleptique caché : il bloque les récepteurs de la dopamine, dans le cerveau aussi. La dompéridone y entre peu : elle reste possible si le cœur le permet."
+    sources: [rcp-levodopa-benserazide, rcp-metoclopramide, rcp-domperidone]
 
   - id: q-horaires
     type: qru
@@ -34,8 +34,9 @@ questions:
       - { text: "Accès de sommeil brutaux", correct: true }
       - { text: "Hallucinations", correct: true }
       - { text: "Tension qui chute debout", correct: true }
-    explanation: "Tous les quatre. Le patient en parle rarement de lui-même."
-    sources: [rcp-pramipexole, has-parkinson-2016]
+      - { text: "Urines brun-rouge" }
+    explanation: "Les quatre premiers : le patient en parle rarement de lui-même. Les urines brun-rouge viennent de l'entacapone ou de la lévodopa, et sont sans gravité."
+    sources: [rcp-pramipexole, has-parkinson-2016, rcp-entacapone, rcp-levodopa-benserazide]
 
   - id: q-fin-dose
     type: qru
@@ -58,7 +59,7 @@ questions:
       - { text: "Une dyskinésie de pic : on espace les doses" }
       - { text: "Un syndrome malin : urgence vitale", correct: true }
       - { text: "Une évolution de la maladie : on revoit le neurologue" }
-    explanation: "L'arrêt brutal y expose. On cherche aussi une infection, mais on n'attend pas."
+    explanation: "L'arrêt brutal y expose. Le 15 tout de suite, en disant quelles doses manquent. On cherche aussi une infection, mais on n'attend pas."
     sources: [has-parkinson-2016]
 
   - id: q-imaob
@@ -70,8 +71,8 @@ questions:
       - { text: "Paracétamol" }
       - { text: "Pseudoéphédrine", correct: true }
       - { text: "Péthidine", correct: true }
-    explanation: "Risque de syndrome sérotoninergique ou de poussée de tension."
-    sources: [rcp-rasagiline, has-parkinson-2016]
+    explanation: "Risque de syndrome sérotoninergique ou de poussée de tension. La sélégiline est plus stricte : la pseudoéphédrine et les ISRS, IRSNA et tricycliques sont contre-indiqués."
+    sources: [rcp-rasagiline, has-parkinson-2016, rcp-selegiline]
 
   - id: q-hallucinations
     type: qru
@@ -122,7 +123,7 @@ questions:
     tracks: [all]
     stem: "Homme fictif sous Modopar depuis huit ans. La dose de 13 h, prise au milieu d'un déjeuner de viande, n'agit pas. Quels conseils sont justes ?"
     options:
-      - { text: "La prendre une demi-heure avant de manger", correct: true }
+      - { text: "La prendre au moins une demi-heure avant de manger", correct: true }
       - { text: "Prendre deux gélules pendant le repas" }
       - { text: "Vérifier qu'il ne prend pas de fer en même temps", correct: true }
       - { text: "Supprimer toute protéine de son alimentation" }
@@ -140,13 +141,13 @@ questions:
   - id: q-rein-foie
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Femme fictive de 78 ans, Parkinson, clairance de la créatinine 35 mL/min, foie normal, sous pramipexole. Quelle conduite ?"
+    stem: "Femme fictive de 78 ans, Parkinson, foie normal, sous pramipexole en trois prises. Sa clairance de la créatinine est passée de 70 à 35 mL/min. Quelle conduite ?"
     options:
       - { text: "Rien à changer : il s'élimine par le foie" }
       - { text: "Réduire la dose, fractionnée en deux prises", correct: true }
       - { text: "Passer à trois prises, même total" }
       - { text: "Arrêt net le jour même" }
-    explanation: "Entre 20 et 50 mL/min, le RCP réduit la dose de départ et la donne en deux fois. L'arrêt d'un agoniste se fait par paliers."
+    explanation: "La dose par jour baisse autant que la clairance : ici de moitié. Entre 20 et 50 mL/min, on peut la donner en deux prises. L'arrêt d'un agoniste se fait par paliers."
     sources: [rcp-pramipexole]
 
   - id: q-avaler
@@ -160,3 +161,35 @@ questions:
       - { text: "On appelle maintenant pour une autre voie ou une autre forme", correct: true }
     explanation: "Fausse route possible. Mais la dose ne saute pas : forme à dissoudre, sonde, ou patch dont le neurologue fixe la dose."
     sources: [has-parkinson-2016]
+
+  - id: q-domperidone-qt
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 68 ans, sous lévodopa et escitalopram. Elle a des nausées. On propose de la dompéridone. Que répondez-vous ?"
+    options:
+      - { text: "Oui, 10 mg trois fois par jour, sans examen" }
+      - { text: "Oui, si on la limite à une semaine" }
+      - { text: "Non : contre-indiquée avec l'escitalopram, qui allonge le QT", correct: true }
+      - { text: "Non : on prend plutôt le métoclopramide" }
+    explanation: "Deux médicaments qui allongent le QT : contre-indiqué, même peu de jours. La seule exception est l'apomorphine. On cherche la cause, on essaie un peu de nourriture avec la prise, on appelle le prescripteur."
+    sources: [rcp-domperidone, has-parkinson-2016]
+
+  - id: q-doses-manquees
+    type: qru
+    tracks: [all]
+    stem: "Chez lui, un patient parkinsonien fictif n'a plus de lévodopa depuis deux jours. Il est très raide, confus, il a 39 °C. Que faites-vous d'abord ?"
+    options:
+      - { text: "Je donne deux doses d'un coup pour rattraper" }
+      - { text: "J'appelle le 15 et je dis quelles doses manquent", correct: true }
+      - { text: "Je donne du paracétamol et je rappelle demain" }
+      - { text: "Je prends rendez-vous chez le neurologue" }
+    explanation: "C'est l'équivalent d'un syndrome malin : la vie est en jeu (le 15 est un conseil du site). Ici, c'est la dopamine qui manque : le médecin décide comment la redonner."
+    sources: [has-parkinson-2016, rcp-levodopa-benserazide]
+
+  - id: q-chiffre-boite
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif : une gélule de Modopar 250 le matin, une gélule de Modopar 125 à midi, à 16 h et à 20 h. Combien de mg de lévodopa par jour ?"
+    answer: "500"
+    explanation: "Modopar 250 contient 200 mg de lévodopa, Modopar 125 en contient 100. 200 + 3 × 100 = 500 mg. Le reste du chiffre de la boîte est le bensérazide."
+    sources: [rcp-levodopa-benserazide]

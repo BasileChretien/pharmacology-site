@@ -22,7 +22,7 @@ questions:
       - { text: "L'évolution normale de la maladie" }
       - { text: "Une carence en fer" }
       - { text: "Un manque de donépézil" }
-    explanation: "Les deux médicaments ralentissent le cœur."
+    explanation: "Les deux médicaments ralentissent le cœur. Perte de connaissance : le 15 et un ECG, sans donner la dose suivante."
     sources: [rcp-donepezil, rcp-rivastigmine]
 
   - id: q-effets
@@ -42,10 +42,10 @@ questions:
     tracks: [all]
     stem: "Que dit la HAS de l'effet du donépézil, de la rivastigmine, de la galantamine et de la mémantine ?"
     options:
-      - { text: "Un ralentissement de la maladie, prouvé après un an" }
+      - { text: "Un petit effet sur les tests, prouvé au-delà d'un an" }
       - { text: "Un effet établi sur le comportement et la qualité de vie" }
       - { text: "Une entrée en institution nettement retardée" }
-      - { text: "Un effet à court terme sur les tests, d'intérêt incertain", correct: true }
+      - { text: "Un petit effet à court terme sur les tests, d'utilité hypothétique", correct: true }
     explanation: "D'où un service médical rendu insuffisant en 2016."
     sources: [has-leqembi-2025]
 
@@ -71,7 +71,7 @@ questions:
       - { text: "On cherche une cause : douleur, vessie, infection", correct: true }
       - { text: "On attribue l'agitation à la maladie, et on observe" }
     explanation: "Le médicament ne vient qu'après l'échec des autres approches et s'il y a danger."
-    sources: [rcp-risperidone]
+    sources: [rcp-risperidone, has-tcp-2009]
 
   - id: q-risperidone
     type: qrm
@@ -90,12 +90,12 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Femme fictive qui vomit, pouls à 45. Vous trouvez trois patchs de rivastigmine dans son dos. Que faites-vous ?"
     options:
-      - { text: "Vous les retirez tous et vous appelez le médecin", correct: true }
+      - { text: "Vous les retirez tous et vous appelez le 15", correct: true }
       - { text: "Vous en retirez un" }
       - { text: "Vous en collez un nouveau ailleurs" }
-      - { text: "Vous les laissez jusqu'au soir" }
-    explanation: "Surdosage : trop d'acétylcholine."
-    sources: [ema-exelon]
+      - { text: "Vous les retirez tous et vous en recollez un neuf" }
+    explanation: "Surdosage : trop d'acétylcholine. Pouls lent et vomissements : le 15 ; à l'hôpital, le médecin tout de suite. Aucun patch neuf pendant 24 heures. L'antidote est l'atropine."
+    sources: [ema-exelon, rcp-rivastigmine]
 
   - id: q-aria
     type: qru
@@ -115,11 +115,11 @@ questions:
     stem: "Quelles aides la HAS cite-t-elle, sans médicament, pour une personne fictive atteinte d'Alzheimer ?"
     options:
       - { text: "Orthophonie", correct: true }
-      - { text: "Régime sans gluten" }
+      - { text: "Longue sieste chaque après-midi" }
       - { text: "Activité physique, surtout la marche", correct: true }
       - { text: "Équipe spécialisée à domicile", correct: true }
-    explanation: "Leur preuve reste mince, mais elles sont recommandées."
-    sources: [has-leqembi-2025]
+    explanation: "Leur preuve reste mince, mais elles sont recommandées. La sieste, elle, est limitée pour protéger la nuit."
+    sources: [has-leqembi-2025, has-tnc-2018]
 
   - id: q-memantine-rein
     type: calcul
@@ -138,7 +138,7 @@ questions:
       - { text: "Donépézil et hydroxyzine allongent tous deux le QT", correct: true }
       - { text: "Le paracétamol est le médicament le plus suspect" }
       - { text: "L'hydroxyzine peut la rendre confuse", correct: true }
-    explanation: "ECG, arrêt du donépézil et de l'hydroxyzine, avis sur le bisoprolol."
+    explanation: "Donépézil et hydroxyzine ensemble : contre-indiqué. Sans aucun signe, le médecin le jour même et un ECG ; avec malaise, vertige, chute, vomissements ou confusion nouvelle, le 15. Arrêt du donépézil et de l'hydroxyzine, avis sur le bisoprolol."
     sources: [rcp-donepezil, rcp-hydroxyzine]
 
   - id: q-apoe-deux
@@ -151,7 +151,7 @@ questions:
       - { text: "Possible à demi-dose" }
       - { text: "Il vaut mieux attendre le stade modéré" }
     explanation: "Deux copies : hors AMM, pour le lécanémab comme pour le donanémab."
-    sources: [has-leqembi-2025, has-kisunla-2026]
+    sources: [ema-leqembi, ema-kisunla]
 
   - id: q-confusion-aigue
     type: qru
@@ -162,5 +162,29 @@ questions:
       - { text: "Un manque de donépézil" }
       - { text: "Une dépression" }
       - { text: "Une confusion aiguë, dont il faut trouver la cause", correct: true }
-    explanation: "Trop rapide pour la maladie. Infection, vessie bloquée, douleur, nouveau médicament."
-    sources: [rcp-hydroxyzine, rcp-risperidone]
+    explanation: "Trop rapide pour la maladie. C'est une urgence : infection, vessie bloquée, douleur, nouveau médicament."
+    sources: [has-confusion-2009]
+
+  - id: q-citalopram
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 79 ans sous donépézil. Elle est triste ; on lui prescrit du citalopram. Que faites-vous ?"
+    options:
+      - { text: "Rien : seule l'hydroxyzine pose problème avec le donépézil" }
+      - { text: "On appelle le prescripteur : l'association est contre-indiquée", correct: true }
+      - { text: "On donne les deux, avec un ECG dans le mois" }
+      - { text: "On donne le citalopram le matin et le donépézil le soir" }
+    explanation: "Les deux peuvent allonger le QT. Le RCP du donépézil demande la prudence, celui du citalopram interdit l'association : le plus strict l'emporte. Décaler les heures ne change rien."
+    sources: [rcp-citalopram, rcp-donepezil]
+
+  - id: q-anticoagulant
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Homme fictif de 72 ans, Alzheimer débutant, une copie d'ApoE4, sous apixaban pour une fibrillation auriculaire. Peut-on commencer le lécanémab ?"
+    options:
+      - { text: "Oui, avec une IRM avant chaque perfusion" }
+      - { text: "Oui, il n'a qu'une copie d'ApoE4" }
+      - { text: "Non, et le donanémab serait le bon choix" }
+      - { text: "Non : contre-indiqué sous anticoagulant", correct: true }
+    explanation: "Risque d'hémorragie du cerveau. La contre-indication vaut aussi pour le donanémab. On n'arrête pas l'anticoagulant pour cela sans avis médical."
+    sources: [ema-leqembi, ema-kisunla]

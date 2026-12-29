@@ -10,7 +10,7 @@ questions:
       - { text: "Dystonie aiguë", correct: true }
       - { text: "Tétanos" }
       - { text: "Dyskinésie tardive" }
-    explanation: "Les premiers jours, chez un homme jeune, conscient. On prescrit un anticholinergique et on revoit la dose."
+    explanation: "Les premiers jours, chez un homme jeune, conscient. Avis médical immédiat, le 15 s'il respire ou avale mal. Le médecin prescrit un anticholinergique, injecté si c'est sévère, et revoit la dose."
     sources: [rcp-haloperidol]
 
   - id: q-akathisie
@@ -33,8 +33,8 @@ questions:
       - { text: "Une fièvre à 39 °C", correct: true }
       - { text: "Une raideur de tout le corps", correct: true }
       - { text: "Des CPK très élevées", correct: true }
-      - { text: "Une diarrhée isolée" }
-    explanation: "Arrêt immédiat de tout antipsychotique et réanimation."
+      - { text: "Des secousses et une diarrhée, deux heures après un tramadol" }
+    explanation: "Arrêt immédiat de tout antipsychotique, le 15, réanimation. Secousses et diarrhée quelques heures après un nouveau médicament évoquent un syndrome sérotoninergique."
     sources: [rcp-haloperidol, ema-zyprexa]
 
   - id: q-clozapine-fievre
@@ -46,7 +46,7 @@ questions:
       - { text: "Un prélèvement de gorge seul" }
       - { text: "Un dosage de prolactine" }
       - { text: "Une lithiémie" }
-    explanation: "Agranulocytose possible. Le résultat est attendu le jour même."
+    explanation: "Agranulocytose possible. Il ne prend pas le comprimé suivant et appelle son médecin tout de suite. S'il va mal : le 15, et on le soigne sans attendre le résultat."
     sources: [rcp-clozapine]
 
   - id: q-clozapine-seuil
@@ -62,11 +62,11 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Patient fictif stable sous clozapine. Hospitalisé, il cesse de fumer d'un coup. Trois jours après, il dort tout le temps. Pourquoi ?"
     options:
-      - { text: "Le manque de nicotine fait toujours dormir" }
+      - { text: "Le manque de nicotine explique seul cette somnolence" }
       - { text: "La clozapine ne marche plus" }
       - { text: "La concentration de clozapine a monté", correct: true }
       - { text: "Le sevrage tabagique bloque son récepteur D2" }
-    explanation: "Le tabac accélérait son élimination. À l'arrêt, elle s'accumule : on dose et on adapte."
+    explanation: "Le tabac accélérait son élimination. À l'arrêt, elle s'accumule : on appelle le psychiatre, qui adapte la dose."
     sources: [rcp-clozapine]
 
   - id: q-decanoate
@@ -94,7 +94,7 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Démence, études de 10 semaines : 4,5 % de décès sous antipsychotique, 2,6 % sous placebo. Combien de décès de plus pour 1 000 patients traités ?"
     answer: "19"
-    explanation: "4,5 − 2,6 = 1,9 %, soit 19 pour 1 000."
+    explanation: "4,5 − 2,6 = 1,9 point, soit 19 pour 1 000."
     sources: [rcp-haloperidol]
 
   - id: q-surveillance
@@ -106,8 +106,8 @@ questions:
       - { text: "La lithiémie" }
       - { text: "La glycémie", correct: true }
       - { text: "Le bilan des graisses", correct: true }
-    explanation: "Puis poids tous les 3 mois, glycémie tous les ans, graisses tous les 5 ans."
-    sources: [ema-zyprexa]
+    explanation: "Puis poids tous les 3 mois, glycémie tous les ans, graisses tous les 5 ans au moins. La tension aussi se mesure à 3 mois, puis tous les ans."
+    sources: [ema-zyprexa, afssaps-cardiometabolique-2010]
 
   - id: q-prolactine
     type: qroc
@@ -123,9 +123,9 @@ questions:
     stem: "Sous aripiprazole, un patient fictif vide son compte dans des paris en ligne. Il ne jouait pas avant. Que pensez-vous ?"
     options:
       - { text: "Trouble du contrôle des impulsions lié au médicament : on en parle au médecin", correct: true }
-      - { text: "Aucun lien possible" }
+      - { text: "Une rechute de sa maladie, sans lien avec le médicament" }
       - { text: "Il faut augmenter la dose" }
-      - { text: "C'est un signe de guérison" }
+      - { text: "Il faut ajouter un correcteur anticholinergique" }
     explanation: "Le RCP décrit jeu, achats, sexualité et repas compulsifs. On discute la baisse ou l'arrêt."
     sources: [ema-abilify]
 
@@ -176,3 +176,35 @@ questions:
       - { text: "Amisulpride" }
     explanation: "Au long cours, 4 patients sur 10 prennent au moins 7 % de leur poids. La glycémie et les graisses peuvent monter."
     sources: [ema-zyprexa]
+
+  - id: q-amisulpride-rein
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif, clairance de la créatinine à 45 mL/min. Avec des reins sains, il recevrait 400 mg d'amisulpride par jour. Selon le RCP, quelle dose par jour, en mg ?"
+    answer: "200"
+    explanation: "Entre 30 et 60 mL/min, on réduit de moitié : 400 / 2 = 200 mg. Entre 10 et 30, on donne un tiers de la dose. L'amisulpride part par les reins."
+    sources: [rcp-amisulpride]
+
+  - id: q-clozapine-oubli
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif sous clozapine, 300 mg par jour depuis 8 mois. Il n'a rien pris depuis 3 jours. Que fait-on ?"
+    options:
+      - { text: "Il reprend 300 mg ce soir" }
+      - { text: "Il prend 600 mg pour rattraper" }
+      - { text: "Le psychiatre fait repartir à 12,5 mg, et la numération redevient hebdomadaire", correct: true }
+      - { text: "Il reprend 150 mg, sans autre contrôle" }
+    explanation: "Plus de 2 jours sans prise : on repart à 12,5 mg, une ou deux fois le premier jour. Après 3 jours à 4 semaines d'arrêt, numération chaque semaine pendant 6 semaines."
+    sources: [rcp-clozapine]
+
+  - id: q-clozapine-constipation
+    type: qru
+    tracks: [all]
+    stem: "Patient fictif sous clozapine et tropatépine. Pas de selle depuis 5 jours, ventre gonflé et douloureux. Que fait-on ?"
+    options:
+      - { text: "On appelle un médecin tout de suite : une occlusion est possible", correct: true }
+      - { text: "On conseille des fibres et on en reparle au prochain rendez-vous" }
+      - { text: "On augmente la tropatépine" }
+      - { text: "On attend : la constipation est banale sous ce traitement" }
+    explanation: "La clozapine peut paralyser l'intestin, et l'anticholinergique aggrave ce risque. C'est parfois mortel."
+    sources: [rcp-clozapine, rcp-tropatepine-inj]

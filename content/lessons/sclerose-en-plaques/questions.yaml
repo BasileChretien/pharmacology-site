@@ -22,7 +22,7 @@ questions:
       - { text: "Un vaccin contre la grippe" }
       - { text: "Plus de deux ans de traitement", correct: true }
       - { text: "Un immunosuppresseur pris auparavant", correct: true }
-    explanation: "Les trois ensemble : le risque est nettement plus élevé."
+    explanation: "Les trois ensemble : le risque est nettement plus élevé. Sans anticorps, il est plus bas, mais pas nul."
     sources: [ema-tysabri]
 
   - id: q-signe-lemp
@@ -34,7 +34,7 @@ questions:
       - { text: "On attend la perfusion du mois prochain" }
       - { text: "On traite une poussée par méthylprednisolone" }
       - { text: "On cherche d'abord une dépression, pendant un mois" }
-    explanation: "LEMP possible. Le traitement est suspendu dans le doute."
+    explanation: "LEMP possible. Dans le doute, le neurologue suspend le traitement tant que la LEMP n'est pas écartée."
     sources: [ema-tysabri]
 
   - id: q-fingolimod
@@ -56,10 +56,10 @@ questions:
     options:
       - { text: "Le glatiramère" }
       - { text: "Le tériflunomide", correct: true }
-      - { text: "Aucun" }
+      - { text: "Le diméthylfumarate" }
       - { text: "L'interféron bêta" }
-    explanation: "Il reste des mois dans le corps après l'arrêt."
-    sources: [ema-aubagio, rcp-glatiramere, ema-avonex]
+    explanation: "Il reste des mois dans le corps après l'arrêt. Le diméthylfumarate est à éviter, mais pas contre-indiqué. Les deux autres sont possibles si besoin."
+    sources: [ema-aubagio, rcp-glatiramere, ema-avonex, ema-tecfidera]
 
   - id: q-interferon
     type: qru
@@ -82,7 +82,7 @@ questions:
       - { text: "On vaccine un mois après le début" }
       - { text: "On y renonce : ce vaccin est interdit dans la SEP" }
       - { text: "On vaccine au moins 4 semaines avant", correct: true }
-    explanation: "Pendant le traitement, les vaccins vivants sont déconseillés."
+    explanation: "Pendant le traitement, et jusqu'au retour des lymphocytes B, un vaccin vivant n'est pas recommandé : on le fait avant."
     sources: [ema-kesimpta]
 
   - id: q-baclofene
@@ -93,7 +93,7 @@ questions:
       - { text: "Il ne faut pas l'arrêter d'un coup", correct: true }
       - { text: "Il traite les poussées" }
       - { text: "Il peut rendre une jambe trop molle", correct: true }
-      - { text: "Il stimule les récepteurs de la dopamine" }
+      - { text: "Il stimule le récepteur GABA-A, comme une benzodiazépine" }
     explanation: "Il stimule GABA-B dans la moelle. Il traite la raideur, pas la maladie."
     sources: [rcp-baclofene-neuro]
 
@@ -106,7 +106,7 @@ questions:
       - { text: "Oui, sous antiépileptique" }
       - { text: "Non : elle peut provoquer une crise", correct: true }
       - { text: "Oui, à demi-dose" }
-    explanation: "L'épilepsie est une contre-indication, et la cimétidine aussi."
+    explanation: "L'épilepsie est une contre-indication, même ancienne. La cimétidine aussi, et une clairance sous 50 mL/min."
     sources: [ema-fampyra]
 
   - id: q-anticd20
@@ -124,13 +124,13 @@ questions:
   - id: q-lymphocytes
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Femme fictive sous diméthylfumarate. Lymphocytes : 0,4 G/L en janvier, 0,42 en avril, 0,38 en août. Que fait-on ?"
+    stem: "Femme fictive sous diméthylfumarate. Lymphocytes : 0,4 G/L en janvier, 0,42 en avril, 0,41 en juillet, 0,38 en octobre. Que fait-on ?"
     options:
       - { text: "On continue et on contrôle dans trois mois" }
       - { text: "On arrête le traitement", correct: true }
       - { text: "On double la dose" }
       - { text: "On ajoute un corticoïde" }
-    explanation: "Moins de 0,5 G/L pendant plus de 6 mois : arrêt, car le risque de LEMP monte."
+    explanation: "De janvier à octobre, neuf mois sous 0,5 G/L. Au-delà de 6 mois : arrêt, car le risque de LEMP monte."
     sources: [ema-tecfidera]
 
   - id: q-reaction-perfusion
@@ -164,3 +164,27 @@ questions:
       - { text: "Examen des urines et traitement de l'infection", correct: true }
     explanation: "La fièvre réveille d'anciens signes. Le corticoïde peut masquer l'infection."
     sources: [rcp-methylprednisolone-1g]
+
+  - id: q-fingolimod-oubli
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif sous fingolimod depuis un an. Il n'a rien pris pendant trois semaines et veut recommencer ce soir. Que faites-vous ?"
+    options:
+      - { text: "Il reprend une gélule ce soir, comme avant" }
+      - { text: "Il reprend ce soir avec deux gélules" }
+      - { text: "Il reprend une gélule un jour sur deux" }
+      - { text: "Il attend, et on appelle : première dose à refaire sous surveillance", correct: true }
+    explanation: "Après le premier mois, plus de 2 semaines d'arrêt : le cœur peut ralentir comme la première fois."
+    sources: [ema-gilenya]
+
+  - id: q-baclofene-sevrage
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive sous 60 mg de baclofène par jour. Plus de comprimés depuis deux jours : raideur, 39 °C, confusion. Que fait-on ?"
+    options:
+      - { text: "On appelle le 15 : sevrage du baclofène", correct: true }
+      - { text: "On attend l'ouverture de la pharmacie demain" }
+      - { text: "On donne du paracétamol et on surveille" }
+      - { text: "On profite de l'arrêt pour changer de traitement" }
+    explanation: "Ce sevrage peut tuer. Le médecin reprend le baclofène à la dose d'avant."
+    sources: [rcp-baclofene-neuro]
