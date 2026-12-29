@@ -26,12 +26,12 @@ questions:
     tracks: [all]
     stem: "Un homme de 79 ans prend du ramipril (un IEC) et du furosémide (un diurétique). Il achète de l'ibuprofène pour son dos. Quel accident craindre en premier ?"
     options:
-      - { text: "Une hypoglycémie" }
+      - { text: "Une chute de la tension, car l'AINS renforce le ramipril" }
       - { text: "Une insuffisance rénale aiguë", correct: true }
-      - { text: "Une constipation" }
+      - { text: "Une perte d'eau et de sel, car l'AINS renforce le furosémide" }
       - { text: "Une hypokaliémie" }
-    explanation: "Âge, IEC et diurétique : la filtration dépend des prostaglandines que l'AINS supprime. Le potassium risque de monter, et non de baisser."
-    sources: [rcp-ibuprofene]
+    explanation: "Âge, IEC et diurétique : la filtration dépend des prostaglandines que l'AINS supprime. L'AINS retient au contraire l'eau et le sel, fait monter la tension et le potassium. On évite l'association : paracétamol, et avis du médecin pour ce mal de dos."
+    sources: [rcp-ibuprofene, triple-2022]
 
   - id: q-grossesse-gel
     type: qru
@@ -82,8 +82,8 @@ questions:
       - { text: "Aucun, si l'infarctus a plus d'un an" }
       - { text: "L'ibuprofène et le naproxène" }
       - { text: "Tous les AINS, aspirine à faible dose comprise" }
-    explanation: "Une maladie avérée des artères du cœur contre-indique les coxibs et le diclofénac. Les autres AINS demandent une évaluation approfondie. L'aspirine à faible dose, elle, fait souvent partie du traitement."
-    sources: [ansm-ains-2013]
+    explanation: "Une maladie avérée des artères du cœur contre-indique les coxibs (célécoxib, étoricoxib) et le diclofénac. Les autres AINS demandent une évaluation approfondie, et l'ibuprofène pris régulièrement peut gêner l'aspirine protectrice. L'aspirine à faible dose, elle, fait souvent partie du traitement."
+    sources: [ansm-ains-2013, rcp-ibuprofene]
 
   - id: q-varicelle
     type: qru
@@ -100,13 +100,13 @@ questions:
   - id: q-aspirine-dent
     type: qru
     tracks: [all]
-    stem: "Un patient a pris 500 mg d'aspirine avant-hier et doit se faire arracher une dent aujourd'hui. Que prévoir ?"
+    stem: "Un patient a pris 500 mg d'aspirine avant-hier et doit se faire arracher une dent aujourd'hui. À quoi s'attendre ?"
     options:
       - { text: "Rien : la demi-vie de l'aspirine est de 20 minutes" }
       - { text: "Un saignement plus long, car l'effet sur les plaquettes dure plusieurs jours", correct: true }
       - { text: "Un saignement normal, car une seule dose ne suffit pas à agir sur les plaquettes" }
-    explanation: "L'aspirine a quitté le sang, mais son blocage est irréversible : les plaquettes exposées restent inactives."
-    sources: [rcp-aspirine]
+    explanation: "L'aspirine a quitté le sang, mais son blocage est irréversible : les plaquettes exposées restent inactives. Le dentiste prévoit des gestes locaux : compression, sutures, produit hémostatique."
+    sources: [rcp-aspirine, sfco-2015]
 
   - id: q-lithium
     type: qru
@@ -116,7 +116,7 @@ questions:
       - { text: "Une perte d'efficacité du lithium" }
       - { text: "Une montée du taux de lithium jusqu'à la toxicité", correct: true }
       - { text: "Aucune interaction, si elle boit de l'eau" }
-    explanation: "Les AINS font monter le taux de lithium dans le sang. L'association est à éviter ; sinon, on dose le lithium de près."
+    explanation: "Les AINS font monter le taux de lithium dans le sang. L'association est déconseillée ; si on ne peut l'éviter, on dose le lithium de près, pendant l'AINS et après son arrêt."
     sources: [rcp-ibuprofene, rcp-ketoprofene]
 
   - id: q-canal
@@ -130,14 +130,14 @@ questions:
   - id: q-abces
     type: qru
     tracks: [odontologie, medecine, pharmacie, infirmier]
-    stem: "Un patient prend de l'ibuprofène depuis 4 jours pour une dent infectée. Sa joue est rouge et de plus en plus gonflée. Que faire ?"
+    stem: "Un patient prend de l'ibuprofène depuis 4 jours pour une dent infectée. Sa joue est rouge et de plus en plus gonflée, et il ouvre mal la bouche. Que faire ?"
     options:
       - { text: "Ajouter un antibiotique et continuer l'ibuprofène" }
       - { text: "Remplacer l'ibuprofène par du kétoprofène" }
-      - { text: "Arrêter l'AINS et le faire voir sans attendre", correct: true }
+      - { text: "Arrêter l'AINS et l'adresser tout de suite à l'hôpital, par le 15", correct: true }
       - { text: "Attendre la fin de la boîte" }
-    explanation: "L'infection s'étend. Un AINS peut en masquer les signes et exposer à une complication grave ; pour une infection dentaire, on préfère le paracétamol."
-    sources: [ansm-ains-infections]
+    explanation: "L'infection s'étend, et la bouche qui s'ouvre mal (trismus) est un signe grave de cellulite : on n'attend pas l'effet d'un antibiotique. Un AINS peut masquer les signes ; pour une infection dentaire, on préfère le paracétamol. Sans signe grave, il serait vu le jour même (numéro et délai : conseil du site)."
+    sources: [ansm-ains-infections, sforl-cellulite-2012]
 
   - id: q-kine-gel
     type: qru
@@ -147,7 +147,7 @@ questions:
       - { text: "Garder la zone couverte : le risque dure 2 semaines après l'arrêt", correct: true }
       - { text: "Aucun : le traitement est terminé" }
       - { text: "Mettre une crème solaire suffit" }
-    explanation: "Une réaction grave au soleil reste possible pendant les 2 semaines qui suivent l'arrêt."
+    explanation: "Une réaction grave au soleil reste possible pendant les 2 semaines qui suivent l'arrêt. La protection demandée est un vêtement ; une crème solaire ne suffit pas, et certaines peuvent déclencher une réaction."
     sources: [rcp-ketum]
 
   - id: q-enfant-plafond
@@ -161,13 +161,14 @@ questions:
   - id: q-celecoxib-coeur
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Une femme a une insuffisance cardiaque légère (classe II de la NYHA), sans maladie des artères. Quel AINS est déjà contre-indiqué à ce stade par son RCP ?"
+    stem: "Une femme a une insuffisance cardiaque légère (classe II de la NYHA), sans maladie des artères. Lequel de ces AINS est déjà contre-indiqué à ce stade par son RCP ?"
     options:
       - { text: "Le célécoxib", correct: true }
       - { text: "L'ibuprofène" }
+      - { text: "Le kétoprofène" }
       - { text: "Aucun : il faut une insuffisance cardiaque sévère" }
-    explanation: "Le célécoxib est contre-indiqué de la classe II à la classe IV, l'ibuprofène dans la forme sévère. L'ibuprofène demande tout de même un examen approfondi avant d'être prescrit ici."
-    sources: [rcp-celecoxib, rcp-ibuprofene]
+    explanation: "Le célécoxib est contre-indiqué de la classe II à la classe IV, comme l'étoricoxib et le diclofénac. L'ibuprofène et le kétoprofène le sont dans la forme sévère ; ils demandent tout de même un examen attentif avant d'être prescrits ici."
+    sources: [rcp-celecoxib, rcp-etoricoxib, rcp-diclofenac, rcp-ibuprofene, rcp-ketoprofene]
 
   - id: q-aspirine-grossesse
     type: qru
@@ -179,3 +180,27 @@ questions:
       - { text: "De ne pas l'arrêter seule : à faible dose et prescrite, elle n'est pas visée par l'interdiction", correct: true }
     explanation: "La contre-indication à partir de 24 semaines concerne l'aspirine à plus de 100 mg par jour. Un arrêt se décide avec le prescripteur."
     sources: [rcp-aspirine]
+
+  - id: q-respire-ains
+    type: qru
+    tracks: [all]
+    stem: "Vingt minutes après un comprimé de kétoprofène, un homme a les lèvres gonflées et respire mal. Que faire ?"
+    options:
+      - { text: "Appeler le 15 ou le 112 tout de suite, et ne plus reprendre d'AINS", correct: true }
+      - { text: "Prendre rendez-vous avec son médecin dans la semaine" }
+      - { text: "Remplacer le kétoprofène par du célécoxib, qui épargne la COX-1" }
+      - { text: "Attendre une heure : l'effet du comprimé va passer" }
+    explanation: "C'est peut-être une anaphylaxie : l'appel passe avant tout (numéro : conseil du site). Ensuite, tous les AINS lui sont contre-indiqués, coxibs compris, et la réaction se déclare à la pharmacovigilance."
+    sources: [rcp-ketoprofene, rcp-celecoxib]
+
+  - id: q-ains-anticoagulant
+    type: qru
+    tracks: [all]
+    stem: "Une femme de 72 ans sous apixaban (un anticoagulant oral) a mal au genou. Elle demande de l'ibuprofène sans ordonnance. Que proposer ?"
+    options:
+      - { text: "De l'ibuprofène avec un IPP, en vente libre" }
+      - { text: "De l'aspirine à 500 mg, plus douce" }
+      - { text: "Du paracétamol, et l'avis de son médecin si cela ne suffit pas", correct: true }
+      - { text: "De l'ibuprofène, si elle saute une prise d'apixaban" }
+    explanation: "Un AINS avec un anticoagulant oral augmente le risque de saignement : l'association est déconseillée, et l'aspirine à dose antalgique aussi. Un IPP protège l'estomac, pas des autres saignements. L'anticoagulant ne se saute pas."
+    sources: [rcp-ibuprofene, rcp-aspirine]

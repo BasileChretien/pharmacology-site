@@ -17,8 +17,8 @@ cards:
   - id: opi-effets
     tier: 1
     tracks: [all]
-    front: "Citez l'effet indésirable le plus grave des opioïdes et le plus constant."
-    back: "Le plus grave : la dépression respiratoire. Le plus constant : la constipation. S'y ajoutent nausées, somnolence, rétention d'urine, démangeaisons."
+    front: "Citez l'effet indésirable le plus grave des opioïdes, et celui qui ne s'atténue pas avec le temps."
+    back: "Le plus grave : la dépression respiratoire. Celui qui reste : la constipation. S'y ajoutent nausées, somnolence, rétention d'urine, démangeaisons."
     sources: [has-opioides-2022]
 
   - id: opi-constipation
@@ -39,7 +39,7 @@ cards:
     tier: 2
     tracks: [all]
     front: "Chez qui la codéine est-elle contre-indiquée ?"
-    back: "Avant 12 ans ; avant 18 ans après l'ablation des amygdales ou des végétations ; pendant l'allaitement ; chez les métaboliseurs ultrarapides."
+    back: "Avant 12 ans ; avant 18 ans après l'ablation des amygdales ou des végétations ; pendant l'allaitement ; chez les métaboliseurs ultrarapides connus ; en cas d'asthme ou d'insuffisance respiratoire."
     sources: [rcp-codeine, has-enfant-2016]
 
   - id: opi-tramadol
@@ -60,8 +60,8 @@ cards:
     tier: 2
     tracks: [all]
     front: "Quelle dose de morphine pour un accès douloureux chez un patient sous LP ?"
-    back: "Environ 10 % de la dose de fond (la dose LP de la journée), à libération immédiate. Toutes les heures si besoin, 4 fois de suite au plus."
-    sources: [rcp-skenan, rcp-oramorph]
+    back: "Environ 10 % de la dose de fond (la dose LP de la journée), à libération immédiate. Toutes les heures si besoin, 4 fois de suite au plus, puis on appelle. Pas plus de 6 par jour dans le cancer (HAS)."
+    sources: [rcp-skenan, rcp-oramorph, has-opioides-2022]
 
   - id: opi-m6g
     tier: 2
@@ -74,8 +74,8 @@ cards:
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
     front: "Titration de morphine dans la veine aux urgences : quelles doses ?"
-    back: "2 mg au-dessous de 60 kg, 3 mg à partir de 60 kg, toutes les 5 à 7 minutes jusqu'au soulagement. Moins chez la personne fragile."
-    sources: [has-opioides-2022]
+    back: "2 mg au-dessous de 60 kg, 3 mg à partir de 60 kg, toutes les 5 à 7 minutes jusqu'au soulagement. Moins chez la personne fragile. On arrête si le patient s'endort ou respire moins de 10 fois par minute."
+    sources: [has-opioides-2022, sfetd-titration-2015]
 
   - id: opi-nalbuphine
     tier: 3
@@ -101,13 +101,34 @@ cards:
   - id: opi-ordonnance
     tier: 2
     tracks: [medecine, pharmacie, odontologie, maieutique]
-    front: "Tramadol et codéine : quelle ordonnance, pour combien de temps ?"
-    back: "Ordonnance numérique ou, à défaut, sécurisée, depuis le 1er mars 2025 ; dosage, posologie et durée en toutes lettres ; 12 semaines au maximum."
-    sources: [ordre-tramadol-2025, md-tableau-assimiles, ansm-tramadol-2024]
+    front: "Tramadol et codéine : quelle ordonnance, pour combien de temps au plus ?"
+    back: "Ordonnance numérique ou, à défaut, sécurisée, depuis le 1er mars 2025 ; dosage, posologie et durée en toutes lettres ; 12 semaines au maximum. C'est un plafond légal, pas une durée conseillée : pour la codéine associée au paracétamol, le RCP dit 3 jours."
+    sources: [ordre-tramadol-2025, md-tableau-assimiles, ansm-tramadol-2024, rcp-codeine]
 
   - id: opi-duree-aigue
     tier: 3
     tracks: [all]
     front: "Douleur aiguë en ville : quelle forme d'opioïde, et combien de temps au plus ?"
-    back: "Une forme à libération immédiate, à la plus petite dose, 14 jours au maximum."
+    back: "Une forme à libération immédiate, à la plus petite dose, 14 jours au maximum (3 jours pour la codéine associée au paracétamol)."
+    sources: [has-opioides-2022, rcp-codeine]
+
+  - id: opi-morphine-depart
+    tier: 2
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Morphine par la bouche : quelle dose de départ chez l'adulte, et chez la personne très âgée ?"
+    back: "Adulte : 10 mg toutes les 4 heures, en libération immédiate. Très âgé : 2,5 à 5 mg, 4 à 6 fois par jour. Âgé : la moitié de la dose de l'adulte. Rein ou foie malade : la moitié, ou des prises espacées de 6 à 8 heures, ou les deux."
+    sources: [rcp-oramorph, rcp-skenan]
+
+  - id: opi-morphine-ci
+    tier: 2
+    tracks: [all]
+    front: "Citez les principales contre-indications de la morphine."
+    back: "Insuffisance respiratoire décompensée, traumatisme crânien avec hypertension intracrânienne (les deux sans ventilation), épilepsie non contrôlée, insuffisance hépatique sévère avec encéphalopathie, association à la buprénorphine ou à la nalbuphine, allaitement si le traitement est long."
+    sources: [rcp-oramorph]
+
+  - id: opi-kit-qui
+    tier: 3
+    tracks: [all]
+    front: "Quand se demander s'il faut un kit de naloxone, et à qui le proposer surtout ?"
+    back: "À chaque ordonnance d'opioïde. Surtout en cas de sédatif ou d'alcool associé, de surdose passée, de trouble de l'usage, de reprise après un arrêt. On montre le geste au patient et à son entourage."
     sources: [has-opioides-2022]

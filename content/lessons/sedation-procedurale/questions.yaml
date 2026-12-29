@@ -8,7 +8,7 @@ questions:
     options:
       - { text: "Il n'a plus mal" }
       - { text: "Il a mal, mais risque de ne pas s'en souvenir", correct: true }
-      - { text: "Il est protégé par l'amnésie" }
+      - { text: "L'amnésie supprime sa douleur" }
       - { text: "Il dort comme sous anesthésie générale" }
     explanation: "Oublier n'est pas ne pas souffrir. Il faut un antalgique ou une anesthésie locale."
     sources: [rcp-midazolam]
@@ -33,8 +33,20 @@ questions:
       - { text: "Tenir le masque fermement jusqu'à l'effet" }
       - { text: "Arrêter, le rassurer, chercher un autre moyen", correct: true }
       - { text: "Augmenter le débit et recommencer de force" }
-      - { text: "Le faire tenir par deux adultes" }
+      - { text: "Attendre qu'il se fatigue, puis remettre le masque" }
     explanation: "Le masque n'est jamais imposé : on perd la sécurité et la confiance."
+    sources: [rcp-meopa, annequin-meopa-2024]
+
+  - id: oreille
+    type: qru
+    tracks: [all]
+    stem: "Un patient a été opéré de l'oreille moyenne il y a une semaine. On prévoit un MEOPA pour un pansement. Que faire ?"
+    options:
+      - { text: "Le donner : l'opération est finie" }
+      - { text: "Le donner, mais 3 minutes seulement" }
+      - { text: "Ne pas le donner sans l'accord du chirurgien", correct: true }
+      - { text: "Attendre 3 mois, comme pour l'œil" }
+    explanation: "La contre-indication du RCP vise la chirurgie en cours, et il ne fixe pas de délai ensuite. Mais la pression peut monter derrière le tympan et l'abîmer."
     sources: [rcp-meopa]
 
   - id: delai
@@ -154,8 +166,28 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Enfant de 8 ans, 30 kg. Sédation consciente : midazolam dans la veine, première dose de 0,05 mg/kg. Solution à 1 mg/mL. Quel volume, en mL ?"
     answer: "1,5"
-    explanation: "0,05 × 30 = 1,5 mg, soit 1,5 mL à 1 mg/mL. Avec une ampoule à 5 mg/mL, le même volume en contiendrait cinq fois plus."
+    explanation: "0,05 × 30 = 1,5 mg, soit 1,5 mL à 1 mg/mL. C'est le haut de la fourchette (0,025 à 0,05 mg/kg) : le bas est plus prudent. Avec une ampoule à 5 mg/mL, le même volume en contiendrait cinq fois plus."
     sources: [rcp-midazolam]
+
+  - id: enfant-plafond
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Nourrisson de 9 mois, 8 kg. Sédation consciente par midazolam dans la veine : 0,6 mg/kg au total, sans dépasser 6 mg. Quelle dose totale maximale, en mg ?"
+    answer: "4,8"
+    explanation: "0,6 × 8 = 4,8 mg. On garde la plus petite des deux limites : 6 mg serait trop pour ce poids."
+    sources: [rcp-midazolam]
+
+  - id: respiration
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    stem: "Après midazolam et morphine, un adulte ne respire plus que 4 fois par minute, même stimulé. On a tout arrêté et appelé à l'aide. Que fait-on tout de suite ?"
+    options:
+      - { text: "On attend l'effet du flumazénil" }
+      - { text: "On le ventile au ballon-masque", correct: true }
+      - { text: "On prépare la naloxone avant tout autre geste" }
+      - { text: "On met seulement un masque à oxygène" }
+    explanation: "L'oxygène seul ne suffit pas s'il ne respire presque plus. L'antidote vient ensuite et ne remplace jamais ce geste."
+    sources: [sedation-urgence-2010, rcp-naloxone]
 
   - id: cas-choix
     type: qru

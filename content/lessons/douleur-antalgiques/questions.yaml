@@ -10,7 +10,7 @@ questions:
       - { text: "Nociplastique" }
       - { text: "Neuropathique", correct: true }
       - { text: "Une douleur psychique, puisqu'il n'y a pas de plaie" }
-    explanation: "Brûlures et fourmillements font partie du DN4. Le diabète peut léser les nerfs : la douleur est neuropathique."
+    explanation: "Brûlures et fourmillements font partie du DN4, et le diabète peut léser les nerfs : une douleur neuropathique est probable. Ces deux signes ne font que 2 points : on complète le DN4, dont le seuil est de 4."
     sources: [has-echelles-2023, rcp-gabapentine]
 
   - id: q-dn4-score
@@ -62,8 +62,8 @@ questions:
       - { text: "Il est indiqué en seconde intention" }
       - { text: "Il n'est pas recommandé, quelle que soit l'intensité", correct: true }
       - { text: "Il est indiqué, si c'est de la codéine" }
-    explanation: "La HAS ne recommande pas les opioïdes dans la crise de migraine, même en deuxième intention et quelle que soit l'intensité."
-    sources: [has-aigue-2022]
+    explanation: "La HAS ne recommande pas les opioïdes dans la crise de migraine, même en deuxième intention et quelle que soit l'intensité. Dans une crise sévère, on donne un triptan, s'il n'est pas contre-indiqué."
+    sources: [has-aigue-2022, sfemc-crise-2022]
 
   - id: q-association
     type: qrm
@@ -74,31 +74,31 @@ questions:
       - { text: "Ibuprofène et kétoprofène" }
       - { text: "Morphine et paracétamol", correct: true }
       - { text: "Codéine et tramadol" }
-    explanation: "Deux AINS ou deux opioïdes ont la même cible : leurs effets indésirables s'ajoutent."
+    explanation: "On n'associe jamais deux AINS, ni, hors cancer, deux opioïdes : ils ont la même cible, et leurs effets indésirables s'ajoutent."
     sources: [has-opioides-2022, rcp-ketoprofene]
 
   - id: q-zona-choix
     type: qru
     tracks: [all]
-    stem: "Un homme de 82 ans garde une douleur neuropathique, sur une petite zone du thorax, trois mois après un zona. Il prend déjà un médicament qui l'endort. Quel traitement de première ligne l'expose le moins à une somnolence supplémentaire ?"
+    stem: "Un homme de 82 ans garde une douleur neuropathique, sur une petite zone du thorax, trois mois après un zona ; sa peau est guérie. Il prend déjà un médicament qui l'endort. Quel traitement de première ligne l'expose le moins à une somnolence supplémentaire ?"
     options:
       - { text: "L'emplâtre de lidocaïne", correct: true }
       - { text: "La gabapentine" }
       - { text: "L'amitriptyline" }
       - { text: "La morphine" }
-    explanation: "L'emplâtre agit sur place, et il est autorisé justement pour la douleur après un zona. La gabapentine et l'amitriptyline sont sédatives ; la morphine n'est pas une première ligne."
-    sources: [rcp-lidocaine, moisset-2020, rcp-gabapentine, rcp-amitriptyline]
+    explanation: "L'emplâtre agit sur place, et il est autorisé justement pour la douleur après un zona. La gabapentine et l'amitriptyline sont sédatives ; chez une personne âgée, l'amitriptyline ne vient d'ailleurs qu'en deuxième intention. La morphine n'est pas une première ligne."
+    sources: [rcp-lidocaine, sfetd-dn-2020, rcp-gabapentine, rcp-amitriptyline]
 
   - id: q-amitriptyline-arret
     type: qru
     tracks: [all]
-    stem: "Après 5 jours d'amitriptyline à 10 mg le soir, une patiente bien tolérante trouve que « ça ne marche pas ». Que lui répondre ?"
+    stem: "Après 5 jours d'amitriptyline à 10 mg le soir, une patiente qui le tolère bien trouve que « ça ne marche pas ». Que lui répondre ?"
     options:
       - { text: "D'arrêter : le médicament est inefficace" }
       - { text: "De passer à la morphine" }
       - { text: "De prendre 75 mg dès ce soir" }
       - { text: "Que l'effet demande 2 à 4 semaines, et que la dose monte par étapes avec le prescripteur", correct: true }
-    explanation: "L'effet sur la douleur apparaît en 2 à 4 semaines. La dose augmente de 10 à 25 mg tous les 3 à 7 jours, selon la tolérance."
+    explanation: "L'effet sur la douleur apparaît en 2 à 4 semaines. La dose augmente de 10 à 25 mg tous les 3 à 7 jours, selon la tolérance, vers 25 à 75 mg par jour. Passer d'un coup de 10 à 75 mg expose aux effets indésirables."
     sources: [rcp-amitriptyline]
 
   - id: q-objectif-chronique
@@ -115,7 +115,7 @@ questions:
   - id: q-dent
     type: qru
     tracks: [odontologie, medecine, pharmacie]
-    stem: "Après l'avulsion d'une dent de sagesse, un adulte sans antécédent a une douleur à 5 sur 10 malgré le paracétamol. Quel ajout est cohérent avec les recommandations ?"
+    stem: "Le soir de l'avulsion d'une dent de sagesse, un adulte sans antécédent, sans fièvre ni gonflement qui s'étend, a une douleur à 5 sur 10 malgré 1 g de paracétamol pris trois fois dans la journée. Quel ajout est cohérent avec les recommandations ?"
     options:
       - { text: "De la morphine à libération prolongée" }
       - { text: "Un AINS pendant moins de 72 heures", correct: true }
@@ -129,7 +129,7 @@ questions:
     tracks: [infirmier]
     stem: "Vous avez donné du paracétamol par la bouche à 10 h à un patient coté 5 sur 10. Que faire ensuite ?"
     options:
-      - { text: "Rien si le patient n'appelle pas" }
+      - { text: "Attendre l'heure de la prochaine dose, et lui demander alors s'il a encore mal" }
       - { text: "Réévaluer avec une autre échelle, pour varier" }
       - { text: "Réévaluer avec la même échelle quand l'effet est attendu, et l'écrire", correct: true }
     explanation: "Sans seconde mesure, avec la même échelle, on ne sait pas si le traitement a agi."
@@ -154,7 +154,7 @@ questions:
       - { text: "À un syndrome sérotoninergique", correct: true }
       - { text: "À une surdose d'opioïde" }
       - { text: "À une allergie au tramadol" }
-    explanation: "Les deux produits augmentent la sérotonine. Une surdose d'opioïde donnerait au contraire une somnolence et une respiration lente. On arrête et on fait voir la patiente en urgence."
+    explanation: "Les deux produits augmentent la sérotonine. Une surdose d'opioïde donnerait au contraire une somnolence et une respiration lente. On ne donne plus ni le tramadol ni la venlafaxine, et on appelle tout de suite le 15 ou le 112, ou le médecin à l'hôpital (conseil du site ; le RCP demande de réduire ou d'arrêter le traitement, selon la gravité)."
     sources: [rcp-tramadol]
 
   - id: q-cancer
@@ -162,7 +162,7 @@ questions:
     tracks: [all]
     stem: "Un homme atteint d'un cancer osseux a mal à 7 sur 10 malgré le paracétamol et un AINS bien pris. Il a peur de la morphine. Que penser ?"
     options:
-      - { text: "La garder pour la toute fin de vie" }
+      - { text: "Elle est réservée aux dernières semaines de vie ; on augmente l'AINS en attendant" }
       - { text: "Elle est indiquée, à petite dose pour commencer, en expliquant et en prévenant les effets indésirables", correct: true }
       - { text: "La refuser : un opioïde est toujours un dernier recours" }
     explanation: "La règle du dernier recours vaut pour la douleur chronique hors cancer. Ici, l'opioïde est indiqué quand les non opioïdes ne suffisent pas."
@@ -178,3 +178,39 @@ questions:
       - { text: "Penser à une part neuropathique, noter les signes du DN4 et l'adresser au médecin", correct: true }
     explanation: "Brûlures, décharges, fourmillements et douleur au frottement : 4 points au DN4. Le traitement change, et la cause se recherche."
     sources: [has-echelles-2023, has-opioides-2022]
+
+  - id: q-rein-neuropathie
+    type: qru
+    tracks: [all]
+    stem: "Une femme de 79 ans a une neuropathie du diabète. Sa clairance de la créatinine est de 35 mL/min. Le médecin choisit la gabapentine. Que vérifier d'abord sur l'ordonnance ?"
+    options:
+      - { text: "Qu'un AINS est ajouté dès le début" }
+      - { text: "Que la dose est réduite selon la clairance", correct: true }
+      - { text: "Que la dose est celle d'un adulte au rein sain, car elle est éliminée par le foie" }
+      - { text: "Que la dose d'emblée est de 3 600 mg par jour" }
+    explanation: "La gabapentine s'élimine par le rein. Pour une clairance de 30 à 49 mL/min, le RCP donne 300 à 900 mg par jour, en 3 prises. Un AINS menacerait ce rein, et n'a pas de place dans les trois lignes du traitement neuropathique."
+    sources: [rcp-gabapentine, rcp-ketoprofene, sfetd-dn-2020]
+
+  - id: q-dos-alerte
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 50 ans a très mal au dos depuis hier. Il demande un antalgique plus fort. Il ajoute que ses jambes sont faibles et qu'il n'arrive plus à uriner. Que faire d'abord ?"
+    options:
+      - { text: "Ajouter un AINS et le revoir dans 2 jours" }
+      - { text: "Calculer son score DN4" }
+      - { text: "L'adresser aux urgences tout de suite", correct: true }
+      - { text: "Demander une radiographie en ville cette semaine" }
+    explanation: "Jambes faibles et urines bloquées sont des signes d'alerte : les nerfs du bas du dos sont peut-être comprimés. L'appel passe avant l'antalgique. Aller aux urgences tout de suite est un conseil du site : la fiche de la HAS donne les signes, sans délai chiffré."
+    sources: [has-lombalgie-2019]
+
+  - id: q-ordonnance-tramadol
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Vous relisez une ordonnance de tramadol pour un adulte traité par duloxétine. Quelles affirmations sont exactes ?"
+    options:
+      - { text: "Elle doit être numérique ou, à défaut, sécurisée", correct: true }
+      - { text: "Elle ne peut pas dépasser 12 semaines", correct: true }
+      - { text: "L'association demande de discuter un autre antalgique, à cause du syndrome sérotoninergique", correct: true }
+      - { text: "Elle peut couvrir 12 mois, car le tramadol est un opioïde faible" }
+    explanation: "Depuis le 1er mars 2025, le tramadol et la codéine se prescrivent sur une ordonnance numérique ou sécurisée, pour 12 semaines au plus. Avec la duloxétine, le tramadol expose à un syndrome sérotoninergique et à des convulsions."
+    sources: [ansm-decision-tramadol, rcp-tramadol]
