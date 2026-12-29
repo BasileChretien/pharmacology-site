@@ -87,7 +87,12 @@ sources:
     publisher: "Cureus"
     url: "https://doi.org/10.7759/cureus.91505"
     accessed: 2026-12-24
-updated: 2026-12-24
+  - id: rcp-paracetamol-iv
+    title: "Paracétamol B. Braun 10 mg/mL, solution pour perfusion : résumé des caractéristiques du produit, version du 23 avril 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61304982/extrait"
+    accessed: 2026-12-23
+updated: 2026-12-29
 ---
 
 **Nadia**, 17 ans, 50 kg (personnage fictif), arrive aux urgences avec son amie. Elle respire **vite et fort**. Elle dit que ses **oreilles sifflent**. Sa main tremble. Elle ne dit rien d'autre.
@@ -178,7 +183,9 @@ D'après [[1]](#source-srlf-2020) [[2]](#source-rcp-aspegic). **Corriger le pota
 
 ## Le paracétamol, en rappel
 
-La leçon [sur le paracétamol](../paracetamol/) détaille tout. Voici ce qui décide. La « ligne » est le **nomogramme de Rumack et Matthew** (la leçon sur le paracétamol l'appelle nomogramme de Prescott) ; l'**ALAT** est une enzyme du foie, haute quand ses cellules se cassent.
+La leçon [sur le paracétamol](../paracetamol/) détaille tout. Voici ce qui décide. La « ligne » est le **nomogramme de Rumack et Matthew** ; l'**ALAT** est une enzyme du foie, haute quand ses cellules se cassent.
+
+**La dose est probablement toxique.** Que fait-on ?
 
 | Situation | N-acétylcystéine ? |
 | --- | --- |
@@ -190,7 +197,7 @@ La leçon [sur le paracétamol](../paracetamol/) détaille tout. Voici ce qui d�
 
 D'après [[1]](#source-srlf-2020).
 
-**À partir de quelle dose s'inquiéter ?** Le document du médicament dit **7,5 g** chez l'adulte et **140 mg/kg** chez l'enfant [[3]](#source-rcp-doliprane). Les experts français dosent à partir de **8 g**, ou **150 mg/kg** après 6 ans et **250 mg/kg** avant [[1]](#source-srlf-2020). Les chiffres diffèrent un peu : **on retient le plus prudent**.
+**À partir de quelle dose s'inquiéter ?** Une prise unique de **7,5 g** chez l'adulte, ou de **140 mg/kg** chez l'enfant, peut détruire le foie [[17]](#source-rcp-paracetamol-iv). Le danger commence **plus bas** en cas de foie ou de rein malade, d'alcoolisme, de dénutrition, de jeûne, d'âge avancé, chez le jeune enfant ou sous médicament inducteur [[3]](#source-rcp-doliprane). Les experts français citent aussi **8 g**, ou **150 mg/kg** après 6 ans et **250 mg/kg** avant [[1]](#source-srlf-2020) : c'est la dose à partir de laquelle ils lisent la courbe, **pas un seuil au-dessous duquel on se rassure**. Dans le doute, **hôpital tout de suite**, même sans signe.
 
 **La gravité se lit sur** le **TP** (le foie fabrique-t-il encore de quoi coaguler ?), la **conscience**, la créatinine et l'acidose. Un TP qui chute ou une confusion : appel d'un centre de greffe.
 
@@ -362,7 +369,7 @@ Un comprimé de fer ressemble à un bonbon. Toutes les doses se comptent en **fe
     { label: "Lactate très haut, créatinine à 600 µmol/L, sous metformine", text: "Hémodialyse sans attendre un dosage de metformine." },
     { label: "Aspirine à 700 mg/L, oreilles qui sifflent, pH urinaire à 6", text: "Perfusion de bicarbonate, potassium corrigé, dosage répété." },
     { label: "Ordonnance de clarithromycine, colchicine dans le dossier", text: "Pas de délivrance en l'état : appel au prescripteur." },
-    { label: "Paracétamol, heure inconnue, foie normal", text: "N-acétylcystéine tout de suite. On dose, mais on n'attend pas." },
+    { label: "Paracétamol, heure inconnue, foie normal", text: "Dose probablement toxique : N-acétylcystéine tout de suite. On dose, mais on n'attend pas." },
   ]}
 />
 
@@ -372,7 +379,7 @@ Un comprimé de fer ressemble à un bonbon. Toutes les doses se comptent en **fe
 
 - **À l'accueil**, comptez la respiration **une minute** : si elle est rapide au repos, prévenez avant d'écrire « angoisse » [[2]](#source-rcp-aspegic).
 - **Aspirine** : bandelette de **pH urinaire** à chaque miction, glycémie, potassium [[1]](#source-srlf-2020) [[2]](#source-rcp-aspegic).
-- **N-acétylcystéine** : surtout la **première heure**, surveillez rougeur, gêne à respirer, tension. On ralentit ou on arrête, on appelle, puis on reprend [[4]](#source-rcp-nac).
+- **N-acétylcystéine** : surtout la **première heure**, surveillez rougeur, gêne à respirer, tension. Rougeur ou urticaire : on interrompt, on appelle, puis on reprend plus lentement. **Bronchospasme : arrêt immédiat**, traitement et appel [[4]](#source-rcp-nac).
 - **Colchicine** : bilan des selles et de l'eau ; **fièvre après le 3ᵉ jour** : appel immédiat [[9]](#source-rcp-colchicine).
 - **IPA** (infirmier en pratique avancée) : metformine et vomissements : pas de dose suivante, médecin **tout de suite** [[11]](#source-rcp-metformine).
 
@@ -399,7 +406,7 @@ Un comprimé de fer ressemble à un bonbon. Toutes les doses se comptent en **fe
   task="Que répondez-vous ?"
   items={[
     { label: "L'aîné de 12 kg a pris 4 comprimés de fer à 80 mg", text: "320 ÷ 12 ≈ 27 mg/kg : au-dessus de 20. 15 ou centre antipoison tout de suite." },
-    { label: "« J'ai pris 6 g de paracétamol par jour depuis 3 jours »", text: "Hôpital le jour même : prises répétées trop fortes." },
+    { label: "« J'ai pris 6 g de paracétamol par jour depuis 3 jours »", text: "Hôpital tout de suite, même si elle va bien : prises répétées trop fortes. Le 15 ou le centre antipoison organise (conseil du site)." },
     { label: "Il a léché la cuillère de méthadone", text: "15, sans attendre qu'il s'endorme." },
   ]}
 />

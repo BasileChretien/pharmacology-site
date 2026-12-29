@@ -42,8 +42,8 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Hyperthermie maligne, patient de 80 kg. Première dose de dantrolène : 2,5 mg/kg. Un flacon contient 20 mg. Combien de flacons ?"
     answer: "10"
-    explanation: "2,5 × 80 = 200 mg. 200 ÷ 20 = 10 flacons. Il faut des bras pour les diluer."
-    sources: [sfar-hm-2018]
+    explanation: "2,5 × 80 = 200 mg. 200 ÷ 20 = 10 flacons. On appelle du renfort pour les diluer. Avec des flacons de 120 mg, on en ouvrirait 2, sans tout injecter."
+    sources: [sfar-hm-2018, ema-agilus]
 
   - id: jeune
     type: qru
@@ -66,7 +66,7 @@ questions:
       - { text: "L'aspirine seule", correct: true }
       - { text: "Le périndopril, jusqu'au matin même" }
       - { text: "La statine", correct: true }
-    explanation: "Pris pour la tension, l'IEC s'arrête au moins 12 heures avant. L'anesthésiste confirme pour chacun."
+    explanation: "Pris pour la tension, l'IEC s'arrête un jour avant. L'anesthésiste confirme pour chacun."
     sources: [sfar-coronarien, rcp-perindopril]
 
   - id: gliflozine-q
@@ -78,8 +78,8 @@ questions:
       - { text: "À une acidocétose avec glycémie presque normale", correct: true }
       - { text: "À un reste de curare" }
       - { text: "À une hyperthermie maligne tardive" }
-    explanation: "Sous gliflozine, l'acidocétose peut exister sans forte glycémie. On dose les corps cétoniques."
-    sources: [sfar-diabete-2025]
+    explanation: "Sous gliflozine, l'acidocétose peut exister sans forte glycémie. On prévient le médecin, on arrête la gliflozine et on dose les corps cétoniques dans le sang."
+    sources: [sfar-diabete-2025, ema-forxiga]
 
   - id: sugammadex-q
     type: qru
@@ -102,7 +102,7 @@ questions:
       - { text: "Arrêter définitivement sa contraception" }
       - { text: "Prendre une contraception d'urgence dans tous les cas" }
       - { text: "Rien : il n'y a pas d'interaction" }
-    explanation: "Le sugammadex capte une partie des hormones : une injection équivaut à une prise oubliée."
+    explanation: "Le sugammadex capte une partie du progestatif : une injection équivaut à une prise oubliée. Avec un anneau, un implant, un patch ou un stérilet hormonal, il faudrait une méthode sans hormone pendant 7 jours."
     sources: [ema-bridion]
 
   - id: suxa
@@ -140,14 +140,14 @@ questions:
   - id: sortie
     type: qrm
     tracks: [all]
-    stem: "Opérée ce matin sous propofol, une patiente rentre ce soir. Quels conseils ?"
+    stem: "Opérée ce matin sous propofol et sufentanil, une patiente rentre ce soir. Quels conseils ?"
     options:
-      - { text: "Ne pas conduire aujourd'hui", correct: true }
+      - { text: "Ne pas conduire pendant 24 heures", correct: true }
       - { text: "Être accompagnée", correct: true }
-      - { text: "Prendre un somnifère pour récupérer" }
-      - { text: "Boire un verre d'alcool pour se détendre" }
-    explanation: "L'effet peut durer 12 heures. Alcool et somnifère s'y ajoutent."
-    sources: [rcp-propofol]
+      - { text: "Conduire dès qu'elle se sent bien réveillée" }
+      - { text: "Prendre son somnifère ce soir pour mieux récupérer" }
+    explanation: "L'effet du propofol dure en général 12 heures, et le sufentanil interdit de conduire pendant 24 heures. Se sentir réveillé ne suffit pas. Alcool et somnifère s'y ajoutent."
+    sources: [rcp-propofol, rcp-sufentanil]
 
   - id: propofol-dose
     type: calcul
@@ -164,7 +164,27 @@ questions:
     options:
       - { text: "Injecter le sugammadex à 16 mg/kg" }
       - { text: "Injecter la néostigmine tout de suite" }
-      - { text: "Retirer la sonde : le bloc est modéré" }
+      - { text: "Retirer la sonde : une réponse suffit" }
       - { text: "Continuer la ventilation et attendre les quatre réponses", correct: true }
-    explanation: "Le sugammadex ne capte pas l'atracurium. La néostigmine n'agit bien qu'une fois les quatre réponses revenues."
+    explanation: "Le sugammadex ne capte pas l'atracurium. La néostigmine ne se donne qu'une fois les quatre réponses revenues, avec l'atropine."
     sources: [sfar-curares-2018, ema-bridion]
+
+  - id: sugammadex-dose
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient de 70 kg sous rocuronium, rein normal. Au train-de-quatre, une seule réponse. Quelle dose de sugammadex, en mg ?"
+    answer: "280"
+    explanation: "La dose de 2 mg/kg demande au moins 2 réponses. Avec 0 ou 1 réponse, et au moins 1 à 2 réponses au compte post-tétanique : 4 mg/kg. 4 × 70 = 280 mg."
+    sources: [ema-bridion]
+
+  - id: respiration-reveil
+    type: qru
+    tracks: [all]
+    stem: "En salle de réveil, un patient opéré sous sufentanil dort profondément et respire 7 fois par minute. Que faire d'abord ?"
+    options:
+      - { text: "Le laisser dormir et revenir dans 15 minutes" }
+      - { text: "Préparer la naloxone, puis appeler une fois l'injection faite" }
+      - { text: "Appeler, le stimuler, donner de l'oxygène, ventiler s'il le faut", correct: true }
+      - { text: "Donner de l'oxygène seul, tant que la saturation est bonne" }
+    explanation: "Moins de 10 respirations par minute : c'est une alerte. On arrête l'opioïde, on appelle, on stimule, on ventile si besoin. La naloxone vient ensuite, à petites doses, et ne remplace pas la ventilation."
+    sources: [sedation-urgence-2010, rcp-sufentanil]

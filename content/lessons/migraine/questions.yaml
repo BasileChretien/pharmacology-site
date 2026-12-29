@@ -11,7 +11,7 @@ questions:
       - { text: "Étau des deux côtés après une journée d'écran" }
       - { text: "La pire douleur de sa vie, maximale en une minute", correct: true }
     explanation: "Céphalée en coup de tonnerre : hémorragie méningée possible."
-    sources: [eigenbrodt-2021]
+    sources: [eigenbrodt-2021, cephalee-urgence-2017]
 
   - id: q-crise-severe
     type: qru
@@ -22,8 +22,8 @@ questions:
       - { text: "Un triptan", correct: true }
       - { text: "Du propranolol pendant la crise" }
       - { text: "Une association paracétamol et codéine" }
-    explanation: "Le triptan est le traitement de la crise sévère. Le propranolol est un traitement de fond. Les opioïdes sont à éviter."
-    sources: [migraine-crise-2022, eigenbrodt-2021]
+    explanation: "Le triptan est le traitement de la crise sévère. Le propranolol est un traitement de fond. Les opioïdes ne sont pas recommandés dans la crise migraineuse, même en deuxième intention."
+    sources: [sfemc-crise-2022, eigenbrodt-2021, has-aigue-2022]
 
   - id: q-triptan-ci
     type: qrm
@@ -34,7 +34,7 @@ questions:
       - { text: "Une femme qui a eu un AIT", correct: true }
       - { text: "Une femme qui prend du paracétamol" }
       - { text: "Un homme dont l'hypertension n'est pas contrôlée", correct: true }
-    explanation: "Il resserre les artères et fait monter la tension."
+    explanation: "Il resserre les artères et fait monter la tension. Une hypertension modérée ou sévère l'interdit aussi."
     sources: [rcp-sumatriptan]
 
   - id: q-triptan-second
@@ -64,14 +64,14 @@ questions:
   - id: q-pilule-aura
     type: qru
     tracks: [all]
-    stem: "Femme fictive de 25 ans, migraine avec aura visuelle. Quelle contraception lui déconseille-t-on ?"
+    stem: "Femme fictive de 25 ans, migraine avec aura visuelle. Quelle contraception lui est contre-indiquée ?"
     options:
       - { text: "Un DIU au cuivre" }
       - { text: "Un implant progestatif" }
       - { text: "Une pilule œstroprogestative", correct: true }
       - { text: "Un préservatif" }
-    explanation: "Aura et œstrogène : le risque d'AVC se multiplie."
-    sources: [migraine-contraception-2017]
+    explanation: "Aura et œstrogène : le risque d'AVC se multiplie. C'est une contre-indication, à tout âge. Le progestatif seul se discute avec le médecin ou la sage-femme."
+    sources: [has-contraception-cv-2013, contraception-cngof-2018, migraine-contraception-2017]
 
   - id: q-fond-asthme
     type: qru
@@ -92,10 +92,10 @@ questions:
     options:
       - { text: "Arrêtez, c'est un échec" }
       - { text: "Prenez-le seulement les jours de crise" }
-      - { text: "Continuez : on juge après deux à trois mois", correct: true }
+      - { text: "Continuez : on juge au troisième mois", correct: true }
       - { text: "Ajoutez un deuxième traitement de fond dès ce soir" }
     explanation: "Le candésartan se prend chaque jour et agit lentement."
-    sources: [eigenbrodt-2021]
+    sources: [sfemc-prevention-2022]
 
   - id: q-metoclopramide
     type: qrm
@@ -146,8 +146,8 @@ questions:
       - { text: "Aspirine 1 000 mg" }
       - { text: "Paracétamol 1 g", correct: true }
       - { text: "Paracétamol codéiné" }
-    explanation: "Les AINS, aspirine à cette dose comprise, sont interdits à partir de 24 semaines, même en une prise."
-    sources: [eigenbrodt-2021, rcp-ibuprofene]
+    explanation: "Les AINS, aspirine à cette dose comprise, sont interdits à partir de 24 semaines, même en une prise. La codéine n'est pas recommandée dans la crise migraineuse, même en deuxième intention : abus et céphalée par abus médicamenteux."
+    sources: [eigenbrodt-2021, rcp-ibuprofene, sfemc-crise-2022, has-aigue-2022]
 
   - id: q-topiramate-femme
     type: qrm
@@ -158,8 +158,8 @@ questions:
       - { text: "Une méthode barrière s'ajoute à la contraception hormonale", correct: true }
       - { text: "Une attestation d'information est nécessaire", correct: true }
       - { text: "Il faut boire peu pour éviter les calculs du rein" }
-    explanation: "On boit assez, au contraire. Le topiramate peut diminuer l'efficacité d'une contraception hormonale."
-    sources: [rcp-topiramate, ansm-valproate-2025]
+    explanation: "Sa pilule seule ne suffit pas : le topiramate peut en diminuer l'efficacité. Il faut une contraception hautement efficace : un DIU, par exemple, ou deux méthodes complémentaires dont une barrière, comme la pilule et le préservatif, jusqu'à 4 semaines après l'arrêt. Et on boit assez, au contraire."
+    sources: [rcp-topiramate, ansm-topiramate-migraine]
 
   - id: q-sabrina
     type: qru
@@ -172,3 +172,27 @@ questions:
       - { text: "On garde la pilule et on ajoute du propranolol" }
     explanation: "Aura et tabac : pas d'œstrogène. Une grosse fumeuse a un bilan cardiovasculaire avant un triptan. L'aura ordinaire, elle, n'interdit pas le triptan."
     sources: [migraine-contraception-2017, rcp-sumatriptan]
+
+  - id: q-triptan-retour
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 36 ans. Le sumatriptan 50 mg pris à 14 h l'a bien soulagée. À 20 h, la douleur revient, modérée. Que peut-elle faire ?"
+    options:
+      - { text: "Rien : un seul triptan par crise" }
+      - { text: "Prendre du zolmitriptan, pour changer" }
+      - { text: "Reprendre un comprimé de sumatriptan 50 mg", correct: true }
+      - { text: "Prendre du paracétamol codéiné" }
+    explanation: "Le premier l'a soulagée et la douleur revient plus de 2 heures après : une deuxième dose du même triptan est permise. Un autre triptan attend 24 heures."
+    sources: [rcp-sumatriptan]
+
+  - id: q-sevrage
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 45 ans, migraineux. Il prend du paracétamol codéiné 20 jours par mois depuis un an et a mal presque tous les jours. Que prévoit-on ?"
+    options:
+      - { text: "Une baisse de la codéine par marches", correct: true }
+      - { text: "Un traitement de fond dès le début du sevrage", correct: true }
+      - { text: "Du tramadol à la place" }
+      - { text: "Le traitement de fond seulement quand le sevrage est fini" }
+    explanation: "Céphalée par abus médicamenteux probable. Un opioïde ne s'arrête pas d'un coup. Le sevrage associé au traitement de fond dès le départ est la meilleure stratégie d'après les données récentes. Le tramadol entretiendrait l'abus."
+    sources: [eigenbrodt-2021, sfemc-prevention-2022]

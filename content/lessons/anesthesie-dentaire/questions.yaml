@@ -10,7 +10,7 @@ questions:
       - { text: "1/200 000, dose la plus faible qui marche", correct: true }
       - { text: "1/100 000, mais une demi-cartouche" }
       - { text: "Aucune des deux : l'adrénaline est contre-indiquée" }
-    explanation: "La maladie est stable : le soin est possible. On préfère la cartouche deux fois moins riche en adrénaline."
+    explanation: "La maladie est stable : le soin est possible. On préfère la cartouche deux fois moins riche en adrénaline. Une demi-cartouche à 1/100 000 apporte autant d'adrénaline qu'une entière à 1/200 000, mais deux fois moins d'anesthésique."
     sources: [rcp-articaine]
 
   - id: cartouches
@@ -38,7 +38,7 @@ questions:
       - { text: "Le faire maintenant sans anesthésie" }
       - { text: "Envisager de le reporter au-delà de 6 mois", correct: true }
       - { text: "Arrêter le bêtabloquant la veille, puis le faire" }
-    explanation: "Rien ne presse. Une douleur ou une infection changerait la réponse, avec l'avis du cardiologue."
+    explanation: "Rien ne presse. Une douleur ou une infection changerait la réponse : soin utile, avis du cardiologue, 1/200 000 à la dose la plus faible."
     sources: [rcp-articaine]
 
   - id: allergie
@@ -71,10 +71,10 @@ questions:
     stem: "Une patiente asthmatique est allergique aux sulfites. Quel composant pose problème dans l'articaïne adrénalinée ?"
     options:
       - { text: "L'articaïne elle-même" }
-      - { text: "Le chlorure de sodium" }
-      - { text: "L'eau pour injection" }
-      - { text: "Le conservateur de l'adrénaline", correct: true }
-    explanation: "Le métabisulfite protège l'adrénaline. Il peut déclencher un spasme des bronches."
+      - { text: "L'adrénaline elle-même" }
+      - { text: "Le caoutchouc du piston" }
+      - { text: "Le métabisulfite de sodium", correct: true }
+    explanation: "Le métabisulfite protège l'adrénaline de l'air. C'est un sulfite : il peut déclencher un spasme des bronches. La cartouche adrénalinée est contre-indiquée."
     sources: [rcp-articaine]
 
   - id: sortie
@@ -97,8 +97,8 @@ questions:
       - { text: "Aspirer avant d'injecter", correct: true }
       - { text: "Injecter environ 1 mL par minute", correct: true }
       - { text: "Garder le contact verbal", correct: true }
-      - { text: "Injecter plus vite si le patient a peur" }
-    explanation: "Une injection lente est moins douloureuse et moins dangereuse."
+      - { text: "Se passer de surveiller si l'aspiration est vide" }
+    explanation: "Une aspiration vide ne garantit pas que l'aiguille est hors d'un vaisseau : on injecte lentement et on continue de parler au patient."
     sources: [rcp-articaine]
 
   - id: epilepsie
@@ -159,8 +159,44 @@ questions:
     stem: "Trois minutes après l'injection dentaire, un patient sent un goût de métal, ses oreilles sifflent et il parle mal. Pas d'urticaire. Que faire ?"
     options:
       - { text: "Le rassurer et finir l'injection" }
-      - { text: "Arrêter, donner de l'oxygène, appeler le 15", correct: true }
+      - { text: "Arrêter, appeler le 15, donner de l'oxygène", correct: true }
       - { text: "Injecter de l'adrénaline dans la cuisse" }
       - { text: "Lui faire boire de l'eau sucrée" }
-    explanation: "Ces signes évoquent une intoxication par l'anesthésique local. Une convulsion peut suivre."
+    explanation: "Ces signes évoquent une intoxication par l'anesthésique local. Une convulsion peut suivre. L'adrénaline dans la cuisse traite l'allergie grave, pas l'intoxication."
     sources: [sfar-al-2016, rcp-articaine]
+
+  - id: cumul
+    type: qru
+    tracks: [odontologie, medecine, pharmacie]
+    stem: "Adulte de 50 kg. Il a déjà reçu 2 cartouches d'articaïne, soit 136 mg. Le dentiste veut continuer avec la mépivacaïne (51 mg par cartouche, maximum 220 mg à ce poids). Que lui dire ?"
+    options:
+      - { text: "4 cartouches de mépivacaïne restent possibles : c'est un autre produit" }
+      - { text: "Une seule cartouche de mépivacaïne au plus : les deux doses comptent ensemble", correct: true }
+      - { text: "3 cartouches de mépivacaïne : l'articaïne ne compte que pour moitié" }
+      - { text: "La mépivacaïne n'est plus limitée, car elle ne contient pas d'adrénaline" }
+    explanation: "Les toxicités s'ajoutent. Avec le maximum le plus bas des deux pour le total (conseil du site) : 220 − 136 = 84 mg, soit 1,6 cartouche, donc une seule entière."
+    sources: [rcp-articaine, rcp-mepivacaine]
+
+  - id: anaphylaxie-cas
+    type: qru
+    tracks: [all]
+    stem: "Cinq minutes après une anesthésie dentaire, un adulte de 80 kg se couvre de plaques, sa voix change, il respire en sifflant et sa tension chute. Quel est le premier médicament ?"
+    options:
+      - { text: "Adrénaline, 0,8 mg dans le muscle de la cuisse" }
+      - { text: "Un antihistaminique par la bouche" }
+      - { text: "Adrénaline, 0,5 mg dans le muscle de la cuisse", correct: true }
+      - { text: "Une cartouche d'articaïne à 1/100 000, pour son adrénaline" }
+    explanation: "C'est une anaphylaxie. 0,01 mg/kg donnerait 0,8 mg, mais le maximum est de 0,5 mg. On appelle le 15, et on recommence après 5 à 10 minutes si besoin. Une cartouche n'apporte que 0,017 mg d'adrénaline, avec l'anesthésique en cause."
+    sources: [sfmu-anaphylaxie-2016, rcp-articaine]
+
+  - id: arret-fauteuil
+    type: qru
+    tracks: [all]
+    stem: "Après l'injection dentaire, un patient convulse, puis ne réagit plus. Il ne respire pas et n'a pas de pouls. Le 15 est appelé. Que faire en l'attendant ?"
+    options:
+      - { text: "L'allonger sur le côté et surveiller" }
+      - { text: "Lui donner seulement de l'oxygène au masque" }
+      - { text: "Attendre l'émulsion lipidique des secours" }
+      - { text: "Masser tout de suite, et utiliser le défibrillateur dès qu'il est là", correct: true }
+    explanation: "Sans pouls, c'est un arrêt cardiaque : la réanimation commence immédiatement. L'émulsion lipidique s'ajoute à la réanimation, elle ne la remplace pas."
+    sources: [rcp-articaine, sfar-al-2016]

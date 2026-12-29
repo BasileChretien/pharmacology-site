@@ -33,8 +33,8 @@ questions:
       - { text: "Le laisser dormir : il est enfin soulagé" }
       - { text: "Donner la dose suivante, car l'heure est venue" }
       - { text: "Ne pas donner la dose, le stimuler et appeler le médecin", correct: true }
-      - { text: "Baisser un peu la dose suivante et repasser dans 4 heures" }
-    explanation: "Somnolence et moins de 10 respirations par minute : ce sont les signes d'alerte d'une surdose. On réduit ou on arrête l'opioïde, et la naloxone doit être prête."
+      - { text: "Donner la moitié de la dose, le laisser dormir et repasser dans 4 heures" }
+    explanation: "Somnolence et moins de 10 respirations par minute : ce sont les signes d'alerte d'une surdose. On réduit ou on arrête l'opioïde, et la naloxone doit être prête. À l'hôpital, elle s'impose au-dessous de 8 par minute avec une conscience altérée."
     sources: [has-opioides-2022]
 
   - id: q-rein
@@ -54,7 +54,7 @@ questions:
     stem: "Quel ajout augmente le plus le risque de dépression respiratoire chez un patient sous morphine ?"
     options:
       - { text: "Le paracétamol" }
-      - { text: "Le néfopam" }
+      - { text: "Un laxatif osmotique" }
       - { text: "Une benzodiazépine", correct: true }
       - { text: "L'ibuprofène" }
     explanation: "Les benzodiazépines, les gabapentinoïdes et l'alcool ajoutent leur effet sédatif à celui de l'opioïde."
@@ -65,8 +65,8 @@ questions:
     tracks: [all]
     stem: "Un enfant de 7 ans a mal après l'ablation des amygdales. Pourquoi ne pas donner de codéine ?"
     options:
-      - { text: "Elle est moins efficace que le paracétamol à cet âge" }
-      - { text: "Elle fait saigner la zone opérée, comme l'aspirine" }
+      - { text: "À cet âge, le foie ne la transforme pas encore : elle ne soulage aucun enfant" }
+      - { text: "Elle gêne les plaquettes, comme l'aspirine, et fait saigner la zone opérée" }
       - { text: "Certains enfants la transforment trop vite en morphine : des décès sont survenus", correct: true }
     explanation: "La codéine est contre-indiquée avant 12 ans, et avant 18 ans après cette opération."
     sources: [rcp-codeine, has-enfant-2016]
@@ -89,8 +89,8 @@ questions:
     stem: "Pourquoi le patch de fentanyl est-il contre-indiqué contre une douleur après une opération ?"
     options:
       - { text: "On ne peut pas ajuster la dose, et une dépression respiratoire grave peut survenir", correct: true }
-      - { text: "Il est trop faible" }
-      - { text: "Il empêche la cicatrisation" }
+      - { text: "Il est trop faible pour une douleur aussi forte que celle d'une opération" }
+      - { text: "Il colle mal après une anesthésie, et il retarde la cicatrisation de la peau" }
     explanation: "L'effet complet demande au moins 24 heures et dure longtemps après le retrait : la titration est impossible."
     sources: [rcp-fentanyl]
 
@@ -119,18 +119,18 @@ questions:
   - id: q-sc
     type: calcul
     tracks: [all]
-    stem: "Un patient reçoit 80 mg de morphine par jour par la bouche. Quelle est la dose équivalente par jour sous la peau, en mg ?"
-    answer: "40"
-    explanation: "De la bouche vers la voie sous-cutanée, on divise par 2 : 80 ÷ 2 = 40 mg par jour."
+    stem: "Un patient reçoit 30 mg de morphine par jour sous la peau. Il peut de nouveau avaler. Quelle est la dose équivalente par jour par la bouche, en mg ?"
+    answer: "60"
+    explanation: "De la bouche vers la voie sous-cutanée, on divise par 2. Dans l'autre sens, on multiplie : 30 × 2 = 60 mg par jour."
     sources: [rcp-oramorph]
 
   - id: q-rotation
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Un patient passe de 160 mg de morphine par jour à l'oxycodone, par la bouche. Avec un rapport de 2 mg de morphine pour 1 mg d'oxycodone, puis une réduction de sécurité de 50 %, quelle dose d'oxycodone par jour, en mg ?"
+    stem: "Pour une douleur aiguë, un patient passe de 160 mg de morphine par jour à l'oxycodone, par la bouche. Avec un rapport de 2 mg de morphine pour 1 mg d'oxycodone, puis une réduction de sécurité de 50 %, quelle dose d'oxycodone par jour, en mg ?"
     answer: "40"
-    explanation: "Dose équivalente : 160 ÷ 2 = 80 mg. Réduite de moitié : 40 mg par jour. On prévoit des interdoses et on ajuste vite."
-    sources: [rcp-oxycodone, has-opioides-2022]
+    explanation: "Dose équivalente : 160 ÷ 2 = 80 mg. Réduite de moitié : 40 mg par jour. On prévoit des interdoses et on ajuste vite. Le rapport de 2, donné à titre indicatif, ne sert que dans ce sens : au retour vers la morphine, on compte 1,5 (prudence du site)."
+    sources: [rcp-oxycodone, has-opioides-2022, rcp-fentanyl]
 
   - id: q-dent-tramadol
     type: calcul
@@ -139,3 +139,15 @@ questions:
     answer: "200"
     explanation: "6 prises de 100 mg font 600 mg par jour ; le maximum est de 400 mg. L'intervalle minimal ne dit pas le nombre de prises permis."
     sources: [rcp-tramadol]
+
+  - id: q-codeine-asthme
+    type: qru
+    tracks: [all]
+    stem: "Une femme de 30 ans, asthmatique, a encore mal malgré le paracétamol après une petite opération. Un proche lui propose ses comprimés de paracétamol et codéine. Que répondre ?"
+    options:
+      - { text: "Oui, car elle a plus de 12 ans et elle n'allaite pas" }
+      - { text: "Oui, à demi-dose, car son asthme est léger" }
+      - { text: "Non : la codéine est contre-indiquée en cas d'asthme", correct: true }
+      - { text: "Non : la codéine est réservée aux douleurs du cancer" }
+    explanation: "La codéine freine la respiration : elle est contre-indiquée en cas d'asthme et d'insuffisance respiratoire. De plus, un opioïde ne se donne jamais à quelqu'un d'autre, et l'association ajouterait du paracétamol à celui déjà pris."
+    sources: [rcp-codeine, has-opioides-2022]

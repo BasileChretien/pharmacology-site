@@ -37,14 +37,14 @@ questions:
   - id: conduite
     type: qrm
     tracks: [medecine, pharmacie, infirmier, maieutique]
-    stem: "Convulsions deux minutes après un bloc à la bupivacaïne. Que fait-on ?"
+    stem: "Convulsions deux minutes après un bloc à la bupivacaïne. On a arrêté et appelé. Que fait-on ensuite ?"
     options:
       - { text: "On donne de l'oxygène", correct: true }
       - { text: "On donne de l'amiodarone par précaution" }
-      - { text: "On donne une benzodiazépine si la crise dure", correct: true }
+      - { text: "On donne une benzodiazépine si la crise ne cède pas en 15 à 20 secondes", correct: true }
       - { text: "On injecte l'émulsion lipidique à 20 %", correct: true }
-    explanation: "L'amiodarone aggrave l'effet de l'anesthésique sur le cœur. L'émulsion s'ajoute à la réanimation."
-    sources: [sfar-al-2016]
+    explanation: "L'oxygène vient d'abord : il suffit parfois. Une convulsion est un signe grave : l'émulsion s'ajoute à la réanimation, sans attendre un arrêt cardiaque. L'amiodarone ajoute son effet à celui de l'anesthésique."
+    sources: [sfar-al-2016, rcp-bupivacaine]
 
   - id: pourcent-q
     type: qru
@@ -65,7 +65,7 @@ questions:
     options:
       - { text: "Retirer la crème : l'effet est installé" }
       - { text: "Ajouter une deuxième couche" }
-      - { text: "Retirer le pansement pour laisser sécher" }
+      - { text: "Piquer maintenant : à cet âge, 15 minutes suffisent" }
       - { text: "Attendre : il faut au moins une heure sous pansement fermé", correct: true }
     explanation: "L'anesthésique traverse la peau lentement. Une deuxième couche augmente la dose sans gagner de temps."
     sources: [rcp-emla]
@@ -89,7 +89,7 @@ questions:
     options:
       - { text: "L'aider à marcher sans délai, puisqu'il n'a pas mal" }
       - { text: "Tester d'abord la force et la sensibilité de la jambe", correct: true }
-      - { text: "Appliquer du chaud pour réveiller la jambe" }
+      - { text: "Le laisser se lever avec une canne, sous vos yeux" }
       - { text: "Attendre 1 heure, puis le laisser faire" }
     explanation: "Le bloc peut durer jusqu'à 24 heures. Une jambe sans force ni sensation expose à la chute."
     sources: [rcp-bupivacaine]
@@ -153,18 +153,18 @@ questions:
   - id: enfant-dose
     type: calcul
     tracks: [medecine, pharmacie, infirmier, odontologie]
-    stem: "Enfant de 20 kg. Dose maximale de lidocaïne selon la SFAR : 6 mg/kg. Solution à 10 mg/mL. Quel volume maximal, en mL ?"
+    stem: "Enfant de 20 kg, lidocaïne sans adrénaline à 10 mg/mL. Repère de la SFAR : 6 mg/kg au plus. Quel volume maximal, en mL ?"
     answer: "12"
-    explanation: "20 × 6 = 120 mg, puis 120 ÷ 10 = 12 mL. On vise la plus petite dose efficace."
-    sources: [sfar-al-pediatrie-2019]
+    explanation: "20 × 6 = 120 mg, puis 120 ÷ 10 = 12 mL. C'est une limite : le RCP donne 2 à 7 mg/kg selon la technique, et on vise la plus petite dose efficace."
+    sources: [sfar-al-pediatrie-2019, rcp-lidocaine-10]
 
   - id: cumul
     type: calcul
     tracks: [all]
-    stem: "Adulte : un spray a déjà apporté 80 mg de lidocaïne. Maximum pour une infiltration sans adrénaline : 200 mg. Combien de mg de lidocaïne peut-on encore injecter au plus ?"
-    answer: "120"
-    explanation: "200 - 80 = 120 mg : les doses d'un même anesthésique s'additionnent, quelle que soit la voie."
-    sources: [rcp-lidocaine-10, rcp-articaine]
+    stem: "Adulte : 10 pulvérisations de spray de lidocaïne ont été faites, à 9 mg chacune. Maximum pour une infiltration sans adrénaline : 200 mg. Combien de mg de lidocaïne peut-on encore injecter au plus ?"
+    answer: "110"
+    explanation: "10 × 9 = 90 mg, puis 200 - 90 = 110 mg : les doses d'un même anesthésique s'additionnent, quelle que soit la voie."
+    sources: [rcp-lidocaine-10, rcp-articaine, rcp-lidocaine-nebuliseur]
 
   - id: familles
     type: qru
@@ -189,3 +189,27 @@ questions:
       - { text: "Poser une sonde urinaire et revoir les jambes au matin" }
     explanation: "Des nerfs peuvent être comprimés, par un hématome par exemple. Le retard peut laisser des séquelles."
     sources: [rcp-bupivacaine-rachi]
+
+  - id: deux-produits
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique, odontologie]
+    stem: "Adulte : un bloc à la bupivacaïne vient d'être fait, avec 150 mg, le maximum. La plaie voisine reste sensible. Peut-on l'infiltrer avec 200 mg de lidocaïne ?"
+    options:
+      - { text: "Oui : chaque produit a son propre maximum" }
+      - { text: "Oui, si la lidocaïne contient de l'adrénaline" }
+      - { text: "Oui, si l'on attend 15 minutes" }
+      - { text: "Non : les effets toxiques des deux produits s'ajoutent", correct: true }
+    explanation: "On compte une dose totale pour tous les anesthésiques locaux. Le maximum est déjà atteint avec la bupivacaïne."
+    sources: [rcp-bupivacaine, rcp-articaine]
+
+  - id: cote-gauche
+    type: qru
+    tracks: [maieutique, infirmier, medecine]
+    stem: "Femme enceinte à terme, sous péridurale, couchée sur le dos. Elle a la tête qui tourne et sa tension chute. On appelle l'anesthésiste. Comment l'installer ?"
+    options:
+      - { text: "Assise au bord du lit" }
+      - { text: "Sur le côté gauche", correct: true }
+      - { text: "Sur le dos, bien à plat" }
+      - { text: "Debout, pour relancer la circulation" }
+    explanation: "Sur le dos, l'utérus peut appuyer sur une grosse veine et freiner le retour du sang au cœur. Le côté gauche la libère. L'équipe traite ensuite la chute de tension : perfusion et vasopresseur."
+    sources: [odonto-grossesse-adf-2016, rcp-lidocaine-10]
