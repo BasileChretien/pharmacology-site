@@ -36,6 +36,13 @@ October 2026 medical session.
   published by the HAS but says that it does not commit it, so it is not level 2.
 - The lesson gives the retained answer first. Another opinion stays only if it helps the student,
   in one short sentence that names who holds it.
+- Search level 3 before calling a point open: several teachers' colleges publish their exam book
+  freely (Pilly étudiant for infectious diseases, CUEN for nephrology, CDU-HGE for
+  hepato-gastroenterology).
+- Exception: when following the RCP to the letter would undertreat or harm the patient, and a HAS
+  text or the college's book says otherwise, the lesson keeps the safer text and names what the RCP
+  says. Example: ceftriaxone 1 g against the gonococcus (HAS 2025), 500 mg in the RCP.
 - When no level settles the point, the lesson keeps the cautious wording and says it is a caution
-  of the site, not a rule. Only these points go to Basile.
+  of the site, not a rule. Such a point is not a question for Basile: it is recorded as searched for
+  and not found.
 - The colleges' textbooks and the LiSA sheets are cited and linked, never copied.
