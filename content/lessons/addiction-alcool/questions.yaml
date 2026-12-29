@@ -6,11 +6,11 @@ questions:
     tracks: [all]
     stem: "Femme fictive hospitalisée depuis 30 heures pour une fracture. Elle tremble, transpire, pouls à 118. Quelle cause chercher d'abord ?"
     options:
-      - { text: "Une embolie graisseuse, sans autre examen" }
-      - { text: "Une douleur mal calmée, et rien d'autre" }
+      - { text: "Une embolie graisseuse" }
+      - { text: "Une douleur mal calmée" }
       - { text: "Un effet du paracétamol" }
       - { text: "Un manque d'alcool", correct: true }
-    explanation: "Le délai et les signes sont typiques. On demande la date du dernier verre."
+    explanation: "Le délai et les signes sont typiques. On demande la date du dernier verre. La douleur se cherche aussi, mais elle n'explique pas tout."
     sources: [has-spa-2025]
 
   - id: q-verres
@@ -30,8 +30,8 @@ questions:
       - { text: "500 mg dans la veine, 3 fois par jour, sans attendre", correct: true }
       - { text: "Un comprimé par jour, à la maison" }
       - { text: "Une perfusion de glucose seule d'abord" }
-    explanation: "On traite sur le doute. Le sucre seul peut aggraver."
-    sources: [rcp-thiamine, wernicke-revue-2023]
+    explanation: "On traite sur le doute, et on fait tout de suite une glycémie au doigt. Le sucre seul peut aggraver."
+    sources: [rcp-thiamine, wernicke-revue-2023, cbip-sevrage-2016]
 
   - id: q-opioides
     type: qrm
@@ -48,10 +48,10 @@ questions:
   - id: q-acamprosate-rein
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Femme fictive abstinente depuis 6 jours, créatinine à 150 µmol/L. Quel médicament écarter ?"
+    stem: "Femme fictive de 40 ans, abstinente depuis 6 jours, créatinine à 150 µmol/L. Quel médicament écarter ?"
     options:
       - { text: "L'acamprosate", correct: true }
-      - { text: "La naltrexone, sans autre question" }
+      - { text: "La naltrexone" }
       - { text: "La vitamine B1" }
       - { text: "Aucun" }
     explanation: "Contre-indiqué au-dessus de 120 µmol/L."
@@ -60,7 +60,7 @@ questions:
   - id: q-baclofene-rein
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Dose prévue de baclofène : 60 mg par jour. Clairance à 40 mL/min : le RCP propose de réduire de moitié. Quelle dose par jour, en mg ?"
+    stem: "Dose prévue de baclofène : 60 mg par jour. Clairance de la créatinine à 40 mL/min. Quelle dose par jour, en mg, après l'adaptation proposée par le RCP ?"
     answer: "30"
     explanation: "Moitié entre 30 et 50 mL/min ; un tiers en moins entre 50 et 80 ; deux tiers en moins sous 30."
     sources: [rcp-baclofene]
@@ -100,9 +100,9 @@ questions:
   - id: q-cushman
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Homme fictif de 60 ans en sevrage. Points de l'index de Cushman : pouls 2, tension 2, respiration 1, tremblements 3, sueurs 2, agitation 1, sens 1. Quel total ?"
+    stem: "Homme fictif de 60 ans en sevrage. Pouls à 112, tension systolique à 160 mmHg, 20 respirations par minute, tout le corps tremble, paumes et front en sueur, agitation discrète, gêné par le bruit. Quel est son index de Cushman ?"
     answer: "12"
-    explanation: "2 + 2 + 1 + 3 + 2 + 1 + 1 = 12. Au-dessus de 10 : l'hôpital est préférable."
+    explanation: "Pouls 2, tension 2 (ligne des plus de 50 ans), respiration 1, tremblements 3, sueurs 2, agitation 1, sens 1 : 12. Au-dessus de 10 : l'hôpital est préférable."
     sources: [rdp-sevrage-2021]
 
   - id: q-enceinte-dependante
@@ -116,3 +116,27 @@ questions:
       - { text: "Un sevrage à l'hôpital", correct: true }
     explanation: "Zéro alcool est le but. Mais le manque est dangereux : la grossesse est une indication de sevrage à l'hôpital."
     sources: [rdp-sevrage-2021, spf-alcool-grossesse-2026]
+
+  - id: q-convulse-maison
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif, dépendant à l'alcool, qui a tout arrêté hier, seul. Chez lui, il vient de convulser. Les secousses ont cessé, il respire normalement, mais il est confus. Que faites-vous ?"
+    options:
+      - { text: "Je lui donne un verre d'alcool pour calmer le manque" }
+      - { text: "Je le mets sur le côté et j'appelle le 15", correct: true }
+      - { text: "Je l'accompagne chez son médecin demain" }
+      - { text: "Je lui fais avaler un comprimé de diazépam" }
+    explanation: "Une convulsion du manque peut se répéter vite et précéder un delirium tremens : c'est une urgence. Rien par la bouche chez une personne confuse."
+    sources: [has-spa-2025, psc-2026]
+
+  - id: q-cirrhose-sevrage
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 58 ans, cirrhose avec ascite et jaunisse, dépendante à l'alcool. Elle veut arrêter. Quelle conduite ?"
+    options:
+      - { text: "Oxazépam à la maison, car il n'a pas de métabolite actif" }
+      - { text: "Diazépam à la maison, à demi-dose" }
+      - { text: "Sevrage à l'hôpital, sans benzodiazépine d'office", correct: true }
+      - { text: "Arrêt à la maison, sans médicament ni surveillance" }
+    explanation: "L'insuffisance hépatique sévère contre-indique les deux benzodiazépines. À l'hôpital, un spécialiste peut décider de doses une par une, seulement si le manque est visible."
+    sources: [rcp-oxazepam, rcp-diazepam, sfa-alcool-2015]

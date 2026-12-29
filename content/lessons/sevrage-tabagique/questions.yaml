@@ -6,27 +6,27 @@ questions:
     tracks: [all]
     stem: "Homme fictif sous patch de 14 mg. Irritable, affamé, il fume 6 cigarettes par jour. Que proposez-vous ?"
     options:
-      - { text: "Arrêter le patch" }
-      - { text: "Passer au bupropion aujourd'hui" }
-      - { text: "Augmenter la nicotine : plus de patch, ou des gommes en plus", correct: true }
-      - { text: "Attendre la fin du mois" }
-    explanation: "Ces signes et les cigarettes restantes traduisent un sous-dosage."
+      - { text: "Retirer le patch les jours où il fume" }
+      - { text: "Remplacer le patch par du bupropion" }
+      - { text: "Augmenter la nicotine : un patch plus fort, ou des gommes en plus du patch", correct: true }
+      - { text: "Garder 14 mg jusqu'à la prochaine marche, dans 3 semaines" }
+    explanation: "Ces signes et les cigarettes restantes traduisent un sous-dosage. On ajuste dès la première semaine, sans retirer le patch."
     sources: [has-tabac-2014]
 
   - id: q-dose-patch
     type: calcul
     tracks: [all]
-    stem: "Repère de 1 mg par cigarette. Une patiente fictive porte un patch de 21 mg et fume encore 8 cigarettes. Combien de gommes de 2 mg par jour ajouter pour les remplacer ?"
-    answer: "4"
-    explanation: "8 cigarettes × 1 mg = 8 mg. 8 ÷ 2 = 4 gommes. On garde le patch."
-    sources: [has-tabac-2014]
+    stem: "Repères : 1 mg par cigarette ; une gomme de 2 mg en donne environ 1 mg. Une patiente fictive porte un patch de 21 mg et fume encore 8 cigarettes. Combien de gommes de 2 mg par jour ajouter pour les remplacer ?"
+    answer: "8"
+    explanation: "8 cigarettes × 1 mg = 8 mg. Une gomme de 2 mg ne donne qu'environ 1 mg : 8 ÷ 1 = 8 gommes, et non 4. C'est un point de départ, sous le maximum de 24 avec un patch. On garde le patch."
+    sources: [has-tabac-2014, rcp-nicotine-patch]
 
   - id: q-fagerstrom
     type: calcul
     tracks: [all]
-    stem: "Test court de Fagerström : première cigarette 10 minutes après le réveil (2 points), 25 cigarettes par jour (2 points). Quel score ?"
+    stem: "Test court de Fagerström : première cigarette 10 minutes après le réveil, 25 cigarettes par jour. Quel score sur 6 ?"
     answer: "4"
-    explanation: "4 sur 6 : dépendance forte."
+    explanation: "De 6 à 30 minutes : 2 points. De 21 à 30 cigarettes : 2 points. 4 sur 6 : dépendance forte."
     sources: [has-tabac-2014]
 
   - id: q-bupropion
@@ -53,6 +53,18 @@ questions:
     explanation: "C'est la fumée qui stimule le CYP1A2, pas la nicotine."
     sources: [rcp-varenicline, rcp-clozapine]
 
+  - id: q-arret-impose
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une patiente fictive sous clozapine est hospitalisée pour une fracture. Elle ne fume plus depuis trois jours. Elle va bien. Que faites-vous ?"
+    options:
+      - { text: "Rien : un patch suffit à garder la même concentration" }
+      - { text: "Appeler son psychiatre le jour même, avec la date d'arrêt", correct: true }
+      - { text: "Arrêter la clozapine en attendant la sortie" }
+      - { text: "Lui conseiller de refumer un peu pour faire baisser la concentration" }
+    explanation: "L'arrêt est déjà fait : la clozapine peut monter, avec ou sans patch. Le psychiatre décide du dosage et de la dose. Appeler le jour même est un conseil du site. À la sortie, si elle refume, la concentration baisse : on le rappelle."
+    sources: [rcp-clozapine, rcp-nicotine-patch, chuv-clozapine]
+
   - id: q-varenicline-debut
     type: qru
     tracks: [medecine, pharmacie, infirmier]
@@ -74,7 +86,7 @@ questions:
       - { text: "La varénicline est le premier choix" }
       - { text: "On préfère les formes orales", correct: true }
       - { text: "Son conjoint peut aussi recevoir des substituts", correct: true }
-    explanation: "Varénicline et bupropion sont contre-indiqués pendant la grossesse selon la HAS."
+    explanation: "Le substitut s'emploie à dose efficace, avec l'avis d'un soignant. Varénicline et bupropion sont contre-indiqués pendant la grossesse selon la HAS. La sage-femme peut prescrire des substituts à l'entourage."
     sources: [has-tabac-2014, csp-annexe-41-4]
 
   - id: q-gomme-technique
@@ -87,7 +99,7 @@ questions:
       - { text: "Il a trop peu de nicotine" }
       - { text: "Il la mâche trop vite", correct: true }
     explanation: "La nicotine doit passer par la joue. Avalée, elle irrite et n'agit pas."
-    sources: [has-tabac-2014]
+    sources: [has-tabac-2014, rcp-nicotine-gomme]
 
   - id: q-famille
     type: qroc

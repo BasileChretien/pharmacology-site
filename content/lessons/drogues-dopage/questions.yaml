@@ -7,11 +7,11 @@ questions:
     stem: "Homme fictif de 21 ans : pieds engourdis depuis six semaines, démarche instable. Il inhale des ballons chaque soir. Quel mécanisme ?"
     options:
       - { text: "Le gaz bloque les récepteurs de la dopamine" }
-      - { text: "Un manque de fer" }
-      - { text: "Le protoxyde d'azote prive les nerfs de vitamine B12", correct: true }
-      - { text: "Une compression du dos par la toux" }
-    explanation: "On arrête le gaz et on l'adresse à un médecin le jour même."
-    sources: [has-spa-2025]
+      - { text: "Le froid du gaz gèle les nerfs des pieds" }
+      - { text: "Le protoxyde d'azote met la vitamine B12 hors d'usage", correct: true }
+      - { text: "Le gaz empêche l'intestin d'absorber la vitamine B1" }
+    explanation: "Sans B12 utilisable, les nerfs et la moelle épinière souffrent. Plus aucun ballon, et un médecin le jour même."
+    sources: [has-spa-2025, ars-idf-protoxyde-2021]
 
   - id: q-urine-cannabis
     type: qru
@@ -22,7 +22,7 @@ questions:
       - { text: "Il a forcément refumé cette semaine" }
       - { text: "Il est sous l'effet du THC" }
       - { text: "Le test est toujours faux" }
-    explanation: "Chez un gros consommateur, le déchet du THC sort pendant environ trois semaines."
+    explanation: "Chez un gros consommateur, le déchet du THC sort de la graisse pendant des semaines : environ trois, parfois plus."
     sources: [has-spa-2025]
 
   - id: q-dopage-permanence
@@ -34,7 +34,7 @@ questions:
       - { text: "Un spray nasal de corticoïde" }
       - { text: "L'insuline, sans autorisation", correct: true }
       - { text: "L'EPO", correct: true }
-    explanation: "Un diabétique demande une AUT pour son insuline."
+    explanation: "Un diabétique demande une AUT pour son insuline. Il ne l'arrête jamais pour un contrôle."
     sources: [ama-liste-2026]
 
   - id: q-dopage-corticoide
@@ -52,21 +52,21 @@ questions:
   - id: q-salbutamol
     type: calcul
     tracks: [medecine, pharmacie, infirmier, reeducation]
-    stem: "Liste 2026 : 1 600 µg de salbutamol inhalé au plus en 24 heures. Avec 100 µg par bouffée, combien de bouffées au maximum en 24 heures ?"
+    stem: "Limite antidopage de 2026 : 1 600 µg de salbutamol inhalé au plus en 24 heures. Avec 100 µg par bouffée, combien de bouffées au maximum en 24 heures ?"
     answer: "16"
-    explanation: "1 600 ÷ 100 = 16, sans dépasser 6 bouffées en 8 heures."
+    explanation: "1 600 ÷ 100 = 16, sans dépasser 6 bouffées en 8 heures. C'est une limite antidopage, pas une dose conseillée. En crise, on se soigne d'abord, et le 15 si elle ne cède pas."
     sources: [ama-liste-2026]
 
   - id: q-buprenorphine-trop-tot
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Un patient fictif prend de la buprénorphine une heure après de l'héroïne. Que risque-t-il ?"
+    stem: "Un patient fictif sous 60 mg de méthadone par jour veut passer à la buprénorphine. Il propose de la prendre demain matin, à la place de sa dose. Que lui dire ?"
     options:
-      - { text: "Une dépression respiratoire dans tous les cas" }
-      - { text: "Un manque brutal", correct: true }
-      - { text: "Un effet nul, sans autre signe" }
-      - { text: "Une crise hypertensive due à la tyramine" }
-    explanation: "Elle prend la place de l'héroïne sur le récepteur et agit moins fort. On attend les premiers signes de manque, 6 heures au moins."
+      - { text: "D'accord : il suffit d'attendre 6 heures" }
+      - { text: "Non : on descend d'abord à 30 mg par jour au plus, puis on attend au moins 24 h et les signes de manque", correct: true }
+      - { text: "D'accord, à condition de prendre les deux le premier jour" }
+      - { text: "Non : il faut dix jours sans aucun opioïde avant la buprénorphine" }
+    explanation: "La buprénorphine prend la place de la méthadone sur le récepteur et agit moins fort : trop tôt, elle déclenche un manque brutal. Le délai de 6 heures vaut après l'héroïne ; la méthadone reste plus longtemps. Le prescripteur organise le passage."
     sources: [rcp-buprenorphine]
 
   - id: q-cannabis-traitement
@@ -96,10 +96,10 @@ questions:
     options:
       - { text: "Appeler le 15 : un infarctus est possible à son âge", correct: true }
       - { text: "Attendre la fin de l'effet, une demi-heure" }
-      - { text: "Le rassurer : trop jeune pour un infarctus" }
+      - { text: "Lui donner un bêtabloquant pour ralentir son cœur" }
       - { text: "Prendre rendez-vous demain pour un ECG" }
-    explanation: "La cocaïne serre les artères du cœur et le fait travailler plus. L'infarctus vient dans les minutes ou les heures."
-    sources: [cocaine-coeur-2019, mildeca-drogues-2025]
+    explanation: "La cocaïne serre les artères du cœur et le fait travailler plus. L'infarctus vient dans les minutes ou les heures. On dit au 15 qu'il a pris de la cocaïne : le bêtabloquant est à éviter."
+    sources: [cocaine-coeur-2019, has-cocaine-2010, msd-cocaine]
 
   - id: q-b12-normale
     type: qru
@@ -110,17 +110,41 @@ questions:
       - { text: "Le gaz reste suspect : on dose l'homocystéine et l'acide méthylmalonique", correct: true }
       - { text: "Elle peut continuer sans risque" }
       - { text: "Il faut refaire la B12 dans un an" }
-    explanation: "Le gaz met la B12 hors d'usage sans toujours la faire baisser : elle n'est basse que chez environ 4 patients sur 10."
+    explanation: "Le gaz met la B12 hors d'usage sans toujours la faire baisser : elle n'est basse que chez environ 4 patients sur 10. On arrête les ballons et on l'adresse le jour même, sans attendre les résultats."
     sources: [n2o-b12-2023]
 
   - id: q-infiltration
     type: qru
     tracks: [medecine, pharmacie, reeducation]
-    stem: "Handballeuse fictive, infiltration de triamcinolone dans le genou aujourd'hui, match dans 5 jours. Que lui dire ?"
+    stem: "Handballeuse fictive, infiltration de triamcinolone dans le genou prévue aujourd'hui, match dans 5 jours. Que lui dire avant la piqûre ?"
     options:
       - { text: "Aucun problème : une articulation ne compte pas" }
       - { text: "Il suffit de boire beaucoup d'eau" }
-      - { text: "Le délai conseillé est de 10 jours : reporter, ou demander une AUT", correct: true }
+      - { text: "Le délai conseillé est de 10 jours : choisir une autre date ou un autre traitement, ou demander une AUT", correct: true }
       - { text: "Prendre plutôt de la prednisone en comprimé" }
     explanation: "Toute injection est interdite en compétition, et la triamcinolone reste longtemps."
     sources: [ama-liste-2026, infiltration-dopage-2026]
+
+  - id: q-ghb-respire-mal
+    type: qru
+    tracks: [all]
+    stem: "Fête fictive. Un jeune homme a bu du GHB avec de l'alcool. Il ne répond plus. Son souffle est lent, bruyant, inefficace. Le 15 est appelé. Que fait-on en attendant ?"
+    options:
+      - { text: "On le met sur le côté et on le laisse dormir" }
+      - { text: "On masse tout de suite et on demande un défibrillateur", correct: true }
+      - { text: "On cherche d'abord un kit de naloxone" }
+      - { text: "On lui fait boire du café" }
+    explanation: "Un souffle inefficace chez quelqu'un qui ne répond pas est un arrêt cardiaque. Le côté, c'est pour celui qui respire normalement. La naloxone vient après le début du massage, si un opioïde est possible."
+    sources: [psc-2026, pse-2026]
+
+  - id: q-mdma-eau
+    type: qru
+    tracks: [all]
+    stem: "Étudiante fictive, MDMA en soirée. Par peur d'avoir trop chaud, elle a bu plusieurs litres d'eau. Elle vomit, elle est confuse, sa peau n'est pas chaude. Que craindre d'abord ?"
+    options:
+      - { text: "Une déshydratation : la faire boire encore" }
+      - { text: "Un sodium très bas : le 15, et plus rien à boire", correct: true }
+      - { text: "Une simple fatigue : la laisser dormir" }
+      - { text: "Un manque de MDMA" }
+    explanation: "Trop d'eau avec la MDMA peut faire chuter le sodium, avec des convulsions parfois mortelles."
+    sources: [mdma-hyponatremie-2002]
