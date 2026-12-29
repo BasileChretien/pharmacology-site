@@ -34,6 +34,14 @@ questions:
     explanation: "60 × 7 = 420 mg, en une fois."
     sources: [ansm-aminosides-2011, rcp-gentamicine]
 
+  - id: q-poids-corrige
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive obèse : poids total 110 kg, poids idéal 60 kg. Poids à utiliser pour calculer une dose d'amikacine, en kg ? (Facteur de correction : 0,43.)"
+    answer: "81,5"
+    explanation: "Poids corrigé : 60 + 0,43 × (110 − 60) = 60 + 21,5 = 81,5 kg. Pour la première dose de vancomycine, on prendrait le poids total."
+    sources: [rcp-amikacine, rcp-gentamicine]
+
   - id: q-vanco-duree
     type: calcul
     tracks: [medecine, pharmacie, infirmier, maieutique]
@@ -54,6 +62,18 @@ questions:
     explanation: "Elle n'est pas efficace dans les pneumonies."
     sources: [rcp-daptomycine]
 
+  - id: q-cpk
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, reeducation]
+    stem: "Patient fictif sous daptomycine et atorvastatine. Il a mal aux cuisses depuis deux jours. CPK à 8 fois la limite normale. Que faire de la daptomycine ?"
+    options:
+      - { text: "La continuer, et refaire les CPK dans une semaine" }
+      - { text: "Réduire la dose de moitié et continuer" }
+      - { text: "L'arrêter, et le médecin choisit un autre antibiotique", correct: true }
+      - { text: "La continuer si la créatinine est normale" }
+    explanation: "Des signes musculaires et des CPK au-dessus de 5 fois la limite normale : on arrête. Avec une statine, il fallait doser les CPK tous les 2 à 3 jours au début, et suspendre la statine si possible."
+    sources: [rcp-daptomycine]
+
   - id: q-equilibre
     type: qru
     tracks: [reeducation, infirmier]
@@ -71,11 +91,11 @@ questions:
     tracks: [all]
     stem: "La gentamicine a une demi-vie d'environ 2 heures. Pourquoi une seule dose par jour suffit-elle ?"
     options:
-      - { text: "Parce qu'elle s'accumule dans la graisse" }
-      - { text: "Parce que c'est la hauteur du pic qui tue, et le creux bas qui protège", correct: true }
-      - { text: "Parce que son métabolite agit 24 heures" }
-      - { text: "Parce que les bactéries dorment la nuit" }
-    explanation: "Elle est concentration-dépendante. Le creux bas laisse le rein et l'oreille se vider."
+      - { text: "Elle s'accumule dans la graisse et en ressort lentement toute la journée" }
+      - { text: "Un pic haut tue mieux, et l'effet dure après sa disparition", correct: true }
+      - { text: "Son métabolite, formé dans le foie, reste actif pendant 24 heures" }
+      - { text: "Seul compte le temps passé au-dessus de la CMI, comme pour l'amoxicilline" }
+    explanation: "Elle est concentration-dépendante, avec un effet post-antibiotique. Le creux bas laisse au produit le temps de quitter le rein et l'oreille."
     sources: [ansm-aminosides-2011]
 
   - id: q-ci
@@ -117,21 +137,21 @@ questions:
     options:
       - { text: "Ralentir la perfusion de moitié" }
       - { text: "Donner un antihistaminique et attendre" }
-      - { text: "Arrêter, appeler, traiter comme une anaphylaxie : adrénaline", correct: true }
+      - { text: "Arrêter, injecter l'adrénaline dans la cuisse, faire appeler", correct: true }
       - { text: "Finir la perfusion, puis prévenir le médecin" }
     explanation: "Rouge et stable : on arrête et on appelle, c'est souvent la vitesse. Gêne à respirer ou choc : on traite comme une anaphylaxie, sans attendre de trancher."
-    sources: [rcp-vancomycine]
+    sources: [rcp-vancomycine, sfmu-anaphylaxie-2016]
 
   - id: q-voie
     type: qru
     tracks: [medecine, pharmacie, infirmier]
     stem: "Diarrhée à Clostridioides difficile. Quelle voie pour la vancomycine ?"
     options:
-      - { text: "La bouche : elle reste dans l'intestin", correct: true }
-      - { text: "La veine : elle passe du sang à l'intestin" }
+      - { text: "La bouche", correct: true }
+      - { text: "La veine, lentement" }
       - { text: "Le muscle, une fois par jour" }
-      - { text: "La veine et le muscle" }
-    explanation: "Elle traverse très mal la paroi de l'intestin. Dans le muscle, elle provoque une nécrose."
+      - { text: "La veine d'abord, puis la bouche" }
+    explanation: "Par la bouche, elle reste dans l'intestin, là où est la bactérie. Dans la veine, elle ne soigne pas cette diarrhée. Dans le muscle, elle provoque une nécrose."
     sources: [rcp-vancomycine, spilf-icd-2021]
 
   - id: q-linez

@@ -22,8 +22,8 @@ questions:
       - { text: "Goût de métal" }
       - { text: "Muscles douloureux et urines foncées", correct: true }
       - { text: "Selles un peu molles" }
-      - { text: "Bouche sèche" }
-    explanation: "Destruction des muscles : rhabdomyolyse."
+      - { text: "Digestion lente après le repas" }
+    explanation: "Destruction des muscles : rhabdomyolyse. On ne prend pas la dose suivante de statine avant l'avis du médecin (conseil du site)."
     sources: [rcp-clarithromycine]
 
   - id: q-qt
@@ -35,8 +35,8 @@ questions:
       - { text: "Potassium à 4,2 mmol/L" }
       - { text: "Traitement par sotalol", correct: true }
       - { text: "QT déjà long", correct: true }
-    explanation: "Le potassium bas, un autre médicament du QT et un QT long s'ajoutent."
-    sources: [rcp-clarithromycine]
+    explanation: "Le potassium bas, un autre médicament du QT et un QT long s'ajoutent. Un QT long ou un potassium bas suffisent à interdire la clarithromycine."
+    sources: [rcp-clarithromycine, rcp-zeclar]
 
   - id: q-doxy-conseils
     type: qrm
@@ -53,14 +53,14 @@ questions:
   - id: q-atypique
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Pneumonie : l'amoxicilline échoue à 72 heures, le malade est stable. Que propose-t-on ?"
+    stem: "Pneumonie : l'amoxicilline échoue à 72 heures. L'adulte n'a aucune autre maladie, ni signe de gravité. Que propose-t-on ?"
     options:
       - { text: "Clarithromycine", correct: true }
       - { text: "Amoxicilline à double dose" }
       - { text: "Fosfomycine" }
       - { text: "Cloxacilline" }
-    explanation: "On pense à une bactérie atypique, sans paroi ou cachée dans les cellules."
-    sources: [has-durees-2024, rcp-amoxicilline]
+    explanation: "On pense à une bactérie atypique, sans paroi ou cachée dans les cellules. Avec un signe de gravité ou une autre maladie, on discute l'hôpital."
+    sources: [has-durees-2024, has-pneumonie-adulte-2025, rcp-amoxicilline]
 
   - id: q-cyp
     type: qroc
@@ -99,7 +99,7 @@ questions:
     tracks: [all]
     stem: "Mycoplasma n'a pas de paroi. Pourquoi la clarithromycine agit-elle quand même ?"
     options:
-      - { text: "Elle fabrique une paroi artificielle" }
+      - { text: "Elle perce sa membrane" }
       - { text: "Elle vise le ribosome, que Mycoplasma possède", correct: true }
       - { text: "Elle coupe son ADN" }
       - { text: "Elle bloque sa bêta-lactamase" }
@@ -109,9 +109,9 @@ questions:
   - id: q-clarithro-rein
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Clarithromycine 500 mg deux fois par jour. Clairance de la créatinine : 22 mL/min. Le RCP demande la moitié de la dose. Quelle dose totale par jour, en mg ?"
+    stem: "Clarithromycine 500 mg deux fois par jour. Clairance de la créatinine : 22 mL/min. Après adaptation selon le RCP, quelle dose totale par jour, en mg ?"
     answer: "500"
-    explanation: "1 000 mg par jour ÷ 2 = 500 mg par jour."
+    explanation: "Sous 30 mL/min, le RCP écrit qu'il peut être recommandé de réduire la dose de moitié : 1 000 mg par jour ÷ 2 = 500 mg par jour, pendant 14 jours au plus."
     sources: [rcp-clarithromycine]
 
   - id: q-pristina
@@ -131,12 +131,12 @@ questions:
     tracks: [all]
     stem: "Mal de tête, vision floue et nausées au 10e jour d'un traitement par doxycycline et isotrétinoïne. À quoi penser d'abord ?"
     options:
-      - { text: "À une hypertension intracrânienne : arrêt et avis médical le jour même", correct: true }
+      - { text: "À une hypertension intracrânienne : arrêt des deux, médecin le jour même, urgences si la vue baisse", correct: true }
       - { text: "À une simple migraine : paracétamol" }
       - { text: "À une allergie : antihistaminique" }
       - { text: "À un manque de fer" }
-    explanation: "La pression monte dans le crâne. C'est la raison de la contre-indication entre cyclines et rétinoïdes par la bouche."
-    sources: [rcp-doxycycline]
+    explanation: "La pression monte dans le crâne. C'est la raison de la contre-indication entre cyclines et rétinoïdes par la bouche. (Délais : conseil du site.)"
+    sources: [rcp-doxycycline, rcp-doxycycline-sandoz, rcp-isotretinoine]
 
   - id: q-statine-autre
     type: qru
@@ -149,3 +149,23 @@ questions:
       - { text: "Ajouter du potassium" }
     explanation: "L'association est contre-indiquée. Un écart dans la journée ne suffit pas : le CYP3A4 reste inhibé."
     sources: [rcp-clarithromycine]
+
+  - id: q-enfant-dose
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Enfant fictif de 20 kg, coqueluche. Clarithromycine 15 mg/kg par jour, en 2 prises, sans dépasser 1 000 mg par jour. Quelle dose pour UNE prise, en mg ?"
+    answer: "150"
+    explanation: "15 × 20 = 300 mg par jour, sous le maximum. 300 ÷ 2 = 150 mg par prise, pendant 7 jours."
+    sources: [has-coqueluche-2025]
+
+  - id: q-resistance
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Abcès incisé. Le staphylocoque est résistant à l'érythromycine. Que faire avant de compter sur la clindamycine ?"
+    options:
+      - { text: "Rien : elle n'est pas un macrolide, elle agit forcément" }
+      - { text: "Doubler sa dose d'emblée" }
+      - { text: "Lire l'antibiogramme : la résistance peut être croisée ou inductible", correct: true }
+      - { text: "La remplacer par l'azithromycine" }
+    explanation: "Macrolides et clindamycine visent le même endroit du ribosome. L'azithromycine partage la résistance de l'érythromycine."
+    sources: [rcp-clindamycine, rcp-azithromycine]

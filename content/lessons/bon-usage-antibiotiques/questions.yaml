@@ -15,16 +15,17 @@ questions:
     sources: [has-principes-2014]
 
   - id: q-bacteriurie
-    type: qru
+    type: qrm
     tracks: [all]
     stem: "ECBU positif, aucun signe. Chez qui traite-t-on ?"
     options:
       - { text: "Homme de 80 ans qui porte une sonde" }
+      - { text: "Homme de 66 ans, avant une opération programmée des voies urinaires", correct: true }
       - { text: "Femme diabétique de 60 ans" }
       - { text: "Femme de 88 ans en Ehpad" }
       - { text: "Femme enceinte de 20 semaines", correct: true }
-    explanation: "Une bactériurie sans signe ne se traite pas, sauf pendant la grossesse."
-    sources: [has-durees-2024]
+    explanation: "Une bactériurie sans signe ne se traite pas, sauf pendant la grossesse et avant une opération programmée des voies urinaires. La sonde, le diabète et l'âge n'y changent rien."
+    sources: [has-principes-2014, has-cystite-2025]
 
   - id: q-ordre
     type: qru
@@ -95,7 +96,7 @@ questions:
       - { text: "Enfant de 4 ans, otite purulente peu gênante" }
       - { text: "Adulte, jambe rouge, chaude et gonflée avec fièvre : érysipèle", correct: true }
       - { text: "Femme de 70 ans, bactéries dans l'urine, aucun signe" }
-    explanation: "L'érysipèle se traite par amoxicilline, 7 jours. La bronchite est virale, l'otite modérée après 2 ans se réexamine, et une bactériurie sans signe ne se traite pas hors grossesse."
+    explanation: "L'érysipèle se traite par amoxicilline, 7 jours. La bronchite est virale, l'otite modérée après 2 ans se réexamine, et une bactériurie sans signe ne se traite pas, sauf grossesse ou opération des voies urinaires."
     sources: [has-principes-2014, has-durees-2024]
 
   - id: q-selection
@@ -103,11 +104,11 @@ questions:
     tracks: [all]
     stem: "Une patiente fictive dit : « Je n'ai jamais eu d'infection résistante, donc je peux reprendre mes gélules. » Que répondre ?"
     options:
-      - { text: "C'est exact : la résistance n'existe que dans les bactéries qui ont donné une infection" }
-      - { text: "C'est exact si elle finit la boîte" }
-      - { text: "Même sans infection, l'antibiotique garde dans son intestin les bactéries résistantes, qu'elle peut transmettre", correct: true }
-      - { text: "La résistance vient de son corps, qui s'habitue au médicament" }
-    explanation: "Ce sont les bactéries qui résistent, pas la personne. L'antibiotique passe partout et laisse la place aux résistantes."
+      - { text: "C'est exact : sans infection résistante dans le passé, son intestin ne porte aucune bactérie résistante" }
+      - { text: "C'est exact si elle finit la boîte : ce sont les traitements arrêtés trop tôt qui donnent les résistances" }
+      - { text: "L'antibiotique laisse la place aux bactéries résistantes de son intestin, même sans infection", correct: true }
+      - { text: "C'est faux : à force de prises, son corps s'habitue au médicament, qui n'agit plus" }
+    explanation: "Ce sont les bactéries qui résistent, pas la personne. L'antibiotique passe partout et laisse la place aux résistantes, qu'elle peut transmettre à ses proches."
     sources: [has-principes-2014]
 
   - id: q-abces
@@ -131,8 +132,8 @@ questions:
       - { text: "Passer à la clarithromycine", correct: true }
       - { text: "Passer à la lévofloxacine" }
       - { text: "Ajouter du paracétamol et revoir dans une semaine" }
-    explanation: "L'échec à 72 heures fait penser à une bactérie que l'amoxicilline ne touche pas, comme Mycoplasma. Avant, on relit les interactions de la clarithromycine."
-    sources: [has-durees-2024]
+    explanation: "L'échec à 72 heures fait penser à une bactérie que l'amoxicilline ne touche pas, comme Mycoplasma. Avant, on vérifie le QT et les interactions de la clarithromycine (simvastatine, colchicine, dompéridone). Si le malade s'aggrave, on discute l'hôpital."
+    sources: [has-durees-2024, has-pneumonie-adulte-2025, rcp-clarithromycine]
 
   - id: q-calcul-cg
     type: calcul
@@ -141,3 +142,39 @@ questions:
     answer: "2000"
     explanation: "3 000 − 1 000 = 2 000 mg par jour."
     sources: [rcp-amoxicilline]
+
+  - id: q-purpura
+    type: qru
+    tracks: [all]
+    stem: "Étudiant fictif de 19 ans, 39,5 °C depuis ce matin. Sur ses jambes, des taches violettes qui ne s'effacent pas quand on appuie. Il parle encore normalement. Que fait-on en premier ?"
+    options:
+      - { text: "On prend rendez-vous chez le médecin dans la journée" }
+      - { text: "On appelle le 15 tout de suite, en disant « fièvre et purpura »", correct: true }
+      - { text: "On lui donne du paracétamol et on regarde les taches demain matin" }
+      - { text: "On l'envoie au laboratoire pour une hémoculture avant tout traitement" }
+    explanation: "Fièvre et purpura : le 15, même si l'état paraît bon. Si un purpura fulminans est suspecté, l'antibiotique s'injecte immédiatement, là où l'on est : aucun prélèvement ne doit le retarder."
+    sources: [has-sepsis-reco-2025, has-fsp-meningites-2026, sfmu-purpura-2015]
+
+  - id: q-rein
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 79 ans, cystite sans fièvre, clairance à 38 mL/min. Elle a trop mal pour attendre l'antibiogramme. Que propose la HAS ?"
+    options:
+      - { text: "Nitrofurantoïne 100 mg trois fois par jour, 7 jours" }
+      - { text: "Fosfomycine 3 g aux jours 1, 3 et 5", correct: true }
+      - { text: "Fosfomycine 3 g, une seule dose" }
+      - { text: "Ciprofloxacine 500 mg deux fois par jour, 7 jours" }
+    explanation: "Après 75 ans, la cystite est à risque de complication : une seule dose ne suffit pas. La nitrofurantoïne est contre-indiquée sous 45 mL/min. L'ECBU se fait avant la première dose."
+    sources: [has-cystite-2025]
+
+  - id: q-desescalade
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 30 ans, pyélonéphrite simple sous ciprofloxacine depuis 48 heures. Elle va mieux. L'antibiogramme arrive : E. coli sensible à l'amoxicilline, au cotrimoxazole et à la ciprofloxacine. Que propose la HAS en premier ?"
+    options:
+      - { text: "Garder la ciprofloxacine, puisqu'elle marche" }
+      - { text: "Passer à l'amoxicilline-acide clavulanique" }
+      - { text: "Passer à l'amoxicilline", correct: true }
+      - { text: "Arrêter tout traitement, puisqu'elle va mieux" }
+    explanation: "C'est la désescalade : on passe à l'antibiotique actif au spectre le plus étroit. L'ordre de la HAS commence par l'amoxicilline, 1 g trois fois par jour, pour 10 jours."
+    sources: [has-pyelonephrite-2025]

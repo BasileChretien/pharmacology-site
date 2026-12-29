@@ -9,7 +9,7 @@ questions:
       - { text: "S'il n'a aucun signe, il n'est pas infecté" }
       - { text: "Il peut être infecté sans signe, et la réinfecter après son traitement", correct: true }
       - { text: "Il suffit que Léa prenne deux fois la dose" }
-      - { text: "On peut attendre un écoulement pour le tester" }
+      - { text: "Sans signe, il guérira seul : seule Léa a besoin d'un traitement" }
     explanation: "Beaucoup d'infections sont silencieuses. Tant qu'il n'est ni testé ni traité, l'infection peut revenir."
     sources: [has-notif-2023, has-chlam-2025]
 
@@ -28,7 +28,7 @@ questions:
   - id: gono-soir
     type: qrm
     tracks: [medecine, pharmacie, infirmier, maieutique]
-    stem: "Gonocoque confirmé chez un homme de 30 ans, sans allergie ni autre traitement. Le test de Chlamydia sera connu demain, et il reviendra sûrement. Que fait-on aujourd'hui ?"
+    stem: "Un TAAN a trouvé un gonocoque chez un homme de 30 ans. Ni lui ni ses partenaires n'ont voyagé. Il est sans allergie, sans maladie du cœur, ni autre traitement. Aucune culture n'a été faite. Le test de Chlamydia sera connu demain, et il reviendra sûrement. Que fait-on aujourd'hui, une fois ces vérifications faites ?"
     options:
       - { text: "Un prélèvement pour culture", correct: true }
       - { text: "Une injection de ceftriaxone 1 g dans le muscle", correct: true }
@@ -148,7 +148,7 @@ questions:
     options:
       - { text: "La prendre avec un grand verre d'eau", correct: true }
       - { text: "Protéger la peau du soleil", correct: true }
-      - { text: "La prendre juste avant de se coucher" }
+      - { text: "La prendre au coucher, pour éviter le soleil" }
       - { text: "Éloigner la prise d'un comprimé de fer", correct: true }
     explanation: "Le soir au lit, le comprimé peut rester dans l'œsophage et le brûler. Le fer réduit son passage dans le sang."
     sources: [has-chlam-2025, rcp-doxycycline]
@@ -194,7 +194,7 @@ questions:
       - { text: "Donner de l'azithromycine 1 g, sans autre avis" }
       - { text: "Ne pas injecter la ceftriaxone, et demander au médecin un autre traitement", correct: true }
       - { text: "Injecter une demi-dose de ceftriaxone" }
-    explanation: "Après une réaction grave à une pénicilline, le RCP contre-indique la ceftriaxone. La gentamicine est une solution, et l'allergologue précisera l'allergie."
+    explanation: "Après une réaction grave à une pénicilline, le RCP contre-indique la ceftriaxone, même à petite dose. Le médecin peut choisir la gentamicine, après avoir vérifié le rein et l'absence de myasthénie. L'azithromycine 1 g ne traite pas un gonocoque. L'allergologue précisera l'allergie."
     sources: [rcp-ceftriaxone-sandoz-im, has-gono-2025]
 
   - id: violence-couple
@@ -202,9 +202,45 @@ questions:
     tracks: [all]
     stem: "Vous conseillez à une patiente de prévenir son conjoint. Elle répond tout bas : « S'il l'apprend, il va me frapper. » Que faites-vous ?"
     options:
-      - { text: "Vous appelez le conjoint vous-même, pour expliquer calmement" }
+      - { text: "Vous faites envoyer au conjoint un message anonyme, sans lui en parler à elle" }
       - { text: "Vous insistez : la règle est la même pour tous" }
-      - { text: "Vous lui conseillez de dire que c'est une infection banale" }
+      - { text: "Vous lui proposez de recevoir le couple ensemble, pour en parler devant vous" }
       - { text: "Vous n'insistez pas, vous la protégez et vous l'orientez vers de l'aide", correct: true }
-    explanation: "La sécurité passe avant la chaîne de transmission. Et le secret professionnel interdit d'appeler le conjoint."
-    sources: [has-notif-2023]
+    explanation: "La sécurité passe avant la chaîne de transmission. Un message, même anonyme, ou un rendez-vous à deux peut la mettre en danger. Le 3919 l'écoute jour et nuit ; en danger immédiat, le 17."
+    sources: [has-notif-2023, sp-violences-2026]
+
+  - id: inr-syphilis
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Un homme sous antivitamine K a une syphilis de moins d'un an. La benzathine benzylpénicilline est prescrite. Son INR du jour est à 4,8. Que faire ?"
+    options:
+      - { text: "Injecter dans le muscle, puis comprimer 5 minutes" }
+      - { text: "Injecter le même produit dans la veine, lentement" }
+      - { text: "Ne pas injecter et appeler le médecin, qui peut choisir la doxycycline 14 jours", correct: true }
+      - { text: "Donner une seule dose de ceftriaxone 1 g dans la veine" }
+    explanation: "À cet INR, une piqûre dans le muscle risque de faire un hématome. Cette pénicilline ne va jamais dans une veine. La ceftriaxone ne vient qu'en second, et pendant 10 jours. La doxycycline peut faire monter l'INR : on le contrôle de près."
+    sources: [has-syph-2025, rcp-benzathine, rcp-doxycycline-sandoz]
+
+  - id: trich-couple
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Une femme non enceinte, qui n'allaite pas, a une infection à Trichomonas. Son compagnon, reçu avec elle, n'a aucun signe et son test est négatif. Tous deux suivront bien un traitement. Quel plan est le bon ?"
+    options:
+      - { text: "Métronidazole 7 jours pour elle seule, puisque son test à lui est négatif" }
+      - { text: "Métronidazole 500 mg matin et soir, 7 jours, pour les deux en même temps", correct: true }
+      - { text: "Métronidazole 7 jours pour elle, puis pour lui si elle rechute" }
+      - { text: "Doxycycline 7 jours pour les deux" }
+    explanation: "Le partenaire actuel est traité en même temps, même si son test est négatif. Pas d'alcool, et des rapports protégés jusqu'à la fin des deux traitements."
+    sources: [has-trich-2024]
+
+  - id: chlam-premier-trimestre
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "À 9 semaines de grossesse, le test de Chlamydia est positif. Que retient cette leçon ?"
+    options:
+      - { text: "Doxycycline 7 jours, prescrite sans autre avis" }
+      - { text: "Azithromycine 1 g en une fois, choisie par le médecin, puis un test 4 semaines après", correct: true }
+      - { text: "Lévofloxacine 7 jours, puis un test 4 semaines après" }
+      - { text: "Attendre le 2e trimestre pour traiter" }
+    explanation: "Les RCP contre-indiquent la doxycycline pendant toute la grossesse. La HAS l'accepte au 1er trimestre : c'est une exception, décidée avec un spécialiste. La lévofloxacine est contre-indiquée pendant la grossesse."
+    sources: [has-chlam-2025, rcp-doxycycline-sandoz, rcp-azithromycine, rcp-levofloxacine]

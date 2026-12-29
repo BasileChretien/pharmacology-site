@@ -7,7 +7,7 @@ questions:
     stem: "Quels éléments augmentent le risque de rupture du tendon sous ciprofloxacine ?"
     options:
       - { text: "Corticoïde", correct: true }
-      - { text: "Âge de 25 ans" }
+      - { text: "Asthme sans traitement corticoïde" }
       - { text: "Greffe de rein", correct: true }
       - { text: "Âge de 75 ans", correct: true }
     explanation: "Âge avancé, corticoïdes, rein malade et greffe sont les grands facteurs."
@@ -19,11 +19,11 @@ questions:
     stem: "Troisième jour de lévofloxacine, le talon tire. Que dites-vous ?"
     options:
       - { text: "« C'est normal, continuez »" }
-      - { text: "« Faites des étirements »" }
-      - { text: "« Prenez un anti-inflammatoire et finissez la boîte »" }
+      - { text: "« Finissez la boîte, puis reposez-vous »" }
+      - { text: "« Gardez l'antibiotique, mais prenez un corticoïde »" }
       - { text: "« Arrêtez, reposez le pied, appelez votre médecin aujourd'hui »", correct: true }
-    explanation: "Il ne faut pas attendre la rupture."
-    sources: [ansm-fq-2026]
+    explanation: "Il ne faut pas attendre la rupture. Un corticoïde augmenterait le risque."
+    sources: [ansm-fq-2026, rcp-levofloxacine]
 
   - id: q-fq-non
     type: qrm
@@ -34,13 +34,13 @@ questions:
       - { text: "Cystite simple, fosfomycine possible", correct: true }
       - { text: "Prostatite à germe sensible" }
       - { text: "Antécédent de tendinite due à cette famille", correct: true }
-    explanation: "La prostatite reste une vraie indication."
+    explanation: "Prévention, cystite simple et antécédent d'effet grave : l'ANSM demande de ne pas les prescrire. La prostatite reste une vraie indication."
     sources: [ansm-fq-2026]
 
   - id: q-kalie
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Sous ramipril, on ajoute du cotrimoxazole. Quel examen dans les premiers jours ?"
+    stem: "Sous ramipril, on ajoute du cotrimoxazole. Quel examen de sang, avec la créatinine, dans les premiers jours ?"
     options:
       - { text: "Le calcium" }
       - { text: "Les CPK" }
@@ -58,7 +58,7 @@ questions:
       - { text: "Méthotrexate", correct: true }
       - { text: "Déficit en G6PD", correct: true }
       - { text: "Allergie au blé" }
-    explanation: "L'allergie au blé concerne le métronidazole et la nitrofurantoïne en comprimés ou gélules."
+    explanation: "Avec le méthotrexate, la moelle osseuse s'arrête. En cas de déficit en G6PD, les globules rouges éclatent. L'allergie au blé concerne le métronidazole et la nitrofurantoïne en comprimés ou gélules."
     sources: [rcp-cotrimoxazole]
 
   - id: q-nitro
@@ -114,7 +114,7 @@ questions:
       - { text: "Surdosage de métronidazole" }
       - { text: "Reprise de l'infection" }
       - { text: "Effet antabuse", correct: true }
-    explanation: "L'alcool et le métronidazole ensemble provoquent cet effet. Pas d'alcool pendant, ni juste après."
+    explanation: "L'alcool et le métronidazole ensemble provoquent cet effet. Pas d'alcool pendant le traitement, ni dans les 2 jours qui suivent la dernière prise (calcul du site)."
     sources: [rcp-metronidazole]
 
   - id: q-piv
@@ -125,7 +125,7 @@ questions:
       - { text: "Fosfomycine-trométamol" }
       - { text: "Pivmécillinam", correct: true }
       - { text: "Nitrofurantoïne" }
-      - { text: "Aucun des trois autres" }
+      - { text: "Aucun de ces trois antibiotiques" }
     explanation: "Le pivmécillinam est une pénicilline. Son nom ne le dit pas."
     sources: [rcp-pivmecillinam, spilf-durees-2025]
 
@@ -139,18 +139,18 @@ questions:
       - { text: "Céphalosporine injectable", correct: true }
       - { text: "Nitrofurantoïne 7 jours" }
     explanation: "Une quinolone dans les 6 mois : la bactérie risque d'y résister. La fosfomycine et la nitrofurantoïne soignent la vessie, pas le rein."
-    sources: [has-durees-2024, spilf-durees-2025]
+    sources: [has-pyelonephrite-2025, spilf-durees-2025]
 
   - id: q-homme
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Homme fictif de 55 ans : brûlures, 39 °C, douleur du bas-ventre. Quelle durée prévoir si c'est une prostatite aiguë ?"
+    stem: "Homme fictif de 55 ans : brûlures, 39 °C, douleur du bas-ventre. Le médecin conclut à une prostatite aiguë. Quelle durée de traitement ?"
     options:
       - { text: "Une dose" }
       - { text: "5 jours" }
       - { text: "7 jours" }
       - { text: "14 jours", correct: true }
-    explanation: "La fièvre écarte la cystite, qui dure 7 jours chez l'homme. Prostatite aiguë : 14 jours."
+    explanation: "Prostatite aiguë : 14 jours. La fièvre écarte la cystite, qui se traite chez l'homme en 7 jours, ou en 3 doses de fosfomycine."
     sources: [spilf-ium-2026]
 
   - id: q-enceinte
@@ -162,5 +162,17 @@ questions:
       - { text: "Nitrofurantoïne 7 jours" }
       - { text: "Lévofloxacine 3 jours" }
       - { text: "Rien tant qu'il n'y a pas de fièvre" }
-    explanation: "C'est le premier choix de la HAS pour la cystite de la femme enceinte. On adapte ensuite à l'antibiogramme."
-    sources: [has-durees-2024]
+    explanation: "C'est le premier choix de la HAS pour la cystite de la femme enceinte. On adapte ensuite à l'antibiogramme, et on contrôle l'ECBU 8 à 10 jours après."
+    sources: [has-urines-grossesse-2025]
+
+  - id: q-bloquee
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Femme fictive de 45 ans : 39,5 °C, douleur violente du dos à gauche, calcul connu. L'échographie montre que l'urine ne descend plus du rein. Que faut-il, en plus de l'antibiotique ?"
+    options:
+      - { text: "Boire trois litres d'eau par jour, à la maison" }
+      - { text: "Lever l'obstacle en urgence, à l'hôpital", correct: true }
+      - { text: "Doubler la dose de l'antibiotique" }
+      - { text: "Un nouvel ECBU dans une semaine" }
+    explanation: "L'urine infectée est bloquée au-dessus du calcul. Tant qu'elle ne s'écoule pas, l'antibiotique seul ne suffit pas : c'est une urgence."
+    sources: [spilf-urines-2018]
