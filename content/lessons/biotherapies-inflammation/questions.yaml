@@ -17,14 +17,14 @@ questions:
   - id: contre-indication-tnf
     type: qrm
     tracks: [medecine, pharmacie]
-    stem: "Quelles situations contre-indiquent un anti-TNF ?"
+    stem: "Quelles situations contre-indiquent l'adalimumab ou l'infliximab ?"
     options:
       - { text: "Une tuberculose active", correct: true }
       - { text: "Une insuffisance cardiaque NYHA III", correct: true }
       - { text: "Une hypertension bien équilibrée" }
       - { text: "Un sepsis en cours", correct: true }
-    explanation: "Infection grave, tuberculose active et insuffisance cardiaque modérée à sévère sont des contre-indications. L'hypertension équilibrée n'en est pas une."
-    sources: [ema-humira, ema-remicade]
+    explanation: "Infection grave, tuberculose active et insuffisance cardiaque modérée à sévère sont des contre-indications. L'hypertension équilibrée n'en est pas une. Pour l'étanercept, le RCP demande seulement la prudence en cas d'insuffisance cardiaque."
+    sources: [ema-humira, ema-remicade, ema-enbrel]
 
   - id: jak-choix
     type: qru
@@ -43,7 +43,7 @@ questions:
     tracks: [maieutique, medecine, pharmacie, infirmier]
     stem: "Une mère a reçu sa dernière injection d'adalimumab deux mois avant la naissance. Que dire du BCG de son bébé ?"
     options:
-      - { text: "Il se fait à la maternité, comme d'habitude" }
+      - { text: "Il se fait à 1 mois, comme chez tout bébé à risque de tuberculose" }
       - { text: "Il est interdit à vie" }
       - { text: "Il se fait à demi-dose" }
       - { text: "Il attend que cinq mois soient passés depuis cette injection", correct: true }
@@ -89,9 +89,9 @@ questions:
     options:
       - { text: "Chercher une tuberculose latente", correct: true }
       - { text: "Chercher une hépatite B", correct: true }
-      - { text: "Mettre à jour les vaccins vivants avant de commencer", correct: true }
+      - { text: "Mettre à jour les vaccins vivants, sauf le BCG, avant de commencer", correct: true }
       - { text: "Attendre que la CRP soit redevenue normale" }
-    explanation: "Une CRP haute est justement un signe de la maladie à traiter. Les vaccins vivants ne seront plus possibles ensuite. Rougeole-oreillons-rubéole : 4 semaines avant, jamais moins de 2. Varicelle : au moins 6 semaines avant."
+    explanation: "Une CRP haute est justement un signe de la maladie à traiter. Les vaccins vivants ne seront plus possibles ensuite. Rougeole-oreillons-rubéole : 4 semaines avant, jamais moins de 2. Varicelle : au moins 6 semaines avant. Ces délais sont écrits pour les corticoïdes ; le site les étend aux autres traitements (conseil du site). Le BCG est contre-indiqué, même avant le traitement."
     sources: [ema-humira, hcsp-immunodeprimes-2014, calendrier-2026]
 
   - id: perfusion-reaction
@@ -137,3 +137,39 @@ questions:
       - { text: "Une grossesse lui est interdite pour toujours" }
     explanation: "Une contraception efficace se garde 12 mois après le rituximab. Le projet se prépare avec le spécialiste."
     sources: [ema-mabthera]
+
+  - id: jak-embolie
+    type: qru
+    tracks: [all]
+    stem: "Une femme sous tofacitinib et pilule combinée est brusquement essoufflée, avec une douleur dans la poitrine. Sa prise est prévue dans une heure. Que faire ?"
+    options:
+      - { text: "Prendre le comprimé et voir le médecin demain" }
+      - { text: "Ne pas prendre le comprimé et appeler le 15 tout de suite", correct: true }
+      - { text: "Prendre rendez-vous cette semaine pour une prise de sang" }
+      - { text: "Arrêter la pilule et attendre que cela passe" }
+    explanation: "On pense à une embolie pulmonaire. Le tofacitinib augmente le risque de caillot, et la pilule combinée s'y ajoute. Le traitement s'arrête dès le soupçon."
+    sources: [ema-xeljanz]
+
+  - id: eculizumab-fievre
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Un homme sous éculizumab, vacciné contre le méningocoque et sous pénicilline V, a 39 °C, mal à la tête et la lumière le gêne. Que faire ?"
+    options:
+      - { text: "Le rassurer : il est vacciné et sous antibiotique" }
+      - { text: "Doubler la pénicilline V et le revoir demain" }
+      - { text: "Donner du paracétamol et surveiller la température" }
+      - { text: "Appeler le 15 tout de suite et montrer sa carte patient", correct: true }
+    explanation: "Une infection à méningocoque reste possible malgré le vaccin et l'antibiotique, et elle peut tuer vite. Le RCP demande une consultation immédiate."
+    sources: [ema-soliris, hcsp-complement-2022]
+
+  - id: contact-varicelle
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une femme sous adalimumab a joué hier avec son neveu, qui a la varicelle. Elle n'a aucun bouton. Que lui dire ?"
+    options:
+      - { text: "Appeler son médecin aujourd'hui : des immunoglobulines spécifiques se discutent vite", correct: true }
+      - { text: "Se faire vacciner contre la varicelle dans les trois jours" }
+      - { text: "Attendre : on agit seulement si des boutons sortent" }
+      - { text: "Rien à faire si elle a déjà eu la varicelle" }
+    explanation: "Le vaccin de la varicelle est vivant : il est contre-indiqué sous anti-TNF. Les immunoglobulines spécifiques se discutent en urgence, selon le degré d'immunodépression, même si elle a déjà eu la varicelle. Elles se donnent au mieux dans les 4 jours, jusqu'à 10 jours."
+    sources: [calendrier-2026, hcsp-postexposition-2016, ansm-varitect]
