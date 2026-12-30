@@ -46,8 +46,8 @@ questions:
       - { text: "Un surdosage en oméprazole" }
       - { text: "Une allergie croisée" }
       - { text: "Un clopidogrel moins actif", correct: true }
-    explanation: "Le CYP2C19 transforme le clopidogrel en forme active. L'oméprazole freine cette enzyme."
-    sources: [rcp-omeprazole]
+    explanation: "Le CYP2C19 transforme le clopidogrel en forme active. L'oméprazole freine cette enzyme, l'ésoméprazole aussi."
+    sources: [rcp-omeprazole, rcp-clopidogrel-almus]
 
   - id: q-ag-alarme
     type: qru
@@ -67,7 +67,7 @@ questions:
     stem: "Traitement de H. pylori : amoxicilline 50 mg/kg par jour. Patient fictif de 80 kg. Dose totale par jour, en g ?"
     answer: "4"
     explanation: "50 × 80 = 4 000 mg, soit 4 g, à répartir en 3 ou 4 prises, sans dépasser 2 g par prise."
-    sources: [pylori-gefh-2026]
+    sources: [has-hpylori-guide-2025, pylori-gefh-2026]
 
   - id: q-ag-pyl
     type: calcul
@@ -87,7 +87,7 @@ questions:
       - { text: "Allergie à l'urée" }
       - { text: "Rien : le test est à refaire dans les bonnes conditions", correct: true }
     explanation: "Il faut 4 semaines sans antibiotique et 2 semaines sans IPP."
-    sources: [pylori-gefh-2026]
+    sources: [has-hpylori-guide-2025, pylori-gefh-2026]
 
   - id: q-ag-mg
     type: qru
@@ -128,27 +128,27 @@ questions:
   - id: q-ag-qroc
     type: qroc
     tracks: [all]
-    stem: "La cible de l'oméprazole est la pompe à … Complétez."
-    answer: "protons"
-    explanation: "C'est la H⁺/K⁺-ATPase de la cellule pariétale."
-    sources: [rcp-omeprazole]
+    stem: "Quel messager, dont la famotidine occupe le récepteur, donne à l'estomac l'ordre de fabriquer de l'acide ?"
+    answer: "histamine"
+    explanation: "Il agit par le récepteur H2. La gastrine et l'acétylcholine donnent aussi cet ordre : l'anti-H2 ne les arrête pas, l'IPP si."
+    sources: [rcp-famotidine, rcp-pantoprazole]
 
   - id: q-ag-penic
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "H. pylori sensible à la clarithromycine, chez un patient dont l'allergie à la pénicilline est prouvée. Quel traitement ?"
+    stem: "H. pylori résistant à la clarithromycine, chez un patient dont l'allergie à la pénicilline est prouvée. Quel traitement ?"
     options:
-      - { text: "IPP, amoxicilline et clarithromycine, 14 jours" }
-      - { text: "IPP seul, 4 semaines" }
-      - { text: "Quadrithérapie au bismuth, 10 jours", correct: true }
-      - { text: "Amoxicilline à demi-dose" }
-    explanation: "L'amoxicilline est une pénicilline. La quadrithérapie au bismuth n'en contient pas."
-    sources: [pylori-gefh-2026, rcp-pylera]
+      - { text: "IPP, amoxicilline et métronidazole" }
+      - { text: "IPP, clarithromycine et métronidazole" }
+      - { text: "Quadrithérapie au bismuth (Pylera et oméprazole)", correct: true }
+      - { text: "IPP seul, jusqu'à la disparition des douleurs" }
+    explanation: "L'amoxicilline est une pénicilline, et la clarithromycine n'agit plus. La quadrithérapie au bismuth ne contient ni l'une ni l'autre. Si la bactérie était sensible, la HAS choisirait IPP, clarithromycine et métronidazole."
+    sources: [has-hpylori-pertinence-2017, has-ipp-2020, rcp-pylera]
 
   - id: q-ag-aspi
     type: qru
     tracks: [all]
-    stem: "72 ans, aspirine faible dose pour un stent. Un AINS et un IPP ont été ajoutés pour une semaine. La semaine est finie. Que fait-on ?"
+    stem: "72 ans, aspirine faible dose pour un stent, seul antiagrégant, jamais d'ulcère ni de saignement digestif. Un AINS et un IPP ont été ajoutés pour une semaine. La semaine est finie. Que fait-on ?"
     options:
       - { text: "On arrête l'AINS, l'IPP et l'aspirine" }
       - { text: "On arrête l'AINS et l'IPP, l'aspirine continue", correct: true }
@@ -156,3 +156,39 @@ questions:
       - { text: "On garde les trois" }
     explanation: "L'IPP était là pour l'AINS : il s'arrête avec lui, en l'absence d'ulcère ou de saignement passé. L'aspirine protège le stent."
     sources: [ipp-has-2022]
+
+  - id: q-ag-saigne
+    type: qru
+    tracks: [all]
+    stem: "Chez lui, un homme sous anticoagulant et ibuprofène a des selles noires, collantes et malodorantes. Il est pâle. Que faire ?"
+    options:
+      - { text: "Lui donner un IPP et prendre rendez-vous demain" }
+      - { text: "Appeler le 15 ; plus d'ibuprofène, et pas de prise d'anticoagulant avant l'avis", correct: true }
+      - { text: "Arrêter l'ibuprofène et surveiller la couleur des selles" }
+      - { text: "Continuer les deux, et demander une prise de sang cette semaine" }
+    explanation: "C'est un saignement de l'estomac ou du duodénum jusqu'à preuve du contraire, et la pâleur le dit grave. L'AINS est arrêté. Pour l'anticoagulant, c'est le médecin qui décide de l'arrêt et de la reprise. En attendant, pas de prise suivante : le RCP le dit pour un anticoagulant oral direct (apixaban, rivaroxaban) ; pour une antivitamine K, c'est un conseil du site, comme l'appel au 15."
+    sources: [rcp-omeprazole, sfmu-2024, ema-xarelto, ema-eliquis]
+
+  - id: q-ag-clopi-ipp
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient sous clopidogrel, chez qui un IPP est vraiment utile. Que proposer au prescripteur ?"
+    options:
+      - { text: "L'ésoméprazole" }
+      - { text: "L'oméprazole, pris 12 heures après le clopidogrel" }
+      - { text: "L'oméprazole à demi-dose" }
+      - { text: "Le pantoprazole", correct: true }
+    explanation: "Oméprazole et ésoméprazole freinent l'activation du clopidogrel, même à 12 heures d'écart. Le RCP du clopidogrel accepte le pantoprazole."
+    sources: [rcp-clopidogrel-almus]
+
+  - id: q-ag-prep
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Test respiratoire prévu pour chercher H. pylori. Qu'est-ce qui peut le rendre faussement négatif ?"
+    options:
+      - { text: "Un IPP pris la semaine d'avant", correct: true }
+      - { text: "Un antibiotique terminé il y a dix jours", correct: true }
+      - { text: "Un antibiotique terminé il y a trois mois" }
+      - { text: "Une allergie à la pénicilline" }
+    explanation: "Il faut 2 semaines sans IPP et 4 semaines sans antibiotique, avant le premier test comme avant le contrôle."
+    sources: [pylori-gefh-2026]
