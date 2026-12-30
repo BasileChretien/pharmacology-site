@@ -6,10 +6,10 @@ questions:
     tracks: [all]
     stem: "Enceinte de deux mois, elle a arrêté seule son antiépileptique hier. Que faire ?"
     options:
-      - { text: "Attendre le prochain rendez-vous, puisque la grossesse passe avant" }
+      - { text: "Attendre la première échographie avant de décider" }
       - { text: "Remplacer par du valproate" }
       - { text: "Joindre le neurologue le jour même : une crise menace la mère et le bébé", correct: true }
-      - { text: "Attendre 10 semaines pour reprendre" }
+      - { text: "Reprendre seule à demi-dose jusqu'à la fin du premier trimestre" }
     explanation: "Une maladie non traitée est aussi un danger. L'arrêt d'un traitement chronique se décide avec le prescripteur."
     sources: [ansm-grossesse-2021, rcp-lamotrigine]
 
@@ -18,7 +18,7 @@ questions:
     tracks: [all]
     stem: "Quelles associations sont justes ?"
     options:
-      - { text: "Avant 10 semaines : malformations", correct: true }
+      - { text: "Avant 10 semaines d'aménorrhée : malformations", correct: true }
       - { text: "Dernier mois : malformations du cœur surtout" }
       - { text: "Après le premier trimestre : fonction des organes", correct: true }
       - { text: "Autour de la naissance : imprégnation puis manque", correct: true }
@@ -64,7 +64,7 @@ questions:
   - id: q-gm-mot
     type: qru
     tracks: [medecine, pharmacie, infirmier, maieutique]
-    stem: "Un RCP dit « déconseillé pendant la grossesse ». Elle en a pris une fois à 5 semaines. Que lui dire ?"
+    stem: "Un RCP dit « déconseillé pendant la grossesse ». Elle en a pris une fois à 5 semaines d'aménorrhée. Que lui dire ?"
     options:
       - { text: "Que le danger est prouvé chez la femme" }
       - { text: "Que « déconseillé » veut dire « sans danger »" }
@@ -81,21 +81,21 @@ questions:
       - { text: "Au premier retard de règles" }
       - { text: "Au moins 4 semaines avant la conception", correct: true }
       - { text: "À la première échographie" }
-      - { text: "Au 6e mois" }
+      - { text: "À la fin du premier trimestre" }
     explanation: "Le tube neural se ferme avant que beaucoup de femmes se sachent enceintes."
     sources: [rcp-acide-folique-04]
 
   - id: q-gm-tsh
     type: qru
     tracks: [medecine, pharmacie, infirmier, maieutique]
-    stem: "Femme sous lévothyroxine, enceinte de 7 semaines. Que prévoir ?"
+    stem: "Femme sous lévothyroxine, enceinte de 7 semaines, dose inchangée. Que prévoir ?"
     options:
       - { text: "L'arrêt jusqu'à l'accouchement" }
       - { text: "La même dose sans contrôle" }
-      - { text: "Une TSH maintenant puis chaque trimestre, la dose devra peut-être monter", correct: true }
+      - { text: "20 à 30 % de plus tout de suite, et une TSH toutes les 4 à 6 semaines", correct: true }
       - { text: "La moitié de la dose" }
-    explanation: "Les besoins augmentent. Le bébé a besoin d'une thyroïde maternelle équilibrée."
-    sources: [rcp-levothyroxine, costantine-2014]
+    explanation: "Les besoins augmentent. Le bébé a besoin d'une thyroïde maternelle équilibrée. Après 22 semaines d'aménorrhée, une TSH au moins entre 30 et 34 semaines."
+    sources: [has-hypothyroidie-2022, rcp-levothyroxine, costantine-2014]
 
   - id: q-gm-nn
     type: qru
@@ -115,9 +115,9 @@ questions:
     stem: "Abcès dentaire douloureux à 8 semaines d'aménorrhée. Que faire ?"
     options:
       - { text: "Attendre le deuxième trimestre" }
-      - { text: "Doxycycline et ibuprofène" }
+      - { text: "Soigner maintenant, avec doxycycline et ibuprofène" }
       - { text: "Soigner maintenant, anesthésie à l'articaïne", correct: true }
-      - { text: "Fluconazole en prévention" }
+      - { text: "Donner un antibiotique seul, et soigner la dent après l'accouchement" }
     explanation: "Douleur et infection se traitent sans attendre, quel que soit le terme."
     sources: [odonto-grossesse-adf-2016]
 
@@ -150,12 +150,12 @@ questions:
     tracks: [medecine, pharmacie, infirmier, maieutique]
     stem: "Femme bipolaire sous divalproate. Test de grossesse positif. Que prévoir ?"
     options:
-      - { text: "Le garder à demi-dose jusqu'à 10 semaines" }
+      - { text: "Le garder à demi-dose, avec de l'acide folique 5 mg" }
       - { text: "Le garder si l'échographie est normale" }
-      - { text: "Voir un spécialiste tout de suite : il doit être arrêté et remplacé", correct: true }
-      - { text: "L'arrêter seule, puis attendre la fin de la grossesse" }
-    explanation: "Dans le trouble bipolaire, l'interdit n'a pas d'exception. L'arrêt se fait avec le spécialiste, à cause du risque de rechute."
-    sources: [rcp-depakote]
+      - { text: "Voir un spécialiste tout de suite, qui organise l'arrêt et le remplacement", correct: true }
+      - { text: "L'arrêter seule dès ce soir, puis prendre rendez-vous" }
+    explanation: "Dans le trouble bipolaire, l'interdit n'a pas d'exception. L'arrêt se fait avec le spécialiste, joint en urgence : elle n'arrête pas d'elle-même."
+    sources: [rcp-depakote, ansm-valproate-guide-2026]
 
   - id: q-gm-ltgr
     type: qru
@@ -166,5 +166,37 @@ questions:
       - { text: "Appeler le neurologue : reprise par paliers, à cause du risque d'éruption grave", correct: true }
       - { text: "Reprendre au double, la grossesse l'élimine plus vite" }
       - { text: "Ne jamais la reprendre pendant la grossesse" }
-    explanation: "Au-delà de cinq demi-vies, il faut remonter les paliers. Un seul jour d'arrêt aurait permis une reprise simple."
+    explanation: "Au-delà de cinq demi-vies, il faut généralement remonter les paliers. Après un seul soir oublié, le neurologue peut faire reprendre la dose habituelle."
     sources: [rcp-lamotrigine]
+
+  - id: q-gm-date
+    type: calcul
+    tracks: [all]
+    stem: "Dernières règles le 1er mars. Un comprimé pris le 5 avril : à combien de semaines d'aménorrhée ? Répondez par un nombre entier."
+    answer: "5"
+    explanation: "35 jours séparent les deux dates, soit 5 semaines d'aménorrhée, ou 3 semaines après la conception. Les organes se construisent."
+    sources: [ansm-grossesse-2021]
+
+  - id: q-gm-stop
+    type: qrm
+    tracks: [all]
+    stem: "Test de grossesse positif ce matin. Quels médicaments ne prend-elle plus dès ce soir, avant même d'avoir eu un médecin ?"
+    options:
+      - { text: "Un IEC, pour la tension", correct: true }
+      - { text: "L'isotrétinoïne, pour l'acné", correct: true }
+      - { text: "Le valproate, pour l'épilepsie" }
+      - { text: "La paroxétine, pour la dépression" }
+    explanation: "IEC et isotrétinoïne : arrêt immédiat, puis appel tout de suite. Le valproate ne s'arrête jamais seule : spécialiste en urgence. La paroxétine ne s'arrête pas d'un coup."
+    sources: [rcp-ramipril, rcp-curacne, ansm-valproate-guide-2026, rcp-paroxetine]
+
+  - id: q-gm-vaccin
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Enceinte de 24 semaines d'aménorrhée, en octobre. Quels vaccins proposer maintenant ?"
+    options:
+      - { text: "Coqueluche, même si elle a été vaccinée il y a deux ans", correct: true }
+      - { text: "Grippe, si la campagne est ouverte", correct: true }
+      - { text: "Rougeole-oreillons-rubéole, si elle n'est pas protégée" }
+      - { text: "Bronchiolite (Abrysvo), le même jour" }
+    explanation: "La coqueluche se refait à chaque grossesse, de préférence entre 20 et 36 semaines d'aménorrhée. Abrysvo attend 32 semaines d'aménorrhée, et 2 semaines d'écart avec la coqueluche. Le vaccin rougeole-oreillons-rubéole est vivant : contre-indiqué."
+    sources: [calendrier-2026]

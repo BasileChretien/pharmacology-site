@@ -10,7 +10,7 @@ questions:
       - { text: "Échec : reprendre du misoprostol" }
       - { text: "C'est attendu : antalgique, surveillance et limites d'alerte rappelées", correct: true }
       - { text: "Infection : antibiotique" }
-    explanation: "L'alerte est à plus de deux protections par heure pendant deux heures, ou une fièvre."
+    explanation: "Le 15, c'est plus de deux protections pleines par heure pendant deux heures, ou un malaise. Une fièvre de plus de 38 °C les jours suivants : le centre tout de suite, examen le jour même."
     sources: [rcp-mifegyne, has-ivg-2021]
 
   - id: q-iv-ordre
@@ -34,7 +34,7 @@ questions:
       - { text: "800 µg de misoprostol contre la joue ou sous la langue", correct: true }
       - { text: "800 µg de misoprostol dans le vagin" }
       - { text: "1 mg de géméprost dans le vagin" }
-    explanation: "Après 7 semaines, la dose est de 800 µg. La HAS n'a pas retenu la voie vaginale."
+    explanation: "Après 49 jours, la dose est de 800 µg. La HAS ne recommande ni la voie vaginale, ni le géméprost."
     sources: [has-ivg-2021]
 
   - id: q-iv-ci
@@ -70,7 +70,7 @@ questions:
       - { text: "C'est possible si le test urinaire du lendemain est négatif" }
       - { text: "C'est possible si le saignement a duré cinq jours" }
       - { text: "Le contrôle ne sert qu'à choisir une contraception" }
-    explanation: "Une grossesse qui continue après le misoprostol est exposée à un risque de malformations."
+    explanation: "Une grossesse qui continue après le misoprostol est exposée à un risque de malformations. Un test urinaire ordinaire ne suffit pas : il faut un test spécial, un dosage ou une échographie."
     sources: [rcp-mifegyne, has-ivg-2021]
 
   - id: q-iv-douleur
@@ -80,10 +80,10 @@ questions:
     options:
       - { text: "Seulement si elle rappelle pour douleur" }
       - { text: "Seulement après 7 semaines" }
-      - { text: "Pour toutes, prescrits d'avance", correct: true }
+      - { text: "Pour toutes : prescrits d'avance, ibuprofène avant le misoprostol", correct: true }
       - { text: "Jamais d'ibuprofène, qui annule le misoprostol" }
-    explanation: "La douleur est presque constante. L'ibuprofène ne diminue pas l'efficacité."
-    sources: [has-ivg-2021]
+    explanation: "La douleur est presque constante. L'ibuprofène se prend 15 à 30 minutes avant ; il ne diminue pas l'efficacité, d'après des données limitées."
+    sources: [has-ivg-2021, ivg-guide-patiente-2024, rcp-mifegyne]
 
   - id: q-iv-rif
     type: qru
@@ -94,19 +94,19 @@ questions:
       - { text: "400 mg" }
       - { text: "Aucune, elle est contre-indiquée" }
       - { text: "600 mg", correct: true }
-    explanation: "L'inducteur fait chuter sa concentration : la dose forte est nécessaire."
+    explanation: "L'inducteur fait chuter sa concentration : la dose forte est nécessaire. Puis 400 µg de misoprostol avalés, comme d'habitude à ce terme."
     sources: [rcp-mifegyne]
 
   - id: q-iv-rh
     type: qru
     tracks: [medecine, pharmacie, maieutique]
-    stem: "Rhésus négatif, IVG à 8 semaines. Quelle phrase est juste ?"
+    stem: "Rhésus négatif, IVG à 8 semaines. Que retenir pour l'anti-D ?"
     options:
-      - { text: "L'anti-D est contre-indiquée avant 12 semaines" }
-      - { text: "Le CNGOF ne la recommande plus avant 12 semaines, la HAS la demandait en 2021", correct: true }
-      - { text: "L'anti-D se fait un mois après" }
-      - { text: "Les deux textes la demandent" }
-    explanation: "Les textes diffèrent. Réponse à retenir : on la donne, selon le RCP et la HAS. Le CNGOF ne la recommande plus (recommandation faible). En pratique, on suit le protocole du service."
+      - { text: "Elle est contre-indiquée avant 12 semaines" }
+      - { text: "On la donne dans les 72 heures, selon le RCP et la HAS", correct: true }
+      - { text: "On la donne un mois après, au contrôle" }
+      - { text: "Aucun texte ne la demande plus" }
+    explanation: "300 µg selon le RCP, dans les 72 heures après le début des saignements ; à la maison, le jour de la mifépristone. Délai dépassé : on la fait quand même. Le CNGOF ne la recommande plus avant 12 semaines (recommandation faible, 2024). En stage, on suit le protocole du service."
     sources: [anti-d-cngof-2024, has-ivg-2021, rcp-rhophylac]
 
   - id: q-iv-mineure
@@ -118,7 +118,7 @@ questions:
       - { text: "Il faut attendre 48 heures de réflexion" }
       - { text: "C'est possible, avec un majeur de son choix et un entretien psychosocial", correct: true }
       - { text: "Seul un juge peut l'autoriser" }
-    explanation: "L'entretien est obligatoire pour une mineure, l'accord des parents ne l'est pas."
+    explanation: "L'entretien est obligatoire pour une mineure, l'accord des parents ne l'est pas. Il n'y a plus de délai de réflexion."
     sources: [sp-ivg-2025]
 
   - id: q-iv-choc
@@ -140,3 +140,27 @@ questions:
     answer: "7"
     explanation: "53 = 7 × 7 + 4 : 7 semaines et 4 jours. Elle a passé 49 jours : le misoprostol est à 800 µg."
     sources: [has-ivg-2021]
+
+  - id: q-iv-fievre
+    type: qru
+    tracks: [all]
+    stem: "Deux jours après le misoprostol : 38,7 °C. Elle saigne peu, elle n'a ni malaise ni grande faiblesse. Que faire ?"
+    options:
+      - { text: "Rien : le misoprostol donne de la fièvre pendant plusieurs jours" }
+      - { text: "Prendre de l'ibuprofène et attendre le contrôle du 14e jour" }
+      - { text: "Appeler le centre tout de suite et se faire examiner aujourd'hui", correct: true }
+      - { text: "Reprendre une dose de misoprostol" }
+    explanation: "Le jour du misoprostol, 38 °C pendant quelques heures est attendu. Plus de 38 °C les jours suivants fait chercher une infection. L'ibuprofène peut la masquer. Pas de réponse au centre : les urgences. Malaise ou grande faiblesse : le 15."
+    sources: [ivg-guide-patiente-2024, rcp-mifegyne, rcp-ibuprofene]
+
+  - id: q-iv-vomi
+    type: qru
+    tracks: [medecine, pharmacie, maieutique, infirmier]
+    stem: "Elle a avalé 600 mg de mifépristone et vomit 30 minutes plus tard. Que prévoit le RCP ?"
+    options:
+      - { text: "Rien : la mifépristone est déjà absorbée" }
+      - { text: "Une nouvelle dose de 600 mg", correct: true }
+      - { text: "Le misoprostol tout de suite" }
+      - { text: "Une nouvelle dose de 200 mg" }
+    explanation: "Vomir moins de 45 minutes après la mifépristone peut diminuer son efficacité : le RCP recommande une nouvelle dose de 600 mg. Pour le misoprostol avalé, la limite est de 30 minutes."
+    sources: [rcp-mifegyne, rcp-misoone]

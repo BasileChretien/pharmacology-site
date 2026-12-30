@@ -16,13 +16,13 @@ questions:
   - id: q-nn-noe
     type: qru
     tracks: [all]
-    stem: "Un nourrisson reçoit une vitamine D de la pharmacie et un complément acheté en ligne. Que faire ?"
+    stem: "Depuis deux jours, un nourrisson en forme reçoit sa vitamine D prescrite et un complément acheté en ligne, chacun à la dose normale de son étiquette. Que faire ?"
     options:
       - { text: "Continuer, la vitamine D n'est pas dangereuse" }
       - { text: "Donner les deux un jour sur deux" }
-      - { text: "Garder le seul médicament prescrit et signaler le double apport", correct: true }
+      - { text: "Arrêter le complément, garder le médicament prescrit et prévenir le médecin ou le pharmacien", correct: true }
       - { text: "Tout arrêter jusqu'à deux ans" }
-    explanation: "Le risque est le surdosage : trop de calcium, qui abîme les reins."
+    explanation: "Le risque est le surdosage : trop de calcium, qui abîme les reins. Une grosse dose, ou une dose inconnue, est une autre situation : on arrête toute vitamine D et on appelle le centre antipoison tout de suite."
     sources: [vitamine-d-2025]
 
   - id: q-nn-k1
@@ -48,7 +48,7 @@ questions:
   - id: q-nn-caf
     type: calcul
     tracks: [medecine, pharmacie, infirmier, maieutique]
-    stem: "Prématuré de 1,2 kg. Dose de charge : 20 mg/kg de citrate de caféine, solution à 25 mg/mL de citrate. Quel volume, en mL ? (arrondir au centième)"
+    stem: "Prématuré de 1,2 kg. Dose de charge : 20 mg/kg de citrate de caféine, solution à 25 mg/mL de citrate. Quel volume, en mL ?"
     answer: "0,96"
     explanation: "20 × 1,2 = 24 mg ; 24 / 25 = 0,96 mL."
     sources: [rcp-cafeine-citrate]
@@ -86,7 +86,7 @@ questions:
       - { text: "Un collyre au corticoïde" }
       - { text: "L'adresser à un médecin le jour même", correct: true }
       - { text: "Un collyre antibiotique seul, sans avis" }
-    explanation: "Gonocoque et Chlamydia demandent un traitement général."
+    explanation: "Gonocoque et Chlamydia demandent un traitement général : un collyre seul ne suffit pas. Le délai est un conseil du site."
     sources: [rcp-azyter]
 
   - id: q-nn-emla
@@ -116,9 +116,9 @@ questions:
   - id: q-nn-para
     type: calcul
     tracks: [all]
-    stem: "Paracétamol : 15 mg/kg par prise. Bébé de 4 kg. Quelle dose par prise, en mg ?"
+    stem: "Paracétamol par la bouche : 15 mg/kg par prise. Bébé de 4 kg. Quelle dose par prise, en mg ?"
     answer: "60"
-    explanation: "15 × 4 = 60 mg, soit la graduation 4 kg de la pipette de son flacon."
+    explanation: "15 × 4 = 60 mg, soit la graduation 4 kg de la pipette de son flacon. Dans la veine, la dose est deux fois plus faible."
     sources: [rcp-doliprane-enfant]
 
   - id: q-nn-hbs
@@ -164,3 +164,23 @@ questions:
       - { text: "Lui donner l'anticorps", correct: true }
     explanation: "Moins de 14 jours, c'est trop court pour que les anticorps de la mère le protègent sûrement."
     sources: [ansm-vrs-2026]
+
+  - id: q-nn-fievre
+    type: qru
+    tracks: [all]
+    stem: "Dimanche soir, un bébé de 7 semaines a 38,3 °C. Il est tonique, il respire bien et il tète. Le médecin n'est pas joignable. Que faire ?"
+    options:
+      - { text: "Donner du paracétamol et consulter lundi si la fièvre revient" }
+      - { text: "Appeler le 15, qui oriente vers une garde ou les urgences", correct: true }
+      - { text: "Surveiller 48 heures, puisqu'il tète bien" }
+      - { text: "Le découvrir et reprendre sa température le lendemain" }
+    explanation: "De 1 à 3 mois, toute fièvre demande un avis médical dans les 6 heures. Avant 1 mois, ce serait les urgences sans délai."
+    sources: [has-sepsis-2025]
+
+  - id: q-nn-adre
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Réanimation à la naissance, ventilation efficace, cœur toujours sous 60 par minute. Bébé de 2,5 kg. Adrénaline : 20 µg/kg dans la veine, solution diluée à 0,1 mg/mL. Quel volume, en mL ?"
+    answer: "0,5"
+    explanation: "20 × 2,5 = 50 µg = 0,05 mg ; 0,05 / 0,1 = 0,5 mL. Le même volume d'adrénaline non diluée, à 1 mg/mL, serait dix fois trop."
+    sources: [sfn-reanimation-2026, sfn-reanimation-2022]

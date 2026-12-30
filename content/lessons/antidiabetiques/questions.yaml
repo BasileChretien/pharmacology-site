@@ -36,9 +36,9 @@ questions:
   - id: q-nnt
     type: calcul
     tracks: [medecine, pharmacie]
-    stem: "Dans un essai fictif de trois ans, 6 % des patients sous placebo et 4 % sous traitement sont morts. Combien de patients faut-il traiter trois ans pour éviter un décès ?"
+    stem: "Dans un essai fictif de trois ans, 6 % des patients sous placebo et 4 % sous traitement sont morts d'une cause cardiovasculaire. Combien de patients faut-il traiter trois ans pour éviter un décès cardiovasculaire ?"
     answer: "50"
-    explanation: "6 − 4 = 2 points. 100 ÷ 2 = 50. La baisse relative, 33 %, paraît plus grande. L'essai réel de l'empagliflozine donne un résultat proche : 45."
+    explanation: "6 − 4 = 2 points. 100 ÷ 2 = 50. La baisse relative, 33 %, paraît plus grande. L'essai réel de l'empagliflozine donne un résultat proche : 45,5, arrondi au-dessus, soit 46."
     sources: [ema-jardiance]
 
   - id: q-scanner
@@ -68,19 +68,19 @@ questions:
   - id: q-jour-maladie
     type: qrm
     tracks: [all]
-    stem: "Homme fictif, diarrhée abondante depuis deux jours, il ne mange plus. Que suspend-on pour un temps ?"
+    stem: "Homme fictif, diarrhée abondante depuis deux jours, il ne mange plus. Que ne prend-il pas à la prochaine prise, en appelant le jour même ?"
     options:
       - { text: "La metformine", correct: true }
       - { text: "L'empagliflozine", correct: true }
       - { text: "Le gliclazide", correct: true }
-      - { text: "L'insuline lente d'un diabète de type 1" }
-    explanation: "Metformine : acidose lactique. Gliflozine : déshydratation et acidocétose. Gliclazide sans repas : hypoglycémie. En type 1, l'insuline ne s'arrête jamais complètement."
+      - { text: "L'insuline lente, s'il en avait une" }
+    explanation: "Metformine : acidose lactique. Gliflozine : déshydratation et acidocétose. Gliclazide sans repas : hypoglycémie. L'insuline lente ne s'arrête pas de soi-même."
     sources: [rcp-metformine, ema-jardiance, rcp-gliclazide, crises-hyperglycemiques-2024]
 
   - id: q-agee
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Homme fictif de 87 ans, fragile, deux chutes. HbA1c à 6,2 % sous metformine et gliclazide, DFG à 50. Que propose-t-on ?"
+    stem: "Homme fictif de 87 ans, fragile, deux chutes. HbA1c à 6,2 % sous metformine et gliclazide, DFG à 70. Que propose-t-on ?"
     options:
       - { text: "Arrêter le gliclazide et revoir la glycémie", correct: true }
       - { text: "Garder ce bon résultat" }
@@ -130,12 +130,12 @@ questions:
     tracks: [odontologie, medecine, pharmacie, infirmier]
     stem: "Patient fictif sous gliclazide, muguet. Quel produit est contre-indiqué ?"
     options:
-      - { text: "Le paracétamol" }
-      - { text: "Un bain de bouche au bicarbonate" }
+      - { text: "La nystatine en suspension" }
+      - { text: "L'amphotéricine B en suspension" }
       - { text: "Le miconazole en gel buccal", correct: true }
-      - { text: "L'amoxicilline" }
-    explanation: "Le miconazole augmente l'effet du gliclazide, même appliqué dans la bouche."
-    sources: [rcp-gliclazide]
+      - { text: "Le fluconazole, même si le prescripteur le sait et surveille la glycémie" }
+    explanation: "Le miconazole augmente l'effet du gliclazide, même appliqué dans la bouche. La nystatine et l'amphotéricine B agissent sur place : ce sont les premiers choix. Le fluconazole augmente aussi l'effet du gliclazide, mais reste possible sous surveillance."
+    sources: [rcp-gliclazide, rcp-nystatine, rcp-amphotericine-orale, rcp-fluconazole]
 
   - id: q-sema-oubli
     type: qru
@@ -190,7 +190,7 @@ questions:
       - { text: "Garder une contraception tant que l'HbA1c n'est pas descendue", correct: true }
       - { text: "Demander l'avis du diabétologue, l'insuline est le traitement de choix", correct: true }
       - { text: "Remplacer le sémaglutide par l'empagliflozine" }
-    explanation: "On vise une HbA1c de 6,5 % ou moins avant la conception. L'empagliflozine est à éviter pendant la grossesse."
+    explanation: "On vise une HbA1c sous 6,5 % avant la conception. L'empagliflozine est à éviter pendant la grossesse."
     sources: [has-dt2-2024, ema-ozempic, ema-jardiance]
 
   - id: q-effort-sulfamide
@@ -204,3 +204,51 @@ questions:
       - { text: "Sous empagliflozine seule" }
     explanation: "Le sulfamide fait sortir l'insuline même sans repas, et l'effort consomme du sucre."
     sources: [rcp-gliclazide, has-dt2-synthese-2024]
+
+  - id: q-gliptine-angioedeme
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive sous sitagliptine depuis un mois. Ses lèvres et sa langue gonflent. Que fait-on ?"
+    options:
+      - { text: "On attend deux heures, puis on rappelle" }
+      - { text: "On passe à la moitié de la dose" }
+      - { text: "On change de marque de sitagliptine" }
+      - { text: "On appelle le 15 et on arrête définitivement la sitagliptine", correct: true }
+    explanation: "C'est un angiœdème, une réaction allergique grave décrite surtout dans les trois premiers mois. L'appel au 15 est un conseil du site."
+    sources: [ema-januvia]
+
+  - id: q-gliflozine-reprise
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif sorti hier de l'hôpital après une acidocétose sous dapagliflozine, sans autre cause trouvée. Il mange, ses corps cétoniques sont normaux. Reprend-il la dapagliflozine ?"
+    options:
+      - { text: "Non", correct: true }
+      - { text: "Oui, puisqu'il mange et que les corps cétoniques sont normaux" }
+      - { text: "Oui, à la moitié de la dose" }
+      - { text: "Oui, dans 3 jours" }
+    explanation: "Après une acidocétose sous gliflozine, on ne la reprend pas, sauf si une autre cause claire a été trouvée et corrigée. Manger et avoir des corps cétoniques normaux suffit seulement quand l'arrêt était dû à une opération ou à une maladie, sans acidocétose."
+    sources: [ema-forxiga, ema-jardiance]
+
+  - id: q-gliclazide-inconscient
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 81 ans sous gliclazide seul, inconsciente, glycémie à 0,32 g/L. Quelle est la bonne conduite ?"
+    options:
+      - { text: "Verser du jus de fruit dans sa bouche" }
+      - { text: "Injecter du glucagon et attendre 15 minutes avant d'appeler" }
+      - { text: "Appeler le 15, la mettre sur le côté, rien dans la bouche", correct: true }
+      - { text: "La laisser dormir et mesurer de nouveau dans une heure" }
+    explanation: "Elle s'étoufferait. Sous sulfamide, pas de glucagon de sa propre initiative : il lui faut du glucose dans une veine, à l'hôpital, pendant au moins 24 heures, car l'hypoglycémie peut revenir."
+    sources: [ceedmm-hypoglycemie-2011, rdp-hypoglycemie-2019, rcp-gliclazide]
+
+  - id: q-acidose-lactique
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif sous metformine, diarrhée depuis trois jours. Il respire vite, a des crampes et le corps froid. Que fait-on ?"
+    options:
+      - { text: "On donne la metformine avec un grand verre d'eau" }
+      - { text: "On arrête la metformine et on appelle le 15", correct: true }
+      - { text: "On passe à la moitié de la dose jusqu'à demain" }
+      - { text: "On prend rendez-vous pour une prise de sang cette semaine" }
+    explanation: "Ces signes font craindre une acidose lactique. À l'hôpital, on mesure le pH et les lactates ; le traitement le plus efficace est l'hémodialyse. L'appel au 15 est un conseil du site."
+    sources: [rcp-metformine]

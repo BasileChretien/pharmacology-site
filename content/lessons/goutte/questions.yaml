@@ -12,10 +12,10 @@ questions:
   - id: q-premier-jour
     type: calcul
     tracks: [all]
-    stem: "Un patient fictif commence la colchicine : 1 mg, puis 0,5 mg une heure après. Combien de comprimés à 1 mg a-t-il pris en tout ?"
-    answer: "1,5"
-    explanation: "Un comprimé, puis un demi : 1,5 comprimé."
-    sources: [rcp-colchicine]
+    stem: "Ordonnance fictive de colchicine. Jour 1 : 1 mg, puis 0,5 mg une heure après. Jours 2 à 5 : 0,5 mg, 3 fois par jour. Combien de comprimés à 1 mg faut-il en tout ?"
+    answer: "7,5"
+    explanation: "Jour 1 : 1 + 0,5 = 1,5 mg. Jours 2 à 5 : 4 × 3 × 0,5 = 6 mg. En tout 7,5 mg, soit 7,5 comprimés. Chaque prise de 0,5 mg est un demi-comprimé."
+    sources: [rcp-colchicine, ansm-colchicine-2023]
 
   - id: q-antibiotique
     type: qru
@@ -26,8 +26,8 @@ questions:
       - { text: "Pristinamycine" }
       - { text: "Spiramycine", correct: true }
       - { text: "Azithromycine" }
-    explanation: "La spiramycine est le seul macrolide sans cette contre-indication. Les autres font monter la colchicine, parfois jusqu'à la mort."
-    sources: [rcp-colchicine]
+    explanation: "La spiramycine est le seul macrolide sans cette contre-indication. Les autres font monter la colchicine, parfois jusqu'à la mort. Ce n'est pas pour autant un choix dentaire : la HAS ne la recommande pas en pratique bucco-dentaire."
+    sources: [rcp-colchicine, has-dentaire-2026-reco]
 
   - id: q-diarrhee
     type: qru
@@ -35,21 +35,35 @@ questions:
     stem: "Au deuxième jour de colchicine, une patiente fictive a cinq selles liquides. Que faire ?"
     options:
       - { text: "Ajouter du lopéramide et continuer" }
-      - { text: "Ne pas prendre la dose suivante et appeler", correct: true }
+      - { text: "Ne pas prendre la dose suivante et appeler tout de suite le médecin ou le pharmacien", correct: true }
+      - { text: "Espacer les prises et attendre le prochain rendez-vous" }
       - { text: "Continuer : la diarrhée montre que le médicament agit" }
     explanation: "C'est le premier signe de surdosage. Un ralentisseur de l'intestin cacherait l'alerte et retarderait les autres signes."
-    sources: [rcp-colchicine, sfr-goutte-crise-2020]
+    sources: [rcp-colchicine, sfr-goutte-crise-2020, ansm-colchimax-2026]
 
   - id: q-infection
     type: qru
-    tracks: [medecine, pharmacie, infirmier, reeducation]
-    stem: "Un homme fictif connu pour sa goutte a un genou rouge, très douloureux, et 39 °C avec des frissons. Que faire d'abord ?"
+    tracks: [medecine]
+    stem: "Un homme fictif connu pour sa goutte a un genou rouge, très douloureux, et 39 °C avec des frissons. Il est aux urgences, sans signe de gravité. Que faire d'abord ?"
     options:
       - { text: "De la colchicine : sa goutte est déjà connue" }
-      - { text: "Une ponction, sans attendre, avant tout corticoïde", correct: true }
+      - { text: "Des hémocultures et une ponction, avant tout antibiotique et tout corticoïde", correct: true }
       - { text: "Une injection de corticoïde dans le genou" }
-    explanation: "Une goutte connue ne protège pas d'une infection. L'analyse du liquide cherche des cristaux et un microbe."
-    sources: [eular-goutte-diagnostic-2020, rcp-triamcinolone]
+      - { text: "Un antibiotique tout de suite, puis la ponction demain" }
+    explanation: "Une goutte connue ne protège pas d'une infection. L'analyse du liquide cherche un microbe et des cristaux. Les prélèvements passent avant l'antibiotique. Seuls des signes graves font commencer l'antibiotique sans attendre les résultats."
+    sources: [arthrite-septique-2020, eular-goutte-diagnostic-2020, rcp-triamcinolone]
+
+  - id: q-infection-urgences
+    type: qru
+    tracks: [pharmacie, infirmier, reeducation, odontologie, maieutique]
+    stem: "Un homme fictif connu pour sa goutte vous montre un genou rouge et très douloureux. Il a 39 °C, il est conscient et respire bien. Que faites-vous ?"
+    options:
+      - { text: "Vous lui rappelez son plan de crise : la colchicine" }
+      - { text: "Vous l'adressez aux urgences aujourd'hui, sans mobiliser le genou", correct: true }
+      - { text: "Vous conseillez un AINS et un rendez-vous dans la semaine" }
+      - { text: "Vous mobilisez doucement le genou pour le soulager" }
+    explanation: "Articulation chaude et fièvre : infection jusqu'à preuve du contraire, même chez un goutteux connu. Le 15 s'il a des frissons avec malaise, s'il est confus ou essoufflé (conseil du site)."
+    sources: [arthrite-septique-2020]
 
   - id: q-chiffre
     type: qru
@@ -59,19 +73,20 @@ questions:
       - { text: "Oui : l'acide urique le prouve" }
       - { text: "Non : ce chiffre seul ne suffit pas", correct: true }
       - { text: "Oui, si elle a plus de 60 ans" }
-    explanation: "Beaucoup de personnes ont un acide urique élevé sans goutte. La preuve est le cristal."
-    sources: [eular-goutte-diagnostic-2020]
+      - { text: "Oui, si la colchicine la soulage" }
+    explanation: "Beaucoup de personnes ont un acide urique élevé sans goutte. La preuve est le cristal. À l'inverse, l'acide urique peut être normal pendant une crise."
+    sources: [eular-goutte-diagnostic-2020, cofer-goutte]
 
   - id: q-debut-fond
     type: qrm
     tracks: [all]
-    stem: "Comment bien débuter l'allopurinol ?"
+    stem: "Le rein est normal. Comment bien débuter l'allopurinol ?"
     options:
       - { text: "À 100 mg par jour", correct: true }
       - { text: "En pleine crise, pour aller plus vite" }
       - { text: "Avec une petite dose de colchicine", correct: true }
       - { text: "En prévenant que des crises restent possibles", correct: true }
-    explanation: "On commence après la crise, bas, avec une prévention d'au moins 6 mois."
+    explanation: "On commence après la crise, bas, avec une prévention d'au moins 6 mois. Clairance sous 20 mL/min : 100 mg un jour sur deux au plus."
     sources: [rcp-allopurinol, sfr-goutte-fond-2020]
 
   - id: q-cible
@@ -82,6 +97,7 @@ questions:
       - { text: "Ne rien changer" }
       - { text: "Arrêter : le but est atteint" }
       - { text: "Augmenter la dose par paliers", correct: true }
+      - { text: "Remplacer l'allopurinol par la colchicine tous les jours" }
     explanation: "La cible d'un goutteux est sous 300 µmol/L, au moins sous 360. À 390, le stock ne fond pas assez."
     sources: [sfr-goutte-fond-2020, rcp-allopurinol]
 
@@ -90,11 +106,12 @@ questions:
     tracks: [all]
     stem: "Trois semaines après le début de l'allopurinol, un homme fictif a de la fièvre, une éruption et des plaies dans la bouche. Que faire ?"
     options:
-      - { text: "Arrêter l'allopurinol et consulter en urgence", correct: true }
+      - { text: "Arrêter l'allopurinol et aller aux urgences tout de suite", correct: true }
       - { text: "Ajouter un antihistaminique et continuer" }
       - { text: "Diviser la dose par deux" }
-    explanation: "Une réaction grave de la peau est possible : syndrome de Stevens-Johnson ou DRESS. Chaque prise de plus l'aggrave."
-    sources: [rcp-allopurinol]
+      - { text: "Arrêter l'allopurinol et voir le médecin dans la semaine" }
+    explanation: "Une réaction grave de la peau est possible : syndrome de Stevens-Johnson ou DRESS. L'allopurinol s'arrête immédiatement. La fièvre et les plaies de la bouche imposent les urgences."
+    sources: [rcp-allopurinol, pnds-ne-adulte-synthese-2023]
 
   - id: q-greffe
     type: qru
@@ -104,8 +121,9 @@ questions:
       - { text: "La prednisone" }
       - { text: "L'azathioprine", correct: true }
       - { text: "Le tacrolimus" }
-    explanation: "L'allopurinol bloque l'enzyme qui détruit l'azathioprine. La moelle osseuse est détruite, l'infection peut être mortelle."
-    sources: [rcp-allopurinol]
+      - { text: "Le mycophénolate" }
+    explanation: "L'allopurinol bloque l'enzyme qui détruit l'azathioprine. La moelle osseuse est détruite, l'infection peut être mortelle. Passer au fébuxostat n'est pas la solution : il est contre-indiqué avec l'azathioprine, et son RCP ne le recommande pas après une greffe d'organe."
+    sources: [rcp-allopurinol, rcp-azathioprine, rcp-febuxostat]
 
   - id: q-crise-terrain
     type: qru
@@ -115,5 +133,30 @@ questions:
       - { text: "Colchicine à la dose habituelle" }
       - { text: "Ibuprofène" }
       - { text: "Un corticoïde, dans l'articulation ou par la bouche", correct: true }
-    explanation: "Sous 30 mL/min, la colchicine est contre-indiquée, et un AINS abîmerait le rein. Le corticoïde fait partie des trois choix de première ligne."
-    sources: [sfr-goutte-crise-2020, rcp-colchicine]
+      - { text: "Allopurinol, commencé tout de suite" }
+    explanation: "Sous 30 mL/min, la colchicine est contre-indiquée, et un AINS est contre-indiqué si le rein est très malade. Le collège de rhumatologie l'écarte aussi à cet âge. Le corticoïde fait partie des trois choix de première ligne. Selon son RCP, l'allopurinol ne se commence pas pendant une crise."
+    sources: [sfr-goutte-crise-2020, cofer-goutte, rcp-colchicine, rcp-ibuprofene, rcp-allopurinol]
+
+  - id: q-surdose
+    type: qru
+    tracks: [all]
+    stem: "Un homme fictif a avalé 4 comprimés de colchicine d'un coup, il y a deux heures. Il ne sent rien. Que faire ?"
+    options:
+      - { text: "Attendre la diarrhée : sans elle, il n'y a pas de danger" }
+      - { text: "Sauter les prises de demain et surveiller à la maison" }
+      - { text: "Appeler un centre antipoison ou le 15 tout de suite", correct: true }
+      - { text: "Le faire vomir, puis attendre" }
+    explanation: "Rien ne se voit pendant 2 à 10 heures. Il n'y a pas d'antidote, et la surveillance se fait à l'hôpital dans tous les cas."
+    sources: [rcp-colchicine, centres-antipoison]
+
+  - id: q-crise-anticoagulant
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 66 ans sous warfarine (antivitamine K), rein et foie sains, sans autre traitement. Crise de goutte depuis 3 heures, sans fièvre. Quelle conduite convient ?"
+    options:
+      - { text: "Un AINS à pleine dose, 3 jours" }
+      - { text: "La colchicine, avec un INR plus souvent, pendant et 8 jours après", correct: true }
+      - { text: "La colchicine, sans rien changer à la surveillance" }
+      - { text: "Arrêter la warfarine, puis donner un AINS" }
+    explanation: "Un AINS fait saigner : avec un anticoagulant oral, le collège de rhumatologie le contre-indique, et le RCP dit de l'éviter. La colchicine est possible, mais elle augmente l'effet de l'antivitamine K."
+    sources: [cofer-goutte, rcp-ibuprofene, rcp-colchicine]

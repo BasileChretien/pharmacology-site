@@ -18,14 +18,14 @@ cards:
     tier: 1
     tracks: [all]
     front: "Quelle dose de colchicine le premier jour d'une crise de goutte, puis les jours suivants ?"
-    back: "1 mg dans les 12 premières heures, puis 0,5 mg une heure plus tard. Les jours suivants : 0,5 mg, 2 à 3 fois par jour."
-    sources: [rcp-colchicine, sfr-goutte-crise-2020]
+    back: "1 mg dans les 12 premières heures, puis 0,5 mg une heure plus tard : 1,5 mg, et plus rien ce jour-là. À partir du jour 2 : 0,5 mg, 2 à 3 fois par jour. Ce schéma suppose un rein et un foie sains, sans médicament qui interagit."
+    sources: [rcp-colchicine, ansm-colchicine-2023, sfr-goutte-crise-2020]
 
   - id: goutte-diarrhee
     tier: 1
     tracks: [all]
     front: "Diarrhée sous colchicine : que signifie-t-elle, et que faire ?"
-    back: "C'est un premier signe de surdosage, comme les nausées et les vomissements. Pas de dose suivante, et on appelle. Il n'y a pas d'antidote."
+    back: "C'est un premier signe de surdosage, comme les nausées et les vomissements. Pas de dose suivante, et on appelle tout de suite le médecin ou le pharmacien. Il n'y a pas d'antidote."
     sources: [rcp-colchicine, sfr-goutte-crise-2020]
 
   - id: goutte-macrolides
@@ -39,7 +39,7 @@ cards:
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
     front: "Sous quelle clairance de la créatinine la colchicine est-elle contre-indiquée ?"
-    back: "Sous 30 mL/min. Au-dessus, si le rein est atteint, on réduit la dose."
+    back: "Sous 30 mL/min. Atteinte légère à modérée : on commence à 0,5 mg. Insuffisance rénale modérée : le RCP descend à 0,5 mg un jour sur deux."
     sources: [rcp-colchicine]
 
   - id: goutte-cible
@@ -47,13 +47,13 @@ cards:
     tracks: [all]
     front: "Quelle uricémie vise-t-on chez un goutteux ?"
     back: "Moins de 300 µmol/L, ou au moins sous 360 si la première cible est hors d'atteinte. À vie."
-    sources: [sfr-goutte-fond-2020]
+    sources: [sfr-goutte-fond-2020, cofer-goutte]
 
   - id: goutte-allopurinol-debut
     tier: 2
     tracks: [all]
     front: "Comment commencer l'allopurinol ?"
-    back: "Après la crise, à 100 mg par jour, avec une petite dose de colchicine au moins 6 mois. On monte tous les 1 à 2 mois jusqu'à la cible."
+    back: "Après la crise, à 100 mg par jour (clairance sous 20 mL/min : un jour sur deux au plus), avec une petite dose de colchicine au moins 6 mois si elle n'est pas contre-indiquée. On monte tous les 1 à 2 mois, jusqu'à la cible ou jusqu'au maximum permis par le rein."
     sources: [rcp-allopurinol, sfr-goutte-fond-2020]
 
   - id: goutte-crise-sous-fond
@@ -61,35 +61,35 @@ cards:
     tracks: [all]
     front: "Une crise survient au deuxième mois du traitement de fond : faut-il l'arrêter ?"
     back: "Non. On traite la crise et on continue : les cristaux se dissolvent."
-    sources: [rcp-febuxostat]
+    sources: [rcp-febuxostat, sfr-goutte-fond-2020]
 
   - id: goutte-peau
     tier: 3
     tracks: [all]
     front: "Éruption et fièvre sous allopurinol : que faire ?"
-    back: "Arrêt immédiat et urgences tout de suite : risque de DRESS, de syndrome de Stevens-Johnson. Éruption seule : arrêt immédiat, et médecin le jour même."
-    sources: [rcp-allopurinol, pnds-ne-adulte-synthese-2023]
+    back: "Arrêt immédiat et urgences tout de suite : risque de DRESS, de syndrome de Stevens-Johnson. Éruption seule : arrêt immédiat, et médecin le jour même. Jamais de reprise sans avis spécialisé."
+    sources: [rcp-allopurinol, pnds-ne-adulte-synthese-2023, cofer-goutte]
 
   - id: goutte-azathioprine
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
-    front: "Pourquoi l'allopurinol est-il contre-indiqué avec l'azathioprine ?"
-    back: "Il bloque l'enzyme qui la détruit, la xanthine oxydase. L'azathioprine s'accumule et détruit la moelle osseuse."
+    front: "Pourquoi l'allopurinol est-il contre-indiqué avec l'azathioprine et la mercaptopurine ?"
+    back: "L'azathioprine devient de la mercaptopurine. L'allopurinol bloque l'enzyme qui la détruit, la xanthine oxydase : elle s'accumule et détruit la moelle osseuse."
     sources: [rcp-allopurinol]
 
   - id: goutte-choix-rein
     tier: 3
     tracks: [medecine, pharmacie]
-    front: "Quel traitement de fond selon le débit de filtration, d'après la SFR ?"
-    back: "Plus de 60 : allopurinol. De 30 à 60 : allopurinol avec prudence, ou fébuxostat. Moins de 30 : plutôt le fébuxostat."
-    sources: [sfr-goutte-fond-2020]
+    front: "Quel traitement de fond selon le débit de filtration, d'après la SFR et le collège de rhumatologie ?"
+    back: "Plus de 60 : allopurinol. De 30 à 60 : allopurinol avec prudence, ou fébuxostat. Moins de 30 : pas d'allopurinol, plutôt le fébuxostat, que son RCP dit pas totalement évalué dans ce cas. Si le cœur est malade aussi : avis spécialisé (conseil du site)."
+    sources: [sfr-goutte-fond-2020, cofer-goutte, rcp-febuxostat]
 
   - id: goutte-preuve
     tier: 2
     tracks: [all]
     front: "Qu'est-ce qui prouve une goutte ?"
-    back: "Des cristaux d'urate dans le liquide de l'articulation ou dans un tophus. Un acide urique élevé, seul, ne suffit pas."
-    sources: [eular-goutte-diagnostic-2020]
+    back: "Des cristaux d'urate dans le liquide de l'articulation ou dans un tophus. Un acide urique élevé, seul, ne suffit pas. Il peut être normal pendant la crise : on le redose une quinzaine de jours après."
+    sources: [eular-goutte-diagnostic-2020, cofer-goutte]
 
   - id: goutte-asymptomatique
     tier: 3
@@ -97,3 +97,38 @@ cards:
     front: "Un acide urique élevé sans aucun symptôme se traite-t-il ?"
     back: "En général, non."
     sources: [rcp-allopurinol]
+
+  - id: goutte-surdose
+    tier: 1
+    tracks: [all]
+    front: "Un patient a avalé trop de colchicine. Il va bien. Que faire ?"
+    back: "Appeler tout de suite un centre antipoison ou le 15 ; le 15 d'emblée s'il est inconscient ou respire mal. Hôpital dans tous les cas : le calme peut durer 2 à 10 heures."
+    sources: [rcp-colchicine, centres-antipoison]
+
+  - id: goutte-allopurinol-rein
+    tier: 3
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Quelle dose maximale d'allopurinol selon la clairance de la créatinine (RCP) ?"
+    back: "80 à 100 mL/min : 300 mg par jour. 40 à 80 : 200 mg. 20 à 40 : 100 mg. Moins de 20 : 100 mg un jour sur deux. Cible manquée au maximum : on ne dépasse pas, on demande un avis."
+    sources: [rcp-allopurinol]
+
+  - id: goutte-febuxostat-azathioprine
+    tier: 3
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Un patient sous azathioprine ou mercaptopurine a la goutte. Peut-on remplacer l'allopurinol par le fébuxostat ?"
+    back: "Non : il bloque la même enzyme. Contre-indiqué avec l'azathioprine, non recommandé avec la mercaptopurine. On ne délivre pas, on appelle le prescripteur."
+    sources: [rcp-azathioprine, rcp-febuxostat, ema-xaluprine]
+
+  - id: goutte-anticoagulant
+    tier: 3
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Crise de goutte sous antivitamine K : que devient le choix entre AINS et colchicine ?"
+    back: "AINS : contre-indiqué selon le collège de rhumatologie, à éviter selon le RCP. Il fait saigner. Colchicine possible si le rein et le foie le permettent, avec un INR plus souvent, pendant le traitement et 8 jours après."
+    sources: [cofer-goutte, rcp-ibuprofene, rcp-colchicine]
+
+  - id: goutte-ains-interdits
+    tier: 3
+    tracks: [medecine, pharmacie, infirmier, odontologie]
+    front: "Crise de goutte : chez qui un AINS est-il contre-indiqué ?"
+    back: "Ulcère en cours ou passé, insuffisance cardiaque sévère, rein très malade, grossesse dès 24 semaines d'aménorrhée. Selon le collège de rhumatologie, aussi la personne âgée, le greffé du rein et le patient sous anticoagulant. Déconseillé avec l'aspirine à petite dose. À éviter dès que le rein est sous 60 mL/min."
+    sources: [rcp-ketoprofene, rcp-ibuprofene, cofer-goutte]
