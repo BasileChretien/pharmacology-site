@@ -158,9 +158,10 @@ a site (LCEN, "mentions légales"), a separate duty.
 
 ## Still to do before students use it
 
-Each point below has its field in `src/lib/privacy.ts`; the page lists it as open until then.
+Each point has its field in `src/lib/privacy.ts`; the page lists it as open until then. None is left.
 
-- `contact`: create the contact address, and publish it.
+Done: `contact`, `contact@pharmacocampus.app`. A sign-in message sent to it on 2026-12-30 arrived
+through the forwarding. The address only receives: a reply leaves from the mailbox behind it.
 
 Done: `processingAgreement`, read on 2026-12-30 in the version that applies to existing accounts
 from 2027-01-01: do not publish the page's change before that date. Supabase's terms of service incorporate its data

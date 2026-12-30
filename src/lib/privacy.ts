@@ -33,7 +33,8 @@ export interface PrivacyFacts {
 
 export const PRIVACY: PrivacyFacts = {
   controller: 'Basile Chrétien',
-  contact: null,
+  // Forwarded by Name.com; a message arrived through it on 2026-12-30.
+  contact: 'contact@pharmacocampus.app',
   // From Scaleway's page (`policy`), read on 2026-12-28: "Data retention" and "Data transfers".
   mailProvider: {
     name: 'Scaleway',
