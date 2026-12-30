@@ -22,7 +22,7 @@ questions:
       - { text: "Ajouter un bêta-2 de longue durée, dans la même association", correct: true }
       - { text: "Prednisolone tous les jours" }
       - { text: "Remplacer par le salmétérol seul" }
-    explanation: "C'est le palier 3. La faible dose apporte déjà l'essentiel du bénéfice."
+    explanation: "C'est le palier 3. Ajouter un bêta-2 long marche mieux qu'augmenter le corticoïde. Le salmétérol seul est contre-indiqué dans l'asthme."
     sources: [asthme-splf-2021]
 
   - id: q-as2-avant
@@ -33,16 +33,16 @@ questions:
       - { text: "Le geste", correct: true }
       - { text: "La prise réelle", correct: true }
       - { text: "Le tabac et les autres causes", correct: true }
-      - { text: "Le taux de cholestérol" }
+      - { text: "Le dosage du corticoïde inhalé dans le sang" }
     explanation: "Un traitement mal pris n'a pas échoué : il n'a pas été essayé."
     sources: [asthme-splf-2021]
 
   - id: q-as2-enfcalc
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Crise d'asthme. Enfant fictif de 24 kg. Combien de bouffées de salbutamol 100 µg par série ?"
-    answer: "12"
-    explanation: "1 bouffée pour 2 kg : 24 ÷ 2 = 12, entre 4 et 15."
+    stem: "Crise d'asthme grave. Enfant fictif de 7 ans, 24 kg. Quelle dose de prednisolone par la bouche, en mg par jour ?"
+    answer: "40"
+    explanation: "De 6 à 11 ans : 20 mg par jour sous 20 kg, 40 mg par jour dès 20 kg, pendant 3 jours. Avec elle, 10 bouffées de salbutamol toutes les 20 minutes pendant une heure."
     sources: [asthme-enfant-sp2a-2024]
 
   - id: q-as2-pred
@@ -50,19 +50,19 @@ questions:
     tracks: [medecine, pharmacie]
     stem: "Crise d'asthme. Adulte fictif de 90 kg, prednisolone 1 mg/kg par jour. Dose à prescrire, en mg par jour ?"
     answer: "60"
-    explanation: "Le calcul donne 90 mg, mais le maximum est de 60 mg par jour."
-    sources: [asthme-splf-2021]
+    explanation: "Le calcul donne 90 mg, mais le maximum est de 60 mg par jour. À 0,5 mg/kg, le bas de la fourchette, ce serait 45 mg : c'est aussi le maximum conseillé en 2026 dans l'asthme sévère."
+    sources: [asthme-splf-2021, asthme-severe-splf-2026]
 
   - id: q-as2-signes
     type: qrm
     tracks: [all]
     stem: "Adulte en crise d'asthme. Quels signes imposent d'appeler le 15 ?"
     options:
-      - { text: "Mots isolés", correct: true }
+      - { text: "Il est gêné pour parler", correct: true }
       - { text: "SpO₂ à 96 %" }
       - { text: "Fréquence respiratoire à 32 par minute", correct: true }
       - { text: "SpO₂ à 89 %", correct: true }
-    explanation: "Détresse : parole par mots, plus de 25 respirations par minute, SpO₂ sous 92 %."
+    explanation: "Détresse : toute gêne pour parler, muscles qui tirent, plus de 25 respirations par minute, SpO₂ sous 92 %. Un seul signe suffit. Le 15 d'abord, puis le salbutamol."
     sources: [asthme-splf-2021]
 
   - id: q-as2-monte
@@ -72,9 +72,9 @@ questions:
     options:
       - { text: "Donner le comprimé le matin" }
       - { text: "Attendre la prochaine consultation" }
-      - { text: "Appeler le médecin le jour même : effet connu, traitement à réévaluer", correct: true }
+      - { text: "Arrêter le montélukast et appeler le prescripteur le jour même", correct: true }
       - { text: "Doubler la dose" }
-    explanation: "Les effets psychiques sont décrits à tout âge."
+    explanation: "Les effets psychiques sont décrits à tout âge et peuvent durer si on continue : le RCP demande d'arrêter. Le corticoïde inhalé, lui, ne s'arrête pas."
     sources: [rcp-montelukast]
 
   - id: q-as2-gross
@@ -134,8 +134,8 @@ questions:
       - { text: "Le salbutamol a trop agi" }
       - { text: "Il faut le laisser dormir" }
       - { text: "Il s'épuise : appel immédiat", correct: true }
-    explanation: "Presque plus d'air ne passe. La somnolence est un signe de détresse."
-    sources: [asthme-splf-2021]
+    explanation: "Presque plus d'air ne passe : l'arrêt est proche. À domicile, c'est le 15 ; à l'hôpital, la réanimation."
+    sources: [cep-asthme-2023]
 
   - id: q-as2-qroc
     type: qroc
@@ -143,7 +143,7 @@ questions:
     stem: "À l'issue de sa consultation, le patient asthmatique repart avec un plan d'… écrit. Complétez."
     answer: "action"
     explanation: "Il dit comment reconnaître la crise, que prendre et quand appeler."
-    sources: [asthme-splf-2021]
+    sources: [asthme-splf-2021-longue]
 
   - id: q-as2-grille
     type: qru
@@ -160,11 +160,43 @@ questions:
   - id: q-as2-classe
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Adulte en crise d'asthme : parole gênée, 23 respirations par minute, SpO₂ 93 %. Comment la classer ?"
+    stem: "Adulte en crise d'asthme : il parle normalement, ses muscles du cou ne tirent pas, 23 respirations par minute, SpO₂ 93 %. Comment la classer ?"
     options:
       - { text: "Non grave" }
       - { text: "Grave, sans signe de détresse", correct: true }
       - { text: "Détresse respiratoire" }
       - { text: "On ne peut pas la classer sans radiographie" }
-    explanation: "Plus de 20 par minute et SpO₂ sous 94 % : grave. La détresse commence à plus de 25 par minute, ou sous 92 %."
+    explanation: "20 à 25 par minute, SpO₂ de 92 à 94 % : grave. Salbutamol en série, corticoïde par la bouche, médecin en urgence. S'il était gêné pour parler, ce serait une détresse : le 15."
     sources: [asthme-splf-2021]
+
+  - id: q-as2-enfgrave
+    type: qru
+    tracks: [all]
+    stem: "Enfant fictif de 8 ans en crise d'asthme. Il parle par mots hachés, ses lèvres sont bleues. Le spray et la chambre sont là. Que faire en premier ?"
+    options:
+      - { text: "Donner 10 bouffées, attendre 20 minutes, puis décider" }
+      - { text: "Appeler le 15, puis donner 10 bouffées dans la chambre en attendant", correct: true }
+      - { text: "Doubler le corticoïde inhalé" }
+      - { text: "L'allonger et lui donner un calmant" }
+    explanation: "Difficulté à parler ou lèvres bleues : asthme aigu grave, le 15 d'abord. On le garde assis. Augmenter le corticoïde inhalé ne sert à rien chez l'enfant en crise, et un calmant freine la respiration."
+    sources: [asthme-enfant-sp2a-2024, cep-asthme-2013]
+
+  - id: q-as2-unseul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adulte fictif sous budésonide/formotérol 200/6 µg en poudre, pour le fond et le secours : une inhalation matin et soir. Combien d'inhalations de secours peut-il prendre dans la journée avant d'atteindre le repère de 8 ?"
+    answer: "6"
+    explanation: "Le fond compte dans le total : 8 − 2 = 6. Au-delà de 8 par jour, on appelle le médecin. Pas plus de 6 à la fois."
+    sources: [asthme-splf-2021, rcp-symbicort-200]
+
+  - id: q-as2-piqure
+    type: qru
+    tracks: [all]
+    stem: "Patient asthmatique. Dix minutes après une injection d'antibiotique, il siffle et se sent mal. Sa peau est normale. Que donner d'abord ?"
+    options:
+      - { text: "Salbutamol, 4 à 10 bouffées" }
+      - { text: "Prednisolone par la bouche" }
+      - { text: "Un antihistaminique" }
+      - { text: "Adrénaline dans le muscle de la cuisse", correct: true }
+    explanation: "Après un médicament, un aliment ou une piqûre, on pense d'abord à l'anaphylaxie, même sans plaque et même chez un asthmatique. On arrête le produit et on appelle le 15. Le salbutamol vient après, si les bronches restent serrées."
+    sources: [sfmu-anaphylaxie-2016]

@@ -22,20 +22,20 @@ questions:
       - { text: "Salmétérol" }
       - { text: "Béclométasone" }
       - { text: "Salbutamol", correct: true }
-    explanation: "C'est le seul des quatre qui agit en quelques minutes."
+    explanation: "C'est le seul des quatre qui sert de secours : il agit en quelques minutes. Certains appareils corticoïde + formotérol peuvent aussi servir de secours, si l'ordonnance le prévoit."
     sources: [rcp-salbutamol, rcp-salmeterol, rcp-tiotropium]
 
   - id: q-bi-lucien
     type: qru
     tracks: [all]
-    stem: "Un patient souffle dans son inhalateur à poudre, puis inspire doucement. Que se passe-t-il ?"
+    stem: "Un patient souffle dans son Turbuhaler (poudre), puis inspire doucement. Que se passe-t-il ?"
     options:
       - { text: "La poudre est perdue ou mouillée, et l'inspiration est trop faible", correct: true }
-      - { text: "Rien de grave : la poudre fond dans l'air" }
+      - { text: "Rien de grave : la dose reste dans l'appareil pour la prise suivante" }
       - { text: "La dose reçue est trop forte" }
       - { text: "La dose arrive, mais plus tard" }
-    explanation: "Il faut vider ses poumons loin de l'appareil, puis inspirer fort."
-    sources: [inhalateurs-omedit-2026, inhalateurs-cespharm-2016]
+    explanation: "Il faut vider ses poumons loin de l'appareil. Puis, avec le Turbuhaler, inspirer fort et à fond."
+    sources: [inhalateurs-omedit-2026, inhalateurs-cespharm-2016, rcp-budesonide-formoterol]
 
   - id: q-bi-geste
     type: qrm
@@ -46,7 +46,7 @@ questions:
       - { text: "Inspirer le plus vite possible" }
       - { text: "Appuyer au début de l'inspiration", correct: true }
       - { text: "Retenir son souffle ensuite", correct: true }
-    explanation: "L'inspiration est lente avec un spray. Elle est forte avec une poudre."
+    explanation: "L'inspiration est lente avec un spray. Avec une poudre, elle est toujours profonde, et sa vitesse dépend de l'appareil."
     sources: [inhalateurs-cespharm-2016, rcp-salbutamol]
 
   - id: q-bi-chambre
@@ -70,7 +70,7 @@ questions:
       - { text: "Effet qui dure moins de 3 heures", correct: true }
       - { text: "Léger tremblement après la bouffée" }
       - { text: "Soulagement qui tarde", correct: true }
-    explanation: "Le tremblement est un effet attendu. Un soulagement qui tarde est une urgence."
+    explanation: "Le tremblement est un effet attendu. Un soulagement qui tarde pendant une crise demande un avis médical immédiat : en pratique, le 15 (conseil du site)."
     sources: [rcp-salbutamol]
 
   - id: q-bi-calc
@@ -88,9 +88,9 @@ questions:
     options:
       - { text: "Allergie à la ciprofloxacine" }
       - { text: "Surdosage en théophylline", correct: true }
-      - { text: "Baisse du niveau de théophylline" }
+      - { text: "Baisse de la concentration de théophylline" }
       - { text: "Effet banal de l'antibiotique" }
-    explanation: "La ciprofloxacine freine la destruction de la théophylline. Dosage en urgence : les convulsions sont possibles."
+    explanation: "La ciprofloxacine freine la destruction de la théophylline par le foie. Il ne prend pas la dose suivante. Avis urgent : centre antipoison, ou le 15 s'il convulse, s'endort, respire mal ou fait un malaise. Dosage en urgence."
     sources: [rcp-theophylline]
 
   - id: q-bi-vessie
@@ -128,13 +128,13 @@ questions:
   - id: q-bi-dent
     type: qru
     tracks: [odontologie, reeducation, maieutique]
-    stem: "Pendant votre soin, un patient asthmatique siffle, mais parle bien. Que faire d'abord ?"
+    stem: "Pendant votre soin, un patient asthmatique siffle, mais parle bien. Il n'a reçu aucun produit. Que faire d'abord ?"
     options:
       - { text: "Finir vite le soin" }
       - { text: "L'allonger, jambes relevées" }
       - { text: "Arrêter, l'asseoir, lui donner son salbutamol", correct: true }
       - { text: "Attendre 30 minutes sans rien donner" }
-    explanation: "Pas de soulagement rapide, ou il ne peut plus parler : le 15."
+    explanation: "Pas de soulagement rapide, ou toute gêne pour parler : le 15. S'il avait reçu un anesthésique ou un antibiotique, on penserait d'abord à l'anaphylaxie."
     sources: [rcp-salbutamol]
 
   - id: q-bi-choix
@@ -146,5 +146,41 @@ questions:
       - { text: "Gélule à percer" }
       - { text: "Nébuliseur tous les jours" }
       - { text: "Spray avec chambre d'inhalation et embout buccal", correct: true }
-    explanation: "À cet âge, accorder la main et le souffle est rarement possible. La chambre règle le problème."
+    explanation: "Avec un spray seul, il faut accorder la main, la bouche et la respiration : les enfants et les adolescents y arrivent rarement. Avec la chambre, on n'a plus à viser le bon instant."
     sources: [asthme-enfant-sp2a-2024]
+
+  - id: q-bi-ana
+    type: qru
+    tracks: [all]
+    stem: "Dix minutes après une injection d'antibiotique, une patiente asthmatique siffle et manque d'air. Sa peau est normale. Que faire d'abord ?"
+    options:
+      - { text: "Dix bouffées de salbutamol, puis attendre 20 minutes" }
+      - { text: "Un antihistaminique par la bouche" }
+      - { text: "Adrénaline dans le muscle de la cuisse, et appel des secours", correct: true }
+      - { text: "Un corticoïde inhalé" }
+    explanation: "Après un médicament, on pense d'abord à l'anaphylaxie, même chez une asthmatique, même sans plaques. Le salbutamol vient après l'adrénaline, si les bronches restent serrées."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-bi-vitesse
+    type: qrm
+    tracks: [all]
+    stem: "Avec quels appareils la notice demande-t-elle une inspiration régulière ou lente, et non forte ou rapide ?"
+    options:
+      - { text: "Diskus", correct: true }
+      - { text: "Turbuhaler" }
+      - { text: "HandiHaler (gélule de tiotropium)", correct: true }
+      - { text: "Breezhaler" }
+    explanation: "Diskus : régulière et profonde. HandiHaler : lente et profonde, juste assez pour faire vibrer la gélule. Turbuhaler : forte. Breezhaler : rapide. Dans tous les cas, on inspire à fond."
+    sources: [rcp-salmeterol-fluticasone, rcp-tiotropium, rcp-budesonide-formoterol, ema-onbrez]
+
+  - id: q-bi-tabac
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient sous théophylline arrête de fumer. Que faire ?"
+    options:
+      - { text: "Rien : le tabac ne change pas la théophylline" }
+      - { text: "Augmenter la dose : la concentration va baisser" }
+      - { text: "Prévenir le médecin et doser : la concentration peut monter", correct: true }
+      - { text: "Arrêter la théophylline sans avis" }
+    explanation: "Le tabac accélère la destruction de la théophylline par le foie. Sans lui, elle ralentit : à dose égale, la concentration peut devenir toxique."
+    sources: [rcp-nicotine-patch, rcp-theophylline]
