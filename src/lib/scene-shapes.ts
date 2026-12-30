@@ -155,17 +155,22 @@ export function person(x: number, y: number, options: PersonOptions = {}): Shape
   ];
 }
 
-/** Where to draw what tells a person apart: on the chest, to the right (1) or the left (-1). */
-export const chest = (x: number, y: number, k = 1, side: 1 | -1 = 1): [number, number] => [r(x + side * 9 * k), r(y + 32 * k)];
+/** Where to draw what tells a person apart: on the chest, to the right. */
+export const chest = (x: number, y: number, k = 1): [number, number] => [r(x + 9 * k), r(y + 32 * k)];
 
-const personOutline = (x: number, y: number, k: number): string =>
-  `${ellipse(x, y, r(9.5 * k), r(9.5 * k))}M${r(x - 17 * k)} ${r(y + 40 * k)}v${r(-9 * k)}q0 ${r(-13 * k)} ${r(17 * k)} ${r(-13 * k)}q${r(17 * k)} 0 ${r(17 * k)} ${r(13 * k)}v${r(9 * k)}z`;
+// One closed outline: shoulders, neck, then round the head and back down.
+const personOutline = (x: number, y: number, k: number): string => {
+  const X = (v: number): number => r(x + v * k);
+  const Y = (v: number): number => r(y + v * k);
+  const head = r(9.5 * k);
+  return `M${X(-17)} ${Y(40)}V${Y(31)}Q${X(-17)} ${Y(18)} ${X(-3.5)} ${Y(18)}V${Y(8.83)}A${head} ${head} 0 1 1 ${X(3.5)} ${Y(8.83)}V${Y(18)}Q${X(17)} ${Y(18)} ${X(17)} ${Y(31)}V${Y(40)}z`;
+};
 
 /** The place of a person who is not there: an outline in dashes. */
 export const personGhost = (x: number, y: number, k = 1): Shape => shape('p-ghost', personOutline(x, y, k));
 
 /** A person as one plain shape, for a crowd or a count; `c` is its class. */
-export const figure = (x: number, y: number, c = 'p-figure', k = 1): Shape => shape(c, personOutline(x, y, k));
+export const figure = (x: number, y: number, c: string, k = 1): Shape => shape(c, personOutline(x, y, k));
 
 export interface SheetOptions {
   /** How many written lines. */
@@ -234,10 +239,4 @@ export function carton(x: number, y: number, options: CartonOptions = {}): Shape
     shape(options.band ?? 'p-band', box(x + 1, r(y + d + 1), w - 2, band)),
     ...(options.label === false ? [] : [shape('p-label', box(x + 4, r(y + d + band + 3), w - 8, r(h - band - 6), 1.5))]),
   ];
-}
-
-/** The place of a box that is not there: its outline in dashes. */
-export function cartonGhost(x: number, y: number, w = 32, h = 23): Shape {
-  const d = r(Math.max(4, Math.min(8, w * 0.16)));
-  return shape('p-ghost', `M${x} ${r(y + d)}l${d} ${-d}h${w}v${h}l${-d} ${d}h${-w}z`);
 }

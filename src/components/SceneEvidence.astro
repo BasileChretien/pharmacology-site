@@ -51,9 +51,9 @@ const cross = (x: number, y: number, k = 8): Shape => shape('pain-stop', `M${x -
 const tick = (x: number, y: number): Shape => shape('crs-curve', `M${x - 9} ${y}l7 8l13 -16`);
 const dots = (list: Point[], c = 'drug', radius = 5): Shape[] => list.map(([x, y]) => shape(c, disc(x, y, radius)));
 
-/** A person from the front; (x, y) is the centre of the head, k the size (1 = 60 high). */
+/** A person from the front; (x, y) is the centre of the head, k the size (1 = 54 high). */
 const person = (x: number, y: number, c = 'pain-skin', k = 0.4): Shape[] => [figure(x, y - 0.55 * k, c, 1.1 * k)];
-/** A patient drawn in full: the shared person, with the same place and height. */
+/** A patient drawn in full: the shared person, at the same place and size. */
 const patient = (x: number, y: number, k = 1): Shape[] => sharedPerson(x, y - 0.55 * k, { k: 1.1 * k });
 const crowd = (x: number, y: number, columns: number, rows: number, marked: number[] = [], gap = 18, c = 'pain-skin'): Shape[] =>
   Array.from({ length: columns * rows }, (_, i) => person(x + (i % columns) * gap, y + Math.floor(i / columns) * 28, marked.includes(i) ? 'birth-blood' : c)).flat();
@@ -64,7 +64,7 @@ const interval = (x1: number, x2: number, y: number): Shape[] => [shape('crs-cur
 /** A document: the shared sheet of paper, left blank for what the scene writes on it. */
 const page = (x: number, y: number, w: number, h: number): Shape[] => sheet(x, y, w, h, { lines: 0, sign: false });
 const paper = (x: number, y: number, w: number, h: number): Shape => shape('ad-paper', box(x, y, w, h, 4));
-const lines = (x: number, y: number, w: number, count: number): Shape => shape('ad-paper-line', Array.from({ length: count }, (_, i) => `M${x} ${y + i * 12}H${x + w}`).join(''));
+const lines = (x: number, y: number, w: number, count: number, pitch = 12): Shape => shape('ad-paper-line', Array.from({ length: count }, (_, i) => `M${x} ${y + i * pitch}H${x + w}`).join(''));
 
 // ---------------------------------------------------------------- A pair of scales, tilted to one side
 function scales(leftDown: boolean): Shape[] {
@@ -190,8 +190,8 @@ const PICTURES: Record<EvidenceSceneName, Picture> = {
   },
   'proof-stairs': {
     base: stairs(4),
-    off: [...page(28, 78, 26, 34), lines(33, 87, 14, 3)],
-    on: [...page(184, 4, 26, 34), lines(189, 13, 14, 3), arrow(44, 96, 164, 28)],
+    off: [...page(28, 78, 26, 34), lines(33, 87, 14, 3, 9)],
+    on: [...page(184, 4, 26, 34), lines(189, 13, 14, 3, 9), arrow(44, 96, 164, 28)],
   },
   'look-direction': {
     base: [...pill(28, 66), shape('birth-blood', disc(202, 73, 16))],

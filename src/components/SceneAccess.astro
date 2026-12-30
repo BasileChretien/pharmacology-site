@@ -47,9 +47,9 @@ const cross = (x: number, y: number, k = 8): Shape => shape('pain-stop', `M${x -
 const tick = (x: number, y: number): Shape => shape('crs-curve', `M${x - 9} ${y}l7 8l13 -16`);
 const dots = (list: Point[], c = 'drug', radius = 5): Shape[] => list.map(([x, y]) => shape(c, disc(x, y, radius)));
 
-/** A person from the front: (x, y) is the centre of the head, 60 high at k = 1. */
+/** A person from the front: (x, y) is the centre of the head, 54 high at k = 1. */
 const person = (x: number, y: number, c = 'pain-skin', k = 1): Shape[] => [figure(x, y - 0.55 * k, c, 1.1 * k)];
-/** A patient drawn in full: the shared person, with the same place and height. */
+/** A patient drawn in full: the shared person, at the same place and size. */
 const patient = (x: number, y: number, k = 1): Shape[] => sharedPerson(x, y - 0.55 * k, { k: 1.1 * k });
 /** Germs: small discs with a dark rim, always of the same class. */
 const germs = (list: Point[], radius = 4): Shape[] => dots(list, 'pain-flame', radius);
@@ -91,7 +91,7 @@ const PICTURES: Record<AccessSceneName, Picture> = {
   'pair-return': {
     base: [...patient(56, 40), ...patient(184, 40)],
     off: [...pill(43, 112), ...germs([[176, 68], [190, 74], [182, 82]]), arrow(150, 62, 90, 62)],
-    on: [...pill(43, 112), ...pill(171, 112), tick(56, 72), tick(184, 72)],
+    on: [...pill(43, 112), ...pill(171, 112), tick(92, 46), tick(220, 46)],
   },
   'silent-germ': {
     base: person(120, 34, 'pain-skin', 1.8),
