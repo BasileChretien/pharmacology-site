@@ -43,9 +43,11 @@ export const PRIVACY: PrivacyFacts = {
     policy: 'https://www.scaleway.com/en/docs/transactional-email/reference-content/data-privacy/',
   },
   autoDeletion: true,
-  processingAgreement: false,
+  // Part of Supabase's terms, without a separate signature, in the version that
+  // applies to existing accounts from 2027-01-01 (read on 2026-12-30): not to publish before.
+  processingAgreement: true,
   minimumAge: 15,
-  updated: '2026-12-28',
+  updated: '2026-12-30',
 };
 
 export interface StoredItem {

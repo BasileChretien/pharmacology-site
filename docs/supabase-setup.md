@@ -76,8 +76,10 @@ domain. To do it again, or for another domain:
 4. Supabase, Authentication > Emails > SMTP Settings: host `smtp.tem.scaleway.com`, port `465`,
    user = the ID of the Scaleway project, password = the secret, sender
    `no-reply@pharmacocampus.app`, name `PharmacoCampus`.
-5. Authentication > Rate Limits: 30 e-mails an hour with a custom provider, too few for a class
-   signing in together. Raise it before opening, within the Scaleway quota.
+5. Authentication > Rate Limits: the e-mails an hour went from 30 to 200 on 2026-12-30, for a
+   class signing in together. Scaleway allows 10,000 a month, without an hourly limit; 300 a month
+   are free. Sign-in requests and code checks keep their own limit, 30 in 5 minutes for each network
+   address: a class behind one campus connection shares it.
 6. The two templates below, once the pages that ask for a code are online. Then sign in with a new
    address and with a known one, and try a university mailbox.
 
@@ -156,7 +158,12 @@ a site (LCEN, "mentions légales"), a separate duty.
 Each point below has its field in `src/lib/privacy.ts`; the page lists it as open until then.
 
 - `contact`: create the contact address, and publish it.
-- `processingAgreement`: read and confirm the data processing agreement with Supabase.
+
+Done: `processingAgreement`, read on 2026-12-30 in the version that applies to existing accounts
+from 2027-01-01: do not publish the page's change before that date. Supabase's terms of service incorporate its data
+processing addendum, which says that it takes effect with them and that accepting the terms has the
+effect of signing the standard contractual clauses. The one exclusion, the free tier of Turso, is
+another product. Supabase can revise the addendum: using the service afterwards accepts the revision.
 
 Done: `autoDeletion`. The migration was run on the live project on 2026-12-27, and its daily job seen
 there, active. A new project needs both again.
