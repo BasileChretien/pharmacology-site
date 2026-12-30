@@ -32,43 +32,43 @@ cards:
     tier: 3
     tracks: [medecine, pharmacie, infirmier, odontologie]
     front: "Quel risque cardiaque avec l'hydroxyzine, et quelles doses maximales ?"
-    back: "Allongement du QT et torsades de pointes. 100 mg par jour chez l'adulte, 50 mg chez la personne âgée, à qui elle n'est pas recommandée."
+    back: "Allongement du QT et torsades de pointes : contre-indiquée si pathologie cardiovasculaire connue, potassium bas ou autre médicament du QT. 100 mg par jour chez l'adulte, 50 mg chez la personne âgée, à qui elle n'est pas recommandée."
     sources: [rcp-hydroxyzine]
 
   - id: h1-rein
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
     front: "Cétirizine et rein : que faire entre 30 et 60 mL/min, puis sous 15 ?"
-    back: "Entre 30 et 60 : 5 mg par jour. Sous 15 : contre-indiquée."
+    back: "Entre 30 et 60 : 5 mg par jour, et seulement si aucun autre traitement n'est possible. Sous 15 : contre-indiquée."
     sources: [rcp-cetirizine]
 
   - id: h1-tests
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
     front: "Pourquoi arrêter l'antihistaminique avant des tests cutanés d'allergie ?"
-    back: "Il empêche la réaction de la peau et fausse le résultat. Cétirizine : 3 jours avant. Hydroxyzine : au moins 5 jours."
-    sources: [rcp-cetirizine, rcp-hydroxyzine]
+    back: "Il empêche la réaction de la peau et fausse le résultat. Loratadine : au moins 48 heures avant. Cétirizine : 3 jours. Hydroxyzine : au moins 5 jours, 7 chez la personne âgée."
+    sources: [rcp-cetirizine, rcp-hydroxyzine, rcp-loratadine]
 
   - id: h1-urticaire
     tier: 2
     tracks: [all]
     front: "Urticaire chronique mal calmée par la dose habituelle : quelle étape suivante ?"
-    back: "La même molécule de deuxième génération, jusqu'à 4 fois la dose, sur prescription. On ne mélange pas deux antihistaminiques."
-    sources: [urticaire-2026]
+    back: "La même molécule de deuxième génération, jusqu'à 4 fois la dose, sur ordonnance et hors AMM, après avoir regardé le rein, le cœur et l'âge. On ne mélange pas deux antihistaminiques."
+    sources: [urticaire-2026, sfd-ucs-2019]
 
   - id: h1-anaphylaxie
     tier: 1
     tracks: [all]
     front: "Un antihistaminique traite-t-il une anaphylaxie ?"
-    back: "Non. Le traitement d'urgence est l'adrénaline. L'antihistaminique peut calmer la peau, après."
+    back: "Non. Le traitement d'urgence est l'adrénaline, dans le muscle de la cuisse. L'antihistaminique peut calmer la peau, après."
     sources: [sfmu-anaphylaxie-2016]
 
   - id: h1-bradykinine
     tier: 3
     tracks: [medecine, pharmacie, infirmier, odontologie]
-    front: "Visage ou langue gonflés, sans plaque ni démangeaison, sous inhibiteur de l'enzyme de conversion : à quoi penser ?"
-    back: "À un angiœdème à bradykinine : probable, à confirmer. L'antihistaminique, le corticoïde et l'adrénaline agissent mal. On appelle le 15."
-    sources: [sfmu-anaphylaxie-2016]
+    front: "Visage ou langue gonflés, sans plaque ni démangeaison, sous inhibiteur de l'enzyme de conversion (IEC) : à quoi penser, et que faire ?"
+    back: "À un angiœdème à bradykinine. On appelle le 15, et plus jamais d'IEC. L'antihistaminique et le corticoïde agissent mal. Sifflement, malaise, tension basse, ou gorge qui se bouche sans cause connue : adrénaline dans la cuisse, sans attendre."
+    sources: [sfmu-anaphylaxie-2016, pnds-aoh-2021, rcp-ramipril]
 
   - id: h1-cholestase
     tier: 3
@@ -83,3 +83,17 @@ cards:
     front: "Que faut-il éviter avec un antihistaminique de première génération ?"
     back: "L'alcool, les autres sédatifs (benzodiazépines, opioïdes) et la conduite : la somnolence s'additionne."
     sources: [rcp-dexchlorpheniramine]
+
+  - id: h1-grossesse
+    tier: 3
+    tracks: [all]
+    front: "Quel antihistaminique choisir s'il en faut un pendant la grossesse ?"
+    back: "La cétirizine ou la lévocétirizine, à la dose habituelle, sur avis du médecin. Au-delà de cette dose : avis spécialisé."
+    sources: [rcp-cetirizine, rcp-levocetirizine, sfd-ucs-2019]
+
+  - id: h1-mizolastine
+    tier: 3
+    tracks: [medecine, pharmacie, infirmier]
+    front: "Quel antihistaminique récent est contre-indiqué si le QT est long ou avec un macrolide ?"
+    back: "La mizolastine. « Deuxième génération » ne veut pas dire « sans risque pour le cœur »."
+    sources: [rcp-mizolastine]

@@ -11,8 +11,8 @@ cards:
     tier: 1
     tracks: [all]
     front: "À partir de quelle durée prévoit-on des paliers ?"
-    back: "Au-delà de 3 à 4 semaines selon la recommandation de 2024. Le RCP de la prednisone ne dispense de paliers que les cures de moins de 10 jours."
-    sources: [ese-corticoides-2024, rcp-prednisone]
+    back: "Dès 10 jours de traitement, selon le RCP de la prednisone. Moins de 10 jours : arrêt sans palier."
+    sources: [rcp-prednisone]
 
   - id: arret-physio
     tier: 2
@@ -31,9 +31,9 @@ cards:
   - id: arret-cortisol
     tier: 3
     tracks: [medecine, pharmacie, infirmier]
-    front: "Cortisol du matin pendant la baisse : que faire au-dessus de 300, puis sous 150 nmol/L ?"
-    back: "Plus de 300 : la surrénale est réveillée, on peut arrêter. Moins de 150 : elle est au repos, on garde la dose et on redose dans quelques mois."
-    sources: [ese-corticoides-2024]
+    front: "Cortisol du matin pendant la baisse : que faire au-dessus de 300 nmol/L (10 µg/dL), puis sous 150 nmol/L (5 µg/dL) ?"
+    back: "Plus de 300 : la recommandation de 2024 permet d'arrêter ; des textes français demandent 500 à 600, le spécialiste décide. Une dose de stress peut rester nécessaire. Moins de 150 : elle est au repos, on garde la dose et on redose dans quelques mois."
+    sources: [ese-corticoides-2024, sfe-insuffisance-surrenale-2018, uness-insuffisance-surrenale, rcp-prednisone]
 
   - id: arret-sevrage
     tier: 3
@@ -45,15 +45,15 @@ cards:
   - id: arret-fievre
     tier: 3
     tracks: [all]
-    front: "Prednisone 5 mg depuis des années, et 39 °C : que prévoit le plan ?"
-    back: "Augmenter la dose tant que la maladie dure : 10 mg de prednisone par jour au total, 2 à 5 jours, puis retour à 5 mg."
+    front: "Prednisone 5 mg depuis des années, et 39 °C : que faire ?"
+    back: "Passer à 10 mg de prednisone par jour au total, 2 à 5 jours ou le temps de l'antibiotique, puis revenir à 5 mg. Et un examen médical le jour même : le corticoïde masque l'infection."
     sources: [ese-corticoides-2024]
 
   - id: arret-deja-dix
     tier: 3
     tracks: [all]
     front: "Prednisone 15 mg par jour au long cours, et une fièvre à la maison : faut-il augmenter ?"
-    back: "En général non : 10 mg ou plus couvrent un petit stress. Sauf s'il vomit ou si sa tension baisse : injection et urgence."
+    back: "En général non : 10 mg ou plus couvrent un petit stress. Mais un médecin l'examine le jour même. S'il vomit, a la diarrhée ou est à jeun, il n'est plus couvert : injection. Tension basse ou malaise : injection, et le 15 ou le 112."
     sources: [ese-corticoides-2024]
 
   - id: arret-aldosterone
@@ -67,22 +67,22 @@ cards:
     tier: 3
     tracks: [all]
     front: "Un patient à risque de manque vomit ses comprimés de corticoïde. Que faire ?"
-    back: "Avis médical immédiat : il lui faut de l'hydrocortisone par injection. Un comprimé vomi ne protège pas."
-    sources: [ese-corticoides-2024]
+    back: "Un comprimé vomi : appeler tout de suite le médecin. Deux vomissements en moins d'une demi-journée : hydrocortisone dans le muscle, 100 mg chez l'adulte, si quelqu'un sait la faire, puis avis en urgence. Pas d'injection possible, ou malaise, tension basse, confusion, somnolence : le 15 ou le 112."
+    sources: [ese-corticoides-2024, sfe-insuffisance-surrenale-2018]
 
   - id: arret-crise-signes
     tier: 3
     tracks: [all]
     front: "Quand penser à une insuffisance surrénale aiguë ?"
-    back: "Tension très basse ou choc, avec au moins un signe : nausées ou vomissements, fatigue extrême, fièvre, confusion."
-    sources: [ese-corticoides-2024]
+    back: "Tension basse ou malaise, avec au moins un signe : vomissements, diarrhée ou mal au ventre, épuisement, fièvre, confusion, somnolence, convulsions. On appelle le 15 ou le 112. Chez l'enfant, penser au sucre bas."
+    sources: [ese-corticoides-2024, sfe-fiche-insuffisance-surrenale]
 
   - id: arret-crise-traitement
     tier: 3
     tracks: [medecine, pharmacie, infirmier, maieutique]
     front: "Insuffisance surrénale aiguë de l'adulte : quel traitement, tout de suite ?"
-    back: "Hydrocortisone 100 mg par la veine ou le muscle, et sérum salé. Puis 200 mg par 24 heures. Sans attendre le laboratoire."
-    sources: [ese-corticoides-2024]
+    back: "Hors de l'hôpital, le 15 ou le 112. Hydrocortisone 100 mg par la veine ou le muscle, sans attendre le laboratoire, et sérum salé. Puis 100 mg sur 24 heures (HAS) ; la recommandation de 2024 donne 200 mg."
+    sources: [has-pnds-hypophyse-2021, sfe-insuffisance-surrenale-2018, ese-corticoides-2024]
 
   - id: arret-dexa
     tier: 3
@@ -95,5 +95,12 @@ cards:
     tier: 2
     tracks: [all]
     front: "Hydrocortisone de remplacement : quelles prises dans la journée ?"
-    back: "Matin, midi et 16 heures. Jamais d'arrêt, dose augmentée en cas de stress, carte toujours sur soi."
-    sources: [rcp-hydrocortisone]
+    back: "Matin, midi et 16 heures, la plus forte le matin."
+    sources: [rcp-hydrocortisone, sfe-insuffisance-surrenale-2018]
+
+  - id: arret-carte
+    tier: 3
+    tracks: [all]
+    front: "Que doit dire la carte d'un patient dont la surrénale est peut-être au repos ?"
+    back: "« Insuffisance surrénale : urgence », le traitement et sa dose, la dose les jours de fièvre et, en cas de vomissements répétés ou de malaise : hydrocortisone en injection sans attendre. Vomissements : puis le médecin tout de suite, ou le 15 s'il ne répond pas. Injection impossible, malaise, tension basse, confusion ou somnolence : le 15 ou le 112. Elle sert encore dans l'année qui suit l'arrêt : il prévient le médecin avant une opération, ou en cas de fièvre ou de maladie."
+    sources: [sfe-insuffisance-surrenale-2018, rcp-hydrocortisone, rcp-prednisone]

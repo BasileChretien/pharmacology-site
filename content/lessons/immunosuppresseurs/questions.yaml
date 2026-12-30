@@ -43,10 +43,10 @@ questions:
     stem: "On vous demande de prélever une C0 de tacrolimus. Le patient a pris sa gélule il y a deux heures. Que faites-vous ?"
     options:
       - { text: "Vous ne prélevez pas pour une C0 et vous reprogrammez avant une prise", correct: true }
-      - { text: "Vous prélevez et vous notez C0 sur le tube" }
+      - { text: "Vous prélevez et vous notez C0 : deux heures d'écart ne changent rien" }
       - { text: "Vous prélevez et vous divisez le résultat par deux" }
       - { text: "Vous donnez une seconde gélule puis vous prélevez" }
-    explanation: "La C0 se mesure juste avant la prise. Deux heures après, la concentration est plus haute et ne se compare pas à la cible."
+    explanation: "La C0 se mesure juste avant la prise. Deux heures après, la concentration est plus haute et ne se compare pas à la cible. Si l'on craint une toxicité, on appelle le centre sans attendre le prochain dosage."
     sources: [has-greffe-2007]
 
   - id: goutte-aza
@@ -88,9 +88,9 @@ questions:
   - id: dose-aza-calcul
     type: calcul
     tracks: [medecine, pharmacie]
-    stem: "Un patient de 80 kg a un déficit partiel en TPMT. La dose habituelle choisie est de 2 mg/kg par jour. On commence à 50 % de cette dose. Quelle dose par jour, en mg ?"
-    answer: "80"
-    explanation: "2 × 80 = 160 mg par jour. La moitié : 80 mg. Elle reste dans les 30 à 70 % recommandés."
+    stem: "Un patient de 75 kg a un déficit partiel en TPMT. La dose habituelle choisie est de 2 mg/kg par jour. On commence à 50 % de cette dose. Quelle dose par jour, en mg ?"
+    answer: "75"
+    explanation: "2 × 75 = 150 mg par jour, le maximum prévu. La moitié : 75 mg, soit 1 mg/kg par jour. C'est bien dans les limites du RCP : 30 à 70 % de la dose, 1 à 1,5 mg/kg par jour."
     sources: [rcp-azathioprine]
 
   - id: seuil-creat-calcul
@@ -106,7 +106,7 @@ questions:
     tracks: [medecine, pharmacie]
     stem: "Complétez : avant l'azathioprine, on recherche un déficit d'une enzyme désignée par quatre lettres, la…"
     answer: "TPMT"
-    explanation: "La thiopurine S-méthyltransférase inactive le médicament. Son absence expose à une atteinte grave de la moelle osseuse."
+    explanation: "La thiopurine S-méthyltransférase détourne une partie de la 6-mercaptopurine. Son absence expose à une atteinte grave de la moelle osseuse."
     sources: [rcp-azathioprine]
 
   - id: fievre-urgence
@@ -114,11 +114,11 @@ questions:
     tracks: [all]
     stem: "Une femme greffée du rein a 39,2 °C, des frissons et se sent très mal. Quelle est la bonne conduite ?"
     options:
-      - { text: "Attendre 72 heures, délai prévu par la HAS" }
+      - { text: "Attendre 72 heures : une fièvre est souvent banale" }
       - { text: "Arrêter elle-même ses immunosuppresseurs" }
       - { text: "Prendre du paracétamol et revoir le médecin la semaine suivante" }
-      - { text: "Demander un avis médical en urgence, sans attendre", correct: true }
-    explanation: "Le délai de 48 à 72 heures vaut pour une fièvre banale bien supportée. Frissons et malaise font craindre une infection grave. Et on n'arrête jamais seul."
+      - { text: "Appeler le 15 tout de suite, sans arrêter ses immunosuppresseurs", correct: true }
+    explanation: "Frissons et malaise font craindre une infection grave : le 15 (conseil du site). Sans ces signes, on appelle le centre le jour même ; lui seul dit si l'on peut attendre 48 à 72 heures. Et on n'arrête jamais seul."
     sources: [has-greffe-2007]
 
   - id: effets-tacro
@@ -144,3 +144,39 @@ questions:
       - { text: "L'amoxicilline avec du kétoprofène" }
     explanation: "Clarithromycine et érythromycine font monter le tacrolimus. Ibuprofène et kétoprofène, des anti-inflammatoires, ajoutent un risque pour le rein. On draine l'abcès dans tous les cas."
     sources: [rcp-tacrolimus, rcp-ciclosporine]
+
+  - id: oubli-tacro-prolonge
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient greffé prend Advagraf, tacrolimus à libération prolongée, chaque matin à 8 h. À 13 h, il voit qu'il l'a oublié. Que lui dites-vous ?"
+    options:
+      - { text: "Attendre demain matin et prendre la dose habituelle" }
+      - { text: "Prendre la dose maintenant, puis reprendre demain matin sans doubler", correct: true }
+      - { text: "Attendre demain matin et prendre deux doses" }
+      - { text: "Prendre la moitié de la dose maintenant, l'autre moitié ce soir" }
+    explanation: "En une prise par jour, la dose oubliée se prend dès que possible, le même jour. Attendre laisserait deux jours entre deux prises. Avec la forme en deux prises (Prograf), on attend la suivante. Jamais de dose double, et on prévient le centre."
+    sources: [ema-advagraf, rcp-tacrolimus]
+
+  - id: arret-inhibiteur
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Chez une greffée, la dose de tacrolimus a été réduite pendant un traitement par voriconazole, un azolé. Le voriconazole est arrêté. Que craindre si l'on ne change rien ?"
+    options:
+      - { text: "Un excès de tacrolimus, avec une atteinte du rein" }
+      - { text: "Rien : l'interaction ne compte qu'au début" }
+      - { text: "Un manque de tacrolimus, avec un risque de rejet", correct: true }
+      - { text: "Une allergie au tacrolimus" }
+    explanation: "Le CYP3A4 n'est plus freiné : il élimine de nouveau le tacrolimus, et la dose réduite devient trop faible. On dose à l'ajout et encore à l'arrêt ; le centre adapte la dose."
+    sources: [rcp-tacrolimus, has-greffe-2007]
+
+  - id: ciclo-anticoagulant
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient sous ciclosporine a besoin d'un anticoagulant par la bouche. Lequel est contre-indiqué dans le RCP de la ciclosporine ?"
+    options:
+      - { text: "La warfarine" }
+      - { text: "Le dabigatran", correct: true }
+      - { text: "La fluindione" }
+      - { text: "L'acénocoumarol" }
+    explanation: "La ciclosporine freine la glycoprotéine P : le dabigatran s'accumule et peut faire saigner. Le bosentan et l'aliskirène sont contre-indiqués aussi. Tout autre choix se discute avec le centre."
+    sources: [rcp-ciclosporine]
