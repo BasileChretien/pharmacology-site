@@ -66,7 +66,7 @@ export const PRESCRIBING_SCENES = [
 ] as const;
 export type PrescribingSceneName = (typeof PRESCRIBING_SCENES)[number];
 
-import { arrow, box, ellipse, pill, r, shape, type Picture, type Shape } from '../lib/scene-shapes';
+import { arrow, box, ellipse, person, personGhost, pill, r, scribble, shape, sheet, sheetGhost, type Picture, type Shape } from '../lib/scene-shapes';
 
 interface Props {
   name: string;
@@ -83,61 +83,24 @@ const tick = (cx: number, cy: number): Shape[] => [S('rx-ok-disc', circle(cx, cy
 const cross = (cx: number, cy: number): Shape[] => [S('rx-no-disc', circle(cx, cy, 10)), S('rx-no', `M${cx - 4.5} ${cy - 4.5}l9 9M${cx + 4.5} ${cy - 4.5}l-9 9`)];
 const baseline = (from = 14, to = 226): Shape => S('rx-floor', `M${from} ${BASE}H${to}`);
 
-/** A handwritten stroke, `humps` waves long from (x, y). */
-const scribble = (x: number, y: number, humps = 4, c = 'rx-sign'): Shape => S(c, `M${x} ${y}q2.5 -8 5 0${'t5 0'.repeat(humps - 1)}`);
 /** A mention added to a sheet: a line under a stroke of highlighter. */
 const mention = (x: number, y: number, w: number): Shape[] => [rect('rx-hi', x - 2, y - 5, w + 4, 10, 2), S('rx-ink', `M${x} ${y}h${w}`)];
 
 // ---------------------------------------------------------------- paper
 
-interface SheetOptions {
-  /** Number of written lines. */
-  lines?: number;
-  /** Where the lines stop, as a share of the height. */
-  until?: number;
-  sign?: boolean;
-}
-const fold = (w: number): number => r(Math.min(10, w * 0.2));
-const sheetOutline = (x: number, y: number, w: number, h: number): string => {
-  const f = fold(w);
-  return `M${x + 2} ${y}H${r(x + w - f)}L${x + w} ${r(y + f)}V${y + h - 2}q0 2 -2 2H${x + 2}q-2 0 -2 -2V${y + 2}q0 -2 2 -2z`;
-};
-const LENGTHS = [1, 0.72, 0.9, 0.58, 1, 0.7];
-
-/** A sheet of paper: its shadow, its folded corner, written lines and a signature. */
-function sheet(x: number, y: number, w = 54, h = 70, options: SheetOptions = {}): Shape[] {
-  const sign = options.sign ?? h >= 40;
-  const lines = options.lines ?? 4;
-  const until = options.until ?? (sign ? 0.72 : 0.84);
-  const f = fold(w);
-  const margin = Math.max(4, Math.round(w * 0.14));
-  const first = y + f + 5;
-  const gap = lines > 1 ? (y + h * until - first) / (lines - 1) : 0;
-  const humps = Math.max(2, Math.floor((w * 0.4) / 5));
-  return [
-    S('rx-paper-shadow', sheetOutline(x + 2.5, y + 3, w, h)),
-    S('rx-paper', sheetOutline(x, y, w, h)),
-    S('rx-fold', `M${r(x + w - f)} ${y}v${r(f - 2)}q0 2 2 2h${r(f - 2)}z`),
-    ...Array.from({ length: lines }, (_, i) =>
-      S('rx-line', `M${x + margin} ${r(first + i * gap)}h${r((w - 2 * margin) * (LENGTHS[i % LENGTHS.length] ?? 1))}`),
-    ),
-    ...(sign ? [scribble(r(x + w - margin - humps * 5), y + h - 7, humps)] : []),
-  ];
-}
-/** The place of a sheet that is not there: its outline in dashes. */
-const sheetGhost = (x: number, y: number, w = 54, h = 70): Shape => S('rx-ghost', sheetOutline(x, y, w, h));
+// The sheet, its outline in dashes and the signature come from scene-shapes.
 const smallSheet = (x: number, y: number): Shape[] => sheet(x, y, 24, 30, { lines: 3 });
 
 // ---------------------------------------------------------------- people
 
 type Kind = 'doctor' | 'specialist' | 'patient' | 'woman' | 'man' | 'other';
 const CLOTH: Record<Kind, string> = {
-  doctor: 'rx-coat',
-  specialist: 'rx-coat',
-  patient: 'rx-shirt',
-  woman: 'rx-shirt-b',
-  man: 'rx-shirt-c',
-  other: 'rx-shirt-b',
+  doctor: 'p-coat',
+  specialist: 'p-coat',
+  patient: 'p-shirt',
+  woman: 'p-shirt-b',
+  man: 'p-shirt-c',
+  other: 'p-shirt-b',
 };
 function star(cx: number, cy: number, radius: number): string {
   const points = Array.from({ length: 10 }, (_, i) => {
@@ -148,21 +111,14 @@ function star(cx: number, cy: number, radius: number): string {
   return `M${points.join('L')}z`;
 }
 
-/** A person, head and shoulders; (cx, cy) is the centre of the head. */
+/** The shared person, with what tells a kind apart: a stethoscope on a coat, a star for the designated specialist. */
 function bust(cx: number, cy: number, kind: Kind = 'patient', k = 1): Shape[] {
   const X = (v: number): number => r(cx + v * k);
   const Y = (v: number): number => r(cy + v * k);
   const L = (v: number): number => r(v * k);
   const coat = kind === 'doctor' || kind === 'specialist';
   return [
-    ...(kind === 'woman' ? [S('rx-hair', `M${X(-11.5)} ${Y(14)}V${Y(-1)}a${L(11.5)} ${L(11.5)} 0 0 1 ${L(23)} 0V${Y(14)}z`)] : []),
-    S(CLOTH[kind], `M${X(-17)} ${Y(40)}v${L(-9)}q0 ${L(-13)} ${L(17)} ${L(-13)}q${L(17)} 0 ${L(17)} ${L(13)}v${L(9)}z`),
-    S('rx-skin', `M${X(-3.5)} ${Y(7)}h${L(7)}v${L(11.5)}q${L(-3.5)} ${L(3.5)} ${L(-7)} 0z`),
-    ...(coat
-      ? [S('rx-detail', `M${X(-6.5)} ${Y(18.6)}L${X(0)} ${Y(28)}L${X(6.5)} ${Y(18.6)}M${X(0)} ${Y(28)}V${Y(40)}`)]
-      : [S('rx-detail', `M${X(-5.5)} ${Y(18.8)}q${L(5.5)} ${L(5.5)} ${L(11)} 0`)]),
-    S('rx-skin', circle(cx, cy, L(9.5))),
-    S('rx-hair', `M${X(-9.5)} ${Y(-1)}a${L(9.5)} ${L(9.5)} 0 0 1 ${L(19)} 0q${L(-2)} ${L(-4.5)} ${L(-9.5)} ${L(-4.5)}q${L(-7.5)} 0 ${L(-9.5)} ${L(4.5)}z`),
+    ...person(cx, cy, { coat, cloth: CLOTH[kind], k, long: kind === 'woman' }),
     ...(coat
       ? [
           S('rx-steth', `M${X(-6.5)} ${Y(15)}q${L(-3)} ${L(8)} ${L(-1)} ${L(12)}M${X(6.5)} ${Y(15)}q${L(4)} ${L(8)} ${L(2.5)} ${L(15)}`),
@@ -172,21 +128,14 @@ function bust(cx: number, cy: number, kind: Kind = 'patient', k = 1): Shape[] {
     ...(kind === 'specialist' ? [S('rx-star', star(X(-8.5), Y(31.5), L(5)))] : []),
   ];
 }
-/** The place of a person who is not there: an outline in dashes. */
-function bustGhost(cx: number, cy: number, k = 1): Shape[] {
-  const L = (v: number): number => r(v * k);
-  return [
-    S('rx-ghost', circle(cx, cy, L(9.5))),
-    S('rx-ghost', `M${r(cx - 17 * k)} ${r(cy + 40 * k)}v${L(-9)}q0 ${L(-13)} ${L(17)} ${L(-13)}q${L(17)} 0 ${L(17)} ${L(13)}v${L(9)}z`),
-  ];
-}
+const bustGhost = (cx: number, cy: number, k = 1): Shape[] => [personGhost(cx, cy, k)];
 const swaddle = (cx: number, cy: number): string => `M${cx - 10} ${cy + 4}q10 8 20 0q3 17 -10 27q-13 -10 -10 -27z`;
 /** A newborn wrapped in a cloth. */
 const newborn = (cx: number, cy: number): Shape[] => [
-  S('rx-shirt-c', swaddle(cx, cy)),
+  S('p-shirt-c', swaddle(cx, cy)),
   S('rx-detail', `M${cx - 8} ${cy + 12}l13 11`),
-  S('rx-skin', circle(cx, cy, 7)),
-  S('rx-hair', `M${cx - 5} ${cy - 5}q5 -4 10 0q-5 -1.5 -10 0z`),
+  S('p-skin', circle(cx, cy, 7)),
+  S('p-hair', `M${cx - 5} ${cy - 5}q5 -4 10 0q-5 -1.5 -10 0z`),
 ];
 const newbornGhost = (cx: number, cy: number): Shape[] => [S('rx-ghost', circle(cx, cy, 7)), S('rx-ghost', swaddle(cx, cy))];
 
@@ -264,15 +213,15 @@ function bandOf(x: number, y: number, w: number, h: number, band: Band): Shape[]
 function carton(x: number, y: number, options: CartonOptions = {}): Shape[] {
   const { w = 36, h = 26, band = 'a', capsule = true } = options;
   return [
-    S('rx-carton-top', `M${x} ${y}l${DEPTH} ${-DEPTH}h${w}l${-DEPTH} ${DEPTH}z`),
-    S('rx-carton-side', `M${x + w} ${y}l${DEPTH} ${-DEPTH}v${h}l${-DEPTH} ${DEPTH}z`),
-    rect('rx-carton', x, y, w, h, 1),
+    S('p-box-top', `M${x} ${y}l${DEPTH} ${-DEPTH}h${w}l${-DEPTH} ${DEPTH}z`),
+    S('p-box-side', `M${x + w} ${y}l${DEPTH} ${-DEPTH}v${h}l${-DEPTH} ${DEPTH}z`),
+    rect('p-box', x, y, w, h, 1),
     ...bandOf(x, y, w, h, band),
     ...(capsule ? pill(r(x + (w - 26) / 2), r(y + (h - 7 - 14) / 2)) : []),
   ];
 }
 /** The place of a carton that is not there, or not always: its outline in dashes. */
-const cartonGhost = (x: number, y: number, w = 36, h = 26): Shape => S('rx-ghost', `M${x} ${y}l${DEPTH} ${-DEPTH}h${w}v${h}l${-DEPTH} ${DEPTH}h${-w}z`);
+const cartonGhost = (x: number, y: number, w = 36, h = 26): Shape => S('p-ghost', `M${x} ${y}l${DEPTH} ${-DEPTH}h${w}v${h}l${-DEPTH} ${DEPTH}h${-w}z`);
 const smallCarton = (x: number, y: number): Shape[] => carton(x, y, { w: 28, h: 18, capsule: false });
 const smallCartonGhost = (x: number, y: number): Shape => cartonGhost(x, y, 28, 18);
 
@@ -333,12 +282,12 @@ const ZONES: Record<string, Zone> = {
   duration: { frame: [78, 102, 56, 12], lines: ['M83 108h46'] },
   sign: { frame: [118, 116, 44, 20], lines: [] },
 };
-const signature = (c = 'rx-sign'): Shape => scribble(125, 127, 6, c);
+const signature = (c = 'p-sign'): Shape => scribble(125, 127, 6, c);
 function zoned(zone: string): Picture {
   const picked = ZONES[zone];
   const others = Object.entries(ZONES)
     .filter(([key]) => key !== zone)
-    .flatMap(([, { lines }]) => lines.map((d) => S('rx-line', d)));
+    .flatMap(([, { lines }]) => lines.map((d) => S('p-rule', d)));
   const frame = picked?.frame ?? [0, 0, 0, 0];
   return {
     base: [...page(), ...others, ...(zone === 'sign' ? [] : [signature()])],
@@ -400,12 +349,12 @@ const renewCartons = (count: number): Shape[] => [94, 140, 186].flatMap((x, i) =
 const ROWS = [0, 1, 2, 3, 4, 5].map((i) => 24 + i * 19);
 function checklist(lastTwo: 'sometimes' | 'never'): Shape[] {
   return ROWS.flatMap((y, i) => {
-    if (i < 4) return [rect('rx-paper', 70, y, 14, 14, 2), S('rx-line', `M96 ${y + 7}h72`), S('rx-ink', `M73 ${y + 7}l4 4.5l8 -11`)];
-    if (lastTwo === 'sometimes') return [rect('rx-dash', 70, y, 14, 14, 2), S('rx-line', `M96 ${y + 7}h72`)];
-    return [rect('rx-paper', 70, y, 14, 14, 2), S('rx-ink', `M73 ${y + 7}h8`), S('rx-line rx-faded', `M96 ${y + 7}h72`)];
+    if (i < 4) return [rect('p-paper', 70, y, 14, 14, 2), S('p-rule', `M96 ${y + 7}h72`), S('rx-ink', `M73 ${y + 7}l4 4.5l8 -11`)];
+    if (lastTwo === 'sometimes') return [rect('rx-dash', 70, y, 14, 14, 2), S('p-rule', `M96 ${y + 7}h72`)];
+    return [rect('p-paper', 70, y, 14, 14, 2), S('rx-ink', `M73 ${y + 7}h8`), S('p-rule rx-faded', `M96 ${y + 7}h72`)];
   });
 }
-const clipboard = (): Shape[] => [rect('rx-board', 52, 6, 136, 140, 6), rect('rx-paper', 59, 14, 122, 126, 2), rect('rx-metal', 98, 1, 44, 13, 3), S('rx-detail', 'M108 8h24')];
+const clipboard = (): Shape[] => [rect('rx-board', 52, 6, 136, 140, 6), rect('p-paper', 59, 14, 122, 126, 2), rect('rx-metal', 98, 1, 44, 13, 3), S('rx-detail', 'M108 8h24')];
 
 // A metal cupboard with a handle, its inside seen through the front: two shelves.
 const cupboard = (): Shape[] => [
@@ -498,7 +447,7 @@ const PICTURES: Record<string, Picture> = {
   'rx-zone-duration': zoned('duration'),
   'rx-zone-sign': zoned('sign'),
   'rx-sign-gap': {
-    base: [...page(), S('rx-line', 'M83 28h62'), S('rx-line', 'M83 40h74'), S('rx-line', 'M83 52h56')],
+    base: [...page(), S('p-rule', 'M83 28h62'), S('p-rule', 'M83 40h74'), S('p-rule', 'M83 52h56')],
     off: [S('rx-added', 'M83 84h66'), signature()],
     on: [scribble(125, 69, 6), S('rx-ink', 'M83 84L157 134')],
   },
@@ -514,12 +463,12 @@ const PICTURES: Record<string, Picture> = {
   },
   'rx-support-secure': {
     base: sheet(74, 10, 92, 130, { lines: 0, sign: false }),
-    off: [S('rx-line', 'M86 34h58M86 56h68M86 78h60M86 100h40'), scribble(126, 128, 5)],
+    off: [S('p-rule', 'M86 34h58M86 56h68M86 78h60M86 100h40'), scribble(126, 128, 5)],
     on: [
       S('rx-watermark', 'M80 64q10 -12 20 0t20 0t20 0t20 0M80 92q10 -12 20 0t20 0t20 0t20 0M80 120q10 -12 20 0t20 0t20 0t20 0'),
       rect('rx-preprint', 82, 22, 68, 22, 2),
       S('rx-preprint-line', 'M88 29h46M88 37h30'),
-      S('rx-line', 'M86 56h68M86 78h60M86 100h40'),
+      S('p-rule', 'M86 56h68M86 78h60M86 100h40'),
       scribble(92, 128, 5),
       rect('rx-qr-frame', 138, 112, 18, 18, 1),
     ],

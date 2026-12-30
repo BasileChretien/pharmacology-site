@@ -34,7 +34,7 @@ export const ACCESS_SCENES = [
 ] as const;
 export type AccessSceneName = (typeof ACCESS_SCENES)[number];
 
-import { arrow, box, capillary, ellipse, pill, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
+import { arrow, box, capillary, ellipse, figure, person as sharedPerson, sheet, pill, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
 
 interface Props {
   name: string;
@@ -47,11 +47,10 @@ const cross = (x: number, y: number, k = 8): Shape => shape('pain-stop', `M${x -
 const tick = (x: number, y: number): Shape => shape('crs-curve', `M${x - 9} ${y}l7 8l13 -16`);
 const dots = (list: Point[], c = 'drug', radius = 5): Shape[] => list.map(([x, y]) => shape(c, disc(x, y, radius)));
 
-/** A person from the front: (x, y) is the centre of the head, 60 high at k = 1. */
-const person = (x: number, y: number, c = 'pain-skin', k = 1): Shape[] => [
-  shape(c, `M${x - 20 * k} ${y + 48 * k}Q${x - 20 * k} ${y + 16 * k} ${x} ${y + 16 * k}Q${x + 20 * k} ${y + 16 * k} ${x + 20 * k} ${y + 48 * k}Z`),
-  shape(c, disc(x, y, Math.round(12 * k))),
-];
+/** A person from the front: (x, y) is the centre of the head, 54 high at k = 1. */
+const person = (x: number, y: number, c = 'pain-skin', k = 1): Shape[] => [figure(x, y - 0.55 * k, c, 1.1 * k)];
+/** A patient drawn in full: the shared person, at the same place and size. */
+const patient = (x: number, y: number, k = 1): Shape[] => sharedPerson(x, y - 0.55 * k, { k: 1.1 * k });
 /** Germs: small discs with a dark rim, always of the same class. */
 const germs = (list: Point[], radius = 4): Shape[] => dots(list, 'pain-flame', radius);
 /** A cell with its nucleus: `mine` is the patient's own, otherwise the donor's. */
@@ -90,9 +89,9 @@ const TREE = (list: Point[]): Shape[] => list.map(([x, y]) => arrow(120, 62, x, 
 
 const PICTURES: Record<AccessSceneName, Picture> = {
   'pair-return': {
-    base: [...person(56, 40), ...person(184, 40)],
+    base: [...patient(56, 40), ...patient(184, 40)],
     off: [...pill(43, 112), ...germs([[176, 68], [190, 74], [182, 82]]), arrow(150, 62, 90, 62)],
-    on: [...pill(43, 112), ...pill(171, 112), tick(56, 72), tick(184, 72)],
+    on: [...pill(43, 112), ...pill(171, 112), tick(92, 46), tick(220, 46)],
   },
   'silent-germ': {
     base: person(120, 34, 'pain-skin', 1.8),
@@ -112,7 +111,7 @@ const PICTURES: Record<AccessSceneName, Picture> = {
   'tell-link': {
     base: [...person(120, 60, 'pain-skin', 0.9), ...person(30, 60, 'organ', 0.9), ...person(210, 60, 'birth-tissue', 0.9)],
     off: [shape('crs-dash', 'M34 40Q120 -20 206 40'), cross(120, 14, 9)],
-    on: [arrow(54, 84, 94, 84), arrow(144, 84, 184, 84), shape('ad-paper', box(108, 14, 24, 28, 3)), shape('ad-paper-line', 'M112 22H128M112 29H128M112 36H122')],
+    on: [arrow(54, 84, 94, 84), arrow(144, 84, 184, 84), ...sheet(108, 12, 24, 30, { lines: 3, sign: false })],
   },
   'tablet-upright': {
     base: [],
@@ -181,12 +180,12 @@ const PICTURES: Record<AccessSceneName, Picture> = {
     on: [...pill(12, 74), ...cell(180, 116), ...cell(88, 42), ...cell(138, 40), arrow(76, 108, 86, 60), arrow(132, 108, 136, 58), shape('crs-curve', 'M180 127V138')],
   },
   'cell-sort': {
-    base: [...person(40, 44), shape('lumen', box(112, 44, 60, 62, 8)), shape('crs-curve', disc(142, 75, 18)), arrow(66, 60, 106, 60), arrow(108, 92, 68, 92)],
+    base: [...patient(40, 44), shape('lumen', box(112, 44, 60, 62, 8)), shape('crs-curve', disc(142, 75, 18)), arrow(66, 60, 106, 60), arrow(108, 92, 68, 92)],
     off: [...redCell(86, 52), ...redCell(86, 100), ...cell(86, 38, 7)],
     on: [...redCell(86, 52), ...redCell(86, 100), arrow(174, 75, 192, 75), ...bag(194, 40, 'birth-liquid', 42, 66), ...cell(208, 74, 7), ...cell(222, 86, 7), ...cell(206, 94, 7)],
   },
   'own-loop': {
-    base: [...person(60, 44), ...bag(166, 32, 'birth-liquid', 48, 70), ...cell(182, 68, 8), ...cell(198, 80, 8)],
+    base: [...patient(60, 44), ...bag(166, 32, 'birth-liquid', 48, 70), ...cell(182, 68, 8), ...cell(198, 80, 8)],
     off: [arrow(92, 66, 154, 66), ...germs([[54, 72], [66, 78]], 5)],
     on: [arrow(154, 66, 92, 66), ...pill(12, 110), ...pill(44, 118), ...pill(76, 110)],
   },
@@ -221,7 +220,7 @@ const PICTURES: Record<AccessSceneName, Picture> = {
     on: [shape('crs-axis', 'M120 106V142'), arrow(120, 116, 120, 144), shape('pain-flame', 'M26 140Q14 118 30 100Q30 112 38 112Q40 98 34 88Q58 102 52 130Q50 140 42 142Z')],
   },
   'memory-blank': {
-    base: person(70, 38, 'pain-skin', 1.5),
+    base: patient(70, 38, 1.5),
     off: [shape('crs-dash', 'M168 30Q188 40 208 30V74Q206 108 188 120Q170 108 168 74Z')],
     on: [shape('target', 'M168 30Q188 40 208 30V74Q206 108 188 120Q170 108 168 74Z'), tick(188, 72), shape('crs-axis', 'M104 100H136'), shape('lumen', box(136, 92, 24, 16, 2))],
   },

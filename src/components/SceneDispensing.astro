@@ -50,7 +50,22 @@ export const DISPENSING_SCENES = [
 ] as const;
 export type DispensingSceneName = (typeof DISPENSING_SCENES)[number];
 
-import { arrow, box as rect, ellipse, pill, r, shape, square, type Picture, type Shape } from '../lib/scene-shapes';
+import {
+  arrow,
+  box as rect,
+  carton as box3d,
+  chest,
+  ellipse,
+  person as someone,
+  pill,
+  r,
+  scribble,
+  shape,
+  sheet as paper,
+  square,
+  type Picture,
+  type Shape,
+} from '../lib/scene-shapes';
 
 interface Props {
   name: string;
@@ -63,29 +78,17 @@ const disc = (c: string, x: number, y: number, radius: number): Shape => shape(c
 // People -------------------------------------------------------------------------------------
 type Role = 'pharmacist' | 'prescriber' | 'other' | 'assistant' | 'patient';
 const BADGES: Record<Role, (x: number, y: number) => Shape[]> = {
-  pharmacist: (x, y) => [shape('dp-cross', `M${x - 2} ${y - 6}h4v4h4v4h-4v4h-4v-4h-4v-4h4z`)],
+  pharmacist: (x, y) => [shape('dp-badge-cross', `M${x - 2} ${y - 6}h4v4h4v4h-4v4h-4v-4h-4v-4h4z`)],
   prescriber: (x, y) => [shape('dp-mark', `M${x} ${y - 6.5}l5.5 6.5l-5.5 6.5l-5.5 -6.5z`)],
   other: (x, y) => [disc('dp-mark', x, y, 4.6)],
   assistant: () => [],
   patient: () => [],
 };
 
-/** A person from the shoulders up; `to` lengthens the body down to a counter. The head is centred on (x, y). */
-function person(x: number, y: number, role: Role, to = y + 40): Shape[] {
-  const patient = role === 'patient';
-  return [
-    shape('dp-skin', rect(x - 3.5, y + 6, 7, 13)),
-    shape(patient ? 'dp-shirt' : 'dp-coat', `M${x - 17} ${to}V${y + 30}q0 -12 12 -13h10q12 1 12 13V${to}z`),
-    patient
-      ? shape('dp-skin', `M${x - 5.5} ${y + 17}q5.5 7 11 0z`)
-      : shape('dp-skin', `M${x - 5} ${y + 17}L${x} ${y + 25}L${x + 5} ${y + 17}z`),
-    ...(patient ? [] : [shape('dp-coat-line', `M${x - 5} ${y + 17}L${x} ${y + 25}L${x + 5} ${y + 17}M${x} ${y + 25}V${to}`)]),
-    // Standing behind a counter: the arms hang along the body.
-    ...(to > y + 45 ? [shape(patient ? 'dp-shirt-line' : 'dp-coat-line', `M${x - 11} ${y + 38}V${to}M${x + 11} ${y + 38}V${to}`)] : []),
-    shape('dp-skin', ellipse(x, y, 8.5, 9.5)),
-    shape('dp-hair', `M${r(x - 8.7)} ${y - 1}q-1.5 -10.5 8.7 -10.5q10.2 0 8.7 10.5q-3 -5.5 -8.7 -5.5q-5.7 0 -8.7 5.5z`),
-    ...BADGES[role](x + 9, y + 33),
-  ];
+/** A person, head centred on (x, y), with the mark of the role on the chest; `to` lengthens the body down to a counter. */
+function person(x: number, y: number, role: Role, to?: number): Shape[] {
+  const [bx, by] = chest(x, y);
+  return [...someone(x, y, { coat: role !== 'patient', to }), ...BADGES[role](bx, by)];
 }
 
 /** A wooden counter across the picture, from its top at `top` down to the bottom edge. */
@@ -103,7 +106,7 @@ function counter(top: number, x2 = 240): Shape[] {
 type Kind = 'a' | 'b' | 'chosen';
 const BAND: Record<Kind, string> = { a: 'dp-band-a', b: 'dp-band-b', chosen: 'dp-band-c' };
 
-/** A carton box of medicine seen from the front, a little from above: 37 wide and 28 high. */
+/** A carton box of medicine, 37 wide and 28 high: its band tells the brand, its label what it holds. */
 function carton(x: number, y: number, kind: Kind = 'a'): Shape[] {
   const mark =
     kind === 'b'
@@ -112,52 +115,32 @@ function carton(x: number, y: number, kind: Kind = 'a'): Shape[] {
           shape('dp-mini', `M${x + 12} ${y + 16.5}h8a3.2 3.2 0 0 1 0 6.4h-8a3.2 3.2 0 0 1 0 -6.4z`),
           shape('dp-mini-half', `M${x + 16} ${y + 16.5}h4a3.2 3.2 0 0 1 0 6.4h-4z`),
         ];
-  return [
-    shape('dp-box-top', `M${x} ${y + 5}l5 -5h32l-5 5z`),
-    shape('dp-box-side', `M${x + 32} ${y + 5}l5 -5v23l-5 5z`),
-    shape('dp-box', rect(x, y + 5, 32, 23, 1.5)),
-    shape(BAND[kind], rect(x + 1, y + 6, 30, 5)),
-    shape('dp-label', rect(x + 4, y + 14, 24, 11.5, 1.5)),
-    ...mark,
-  ];
+  return [...box3d(x, y, { band: BAND[kind] }), ...mark];
 }
 
-/** A box seen large, to show what is on it or in it. Its face runs from (x, y + 8) and is w - 8 wide. */
+/**
+ * A box seen large, to show what is on it or in it. Its face runs from (x, y + 8) and is w - 8 wide.
+ * Drawn here, with the classes of the shared box, because its band stays thin whatever its height.
+ */
 function largeCarton(x: number, y: number, w: number, h: number, kind: Kind = 'a'): Shape[] {
   return [
-    shape('dp-box-top', `M${x} ${y + 8}l8 -8h${w - 8}l-8 8z`),
-    shape('dp-box-side', `M${x + w - 8} ${y + 8}l8 -8v${h - 8}l-8 8z`),
-    shape('dp-box', rect(x, y + 8, w - 8, h - 8, 2.5)),
+    shape('p-box-top', `M${x} ${y + 8}l8 -8h${w - 8}l-8 8z`),
+    shape('p-box-side', `M${x + w - 8} ${y + 8}l8 -8v${h - 8}l-8 8z`),
+    shape('p-box', rect(x, y + 8, w - 8, h - 8, 2.5)),
     shape(BAND[kind], rect(x + 1.2, y + 9.2, w - 10.4, 8)),
   ];
 }
 
-/** A prescription: a sheet with a folded corner, its lines and, if asked, a signature. */
-function sheet(x: number, y: number, w = 36, h = 46, lines = 3, signed = true): Shape[] {
-  const fold = Math.min(9, Math.round(w / 5));
-  const gap = (h - 16) / lines;
-  const rules = Array.from(
-    { length: lines },
-    (_, i) => `M${x + 7} ${Math.round(y + 12 + i * gap)}h${i === lines - 1 ? Math.round((w - 14) * 0.6) : w - 14 - (i === 0 ? fold - 3 : 0)}`,
-  ).join('');
-  const sx = x + w - (w > 50 ? 30 : 17);
-  const loop = w > 50 ? 5 : 2.6;
-  return [
-    shape('dp-paper', `M${x} ${y}h${w - fold}l${fold} ${fold}v${h - fold}h${-w}z`),
-    shape('dp-fold', `M${x + w - fold} ${y}v${fold}h${fold}z`),
-    shape('dp-rule', rules),
-    ...(signed
-      ? [shape('dp-sign', `M${sx} ${y + h - 6}q${loop / 2} ${-loop * 2} ${loop} 0t${loop} 0t${loop} 0t${loop} 0l${loop} ${-loop / 2}`)]
-      : []),
-  ];
-}
+/** A prescription: the shared sheet, with its lines and, if asked, a signature. `until` is where the lines stop. */
+const sheet = (x: number, y: number, w = 36, h = 46, lines = 3, signed = true, until?: number): Shape[] =>
+  paper(x, y, w, h, { lines, sign: signed, until });
 
 /** The dosing plan: a sheet ruled as a table. */
 function planSheet(x: number, y: number, w: number, h: number): Shape[] {
   const rows = [0.22, 0.4, 0.58, 0.76].map((k) => `M${x + 5} ${Math.round(y + k * h)}h${w - 10}`).join('');
   return [
-    shape('dp-paper', rect(x, y, w, h, 2)),
-    shape('dp-rule', `${rows}M${x + 17} ${y + 6}v${h - 12}M${x + 29} ${y + 6}v${h - 12}`),
+    shape('p-paper', rect(x, y, w, h, 2)),
+    shape('p-rule', `${rows}M${x + 17} ${y + 6}v${h - 12}M${x + 29} ${y + 6}v${h - 12}`),
   ];
 }
 
@@ -199,10 +182,10 @@ const screen = (x: number, y: number): Shape[] => [
 
 /** A wall calendar with its rings, its coloured head and one day ringed. 40 wide, 40 high. */
 const calendar = (x: number, y: number): Shape[] => [
-  shape('dp-paper', rect(x, y + 4, 40, 36, 3)),
+  shape('p-paper', rect(x, y + 4, 40, 36, 3)),
   shape('dp-head', `M${x + 3} ${y + 4}h34q3 0 3 3v7h-40v-7q0 -3 3 -3z`),
   shape(
-    'dp-rule',
+    'p-rule',
     [21, 28, 35].map((dy) => [6, 14, 22, 30].map((dx) => `M${x + dx} ${y + dy}h4`).join('')).join(''),
   ),
   shape('dp-stamp', ellipse(x + 24, y + 28, 5, 4.4)),
@@ -308,11 +291,11 @@ const PICTURES: Record<DispensingSceneName, () => Picture> = {
       [],
       [124, 72, 62],
       [
-        [176, 30],
-        [176, 48],
-        [176, 67],
-        [176, 85],
-        [176, 104],
+        [178, 33],
+        [178, 52],
+        [178, 71],
+        [178, 90],
+        [178, 109],
       ],
       false,
     ),
@@ -340,7 +323,7 @@ const PICTURES: Record<DispensingSceneName, () => Picture> = {
   refuse: () => ({
     base: [...person(50, 30, 'pharmacist'), ...person(190, 30, 'prescriber'), ...carton(31, 104)],
     off: [],
-    on: [saltire(50, 88), arrow(76, 50, 164, 50), ...sheet(102, 76, 36, 46, 3, false), disc('ion', 128, 112, 6)],
+    on: [saltire(50, 88), arrow(76, 50, 164, 50), ...sheet(102, 76, 36, 46, 3, false, 0.55), disc('ion', 128, 112, 6)],
   }),
   advice: () => ({
     base: [...person(38, 36, 'pharmacist', 124), ...person(204, 36, 'patient', 124), ...counter(124), ...carton(68, 96)],
@@ -412,8 +395,8 @@ const PICTURES: Record<DispensingSceneName, () => Picture> = {
     base: [
       ...sheet(18, 30, 56, 86, 4),
       ...largeCarton(110, 42, 80, 60),
-      shape('dp-label', rect(118, 72, 56, 22, 2)),
-      shape('dp-rule', 'M152 79h16M152 86h10'),
+      shape('p-label', rect(118, 72, 56, 22, 2)),
+      shape('p-rule', 'M152 79h16M152 86h10'),
       ...pill(122, 76),
     ],
     off: [ring(149, 72, 48)],
@@ -460,12 +443,12 @@ const PICTURES: Record<DispensingSceneName, () => Picture> = {
     off: [...carton(122, 34), ...carton(172, 34)],
     on: [
       link(rect(114, 12, 56, 56, 4)),
-      shape('dp-box-top', 'M131 33l-3 -14h30l3 14z'),
-      shape('dp-box-side', 'M124 39l6 -6h31l-5 6z'),
-      shape('dp-box-side', 'M156 39l5 -6v23l-5 6z'),
-      shape('dp-box', rect(124, 39, 32, 23, 1.5)),
+      shape('p-box-top', 'M131 33l-3 -14h30l3 14z'),
+      shape('p-box-side', 'M124 39l6 -6h31l-5 6z'),
+      shape('p-box-side', 'M156 39l5 -6v23l-5 6z'),
+      shape('p-box', rect(124, 39, 32, 23, 1.5)),
       shape('dp-band-a', rect(125, 40, 30, 5)),
-      shape('dp-label', rect(128, 48, 24, 11.5, 1.5)),
+      shape('p-label', rect(128, 48, 24, 11.5, 1.5)),
       ...pill(104, 86),
       ...pill(140, 98),
       ...pill(176, 84),
@@ -487,11 +470,11 @@ const PICTURES: Record<DispensingSceneName, () => Picture> = {
     on: [burst(168, 84)],
   }),
   'ns-mention': () => ({
-    base: [...sheet(22, 18, 64, 108, 4, false), arrow(98, 72, 150, 72)],
+    base: [...sheet(22, 18, 64, 108, 4, false, 0.64), arrow(98, 72, 150, 72)],
     off: [...carton(164, 58, 'b')],
     on: [
       shape('dp-stamp', rect(30, 102, 48, 16, 2)),
-      shape('dp-sign', 'M35 111q2.5 -8 5 0t5 0t5 0t5 0t5 0t5 0t5 0'),
+      scribble(35, 113, 8),
       ...carton(164, 58),
     ],
   }),
@@ -518,8 +501,8 @@ const PICTURES: Record<DispensingSceneName, () => Picture> = {
       shape('dp-syrup', 'M94.5 72h45v52q0 7 -7 7h-31q-7 0 -7 -7z'),
       shape('dp-glass', 'M93 50q0 -13 14 -15v-8h20v8q14 2 14 15v74q0 8.5 -8.5 8.5h-31q-8.5 0 -8.5 -8.5z'),
       shape('dp-metal', rect(103, 12, 28, 15, 3)),
-      shape('dp-label', rect(98, 84, 38, 30, 2)),
-      shape('dp-rule', 'M104 93h26M104 100h26M104 107h14'),
+      shape('p-label', rect(98, 84, 38, 30, 2)),
+      shape('p-rule', 'M104 93h26M104 100h26M104 107h14'),
       shape('shine', 'M100 48v26'),
       shape('dp-syrup', 'M160.5 116h19l-1.6 14h-15.8z'),
       shape('dp-glass', 'M158 104h24l-3 27h-18z'),
@@ -537,11 +520,11 @@ const PICTURES: Record<DispensingSceneName, () => Picture> = {
   }),
   'name-on-box': () => ({
     base: [
-      ...sheet(20, 24, 64, 100, 4, false),
-      disc('ion', 66, 37, 7),
+      ...sheet(20, 24, 64, 100, 4, false, 0.6),
+      disc('ion', 38, 103, 7),
       ...largeCarton(132, 40, 88, 64),
-      shape('dp-label', rect(140, 68, 64, 28, 2)),
-      shape('dp-rule', 'M172 78h24M172 86h14'),
+      shape('p-label', rect(140, 68, 64, 28, 2)),
+      shape('p-rule', 'M172 78h24M172 86h14'),
       shape('substrate', rect(147, 74, 16, 16)),
     ],
     off: [],

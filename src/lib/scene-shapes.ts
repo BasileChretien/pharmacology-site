@@ -114,3 +114,129 @@ export function glomerulus(arriving: VesselWidth | null, leaving: VesselWidth): 
     shape('pain-fold', 'M104 46q12 6 4 16t6 18M136 46q-12 6 -4 16t-6 18'),
   ];
 }
+
+// People, paper and boxes, shared by every pictogram file. Their classes (p-…) are styled in
+// src/styles/scene-people.css. What tells two people apart (a stethoscope, a cross, a badge)
+// is drawn by the file that needs it, at chest().
+
+export interface PersonOptions {
+  /** A coat that opens on a V; otherwise a top with a round neck. */
+  coat?: boolean;
+  /** The class of the clothing, when it is not p-coat or p-shirt. */
+  cloth?: string;
+  /** Scale; 1 is 34 wide and 50 high, head included. */
+  k?: number;
+  /** How far down the body goes, for someone standing behind a counter. */
+  to?: number;
+  /** Long hair. */
+  long?: boolean;
+}
+
+/** A person, head and shoulders; (x, y) is the centre of the head. */
+export function person(x: number, y: number, options: PersonOptions = {}): Shape[] {
+  const k = options.k ?? 1;
+  const X = (v: number): number => r(x + v * k);
+  const Y = (v: number): number => r(y + v * k);
+  const L = (v: number): number => r(v * k);
+  const coat = options.coat ?? false;
+  const to = options.to ?? Y(40);
+  const standing = to > Y(46);
+  return [
+    ...(options.long ? [shape('p-hair', `M${X(-11.5)} ${Y(14)}V${Y(-1)}a${L(11.5)} ${L(11.5)} 0 0 1 ${L(23)} 0V${Y(14)}z`)] : []),
+    shape(options.cloth ?? (coat ? 'p-coat' : 'p-shirt'), `M${X(-17)} ${to}V${Y(31)}q0 ${L(-13)} ${L(17)} ${L(-13)}q${L(17)} 0 ${L(17)} ${L(13)}V${to}z`),
+    shape('p-skin', `M${X(-3.5)} ${Y(7)}h${L(7)}v${L(11.5)}q${L(-3.5)} ${L(3.5)} ${L(-7)} 0z`),
+    shape(
+      'p-line',
+      coat ? `M${X(-6.5)} ${Y(18.6)}L${X(0)} ${Y(28)}L${X(6.5)} ${Y(18.6)}M${X(0)} ${Y(28)}V${to}` : `M${X(-5.5)} ${Y(18.8)}q${L(5.5)} ${L(5.5)} ${L(11)} 0`,
+    ),
+    ...(standing ? [shape('p-line', `M${X(-11)} ${Y(38)}V${to}M${X(11)} ${Y(38)}V${to}`)] : []),
+    shape('p-skin', ellipse(x, y, L(9.5), L(9.5))),
+    shape('p-hair', `M${X(-9.5)} ${Y(-1)}a${L(9.5)} ${L(9.5)} 0 0 1 ${L(19)} 0q${L(-2)} ${L(-4.5)} ${L(-9.5)} ${L(-4.5)}q${L(-7.5)} 0 ${L(-9.5)} ${L(4.5)}z`),
+  ];
+}
+
+/** Where to draw what tells a person apart: on the chest, to the right. */
+export const chest = (x: number, y: number, k = 1): [number, number] => [r(x + 9 * k), r(y + 32 * k)];
+
+// One closed outline: shoulders, neck, then round the head and back down.
+const personOutline = (x: number, y: number, k: number): string => {
+  const X = (v: number): number => r(x + v * k);
+  const Y = (v: number): number => r(y + v * k);
+  const head = r(9.5 * k);
+  return `M${X(-17)} ${Y(40)}V${Y(31)}Q${X(-17)} ${Y(18)} ${X(-3.5)} ${Y(18)}V${Y(8.83)}A${head} ${head} 0 1 1 ${X(3.5)} ${Y(8.83)}V${Y(18)}Q${X(17)} ${Y(18)} ${X(17)} ${Y(31)}V${Y(40)}z`;
+};
+
+/** The place of a person who is not there: an outline in dashes. */
+export const personGhost = (x: number, y: number, k = 1): Shape => shape('p-ghost', personOutline(x, y, k));
+
+/** A person as one plain shape, for a crowd or a count; `c` is its class. */
+export const figure = (x: number, y: number, c: string, k = 1): Shape => shape(c, personOutline(x, y, k));
+
+export interface SheetOptions {
+  /** How many written lines. */
+  lines?: number;
+  /** Where the lines stop, as a share of the height. */
+  until?: number;
+  /** A signature at the bottom right. */
+  sign?: boolean;
+}
+
+const sheetFold = (w: number): number => r(Math.min(10, w * 0.2));
+
+/** The outline of a sheet with a folded corner, from its top left corner. */
+export function sheetOutline(x: number, y: number, w: number, h: number): string {
+  const f = sheetFold(w);
+  return `M${x + 2} ${y}H${r(x + w - f)}L${x + w} ${r(y + f)}V${y + h - 2}q0 2 -2 2H${x + 2}q-2 0 -2 -2V${y + 2}q0 -2 2 -2z`;
+}
+
+/** A handwritten stroke: a signature. */
+export const scribble = (x: number, y: number, humps = 4, c = 'p-sign'): Shape => shape(c, `M${x} ${y}q2.5 -8 5 0${'t5 0'.repeat(humps - 1)}`);
+
+const LINE_LENGTHS = [1, 0.72, 0.9, 0.58, 1, 0.7];
+
+/** A sheet of paper: its shadow, its folded corner, written lines and a signature. */
+export function sheet(x: number, y: number, w = 54, h = 70, options: SheetOptions = {}): Shape[] {
+  const sign = options.sign ?? h >= 40;
+  const lines = options.lines ?? 4;
+  const until = options.until ?? (sign ? 0.72 : 0.84);
+  const f = sheetFold(w);
+  const margin = Math.max(4, Math.round(w * 0.14));
+  const first = y + f + 5;
+  const gap = lines > 1 ? (y + h * until - first) / (lines - 1) : 0;
+  const humps = Math.max(2, Math.floor((w * 0.4) / 5));
+  return [
+    shape('p-paper-shade', sheetOutline(x + 2.5, y + 3, w, h)),
+    shape('p-paper', sheetOutline(x, y, w, h)),
+    shape('p-fold', `M${r(x + w - f)} ${y}v${r(f - 2)}q0 2 2 2h${r(f - 2)}z`),
+    ...Array.from({ length: lines }, (_, i) => shape('p-rule', `M${x + margin} ${r(first + i * gap)}h${r((w - 2 * margin) * (LINE_LENGTHS[i % LINE_LENGTHS.length] ?? 1))}`)),
+    ...(sign ? [scribble(r(x + w - margin - humps * 5), y + h - 7, humps)] : []),
+  ];
+}
+
+/** The place of a sheet that is not there: its outline in dashes. */
+export const sheetGhost = (x: number, y: number, w = 54, h = 70): Shape => shape('p-ghost', sheetOutline(x, y, w, h));
+
+export interface CartonOptions {
+  /** Width and height of the front face. */
+  w?: number;
+  h?: number;
+  /** The class of the coloured band that tells one medicine from another. */
+  band?: string;
+  /** A blank label on the face. */
+  label?: boolean;
+}
+
+/** A carton box of medicine seen from the front, a little from above; (x, y) is the top left of the whole. */
+export function carton(x: number, y: number, options: CartonOptions = {}): Shape[] {
+  const w = options.w ?? 32;
+  const h = options.h ?? 23;
+  const d = r(Math.max(4, Math.min(8, w * 0.16)));
+  const band = r(Math.max(4, h * 0.22));
+  return [
+    shape('p-box-top', `M${x} ${r(y + d)}l${d} ${-d}h${w}l${-d} ${d}z`),
+    shape('p-box-side', `M${x + w} ${r(y + d)}l${d} ${-d}v${h}l${-d} ${d}z`),
+    shape('p-box', box(x, r(y + d), w, h, 1.5)),
+    shape(options.band ?? 'p-band', box(x + 1, r(y + d + 1), w - 2, band)),
+    ...(options.label === false ? [] : [shape('p-label', box(x + 4, r(y + d + band + 3), w - 8, r(h - band - 6), 1.5))]),
+  ];
+}

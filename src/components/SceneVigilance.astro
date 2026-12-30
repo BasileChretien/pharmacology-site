@@ -44,7 +44,21 @@ export const VIGILANCE_SCENES = [
 ] as const;
 export type VigilanceSceneName = (typeof VIGILANCE_SCENES)[number];
 
-import { arrow, box, ellipse, pill, r, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
+import {
+  arrow,
+  box,
+  carton,
+  ellipse,
+  person as sharedPerson,
+  personGhost,
+  pill,
+  r,
+  redCell,
+  shape,
+  sheet as sharedSheet,
+  type Picture,
+  type Shape,
+} from '../lib/scene-shapes';
 
 interface Props {
   name: string;
@@ -87,34 +101,29 @@ const star = (cx: number, cy: number, s = 1): Shape[] => [
   shape('vg-toxic-core', disc(cx, cy, r(4.5 * s))),
 ];
 
-const bustPath = (cx: number, cy: number, s: number): string =>
-  `M${r(cx - 10 * s)} ${r(cy + 11 * s)}v${r(-3 * s)}q0 ${r(-8 * s)} ${r(10 * s)} ${r(-8 * s)}q${r(10 * s)} 0 ${r(10 * s)} ${r(8 * s)}v${r(3 * s)}z`;
-const headPath = (cx: number, cy: number, s: number): string => disc(cx, r(cy - 6 * s), r(5.5 * s));
-const hairPath = (cx: number, cy: number, s: number): string =>
-  `M${r(cx - 5.5 * s)} ${r(cy - 6.5 * s)}a${r(5.5 * s)} ${r(5.5 * s)} 0 0 1 ${r(11 * s)} 0q${r(-5.5 * s)} ${r(-3.5 * s)} ${r(-11 * s)} 0z`;
-/** A person: shoulders, head and hair, around a centre. */
-const person = (cx: number, cy: number, s = 1): Shape[] => [
-  shape('bust', bustPath(cx, cy, s)),
-  shape('head', headPath(cx, cy, s)),
-  shape('vg-hair', hairPath(cx, cy, s)),
-];
+// People are the shared person of scene-shapes: (cx, cy) is the middle of the figure, which is
+// 22.5 high at s = 1. A crowd of very small people is two merged paths of the same proportions.
+const SCALE = 0.455;
+const headY = (cy: number, s: number): number => r(cy - 7.2 * s);
+const person = (cx: number, cy: number, s = 1): Shape[] => sharedPerson(cx, headY(cy, s), { k: Math.round(SCALE * s * 100) / 100 });
 /** The outline of a person who is missing from a record. */
-const ghost = (cx: number, cy: number, s = 1): Shape => shape('ghost', bustPath(cx, cy, s) + headPath(cx, cy, s));
+// The shared outline, with dashes fine enough for a person this small.
+const ghost = (cx: number, cy: number, s = 1): Shape => shape('vg-ghost', personGhost(cx, headY(cy, s), Math.round(SCALE * s * 100) / 100).d);
+const smallBody = (cx: number, cy: number, s: number): string => {
+  const k = SCALE * s;
+  const y = cy - 7.2 * s;
+  return `M${r(cx - 17 * k)} ${r(y + 40 * k)}v${r(-9 * k)}q0 ${r(-13 * k)} ${r(17 * k)} ${r(-13 * k)}q${r(17 * k)} 0 ${r(17 * k)} ${r(13 * k)}v${r(9 * k)}z`;
+};
+const smallHead = (cx: number, cy: number, s: number): string => disc(cx, r(cy - 7.2 * s), r(9.5 * SCALE * s));
 /** Many small people drawn as two paths. */
 const crowd = (points: [number, number][], s: number): Shape[] => [
-  shape('crowd-bust', points.map(([x, y]) => bustPath(x, y, s)).join('')),
-  shape('crowd-head', points.map(([x, y]) => headPath(x, y, s)).join('')),
+  shape('crowd-bust', points.map(([x, y]) => smallBody(x, y, s)).join('')),
+  shape('crowd-head', points.map(([x, y]) => smallHead(x, y, s)).join('')),
 ];
 
-/** A sheet of paper with a folded corner, its shadow and its lines of text. */
+/** A sheet of paper with a folded corner and its shadow; the lines of text are placed one by one. */
 function sheet(x: number, y: number, w: number, h: number, lines: [number, number, number][] = []): Shape[] {
-  const outline = (ox: number, oy: number): string => `M${ox} ${oy}h${w - 14}l14 14v${h - 14}h${-w}z`;
-  return [
-    shape('paper-shade', outline(x + 3, y + 3)),
-    shape('vg-paper', outline(x, y)),
-    shape('vg-paper-fold', `M${x + w - 14} ${y}v14h14z`),
-    ...lines.map(([lx, ly, length]) => shape('vg-paper-line', `M${lx} ${ly}h${length}`)),
-  ];
+  return [...sharedSheet(x, y, w, h, { lines: 0, sign: false }), ...lines.map(([lx, ly, length]) => shape('vg-paper-line', `M${lx} ${ly}h${length}`))];
 }
 const TICK = 'l5 6l9 -11';
 
@@ -256,13 +265,12 @@ const TOOTH =
 const GUM = 'M-2 152V96Q40 84 82 86Q120 98 158 86Q200 84 242 96V152z';
 
 // A medicine box seen from the front and slightly from above.
-const pack = (x: number): Shape[] => [
-  shape('pack-side', `M${x + 72} 54l10 -10v52l-10 10z`),
-  shape('pack-top', `M${x} 54l10 -10h72l-10 10z`),
-  shape('pack', box(x, 54, 72, 52)),
+const pack = (x: number, banded: boolean): Shape[] => [
+  ...carton(x, 46, { w: 72, h: 52, band: banded ? 'p-band' : 'vg-no-band', label: false }),
   shape('vg-paper-line', `M${x + 8} 88h40M${x + 8} 97h26`),
 ];
-const band = (x: number): Shape => shape('pack-band', box(x, 62, 72, 14));
+/** The band of a box, drawn alone where it only appears in one state. */
+const band = (x: number): Shape => shape('p-band', box(x + 1, 55, 70, 11.4));
 
 // The centre that receives the report: a building with its door and its windows.
 const BUILDING: Shape[] = [
@@ -429,8 +437,8 @@ const PICTURES: Record<string, () => Picture> = {
     on: [...capsule(22, 65, 1.4), arrow(68, 75, 104, 75), shape('barrier', box(114, 28, 12, 96, 5)), shape('shine', 'M117.5 34v84')],
   }),
   lookalike: () => ({
-    base: [...pack(26), band(26), ...pack(132)],
-    off: [shape('pack-dot', disc(168, 71, 11))],
+    base: [...pack(26, true), ...pack(132, false)],
+    off: [shape('pack-dot', disc(168, 72, 11))],
     on: [band(132)],
   }),
   'vig-margin': () => ({

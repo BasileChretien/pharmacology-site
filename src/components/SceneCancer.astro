@@ -34,7 +34,7 @@ export const CANCER_SCENES = [
 ] as const;
 export type CancerSceneName = (typeof CANCER_SCENES)[number];
 
-import { arrow, box, capillary, ellipse, pill, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
+import { arrow, box, capillary, ellipse, figure, person as sharedPerson, pill, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
 
 interface Props {
   name: string;
@@ -62,10 +62,9 @@ const rails = (top: number, bottom: number, from = 14, to = 226): Shape[] => [
 ];
 const rungs = (xs: number[], top: number, bottom: number): Shape => shape('crs-axis', xs.map((x) => `M${x} ${top}V${bottom}`).join(''));
 /** A person: head and shoulders. */
-const person = (x: number, y: number, c = 'pain-skin', k = 1): Shape[] => [
-  shape(c, `M${x - 18 * k} ${y + 44 * k}Q${x - 18 * k} ${y + 16 * k} ${x} ${y + 16 * k}Q${x + 18 * k} ${y + 16 * k} ${x + 18 * k} ${y + 44 * k}Z`),
-  shape(c, disc(x, y, Math.round(11 * k))),
-];
+const person = (x: number, y: number, c = 'pain-skin', k = 1): Shape[] => [figure(x, y - 0.55 * k, c, 1.1 * k)];
+/** A patient drawn in full: the shared person, with the same place and height. */
+const patient = (x: number, y: number, k = 1): Shape[] => sharedPerson(x, y - 0.55 * k, { k: 1.1 * k });
 const flame = (x: number, y: number): Shape => shape('pain-flame', `M${x} ${y - 13}Q${x + 11} ${y - 1} ${x + 7} ${y + 8}Q${x} ${y + 15} ${x - 7} ${y + 8}Q${x - 11} ${y - 1} ${x} ${y - 13}Z`);
 const heart = (x: number, y: number, k = 1): Shape => shape('ans-heart', `M${x} ${y + 26 * k}Q${x - 34 * k} ${y + 4 * k} ${x - 28 * k} ${y - 14 * k}Q${x - 16 * k} ${y - 28 * k} ${x} ${y - 10 * k}Q${x + 16 * k} ${y - 28 * k} ${x + 28 * k} ${y - 14 * k}Q${x + 34 * k} ${y + 4 * k} ${x} ${y + 26 * k}Z`);
 const flake = (x: number, y: number, k = 14): Shape => shape('birth-antibody', `M${x} ${y - k}V${y + k}M${x - k} ${y - k / 2}L${x + k} ${y + k / 2}M${x + k} ${y - k / 2}L${x - k} ${y + k / 2}`);
@@ -182,7 +181,7 @@ const PICTURES: Record<CancerSceneName, Picture> = {
   },
   'cell-refit': {
     base: [arrow(92, 76, 134, 76)],
-    off: [...person(44, 40, 'pain-skin', 1.7), ...cell(182, 76, 28)],
+    off: [...patient(44, 40, 1.7), ...cell(182, 76, 28)],
     on: [...cell(44, 76, 28), shape('target', 'M36 40h16v10h-16zM36 102h16v10h-16zM8 68h10v16h-10z'), ...cell(196, 76, 30, true), shape('pain-crack', 'M188 52l8 14l-10 10l14 12'), shape('target', 'M150 68h12v16h-12z')],
   },
   'antibody-parcel': {
