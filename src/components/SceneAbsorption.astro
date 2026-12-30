@@ -51,9 +51,11 @@ const TRANSPORTER: Shape[] = [
 ];
 
 // The intestine: one tube folded on itself, drawn as an edge, a body and a light streak.
-const COILS = 'M14 92h60a7.5 7.5 0 0 1 0 15h-52a7.5 7.5 0 0 0 0 15h52a7.5 7.5 0 0 1 0 15h-60';
-const COIL_SHINE = 'M16 88.6h57M24 103.6h49M24 118.6h49M16 133.6h57';
-const COIL_FOLDS = [30, 46, 62].map((x) => `M${x} 86v12M${x - 4} 101v12M${x} 116v12M${x - 4} 131v12`).join('');
+// The small intestine: one tube that winds in loops of uneven size, from the top left to the bottom.
+const coil = (dy: number): string =>
+  `M-2 ${88 + dy}Q16 ${80 + dy} 30 ${90 + dy}T52 ${92 + dy}T74 ${88 + dy}Q90 ${97 + dy} 77 ${108 + dy}Q65 ${117 + dy} 50 ${108 + dy}T25 ${110 + dy}Q7 ${115 + dy} 14 ${129 + dy}Q22 ${141 + dy} 40 ${134 + dy}T68 ${131 + dy}Q85 ${135 + dy} 80 ${152 + dy}`;
+const COILS = coil(0);
+const COIL_SHINE = coil(-3.4);
 const LIVER = 'M100 56C99 40 116 31 138 31C158 31 176 37 177 49C178 58 168 62 156 66C142 71 132 84 116 86C104 87 101 72 100 56Z';
 const VEINS = 'M83 99C104 100 124 96 132 80M166 46C180 41 188 39 198 39';
 const BLOOD_CELLS: [number, number][] = [
@@ -116,7 +118,6 @@ const PICTURES: Record<string, Picture> = {
       shape('vein', VEINS),
       shape('gut-edge', COILS),
       shape('gut', COILS),
-      shape('gut-fold', COIL_FOLDS),
       shape('gut-shine', COIL_SHINE),
       shape('gall', 'M119 82q-7 9 0 15q7 -6 0 -15z'),
       shape('liver', LIVER),
