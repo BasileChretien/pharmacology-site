@@ -4,13 +4,13 @@ questions:
   - id: q-patch-seul
     type: qru
     tracks: [all]
-    stem: "Femme fictive de 53 ans, utérus en place, patch d'estradiol sans autre hormone depuis deux ans. Quel risque ?"
+    stem: "Femme fictive de 53 ans, utérus en place, patch d'estradiol sans autre hormone depuis deux ans. Quel risque un progestatif aurait-il évité ?"
     options:
-      - { text: "Une ostéoporose" }
+      - { text: "Un cancer du sein" }
       - { text: "Un cancer de l'endomètre", correct: true }
-      - { text: "Une hypothyroïdie" }
-      - { text: "Une grossesse extra-utérine" }
-    explanation: "Sans progestatif, la muqueuse de l'utérus s'épaissit. Le risque de cancer est multiplié par 2 à 12."
+      - { text: "Une phlébite" }
+      - { text: "Un accident vasculaire cérébral" }
+    explanation: "Sans progestatif, la muqueuse de l'utérus s'épaissit. Le risque de cancer est multiplié par 2 à 12. Le progestatif ne protège ni le sein ni les vaisseaux."
     sources: [rcp-estradiol-patch]
 
   - id: q-ci
@@ -41,7 +41,7 @@ questions:
       - { text: "Oui, par la peau seulement" }
       - { text: "Oui, pour protéger son cœur" }
       - { text: "Oui, avec la tibolone" }
-      - { text: "Non recommandé : il est trop tard pour commencer", correct: true }
+      - { text: "Non recommandé : plus de 10 ans après la ménopause", correct: true }
     explanation: "On ne débute pas plus de 10 ans après la ménopause. Et ce traitement ne se donne pas pour protéger le cœur."
     sources: [has-thm-2025]
 
@@ -50,11 +50,11 @@ questions:
     tracks: [all]
     stem: "Femme fictive de 54 ans, estradiol en comprimés depuis trois mois. Mollet gauche gonflé et douloureux. Que faire ?"
     options:
-      - { text: "Avis médical immédiat, pas de massage", correct: true }
-      - { text: "Masser et surélever la jambe" }
-      - { text: "Attendre le rendez-vous annuel" }
+      - { text: "Ne pas prendre le comprimé suivant, examen médical en urgence", correct: true }
+      - { text: "Continuer les comprimés, masser et surélever la jambe" }
+      - { text: "Continuer les comprimés jusqu'à la preuve du caillot" }
       - { text: "Ajouter de la progestérone" }
-    explanation: "Phlébite possible, surtout la première année. Si elle est confirmée, le traitement hormonal s'arrête."
+    explanation: "Phlébite possible, surtout la première année. On arrête l'hormone dès le soupçon, sans attendre la preuve, et on ne masse pas. Essoufflement ou malaise : le 15."
     sources: [rcp-estradiol-patch]
 
   - id: q-secheresse
@@ -84,13 +84,13 @@ questions:
   - id: q-foie
     type: qrm
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Fézolinétant : quels signes font arrêter et consulter vite ?"
+    stem: "Fézolinétant : quels signes font appeler le médecin immédiatement ?"
     options:
       - { text: "Des urines foncées", correct: true }
       - { text: "Une peau jaune", correct: true }
       - { text: "Des nuits difficiles la première semaine" }
-      - { text: "Une grande fatigue avec démangeaisons", correct: true }
-    explanation: "Ces signes évoquent une atteinte du foie. Elle est en général réversible à l'arrêt."
+      - { text: "Des démangeaisons inhabituelles", correct: true }
+    explanation: "Un seul de ces signes suffit : il évoque une atteinte du foie. On refait le bilan. On arrête dès 3 fois la limite haute des transaminases avec un signe. L'atteinte est en général réversible à l'arrêt."
     sources: [ema-veoza]
 
   - id: q-voie
@@ -146,7 +146,7 @@ questions:
       - { text: "Estradiol en patch et progestérone", correct: true }
       - { text: "Estradiol en patch, seul" }
       - { text: "Tibolone" }
-    explanation: "Hypertension : la voie orale est contre-indiquée. Utérus en place : il faut un progestatif."
+    explanation: "Hypertension : les spécialistes français, cités par la HAS, contre-indiquent la voie orale. Le RCP, lui, demande une surveillance étroite. Utérus en place : il faut un progestatif."
     sources: [has-thm-2025]
 
   - id: q-carbamazepine
@@ -170,17 +170,41 @@ questions:
       - { text: "Lui dire d'arrêter le gel ce soir" }
       - { text: "Lui faire prévenir le chirurgien et le médecin sans attendre", correct: true }
       - { text: "Attendre la veille de l'opération" }
-    explanation: "Avant une longue immobilisation prévue, on suspend 4 à 6 semaines avant. Le médecin décide de la date."
+    explanation: "Avant une longue immobilisation prévue, on suspend 4 à 6 semaines avant, et on reprend quand elle bouge normalement. Le médecin décide des dates."
     sources: [rcp-estradiol-patch]
 
   - id: q-meningiome
     type: qru
     tracks: [medecine, pharmacie, maieutique]
-    stem: "Femme fictive de 52 ans, nomégestrol depuis dix ans. Pourquoi revoir l'ordonnance ?"
+    stem: "Femme fictive de 52 ans, utérus en place, ménopausée, nomégestrol depuis dix ans avec son estradiol. Que propose le prescripteur ?"
     options:
-      - { text: "Risque de fracture atypique" }
-      - { text: "Risque de méningiome", correct: true }
-      - { text: "Risque d'hypoglycémie" }
-      - { text: "Risque d'allergie à l'arachide" }
-    explanation: "Nomégestrol, chlormadinone et médrogestone n'ont plus de place à la ménopause."
-    sources: [has-thm-2025]
+      - { text: "Le continuer, avec une IRM tous les deux ans" }
+      - { text: "Le remplacer par la progestérone", correct: true }
+      - { text: "Le remplacer par la chlormadinone" }
+      - { text: "Garder l'estradiol seul" }
+    explanation: "Nomégestrol, chlormadinone et médrogestone augmentent le risque de méningiome : plus de place à la ménopause. On vérifie aussi ses IRM passées. Utérus en place : l'estradiol seul ne va pas."
+    sources: [has-thm-2025, ansm-progestatifs-meningiome]
+
+  - id: q-tamoxifene
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Femme fictive de 55 ans sous tamoxifène, bouffées pénibles. On vient de lui prescrire de la paroxétine contre les bouffées. Que faire ?"
+    options:
+      - { text: "La délivrer : elle ne contient pas d'hormone" }
+      - { text: "Lui dire d'arrêter le tamoxifène" }
+      - { text: "Appeler le prescripteur pour changer la paroxétine", correct: true }
+      - { text: "La remplacer par la fluoxétine" }
+    explanation: "Paroxétine et fluoxétine bloquent le CYP2D6 : le produit actif du tamoxifène chute de 65 à 75 %. Les gynécologues écartent aussi la sertraline. Le tamoxifène, lui, ne s'arrête pas."
+    sources: [rcp-tamoxifene, cngof-gemvi-maturitas-2022]
+
+  - id: q-gel-enfant
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive met son gel d'estradiol sur le bras, puis porte son petit-fils aussitôt, bras nus contre lui. Que lui dire ?"
+    options:
+      - { text: "Laver la peau de l'enfant à l'eau et au savon ; ensuite, couvrir la zone", correct: true }
+      - { text: "Rien : le gel ne traverse que la peau de l'adulte" }
+      - { text: "Mettre le gel sur les seins, loin de l'enfant" }
+      - { text: "Laver l'enfant seulement s'il a une rougeur" }
+    explanation: "L'hormone passe d'une peau à l'autre. Des enfants ont eu des seins qui poussent ou une puberté trop tôt. Après le gel : mains lavées, zone couverte, pas de peau à peau pendant au moins 1 heure."
+    sources: [rcp-oestrodose, rcp-estreva]

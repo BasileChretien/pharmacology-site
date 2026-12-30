@@ -10,7 +10,7 @@ questions:
       - { text: "Ulipristal 30 mg" }
       - { text: "DIU au cuivre", correct: true }
       - { text: "Les deux comprimés ensemble" }
-    explanation: "Le cuivre n'est pas détruit par le foie. À défaut, lévonorgestrel 3 mg."
+    explanation: "Le cuivre n'est pas détruit par le foie. À défaut : lévonorgestrel 3 mg, soit deux comprimés de 1,5 mg ensemble."
     sources: [contraception-cngof-2018, rcp-norlevo, ema-ellaone]
 
   - id: q-cu-4j
@@ -52,14 +52,14 @@ questions:
   - id: q-cu-oubli
     type: qru
     tracks: [medecine, pharmacie, infirmier, maieutique]
-    stem: "Pilule combinée, 4e comprimé de la plaquette oublié depuis 30 heures, rapport la veille. Quel comprimé d'urgence plutôt ?"
+    stem: "Pilule combinée, 4e comprimé de la plaquette en retard de 20 heures, rapport la veille. Quel comprimé d'urgence plutôt ?"
     options:
       - { text: "L'ulipristal, car il agit plus longtemps" }
       - { text: "L'ulipristal, puis la pilule doublée" }
       - { text: "Aucun, la pilule suivante suffit" }
       - { text: "Le lévonorgestrel, et elle reprend sa pilule", correct: true }
-    explanation: "L'ulipristal et le progestatif de la pilule peuvent s'affaiblir l'un l'autre."
-    sources: [contraception-cngof-2018, ema-ellaone]
+    explanation: "L'ulipristal et le progestatif de la pilule peuvent s'affaiblir l'un l'autre. Elle prend le comprimé oublié tout de suite, même si cela en fait deux le même jour, et met un préservatif jusqu'aux règles suivantes."
+    sources: [contraception-cngof-2018, ema-ellaone, rcp-norlevo, has-contraception-2020]
 
   - id: q-cu-lait
     type: qru
@@ -67,10 +67,10 @@ questions:
     stem: "Elle allaite, rapport il y a 24 heures, elle préfère un comprimé. Que conseiller ?"
     options:
       - { text: "Ulipristal, puis tétée une heure après" }
-      - { text: "Lévonorgestrel juste après une tétée, puis 8 heures sans donner ce lait", correct: true }
+      - { text: "Lévonorgestrel juste après une tétée, puis 8 heures sans allaiter", correct: true }
       - { text: "Lévonorgestrel, puis arrêt définitif de l'allaitement" }
       - { text: "Aucun comprimé tant qu'elle allaite" }
-    explanation: "Après l'ulipristal, il faudrait tirer et jeter le lait une semaine."
+    explanation: "Le lait tiré pendant ces 8 heures est jeté. Après l'ulipristal, il faudrait le tirer et le jeter une semaine."
     sources: [has-contraception-urgence-2019, rcp-norlevo]
 
   - id: q-cu-ret
@@ -82,7 +82,7 @@ questions:
       - { text: "Du paracétamol et un rendez-vous dans la semaine" }
       - { text: "Les urgences, tout de suite", correct: true }
       - { text: "Attendre encore une semaine" }
-    explanation: "Il faut exclure une grossesse hors de l'utérus."
+    explanation: "Il faut exclure une grossesse hors de l'utérus. Un saignement ne l'écarte pas."
     sources: [rcp-norlevo, has-contraception-urgence-2019]
 
   - id: q-cu-impc
@@ -134,5 +134,29 @@ questions:
       - { text: "Lévonorgestrel 3 mg, puis ulipristal le lendemain" }
       - { text: "DIU au cuivre, avant la 120e heure", correct: true }
       - { text: "Un test de grossesse dans trois semaines, sans autre mesure" }
-    explanation: "L'inducteur compte encore 4 semaines après l'arrêt. À 80 heures, le lévonorgestrel a dépassé son délai. Le cuivre n'est pas touché."
+    explanation: "L'inducteur compte encore 4 semaines après l'arrêt. À 80 heures, le lévonorgestrel a dépassé son délai. Le cuivre n'est pas touché. Les 6 mois de prudence après la rifampicine concernent la contraception régulière."
     sources: [ema-ellaone, contraception-cngof-2018, has-contraception-urgence-2019]
+
+  - id: q-cu-deux
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Pilule combinée, un comprimé en retard de 20 heures. Dernier rapport il y a 90 heures. Quel est le meilleur moyen d'urgence ?"
+    options:
+      - { text: "Le lévonorgestrel, parce qu'elle prend une pilule" }
+      - { text: "Le DIU au cuivre, avant la 120e heure", correct: true }
+      - { text: "Aucun : la pilule reprise suffit" }
+      - { text: "Le lévonorgestrel et l'ulipristal ensemble" }
+    explanation: "À 90 heures, le lévonorgestrel a dépassé son délai. L'ulipristal et la pilule se gênent : il ne vient qu'à défaut, et elle continue alors sa pilule. Le cuivre règle les deux problèmes."
+    sources: [contraception-cngof-2018, rcp-norlevo, ema-ellaone]
+
+  - id: q-cu-upa5
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Ulipristal pris lundi. Elle veut commencer une pilule. Que conseiller, par prudence ?"
+    options:
+      - { text: "La commencer mardi, sans préservatif" }
+      - { text: "La commencer lundi soir, en doublant la dose" }
+      - { text: "La commencer samedi, sans préservatif" }
+      - { text: "La commencer samedi, avec un préservatif jusqu'aux règles suivantes", correct: true }
+    explanation: "Une hormone reprise moins de 5 jours après peut affaiblir l'ulipristal. L'ulipristal peut aussi affaiblir la pilule : le préservatif couvre ce temps."
+    sources: [rcp-microval, rcp-depo-provera, ansm-thesaurus-2023, ema-ellaone]
