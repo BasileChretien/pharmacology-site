@@ -66,8 +66,11 @@ domain. To do it again, or for another domain:
 2. Scaleway: the project `pharmacocampus`, apart from the others of the organization, on the
    Essential plan, with the domain added under Transactional Email. The DNS is at Name.com, so the
    SPF, DKIM and DMARC records are copied there by hand from the console; keep a single SPF record.
-   The MX record the console also lists is left out: it is not required, and mail sent to an
-   address of the domain, such as a contact address, would be lost.
+   The MX record the console also lists is left out: it is not required, and it would take the
+   mail sent to the domain's own addresses. Those go through Name.com's free e-mail forwarding,
+   which sets its MX records itself: `contact@pharmacocampus.app`, since 2026-12-30. Adding a
+   forwarding there also adds a second SPF record, `v=spf1 a mx ~all`, which makes both invalid:
+   delete it at once, and keep Scaleway's.
 3. The IAM application `pharmacocampus-smtp`, with the policy `pharmacocampus-smtp-send`: the
    permission set `TransactionalEmailEmailSmtpCreate`, on that project only. Its API key's secret
    is the SMTP password: it goes into Supabase only, never into the site, the repository or a chat.
