@@ -32,10 +32,10 @@ questions:
     options:
       - { text: "Après une semaine" }
       - { text: "Au troisième jour sans selle" }
-      - { text: "Seulement après 70 ans" }
+      - { text: "Quand le patient se plaint de son ventre" }
       - { text: "Le premier jour", correct: true }
-    explanation: "L'intestin ne s'habitue pas à l'opioïde : le laxatif est systématique."
-    sources: [has-opioides-2022, constipation-snfcp-2017]
+    explanation: "L'intestin ne s'habitue pas à l'opioïde. Le RCP de la morphine demande un traitement préventif systématique, une fois l'occlusion écartée."
+    sources: [rcp-skenan]
 
   - id: q-la-assoc
     type: qrm
@@ -52,13 +52,13 @@ questions:
   - id: q-la-paraf
     type: qru
     tracks: [all]
-    stem: "Patient de 80 ans qui fait des fausses routes. Quel laxatif éviter ?"
+    stem: "Patient de 80 ans qui fait des fausses routes. Ses boissons ne sont pas épaissies. Quel laxatif est contre-indiqué ?"
     options:
       - { text: "Macrogol" }
       - { text: "Paraffine", correct: true }
       - { text: "Lactulose" }
       - { text: "Suppositoire" }
-    explanation: "L'huile inhalée abîme le poumon. Attention aussi au macrogol si ses boissons sont épaissies à l'amidon : elles redeviennent liquides."
+    explanation: "L'huile inhalée abîme le poumon. Si ses boissons étaient épaissies à l'amidon, le macrogol poserait aussi problème : elles redeviendraient liquides."
     sources: [rcp-paraffine, rcp-macrogol]
 
   - id: q-la-delai
@@ -82,8 +82,8 @@ questions:
       - { text: "Lavement" }
       - { text: "Ispaghul" }
       - { text: "Le 15", correct: true }
-    explanation: "Occlusion possible : tout laxatif est contre-indiqué."
-    sources: [rcp-macrogol, rcp-bisacodyl]
+    explanation: "Occlusion possible : tout laxatif est contre-indiqué, et il faut un scanner sans attendre. Un fécalome donne plutôt des fuites liquides et une masse dure au toucher rectal ; le médecin tranche."
+    sources: [rcp-macrogol, rcp-bisacodyl, constipation-snfcp-2017]
 
   - id: q-la-k
     type: qru
@@ -94,7 +94,7 @@ questions:
       - { text: "Fer" }
       - { text: "Zinc" }
       - { text: "Iode" }
-    explanation: "Il part avec les selles liquides. Trop bas, il allonge le QT et favorise les torsades de pointes."
+    explanation: "Il part avec les selles liquides. Trop bas, il allonge le QT et favorise les torsades de pointes. On arrête le bisacodyl ; prise de sang et ECG le jour même. Malaise ou syncope : le 15 (délais : conseil du site)."
     sources: [rcp-bisacodyl]
 
   - id: q-la-perip
@@ -106,8 +106,8 @@ questions:
       - { text: "Lopéramide" }
       - { text: "Naloxégol", correct: true }
       - { text: "Prucalopride" }
-    explanation: "Il passe très peu dans le cerveau."
-    sources: [ema-naloxegol, ema-methylnaltrexone]
+    explanation: "Il passe très peu dans le cerveau. La naloxone injectée y entre : la douleur reviendrait. Le prucalopride ne déplace pas l'opioïde."
+    sources: [ema-naloxegol, ema-methylnaltrexone, ema-prucalopride]
 
   - id: q-la-gross
     type: qru
@@ -118,19 +118,19 @@ questions:
       - { text: "Macrogol", correct: true }
       - { text: "Paraffine pendant trois mois" }
       - { text: "Lavement au phosphate" }
-    explanation: "Le bisacodyl est déconseillé pendant la grossesse."
-    sources: [constipation-snfcp-2017, rcp-bisacodyl]
+    explanation: "Le macrogol est un premier choix. Le bisacodyl est déconseillé pendant la grossesse, et l'on évite de préférence le lavement au phosphate."
+    sources: [constipation-snfcp-2017, rcp-bisacodyl, rcp-normacol]
 
   - id: q-la-dent
     type: qru
     tracks: [odontologie, medecine, pharmacie]
-    stem: "Codéine prescrite après une chirurgie de la bouche. Que manque-t-il sur l'ordonnance ?"
+    stem: "Codéine prescrite après une chirurgie de la bouche. La HAS demande de toujours prévenir un effet indésirable des opioïdes, au besoin avec un médicament. Quel médicament ?"
     options:
       - { text: "Un antiacide" }
       - { text: "Un antihistaminique" }
       - { text: "Un antibiotique, d'office" }
-      - { text: "Un laxatif osmotique", correct: true }
-    explanation: "Toute ordonnance d'opioïde comporte un laxatif."
+      - { text: "Un laxatif", correct: true }
+    explanation: "La codéine est un opioïde : elle constipe. La HAS demande de toujours prévenir la constipation, au besoin avec un laxatif. Conseil du site : écrire tout de suite un laxatif osmotique sur l'ordonnance, à prendre dès que le transit ralentit, comme les proctologues le font dans le cancer."
     sources: [has-opioides-2022, constipation-snfcp-2017]
 
   - id: q-la-qroc
@@ -164,3 +164,35 @@ questions:
       - { text: "Le potassium monte" }
     explanation: "Le macrogol annule l'effet de l'amidon. On appelle le prescripteur ou le pharmacien pour changer l'un des deux."
     sources: [rcp-macrogol]
+
+  - id: q-la-phos
+    type: qru
+    tracks: [infirmier, medecine, pharmacie]
+    stem: "Femme de 86 ans, clairance de la créatinine à 22 mL/min, selle dure bloquée dans le rectum, pas d'occlusion. Quel lavement est contre-indiqué ?"
+    options:
+      - { text: "Le lavement à l'eau" }
+      - { text: "Le lavement au phosphate", correct: true }
+      - { text: "Le petit lavement au sorbitol" }
+      - { text: "Aucun des trois" }
+    explanation: "L'insuffisance rénale est sévère : le phosphate s'accumule et le calcium baisse. Le petit lavement au sorbitol serait contre-indiqué, lui, si elle prenait une résine contre le potassium."
+    sources: [rcp-normacol, rcp-microlax, constipation-snfcp-2017]
+
+  - id: q-la-prepa
+    type: qru
+    tracks: [all]
+    stem: "Coloscopie sous anesthésie générale dans deux semaines. La patiente, diabétique, prend une gliflozine et une insuline lente. Quel repère est juste ?"
+    options:
+      - { text: "Arrêter les deux le matin de l'examen" }
+      - { text: "Continuer la gliflozine, arrêter l'insuline lente la veille" }
+      - { text: "Dernière gliflozine 3 jours avant, insuline lente maintenue", correct: true }
+      - { text: "Arrêter les deux 3 jours avant" }
+    explanation: "À jeun, la gliflozine expose à l'acidocétose. L'insuline lente est maintenue, parfois à dose réduite la veille au soir. La patiente n'arrête rien seule : elle demande une consigne écrite."
+    sources: [sfar-diabete-2025, fmcgastro-perioperatoire-2022]
+
+  - id: q-la-mntx
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Exercice fictif. Soins palliatifs, 50 kg, clairance de la créatinine à 20 mL/min. La méthylnaltrexone se donne alors à la moitié de 0,15 mg/kg. Quelle dose par injection, en mg ?"
+    answer: "3,75"
+    explanation: "0,15 / 2 = 0,075 mg/kg, puis 0,075 × 50 = 3,75 mg, prélevés au flacon. Sans insuffisance rénale sévère, ce patient recevrait 8 mg : garder 8 mg serait plus du double de la bonne dose."
+    sources: [ema-methylnaltrexone]

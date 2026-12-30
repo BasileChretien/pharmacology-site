@@ -4,12 +4,12 @@ questions:
   - id: q-di-noe
     type: qru
     tracks: [all]
-    stem: "Nourrisson de 8 mois avec diarrhée. On lui donne de l'eau et du soda. Pourquoi se déshydrate-t-il ?"
+    stem: "Nourrisson de 8 mois avec diarrhée. Il boit bien, mais de l'eau et du soda. Pourquoi se déshydrate-t-il ?"
     options:
       - { text: "Il boit trop" }
       - { text: "Il manque du sel, dans la bonne proportion avec le sucre", correct: true }
-      - { text: "L'eau est trop froide" }
-      - { text: "Le lait empêche l'eau d'entrer" }
+      - { text: "Le soda contient trop de sel" }
+      - { text: "Il ne lui manque que du sucre" }
     explanation: "Sel et sucre entrent ensemble et l'eau les suit."
     sources: [rehydratation-gfhgnp-2022, rdp-sro-2020]
 
@@ -22,7 +22,7 @@ questions:
       - { text: "Yeux creux", correct: true }
       - { text: "Nez qui coule" }
       - { text: "Très peu de couches mouillées", correct: true }
-    explanation: "Aucun signe ne suffit seul. Trois ensemble : hôpital."
+    explanation: "Trois signes ensemble : hôpital, sans attendre. Un ou deux : SRO, et surveillance de quelques heures, aux urgences ou chez un médecin. Un seul signe grave, comme un enfant difficile à réveiller : le 15."
     sources: [rehydratation-gfhgnp-2022, rehydratation-oms-msf-2025]
 
   - id: q-di-sang
@@ -90,7 +90,7 @@ questions:
       - { text: "Jeûne de 24 heures" }
       - { text: "Antiémétique" }
       - { text: "Solution de réhydratation, et repas habituels", correct: true }
-    explanation: "Le lopéramide en gélule est contre-indiqué avant 8 ans."
+    explanation: "La réhydratation évite le danger, et l'enfant continue de manger. Le lopéramide en gélule est contre-indiqué avant 8 ans."
     sources: [rehydratation-gfhgnp-2022, rcp-loperamide]
 
   - id: q-di-prep
@@ -111,11 +111,11 @@ questions:
     stem: "Douleur du ventre fixe depuis 6 heures, 38,5 °C, ventre dur. Donner du phloroglucinol ?"
     options:
       - { text: "Oui, 2 comprimés" }
-      - { text: "Oui, 6 comprimés d'un coup" }
-      - { text: "Non : ce n'est pas une simple crampe, avis médical urgent", correct: true }
+      - { text: "Oui, puis revoir demain si la douleur persiste" }
+      - { text: "Non : ce n'est pas une simple crampe, on appelle le 15", correct: true }
       - { text: "Oui, avec du lopéramide" }
-    explanation: "Un antispasmodique soulage des spasmes. Il ne doit pas retarder un diagnostic."
-    sources: [rcp-phloroglucinol]
+    explanation: "Un ventre dur fait craindre une péritonite : c'est une urgence chirurgicale. Un antispasmodique ne doit pas retarder le diagnostic."
+    sources: [rdp-douleurs-adulte-2019]
 
   - id: q-di-mater
     type: qru
@@ -134,12 +134,12 @@ questions:
     tracks: [reeducation, odontologie, maieutique, infirmier]
     stem: "Personne de 82 ans, diarrhée depuis deux jours, confuse, vertiges debout. Que faire ?"
     options:
-      - { text: "Séance habituelle" }
-      - { text: "Lui conseiller moins de boisson" }
-      - { text: "Revoir la semaine prochaine" }
-      - { text: "Pas d'effort, avis médical le jour même", correct: true }
-    explanation: "Confusion et vertiges font craindre une déshydratation. Ses médicaments sont peut-être à revoir."
-    sources: [rcp-loperamide, has-hta-2016]
+      - { text: "La faire boire, et la revoir demain" }
+      - { text: "Lui donner du lopéramide" }
+      - { text: "Rendez-vous médical dans la semaine" }
+      - { text: "Appeler le 15", correct: true }
+    explanation: "Une confusion nouvelle est une urgence médicale. Avec une diarrhée, elle fait craindre une déshydratation grave. On note ses médicaments : certains sont à suspendre."
+    sources: [has-confusion-2009, rdp-deshydratation-age-2026, sante-fr-deshydratation]
 
   - id: q-di-fievre
     type: qru
@@ -147,7 +147,7 @@ questions:
     stem: "Adulte : diarrhée et 39,5 °C, sans sang visible. Il demande du lopéramide. Que répondre ?"
     options:
       - { text: "Oui, puisqu'il n'y a pas de sang" }
-      - { text: "Non : une forte fièvre suffit à s'abstenir, médecin le jour même", correct: true }
+      - { text: "Non : la fièvre suffit à s'abstenir, médecin le jour même", correct: true }
       - { text: "Oui, à demi-dose" }
       - { text: "Non, plutôt du racécadotril" }
     explanation: "La fièvre fait craindre un germe invasif. Le racécadotril est exclu aussi."
@@ -156,14 +156,14 @@ questions:
   - id: q-di-lope-e
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Enfant de 10 ans, diarrhée sans fièvre ni sang. Quelle première dose de lopéramide 2 mg ?"
+    stem: "Enfant de 10 ans, diarrhée sans fièvre ni sang. Le médecin prescrit du lopéramide 2 mg. Quelle première dose ?"
     options:
-      - { text: "Aucune : interdit avant 15 ans" }
+      - { text: "Une demi-gélule" }
       - { text: "2 gélules" }
       - { text: "4 gélules" }
       - { text: "1 gélule", correct: true }
-    explanation: "1 gélule d'abord, puis 1 après chaque selle liquide, 6 au plus par jour. La réhydratation reste l'essentiel."
-    sources: [rcp-loperamide]
+    explanation: "1 gélule d'abord, puis 1 après chaque selle non moulée, 6 au plus par jour. Sans ordonnance, il n'en aurait pas : dès 15 ans seulement. La réhydratation reste l'essentiel."
+    sources: [rcp-loperamide, rcp-imodiumcaps]
 
   - id: q-di-medic
     type: qrm
@@ -174,5 +174,25 @@ questions:
       - { text: "Diurétique avec un IEC", correct: true }
       - { text: "Lithium", correct: true }
       - { text: "Collyre de larmes artificielles" }
-    explanation: "La perte d'eau et de sel les rend dangereux : rein, acidose lactique, surdosage en lithium. Sous lithium, on appelle tout de suite, sans prendre la prise suivante."
+    explanation: "La perte d'eau et de sel les rend dangereux : rein, acidose lactique, surdosage en lithium. Metformine : pas de prise suivante, et on appelle. Lithium : pas de prise suivante non plus, et on appelle tout de suite."
     sources: [rcp-metformine, has-hta-2016, rcp-lithium-lp]
+
+  - id: q-di-grave
+    type: qru
+    tracks: [all]
+    stem: "Enfant de 2 ans, diarrhée depuis hier. Un seul signe : il est endormi et difficile à réveiller. Que faire ?"
+    options:
+      - { text: "Médecin le jour même : il n'a qu'un signe" }
+      - { text: "Le laisser dormir, et proposer la SRO au réveil" }
+      - { text: "Appeler le 15 tout de suite", correct: true }
+      - { text: "Attendre un deuxième signe" }
+    explanation: "La gravité passe avant le nombre. Un seul signe grave suffit pour appeler le 15."
+    sources: [rehydratation-oms-msf-2025]
+
+  - id: q-di-poids
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Enfant fictif pesé 10 kg il y a une semaine, 9,1 kg aujourd'hui sur la même balance. Quelle perte de poids, en % ?"
+    answer: "9"
+    explanation: "10 − 9,1 = 0,9 kg ; 0,9 ÷ 10 × 100 = 9 %. Au-delà de 8 %, c'est l'hôpital, et les signes cliniques comptent toujours."
+    sources: [pilly-176-2020]
