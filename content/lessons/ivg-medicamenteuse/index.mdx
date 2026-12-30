@@ -61,10 +61,50 @@ sources:
     publisher: "ANSM, base de données publique des médicaments"
     url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68484547/extrait"
     accessed: 2026-12-23
-updated: 2026-12-29
+  - id: ivg-guide-patiente-2024
+    title: "Interruption volontaire de grossesse (IVG), dossier-guide, 2024"
+    publisher: "Ministère chargé de la santé, ivg.gouv.fr"
+    url: "https://ivg.gouv.fr/sites/ivg/files/2024-04/guide%20IVG%202024_0.pdf"
+    accessed: 2026-12-30
+  - id: ivg-guide-pro-2024
+    title: "Interruption volontaire de grossesse médicamenteuse hors établissement de santé, guide pour les professionnels, 2024"
+    publisher: "Ministère chargé de la santé, ivg.gouv.fr"
+    url: "https://ivg.gouv.fr/sites/ivg/files/2025-06/guide%20Pro%20IVG%20med%202024.pdf"
+    accessed: 2026-12-30
+  - id: ansm-cpc-misoprostol-2023
+    title: "Cadre de prescription compassionnelle du misoprostol (Gymiso, MisoOne) dans l'IVG à la 8e et à la 9e semaine d'aménorrhée : protocole, version 2, mars 2023 (cadre renouvelé le 19 février 2025)"
+    publisher: "ANSM"
+    url: "https://ansm.sante.fr/uploads/2023/03/10/20230310-cpc-gymiso-et-misoone-put-ivg-medicamenteuse.pdf"
+    accessed: 2026-12-30
+  - id: has-ivg-argumentaire-2021
+    title: "Interruption volontaire de grossesse par méthode médicamenteuse, mise à jour : argumentaire scientifique, mars 2021"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2021-03/reco406_argumentaire_ivg_medicamenteuse_mel.pdf"
+    accessed: 2026-12-30
+  - id: rcp-doliprane
+    title: "Doliprane 1 000 mg, comprimé (paracétamol) : résumé des caractéristiques du produit, version du 25 août 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60234100/extrait"
+    accessed: 2026-12-23
+  - id: sp-violences-2026
+    title: "Violences conjugales, page vérifiée le 1er décembre 2026"
+    publisher: "Service Public, Direction de l'information légale et administrative"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F12544"
+    accessed: 2026-12-29
+  - id: cnom-article-44-2026
+    title: "Code de déontologie médicale, article 44 : personne victime de violences, modifié par le décret du 27 juillet 2026"
+    publisher: "Conseil national de l'Ordre des médecins"
+    url: "https://www.conseil-national.medecin.fr/code-deontologie/devoirs-patients-art-32-55/article-44-victime-violences"
+    accessed: 2026-12-30
+  - id: has-maltraitance-enfant-2017
+    title: "Maltraitance chez l'enfant : repérage et conduite à tenir, fiche mémo, octobre 2014, mise à jour en juillet 2017"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2014-11/fiche_memo_maltraitance_enfant.pdf"
+    accessed: 2026-12-30
+updated: 2026-12-30
 ---
 
-Nora, 27 ans, personnage fictif, appelle le numéro qu'on lui a donné. Elle a pris le premier comprimé mardi, les deux autres jeudi à 9 heures. Il est 14 heures.
+Nora, 27 ans, personnage fictif, appelle le numéro qu'on lui a donné. Elle a pris le premier comprimé mardi à midi, les deux autres jeudi à 9 heures. Il est 14 heures.
 
 « Je saigne beaucoup, j'ai des crampes. **Est-ce que c'est normal ?** Je change de protection toutes les deux heures. »
 
@@ -102,7 +142,13 @@ La **progestérone** garde la grossesse : elle tient la muqueuse de l'utérus et
   ]}
 />
 
-**Pourquoi attendre entre les deux ?** Il faut du temps pour que l'utérus devienne sensible. L'un sans l'autre échoue bien plus souvent. Ensemble, ils échouent dans **1,3 à 7,5 %** des cas, tous échecs comptés [[3]](#source-rcp-mifegyne). Avant 7 semaines, la grossesse **continue** dans environ **1 %** des cas [[1]](#source-has-ivg-2021).
+**Pourquoi attendre entre les deux ?** Il faut du temps pour que l'utérus devienne sensible. C'est leur **association** qui interrompt la grossesse : on prend toujours les deux [[12]](#source-ivg-guide-patiente-2024).
+
+**Ensemble, ils réussissent environ 95 fois sur 100.** Les échecs, **1,3 à 7,5 %** des cas, sont de trois sortes [[3]](#source-rcp-mifegyne) :
+
+- la grossesse s'est arrêtée, mais tout n'est pas sorti (**expulsion incomplète**) : 1,3 à 4,6 % ;
+- la grossesse **continue** : 0 à 1,5 % ; environ 1 % jusqu'à 49 jours avec les doses de l'AMM [[1]](#source-has-ivg-2021) ;
+- un saignement qui oblige à un geste dans l'utérus : 0 à 1,4 %.
 
 <Verif
   question="Pourquoi la mifépristone se donne-t-elle avant le misoprostol ?"
@@ -122,33 +168,42 @@ On compte en **semaines d'aménorrhée** (**SA**) : les semaines depuis le premi
   items={[
     { label: "Jusqu'à 49 jours", tick: "7 SA", text: "Médicaments. 400 µg de misoprostol suffisent." },
     { label: "De 50 à 63 jours", tick: "9 SA", text: "Médicaments encore. La dose de misoprostol double : 800 µg. La douleur augmente avec l'âge de la grossesse." },
-    { label: "Après 63 jours", tick: "16 SA", text: "Méthode instrumentale : une aspiration, à l'hôpital ou dans un centre autorisé." },
+    { label: "Après 63 jours", tick: "16 SA", text: "Méthode instrumentale, jusqu'à 16 SA : une aspiration, à l'hôpital, en clinique ou dans un centre de santé autorisé." },
   ]}
 />
 
-Délais : [[2]](#source-sp-ivg-2025) [[1]](#source-has-ivg-2021).
+Délais : [[2]](#source-sp-ivg-2025) [[1]](#source-has-ivg-2021). **IVG instrumentale** : on ouvre le col, puis on aspire le contenu de l'utérus. Le geste dure une dizaine de minutes, sous anesthésie locale ou générale. Limite : **16 SA**, soit 14 semaines de grossesse [[2]](#source-sp-ivg-2025).
 
-| Terme | Mifépristone (avalée) | Misoprostol, **24 à 48 heures après** | Statut |
+| Terme | Mifépristone (avalée) | Puis misoprostol | Statut |
 | --- | --- | --- | --- |
-| **Avant 7 SA** | **600 mg** (3 comprimés) | **400 µg avalés** (2 comprimés) | autorisé (AMM) |
-| **Avant 7 SA** | **200 mg** (1 comprimé) | **400 µg** contre la joue ou sous la langue | recommandé par la HAS, **hors AMM** |
-| **De 7 à 9 SA** | **200 mg** | **800 µg** (4 comprimés) contre la joue ou sous la langue, en une fois | recommandé par la HAS, **hors AMM** |
+| **Jusqu'à 49 jours** | **600 mg** (3 comprimés) | **400 µg avalés**, **36 à 48 heures** après | autorisé (AMM) |
+| **Jusqu'à 49 jours** | **200 mg** (1 comprimé) | **400 µg** contre la joue ou sous la langue, 24 à 48 heures après | recommandé par la HAS, **hors AMM** |
+| **De 50 à 63 jours** | **200 mg** (l'ANSM admet aussi 600 mg) | **800 µg** contre la joue ou sous la langue, **en une fois**, 24 à 48 heures après | recommandé par la HAS, **hors AMM**, encadré par l'ANSM |
 
-D'après [[1]](#source-has-ivg-2021) [[3]](#source-rcp-mifegyne) [[4]](#source-rcp-gymiso). **AMM** : autorisation de mise sur le marché. **HAS** : Haute Autorité de santé. **Hors AMM** : la femme en est informée.
+D'après [[1]](#source-has-ivg-2021) [[3]](#source-rcp-mifegyne) [[4]](#source-rcp-gymiso) [[14]](#source-ansm-cpc-misoprostol-2023). **AMM** : autorisation de mise sur le marché. **HAS** : Haute Autorité de santé. **ANSM** : l'agence du médicament. **Hors AMM** : la femme en est informée. Le misoprostol existe en comprimés de **200 µg** et de **400 µg** : on compte les microgrammes, pas les comprimés.
 
-**Pourquoi deux délais dans les textes ?** Les RCP (résumés des caractéristiques du produit) demandent **36 à 48 heures** entre les deux prises. La HAS, plus récente sur ce point, accepte dès **24 heures**. **Et avant 7 SA, quel schéma ?** Les deux sont recommandés : le choix dépend du protocole du centre. Après 7 SA, l'AMM ne prévoit que le **géméprost**, une autre prostaglandine, que la HAS ne recommande plus à cause de ses effets indésirables [[3]](#source-rcp-mifegyne) [[1]](#source-has-ivg-2021).
-
+- **Jusqu'à 49 jours, quel schéma ?** À l'examen, d'abord celui de l'AMM : 600 mg, puis 400 µg avalés. La HAS recommande aussi le second. En stage, on suit le protocole du centre.
+- **Quel délai ?** **36 à 48 heures** dans les RCP (résumés des caractéristiques du produit). La HAS et l'ANSM acceptent dès **24 heures**. Entre 36 et 48 heures, on respecte tous les textes.
+- **Pourquoi ne pas avaler le misoprostol après 49 jours ?** À ce terme, la grossesse continue plus souvent quand on l'avale [[15]](#source-has-ivg-argumentaire-2021).
+- **Pourquoi hors AMM ?** Après 49 jours, les RCP du misoprostol le **contre-indiquent** dans l'IVG [[4]](#source-rcp-gymiso) [[8]](#source-rcp-misoone). L'ANSM le **permet** quand même jusqu'à 63 jours, par un **cadre de prescription compassionnelle** : une permission officielle, hors AMM, renouvelée en 2025 [[14]](#source-ansm-cpc-misoprostol-2023).
 - **Contre la joue** : entre la joue et la gencive, **30 minutes**, puis on avale ce qui reste [[1]](#source-has-ivg-2021).
-- **Pas de misoprostol dans le vagin** : de très rares infections mortelles à *Clostridium sordellii* ont été décrites [[1]](#source-has-ivg-2021) [[3]](#source-rcp-mifegyne).
-- **Inducteur** : un médicament qui pousse le foie à détruire la mifépristone plus vite (rifampicine, carbamazépine, millepertuis). Il faut **600 mg**, pas 200 [[3]](#source-rcp-mifegyne).
+- **Pas de misoprostol dans le vagin** : de très rares infections mortelles à *Clostridium sordellii* ont été décrites [[1]](#source-has-ivg-2021). Le RCP en signale aussi après la voie de la joue [[3]](#source-rcp-mifegyne) : les signes d'alerte s'apprennent pour toutes.
+- **Inducteur** : un médicament qui pousse le foie à détruire la mifépristone plus vite (rifampicine, carbamazépine, phénytoïne, phénobarbital, millepertuis). Il faut **600 mg**, pas 200, **à tout terme** [[3]](#source-rcp-mifegyne). Le misoprostol garde la dose de son terme : **400 µg** jusqu'à 49 jours [[3]](#source-rcp-mifegyne), **800 µg** de 50 à 63 jours, car le protocole de l'ANSM admet 800 µg après 600 mg [[14]](#source-ansm-cpc-misoprostol-2023).
 
-**Elle vomit ?** Moins de **45 minutes** après la mifépristone : on redonne la dose [[3]](#source-rcp-mifegyne). Moins de **30 minutes** après le misoprostol avalé : on redonne aussi [[8]](#source-rcp-misoone). Contre la joue ou sous la langue, aucun délai n'est fixé dans ces textes : elle **appelle**.
+**Elle vomit ?** Elle appelle, elle ne reprend rien seule.
+
+| Ce qu'elle a vomi | Délai | Ce que fait le prescripteur |
+| --- | --- | --- |
+| **Mifépristone** | moins de **45 minutes** | nouvelle dose de **600 mg** [[3]](#source-rcp-mifegyne) |
+| **Misoprostol avalé** | moins de **30 minutes** | nouvelle dose de **400 µg** [[8]](#source-rcp-misoone) |
+| **Misoprostol 400 µg** contre la joue ou sous la langue | moins de **30 minutes** | il décide : elle le recontacte, le guide ne dit rien de plus [[12]](#source-ivg-guide-patiente-2024) |
+| **Misoprostol de 50 à 63 jours** (800 µg) | moins de **30 minutes** | il décide s'il faut une autre dose [[14]](#source-ansm-cpc-misoprostol-2023) |
 
 <Verif
   question="Grossesse de 8 semaines sans règles. Quelle dose de misoprostol la HAS recommande-t-elle ?"
   options={["800 µg contre la joue ou sous la langue", "400 µg avalés", "800 µg dans le vagin"]}
   correct={0}
-  explication="Après 7 semaines, la dose double et le comprimé fond dans la bouche. La voie vaginale est écartée."
+  explication="Après 49 jours, la dose double et le comprimé fond dans la bouche. La voie vaginale est écartée."
 />
 
 ## À qui on ne les donne pas
@@ -163,13 +218,13 @@ D'après [[1]](#source-has-ivg-2021) [[3]](#source-rcp-mifegyne) [[4]](#source-r
 | **Porphyrie** héréditaire (maladie rare de la fabrication de l'hème, que certains médicaments déclenchent) | mifépristone **contre-indiquée** |
 | **Allergie** à l'un des deux | **contre-indiqué** |
 | **DIU** (dispositif intra-utérin) en place | on le retire avant |
-| Trouble de la **coagulation** (maladie ou anticoagulant), **anémie** sévère | avis spécialisé avant de choisir la méthode |
+| Trouble de la **coagulation** (maladie ou anticoagulant), **anémie** | avis spécialisé avant de choisir la méthode : elle va perdre du sang, parfois beaucoup |
 | **Malnutrition**, insuffisance du **foie** ou du **rein** | les deux **déconseillés**, faute d'études : avis spécialisé |
 | **Réaction grave de la peau** pendant le traitement | arrêt immédiat ; on ne redonne pas la mifépristone |
 
 D'après [[3]](#source-rcp-mifegyne) [[4]](#source-rcp-gymiso).
 
-**Pourquoi l'asthme et la surrénale ?** La mifépristone bloque aussi le récepteur du **cortisol**. Chez une femme sous corticoïde au long cours, **même inhalé**, le corticoïde agit moins pendant **3 à 4 jours** : le prescripteur **adapte** le traitement avant [[3]](#source-rcp-mifegyne).
+**Pourquoi l'asthme et la surrénale ?** La mifépristone bloque aussi le récepteur du **cortisol**. Chez une femme sous corticoïde au long cours, **même inhalé**, le corticoïde agit moins pendant **3 à 4 jours**. Le RCP recommande d'**ajuster** le traitement, sans dire comment [[3]](#source-rcp-mifegyne) : le prescripteur le décide **avant** la prise.
 
 <Explorer
   title="Une molécule, deux récepteurs bloqués"
@@ -188,36 +243,62 @@ D'après [[3]](#source-rcp-mifegyne) [[4]](#source-rcp-gymiso).
 
 ## Ce qui va se passer
 
+**Le parcours, en quatre temps** [[2]](#source-sp-ivg-2025) [[13]](#source-ivg-guide-pro-2024) :
+
+1. **Information** : sa demande, le terme, les deux méthodes. On note le **premier dosage d'hCG** (hormone de grossesse) ou l'échographie : on en aura besoin au contrôle.
+2. **Consentement écrit**. Une adulte peut faire les deux premiers temps dans la même consultation.
+3. **Les deux médicaments**, au centre ou à la maison.
+4. **Contrôle**, du 14e au 21e jour après la mifépristone.
+
+**Qui, et où ?** Un **médecin** ou une **sage-femme**, à l'hôpital ou en clinique, en centre de santé, en centre de santé sexuelle ou au cabinet. En ville, ils ont signé une **convention** avec un hôpital. Ils remettent eux-mêmes les comprimés ; en **téléconsultation**, la pharmacie choisie par la femme les délivre [[2]](#source-sp-ivg-2025) [[13]](#source-ivg-guide-pro-2024).
+
 | Moment | Ce que la femme sent | Ce qu'on fait |
 | --- | --- | --- |
 | Après la mifépristone | souvent rien ; parfois un saignement | **on prend quand même** le misoprostol |
-| **3 à 4 heures** après le misoprostol | saignement plus fort que des règles, crampes | antalgique **pris avant** |
-| Même jour | nausées, vomissements, diarrhée, parfois frissons | passager ; l'expulsion se fait **dans les 4 heures** six fois sur dix, sinon dans les 24 à 72 heures |
-| Jours suivants | saignement qui diminue, **12 jours** environ | pas de geste particulier |
-| **14e au 21e jour** | contrôle | dosage d'**hCG** (hormone de grossesse) dans le sang, test d'urine **spécial** pour ce suivi, ou échographie |
+| **15 à 30 minutes avant** le misoprostol | rien encore | elle prend l'**antalgique** |
+| **3 à 4 heures** après le misoprostol | saignement plus fort que des règles, crampes | attendu ; elle n'est pas seule |
+| Même jour | nausées, vomissements, diarrhée, frissons, fièvre à **38 °C** | passe en **quelques heures** ; l'expulsion se fait **dans les 4 heures** six fois sur dix, sinon dans les 24 à 72 heures |
+| Jours suivants | saignement qui diminue, **12 jours en moyenne**, parfois une quinzaine | on compte les jours : au-delà de 12, elle appelle le centre |
+| **14e au 21e jour** | contrôle | examen et dosage d'**hCG** dans le sang, ou test d'urine **spécial** pour ce suivi, ou échographie |
 
-D'après [[1]](#source-has-ivg-2021) [[3]](#source-rcp-mifegyne).
+D'après [[1]](#source-has-ivg-2021) [[3]](#source-rcp-mifegyne) [[12]](#source-ivg-guide-patiente-2024).
 
-**Lire l'hCG.** Un test de grossesse ordinaire reste souvent positif : il ne sert pas à conclure. C'est la **chute** du taux depuis le début qui rassure. S'il a peu baissé : échographie.
+**Lire l'hCG.** Un test de grossesse ordinaire reste souvent positif : il ne sert pas à conclure. On **compare** le taux à celui du départ : c'est la **chute** qui rassure. Aucun texte français que nous avons lu ne fixe de pourcentage : le prescripteur juge. Au moindre doute : **échographie** [[3]](#source-rcp-mifegyne).
 
-**La douleur est prévue, donc traitée d'avance.** On prescrit à **toutes** : **ibuprofène**, et **paracétamol associé à la codéine ou à l'opium** [[1]](#source-has-ivg-2021). **Exceptions** : la codéine et l'opium sont contre-indiqués si elle **allaite**, et en cas d'**asthme** ou d'**insuffisance respiratoire** [[9]](#source-rcp-codeine) [[10]](#source-rcp-opium). Le prescripteur choisit alors un autre antalgique. L'ibuprofène est pris **avec** le misoprostol, sans attendre la douleur. L'ibuprofène ne gêne pas le misoprostol à dose unique [[3]](#source-rcp-mifegyne). Contre-indications habituelles : voir [les AINS](../ains/) et [les opioïdes](../opioides/).
+**La douleur est prévue, donc traitée d'avance.** Toutes repartent avec l'ordonnance des deux antalgiques [[1]](#source-has-ivg-2021). L'**ibuprofène** se prend **15 à 30 minutes avant** le misoprostol [[12]](#source-ivg-guide-patiente-2024). Le second, avec codéine **ou** opium, s'ajoute **si besoin** [[15]](#source-has-ivg-argumentaire-2021).
 
-**Le saignement ne prouve pas que tout est fini.** La grossesse peut continuer. C'est pourquoi le contrôle est indispensable. Si elle continue : aspiration. Le misoprostol a été lié à des **malformations** quand la grossesse se poursuit [[3]](#source-rcp-mifegyne) [[4]](#source-rcp-gymiso).
+| Médicament | Dose de l'adulte (RCP) | À qui on ne le donne pas |
+| --- | --- | --- |
+| **Ibuprofène** 400 mg | 1 comprimé, puis toutes les 6 à 8 heures si besoin ; **3 par jour** au plus [[7]](#source-rcp-ibuprofene) | **asthme** déjà déclenché par un AINS (anti-inflammatoire) ou l'aspirine, **ulcère, même ancien**, saignement ou perforation du tube digestif sous AINS, insuffisance sévère du rein, du foie ou du cœur ; **déconseillé** si elle allaite |
+| **Paracétamol 500 mg et codéine 30 mg** | 1 comprimé (2 si la douleur est intense), 6 heures entre deux prises ; en général **6 par jour** au plus ; **3 jours** au plus [[9]](#source-rcp-codeine) | **tout asthme**, **insuffisance respiratoire**, **allaitement**, moins de 12 ans |
+| **Paracétamol 500 mg et opium 25 mg** | 1 gélule, toutes les 4 à 6 heures ; en général **4 par jour** au plus [[10]](#source-rcp-opium) | **asthme**, **insuffisance respiratoire**, **allaitement**, moins de 15 ans |
 
-**Le 15, tout de suite :**
+- **Codéine ou opium, jamais les deux** : chacun contient du paracétamol. On compte **tout** le paracétamol : 4 g par jour au plus, 3 g chez certaines personnes [[10]](#source-rcp-opium).
+- **Elle allaite, ou elle a de l'asthme ?** Ni codéine ni opium : le **paracétamol seul** reste possible, même en allaitant [[16]](#source-rcp-doliprane). Asthme jamais déclenché par un AINS : l'ibuprofène n'est pas contre-indiqué, mais il peut provoquer une crise [[7]](#source-rcp-ibuprofene) : le prescripteur décide. Allaitement : un prescripteur peut choisir une cure courte d'ibuprofène, voir [l'allaitement](../allaitement-medicaments/).
+- **L'ibuprofène gêne-t-il le misoprostol ?** Le jour même, il ne diminue pas l'efficacité, d'après des données limitées [[3]](#source-rcp-mifegyne) [[8]](#source-rcp-misoone).
+- Autres contre-indications : voir [les AINS](../ains/) et [les opioïdes](../opioides/).
 
-- **plus de deux** protections par heure, pendant **deux heures** ;
-- malaise, pâleur, cœur qui bat vite ;
-- grande faiblesse avec vomissements ou diarrhée qui **durent**, **même sans fièvre** : une infection grave, très rare mais parfois mortelle, peut commencer ainsi.
+**Le saignement ne prouve pas que tout est fini.** La grossesse peut continuer. C'est pourquoi le contrôle est indispensable.
 
-**Le numéro du centre, le jour même :**
+- **Avant de commencer, elle doit savoir** que le misoprostol peut causer des **malformations** si la grossesse continue : tête, visage, membres. Le risque est multiplié par 3 ; il est d'environ 2 % sans ces médicaments [[4]](#source-rcp-gymiso).
+- **La grossesse continue, elle veut toujours l'arrêter** : aspiration [[1]](#source-has-ivg-2021).
+- **Elle veut la garder** : c'est son choix. Suivi dans un centre spécialisé, avec des échographies répétées de la tête et des membres [[4]](#source-rcp-gymiso).
+- **Dans les deux cas**, une fois ses soins organisés, on **déclare** au centre régional de [pharmacovigilance](../pharmacovigilance/) [[14]](#source-ansm-cpc-misoprostol-2023).
 
-- **fièvre**, ou froid et frissons qui durent ;
-- grand mal de ventre que les antalgiques ne calment pas ;
-- **aucun** saignement après le misoprostol ;
-- saignement qui dure **plus de 12 jours**.
+**Qui appeler ?** Une seule règle, la même pour tous les métiers :
 
-Repères de la notice et du RCP [[3]](#source-rcp-mifegyne). Personne ne répond au centre ? Le **15**.
+| Ce qu'elle a | Qui, et quand |
+| --- | --- |
+| **Plus de deux** protections **pleines** par heure, pendant **deux heures** | **le 15 ou les urgences, tout de suite** |
+| Malaise, pâleur, étourdissement, cœur qui bat vite | **le 15, tout de suite** |
+| Grande faiblesse, vomissements ou diarrhée qui **reviennent**, douleurs des muscles, **avec ou sans fièvre** : une infection grave, très rare mais parfois mortelle, peut commencer ainsi | **le 15, tout de suite** |
+| Douleur dans la poitrine, gêne pour respirer, confusion, signe d'AVC (accident vasculaire cérébral) : rares accidents du misoprostol | **le 15, tout de suite** |
+| **Plus de 38 °C**, ou froid et frissons, **les jours suivants** | elle appelle le centre **tout de suite** ; **examen le jour même** (conseil du site). Pas de réponse : les **urgences** |
+| Grand mal de ventre malgré les antalgiques | le centre **tout de suite**, ou les urgences |
+| **Pas saigné, ou très peu, 3 jours** après le misoprostol | le centre, sans attendre le contrôle. Avec une douleur d'un seul côté : les **urgences**, une grossesse extra-utérine est possible (conseil du site) |
+| Saignement **au-delà de 12 jours** | elle appelle le centre **ce jour-là, même s'il est léger** : l'expulsion est peut-être incomplète, ou une grossesse extra-utérine a pu passer inaperçue |
+
+D'après les notices et les RCP [[3]](#source-rcp-mifegyne) [[4]](#source-rcp-gymiso) [[8]](#source-rcp-misoone), et le guide du ministère [[12]](#source-ivg-guide-patiente-2024). **Attention** : l'ibuprofène peut **masquer** une infection [[7]](#source-rcp-ibuprofene). Une femme très faible sans fièvre reste une urgence.
 
 <Verif
   question="Elle saigne depuis le misoprostol et se sent bien. « Je saute le contrôle ? »"
@@ -226,38 +307,62 @@ Repères de la notice et du RCP [[3]](#source-rcp-mifegyne). Personne ne répond
   explication="Un saignement peut accompagner une grossesse qui continue ou une expulsion incomplète. Le contrôle se fait entre le 14e et le 21e jour."
 />
 
-## Rhésus négatif : la règle a changé
+## Rhésus négatif : des avis différents, une réponse
 
-Une femme **rhésus négatif** peut fabriquer des anticorps contre les globules rouges d'un fœtus rhésus positif. Ils menacent la grossesse **suivante**. Les **immunoglobulines anti-D** l'en empêchent.
+Une femme **rhésus négatif** peut fabriquer des anticorps contre les globules rouges d'un fœtus rhésus positif. Ils menacent la grossesse **suivante**. L'**immunoglobuline anti-D** l'en empêche.
 
-- En **2021**, la HAS demandait une injection de **200 µg** pour toute IVG [[1]](#source-has-ivg-2021).
-- En **2024**, le CNGOF (Collège national des gynécologues et obstétriciens français) recommande de **ne plus la faire avant 12 SA** : le risque est trop faible [[5]](#source-anti-d-cngof-2024). La recommandation est faible, la preuve très basse.
+**La réponse : on la donne, même avant 12 SA.** Le RCP [[11]](#source-rcp-rhophylac) et la HAS [[1]](#source-has-ivg-2021) le demandent.
 
-**À l'examen : on la donne**, comme le demandent la HAS et le RCP de l'anti-D [[11]](#source-rcp-rhophylac). En pratique, **on suit le protocole de son service**, et l'on sait dire pourquoi.
+- **Dose** : **300 µg** en une fois, selon le RCP [[11]](#source-rcp-rhophylac). La HAS écrit 200 µg [[1]](#source-has-ivg-2021).
+- **Voie** : dans la veine ou dans le muscle.
+- **Quand** : dans les **72 heures** après le début des saignements. IVG à la maison : **le jour de la mifépristone** [[1]](#source-has-ivg-2021).
+- **Délai dépassé** : on la fait **quand même**, sans attendre [[11]](#source-rcp-rhophylac).
+
+<Explorer
+  title="L'anti-D, à quel moment ?"
+  task="Elle est rhésus négatif. Choisissez une situation."
+  items={[
+    { label: "IVG à la maison", text: "Le jour de la mifépristone, sans attendre les saignements." },
+    { label: "Misoprostol pris à l'hôpital, elle saigne", text: "Dans les 72 heures qui suivent le début des saignements." },
+    { label: "Elle saigne depuis 5 jours, rien n'a été fait", text: "On la fait aujourd'hui. Le délai est dépassé, mais on ne l'abandonne pas." },
+    { label: "Groupe sanguin inconnu", text: "On le demande sans retarder l'IVG." },
+  ]}
+/>
+
+**L'avis contraire.** En **2024**, le CNGOF (Collège national des gynécologues et obstétriciens français) recommande de **ne plus la faire avant 12 SA** : le risque lui paraît trop faible. La recommandation est faible, la preuve très basse [[5]](#source-anti-d-cngof-2024). Il est plus récent, mais une AMM et une recommandation de la HAS passent avant une société savante. En stage, **on suit le protocole de son service**, et l'on sait dire pourquoi. Précautions de l'injection : voir [les complications de la grossesse](../complications-grossesse/).
 
 ## Le reste de la vie
 
-- **Contraception** : l'ovulation peut revenir **avant** les règles. Une contraception hormonale commence le jour du misoprostol, ou dans les **48 heures** [[1]](#source-has-ivg-2021). Un **DIU** se pose quand on est sûr que l'utérus est vide. Voir [la contraception](../contraception/).
-- **Allaitement et antalgiques** : codéine et opium sont contre-indiqués si elle allaite [[9]](#source-rcp-codeine) [[10]](#source-rcp-opium). Avec la codéine, le bébé peut cesser de respirer. Elle le dit avant ; le prescripteur choisit un autre antalgique.
-- **Allaitement** : la mifépristone passe dans le lait ; le RCP demande d'**éviter** d'allaiter [[3]](#source-rcp-mifegyne). Le misoprostol aussi est à éviter, faute de données [[4]](#source-rcp-gymiso). La durée n'est pas fixée : elle se décide **avant**, avec le prescripteur. En attendant, tirer le lait entretient la lactation.
-- **Fertilité** : une IVG médicamenteuse n'empêche pas une grossesse plus tard ; le risque est plutôt qu'elle vienne trop vite.
+- **Contraception** : une nouvelle grossesse est possible **avant** le retour des règles [[3]](#source-rcp-mifegyne). Une contraception hormonale commence le jour du misoprostol, ou dans les **48 heures** [[1]](#source-has-ivg-2021). L'**implant** peut même être posé le jour de la mifépristone, selon le guide du ministère [[13]](#source-ivg-guide-pro-2024). Un **DIU** se pose quand on est sûr que l'utérus est vide [[1]](#source-has-ivg-2021). Voir [la contraception](../contraception/).
+- **Allaitement** : les notices demandent de **ne pas allaiter** pendant le traitement par la mifépristone [[3]](#source-rcp-mifegyne) et le misoprostol [[8]](#source-rcp-misoone). Aucun des textes lus ne dit quand reprendre : elle le demande **avant**, et le prescripteur fixe la durée. En attendant, tirer le lait entretient la lactation.
+- **Allaitement et antalgiques** : ni codéine ni opium [[9]](#source-rcp-codeine) [[10]](#source-rcp-opium). Avec la codéine, le bébé peut, très rarement, cesser de respirer. Que prendre à la place : voir le tableau de la douleur, plus haut.
+- **Fertilité** : la mifépristone n'a pas d'effet sur la fertilité. Une grossesse peut commencer **dès que** l'IVG est faite [[3]](#source-rcp-mifegyne) : d'où la contraception tout de suite, si elle en veut une.
 
-**Ce que dit la loi, en cinq lignes** [[2]](#source-sp-ivg-2025) :
+**Ce que dit la loi, en bref** [[2]](#source-sp-ivg-2025) :
 
-- La femme **décide seule**. On remet son **consentement écrit**.
-- **Plus de délai** de réflexion obligatoire.
-- **Mineure** : possible sans l'accord des parents, accompagnée d'un **majeur de son choix**. Entretien psychosocial obligatoire.
-- **Prise en charge à 100 %**, sans avance.
+- La femme **décide seule**. Elle remet son **consentement écrit**.
+- **Il n'y a plus de délai de réflexion**, ni pour l'adulte ni pour la mineure. (Le texte de la HAS de 2021 parle encore de 48 heures après l'entretien : c'est dépassé.)
+- **Mineure** : possible sans l'accord des parents, dans le secret, accompagnée d'un **majeur de son choix**.
+- **Entretien psychosocial** : **proposé** à l'adulte, **obligatoire** pour la mineure, avant son consentement.
+- **Prise en charge à 100 %** pour toute assurée sociale, sans avance.
 - Un professionnel qui ne la pratique pas le dit **tout de suite** et donne des **noms**.
+- **Empêcher** une IVG, ou tromper volontairement une femme pour la dissuader, est un délit (**délit d'entrave**).
+- **Une question ?** Le **0 800 08 11 11**, gratuit et anonyme.
 
 ## Selon votre filière
 
 <Bloc filieres="medecine, pharmacie" titre="Médecine et pharmacie">
 
 - **Avant** : dater la grossesse, voir qu'elle est **dans l'utérus**, groupe sanguin, liste des médicaments, asthme, corticoïdes. Le groupe manquant **ne retarde pas** l'IVG [[1]](#source-has-ivg-2021).
-- **À la maison** : possible si un hôpital est joignable jour et nuit et rapidement, avec quelqu'un auprès d'elle [[1]](#source-has-ivg-2021).
-- **Pharmacie** : dans une **téléconsultation**, c'est l'officine choisie par la femme qui délivre, en toute discrétion [[2]](#source-sp-ivg-2025). On vérifie avec elle : l'ordre des comprimés, l'heure du deuxième, l'antalgique, le numéro d'urgence, la date du contrôle.
-- **Risque cardiaque** : de rares accidents graves ont été décrits. Prudence chez une femme qui fume beaucoup ou a une maladie du cœur [[3]](#source-rcp-mifegyne) [[4]](#source-rcp-gymiso).
+- **À la maison** : possible si un hôpital est joignable jour et nuit, à **moins d'une heure** [[13]](#source-ivg-guide-pro-2024), avec quelqu'un auprès d'elle [[1]](#source-has-ivg-2021).
+- **Pharmacie, deux circuits** [[13]](#source-ivg-guide-pro-2024). **Téléconsultation** : l'officine choisie par la femme lui délivre les comprimés, en toute discrétion. L'ordonnance porte le nom de l'hôpital de la convention et la date de sa signature. **Consultation sur place** : l'officine ne les vend pas à la femme ; elle les fournit au médecin ou à la sage-femme, sur une commande « usage professionnel ».
+- **De 50 à 63 jours**, l'ordonnance ajoute : « Prescription au titre d'un accès compassionnel en dehors du cadre d'une autorisation de mise sur le marché » [[14]](#source-ansm-cpc-misoprostol-2023).
+- **On vérifie avec elle** : l'ordre des comprimés, l'heure du deuxième, l'antalgique, le numéro d'urgence, la date du contrôle.
+- **Les chiffres derrière les 800 µg** : dans une étude à cette dose, entre 8 et 9 SA, la grossesse continuait dans **1,7 %** des cas contre la joue, et dans **7,9 %** avec les comprimés avalés. La voie de la joue donne en revanche plus de douleur, de fièvre et de frissons [[15]](#source-has-ivg-argumentaire-2021).
+- **Et le géméprost ?** Après 49 jours, le RCP de la mifépristone ne prévoit que lui, une autre prostaglandine [[3]](#source-rcp-mifegyne). Il fait mal, se garde au congélateur et ne sert presque plus [[14]](#source-ansm-cpc-misoprostol-2023) ; la HAS ne le recommande plus [[1]](#source-has-ivg-2021).
+- **Codéine** : ordonnance **sécurisée**, doses en toutes lettres [[9]](#source-rcp-codeine). Voir [les opioïdes](../opioides/).
+- **Un RCP isolé** : celui de Gymiso préfère encore le paracétamol aux AINS, par crainte d'un effet moindre [[4]](#source-rcp-gymiso). Ceux de Mifegyne et de MisoOne, et la HAS, acceptent l'ibuprofène : c'est ce que l'on retient.
+- **Risque cardiaque et AVC** : de rares accidents graves ont été décrits après le misoprostol. Prudence en cas de maladie du cœur ou des vaisseaux, ou de facteurs de risque : par exemple plus de 35 ans et tabac, diabète, trop de cholestérol [[3]](#source-rcp-mifegyne) [[4]](#source-rcp-gymiso). Douleur dans la poitrine ou signe d'AVC : le 15.
 - **Interactions** : la mifépristone freine le **CYP3A4**, et longtemps : d'autres médicaments peuvent monter. Un inhibiteur du CYP3A4 pris avec elle ne demande **pas** de changer sa dose ; un **inducteur**, si [[3]](#source-rcp-mifegyne).
 
 <Explorer
@@ -265,9 +370,9 @@ Une femme **rhésus négatif** peut fabriquer des anticorps contre les globules 
   task="Que décidez-vous ?"
   items={[
     { label: "6 semaines, douleur d'un seul côté, utérus vide à l'échographie", text: "Pas de médicament. Grossesse extra-utérine à exclure, en urgence." },
-    { label: "6 semaines, rifampicine", text: "600 mg de mifépristone, pas 200." },
-    { label: "8 semaines, carbamazépine", text: "600 mg de mifépristone aussi : la règle de l'inducteur vaut à tout terme." },
-    { label: "8 semaines, vit à deux heures de l'hôpital, seule", text: "Plutôt à l'hôpital, avec les mêmes médicaments." },
+    { label: "6 semaines, rifampicine", text: "600 mg de mifépristone, pas 200. Puis 400 µg de misoprostol avalés." },
+    { label: "8 semaines, carbamazépine", text: "600 mg de mifépristone aussi : la règle de l'inducteur vaut à tout terme. Le misoprostol reste à 800 µg." },
+    { label: "8 semaines, vit à deux heures de l'hôpital, seule", text: "Plutôt à l'hôpital, avec les mêmes médicaments : le guide demande un hôpital à moins d'une heure, et quelqu'un auprès d'elle." },
   ]}
 />
 
@@ -275,10 +380,11 @@ Une femme **rhésus négatif** peut fabriquer des anticorps contre les globules 
 
 <Bloc filieres="infirmier" titre="Soins infirmiers">
 
-- **Avant le misoprostol** : antalgique donné, sac de protections prêt, numéro d'urgence écrit.
-- **Contre la joue, 30 minutes** : pas de boisson pendant ce temps, puis avaler le reste [[1]](#source-has-ivg-2021).
-- **On note l'heure** de la prise et du vomissement, et on appelle le prescripteur. Mifépristone vomie avant 45 minutes : nouvelle dose [[3]](#source-rcp-mifegyne).
-- **Au téléphone, trois questions** : combien de protections par heure ? fièvre ? malaise ?
+- **Avant le misoprostol** : antalgique donné **15 à 30 minutes plus tôt** [[12]](#source-ivg-guide-patiente-2024), sac de protections prêt, numéro d'urgence écrit. On demande : asthme ? allaitement ?
+- **Contre la joue, 30 minutes**, puis avaler le reste [[1]](#source-has-ivg-2021). Pas de boisson pendant ce temps (conseil du site).
+- **On note l'heure** de la prise et du vomissement, et on appelle le prescripteur : avant 45 minutes pour la mifépristone [[3]](#source-rcp-mifegyne), avant 30 minutes pour le misoprostol [[8]](#source-rcp-misoone).
+- **Rhésus négatif, anti-D sur prescription** : dans la veine ou le muscle, dans les **72 heures**. **Pas dans le muscle** si le sang coagule mal ou si les plaquettes sont très basses ; plutôt la veine aussi si l'IMC (indice de masse corporelle) est de 30 ou plus. On la surveille **20 minutes** après [[11]](#source-rcp-rhophylac).
+- **Au téléphone, quatre questions** : combien de protections **pleines** par heure ? fièvre ? malaise ou grande faiblesse ? vomissements ou diarrhée qui reviennent ?
 - **Pas de jugement**, pas de « vous êtes sûre ? ». La décision est prise.
 
 <Explorer
@@ -286,7 +392,7 @@ Une femme **rhésus négatif** peut fabriquer des anticorps contre les globules 
   task="Que répondez-vous ?"
   items={[
     { label: "« Trois protections pleines par heure, depuis deux heures »", text: "Le 15, tout de suite. Elle s'allonge, elle ne reste pas seule." },
-    { label: "« J'ai 38,8 °C, deux jours après »", text: "Examen aujourd'hui, aux urgences : une infection grave est possible. Malaise ou grande faiblesse : le 15." },
+    { label: "« J'ai 38,8 °C, deux jours après »", text: "Elle appelle le centre tout de suite et se fait examiner aujourd'hui ; pas de réponse, les urgences. Une infection est possible. Malaise, vomissements ou grande faiblesse : le 15." },
     { label: "« J'ai saigné après le premier comprimé, je garde les autres ? »", text: "Non. Elle prend le misoprostol à l'heure prévue." },
   ]}
 />
@@ -296,18 +402,21 @@ Une femme **rhésus négatif** peut fabriquer des anticorps contre les globules 
 <Bloc filieres="maieutique" titre="Maïeutique">
 
 - **Vous prescrivez** les antiprogestatifs et les prostaglandines de l'IVG, et vous suivez la femme [[6]](#source-csp-annexe-41-4).
-- **Avant de prescrire** : terme, grossesse **dans l'utérus**, asthme (sévère : contre-indication de la mifépristone ; tout asthme : ni codéine ni opium), insuffisance respiratoire, allaitement, surrénale, corticoïde, inducteur, anticoagulant, anémie, DIU en place [[3]](#source-rcp-mifegyne) [[4]](#source-rcp-gymiso).
+- **Avant de prescrire** : terme, grossesse **dans l'utérus**, asthme (sévère : contre-indication de la mifépristone ; tout asthme : ni codéine ni opium), insuffisance respiratoire, allaitement, surrénale, corticoïde, inducteur, anticoagulant, anémie, maladie du cœur et tabac, DIU en place [[3]](#source-rcp-mifegyne) [[4]](#source-rcp-gymiso).
 - **Vous prescrivez la douleur** : un AINS dans le cadre de l'IVG, paracétamol-codéine, et paracétamol avec **poudre d'opium** pour cette seule indication [[6]](#source-csp-annexe-41-4). **Ni codéine ni opium** si elle allaite, ou en cas d'asthme ou d'insuffisance respiratoire [[9]](#source-rcp-codeine) [[10]](#source-rcp-opium).
-- **Anti-D** : vous pouvez les prescrire [[6]](#source-csp-annexe-41-4). Avant 12 SA aussi : la HAS et le RCP les prévoient ; le CNGOF ne les recommande plus. On suit le protocole du service.
-- **On cherche des violences** dans le couple, seule à seule [[1]](#source-has-ivg-2021).
+- **Anti-D** : vous pouvez la prescrire [[6]](#source-csp-annexe-41-4), avant 12 SA aussi : **300 µg** (RCP), dans les **72 heures** ; à la maison, le jour de la mifépristone. Le CNGOF ne la recommande plus : on suit le protocole du service.
+- **On cherche des violences** dans le couple, seule à seule [[1]](#source-has-ivg-2021). Elle dit oui ? On la croit, on note ses mots entre guillemets, on l'oriente :
+  - **danger immédiat** : le **17**, ou un SMS au **114** ; sinon le **3919**, jour et nuit [[17]](#source-sp-violences-2026) ;
+  - **adulte** : on cherche son accord. Sans lui, un professionnel de santé peut prévenir le procureur seulement si sa vie est en **danger immédiat** et si elle est sous l'**emprise** de l'auteur [[18]](#source-cnom-article-44-2026) ;
+  - **mineure** victime de violences : la loi permet d'alerter **sans son accord** le procureur ou, dans le doute, la **CRIP**, la cellule de protection de l'enfance du département [[19]](#source-has-maltraitance-enfant-2017). Le **médecin**, lui, est obligé d'agir pour la protéger [[18]](#source-cnom-article-44-2026).
 - **On propose** le dépistage de la chlamydia et le frottis s'il est dû [[1]](#source-has-ivg-2021).
 
 <Explorer
   title="En consultation"
   task="Que dites-vous ?"
   items={[
-    { label: "17 ans, ne veut pas prévenir ses parents", text: "C'est son droit. Un majeur de son choix, un entretien psychosocial, et le secret est gardé." },
-    { label: "« Je veux un implant »", text: "Posé le jour du misoprostol, ou dans les 48 heures." },
+    { label: "17 ans, ne veut pas prévenir ses parents", text: "C'est son droit. On la reçoit seule pour entendre sa demande. Un majeur de son choix, un entretien psychosocial, aucun délai ensuite, et le secret est gardé." },
+    { label: "« Je veux un implant »", text: "Posé le jour du misoprostol, ou dans les 48 heures. Le guide du ministère permet dès le jour de la mifépristone." },
     { label: "Contrôle au 16e jour, l'hCG a peu baissé", text: "Échographie rapidement : grossesse qui continue, ou reste dans l'utérus." },
   ]}
 />
@@ -317,7 +426,7 @@ Une femme **rhésus négatif** peut fabriquer des anticorps contre les globules 
 <Bloc filieres="odontologie" titre="Odontologie">
 
 - **Demander les médicaments pris**, à chaque séance, sans demander pourquoi. L'**ibuprofène** prescrit pour l'IVG compte : pas de deuxième AINS [[7]](#source-rcp-ibuprofene).
-- **Paracétamol** : elle en prend peut-être déjà, avec de la codéine ou de l'opium. On ne l'ajoute pas.
+- **Paracétamol** : elle en prend peut-être déjà, avec de la codéine ou de l'opium. **Mal aux dents ?** On compte d'abord ce qu'elle a pris : 4 g par jour au plus, toutes boîtes comprises, 3 g chez certaines personnes [[10]](#source-rcp-opium). Si cela ne suffit pas, on appelle son prescripteur (conseil du site).
 - **Un soin qui fait saigner et qui peut attendre** : après l'arrêt des saignements. La mifépristone et le misoprostol provoquent des pertes de sang jusqu'à 12 jours [[3]](#source-rcp-mifegyne).
 - **Le secret** : on n'en parle pas devant un accompagnant.
 
@@ -335,7 +444,7 @@ Une femme **rhésus négatif** peut fabriquer des anticorps contre les globules 
 <Bloc filieres="reeducation" titre="Kinésithérapie, ergothérapie, orthophonie, podologie">
 
 - **Elle annule ou vient fatiguée** : on adapte la séance, on ne demande pas pourquoi.
-- **Saignement abondant ou malaise en séance** : on arrête, on appelle le 15 [[3]](#source-rcp-mifegyne). **Fièvre** : elle appelle le centre et se fait examiner le jour même.
+- **Saignement abondant ou malaise en séance** : on arrête, on appelle le 15 [[3]](#source-rcp-mifegyne). **Plus de 38 °C** les jours suivants : elle appelle le centre **tout de suite** et se fait examiner le jour même ; pas de réponse, les urgences.
 - **Elle prend un AINS pour cela** : pas de deuxième anti-inflammatoire en vente libre [[7]](#source-rcp-ibuprofene).
 - **Le secret** vaut aussi dans la transmission à l'équipe.
 
@@ -352,13 +461,16 @@ Une femme **rhésus négatif** peut fabriquer des anticorps contre les globules 
 
 ## À retenir
 
-- **Mifépristone** : bloque la progestérone. **Misoprostol** : fait contracter l'utérus, **24 à 48 heures** après.
-- Jusqu'à **9 SA**. Après 7 SA, le misoprostol passe à **800 µg**, contre la joue ou sous la langue.
+- **Mifépristone** : bloque la progestérone. **Misoprostol** : fait contracter l'utérus, **24 à 48 heures** après (36 à 48 dans les RCP).
+- Jusqu'à **63 jours** (9 SA). Après 49 jours, le misoprostol passe à **800 µg**, contre la joue ou sous la langue.
 - **Jamais** si une grossesse **extra-utérine** est possible.
-- Mifépristone : pas en cas d'**asthme sévère** mal contrôlé ni d'**insuffisance surrénale**.
-- **Antalgiques pour toutes**, pris avant.
+- Mifépristone : pas en cas d'**asthme sévère** mal contrôlé, d'**insuffisance surrénale** ni de **porphyrie**.
+- **Antalgiques pour toutes** : ibuprofène 15 à 30 minutes **avant** le misoprostol. Ni codéine ni opium si elle allaite ou a de l'asthme.
 - **Contrôle** du 14e au 21e jour : saigner ne prouve pas la réussite.
-- **Alerte** : plus de deux protections par heure pendant deux heures, malaise, fièvre, grande faiblesse même sans fièvre.
-- **Rhésus négatif avant 12 SA** : on donne l'anti-D, selon le RCP et la HAS (2021). Le CNGOF ne la recommande plus depuis 2024 (recommandation faible). On suit le protocole du service.
+- **Le 15** : plus de deux protections pleines par heure pendant deux heures, malaise, grande faiblesse **même sans fièvre**.
+- **Plus de 38 °C les jours suivants** : le centre tout de suite, examen le jour même.
+- **Rhésus négatif** : on donne l'**anti-D**, 300 µg dans les 72 heures, même avant 12 SA (RCP, HAS). Le CNGOF ne la recommande plus depuis 2024 ; on suit le protocole du service.
 
-**Et Nora ?** Une protection toutes les deux heures, cinq heures après le misoprostol : c'est attendu. On lui demande si elle a pris son antalgique, si elle a de la fièvre, si quelqu'un est avec elle. Et on lui redonne la limite : **plus de deux protections par heure, pendant deux heures**, et c'est le 15.
+**Et Nora ?** Une protection toutes les deux heures, cinq heures après le misoprostol : c'est attendu. On lui demande si elle a pris son antalgique, si elle a eu un malaise, si elle a de la fièvre, si quelqu'un est avec elle. Et on lui redonne la limite : **plus de deux protections pleines par heure, pendant deux heures**, et c'est le 15.
+
+Ses comprimés, vous les reconnaissez : un de mifépristone (**200 mg**), puis deux de misoprostol à 200 µg (**400 µg**), contre la joue. C'est le second schéma, jusqu'à 49 jours, recommandé par la HAS hors AMM.

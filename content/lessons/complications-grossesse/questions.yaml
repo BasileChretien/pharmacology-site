@@ -4,7 +4,7 @@ questions:
   - id: q-cg-clara
     type: qru
     tracks: [all]
-    stem: "31 semaines, 170/112, mouches devant les yeux. Que faire ?"
+    stem: "31 SA, 170/112, mouches devant les yeux. Que faire ?"
     options:
       - { text: "Repos et contrôle dans une semaine" }
       - { text: "Un médicament contre l'acidité" }
@@ -22,8 +22,8 @@ questions:
       - { text: "Attendre le prochain contrôle" }
       - { text: "Arrêter la perfusion, appeler, préparer le gluconate de calcium", correct: true }
       - { text: "Donner du potassium" }
-    explanation: "C'est le premier signe d'un excès. La respiration est menacée ensuite."
-    sources: [rcp-magnesium-inj]
+    explanation: "C'est le premier signe d'un excès. La respiration est menacée ensuite : on la compte, et sous 12 par minute c'est une urgence."
+    sources: [rcp-magnesium-inj, msf-magnesium]
 
   - id: q-cg-ordre
     type: qrm
@@ -98,7 +98,7 @@ questions:
       - { text: "La donner à la mère sans attendre", correct: true }
       - { text: "La donner au bébé" }
       - { text: "Attendre la grossesse suivante" }
-    explanation: "Le délai idéal est 72 heures, mais on ne renonce pas après."
+    explanation: "Le délai idéal est 72 heures, mais on ne renonce pas après. On la donne même si elle a eu celle de 28 SA."
     sources: [rcp-rhophylac]
 
   - id: q-cg-iec
@@ -106,17 +106,17 @@ questions:
     tracks: [all]
     stem: "Sous ramipril, elle se découvre enceinte. Que faire ?"
     options:
-      - { text: "Continuer jusqu'à la première échographie" }
-      - { text: "Diviser la dose" }
-      - { text: "Le faire remplacer le jour même", correct: true }
-      - { text: "Passer au losartan" }
-    explanation: "IEC et sartans abîment le rein du bébé."
+      - { text: "Continuer jusqu'à la première échographie, puis décider" }
+      - { text: "Prendre une demi-dose en attendant le rendez-vous" }
+      - { text: "Ne pas prendre la prochaine dose, et appeler immédiatement", correct: true }
+      - { text: "Le remplacer elle-même par du losartan" }
+    explanation: "IEC et sartans abîment le rein du bébé : le RCP demande un arrêt immédiat. Le médecin choisit un remplaçant, labétalol ou méthyldopa. Le losartan est un sartan : même danger."
     sources: [hta-grossesse-sfhta-2015, rcp-ramipril]
 
   - id: q-cg-conv
     type: qru
     tracks: [all]
-    stem: "Enceinte de 35 semaines, elle convulse devant vous. Que faire ?"
+    stem: "Enceinte de 35 SA, elle convulse devant vous. Que faire ?"
     options:
       - { text: "Lui mettre quelque chose entre les dents" }
       - { text: "Lui donner à boire du sucre" }
@@ -130,8 +130,8 @@ questions:
     tracks: [medecine, pharmacie, infirmier, maieutique]
     stem: "Complétez : l'antidote du magnésium est le gluconate de…"
     answer: "calcium"
-    explanation: "1 g dans la veine."
-    sources: [rcp-magnesium-inj]
+    explanation: "À 10 %, une ampoule de 10 mL contient 1 g. On l'injecte lentement dans la veine."
+    sources: [rcp-magnesium-inj, rcp-gluconate-calcium]
 
   - id: q-cg-choix
     type: qru
@@ -142,8 +142,8 @@ questions:
       - { text: "Le ramiprilate" }
       - { text: "La nicardipine", correct: true }
       - { text: "Le sulfate de magnésium seul" }
-    explanation: "Un cœur trop lent contre-indique le labétalol. Le magnésium prévient les convulsions, il ne traite pas la tension."
-    sources: [rcp-labetalol, rcp-loxen-iv, hta-grossesse-sfhta-2015]
+    explanation: "Un cœur trop lent contre-indique le labétalol. Le magnésium prévient les convulsions, il ne traite pas la tension. Le ramiprilate est un IEC : contre-indiqué à ce terme."
+    sources: [rcp-labetalol, rcp-loxen-iv, hta-grossesse-sfhta-2015, sfar-pre-eclampsie-2020]
 
   - id: q-cg-dent
     type: qru
@@ -168,3 +168,27 @@ questions:
       - { text: "Arrêter, et appeler la maternité maintenant", correct: true }
     explanation: "Ces signes ensemble font craindre une pré-éclampsie sévère."
     sources: [hta-grossesse-sfhta-2015]
+
+  - id: q-cg-poche
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "30 SA, elle perd les eaux, sans fièvre ni contraction. Quel antibiotique donner ?"
+    options:
+      - { text: "Aucun : on n'en donne jamais d'office avant 37 SA" }
+      - { text: "Amoxicilline-acide clavulanique, 7 jours" }
+      - { text: "Amoxicilline, 7 jours", correct: true }
+      - { text: "Amoxicilline, mais seulement si la fièvre apparaît" }
+    explanation: "Poche rompue avant 37 SA : l'antibiotique protège le bébé. Pas d'antibiotique d'office, c'est la règle de la poche intacte. L'amoxicilline-acide clavulanique n'est pas recommandée ici."
+    sources: [rpm-cngof-2018, prematurite-cngof-2016]
+
+  - id: q-cg-genotype
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "RhD négatif, 28 SA. Le bébé est RhD négatif sur deux prises de sang de la mère, à 12 et 18 SA. Que faire ?"
+    options:
+      - { text: "Injecter 300 µg d'anti-D, comme à toutes" }
+      - { text: "Ne pas injecter d'anti-D", correct: true }
+      - { text: "Injecter 200 µg d'anti-D par prudence" }
+      - { text: "Attendre la naissance pour injecter" }
+    explanation: "Un bébé RhD négatif ne fait pas fabriquer d'anticorps anti-D à sa mère. Le résultat négatif est confirmé après 17 SA, au moins 15 jours après le premier."
+    sources: [efs-rhd-2023, rcp-rhophylac]

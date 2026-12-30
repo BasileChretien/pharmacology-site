@@ -74,7 +74,7 @@ questions:
       - { text: "Tirer et jeter le lait, et le surveiller" }
       - { text: "Appeler le 15 ou le 112", correct: true }
       - { text: "Lui donner du paracétamol" }
-    explanation: "Ce sont les signes d'une intoxication par la morphine."
+    explanation: "Ce sont les signes d'une intoxication par la morphine. En attendant les secours, on le stimule et on reste avec lui ; on n'attend jamais la tétée suivante."
     sources: [rcp-codeine]
 
   - id: q-am-beta
@@ -98,7 +98,7 @@ questions:
       - { text: "Une notice restreint souvent faute de données ; on appelle le prescripteur aujourd'hui", correct: true }
       - { text: "On peut reprendre à demi-dose sans avis" }
       - { text: "Il fallait plutôt arrêter d'allaiter" }
-    explanation: "L'arrêt seul expose à la rechute. La plupart des notices européennes sont restrictives."
+    explanation: "L'arrêt seul expose à la rechute. La plupart des notices européennes sont restrictives. Arrêter d'allaiter se décide avec un avis, pas d'office."
     sources: [lait-davanzo-2018, ansm-allaitement]
 
   - id: q-am-hor
@@ -110,7 +110,7 @@ questions:
       - { text: "Juste après la tétée", correct: true }
       - { text: "Pendant la tétée" }
       - { text: "L'heure ne change rien" }
-    explanation: "La concentration a le temps de baisser avant la tétée suivante."
+    explanation: "La concentration a le temps de baisser avant la tétée suivante. Chez un tout-petit qui tète toutes les 2 heures, il en reste la moitié : l'horaire aide, sans suffire."
     sources: [lait-davanzo-2018]
 
   - id: q-am-dent
@@ -142,5 +142,41 @@ questions:
       - { text: "Suspendre l'allaitement, faire voir le bébé aujourd'hui, et appeler le prescripteur sans arrêter le traitement", correct: true }
       - { text: "Prendre le comprimé juste après la tétée et revoir dans une semaine" }
       - { text: "Diviser la dose par deux" }
-    explanation: "Le bébé doit être examiné. L'arrêt brutal de l'antiépileptique exposerait la mère à une crise."
+    explanation: "Le bébé doit être examiné. En attendant, elle tire son lait. L'arrêt brutal de l'antiépileptique exposerait la mère à une crise."
     sources: [ansm-allaitement, rcp-lamotrigine]
+
+  - id: q-am-comprime
+    type: qru
+    tracks: [all]
+    stem: "Elle allaite un bébé de 3 semaines et vient d'avaler un comprimé de paracétamol-codéine. Le bébé va bien. Que faire ?"
+    options:
+      - { text: "Continuer la boîte, puisque le bébé va bien" }
+      - { text: "Tirer et jeter le lait une fois, puis allaiter" }
+      - { text: "Ne pas en reprendre, appeler le pharmacien ou le médecin avant la tétée suivante, surveiller le bébé", correct: true }
+      - { text: "Sevrer définitivement" }
+    explanation: "La codéine est contre-indiquée, mais l'intoxication est très rare : on ne panique pas. Le professionnel fixe l'heure de la reprise ; en attendant, lait tiré avant la prise ou préparation pour nourrissons (conseil du site)."
+    sources: [rcp-codeine]
+
+  - id: q-am-anticoag
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Phlébite après l'accouchement. Elle allaite et repart avec une ordonnance de rivaroxaban. Que faire ?"
+    options:
+      - { text: "Rien : la warfarine est permise, donc lui aussi" }
+      - { text: "Appeler le prescripteur aujourd'hui pour un autre anticoagulant, sans la laisser sans traitement", correct: true }
+      - { text: "Lui dire de sauter les prises de la journée" }
+      - { text: "Lui dire de le prendre juste après la tétée" }
+    explanation: "Le rivaroxaban est contre-indiqué pendant l'allaitement. L'énoxaparine ou la warfarine conviennent. Sans anticoagulant, le caillot menace la mère."
+    sources: [ema-xarelto, rcp-lovenox, rcp-coumadine]
+
+  - id: q-am-amio
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "« Je prendrai mon amiodarone juste après la tétée, il n'y en aura plus dans le lait. » Que répondre ?"
+    options:
+      - { text: "Oui : c'est la bonne méthode" }
+      - { text: "Non : sa demi-vie se compte en semaines, et elle est contre-indiquée", correct: true }
+      - { text: "Oui, si elle jette une tétée sur deux" }
+      - { text: "Oui, si le bébé a plus d'un mois" }
+    explanation: "Sa demi-vie va de 20 à 100 jours : l'horaire ne change rien. Son iode peut freiner la thyroïde du bébé. Elle ne l'arrête pas seule : elle appelle son médecin."
+    sources: [rcp-amiodarone]
