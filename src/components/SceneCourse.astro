@@ -19,7 +19,7 @@ export const COURSE_SCENES = [
 ] as const;
 export type CourseSceneName = (typeof COURSE_SCENES)[number];
 
-import { arrow, box, capillary, ellipse, pill, r, shape, type Picture, type Shape } from '../lib/scene-shapes';
+import { arrow, box, capillary, ellipse, figure, pill, r, shape, type Picture, type Shape } from '../lib/scene-shapes';
 
 interface Props {
   name: string;
@@ -101,8 +101,7 @@ const PEOPLE = Array.from({ length: 10 }, (_, i) => ({ x: 40 + (i % 5) * 40, y: 
 function person(x: number, y: number, responds: boolean): Shape[] {
   const c = responds ? 'target' : 'crs-person';
   return [
-    shape(c, `M${x - 14} ${y + 18}v-4a14 13 0 0 1 28 0v4z`),
-    shape(c, disc(x, y - 9, 8.5)),
+    figure(x, y - 10.7, c, 0.72),
     ...(responds ? [shape('arrow', `M${x - 6} ${y + 8}l4.5 5l8 -10`)] : []),
   ];
 }

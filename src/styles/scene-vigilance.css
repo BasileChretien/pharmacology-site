@@ -2,20 +2,13 @@
  * Colours come from the tokens of global.css, never from a value written here. */
 
 /* People. */
-.scene .bust {
-  fill: var(--m-ciel);
-  stroke: var(--m-trait);
-  stroke-width: 1.5;
-}
 
-.scene .head {
-  fill: var(--o-skin);
-  stroke: var(--m-trait);
-  stroke-width: 1.5;
-}
-
-.scene .vg-hair {
-  fill: var(--m-encre);
+.scene .vg-ghost {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-dasharray: 2.2 2.4;
+  stroke-linecap: round;
 }
 
 .scene .crowd-bust {
@@ -30,12 +23,6 @@
   stroke-width: 0.9;
 }
 
-.scene .ghost {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.6;
-  stroke-dasharray: 3 3;
-}
 
 /* The harmful effect: the core of its star. */
 .scene .vg-toxic-core {
@@ -45,7 +32,6 @@
 /* Paper: reference documents, forms, a prescription, a clipboard. What is written on paper
    uses the ink colour, which stays dark in both themes. */
 .scene .vg-paper,
-.scene .pack,
 .scene .vg-screen,
 .scene .check {
   fill: var(--o-paper);
@@ -63,15 +49,7 @@
   stroke-width: 3.5;
 }
 
-.scene .paper-shade {
-  fill: var(--m-ombre);
-}
 
-.scene .vg-paper-fold {
-  fill: var(--o-tablet-side);
-  stroke: var(--m-encre);
-  stroke-width: 1.2;
-}
 
 .scene .vg-paper-line,
 .scene .vg-ink-line,
@@ -145,23 +123,8 @@
   fill: var(--o-fluid);
 }
 
-.scene .pack-top {
-  fill: var(--o-tablet-side);
-  stroke: var(--m-encre);
-  stroke-width: 1.5;
-}
 
-.scene .pack-side {
-  fill: var(--o-metal);
-  stroke: var(--m-encre);
-  stroke-width: 1.5;
-}
 
-.scene .pack-band {
-  fill: var(--m-ciel);
-  stroke: var(--m-encre);
-  stroke-width: 1.5;
-}
 
 .scene .pack-dot {
   fill: var(--m-soleil);
@@ -284,4 +247,9 @@
 /* The black triangle printed on a leaflet. */
 .scene .triangle {
   fill: var(--m-encre);
+}
+
+/* A box without its band: the place of the band stays empty. */
+.scene .vg-no-band {
+  fill: none;
 }

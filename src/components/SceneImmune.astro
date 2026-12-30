@@ -37,7 +37,7 @@ export const IMMUNE_SCENES = [
 ] as const;
 export type ImmuneSceneName = (typeof IMMUNE_SCENES)[number];
 
-import { arrow, box, capillary, ellipse, pill, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
+import { arrow, box, capillary, ellipse, figure, pill, redCell, shape, type Picture, type Shape } from '../lib/scene-shapes';
 
 interface Props {
   name: string;
@@ -70,10 +70,7 @@ const germ = (x: number, y: number, radius = 11): Shape[] => [
   shape('pain-flame', disc(x, y, radius)),
 ];
 /** A person: head and shoulders. */
-const person = (x: number, y: number, c = 'pain-skin', k = 1): Shape[] => [
-  shape(c, `M${x - 18 * k} ${y + 44 * k}Q${x - 18 * k} ${y + 16 * k} ${x} ${y + 16 * k}Q${x + 18 * k} ${y + 16 * k} ${x + 18 * k} ${y + 44 * k}Z`),
-  shape(c, disc(x, y, Math.round(11 * k))),
-];
+const person = (x: number, y: number, c = 'pain-skin', k = 1): Shape[] => [figure(x, y - 0.55 * k, c, 1.1 * k)];
 /** A bag hanging, with its contents of a given class. */
 const bag = (x: number, y: number, liquid: string, w = 46, h = 62): Shape[] => [
   shape('lumen', box(x, y, w, h, 8)),
