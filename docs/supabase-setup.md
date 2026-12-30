@@ -66,8 +66,11 @@ domain. To do it again, or for another domain:
 2. Scaleway: the project `pharmacocampus`, apart from the others of the organization, on the
    Essential plan, with the domain added under Transactional Email. The DNS is at Name.com, so the
    SPF, DKIM and DMARC records are copied there by hand from the console; keep a single SPF record.
-   The MX record the console also lists is left out: it is not required, and mail sent to an
-   address of the domain, such as a contact address, would be lost.
+   The MX record the console also lists is left out: it is not required, and it would take the
+   mail sent to the domain's own addresses. Those go through Name.com's free e-mail forwarding,
+   which sets its MX records itself: `contact@pharmacocampus.app`, since 2026-12-30. Adding a
+   forwarding there also adds a second SPF record, `v=spf1 a mx ~all`, which makes both invalid:
+   delete it at once, and keep Scaleway's.
 3. The IAM application `pharmacocampus-smtp`, with the policy `pharmacocampus-smtp-send`: the
    permission set `TransactionalEmailEmailSmtpCreate`, on that project only. Its API key's secret
    is the SMTP password: it goes into Supabase only, never into the site, the repository or a chat.
@@ -76,8 +79,10 @@ domain. To do it again, or for another domain:
 4. Supabase, Authentication > Emails > SMTP Settings: host `smtp.tem.scaleway.com`, port `465`,
    user = the ID of the Scaleway project, password = the secret, sender
    `no-reply@pharmacocampus.app`, name `PharmacoCampus`.
-5. Authentication > Rate Limits: 30 e-mails an hour with a custom provider, too few for a class
-   signing in together. Raise it before opening, within the Scaleway quota.
+5. Authentication > Rate Limits: the e-mails an hour went from 30 to 200 on 2026-12-30, for a
+   class signing in together. Scaleway allows 10,000 a month, without an hourly limit; 300 a month
+   are free. Sign-in requests and code checks keep their own limit, 30 in 5 minutes for each network
+   address: a class behind one campus connection shares it.
 6. The two templates below, once the pages that ask for a code are online. Then sign in with a new
    address and with a known one, and try a university mailbox.
 
@@ -142,7 +147,9 @@ storage key written as a `KEY` constant or passed as text to the storage.
 
 Decided by Basile on 2026-12-25: controller Basile Chrétien, in his own name; legal basis, the
 contract (GDPR article 6(1)(b)); accounts from 15 years of age, stated and not checked; an unused
-account deleted after two years, automatically; a duel kept as long as both accounts exist.
+account deleted after two years, automatically; a duel kept as long as both accounts exist. On 2026-12-30:
+messages sent to the contact address deleted at the latest one year after the last exchange. Nothing
+does it automatically: delete them by hand in the mailbox.
 
 Sources read on 2026-12-25: GDPR articles 6, 8, 12, 13 and 15 to 22 (cnil.fr, chapters 2 and 3 of the
 regulation); CNIL pages on informing people, on the contract as a legal basis, on complaints, on
@@ -153,10 +160,21 @@ a site (LCEN, "mentions légales"), a separate duty.
 
 ## Still to do before students use it
 
-Each point below has its field in `src/lib/privacy.ts`; the page lists it as open until then.
+For the privacy page, each point has its field in `src/lib/privacy.ts`, and the page lists it as open
+until then: none is left. Elsewhere, still to do: the publisher's legal notices and the statement of
+interests (`src/lib/about.ts`), a first sign-in completed with a brand-new address (step 6), a
+look at the first nightly run of the deletion job, and the switch of
+`.github/workflows/deploy.yml` to `npm run build`, without the drafts. The trial with a university
+mailbox (step 6) was given up on 2026-12-30: whether such a filter lets the code through is unknown.
 
-- `contact`: create the contact address, and publish it.
-- `processingAgreement`: read and confirm the data processing agreement with Supabase.
+Done: `contact`, `contact@pharmacocampus.app`. A sign-in message sent to it on 2026-12-30 arrived
+through the forwarding. The address only receives: a reply leaves from the mailbox behind it.
+
+Done: `processingAgreement`, read on 2026-12-30 in the version that applies to existing accounts
+from 2027-01-01: do not publish the page's change before that date. Supabase's terms of service incorporate its data
+processing addendum, which says that it takes effect with them and that accepting the terms has the
+effect of signing the standard contractual clauses. The one exclusion, the free tier of Turso, is
+another product. Supabase can revise the addendum: using the service afterwards accepts the revision.
 
 Done: `autoDeletion`. The migration was run on the live project on 2026-12-27, and its daily job seen
 there, active. A new project needs both again.
