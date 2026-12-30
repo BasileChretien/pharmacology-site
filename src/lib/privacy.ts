@@ -27,7 +27,7 @@ export interface PrivacyFacts {
   /** True once the processing agreement with Supabase is confirmed. */
   processingAgreement: boolean;
   minimumAge: number;
-  /** Date of the last change of the notice. */
+  /** Date from which this version of the notice is published. */
   updated: string;
 }
 
@@ -48,7 +48,7 @@ export const PRIVACY: PrivacyFacts = {
   // applies to existing accounts from 2027-01-01 (read on 2026-12-30): not to publish before.
   processingAgreement: true,
   minimumAge: 15,
-  updated: '2026-12-30',
+  updated: '2027-01-01',
 };
 
 export interface StoredItem {
@@ -125,11 +125,16 @@ export function retentionText(facts: PrivacyFacts): string {
     : "La durée retenue est de deux ans sans activité, mais la suppression automatique n'est pas encore en service : aujourd'hui, un compte inutilisé reste sur le serveur tant que vous ne le supprimez pas.";
 }
 
+/** The sentence on the contact; once there is an address, the page ends it with the link. */
 export function contactText(facts: PrivacyFacts): string {
   return facts.contact
-    ? `Pour toute question sur vos données, écrivez à ${facts.contact}.`
+    ? 'Pour toute question sur vos données, écrivez à '
     : "L'adresse de contact n'est pas encore fixée. Elle sera publiée ici avant l'ouverture du site aux étudiants.";
 }
+
+/** What becomes of a message sent to the contact address; approved by Basile on 2026-12-30. */
+export const CONTACT_MESSAGES =
+  "Si vous écrivez à l'adresse de contact, votre adresse e-mail et votre message servent uniquement à vous répondre (intérêt légitime, article 6, paragraphe 1, point f, du RGPD). Name.com transmet le message à une boîte Gmail (Google) ; ces deux services peuvent le traiter aux États-Unis. Il est effacé au plus tard un an après le dernier échange.";
 
 export function mailText(facts: PrivacyFacts): string {
   return facts.mailProvider

@@ -116,7 +116,7 @@ const statuses = (await visibleLessons()).map(({ entry }) => entry.data.review.s
       site, <a href={`${REPOSITORY_URL}/issues/new`}>écrivez un message sur GitHub</a>. Il faut un
       compte GitHub, gratuit, et le message est public : n'y écrivez rien sur un patient.
     </p>
-    {ABOUT.contact && <p>Vous pouvez aussi écrire à {ABOUT.contact}.</p>}
+    {ABOUT.contact && <p>Vous pouvez aussi écrire à <a href={`mailto:${ABOUT.contact}`}>{ABOUT.contact}</a>. Là non plus, n'écrivez rien sur un patient.</p>}
 
     <h2 id="reutiliser">Réutiliser les leçons</h2>
     {

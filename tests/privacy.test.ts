@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  CONTACT_MESSAGES,
   contactText,
   DEVICE_ITEMS,
   mailText,
@@ -69,7 +70,7 @@ describe('what is not settled', () => {
 
   it('gives way to the facts once they are known', () => {
     expect(openPoints(SETTLED)).toEqual([]);
-    expect(contactText(SETTLED)).toContain('contact@example.org');
+    expect(contactText(SETTLED)).toMatch(/écrivez à $/);
     expect(mailText(SETTLED)).toContain('Exemple Mail');
     expect(retentionText(SETTLED)).toContain('est supprimé automatiquement');
   });
@@ -87,6 +88,20 @@ describe('what is not settled', () => {
 
   it('says that opening a page counts only when signed in', () => {
     expect(retentionText(SETTLED)).toMatch(/en étant connecté, d'ouvrir la page Défis ou\b.*la page Révision/);
+  });
+});
+
+describe('the contact address', () => {
+  it('comes with what becomes of the messages, and the right to object to it', () => {
+    for (const part of ['Name.com', 'Gmail', 'intérêt légitime', 'un an']) expect(CONTACT_MESSAGES).toContain(part);
+    const page = read('src', 'pages', 'confidentialite', 'index.astro').replace(/\s+/g, ' ');
+    expect(page).toContain('PRIVACY.contact && <p>{CONTACT_MESSAGES}</p>');
+    expect(page).toContain("Il s'applique en revanche aux messages envoyés à l'adresse de contact.");
+  });
+
+  it('is a link on both pages that give it', () => {
+    expect(read('src', 'pages', 'confidentialite', 'index.astro')).toContain('`mailto:${PRIVACY.contact}`');
+    expect(read('src', 'pages', 'a-propos', 'index.astro')).toContain('`mailto:${ABOUT.contact}`');
   });
 });
 

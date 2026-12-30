@@ -147,7 +147,9 @@ storage key written as a `KEY` constant or passed as text to the storage.
 
 Decided by Basile on 2026-12-25: controller Basile Chrétien, in his own name; legal basis, the
 contract (GDPR article 6(1)(b)); accounts from 15 years of age, stated and not checked; an unused
-account deleted after two years, automatically; a duel kept as long as both accounts exist.
+account deleted after two years, automatically; a duel kept as long as both accounts exist. On 2026-12-30:
+messages sent to the contact address deleted at the latest one year after the last exchange. Nothing
+does it automatically: delete them by hand in the mailbox.
 
 Sources read on 2026-12-25: GDPR articles 6, 8, 12, 13 and 15 to 22 (cnil.fr, chapters 2 and 3 of the
 regulation); CNIL pages on informing people, on the contract as a legal basis, on complaints, on
@@ -158,7 +160,10 @@ a site (LCEN, "mentions légales"), a separate duty.
 
 ## Still to do before students use it
 
-Each point has its field in `src/lib/privacy.ts`; the page lists it as open until then. None is left.
+For the privacy page, each point has its field in `src/lib/privacy.ts`, and the page lists it as open
+until then: none is left. Elsewhere, still to do: the publisher's legal notices and the statement of
+interests (`src/lib/about.ts`), a first sign-in completed with a brand-new address (step 6), and a
+look at the first nightly run of the deletion job.
 
 Done: `contact`, `contact@pharmacocampus.app`. A sign-in message sent to it on 2026-12-30 arrived
 through the forwarding. The address only receives: a reply leaves from the mailbox behind it.
