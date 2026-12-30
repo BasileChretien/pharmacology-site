@@ -7,8 +7,8 @@ questions:
     stem: "Une patiente a un cancer du sein. On envisage le trastuzumab. Quel résultat faut-il avoir ?"
     options:
       - { text: "Un taux d'estrogènes élevé dans le sang" }
-      - { text: "Une tumeur qui porte trop de HER2", correct: true }
-      - { text: "Une uracilémie normale" }
+      - { text: "Une tumeur qui porte trop de HER2, ou trop de copies de son gène", correct: true }
+      - { text: "Des récepteurs hormonaux présents, sans autre test" }
       - { text: "Une mutation de l'EGFR" }
     explanation: "Sans excès de HER2, le trastuzumab n'a pas de cible et n'apporte que ses risques."
     sources: [ema-herceptin]
@@ -22,7 +22,7 @@ questions:
       - { text: "52 % à 3 mois" }
       - { text: "48 % à 3 mois", correct: true }
       - { text: "45 % à 6 mois", correct: true }
-    explanation: "Il faut les deux : baisse d'au moins 10 points ET valeur sous 50 %. À 52 %, la baisse est de 13 points, mais la valeur reste au-dessus de 50 % : on surveille de près."
+    explanation: "Il faut les deux : baisse d'au moins 10 points ET valeur sous 50 %. À 52 %, la baisse est de 13 points, mais la valeur reste au-dessus de 50 % : le seuil de suspension n'est pas atteint. Mais avec des signes d'insuffisance cardiaque, l'équipe est appelée immédiatement, quel que soit le chiffre."
     sources: [ema-herceptin]
 
   - id: noms-q
@@ -33,8 +33,8 @@ questions:
       - { text: "La poser : la cible est la même" }
       - { text: "La poser après avoir recopié la dose de l'ordonnance sur l'étiquette" }
       - { text: "Ne pas la poser et appeler la pharmacie", correct: true }
-      - { text: "La poser à 6 mg/kg, la dose habituelle du trastuzumab" }
-    explanation: "Ce sont deux médicaments. L'emtansine porte un toxique. On vérifie le nom entier et le nom de marque."
+      - { text: "La poser, puis prévenir la pharmacie de l'erreur d'étiquette" }
+    explanation: "Ce sont deux médicaments. Le trastuzumab emtansine porte un toxique. On vérifie le nom entier et le nom de marque."
     sources: [ema-kadcyla, ema-herceptin]
 
   - id: dose-trastu-q
@@ -78,8 +78,8 @@ questions:
       - { text: "Un jus de pamplemousse quotidien", correct: true }
       - { text: "De la rifampicine prescrite hier", correct: true }
       - { text: "Du paracétamol une fois par semaine" }
-    explanation: "Le millepertuis et la rifampicine font chuter l'imatinib. Le pamplemousse freine le CYP3A4 et peut le faire monter."
-    sources: [ema-glivec]
+    explanation: "Le millepertuis et la rifampicine font chuter l'imatinib. Le pamplemousse freine le CYP3A4 et pourrait le faire monter : le RCP n'en parle pas, on l'évite par prudence."
+    sources: [ema-glivec, rcp-millepertuis]
 
   - id: tamoxifene-q
     type: qru
@@ -90,7 +90,7 @@ questions:
       - { text: "Espacer les deux prises de douze heures" }
       - { text: "Doubler la dose de tamoxifène" }
       - { text: "Demander un antidépresseur qui bloque peu le CYP2D6", correct: true }
-    explanation: "La fluoxétine bloque l'enzyme en continu : espacer ne change rien. Le tamoxifène protège de la rechute, on le garde."
+    explanation: "La fluoxétine bloque l'enzyme en continu : espacer ne change rien. Le tamoxifène protège de la rechute, on le garde. Si la fluoxétine est déjà commencée, la patiente ne l'arrête pas seule."
     sources: [rcp-tamoxifene]
 
   - id: activation-q
@@ -98,7 +98,7 @@ questions:
     tracks: [medecine, pharmacie]
     stem: "Complétez : le tamoxifène est transformé en métabolite actif, l'endoxifène, par une enzyme du foie, le ________."
     answer: "CYP2D6"
-    explanation: "C'est aussi l'enzyme qui active la codéine. La paroxétine, la fluoxétine et le bupropion la bloquent."
+    explanation: "C'est aussi l'enzyme qui active la codéine (voir la leçon sur les antidépresseurs). La paroxétine, la fluoxétine et le bupropion la bloquent."
     sources: [rcp-tamoxifene]
 
   - id: letrozole-q
@@ -108,10 +108,10 @@ questions:
     options:
       - { text: "Il ne convient pas : ses ovaires vont être relancés", correct: true }
       - { text: "C'est le meilleur choix, car elle est jeune" }
-      - { text: "C'est possible en doublant la dose" }
+      - { text: "C'est possible si sa FSH est normale" }
       - { text: "C'est possible à condition de prendre du calcium" }
-    explanation: "Avant la ménopause, bloquer l'aromatase fait remonter les commandes du cerveau, qui stimulent les ovaires."
-    sources: [rcp-letrozole]
+    explanation: "Avant la ménopause, bloquer l'aromatase fait remonter les commandes du cerveau, qui stimulent les ovaires : le létrozole est contre-indiqué. Restent le tamoxifène, ou une anti-aromatase avec les ovaires mis au repos."
+    sources: [rcp-letrozole, ema-ibrance]
 
   - id: leuproreline-q
     type: qru
@@ -134,7 +134,7 @@ questions:
       - { text: "Ne pas arrêter la prednisone associée", correct: true }
       - { text: "Faire surveiller la tension et le potassium", correct: true }
       - { text: "La prendre avec un repas gras pour mieux l'absorber" }
-    explanation: "Un repas augmente beaucoup la dose reçue, de façon imprévisible. La prednisone évite la tension haute et la chute du potassium."
+    explanation: "Un repas augmente beaucoup la dose reçue, de façon imprévisible. La prednisone limite la tension haute et la chute du potassium ; l'arrêter seul expose aussi à une insuffisance surrénale."
     sources: [ema-zytiga]
 
   - id: cas-saignement
@@ -143,10 +143,10 @@ questions:
     stem: "Femme de 58 ans, sous tamoxifène depuis trois ans. Elle saigne légèrement depuis deux jours et a le mollet gauche douloureux. Quelles propositions sont justes ?"
     options:
       - { text: "Le saignement doit être exploré vite", correct: true }
-      - { text: "Le mollet peut cacher une phlébite, à examiner le jour même", correct: true }
+      - { text: "Le mollet peut cacher une phlébite : examen médical en urgence, tout de suite, sans massage", correct: true }
       - { text: "Elle arrête le tamoxifène d'elle-même et attend trois mois" }
       - { text: "Un estrogène local réglera le saignement" }
-    explanation: "Utérus et caillots : les deux risques majeurs du tamoxifène. Un essoufflement brutal imposerait le 15 ou le 112."
+    explanation: "Utérus et caillots : les deux risques majeurs du tamoxifène. Un essoufflement, une douleur dans la poitrine ou un malaise imposerait le 15 ou le 112."
     sources: [rcp-tamoxifene]
 
   - id: palbo-q
@@ -157,8 +157,8 @@ questions:
       - { text: "Elle attend la numération prévue dans deux semaines" }
       - { text: "Elle appelle son équipe tout de suite", correct: true }
       - { text: "Elle prend du paracétamol et poursuit le traitement" }
-      - { text: "Elle double la prise suivante" }
-    explanation: "Le palbociclib fait baisser les neutrophiles. La fièvre peut être le seul signe d'une infection grave."
+      - { text: "Elle saute la prise du jour et reprend sa température le lendemain" }
+    explanation: "Le palbociclib fait baisser les neutrophiles. La fièvre peut être le seul signe d'une infection grave. Dès 38 °C, on appelle, jour et nuit, sans prendre de paracétamol avant : il cacherait la fièvre."
     sources: [ema-ibrance]
 
   - id: osimertinib-q
@@ -168,9 +168,9 @@ questions:
     options:
       - { text: "Un sirop contre la toux, et un point dans dix jours" }
       - { text: "Une dose sur deux jusqu'au rendez-vous" }
-      - { text: "Un appel à l'oncologue le jour même, avant la prise suivante", correct: true }
+      - { text: "Un appel immédiat à l'équipe, jour et nuit, avant la prise suivante", correct: true }
       - { text: "Un antibiotique, sans interrompre le traitement" }
-    explanation: "L'osimertinib peut enflammer le poumon. L'oncologue suspend et demande un scanner. Essoufflement brutal : 15 ou 112."
+    explanation: "L'osimertinib peut enflammer le poumon. L'oncologue suspend pendant les examens. Essoufflement brutal ou au repos : 15 ou 112."
     sources: [ema-tagrisso]
 
   - id: olaparib-q
@@ -181,6 +181,54 @@ questions:
       - { text: "Elles captent plus de médicament que les autres" }
       - { text: "Leur récepteur HER2 est bloqué" }
       - { text: "Elles se divisent moins vite" }
-      - { text: "Elles perdent alors leurs deux moyens de réparer l'ADN", correct: true }
-    explanation: "BRCA assure une réparation, PARP l'autre. Une cellule saine garde BRCA."
+      - { text: "Elles perdent alors deux voies importantes de réparation de l'ADN", correct: true }
+    explanation: "BRCA sert à une réparation, PARP à une autre. Une cellule saine garde BRCA et résiste mieux ; l'anémie montre qu'elle n'est pas intacte pour autant."
     sources: [ema-lynparza]
+
+  - id: deruxtecan-q
+    type: qru
+    tracks: [all]
+    stem: "Une patiente reçoit du trastuzumab déruxtécan. Samedi soir, elle tousse et elle a 38,2 °C. Elle respire bien au repos. Quelle conduite ?"
+    options:
+      - { text: "Elle prend du paracétamol et reprend sa température dimanche matin" }
+      - { text: "Elle appelle l'équipe lundi, avant la prochaine perfusion" }
+      - { text: "Elle appelle l'équipe tout de suite, même la nuit", correct: true }
+      - { text: "Elle commence un antibiotique qui reste d'une ancienne ordonnance" }
+    explanation: "Deux dangers : une inflammation du poumon, parfois mortelle, et une infection avec des neutrophiles bas. Le document officiel demande de signaler immédiatement toute toux ou fièvre. L'équipe injoignable, des frissons ou un essoufflement au repos : 15 ou 112."
+    sources: [ema-enhertu]
+
+  - id: contraception-tamox-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Femme de 38 ans, sous tamoxifène après un cancer du sein. Elle demande une contraception. Que lui proposer ?"
+    options:
+      - { text: "Un DIU au lévonorgestrel : l'hormone reste dans l'utérus" }
+      - { text: "Un DIU au cuivre", correct: true }
+      - { text: "Une pilule progestative, sans estrogène" }
+      - { text: "Rien : le tamoxifène bloque l'ovulation" }
+    explanation: "Après un cancer du sein, on évite toute hormone, celle du DIU au lévonorgestrel comprise : il est contre-indiqué en cas de cancer du sein ; déjà posé, son retrait est à envisager, même sur un doute. La contraception se poursuit 9 mois après la fin du tamoxifène."
+    sources: [rcp-tamoxifene, contraception-cngof-2018, rcp-mirena]
+
+  - id: enzalutamide-q
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme sous enzalutamide vient d'avoir une première convulsion, qui a cessé. Quelles propositions sont justes ?"
+    options:
+      - { text: "On appelle le 15 ou le 112", correct: true }
+      - { text: "Pas de dose suivante avant l'avis de l'oncologue", correct: true }
+      - { text: "L'enzalutamide est toujours arrêté pour de bon" }
+      - { text: "S'il prend aussi de la warfarine, on revoit cette association", correct: true }
+    explanation: "Les convulsions sont un risque connu de l'enzalutamide. La poursuite se décide au cas par cas. C'est aussi un inducteur : il fait chuter la warfarine, association à éviter. L'appel du 15 et l'attente de l'avis sont des conseils du site."
+    sources: [ema-xtandi]
+
+  - id: miconazole-q
+    type: qru
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Un patient sous imatinib et warfarine a un muguet. Quel traitement choisir pour sa bouche ?"
+    options:
+      - { text: "Le gel de miconazole : il reste dans la bouche" }
+      - { text: "Le fluconazole en comprimé, plus simple" }
+      - { text: "Le miconazole en comprimé à coller sur la gencive" }
+      - { text: "La nystatine ou l'amphotéricine B en suspension", correct: true }
+    explanation: "Le miconazole passe en partie dans le sang, même en gel : il est contre-indiqué avec un AVK. Le fluconazole freine aussi la destruction de ces médicaments. L'association imatinib et warfarine est elle-même à signaler : l'héparine est préférée."
+    sources: [rcp-miconazole-buccal, rcp-miconazole-comprime, ema-glivec]

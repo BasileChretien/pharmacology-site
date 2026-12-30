@@ -58,7 +58,7 @@ questions:
     tracks: [pharmacie, infirmier]
     stem: "Cas fictif. Ifosfamide : 3 000 mg. Le mesna représente 60 % de cette dose, en trois injections égales. Combien de mg par injection ?"
     answer: "600"
-    explanation: "60 % de 3 000 = 1 800 mg. Divisé en trois : 600 mg, à l'heure 0, à la 4e et à la 8e heure."
+    explanation: "60 % de 3 000 = 1 800 mg. Divisé en trois : 600 mg, à l'heure 0, à la 4e et à la 8e heure. En perfusion continue, la dose est plus forte : on suit le protocole."
     sources: [rcp-mesna]
 
   - id: vincristine-q
@@ -70,7 +70,7 @@ questions:
       - { text: "La garder au bloc et l'injecter dans la veine juste après la ponction" }
       - { text: "La renvoyer : elle ne se donne que dans une veine", correct: true }
       - { text: "La faire vérifier par un second soignant, puis l'utiliser" }
-    explanation: "Près de la moelle épinière, elle est mortelle. La préparer en poche et la garder loin d'une ponction lombaire évite la confusion."
+    explanation: "Près de la moelle épinière, elle est mortelle. La préparer en poche, et ne jamais la donner en même temps qu'une injection près de la moelle, évite la confusion."
     sources: [rcp-vincristine]
 
   - id: cisplatine-q
@@ -82,7 +82,7 @@ questions:
       - { text: "Des perfusions d'eau salée avant et après", correct: true }
       - { text: "L'absence de gentamicine associée", correct: true }
       - { text: "Un diurétique donné à la place des perfusions" }
-    explanation: "Le cisplatine abîme le rein. L'eau le protège ; un aminoside comme la gentamicine ajoute sa toxicité."
+    explanation: "Le cisplatine abîme le rein. L'eau le protège ; un aminoside comme la gentamicine ajoute sa toxicité. Un diurétique ne remplace pas l'eau : en asséchant le patient, il peut aggraver la toxicité."
     sources: [rcp-cisplatine]
 
   - id: dpd-q
@@ -94,7 +94,7 @@ questions:
       - { text: "Dose de départ réduite de moitié" }
       - { text: "Capécitabine en comprimés à la place" }
       - { text: "Ni 5-fluorouracile ni capécitabine", correct: true }
-    explanation: "À partir de 150 ng/mL, on suspecte un déficit complet. La capécitabine devient du 5-fluorouracile : même danger."
+    explanation: "À partir de 150 ng/mL, on suspecte un déficit complet. La capécitabine devient du 5-fluorouracile : même danger. Une dose réduite ne convient qu'à un déficit partiel, entre 16 et 150 ng/mL."
     sources: [inca-has-dpd-2018, rcp-fluorouracile]
 
   - id: ordonnance-dpd-q
@@ -104,7 +104,7 @@ questions:
     options:
       - { text: "Vous délivrez la moitié de la boîte en attendant" }
       - { text: "Vous appelez le prescripteur avant toute délivrance", correct: true }
-      - { text: "Vous délivrez si le patient en a déjà pris" }
+      - { text: "Vous délivrez, car le patient dit que le test a été fait" }
       - { text: "Vous délivrez et notez l'oubli au dossier" }
     explanation: "La mention « résultats uracilémie pris en compte » conditionne la délivrance. Le pharmacien la vérifie."
     sources: [ansm-dpd-2021]
@@ -118,7 +118,7 @@ questions:
       - { text: "Six selles liquides de plus que d'habitude par jour", correct: true }
       - { text: "Une douleur dans la poitrine", correct: true }
       - { text: "Une fatigue légère en fin de journée" }
-    explanation: "Les deux premiers signes imposent l'arrêt et un appel le jour même. La douleur dans la poitrine : 15 ou 112."
+    explanation: "Les deux premiers signes imposent l'arrêt et un appel le jour même. La douleur dans la poitrine : 15 ou 112, comme un malaise ou du sang dans les selles."
     sources: [rcp-capecitabine, rcp-fluorouracile]
 
   - id: folinique-q
@@ -137,8 +137,8 @@ questions:
       - { text: "Elle attend le lendemain pour voir si cela passe" }
       - { text: "Elle boit beaucoup et commence le lopéramide aussitôt", correct: true }
       - { text: "Elle boit moins pour assécher les selles" }
-      - { text: "Elle double la dose de lopéramide pendant quatre jours" }
-    explanation: "La diarrhée tardive peut déshydrater vite. On boit et on traite dès la première selle, 48 heures au plus."
+      - { text: "Elle prend le lopéramide jusqu'à l'arrêt des selles, même après 48 heures" }
+    explanation: "La diarrhée tardive peut déshydrater vite. On boit, on traite dès la première selle et on prévient l'équipe. Jamais plus de 48 heures de lopéramide : si la diarrhée continue, c'est l'hôpital."
     sources: [rcp-irinotecan]
 
   - id: lyse-q
@@ -162,8 +162,8 @@ questions:
       - { text: "L'oméprazole peut faire monter le méthotrexate dans le sang", correct: true }
       - { text: "Il faut appeler l'équipe avant la perfusion", correct: true }
       - { text: "Il suffit d'espacer les prises de deux heures" }
-    explanation: "Les deux font monter le méthotrexate pendant des heures ou des jours. Espacer les prises ne change rien : le problème est dans le rein, pas dans l'estomac."
-    sources: [rcp-methotrexate-inj]
+    explanation: "Les deux ralentissent la sortie du méthotrexate par le rein. Espacer les prises ne change rien : le problème n'est pas dans l'estomac. L'amoxicilline est déconseillée avec le méthotrexate, même à petite dose ; l'oméprazole est à éviter avec une forte dose."
+    sources: [rcp-methotrexate-inj, rcp-methotrexate-biodim]
 
   - id: contraception-q
     type: qru
@@ -188,3 +188,23 @@ questions:
       - { text: "Cisplatine et oreille", correct: true }
     explanation: "La vincristine touche les nerfs et l'intestin. La vessie est menacée par le cyclophosphamide et l'ifosfamide."
     sources: [rcp-bleomycine, rcp-doxorubicine, rcp-cisplatine, rcp-vincristine]
+
+  - id: mtx-semaine-q
+    type: qru
+    tracks: [all]
+    stem: "Une femme de 60 ans prend du méthotrexate pour une polyarthrite. Elle s'aperçoit qu'elle l'a pris chaque jour depuis quatre jours. Elle se sent bien. Que faire ?"
+    options:
+      - { text: "Sauter les quatre prochaines semaines, puis reprendre" }
+      - { text: "Continuer, et faire une prise de sang dans une semaine" }
+      - { text: "Arrêter et appeler aussitôt le centre antipoison ou le 15", correct: true }
+      - { text: "Arrêter et consulter si des aphtes ou de la fièvre apparaissent" }
+    explanation: "L'erreur peut tuer, même si aucun signe n'est encore là. L'antidote, l'acide folinique, est plus efficace s'il est donné tôt, à l'hôpital."
+    sources: [ansm-mtx-2025, rcp-methotrexate-inj]
+
+  - id: calvert-q
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Cas fictif. Carboplatine, AUC cible 5 mg/mL × min, débit de filtration glomérulaire 55 mL/min. Avec la formule de Calvert, dose = AUC × (débit + 25), quelle est la dose en mg ?"
+    answer: "400"
+    explanation: "5 × (55 + 25) = 5 × 80 = 400 mg. La dose est en mg, pas en mg par m²."
+    sources: [rcp-carboplatine]

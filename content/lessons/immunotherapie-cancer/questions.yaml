@@ -20,9 +20,9 @@ questions:
     options:
       - { text: "Le médicament est éliminé : il faut chercher ailleurs" }
       - { text: "La fatigue est normale : on attend le prochain rendez-vous" }
-      - { text: "Un effet immunomédié reste possible : avis le jour même", correct: true }
+      - { text: "Un effet immunomédié reste possible : on appelle l'équipe tout de suite", correct: true }
       - { text: "C'est un sevrage de l'immunothérapie" }
-    explanation: "L'hypophyse peut être touchée. L'effet sur l'immunité dure bien après la dernière perfusion."
+    explanation: "L'hypophyse peut être touchée. L'effet sur l'immunité dure bien après la dernière perfusion. Avec une tension basse, des vomissements ou une confusion : le 15."
     sources: [inca-ici-2025]
 
   - id: diarrhee-q
@@ -34,7 +34,7 @@ questions:
       - { text: "On cherche aussi une infection", correct: true }
       - { text: "On donne du lopéramide" }
       - { text: "On prévoit un corticoïde par la veine", correct: true }
-    explanation: "Grade 3 au moins. Le lopéramide expose à la perforation. On prélève les selles sans retarder le corticoïde."
+    explanation: "Avec du sang et de la fièvre, c'est grave quel que soit le nombre de selles : urgences ou 15. Le lopéramide est contre-indiqué : l'intestin enflammé peut se perforer. On prélève les selles sans retarder le corticoïde."
     sources: [inca-ici-2025]
 
   - id: hypothyroidie-q
@@ -46,7 +46,7 @@ questions:
       - { text: "Surveillance simple, sans traitement" }
       - { text: "Arrêt définitif du nivolumab, puis lévothyroxine" }
       - { text: "Lévothyroxine, en poursuivant le nivolumab", correct: true }
-    explanation: "La glande est détruite : le corticoïde ne la sauve pas. On remplace l'hormone."
+    explanation: "La glande est détruite : le corticoïde ne la sauve pas. On remplace l'hormone. Le cortisol a été vérifié avant : sinon, l'hydrocortisone passerait d'abord."
     sources: [inca-ici-2025]
 
   - id: surrenale-q
@@ -54,11 +54,11 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Un patient sous immunothérapie a 80/45 de tension, vomit et a une glycémie basse. On suspecte la surrénale. Que fait-on d'abord ?"
     options:
-      - { text: "On prélève le cortisol et on injecte l'hydrocortisone aussitôt", correct: true }
+      - { text: "On appelle le 15, on prélève le cortisol et on injecte aussitôt 100 mg d'hydrocortisone", correct: true }
       - { text: "On attend le cortisol de 8 heures demain" }
       - { text: "On donne de la prednisone par la bouche" }
       - { text: "On donne de la lévothyroxine" }
-    explanation: "Attendre peut tuer. Et la lévothyroxine donnée seule peut aggraver une insuffisance surrénale."
+    explanation: "Attendre peut tuer. L'injection se fait dans la veine ou le muscle, et la glycémie basse se corrige par du sucre dans la veine. La lévothyroxine donnée seule peut aggraver une insuffisance surrénale."
     sources: [inca-ici-2025]
 
   - id: coeur-q
@@ -70,8 +70,8 @@ questions:
       - { text: "Une atteinte du cœur et des muscles", correct: true }
       - { text: "Une hypothyroïdie" }
       - { text: "Une carence en fer" }
-    explanation: "La myocardite survient tôt, surtout avec deux médicaments, et s'accompagne souvent d'une atteinte des muscles. C'est une urgence."
-    sources: [inca-ici-2025]
+    explanation: "La myocardite survient tôt, surtout avec deux médicaments, et s'accompagne souvent d'une atteinte des muscles. C'est une urgence : le 15, on suspend, hôpital, électrocardiogramme, troponine et cardiologue aussitôt. Sous ipilimumab + nivolumab, le RCP demande un corticoïde à forte dose dès le doute."
+    sources: [inca-ici-2025, ema-yervoy]
 
   - id: dose-pred-q
     type: calcul
@@ -90,7 +90,7 @@ questions:
       - { text: "Un kétoprofène pris chaque semaine", correct: true }
       - { text: "De la prednisone à 20 mg par jour", correct: true }
       - { text: "Un vaccin inactivé contre la grippe prévu cette semaine" }
-    explanation: "L'IPP et l'AINS augmentent les risques du rein et de l'intestin. Au-dessus de 10 mg par jour, la prednisone peut affaiblir la réponse. Le vaccin inactivé est possible."
+    explanation: "L'IPP et l'AINS augmentent les risques du rein et de l'intestin. Au-dessus de 10 mg par jour, la prednisone peut affaiblir la réponse ; on la baisse avec le prescripteur, jamais d'un coup. Le vaccin inactivé est possible."
     sources: [inca-ici-2025]
 
   - id: auto-immune-q
@@ -114,8 +114,8 @@ questions:
       - { text: "Le tocilizumab", correct: true }
       - { text: "Le filgrastim" }
       - { text: "La lévothyroxine" }
-    explanation: "C'est un probable relargage de cytokines. Le tocilizumab bloque le récepteur de l'interleukine 6. On cherche aussi une infection."
-    sources: [ema-kymriah]
+    explanation: "C'est un probable relargage de cytokines. Le tocilizumab bloque le récepteur de l'interleukine 6. Un corticoïde ne se donne qu'en urgence vitale, ou si le centre traite ainsi un relargage de cytokines ou une atteinte du cerveau. On cherche aussi une infection."
+    sources: [ema-kymriah, ema-roactemra, sfgmtc-icans-2023]
 
   - id: cart-ident-q
     type: qru
@@ -123,7 +123,7 @@ questions:
     stem: "La poche de cellules CAR-T porte un identifiant différent de celui du patient. Que faire ?"
     options:
       - { text: "Perfuser si le groupe sanguin et le nom de famille concordent" }
-      - { text: "Perfuser lentement, sous surveillance" }
+      - { text: "Corriger l'étiquette d'après le bracelet, puis perfuser" }
       - { text: "Faire signer le médecin, puis perfuser" }
       - { text: "Ne pas perfuser et appeler le centre", correct: true }
     explanation: "Les cellules viennent du patient et ne vont qu'à lui."
@@ -140,13 +140,13 @@ questions:
   - id: cas-seance-q
     type: qru
     tracks: [reeducation]
-    stem: "En séance, une patiente sous immunothérapie depuis deux mois tousse et s'essouffle au moindre pas, ce qui est nouveau. Que faire ?"
+    stem: "En séance, une patiente sous immunothérapie depuis deux mois tousse et s'essouffle à l'effort, ce qui est nouveau. Au repos, elle respire bien. Que faire ?"
     options:
       - { text: "Travailler la respiration et réévaluer dans une semaine" }
       - { text: "Arrêter la séance et lui conseiller d'en parler à la prochaine perfusion" }
       - { text: "Arrêter l'effort et faire appeler l'équipe tout de suite", correct: true }
       - { text: "Continuer à moitié de l'intensité" }
-    explanation: "Le poumon ou le cœur peuvent être touchés. Si l'essoufflement est brutal ou s'accompagne d'une douleur : 15 ou 112."
+    explanation: "Le poumon ou le cœur peuvent être touchés. Si l'essoufflement est brutal, présent au repos ou s'accompagne d'une douleur : 15 ou 112."
     sources: [inca-ici-2025]
 
   - id: grade-q
@@ -158,7 +158,7 @@ questions:
       - { text: "Suspendre le nivolumab et donner un corticoïde par la bouche", correct: true }
       - { text: "Arrêter le nivolumab pour toujours et hospitaliser" }
       - { text: "Continuer le nivolumab en doublant le lopéramide" }
-    explanation: "4 à 6 selles de plus : grade 2. On cherche aussi une infection. À partir de 7, c'est le grade 3 : hôpital et corticoïde par la veine."
+    explanation: "4 à 6 selles de plus : grade 2. L'équipe est appelée tout de suite, et l'on cherche une infection. À partir de 7, ou avec du sang ou de la fièvre, c'est grave : hôpital et corticoïde par la veine."
     sources: [inca-ici-2025]
 
   - id: bouche-q
@@ -169,6 +169,30 @@ questions:
       - { text: "Un bain de bouche et un contrôle dans une semaine" }
       - { text: "Un antiviral, car c'est sûrement un herpès" }
       - { text: "Une cure courte de prednisolone" }
-      - { text: "Un appel immédiat de son équipe", correct: true }
-    explanation: "Une atteinte grave de la peau et des muqueuses est possible. Aucun corticoïde sans l'avis de l'oncologue."
+      - { text: "Appeler le 15 ou le 112, et prévenir son équipe", correct: true }
+    explanation: "Une atteinte grave de la peau et des muqueuses est possible. Le traitement se fait à l'hôpital. Aucun corticoïde sans l'avis de l'oncologue."
+    sources: [inca-ici-2025]
+
+  - id: definitif-q
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Sous pembrolizumab, quels effets font arrêter le médicament pour toujours ?"
+    options:
+      - { text: "Une myocardite grave confirmée", correct: true }
+      - { text: "Une hypothyroïdie traitée par lévothyroxine" }
+      - { text: "Une nécrolyse épidermique toxique confirmée", correct: true }
+      - { text: "Une première diarrhée de grade 2" }
+    explanation: "L'hypothyroïdie ne fait pas interrompre le traitement. Une colite de grade 2 le fait suspendre, puis reprendre si elle guérit."
+    sources: [ema-keytruda, inca-ici-2025]
+
+  - id: acidocetose-q
+    type: qru
+    tracks: [all]
+    stem: "Sous nivolumab, une femme boit et urine beaucoup depuis quatre jours. Ce matin, elle vomit, a mal au ventre et somnole. Que faire ?"
+    options:
+      - { text: "Doser la glycémie au laboratoire demain, à jeun" }
+      - { text: "Appeler le 15 : une acidocétose est possible", correct: true }
+      - { text: "Lui donner un antidiabétique par la bouche" }
+      - { text: "Lui donner un médicament contre les vomissements et la revoir dans deux jours" }
+    explanation: "Ce diabète commence souvent par une acidocétose, qui peut tuer. Il faut de l'insuline ; les comprimés ne marchent pas."
     sources: [inca-ici-2025]
