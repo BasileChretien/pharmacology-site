@@ -4,13 +4,13 @@ questions:
   - id: q-ae-ines
     type: qru
     tracks: [all]
-    stem: "Jeune femme sous métoclopramide : cou en arrière, mâchoire bloquée, elle est consciente. Quel diagnostic ?"
+    stem: "Femme de 22 ans, deuxième comprimé de métoclopramide il y a une heure. Son cou part en arrière, sa mâchoire se bloque. Elle serre votre main quand vous le demandez. Quel diagnostic ?"
     options:
       - { text: "Crise d'épilepsie" }
       - { text: "Tétanos" }
       - { text: "Dystonie aiguë due au médicament", correct: true }
       - { text: "Crise d'angoisse" }
-    explanation: "Elle touche surtout les jeunes. On arrête, on appelle : un traitement la calme."
+    explanation: "Elle répond à la demande : elle est consciente, ce n'est pas une crise d'épilepsie généralisée. La dystonie touche surtout les jeunes. On arrête, avis médical immédiat ; le 15 si elle respire ou avale mal."
     sources: [rcp-metoclopramide]
 
   - id: q-ae-calc
@@ -18,7 +18,7 @@ questions:
     tracks: [medecine, pharmacie, infirmier, maieutique]
     stem: "Métoclopramide : maximum 0,5 mg/kg par jour, sans dépasser 30 mg. Patiente fictive de 48 kg, 3 prises par jour. Dose maximale par prise, en mg ?"
     answer: "8"
-    explanation: "0,5 × 48 = 24 mg par jour, moins que 30 mg. 24 ÷ 3 = 8 mg par prise."
+    explanation: "0,5 × 48 = 24 mg par jour, moins que 30 mg. 24 ÷ 3 = 8 mg par prise. C'est un maximum de calcul : avec un comprimé de 10 mg, on arrondit en dessous, par exemple un demi-comprimé (5 mg) trois fois par jour."
     sources: [rcp-metoclopramide]
 
   - id: q-ae-rein
@@ -38,7 +38,7 @@ questions:
       - { text: "Solution de réhydratation" }
       - { text: "Ondansétron, sans apomorphine" }
       - { text: "Métoclopramide", correct: true }
-    explanation: "Il bloque la dopamine dans le cerveau : le patient se fige."
+    explanation: "Il bloque la dopamine dans le cerveau : le patient se fige. On ne donne pas non plus de métopimazine (conseil du site) : c'est aussi un anti-D2."
     sources: [rcp-metoclopramide]
 
   - id: q-ae-domp
@@ -58,11 +58,11 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Cisplatine demain. Quelle prévention est complète ?"
     options:
-      - { text: "Métoclopramide seul" }
+      - { text: "Ondansétron et dexaméthasone" }
       - { text: "Aprépitant, ondansétron, dexaméthasone, olanzapine", correct: true }
-      - { text: "Ondansétron seul" }
+      - { text: "Ondansétron et métoclopramide" }
       - { text: "Rien, puis on avise" }
-    explanation: "Risque de plus de 90 % : on bloque plusieurs routes à la fois."
+    explanation: "Risque de plus de 90 % : on associe d'emblée quatre médicaments."
     sources: [nvai-afsos-2024]
 
   - id: q-ae-j3
@@ -73,7 +73,7 @@ questions:
       - { text: "Les médicaments prévus ont-ils été pris, au bon moment ?", correct: true }
       - { text: "Faut-il arrêter la chimiothérapie ?" }
       - { text: "Peut-on doubler le même médicament ?" }
-      - { text: "Le patient a-t-il voyagé ?" }
+      - { text: "A-t-elle voyagé ?" }
     explanation: "Ensuite : une autre cause ? Puis on ajoute une autre classe."
     sources: [nvai-afsos-2024]
 
@@ -98,7 +98,7 @@ questions:
       - { text: "Scopolamine" }
       - { text: "Aprépitant" }
       - { text: "Doxylamine et pyridoxine", correct: true }
-    explanation: "Elle se prend tous les jours et donne sommeil. L'ondansétron est à éviter au premier trimestre."
+    explanation: "L'association se prend tous les jours et donne sommeil. L'ondansétron ne doit pas être utilisé au premier trimestre."
     sources: [rcp-ondansetron, rcp-doxylamine-pyridoxine]
 
   - id: q-ae-contra
@@ -110,7 +110,7 @@ questions:
       - { text: "Ajouter une contraception non hormonale, pendant et 2 mois après", correct: true }
       - { text: "Rien : pas d'interaction" }
       - { text: "Arrêter la pilule" }
-    explanation: "L'aprépitant modifie la destruction des hormones."
+    explanation: "Après la cure, l'aprépitant accélère les enzymes du foie : les hormones sont détruites plus vite. L'effet dure 28 jours ; la notice demande une autre contraception pendant 2 mois."
     sources: [ema-aprepitant]
 
   - id: q-ae-enf
@@ -122,7 +122,7 @@ questions:
       - { text: "Du métoclopramide" }
       - { text: "De la dompéridone" }
       - { text: "De l'ondansétron" }
-    explanation: "Aucun antiémétique n'est recommandé à la maison."
+    explanation: "Aucun antiémétique à la maison. Il joue encore : c'est bon signe. Très endormi, ou vomissement vert : le 15."
     sources: [rehydratation-gfhgnp-2022]
 
   - id: q-ae-torti
@@ -133,8 +133,8 @@ questions:
       - { text: "Manipuler le cou" }
       - { text: "Appliquer du chaud et revoir demain" }
       - { text: "Étirements doux" }
-      - { text: "Ne pas manipuler, médecin tout de suite", correct: true }
-    explanation: "Une dystonie aiguë est possible."
+      - { text: "Ne pas manipuler, avis médical tout de suite", correct: true }
+    explanation: "Une dystonie aiguë est possible. S'il respire mal, avale mal ou si sa voix change : le 15."
     sources: [rcp-metoclopramide]
 
   - id: q-ae-qroc
@@ -156,3 +156,39 @@ questions:
       - { text: "Doubler la dose d'ondansétron" }
     explanation: "Un potassium bas et un QT allongé exposent à un trouble du rythme grave. La dompéridone serait contre-indiquée."
     sources: [rcp-ondansetron, rcp-domperidone]
+
+  - id: q-ae-alerte
+    type: qrm
+    tracks: [all]
+    stem: "On vous demande « quelque chose contre les vomissements ». Dans quels cas appelez-vous le 15, sans donner d'antiémétique ?"
+    options:
+      - { text: "Enfant de 2 ans, vomissement vert", correct: true }
+      - { text: "Femme enceinte de 8 semaines, nausées le matin, elle garde ses repas" }
+      - { text: "Homme de 40 ans, mal de tête violent, nuque raide", correct: true }
+      - { text: "Homme de 60 ans, vomissement noir comme du marc de café", correct: true }
+    explanation: "Vert : occlusion. Mal de tête et nuque raide : méningite. Marc de café : saignement. Un antiémétique cacherait la cause."
+    sources: [cnpu-vomissements, rdp-vomissements-enfant-2018]
+
+  - id: q-ae-hyper
+    type: qru
+    tracks: [maieutique, medecine, pharmacie, infirmier]
+    stem: "Grossesse de 10 semaines, 7 kg perdus sur 62, langue sèche, urine rare. À l'hôpital, sa glycémie est normale et on prépare une perfusion de glucose. Que vérifier d'abord ?"
+    options:
+      - { text: "Que l'ondansétron est prescrit" }
+      - { text: "Que le fer est repris" }
+      - { text: "Que la vitamine B1 passe avant le glucose", correct: true }
+      - { text: "Qu'elle est seule, dans le noir" }
+    explanation: "7 ÷ 62 = 11 % : hyperémèse grave. Sans vitamine B1, le glucose peut déclencher une encéphalopathie de Gayet-Wernicke. Pas d'ondansétron au premier trimestre ; le fer s'arrête ; l'isolement est déconseillé."
+    sources: [grossesse-cngof-2022, cngof-nvg-synthese-2022, wernicke-revue-2023, cbip-sevrage-2016]
+
+  - id: q-ae-patch
+    type: qru
+    tracks: [all]
+    stem: "Femme de 78 ans, en croisière, patch de scopolamine depuis hier. Elle voit des insectes au mur et ne sait plus où elle est. Premier geste ?"
+    options:
+      - { text: "Poser un second patch derrière l'autre oreille" }
+      - { text: "Enlever le patch, laver la peau, appeler les secours", correct: true }
+      - { text: "Attendre la fin des 72 heures" }
+      - { text: "Donner un comprimé de diménhydrinate" }
+    explanation: "La scopolamine peut donner confusion et hallucinations. L'effet peut durer 24 heures ou plus après le retrait : on surveille. Le diménhydrinate ajouterait un effet atropinique."
+    sources: [rcp-scopolamine, rcp-mercalm]

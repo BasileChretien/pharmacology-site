@@ -27,13 +27,14 @@ export interface PrivacyFacts {
   /** True once the processing agreement with Supabase is confirmed. */
   processingAgreement: boolean;
   minimumAge: number;
-  /** Date of the last change of the notice. */
+  /** Date from which this version of the notice is published. */
   updated: string;
 }
 
 export const PRIVACY: PrivacyFacts = {
   controller: 'Basile Chrétien',
-  contact: null,
+  // Forwarded by Name.com; a message arrived through it on 2026-12-30.
+  contact: 'contact@pharmacocampus.app',
   // From Scaleway's page (`policy`), read on 2026-12-28: "Data retention" and "Data transfers".
   mailProvider: {
     name: 'Scaleway',
@@ -43,9 +44,11 @@ export const PRIVACY: PrivacyFacts = {
     policy: 'https://www.scaleway.com/en/docs/transactional-email/reference-content/data-privacy/',
   },
   autoDeletion: true,
-  processingAgreement: false,
+  // Part of Supabase's terms, without a separate signature, in the version that
+  // applies to existing accounts from 2027-01-01 (read on 2026-12-30): not to publish before.
+  processingAgreement: true,
   minimumAge: 15,
-  updated: '2026-12-28',
+  updated: '2027-01-01',
 };
 
 export interface StoredItem {
@@ -122,11 +125,22 @@ export function retentionText(facts: PrivacyFacts): string {
     : "La durée retenue est de deux ans sans activité, mais la suppression automatique n'est pas encore en service : aujourd'hui, un compte inutilisé reste sur le serveur tant que vous ne le supprimez pas.";
 }
 
+/** The sentence on the contact; once there is an address, the page ends it with the link. */
 export function contactText(facts: PrivacyFacts): string {
   return facts.contact
-    ? `Pour toute question sur vos données, écrivez à ${facts.contact}.`
+    ? 'Pour toute question sur vos données, écrivez à '
     : "L'adresse de contact n'est pas encore fixée. Elle sera publiée ici avant l'ouverture du site aux étudiants.";
 }
+
+/** What becomes of a message sent to the contact address; approved by Basile on 2026-12-30. */
+export const CONTACT_MESSAGES =
+  "Si vous écrivez à l'adresse de contact, votre adresse e-mail et votre message servent uniquement à vous répondre et, si vous signalez une erreur, à corriger le site (intérêt légitime, article 6, paragraphe 1, point f, du RGPD). Name.com transmet le message à une boîte Gmail (Google) ; ces deux services peuvent le traiter aux États-Unis, et déclarent adhérer au cadre de protection des données entre l'Union européenne et les États-Unis. Il est effacé au plus tard un an après le dernier échange.";
+
+/** Where the two services say so, read on 2026-12-30. */
+export const CONTACT_POLICIES = {
+  forwarder: 'https://www.name.com/privacy-policy',
+  mailbox: 'https://policies.google.com/privacy/frameworks?hl=fr',
+} as const;
 
 export function mailText(facts: PrivacyFacts): string {
   return facts.mailProvider

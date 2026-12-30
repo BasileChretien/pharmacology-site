@@ -8,9 +8,9 @@ questions:
     options:
       - { text: "Continuer le comprimé et prendre du paracétamol" }
       - { text: "Diviser la dose par deux et revoir lundi" }
-      - { text: "Arrêter le comprimé et faire une numération ce soir", correct: true }
+      - { text: "Arrêter le comprimé et aller faire une numération aux urgences ce soir", correct: true }
       - { text: "Commencer un antibiotique et surveiller" }
-    explanation: "On pense à une agranulocytose jusqu'à preuve du contraire. Elle arrive brutalement."
+    explanation: "On pense à une agranulocytose jusqu'à preuve du contraire. Elle arrive brutalement. Le laboratoire est fermé : ce sont les urgences. Frissons, confusion, malaise ou souffle court : le 15 (conseil du site)."
     sources: [rcp-carbimazole, has-hyperthyroidie-2022]
 
   - id: q-dose-poids
@@ -18,13 +18,13 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Thyroïde enlevée, patiente fictive de 50 kg, 40 ans, cœur sain. Avec 1,6 microgramme par kilo, quelle dose de lévothyroxine par jour, en microgrammes ?"
     answer: "80"
-    explanation: "1,6 × 50 = 80 microgrammes par jour. En pratique, on choisit le comprimé dont la dose est la plus proche, puis on ajuste sur la TSH."
+    explanation: "1,6 × 50 = 80 microgrammes par jour. Cette dose complète d'emblée est possible parce que la thyroïde est enlevée, que la patiente a moins de 65 ans et que son cœur est sain. En pratique, on choisit le comprimé dont la dose est la plus proche, puis on ajuste sur la TSH."
     sources: [has-hypothyroidie-2022]
 
   - id: q-tsh-trop-tot
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Dose de lévothyroxine augmentée il y a 10 jours. TSH encore à 9. Que fait-on ?"
+    stem: "Dose de lévothyroxine augmentée il y a 10 jours. TSH encore à 9 mUI/L. Que fait-on ?"
     options:
       - { text: "On augmente encore" }
       - { text: "On attend 6 à 8 semaines après le changement", correct: true }
@@ -60,7 +60,7 @@ questions:
   - id: q-agee-tsh
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Homme fictif de 83 ans, sans signe. TSH à 14 sur deux dosages, T4 libre normale. Que dit la HAS ?"
+    stem: "Homme fictif de 83 ans, sans signe. TSH à 14 mUI/L sur deux dosages, T4 libre normale. Que dit la HAS ?"
     options:
       - { text: "On discute au cas par cas, selon les signes et le cœur", correct: true }
       - { text: "On traite toujours au-dessus de 10" }
@@ -78,7 +78,7 @@ questions:
       - { text: "Jamais, elle est contre-indiquée" }
       - { text: "À 25 à 50 microgrammes, puis par paliers", correct: true }
       - { text: "Par la T3, plus rapide" }
-    explanation: "L'hormone fait travailler le cœur davantage. On avance doucement."
+    explanation: "L'hormone fait travailler le cœur davantage. On avance doucement, à longs intervalles, au rythme fixé par le spécialiste. Une douleur dans la poitrine sous traitement : le 15 (conseil du site)."
     sources: [has-hypothyroidie-2022]
 
   - id: q-debut-ats
@@ -108,31 +108,31 @@ questions:
   - id: q-iode-grossesse
     type: qru
     tracks: [medecine, pharmacie, maieutique]
-    stem: "Femme fictive de 30 ans qui a reçu de l'iode radioactif. Combien de temps doit-elle attendre avant une grossesse ?"
+    stem: "Femme fictive de 30 ans qui a reçu de l'iode radioactif pour une hyperthyroïdie. Combien de temps doit-elle attendre avant une grossesse ?"
     options:
       - { text: "Un mois au moins" }
       - { text: "Trois mois au moins" }
       - { text: "Deux ans au moins" }
       - { text: "Six mois au moins", correct: true }
-    explanation: "La HAS demande au minimum 6 mois, avec une contraception efficace."
-    sources: [has-hyperthyroidie-2022]
+    explanation: "La HAS demande au minimum 6 mois, avec une contraception efficace. Un homme traité attend 6 mois aussi. Après un cancer de la thyroïde, c'est 12 mois."
+    sources: [has-hyperthyroidie-2022, rcp-iode-131-gelule]
 
   - id: q-fuite
     type: qru
     tracks: [medecine, pharmacie]
-    stem: "Thyroïdite de De Quervain : cou douloureux, TSH basse, l'hormone fuit de la glande enflammée. Quel médicament soulage les palpitations ?"
+    stem: "Patient fictif sans asthme ni BPCO. Thyroïdite de De Quervain : cou douloureux, TSH basse, l'hormone fuit de la glande enflammée. Quel médicament soulage les palpitations ?"
     options:
       - { text: "Le propranolol", correct: true }
       - { text: "Le carbimazole" }
       - { text: "La lévothyroxine" }
       - { text: "L'iode radioactif" }
-    explanation: "Un antithyroïdien bloque la fabrication, pas la fuite. On soulage en attendant."
-    sources: [has-hyperthyroidie-2022]
+    explanation: "Un antithyroïdien bloque la fabrication, pas la fuite. On soulage en attendant. Avec un asthme, même ancien, le propranolol serait contre-indiqué : on appelle le prescripteur."
+    sources: [has-hyperthyroidie-2022, rcp-propranolol]
 
   - id: q-demivie
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
-    stem: "On arrête la lévothyroxine. Sa demi-vie est de 7 jours. Quel pourcentage de l'hormone du comprimé reste-t-il après 21 jours ? Arrondissez à 0,5 près."
+    stem: "On arrête la lévothyroxine. Sa demi-vie est de 7 jours. Quel pourcentage de l'hormone apportée par le traitement reste-t-il après 21 jours ?"
     answer: "12,5"
     explanation: "21 jours font 3 demi-vies : 100, 50, 25, puis 12,5 %. C'est pourquoi un comprimé oublié ne se sent pas, et qu'une TSH se contrôle à 6-8 semaines."
     sources: [rcp-levothyroxine, has-hypothyroidie-2022]
@@ -180,23 +180,47 @@ questions:
   - id: q-carbimazole-enceinte
     type: qru
     tracks: [maieutique, medecine, pharmacie]
-    stem: "Femme fictive sous carbimazole, test de grossesse positif à 5 semaines. Que faire ?"
+    stem: "Femme fictive sous carbimazole, test de grossesse positif à 5 semaines. Son prochain comprimé est ce soir. Que faire ?"
     options:
       - { text: "Ajouter de la lévothyroxine et continuer" }
       - { text: "Doubler le carbimazole : les besoins montent" }
       - { text: "Attendre la première échographie" }
-      - { text: "Avis spécialisé le jour même : arrêt surveillé ou relais", correct: true }
-    explanation: "Le carbimazole peut donner des malformations au premier trimestre. C'est la lévothyroxine qu'on augmente, pas l'antithyroïdien."
+      - { text: "Avis spécialisé le jour même, avant la prise de ce soir", correct: true }
+    explanation: "Le carbimazole peut donner des malformations au premier trimestre, mais une hyperthyroïdie non traitée est dangereuse aussi : elle n'arrête pas durablement seule. Le spécialiste choisit : arrêt surveillé, propylthiouracile ou plus petite dose. Personne ne répond : la maternité (conseil du site). C'est la lévothyroxine qu'on augmente, pas l'antithyroïdien."
     sources: [has-hyperthyroidie-2022, rcp-carbimazole]
 
   - id: q-dentiste-ats
     type: qru
     tracks: [odontologie, medecine, pharmacie]
-    stem: "Patient fictif sous thiamazole depuis un mois. Ulcère de la bouche et 38,6 °C. Que fait le dentiste ?"
+    stem: "Patient fictif sous carbimazole depuis un mois. Ulcère de la bouche et 38,6 °C. Que fait le dentiste ?"
     options:
       - { text: "Il prescrit un antibiotique et revoit dans 48 heures" }
       - { text: "Il fait arrêter le comprimé, demande une numération en urgence et joint le médecin", correct: true }
       - { text: "Il demande une numération en urgence, sans toucher au traitement" }
       - { text: "Il prescrit un bain de bouche et appelle le lendemain" }
-    explanation: "L'ulcère de la bouche avec fièvre peut être le premier signe d'une agranulocytose."
-    sources: [has-hyperthyroidie-2022, rcp-carbimazole]
+    explanation: "L'ulcère de la bouche avec fièvre peut être le premier signe d'une agranulocytose. Le Collège d'endocrinologie demande l'arrêt et la numération en urgence pour les trois antithyroïdiens. Laboratoire fermé : urgences (conseil du site)."
+    sources: [has-hyperthyroidie-2022, rcp-carbimazole, sfe-hyperthyroidie-242]
+
+  - id: q-crise-thyrotoxique
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 50 ans, maladie de Basedow, opéré d'une hernie il y a deux jours. Il a 40 °C, le pouls à 150, il s'agite et ne sait plus où il est. Que faites-vous d'abord ?"
+    options:
+      - { text: "Un verre d'eau et du paracétamol, puis on surveille" }
+      - { text: "Rendez-vous chez l'endocrinologue demain" }
+      - { text: "Appel du 15 ou du 112 tout de suite", correct: true }
+      - { text: "Un dosage de TSH au laboratoire, puis on décide" }
+    explanation: "C'est une crise thyrotoxique jusqu'à preuve du contraire, déclenchée par l'opération. Elle tue environ 15 fois sur 100. Rien par la bouche chez une personne confuse (conseil du site)."
+    sources: [sfmu-thyroide-2015, sfe-hyperthyroidie-242]
+
+  - id: q-coma-myxoedemateux
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 78 ans, hypothyroïdie ancienne, sans comprimés depuis des mois, bronchite cet hiver. Elle est froide, très somnolente, pouls à 42, souffle lent. Que faites-vous d'abord ?"
+    options:
+      - { text: "Une double dose de lévothyroxine par la bouche" }
+      - { text: "Appel du 15 ou du 112 tout de suite, et on la couvre", correct: true }
+      - { text: "Un bain très chaud pour la réchauffer vite" }
+      - { text: "Un appel au médecin traitant demain matin" }
+    explanation: "C'est un coma myxœdémateux qui s'installe, déclenché par l'infection. La lévothyroxine se donnera dans la veine, à l'hôpital, avec un corticoïde. En attendant : ni comprimé, ni sédatif, ni réchauffement brutal (conseil du site)."
+    sources: [sfmu-thyroide-2015, sfe-hypothyroidie-243, rcp-levothyroxine-injectable]

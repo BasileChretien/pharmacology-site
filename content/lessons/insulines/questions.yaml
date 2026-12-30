@@ -46,8 +46,8 @@ questions:
       - { text: "Un café sucré avec un édulcorant" }
       - { text: "Son injection d'insuline rapide, puis le repas" }
       - { text: "Trois morceaux de sucre, puis un contrôle à 15 minutes", correct: true }
-    explanation: "Il peut avaler : 15 g de sucre. Un édulcorant n'est pas du sucre. Le glucagon sert quand il ne peut pas avaler."
-    sources: [ffd-hypoglycemie]
+    explanation: "Il peut avaler : 15 g de sucre. Toujours bas après 3 fois : le 15. Un édulcorant n'est pas du sucre. Le glucagon sert quand il ne peut pas avaler."
+    sources: [ffd-hypoglycemie, hypoglycemie-2021]
 
   - id: q-hypo-signes-masques
     type: qrm
@@ -57,7 +57,7 @@ questions:
       - { text: "Une personne diabétique depuis 30 ans", correct: true }
       - { text: "Une personne âgée", correct: true }
       - { text: "Une personne sous bêtabloquant", correct: true }
-      - { text: "Une personne qui vient de commencer l'insuline, sans autre maladie" }
+      - { text: "Une personne de 25 ans qui prend du paracétamol, diabétique depuis 6 mois" }
     explanation: "Diabète ancien, âge, atteinte des nerfs et bêtabloquant atténuent ou cachent les signes."
     sources: [ema-lantus, ema-novorapid]
 
@@ -130,7 +130,7 @@ questions:
       - { text: "Une cuillère de miel dans la bouche" }
       - { text: "Attendre encore une heure" }
       - { text: "Une seconde dose de glucagon, puis attendre" }
-    explanation: "Le foie est vide : le glucagon n'a rien à libérer. On n'attend pas, et on ne met rien dans la bouche."
+    explanation: "Le foie est vide : le glucagon n'a rien à libérer. On n'attend pas : le 15, s'il n'est pas déjà prévenu, et rien dans la bouche."
     sources: [ema-baqsimi, rcp-glucagen, ffd-hypoglycemie]
 
   - id: q-corticoide
@@ -154,8 +154,8 @@ questions:
       - { text: "Une injection d'insuline rapide au stylo, puis elle change le matériel", correct: true }
       - { text: "Une heure de marche" }
       - { text: "Rien : l'insuline lente couvre encore la journée" }
-    explanation: "La pompe ne contient que de la rapide : bouchée, elle ne donne plus rien. Un autre système d'injection doit toujours être disponible."
-    sources: [ema-novorapid]
+    explanation: "La pompe ne contient que de la rapide : bouchée, elle ne donne plus rien. On injecte au stylo, selon le plan écrit. Corps cétoniques de 0,6 à 1,5 mmol/L : elle appelle aussi son équipe. Plus de 1,5 : urgences. 3 ou plus : le 15."
+    sources: [ema-novorapid, ispad-jour-maladie-2022]
 
   - id: q-rein-insuline
     type: qru
@@ -178,7 +178,7 @@ questions:
       - { text: "Injecter aussi la lente et dormir" }
       - { text: "Attendre un malaise pour appeler" }
       - { text: "Manger du sucre, contrôler sa glycémie, ne pas rester seul et appeler le 15 tout de suite", correct: true }
-    explanation: "La rapide agit en 10 à 20 minutes et pendant 3 à 5 heures : l'hypoglycémie va venir. Confondre les deux stylos est une erreur connue."
+    explanation: "La rapide agit en 10 à 20 minutes et pendant 3 à 5 heures : l'hypoglycémie va venir. Sa lente manque toujours : le 15 dit quand la faire. Confondre les deux stylos est une erreur connue."
     sources: [ema-novorapid, ema-lantus]
 
   - id: q-post-partum
@@ -216,3 +216,51 @@ questions:
       - { text: "On ajoute une rapide au dîner" }
     explanation: "L'équilibre de la dégludec s'installe en 2 à 3 jours."
     sources: [ema-tresiba]
+
+  - id: q-hyperosmolaire
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 84 ans, diabète de type 2, infection urinaire. Depuis cinq jours, elle boit et urine beaucoup. Ce matin, elle est confuse, la bouche sèche. Glycémie à 7 g/L, corps cétoniques à 0,4 mmol/L. Que faites-vous ?"
+    options:
+      - { text: "On la fait boire et on recontrôle demain" }
+      - { text: "On double sa metformine" }
+      - { text: "On appelle le 15 : état hyperosmolaire possible", correct: true }
+      - { text: "On est rassuré : sans corps cétoniques, ce n'est pas grave" }
+    explanation: "Âge, plusieurs jours de soif, confusion, glycémie au-dessus de 6 g/L et peu de corps cétoniques : c'est l'autre urgence du sucre. À l'hôpital, le sérum salé vient d'abord."
+    sources: [crises-hyperglycemiques-2024]
+
+  - id: q-cetones-nausees
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 30 ans, diabète de type 1, venu pour sa séance de vélo. Il a des nausées. Glycémie à 3,1 g/L. Il n'a pas de lecteur de corps cétoniques. Que faites-vous ?"
+    options:
+      - { text: "Pas d'effort, et le 15", correct: true }
+      - { text: "Dix minutes de vélo, pour faire baisser le sucre" }
+      - { text: "Pas d'effort, et un rendez-vous chez son médecin dans la semaine" }
+      - { text: "Un verre de jus, puis la séance" }
+    explanation: "Chez une personne de type 1, des nausées font penser au manque d'insuline jusqu'à preuve du contraire. Sans mesure possible des corps cétoniques, on n'attend pas : le 15 (conseil du site)."
+    sources: [ispad-jour-maladie-2022, santefr-acidocetose-2026]
+
+  - id: q-gliclazide-inconscient
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 81 ans, traité par gliclazide seul, retrouvé inconscient. Glycémie à 0,35 g/L. Que faites-vous ?"
+    options:
+      - { text: "Du glucagon, puis on le laisse dormir" }
+      - { text: "Le 15, sur le côté, rien dans la bouche ; il lui faudra du glucose dans une veine", correct: true }
+      - { text: "Du miel sur la langue, puis un contrôle" }
+      - { text: "Du glucagon, puis un appel au médecin demain" }
+    explanation: "Le gliclazide est un sulfamide : pas de glucagon de sa propre initiative. L'hypoglycémie peut revenir des heures ou des jours après : à l'hôpital, glucose dans une veine pendant au moins 24 heures."
+    sources: [ceedmm-hypoglycemie-2011, rdp-hypoglycemie-2019, rcp-gliclazide, rcp-glimepiride]
+
+  - id: q-confus
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive sous insuline, agressive, en sueur. Glycémie à 0,45 g/L. Elle avale bien. Vous l'avez aidée à prendre 3 morceaux de sucre. 15 minutes plus tard, elle est toujours confuse. Que faites-vous ?"
+    options:
+      - { text: "On la laisse se reposer seule" }
+      - { text: "On attend encore une heure" }
+      - { text: "On lui fait son injection de rapide" }
+      - { text: "On reste avec elle et on appelle le 15", correct: true }
+    explanation: "Elle avalait : le sucre par la bouche était le bon geste. La confusion ne cède pas à 15 minutes : le 15 (conseil du site). Si elle n'avale plus bien, rien dans la bouche."
+    sources: [ffd-hypoglycemie, hypoglycemie-2021]
