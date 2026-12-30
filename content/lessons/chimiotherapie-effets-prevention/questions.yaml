@@ -18,8 +18,8 @@ questions:
     tracks: [medecine, pharmacie, infirmier]
     stem: "Complétez : on parle de neutropénie fébrile quand les neutrophiles sont sous ________ par mm³, ou vont y tomber. (un nombre)"
     answer: "500"
-    explanation: "Avec une fièvre de plus de 38,5 °C, ou de plus de 38 °C deux fois à 2 heures d'intervalle."
-    sources: [freres-2015]
+    explanation: "Avec une fièvre de 38,3 °C ou plus une fois, ou de 38,0 °C ou plus à deux mesures en moins de 2 heures."
+    sources: [afsos-neutropenie-2021]
 
   - id: mascc-q
     type: calcul
@@ -32,7 +32,7 @@ questions:
   - id: mascc-suite-q
     type: qrm
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Neutropénie fébrile, score MASCC à 16. Que fait-on ?"
+    stem: "Neutropénie fébrile, tension normale, score MASCC à 16. Que fait-on ?"
     options:
       - { text: "Deux paires d'hémocultures", correct: true }
       - { text: "Un antibiotique par la veine dans l'heure", correct: true }
@@ -56,7 +56,7 @@ questions:
   - id: anticipees-q
     type: qru
     tracks: [all]
-    stem: "À sa troisième cure, une patiente vomit dans l'ascenseur de l'hôpital, avant toute perfusion. De quoi s'agit-il ?"
+    stem: "Une patiente a mal vécu ses deux premières cures. Trois semaines plus tard, elle vomit dans l'ascenseur de l'hôpital. De quoi s'agit-il ?"
     options:
       - { text: "De nausées aiguës" }
       - { text: "De nausées retardées de la cure passée" }
@@ -74,7 +74,7 @@ questions:
       - { text: "Retirer aussitôt l'aiguille et comprimer" }
       - { text: "Arrêter la perfusion en laissant l'aiguille", correct: true }
       - { text: "Ralentir le débit et surveiller dix minutes" }
-    explanation: "L'aiguille laissée en place sert à aspirer le produit. Rincer le pousserait plus loin."
+    explanation: "L'aiguille laissée en place sert à aspirer le produit. Rincer sous pression le pousserait plus loin : on n'injecte rien sans prescription."
     sources: [clb-extravasation-2021]
 
   - id: froid-chaud-q
@@ -86,8 +86,8 @@ questions:
       - { text: "Vincristine : chaud", correct: true }
       - { text: "Oxaliplatine : froid" }
       - { text: "Paclitaxel : froid", correct: true }
-    explanation: "Avec l'oxaliplatine, on ne met ni chaud ni froid."
-    sources: [clb-extravasation-2021]
+    explanation: "Avec l'oxaliplatine, on ne met ni chaud ni froid. Une nécrose est pourtant possible : avis médical immédiat."
+    sources: [clb-extravasation-2021, rcp-oxaliplatine]
 
   - id: savene-q
     type: calcul
@@ -118,8 +118,8 @@ questions:
       - { text: "Les donner entiers", correct: true }
       - { text: "Rapporter les comprimés restants à la pharmacie", correct: true }
       - { text: "Les écraser dans une compote si elle avale mal" }
-    explanation: "Écraser répand de la poudre et fausse la prise. Si elle n'avale plus, on appelle l'équipe."
-    sources: [rcp-capecitabine, rcp-cisplatine, rcp-cyclophosphamide]
+    explanation: "Un comprimé écrasé expose l'aidant : yeux irrités, plaques sur la peau, diarrhée. Si elle n'avale plus, on appelle l'équipe."
+    sources: [rcp-capecitabine, iuct-domicile-2018]
 
   - id: fertilite-q
     type: qru
@@ -148,14 +148,14 @@ questions:
   - id: cas-samedi
     type: qrm
     tracks: [all]
-    stem: "Samedi soir. Une patiente traitée il y a neuf jours a 38,4 °C, puis 38,3 °C deux heures plus tard. Quelles propositions sont justes ?"
+    stem: "Samedi soir. Une patiente traitée il y a neuf jours a 38,4 °C, puis 38,3 °C une heure plus tard. Quelles propositions sont justes ?"
     options:
       - { text: "Cela correspond à la fièvre de la définition", correct: true }
       - { text: "Elle doit appeler ce soir", correct: true }
       - { text: "Un antibiotique peut être nécessaire avant même de connaître le germe", correct: true }
       - { text: "Une injection de G-CSF ce soir remplace l'antibiotique" }
-    explanation: "Plus de 38 °C deux fois à 2 heures d'intervalle : la définition est remplie si les neutrophiles sont bas. Le G-CSF ne traite pas l'infection."
-    sources: [freres-2015, rcp-filgrastim]
+    explanation: "38,3 °C ou plus une seule fois suffit : la première mesure compte déjà. La définition est remplie si les neutrophiles sont bas. Le G-CSF ne traite pas l'infection."
+    sources: [afsos-neutropenie-2021, freres-2015, rcp-filgrastim]
 
   - id: ordre-extra-q
     type: qru
@@ -169,6 +169,18 @@ questions:
     explanation: "L'aiguille reste d'abord en place : elle sert à aspirer le produit. Rincer pousserait le reste sous la peau."
     sources: [clb-extravasation-2021]
 
+  - id: glace-savene-q
+    type: qru
+    tracks: [medecine, infirmier]
+    stem: "La doxorubicine a fui sous la peau il y a deux heures. Une vessie de glace est en place. Le dexrazoxane va être perfusé. Que fait-on de la glace ?"
+    options:
+      - { text: "On la laisse pendant toute la perfusion" }
+      - { text: "On la retire au moins 15 minutes avant", correct: true }
+      - { text: "On la remplace par un pansement chaud" }
+      - { text: "On la retire et on applique du DMSO" }
+    explanation: "Le froid ferme les vaisseaux, et l'antidote arrive par le sang. Pas de chaud avec la doxorubicine, et pas de DMSO avec le dexrazoxane."
+    sources: [ema-savene, clb-extravasation-2021]
+
   - id: froid-repas-q
     type: qru
     tracks: [all]
@@ -180,3 +192,27 @@ questions:
       - { text: "Rien de solide jusqu'à la fin des nausées" }
     explanation: "Les repas froids sentent moins, mais le froid réveille les décharges de l'oxaliplatine. La température ambiante convient."
     sources: [nvai-afsos-2024, rcp-oxaliplatine]
+
+  - id: choc-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Cas fictif. Dixième jour après une cure, à l'hôpital : 38,6 °C, tension à 88/50, conscience normale. Quelle conduite convient ?"
+    options:
+      - { text: "Calculer le score MASCC, puis choisir l'antibiotique" }
+      - { text: "Attendre la numération pour confirmer la neutropénie" }
+      - { text: "Appeler la réanimation, donner l'antibiotique et remplir sans attendre", correct: true }
+      - { text: "Donner des comprimés, car la conscience est normale" }
+    explanation: "Tension basse et fièvre : un choc septique est possible. C'est une urgence vitale. Le MASCC ne sert que chez un patient stable."
+    sources: [has-sepsis-reco-2025, freres-2015, sfmu-aplasie-2007]
+
+  - id: irinotecan-maison-q
+    type: qru
+    tracks: [all]
+    stem: "Cinq jours après une perfusion d'irinotécan, un patient a une première selle liquide, sans fièvre ni vomissement. Que fait-il ?"
+    options:
+      - { text: "Il attend quatre selles de plus que d'habitude pour agir" }
+      - { text: "Il boit, prend le lopéramide prescrit et prévient l'équipe", correct: true }
+      - { text: "Il arrête de boire pour reposer l'intestin" }
+      - { text: "Il se rend aux urgences sans prendre le lopéramide" }
+    explanation: "Sous irinotécan, on agit dès la première selle liquide. Fièvre, vomissements, diarrhée sévère ou qui dure après 48 heures de lopéramide : hôpital. La règle des quatre selles vaut pour la capécitabine."
+    sources: [rcp-irinotecan, rcp-capecitabine]
