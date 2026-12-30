@@ -1,0 +1,86 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: nausees-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un protocole associe du cisplatine et du 5-fluorouracile. Quelle prévention des nausées choisit-on dès la première cure ?"
+    options:
+      - { text: "Un seul médicament, celui du 5-fluorouracile" }
+      - { text: "Quatre médicaments, à cause du cisplatine", correct: true }
+      - { text: "Aucun, puis on adapte si le patient vomit" }
+      - { text: "Du métoclopramide à la demande" }
+    explanation: "Le plus émétisant commande. Le cisplatine est à haut risque : anti-NK1, sétron, corticoïde et olanzapine."
+    sources: [nvai-afsos-2024]
+
+  - id: anticipees-q
+    type: qru
+    tracks: [all]
+    stem: "Une patiente a mal vécu ses deux premières cures. Trois semaines plus tard, elle vomit dans l'ascenseur de l'hôpital. De quoi s'agit-il ?"
+    options:
+      - { text: "De nausées aiguës" }
+      - { text: "De nausées retardées de la cure passée" }
+      - { text: "De nausées anticipées", correct: true }
+      - { text: "D'une allergie au produit" }
+    explanation: "Elles viennent du souvenir d'une cure mal vécue. D'où l'importance de la prévention dès la première."
+    sources: [nvai-afsos-2024]
+
+  - id: main-pied-q
+    type: qru
+    tracks: [all]
+    stem: "Une patiente sous capécitabine a les paumes rouges, gonflées et douloureuses. Elle peine à tenir son couteau. Que fait-elle ?"
+    options:
+      - { text: "Elle continue et met de la crème" }
+      - { text: "Elle prend un comprimé sur deux" }
+      - { text: "Elle arrête et appelle l'équipe le jour même", correct: true }
+      - { text: "Elle attend la consultation, dans douze jours" }
+    explanation: "Douleur et gêne : grade 2. On interrompt, et on reprend quand c'est revenu au grade 1."
+    sources: [rcp-capecitabine]
+
+  - id: fertilite-q
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 31 ans commence une chimiothérapie dans une semaine. Il dit ne pas vouloir d'enfant. Que fait-on ?"
+    options:
+      - { text: "On respecte son choix et on n'en parle plus" }
+      - { text: "On en reparlera un an après le traitement" }
+      - { text: "On propose une conservation seulement si le produit est du cyclophosphamide" }
+      - { text: "On propose quand même une conservation de spermatozoïdes", correct: true }
+    explanation: "Elle est proposée d'office avant tout traitement. Les projets changent, et après, il est souvent trop tard."
+    sources: [inca-fertilite-2024]
+
+  - id: froid-repas-q
+    type: qru
+    tracks: [all]
+    stem: "Un patient a reçu hier de l'oxaliplatine. Il a des nausées et demande quoi manger. Quel conseil convient ?"
+    options:
+      - { text: "Des glaces et des boissons glacées, sans odeur" }
+      - { text: "Deux gros repas chauds par jour" }
+      - { text: "De petits repas à température ambiante, fractionnés", correct: true }
+      - { text: "Rien de solide jusqu'à la fin des nausées" }
+    explanation: "Les repas froids sentent moins, mais le froid réveille les décharges de l'oxaliplatine. La température ambiante convient."
+    sources: [nvai-afsos-2024, rcp-oxaliplatine]
+
+  - id: irinotecan-maison-q
+    type: qru
+    tracks: [all]
+    stem: "Cinq jours après une perfusion d'irinotécan, un patient a une première selle liquide, sans fièvre ni vomissement. Que fait-il ?"
+    options:
+      - { text: "Il attend quatre selles de plus que d'habitude pour agir" }
+      - { text: "Il boit, prend le lopéramide prescrit et prévient l'équipe", correct: true }
+      - { text: "Il arrête de boire pour reposer l'intestin" }
+      - { text: "Il se rend aux urgences sans prendre le lopéramide" }
+    explanation: "Sous irinotécan, on agit dès la première selle liquide. Fièvre, vomissements, diarrhée sévère ou qui dure après 48 heures de lopéramide : hôpital. La règle des quatre selles vaut pour la capécitabine."
+    sources: [rcp-irinotecan, rcp-capecitabine]
+
+  - id: capecitabine-diarrhee-q
+    type: qrm
+    tracks: [all]
+    stem: "Cas fictif. Un patient sous capécitabine a cinq selles de plus que d'habitude depuis ce matin. Il boit bien et n'a pas de fièvre. Quelles propositions sont justes ?"
+    options:
+      - { text: "Il arrête les comprimés", correct: true }
+      - { text: "Il appelle son service le jour même", correct: true }
+      - { text: "Il double la prise suivante pour rattraper" }
+      - { text: "S'il a de la fièvre, il appelle tout de suite", correct: true }
+    explanation: "Dès 4 selles de plus par jour, on arrête et on appelle. On ne rattrape jamais les doses manquées, et l'oncologue décide de la reprise."
+    sources: [rcp-capecitabine]
