@@ -93,9 +93,9 @@ describe('what is not settled', () => {
 
 describe('the contact address', () => {
   it('comes with what becomes of the messages, and the right to object to it', () => {
-    for (const part of ['Name.com', 'Gmail', 'intérêt légitime', 'un an']) expect(CONTACT_MESSAGES).toContain(part);
+    for (const part of ['Name.com', 'Gmail', 'intérêt légitime', 'corriger le site', 'cadre de protection des données', 'un an']) expect(CONTACT_MESSAGES).toContain(part);
     const page = read('src', 'pages', 'confidentialite', 'index.astro').replace(/\s+/g, ' ');
-    expect(page).toContain('PRIVACY.contact && <p>{CONTACT_MESSAGES}</p>');
+    expect(page).toMatch(/PRIVACY\.contact && \( <p> \{CONTACT_MESSAGES\}/);
     expect(page).toContain("Il s'applique en revanche aux messages envoyés à l'adresse de contact.");
   });
 

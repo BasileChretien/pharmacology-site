@@ -162,8 +162,10 @@ a site (LCEN, "mentions légales"), a separate duty.
 
 For the privacy page, each point has its field in `src/lib/privacy.ts`, and the page lists it as open
 until then: none is left. Elsewhere, still to do: the publisher's legal notices and the statement of
-interests (`src/lib/about.ts`), a first sign-in completed with a brand-new address (step 6), and a
-look at the first nightly run of the deletion job.
+interests (`src/lib/about.ts`), a first sign-in completed with a brand-new address (step 6), a
+look at the first nightly run of the deletion job, and the switch of
+`.github/workflows/deploy.yml` to `npm run build`, without the drafts. The trial with a university
+mailbox (step 6) was given up on 2026-12-30: whether such a filter lets the code through is unknown.
 
 Done: `contact`, `contact@pharmacocampus.app`. A sign-in message sent to it on 2026-12-30 arrived
 through the forwarding. The address only receives: a reply leaves from the mailbox behind it.

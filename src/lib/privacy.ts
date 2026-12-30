@@ -134,7 +134,13 @@ export function contactText(facts: PrivacyFacts): string {
 
 /** What becomes of a message sent to the contact address; approved by Basile on 2026-12-30. */
 export const CONTACT_MESSAGES =
-  "Si vous écrivez à l'adresse de contact, votre adresse e-mail et votre message servent uniquement à vous répondre (intérêt légitime, article 6, paragraphe 1, point f, du RGPD). Name.com transmet le message à une boîte Gmail (Google) ; ces deux services peuvent le traiter aux États-Unis. Il est effacé au plus tard un an après le dernier échange.";
+  "Si vous écrivez à l'adresse de contact, votre adresse e-mail et votre message servent uniquement à vous répondre et, si vous signalez une erreur, à corriger le site (intérêt légitime, article 6, paragraphe 1, point f, du RGPD). Name.com transmet le message à une boîte Gmail (Google) ; ces deux services peuvent le traiter aux États-Unis, et déclarent adhérer au cadre de protection des données entre l'Union européenne et les États-Unis. Il est effacé au plus tard un an après le dernier échange.";
+
+/** Where the two services say so, read on 2026-12-30. */
+export const CONTACT_POLICIES = {
+  forwarder: 'https://www.name.com/privacy-policy',
+  mailbox: 'https://policies.google.com/privacy/frameworks?hl=fr',
+} as const;
 
 export function mailText(facts: PrivacyFacts): string {
   return facts.mailProvider

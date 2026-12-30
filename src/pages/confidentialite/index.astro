@@ -4,6 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import {
   CONTACT_MESSAGES,
+  CONTACT_POLICIES,
   contactText,
   DEVICE_ITEMS,
   mailText,
@@ -49,7 +50,14 @@ const updated = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 
     <h2>Qui est responsable</h2>
     <p>{PRIVACY.controller}, à titre personnel, est responsable du traitement de vos données.</p>
     <p class="contact">{contactText(PRIVACY)}{PRIVACY.contact && <Fragment><a href={`mailto:${PRIVACY.contact}`}>{PRIVACY.contact}</a>.</Fragment>}</p>
-    {PRIVACY.contact && <p>{CONTACT_MESSAGES}</p>}
+    {
+      PRIVACY.contact && (
+        <p>
+          {CONTACT_MESSAGES} Détail chez <a href={CONTACT_POLICIES.forwarder}>Name.com</a> (en anglais) et
+          chez <a href={CONTACT_POLICIES.mailbox}>Google</a>.
+        </p>
+      )
+    }
 
     <h2>Sans compte : ce qui reste sur votre appareil</h2>
     <p>Votre navigateur enregistre, selon ce que vous utilisez :</p>
