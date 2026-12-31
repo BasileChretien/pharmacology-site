@@ -6,7 +6,9 @@ import { wireSendCode } from './send-code-dom';
 import {
   isLoginCode,
   LOGIN_CODE_MISSING,
-  OTHER_ACCOUNT,
+  DELETION_REFUSED,
+  deletionRefusal,
+  refusedDeletion,
   SocialError,
   type SocialErrorKind,
 } from './social';
@@ -82,7 +84,7 @@ const ERASING_LIMIT_MS = 10_000;
 const DELETING_LIMIT_MS = 15_000;
 
 const ERRORS: Partial<Record<SocialErrorKind, string>> = {
-  other_account: OTHER_ACCOUNT,
+  ...DELETION_REFUSED,
   bad_login_code: 'Ce code de connexion est faux ou a expiré. Demandez-en un nouveau.',
   too_many_requests: 'Trop de demandes en peu de temps. Réessayez dans quelques minutes.',
   progress_too_large:
@@ -402,8 +404,8 @@ export function mountAccount(
   });
 
   /** Even late, past the limit of the button: the page then has no account left to show. */
-  async function removeAccount(user: string): Promise<void> {
-    await api.deleteAccount(user);
+  async function removeAccount(user: string, signal: AbortSignal): Promise<void> {
+    await api.deleteAccount(user, signal);
     if (linked() === user) setLinked(null);
     // Unless another reader signed in meanwhile: the page is theirs.
     if (me !== null && me !== user) return;
@@ -440,20 +442,24 @@ export function mountAccount(
       // A sync left behind brings nothing back: the server refuses a write without its account.
       if (running) await overWithin(running, DELETING_LIMIT_MS);
       abandonSync();
-      if (me !== user) {
+      const refusal = deletionRefusal(user, me ?? undefined);
+      if (refusal) {
         // The sync left behind may have held up the one of the new reader.
         failureShown = true;
         schedule();
-        throw new SocialError('other_account');
+        throw refusal;
       }
       say(DELETING);
       try {
-        const removal = removeAccount(user);
-        if (!(await overWithin(removal, DELETING_LIMIT_MS))) throw new SocialError('network');
+        const limit = new AbortController();
+        const removal = removeAccount(user, limit.signal);
+        if (!(await overWithin(removal, DELETING_LIMIT_MS))) {
+          limit.abort();
+          throw new SocialError('network');
+        }
         await removal;
       } catch (error) {
-        const refused = error instanceof SocialError && error.kind === 'other_account';
-        if (me !== null && me !== user && !refused) {
+        if (me !== null && me !== user && !refusedDeletion(error)) {
           // Another reader has the page: a deletion without an answer was not theirs.
           if (status?.textContent === DELETING) say('');
           return schedule();

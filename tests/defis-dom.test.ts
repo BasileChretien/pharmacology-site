@@ -280,7 +280,7 @@ describe('choosing the pseudonym', () => {
   it.each(['during', 'after', 'failed after'])('drops a reading started before the save that ends %s it', async (when) => {
     const find = await open();
     // Signing in reads the page twice: hold the second reading.
-    await client.signOut();
+    find('.donnees .deconnexion').click();
     await settle();
     const signIn = client.confirmLoginCode.bind(client);
     const listener = (client as unknown as { listener: (id: string | null) => void }).listener;
@@ -420,7 +420,7 @@ it('keeps the failure of a deletion for the return of the student, and names the
   try {
     root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.click();
     await settle();
-    expect(remove).toHaveBeenCalledWith('demo-me');
+    expect(remove).toHaveBeenCalledWith('demo-me', expect.any(AbortSignal));
     root.querySelector<HTMLButtonElement>('.amis button')!.click();
     await vi.advanceTimersByTimeAsync(15_000);
     root.querySelector<HTMLButtonElement>('[data-vue="nouveau"] .retour')!.click();
@@ -479,8 +479,40 @@ describe('another tab changes the student during a deletion', () => {
     page.remove.click();
     await settle();
     expect(page.alert).toHaveBeenCalledTimes(1);
+    expect(page.alert.mock.calls[0]![0]).toContain("votre compte n'existe peut-être plus");
     expect(page.restart).not.toHaveBeenCalled();
     expect(page.root.querySelector<HTMLElement>('[data-vue="connexion"]')!.hidden).toBe(false);
+  });
+
+  it('starts afresh when the other tab signs out, but not when this page does', async () => {
+    const page = await open();
+    tell(null);
+    expect(page.restart).toHaveBeenCalledTimes(1);
+
+    page.restart.mockClear();
+    const real = client.signOut.bind(client);
+    vi.spyOn(client, 'signOut').mockImplementation(async () => {
+      await real();
+      tell(null);
+    });
+    page.root.querySelector<HTMLButtonElement>('.donnees .deconnexion')!.click();
+    await settle();
+    expect(page.root.querySelector<HTMLElement>('[data-vue="connexion"]')!.hidden).toBe(false);
+    expect(page.restart).not.toHaveBeenCalled();
+  });
+
+  it('does not start afresh when this page deletes the account', async () => {
+    const page = await open();
+    vi.stubGlobal('confirm', () => true);
+    const real = client.deleteAccount.bind(client);
+    vi.spyOn(client, 'deleteAccount').mockImplementation(async (account) => {
+      await real(account);
+      tell(null);
+    });
+    page.remove.click();
+    await settle();
+    expect(page.root.querySelector('.etat')!.textContent).toBe('Compte supprimé.');
+    expect(page.restart).not.toHaveBeenCalled();
   });
 
   it('starts afresh as soon as the change is announced, even while a deletion waits', async () => {

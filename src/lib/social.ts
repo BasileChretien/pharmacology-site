@@ -164,8 +164,13 @@ export function loginCodeAtHand(email: string): string {
 }
 
 /** What a page says when the account to delete is no longer the one signed in. */
-export const OTHER_ACCOUNT =
-  "Rien n'a été supprimé : ce compte n'est plus connecté sur cet appareil. Reconnectez-vous pour le supprimer.";
+export const DELETION_REFUSED = {
+  other_account:
+    "Rien n'a été supprimé : un autre compte est maintenant connecté dans ce navigateur. Reconnectez-vous au vôtre pour le supprimer.",
+  // An earlier request may have deleted the account without its answer coming back.
+  session_over:
+    "Votre connexion a pris fin : cette demande n'a rien supprimé. Si vous aviez déjà demandé la suppression, votre compte n'existe peut-être plus, et vous reconnecter en créerait un nouveau.",
+} as const;
 
 export const EMAIL_INCOMPLETE = 'Saisissez une adresse e-mail complète, par exemple prenom@exemple.fr.';
 
@@ -241,6 +246,7 @@ export type SocialErrorKind =
   | 'too_many_attempts'
   | 'progress_too_large'
   | 'other_account'
+  | 'session_over'
   | 'network';
 
 export class SocialError extends Error {
@@ -248,6 +254,18 @@ export class SocialError extends Error {
     super(kind);
     this.name = 'SocialError';
   }
+}
+
+/** Why `account` is not deleted when `current` is signed in, or null when it is the one. */
+export function deletionRefusal(account: string, current: string | undefined): SocialError | null {
+  if (current === account) return null;
+  return new SocialError(current === undefined ? 'session_over' : 'other_account');
+}
+
+/** The sentence for a deletion refused before it was sent; undefined for any other failure. */
+export function refusedDeletion(error: unknown): string | undefined {
+  if (!(error instanceof SocialError)) return undefined;
+  return error.kind === 'other_account' || error.kind === 'session_over' ? DELETION_REFUSED[error.kind] : undefined;
 }
 
 export interface NewDuel {
@@ -286,8 +304,11 @@ export interface SocialApi {
   sendDuel(me: string, duel: NewDuel): Promise<void>;
   answerDuel(duel: string, results: boolean[]): Promise<void>;
   exportData(): Promise<AccountData | null>;
-  /** Deletes `account` and no other: refused when someone else is signed in by then. */
-  deleteAccount(account: string): Promise<void>;
+  /**
+   * Deletes `account` and no other: refused when someone else is signed in by then. Not sent
+   * once `signal` is aborted; a request already sent goes on, and its answer still counts.
+   */
+  deleteAccount(account: string, signal?: AbortSignal): Promise<void>;
 }
 
 /**
