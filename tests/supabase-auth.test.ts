@@ -116,10 +116,13 @@ describe('deleting the account', () => {
   });
 
   it('sends nothing when another student is signed in, or nobody', async () => {
-    for (const now of [signedIn('autre'), { data: { session: null } }]) {
+    for (const [now, kind] of [
+      [signedIn('autre'), 'other_account'],
+      [{ data: { session: null } }, 'session_over'],
+    ] as const) {
       session.mockResolvedValue(now);
       await expect(new AuthClient('https://example.test', 'key').deleteAccount('eleve')).rejects.toMatchObject({
-        kind: 'other_account',
+        kind,
       });
     }
     expect(rpc).not.toHaveBeenCalled();
@@ -132,8 +135,19 @@ describe('deleting the account', () => {
     // Any other error ends the session: refused, too many requests, signed out by another tab.
     for (const status of [400, 429, 409]) {
       session.mockResolvedValue({ data: { session: null }, error: { name: 'AuthApiError', status } });
-      await expect(remove()).rejects.toMatchObject({ kind: 'other_account' });
+      await expect(remove()).rejects.toMatchObject({ kind: 'session_over' });
     }
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it('sends nothing once the page has given up, however late the session comes', async () => {
+    const page = new AbortController();
+    session.mockImplementation(async () => {
+      page.abort();
+      return signedIn('eleve');
+    });
+    const removal = new AuthClient('https://example.test', 'key').deleteAccount('eleve', page.signal);
+    await expect(removal).rejects.toMatchObject({ kind: 'network' });
     expect(rpc).not.toHaveBeenCalled();
   });
 
