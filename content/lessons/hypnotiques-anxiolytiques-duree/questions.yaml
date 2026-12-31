@@ -1,0 +1,51 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-zolpidem
+    type: qrm
+    tracks: [all]
+    stem: "Un médecin fictif prescrit du zolpidem par voie orale. D'après le tableau de Meddispar du 14 novembre 2025, quelles règles s'appliquent à cette ordonnance ?"
+    options:
+      - { text: "Une ordonnance numérique ou, à défaut, sécurisée", correct: true }
+      - { text: "La posologie et le dosage en toutes lettres", correct: true }
+      - { text: "Une durée de 28 jours au plus", correct: true }
+      - { text: "Une délivrance fractionnée par périodes de 7 jours" }
+      - { text: "Le nom du pharmacien sur l'ordonnance" }
+    explanation: "Le zolpidem par voie orale est un assimilé stupéfiant : une partie des règles s'applique. Le support, les toutes lettres, les 28 jours et l'interdiction du chevauchement s'appliquent ; le fractionnement et le nom du pharmacien ne s'appliquent pas, et le délai de présentation reste de 3 mois."
+    sources: [md-tableau-assimiles, md-hypno-prescription]
+
+  - id: q-anxiolytique-duree
+    type: qru
+    tracks: [all]
+    stem: "Une médecin fictive prescrit un anxiolytique de la liste I, qui n'a pas l'indication « insomnie » et qui n'est pas un assimilé stupéfiant. Pour quelle durée maximale ?"
+    options:
+      - { text: "4 semaines" }
+      - { text: "12 semaines", correct: true }
+      - { text: "6 mois" }
+      - { text: "12 mois" }
+    explanation: "Les anxiolytiques de la liste I ne peuvent pas être prescrits pour plus de 12 semaines. La limite de 4 semaines concerne les hypnotiques indiqués dans l'insomnie ; celle de 12 mois est la règle ordinaire. Une exception : le clorazépate par voie orale à partir de 20 mg par unité, assimilé stupéfiant, est limité à 28 jours. Ces durées sont des plafonds, pas des durées conseillées : l'alprazolam se limite à 2 à 4 semaines, le lorazépam à 4 semaines."
+    sources: [md-hypno-prescription, onp-listes, md-tableau-assimiles, rcp-alprazolam, rcp-lorazepam]
+
+  - id: q-hypno-expiree
+    type: qru
+    tracks: [all]
+    stem: "L'ordonnance de zolpidem de M. B., fictif, est terminée depuis hier. Il demande une boîte à la pharmacie, « juste pour attendre ». Que fait le pharmacien ?"
+    options:
+      - { text: "Il délivre une boîte, à titre exceptionnel" }
+      - { text: "Il délivre sept comprimés" }
+      - { text: "Il ne délivre pas : il faut une nouvelle ordonnance", correct: true }
+      - { text: "Il délivre un autre somnifère de la liste I" }
+    explanation: "Le dépannage exceptionnel exclut les hypnotiques, les anxiolytiques, les stupéfiants et les assimilés. Il faut une nouvelle ordonnance. Un traitement prolongé ne s'arrête pas d'un coup : le patient appelle son médecin sans attendre."
+    sources: [onp-listes, has-arret-bzd-2015]
+
+  - id: q-hypno-deux-proprietes
+    type: qru
+    tracks: [all]
+    stem: "Un médicament fictif de la liste I est à la fois hypnotique et anxiolytique. Il porte l'indication « insomnie ». Pour combien de temps au plus le prescrit-on ?"
+    options:
+      - { text: "4 semaines", correct: true }
+      - { text: "8 semaines" }
+      - { text: "12 semaines" }
+      - { text: "12 mois" }
+    explanation: "Quand un médicament a les deux propriétés et porte l'indication « insomnie », la règle la plus stricte l'emporte : 4 semaines."
+    sources: [md-hypno-prescription]

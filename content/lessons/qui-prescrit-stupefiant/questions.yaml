@@ -1,0 +1,86 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-stup-sage-femme
+    type: qru
+    tracks: [all]
+    stem: "Quel stupéfiant une sage-femme peut-elle prescrire ?"
+    options:
+      - { text: "Tout stupéfiant, pour 7 jours au plus" }
+      - { text: "La morphine par voie orale, pour 28 jours au plus" }
+      - { text: "La méthadone en sirop, pour 14 jours au plus" }
+      - { text: "Le chlorhydrate de morphine en ampoules injectables de 10 mg, deux ampoules au plus par patiente", correct: true }
+    explanation: "La liste des sages-femmes comporte un seul stupéfiant : le chlorhydrate de morphine en ampoules injectables de 10 mg, avec un maximum de deux ampoules par patiente."
+    sources: [csp-annexe-41-4, md-stup-prescription]
+
+  - id: q-stup-ipa
+    type: qru
+    tracks: [infirmier]
+    stem: "Un infirmier en pratique avancée fictif suit un patient traité par un stupéfiant sur ordonnance médicale. Que lui permet la page de Meddispar mise à jour le 1er décembre 2025 ?"
+    options:
+      - { text: "Renouveler ou adapter l'ordonnance médicale, pour une maladie dont il assure le suivi", correct: true }
+      - { text: "Renouveler l'ordonnance médicale pour tout patient, qu'il suive ou non sa maladie" }
+      - { text: "Rien : seul un médecin peut renouveler une ordonnance de stupéfiant" }
+      - { text: "Renouveler l'ordonnance pour une durée de 12 semaines" }
+    explanation: "Selon Meddispar, les infirmiers en pratique avancée peuvent renouveler ou adapter une ordonnance médicale de stupéfiants ou d'assimilés, pour les maladies dont ils assurent le suivi. La durée reste celle du médicament : 28 jours au plus pour un stupéfiant. L'arrêté du 25 avril 2025 ajoute des listes de médicaments que l'IPA peut prescrire lui-même selon son domaine ; il ne contient pas le mot « stupéfiant »."
+    sources: [md-stup-prescription, ipa-arrete-2025]
+
+  - id: q-ipa-assimile
+    type: qru
+    tracks: [infirmier]
+    stem: "Une infirmière en pratique avancée fictive exerce en oncologie. Un diagnostic médical est posé. Elle veut prescrire pour la première fois du tramadol par voie orale, qui figure sur la liste de son domaine dans l'arrêté du 25 avril 2025. Que retenir ?"
+    options:
+      - { text: "Elle peut le prescrire, en suivant les règles d'un assimilé stupéfiant : ordonnance numérique ou sécurisée, toutes lettres, 12 semaines au plus", correct: true }
+      - { text: "Elle peut le prescrire sur une ordonnance ordinaire, puisque ce n'est pas un stupéfiant" }
+      - { text: "Elle ne peut que renouveler une ordonnance médicale de tramadol" }
+      - { text: "Elle peut le prescrire et le renouveler seule, sans concertation médicale" }
+    explanation: "La liste « oncologie » de l'arrêté du 25 avril 2025 comprend, après un diagnostic médical, les antalgiques de palier 2 (les opioïdes faibles) : codéine, dihydrocodéine, tramadol. Meddispar classe le tramadol oral parmi les assimilés stupéfiants : support numérique ou sécurisé, toutes lettres, 12 semaines au plus (un plafond). Les prescriptions de cette liste ne peuvent pas être renouvelées sans concertation médicale."
+    sources: [ipa-arrete-2025, md-tableau-assimiles]
+
+  - id: q-sage-femme-tramadol
+    type: qru
+    tracks: [maieutique]
+    stem: "Une sage-femme fictive prescrit à une patiente une association de paracétamol et de tramadol par voie orale, qui figure dans l'annexe 41-4 du code de la santé publique (version en vigueur depuis le 30 octobre 2026). D'après le tableau de Meddispar du 14 novembre 2025, quelles règles d'ordonnance s'appliquent à ce médicament ?"
+    options:
+      - { text: "Celles d'un médicament ordinaire : aucune règle particulière" }
+      - { text: "Celles d'un assimilé stupéfiant : ordonnance numérique ou sécurisée, toutes lettres, 12 semaines au plus", correct: true }
+      - { text: "Celles d'un stupéfiant : 28 jours au plus et délivrance fractionnée" }
+      - { text: "Aucune : la sage-femme ne peut prescrire que le chlorhydrate de morphine injectable" }
+    explanation: "La liste d'antalgiques des sages-femmes comprend le tramadol et son association au paracétamol. Meddispar classe le tramadol oral, seul ou en association, parmi les assimilés stupéfiants : ordonnance numérique ou sécurisée, posologie et dosage en toutes lettres, 12 semaines au plus, sans fractionnement. C'est un plafond : contre une douleur aiguë, quelques jours suffisent. Si la patiente allaite, le tramadol ne doit pas être utilisé, ou l'allaitement est interrompu pendant le traitement ; après une prise unique, l'arrêt n'est généralement pas nécessaire. La page de Meddispar du 1er décembre 2025 ne cite, pour la sage-femme, que la morphine injectable : les deux sources ne s'accordent pas, et la leçon suit l'annexe, plus récente."
+    sources: [csp-annexe-41-4, md-tableau-assimiles, md-stup-prescription, rcp-tramadol-paracetamol]
+
+  - id: q-dentiste-stup
+    type: qru
+    tracks: [odontologie]
+    stem: "Dans quelle limite un chirurgien-dentiste peut-il prescrire un stupéfiant ?"
+    options:
+      - { text: "Pour ce qui est nécessaire à l'exercice de l'art dentaire", correct: true }
+      - { text: "Seulement pour renouveler l'ordonnance d'un médecin" }
+      - { text: "Seulement en établissement de santé" }
+      - { text: "Pour le chlorhydrate de morphine injectable seulement, deux ampoules au plus" }
+    explanation: "Le chirurgien-dentiste peut prescrire les stupéfiants nécessaires à l'exercice de l'art dentaire : prévention, diagnostic et traitement des maladies de la bouche, des dents, des maxillaires et des tissus attenants. Il suit les mêmes règles d'ordonnance : support numérique ou sécurisé, toutes lettres, 28 jours au plus. La limite à la morphine injectable est celle de la sage-femme."
+    sources: [onp-dentiste, md-stup-prescription]
+
+  - id: q-methadone-premiere
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Une médecin de famille fictive veut prendre le relais d'un traitement par méthadone en sirop. Quelle condition faut-il ?"
+    options:
+      - { text: "Aucune : tout médecin peut commencer la méthadone" }
+      - { text: "Une première prescription par un médecin autorisé, qui porte le nom de cette médecin de famille", correct: true }
+      - { text: "L'accord écrit de l'agence régionale de santé" }
+      - { text: "Une ordonnance annuelle de psychiatre" }
+    explanation: "La première prescription du sirop est réservée aux médecins des CSAPA et aux médecins hospitaliers. Le renouvellement n'est pas restreint : le médecin traitant, choisi avec le patient, prend le relais, et l'ordonnance du premier prescripteur porte le nom de ce médecin traitant."
+    sources: [md-ph-prescription, rcp-methadone-sirop]
+
+  - id: q-codeine-allaitement
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive allaite. Que penser de l'association de paracétamol et de codéine ?"
+    options:
+      - { text: "Elle est permise, car la sage-femme peut la prescrire" }
+      - { text: "Elle est contre-indiquée", correct: true }
+      - { text: "Elle est permise pendant 3 jours" }
+      - { text: "Elle est permise à demi-dose" }
+    explanation: "La codéine est contre-indiquée pendant l'allaitement. Figurer sur la liste d'un prescripteur ne suffit pas : les contre-indications s'appliquent toujours."
+    sources: [rcp-paracetamol-codeine]
