@@ -108,7 +108,8 @@ it('takes a code after a reload or a refused resend, and forgets the last refusa
 describe('choosing the pseudonym', () => {
   /** A new account, signed in, on the pseudonym screen. */
   async function open(): Promise<<T extends HTMLElement>(selector: string) => T> {
-    await client.deleteAccount();
+    await client.confirmLoginCode('eleve@exemple.fr', '123456');
+    await client.deleteAccount('demo-me');
     await client.confirmLoginCode('eleve@exemple.fr', '123456');
     document.body.innerHTML = markup();
     const root = document.querySelector<HTMLElement>('#defis')!;
@@ -263,7 +264,7 @@ describe('choosing the pseudonym', () => {
     let finish = (): void => {};
     vi.spyOn(client, 'deleteAccount').mockImplementationOnce(async () => {
       await new Promise<void>((resolve) => (finish = resolve));
-      await real();
+      await real('demo-me');
       await client.signOut();
     });
     find('[data-vue="pseudonyme"] .supprimer').click();
@@ -401,6 +402,32 @@ it('forgets a failed deletion once the student has signed out', async () => {
     expect(root.querySelector<HTMLElement>('[data-vue="connexion"]')!.hidden).toBe(false);
     expect(note.textContent).toBe('');
   } finally {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  }
+});
+
+it('keeps the failure of a deletion for the return of the student, and names the account of the click', async () => {
+  document.body.innerHTML = markup();
+  const root = document.querySelector<HTMLElement>('#defis')!;
+  await client.confirmLoginCode('eleve@exemple.fr', '123456');
+  if (!(await client.myProfile())) await client.createProfile('demo-me', { noun: 0, adjective: 0 });
+  await client.addFriend('A1B2C3D4E5');
+  await mountDefis(root);
+  vi.useFakeTimers();
+  vi.stubGlobal('confirm', () => true);
+  const remove = vi.spyOn(client, 'deleteAccount').mockReturnValue(new Promise(() => {}));
+  try {
+    root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.click();
+    await settle();
+    expect(remove).toHaveBeenCalledWith('demo-me');
+    root.querySelector<HTMLButtonElement>('.amis button')!.click();
+    await vi.advanceTimersByTimeAsync(15_000);
+    root.querySelector<HTMLButtonElement>('[data-vue="nouveau"] .retour')!.click();
+    await settle();
+    expect(root.querySelector('.suivi-donnees')!.textContent).toContain("Le serveur n'a pas répondu");
+  } finally {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   }

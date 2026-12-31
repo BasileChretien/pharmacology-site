@@ -775,7 +775,7 @@ describe('leaving', () => {
     expect(page.find<HTMLButtonElement>('.supprimer-compte').disabled).toBe(false);
 
     remove.mockRestore();
-    await page.api.deleteAccount();
+    await page.api.deleteAccount('demo-me');
     answer();
     await settle();
     expect(page.shown()).toEqual(['connexion']);
@@ -863,8 +863,25 @@ describe('leaving', () => {
     await vi.advanceTimersByTimeAsync(15_000);
     await settle();
     expect(remove).not.toHaveBeenCalled();
-    expect(page.status()).toContain("n'a pas été supprimé");
+    expect(page.status()).toContain("Rien n'a été supprimé");
     expect(page.find<HTMLButtonElement>('.deconnexion').disabled).toBe(false);
+    // The sync left behind does not hold up the one of the new reader.
+    const pull = vi.spyOn(page.api, 'pull').mockClear();
+    await page.click('.activer');
+    expect(pull).toHaveBeenCalled();
+  });
+
+  it('names the account of the click, even when another tab changes it during the question', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    const remove = vi.spyOn(page.api, 'deleteAccount');
+    page.ask.mockImplementation(() => {
+      vi.spyOn(page.api, 'currentUser').mockResolvedValue({ id: 'autre', email: 'autre@exemple.fr' });
+      return true;
+    });
+    await page.click('.supprimer-compte');
+    expect(remove).toHaveBeenCalledWith('demo-me');
+    expect(page.status()).toContain("Rien n'a été supprimé");
   });
 
   it('leaves the focus where the reader put it, and tells of later syncs once they go on', async () => {

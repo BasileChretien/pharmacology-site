@@ -11,6 +11,7 @@ import {
   isLoginCode,
   linkProblem,
   LOGIN_CODE_MISSING,
+  OTHER_ACCOUNT,
   markAnswered,
   normaliseCode,
   pseudonym,
@@ -28,6 +29,7 @@ import { overWithin } from './within';
 
 const FORMER_FRIEND = 'Un ancien ami';
 const ERRORS: Record<SocialErrorKind, string> = {
+  other_account: OTHER_ACCOUNT,
   code_unknown: 'Ce code ne correspond à aucun compte. Vérifiez-le avec votre ami.',
   code_own: "C'est votre propre code : donnez-le à un ami, et saisissez ici le sien.",
   duel_not_open: 'Ce duel a déjà été joué.',
@@ -95,8 +97,6 @@ class DefisPage {
 
   /** Shows one view and moves the focus to its title, so that a screen reader announces it. */
   private show(view: string): void {
-    // A deletion that failed is old news once the student has been elsewhere.
-    if (view !== this.view) this.find('.suivi-donnees').textContent = '';
     this.view = view;
     this.say('');
     for (const section of this.root.querySelectorAll<HTMLElement>('[data-vue]')) {
@@ -182,6 +182,8 @@ class DefisPage {
     const late = (): boolean => reading <= this.outdated;
     const me = await this.client.currentUser();
     if (late()) return;
+    // A deletion that failed is no business of the next student.
+    if (me?.id !== this.me?.id) this.find('.suivi-donnees').textContent = '';
     this.me = me;
     if (!this.me) {
       this.outdated = reading;
@@ -565,27 +567,27 @@ class DefisPage {
       });
     });
     // Even late: without its account, the page has only the sign-in form to show.
-    const remove = async (): Promise<void> => {
-      const user = this.me?.id;
-      await this.client.deleteAccount();
+    const remove = async (user: string): Promise<void> => {
+      await this.client.deleteAccount(user);
       this.find('.suivi-donnees').textContent = '';
       // Unless another student signed in meanwhile: the page is theirs.
       if (this.me && this.me.id !== user) return;
       await this.load();
       this.say(DELETED);
     };
-    const confirmed = (): boolean =>
-      window.confirm(
+    // The account of the click: another tab may change it while the question waits.
+    const askThenRemove = (box: string, button: HTMLElement): void => {
+      const user = this.me?.id;
+      if (!user) return;
+      const sure = window.confirm(
         'Supprimer votre compte, vos amis, vos duels et la progression enregistrée sur le serveur ? Cette action est immédiate et ne peut pas être annulée. La progression de cet appareil est conservée. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse.',
       );
+      if (sure) void this.fromBox(box, button, DELETING, () => remove(user));
+    };
     const button = this.find('.donnees .supprimer');
-    button.addEventListener('click', () => {
-      if (confirmed()) void this.fromBox(DATA_BOX, button, DELETING, remove);
-    });
+    button.addEventListener('click', () => askThenRemove(DATA_BOX, button));
     const early = this.find('.sans-pseudo .supprimer');
-    early.addEventListener('click', () => {
-      if (confirmed()) void this.fromBox(PSEUDONYM_BOX, early, DELETING, remove);
-    });
+    early.addEventListener('click', () => askThenRemove(PSEUDONYM_BOX, early));
   }
 
   wire(): void {

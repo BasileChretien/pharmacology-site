@@ -6,6 +6,7 @@ import { wireSendCode } from './send-code-dom';
 import {
   isLoginCode,
   LOGIN_CODE_MISSING,
+  OTHER_ACCOUNT,
   SocialError,
   type SocialErrorKind,
 } from './social';
@@ -81,6 +82,7 @@ const ERASING_LIMIT_MS = 10_000;
 const DELETING_LIMIT_MS = 15_000;
 
 const ERRORS: Partial<Record<SocialErrorKind, string>> = {
+  other_account: OTHER_ACCOUNT,
   bad_login_code: 'Ce code de connexion est faux ou a expiré. Demandez-en un nouveau.',
   too_many_requests: 'Trop de demandes en peu de temps. Réessayez dans quelques minutes.',
   progress_too_large:
@@ -91,7 +93,6 @@ const SYNC_LATER =
   "Le serveur n'a pas répondu. Votre progression reste sur cet appareil et sera envoyée à la prochaine synchronisation.";
 const SIGNING_OUT = 'Déconnexion en cours…';
 const DELETING = 'Suppression en cours…';
-const NOT_DELETED = "Le compte n'a pas été supprimé : il n'est plus connecté sur cet appareil. Reconnectez-vous pour le supprimer.";
 const hour = new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short' });
 
 export function mountAccount(
@@ -401,8 +402,8 @@ export function mountAccount(
   });
 
   /** Even late, past the limit of the button: the page then has no account left to show. */
-  async function removeAccount(user: string | null): Promise<void> {
-    await api.deleteAccount();
+  async function removeAccount(user: string): Promise<void> {
+    await api.deleteAccount(user);
     if (linked() === user) setLinked(null);
     // Unless another reader signed in meanwhile: the page is theirs.
     if (me !== null && me !== user) return;
@@ -422,12 +423,13 @@ export function mountAccount(
 
   const remove = find<HTMLButtonElement>('.supprimer-compte');
   remove?.addEventListener('click', () => {
+    // The account of this click: another tab may change it while the question or a sync waits.
+    const user = me;
+    if (user === null) return;
     const sure = hooks.ask(
       'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse. La progression de cet appareil est conservée.',
     );
     if (!sure) return;
-    // The account of this click, whoever is signed in once the sync is over.
-    const user = me;
     const giveFocusBack = keepFocusFor(remove);
     remove.disabled = true;
     if (leave) leave.disabled = true;
@@ -437,8 +439,8 @@ export function mountAccount(
       stopTimer();
       // A sync left behind brings nothing back: the server refuses a write without its account.
       if (running) await overWithin(running, DELETING_LIMIT_MS);
-      if (me !== user) return say(NOT_DELETED);
       abandonSync();
+      if (me !== user) throw new SocialError('other_account');
       say(DELETING);
       try {
         const removal = removeAccount(user);

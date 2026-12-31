@@ -28,7 +28,7 @@ export interface SyncApi {
    */
   erase(me: string): Promise<void>;
   /** Removes the account and everything attached to it on the server. Cannot be undone. */
-  deleteAccount(): Promise<void>;
+  deleteAccount(account: string): Promise<void>;
 }
 
 /** How many times a device reads, merges and writes again when another one keeps writing. */
