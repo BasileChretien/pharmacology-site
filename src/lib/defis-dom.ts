@@ -79,6 +79,8 @@ class DefisPage {
   private outdated = 0;
   /** This page is signing the student out, or deleting their account. */
   private leaving = false;
+  /** Codes typed here that the server has not answered yet. */
+  private codesSent = 0;
 
   constructor(
     private readonly root: HTMLElement,
@@ -172,18 +174,19 @@ class DefisPage {
   /**
    * The same, for a caller that says itself what went wrong. Signing in starts
    * two readings: one that ends after a newer one, or began before a save, is dropped, failure included.
+   * So is one that became `needless`.
    */
-  private async load(): Promise<void> {
+  private async load(needless = (): boolean => false): Promise<void> {
     const reading = ++this.started;
+    const late = (): boolean => reading <= this.outdated || needless();
     try {
-      await this.read(reading);
+      await this.read(reading, late);
     } catch (error: unknown) {
-      if (reading > this.outdated) throw error;
+      if (!late()) throw error;
     }
   }
 
-  private async read(reading: number): Promise<void> {
-    const late = (): boolean => reading <= this.outdated;
+  private async read(reading: number, late: () => boolean): Promise<void> {
     const me = await this.client.currentUser();
     // Another tab changed the student. Starting afresh leaves nothing of the one before: neither
     // what is on screen, nor a request under way.
@@ -428,19 +431,29 @@ class DefisPage {
   }
 
   /**
-   * After a code was accepted. The sign-in announces itself too, and a late answer may find the
-   * student in a duel: an account already on the page is left as it is.
+   * After a code was accepted. The sign-in announces itself too: once either reading has put the
+   * account on the page, the other changes nothing, as the student may be in a duel by then.
    */
   private async showSignedIn(): Promise<void> {
-    if (this.view !== 'connexion') return;
+    const shown = (): boolean => this.view !== 'connexion';
+    if (!shown()) await this.load(shown);
+  }
+
+  private async confirmCode(email: string, code: string): Promise<void> {
+    this.say('');
+    this.codesSent += 1;
     try {
-      await this.load();
-    } catch (error: unknown) {
-      if (this.view !== 'connexion') return;
-      // The form says it beside the field: the reading of the announcement said to try again.
-      this.say('');
-      throw error;
+      await this.client.confirmLoginCode(email, code);
+    } finally {
+      this.codesSent -= 1;
     }
+  }
+
+  /** Someone signed in: here, or in another tab. */
+  private readNewStudent(): void {
+    if (this.codesSent === 0) return void this.refresh();
+    // A code typed here: its form reads the account too, and says beside the field what fails.
+    void this.load().catch(() => undefined);
   }
 
   private wireSignIn(): void {
@@ -468,10 +481,7 @@ class DefisPage {
     });
     wireCheckCode({
       form: confirm,
-      check: (code) => {
-        this.say('');
-        return this.client.confirmLoginCode(email(), code);
-      },
+      check: (code) => this.confirmCode(email(), code),
       signedIn: () => this.showSignedIn(),
       explain,
     });
@@ -646,7 +656,7 @@ class DefisPage {
     this.client.onSignInChange((userId) => {
       // Signed out by another tab: starting afresh leaves nothing of the student, as in `read`.
       if (userId === null && this.me && !this.leaving) return this.restart();
-      if (userId !== (this.me?.id ?? null)) void this.refresh();
+      if (userId !== (this.me?.id ?? null)) this.readNewStudent();
     });
   }
 }

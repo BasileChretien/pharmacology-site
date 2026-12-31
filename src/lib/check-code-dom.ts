@@ -35,8 +35,11 @@ export function wireCheckCode({ form, check, signedIn, explain }: CheckCodeForm)
   if (!input || !note || !problem) return;
   const buttons = form.querySelectorAll<HTMLButtonElement>('button');
   let checking = false;
-  /** An earlier request was accepted while this one was checked: a refusal of this one says nothing. */
+  /** An earlier request was accepted while this one was checked. */
   let acceptedLate = false;
+  /** The last code the server accepted: sent again, it is refused though the reader is signed in. */
+  let usedUp: string | null = null;
+  let showing: Promise<string | null> | null = null;
 
   const setChecking = (on: boolean): void => {
     checking = on;
@@ -52,35 +55,53 @@ export function wireCheckCode({ form, check, signedIn, explain }: CheckCodeForm)
   /** Why the account is not on the page, or null once it is. */
   async function tryShowing(): Promise<string | null> {
     try {
-      const showing = signedIn();
-      if (!(await overWithin(showing, CHECK_LIMIT_MS))) return SIGNED_IN_NOT_SHOWN;
-      await showing;
+      const request = signedIn();
+      if (!(await overWithin(request, CHECK_LIMIT_MS))) return SIGNED_IN_NOT_SHOWN;
+      await request;
       return null;
     } catch {
       return SIGNED_IN_NOT_SHOWN;
     }
   }
 
-  async function showLate(): Promise<void> {
-    acceptedLate = true;
-    const failure = await tryShowing();
-    problem!.textContent = failure ?? '';
+  /** The same, joining an attempt under way. */
+  function showAccount(): Promise<string | null> {
+    showing ??= tryShowing().finally(() => {
+      showing = null;
+    });
+    return showing;
   }
 
-  /** The reason of a failure, or null once the account is on the page. */
-  async function trySigningIn(code: string): Promise<string | null> {
+  async function showLate(code: string): Promise<void> {
+    acceptedLate = true;
+    usedUp = code;
+    const failure = await showAccount();
+    // A code being checked meanwhile speaks for itself when it ends.
+    if (!checking) problem!.textContent = failure ?? '';
+  }
+
+  /** Why the code was not accepted in time, or null once it is. */
+  async function tryChecking(code: string): Promise<string | null> {
     try {
       const request = check(code);
       if (!(await overWithin(request, CHECK_LIMIT_MS))) {
         // A refusal that comes late changes nothing: the reader was told to try again.
-        request.then(showLate, () => {});
+        request.then(() => showLate(code), () => {});
         return NO_ANSWER_IN_TIME;
       }
       await request;
+      return null;
     } catch (error: unknown) {
       return explain(error);
     }
-    return tryShowing();
+  }
+
+  /** The reason of a failure, or null once the account is on the page. */
+  async function trySigningIn(code: string): Promise<string | null> {
+    const refusal = await tryChecking(code);
+    if (refusal === null) usedUp = code;
+    // Whatever became of this request, the reader is signed in.
+    return refusal === null || acceptedLate || code === usedUp ? showAccount() : refusal;
   }
 
   async function submit(): Promise<void> {
@@ -92,7 +113,7 @@ export function wireCheckCode({ form, check, signedIn, explain }: CheckCodeForm)
     setChecking(true);
     const failure = await trySigningIn(code);
     setChecking(false);
-    if (failure !== null && !acceptedLate) refuse(failure);
+    if (failure !== null) refuse(failure);
   }
 
   form.addEventListener('submit', (event) => {

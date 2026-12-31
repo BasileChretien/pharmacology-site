@@ -109,6 +109,28 @@ it('keeps saying that the reader is signed in when the code tried again is refus
   expect(page.problem()).toContain('Vous êtes connecté');
 });
 
+it('does not call a code wrong once it was accepted, while the account is still loading', async () => {
+  vi.useFakeTimers();
+  const { requests, check } = slowServer();
+  let show = (): void => {};
+  const page = mount(check, vi.fn(() => new Promise<void>((resolve) => (show = resolve))));
+  await page.submit();
+  await vi.advanceTimersByTimeAsync(CHECK_LIMIT_MS);
+  await settle();
+  requests[0]!.accept();
+  await settle();
+  await page.submit();
+  requests[1]!.refuse();
+  await settle();
+  expect(page.problem()).toBe('');
+  expect(page.note()).toBe('Connexion en cours…');
+  expect(page.signedIn).toHaveBeenCalledTimes(1);
+  show();
+  await settle();
+  expect(page.problem()).toBe('');
+  expect(page.busy()).toEqual([false, false]);
+});
+
 it('ignores a refusal that comes late', async () => {
   vi.useFakeTimers();
   const { requests, check } = slowServer();

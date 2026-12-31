@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CHECK_LIMIT_MS } from '../src/lib/check-code-dom';
-import { SocialError } from '../src/lib/social';
+import { randomPseudonym, SocialError } from '../src/lib/social';
 import { DemoClient } from '../src/lib/social-demo';
 
 const client = new DemoClient();
@@ -147,6 +147,51 @@ describe('signing in with a slow or failing server', () => {
     expect(find('.erreur-code').textContent).toContain('Vous êtes connecté');
     expect(find('.suivi-code').textContent).toBe('');
     expect(find('.etat').textContent).toBe('');
+  });
+
+  it('says so too when the reading of the announcement fails last', async () => {
+    const { find, submit } = await open();
+    vi.spyOn(client, 'confirmLoginCode').mockImplementation(announced);
+    let fail = (): void => {};
+    vi.spyOn(client, 'myProfile')
+      .mockReturnValueOnce(new Promise((_, reject) => (fail = () => reject(new SocialError('network')))))
+      .mockRejectedValue(new SocialError('network'));
+    await submit();
+    expect(find('.erreur-code').textContent).toContain('Vous êtes connecté');
+    fail();
+    await settle();
+    expect(find('.etat').textContent).toBe('');
+  });
+
+  it.each(['ends', 'fails'])('leaves the view the student opened when the second reading %s', async (how) => {
+    await signIn('eleve@exemple.fr', '123456');
+    if (!(await client.myProfile())) await client.createProfile('demo-me', randomPseudonym(() => 0));
+    const { find, submit } = await open();
+    vi.spyOn(client, 'confirmLoginCode').mockImplementation(announced);
+    const duels = client.duels.bind(client);
+    let end = (): void => {};
+    let bothStarted = (): void => {};
+    const second = new Promise<void>((resolve) => (bothStarted = resolve));
+    let reads = 0;
+    vi.spyOn(client, 'duels').mockImplementation(async () => {
+      reads += 1;
+      if (reads === 1) await second;
+      else {
+        bothStarted();
+        await new Promise<void>((resolve, reject) => {
+          end = how === 'ends' ? resolve : () => reject(new SocialError('network'));
+        });
+      }
+      return duels();
+    });
+    await submit();
+    expect(reads).toBe(2);
+    expect(find('[data-vue="accueil"]').hidden).toBe(false);
+    find('.changer-pseudo').click();
+    end();
+    await settle();
+    expect(find('[data-vue="pseudonyme"]').hidden).toBe(false);
+    expect(find('.erreur-code').textContent).toBe('');
   });
 
   it('forgets that message once the account appears after all', async () => {
