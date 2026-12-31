@@ -383,3 +383,25 @@ it('deletes the account from « Mes données » in one click, and gives the butt
     vi.restoreAllMocks();
   }
 });
+
+it('forgets a failed deletion once the student has signed out', async () => {
+  document.body.innerHTML = markup();
+  const root = document.querySelector<HTMLElement>('#defis')!;
+  await client.confirmLoginCode('eleve@exemple.fr', '123456');
+  await mountDefis(root);
+  const note = root.querySelector<HTMLElement>('.suivi-donnees')!;
+  vi.stubGlobal('confirm', () => true);
+  vi.spyOn(client, 'deleteAccount').mockRejectedValueOnce(new SocialError('network'));
+  try {
+    root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.click();
+    await settle();
+    expect(note.textContent).toContain("Le serveur n'a pas répondu");
+    root.querySelector<HTMLButtonElement>('.donnees .deconnexion')!.click();
+    await settle();
+    expect(root.querySelector<HTMLElement>('[data-vue="connexion"]')!.hidden).toBe(false);
+    expect(note.textContent).toBe('');
+  } finally {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  }
+});

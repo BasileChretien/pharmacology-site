@@ -1,5 +1,6 @@
 // The optional account on the review page: sign in by e-mail, keep the progress of this
 // device and of the server in step, stop, sign out, delete the account.
+import { keepFocusFor } from './focus-dom';
 import type { KeyValueStore } from './progress-store';
 import { wireSendCode } from './send-code-dom';
 import {
@@ -90,6 +91,7 @@ const SYNC_LATER =
   "Le serveur n'a pas répondu. Votre progression reste sur cet appareil et sera envoyée à la prochaine synchronisation.";
 const SIGNING_OUT = 'Déconnexion en cours…';
 const DELETING = 'Suppression en cours…';
+const NOT_DELETED = "Le compte n'a pas été supprimé : il n'est plus connecté sur cet appareil. Reconnectez-vous pour le supprimer.";
 const hour = new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short' });
 
 export function mountAccount(
@@ -114,7 +116,7 @@ export function mountAccount(
   let erasure: { user: string; done: Promise<boolean> } | null = null;
   /** True between a sign-in typed on this page and the view that follows it. */
   let signedInHere = false;
-  /** The account could not be deleted: the syncs that follow leave that on the page until the next click. */
+  /** The account could not be deleted: the syncs that follow leave that on the page until the reader does something else. */
   let failureShown = false;
   let queue: Promise<void> = Promise.resolve();
   let markReady = (): void => {};
@@ -401,11 +403,11 @@ export function mountAccount(
   /** Even late, past the limit of the button: the page then has no account left to show. */
   async function removeAccount(user: string | null): Promise<void> {
     await api.deleteAccount();
+    if (linked() === user) setLinked(null);
     // Unless another reader signed in meanwhile: the page is theirs.
     if (me !== null && me !== user) return;
     // Again: the reader may have asked for a sync meanwhile.
     abandonSync();
-    if (linked() === user) setLinked(null);
     await refresh();
     say('Compte supprimé. Votre progression reste sur cet appareil.');
   }
@@ -424,17 +426,22 @@ export function mountAccount(
       'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse. La progression de cet appareil est conservée.',
     );
     if (!sure) return;
+    // The account of this click, whoever is signed in once the sync is over.
+    const user = me;
+    const giveFocusBack = keepFocusFor(remove);
     remove.disabled = true;
+    if (leave) leave.disabled = true;
     say(DELETING);
     const waiting = timer !== undefined || running !== null;
     void attempt(async () => {
       stopTimer();
       // A sync left behind brings nothing back: the server refuses a write without its account.
       if (running) await overWithin(running, DELETING_LIMIT_MS);
+      if (me !== user) return say(NOT_DELETED);
       abandonSync();
       say(DELETING);
       try {
-        const removal = removeAccount(me);
+        const removal = removeAccount(user);
         if (!(await overWithin(removal, DELETING_LIMIT_MS))) throw new SocialError('network');
         await removal;
       } catch (error) {
@@ -445,8 +452,8 @@ export function mountAccount(
       }
     }).finally(() => {
       remove.disabled = false;
-      // A disabled button loses the focus: give it back to the one to press again.
-      if (failureShown) remove.focus();
+      if (leave) leave.disabled = false;
+      if (failureShown) giveFocusBack();
     });
   });
 
@@ -467,7 +474,10 @@ export function mountAccount(
 
   return {
     ready,
-    changed: schedule,
+    changed: () => {
+      failureShown = false;
+      schedule();
+    },
     syncNow,
     erase,
   };

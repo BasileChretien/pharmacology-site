@@ -843,5 +843,48 @@ describe('leaving', () => {
     await settle();
     expect(page.shown()).toEqual(['connecte']);
     expect(page.status()).not.toContain('Compte supprimé');
+    expect(localStorage.getItem(LINKED_KEY)).toBeNull();
+  });
+
+  it('never deletes the account of a reader who signed in while the deletion waited for a sync', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    const remove = vi.spyOn(page.api, 'deleteAccount');
+    vi.spyOn(page.api, 'pull').mockReturnValue(new Promise(() => {}));
+    await page.click('.synchroniser');
+    await page.click('.supprimer-compte');
+    expect(page.find<HTMLButtonElement>('.deconnexion').disabled).toBe(true);
+    // Another tab of the same browser changes the session.
+    vi.spyOn(page.api, 'currentUser').mockResolvedValue({ id: 'autre', email: 'autre@exemple.fr' });
+    await page.api.confirmLoginCode('autre@exemple.fr', '123456');
+    await page.api.signOut();
+    await settle();
+    await vi.advanceTimersByTimeAsync(15_000);
+    await settle();
+    expect(remove).not.toHaveBeenCalled();
+    expect(page.status()).toContain("n'a pas été supprimé");
+    expect(page.find<HTMLButtonElement>('.deconnexion').disabled).toBe(false);
+  });
+
+  it('leaves the focus where the reader put it, and tells of later syncs once they go on', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    vi.spyOn(page.api, 'deleteAccount').mockReturnValue(new Promise(() => {}));
+    const elsewhere = document.body.appendChild(document.createElement('input'));
+    await page.click('.supprimer-compte');
+    elsewhere.focus();
+    await vi.advanceTimersByTimeAsync(15_000);
+    await settle();
+    expect(page.status()).toContain("Le serveur n'a pas répondu");
+    expect(document.activeElement).toBe(elsewhere);
+
+    page.write({ 'l/a': card(3), 'l/b': card(4) });
+    page.account.changed();
+    vi.spyOn(page.api, 'push').mockRejectedValue(new SocialError('progress_too_large'));
+    await vi.advanceTimersByTimeAsync(4000);
+    await settle();
+    expect(page.status()).toContain('trop volumineuse');
   });
 });

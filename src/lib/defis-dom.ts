@@ -2,6 +2,7 @@
 // The questions of a duel are shown by duel-play-dom.ts.
 import { DUEL_SIZE, compare, draw, inviteMessage, pendingLabel, eligible, outcomeMessage, resolve, scoreLine, type DuelLesson } from './duel';
 import { el, playDuel, recap, scoreboard, type Players } from './duel-play-dom';
+import { keepFocusFor } from './focus-dom';
 import type { Question } from './schemas';
 import { wireSendCode } from './send-code-dom';
 import {
@@ -94,6 +95,8 @@ class DefisPage {
 
   /** Shows one view and moves the focus to its title, so that a screen reader announces it. */
   private show(view: string): void {
+    // A deletion that failed is old news once the student has been elsewhere.
+    if (view !== this.view) this.find('.suivi-donnees').textContent = '';
     this.view = view;
     this.say('');
     for (const section of this.root.querySelectorAll<HTMLElement>('[data-vue]')) {
@@ -478,6 +481,7 @@ class DefisPage {
     this.outdated = this.started;
     const note = this.find(`${box} [role="status"]`);
     const buttons = this.root.querySelectorAll<HTMLButtonElement>(`${box} button`);
+    const giveFocusBack = keepFocusFor(pressed);
     for (const button of buttons) button.disabled = true;
     this.say('');
     note.textContent = progress;
@@ -495,8 +499,7 @@ class DefisPage {
     }
     note.textContent = failure;
     for (const button of buttons) button.disabled = false;
-    // A disabled button loses the focus: give it back to the one to press again.
-    if (failure) pressed.focus();
+    if (failure) giveFocusBack();
   }
 
   private wirePseudonym(): void {
@@ -544,6 +547,7 @@ class DefisPage {
 
   private wireAccount(): void {
     this.find('.exporter').addEventListener('click', () => {
+      this.find('.suivi-donnees').textContent = '';
       void this.attempt(async () => {
         const data = await this.client.exportData();
         if (data) download('mes-donnees-defis.json', JSON.stringify(data, null, 2));
