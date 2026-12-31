@@ -453,7 +453,7 @@ export function mountAccount(
         await removal;
       } catch (error) {
         const refused = error instanceof SocialError && error.kind === 'other_account';
-        if (me !== user && !refused) {
+        if (me !== null && me !== user && !refused) {
           // Another reader has the page: a deletion without an answer was not theirs.
           if (status?.textContent === DELETING) say('');
           return schedule();

@@ -81,6 +81,7 @@ class DefisPage {
   constructor(
     private readonly root: HTMLElement,
     private readonly client: SocialApi,
+    private readonly restart: () => void,
   ) {
     this.lessons = readLessons(root);
   }
@@ -181,11 +182,12 @@ class DefisPage {
   private async read(reading: number): Promise<void> {
     const late = (): boolean => reading <= this.outdated;
     const me = await this.client.currentUser();
+    // Another tab changed the student. Starting afresh leaves nothing of the one before: neither
+    // what is on screen, nor a request under way.
+    if (this.me && me && this.me.id !== me.id) return this.restart();
     if (late()) return;
     // A deletion that failed is no business of the next student.
     if (me?.id !== this.me?.id) this.find('.suivi-donnees').textContent = '';
-    // What is on screen belongs to the student before: it goes, even if the rest cannot be read.
-    if (this.me && me && this.me.id !== me.id) this.show('chargement');
     this.me = me;
     if (!this.me) {
       this.outdated = reading;
@@ -579,9 +581,9 @@ class DefisPage {
         if (!(error instanceof SocialError) || error.kind !== 'other_account') throw error;
         // The box gave up, and said so: the page may be in use by another student since.
         if (signal.aborted) return;
-        // The page changes student, or shows the sign-in form: it says so above both.
-        if (this.me?.id === user) await this.attempt(() => this.load());
-        return this.say(OTHER_ACCOUNT);
+        // The page then starts afresh or shows the sign-in form: a sentence on it would not last.
+        window.alert(OTHER_ACCOUNT);
+        return this.load();
       }
       this.find('.suivi-donnees').textContent = '';
       // Unless another student signed in meanwhile: the page is theirs.
@@ -642,7 +644,8 @@ async function chooseClient(root: HTMLElement): Promise<SocialApi | null> {
   return connect(root.dataset.url, root.dataset.key);
 }
 
-export async function mountDefis(root: HTMLElement): Promise<void> {
+/** `restart` reloads the page, for when another tab changed the student. */
+export async function mountDefis(root: HTMLElement, restart = (): void => location.reload()): Promise<void> {
   const problem = linkProblem(location.hash);
   const client = await chooseClient(root);
   if (!client) {
@@ -651,7 +654,7 @@ export async function mountDefis(root: HTMLElement): Promise<void> {
     }
     return;
   }
-  const page = new DefisPage(root, client);
+  const page = new DefisPage(root, client, restart);
   page.wire();
   await page.refresh();
   if (problem) page.explainLink(problem);

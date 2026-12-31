@@ -437,15 +437,18 @@ describe('another tab changes the student during a deletion', () => {
   const other = { id: 'autre', email: 'autre@exemple.fr' };
   let tell = (_user: string | null): void => {};
 
-  async function open(): Promise<HTMLElement> {
+  async function open() {
     document.body.innerHTML = markup();
     const root = document.querySelector<HTMLElement>('#defis')!;
     await client.confirmLoginCode('eleve@exemple.fr', '123456');
     if (!(await client.myProfile())) await client.createProfile('demo-me', { noun: 0, adjective: 0 });
-    await client.addFriend('A1B2C3D4E5');
     vi.spyOn(client, 'onSignInChange').mockImplementation((listener) => (tell = listener));
-    await mountDefis(root);
-    return root;
+    const restart = vi.fn();
+    const alert = vi.fn();
+    vi.stubGlobal('alert', alert);
+    await mountDefis(root, restart);
+    expect(restart).not.toHaveBeenCalled();
+    return { root, restart, alert, remove: root.querySelector<HTMLButtonElement>('.donnees .supprimer')! };
   }
 
   afterEach(() => {
@@ -454,66 +457,49 @@ describe('another tab changes the student during a deletion', () => {
     vi.restoreAllMocks();
   });
 
-  it('says that nothing was deleted, and keeps saying it once the page has changed student', async () => {
-    const root = await open();
+  it('says that nothing was deleted, then starts the page afresh', async () => {
+    const page = await open();
     vi.stubGlobal('confirm', () => {
       vi.spyOn(client, 'currentUser').mockResolvedValue(other);
       return true;
     });
-    root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.click();
+    page.remove.click();
     await settle();
-    tell('autre');
-    await settle();
-    expect(root.querySelector('.etat')!.textContent).toContain("Rien n'a été supprimé");
-    expect(root.querySelector('.suivi-donnees')!.textContent).toBe('');
+    expect(page.alert).toHaveBeenCalledTimes(1);
+    expect(page.alert.mock.calls[0]![0]).toContain("Rien n'a été supprimé");
+    expect(page.restart).toHaveBeenCalled();
   });
 
-  it('says it even when the page of the new student cannot be read, and shows nothing of the one before', async () => {
-    const root = await open();
+  it('says it too when the other tab only signed out, and shows the sign-in form', async () => {
+    const page = await open();
     vi.stubGlobal('confirm', () => {
-      vi.spyOn(client, 'currentUser').mockResolvedValue(other);
-      vi.spyOn(client, 'myProfile').mockRejectedValue(new SocialError('network'));
+      vi.spyOn(client, 'currentUser').mockResolvedValue(null);
       return true;
     });
-    root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.click();
+    page.remove.click();
     await settle();
-    expect(root.querySelector('.etat')!.textContent).toContain("Rien n'a été supprimé");
-    expect(root.querySelector<HTMLElement>('[data-vue="accueil"]')!.hidden).toBe(true);
+    expect(page.alert).toHaveBeenCalledTimes(1);
+    expect(page.restart).not.toHaveBeenCalled();
+    expect(page.root.querySelector<HTMLElement>('[data-vue="connexion"]')!.hidden).toBe(false);
   });
 
-  it('leaves the next student alone when the refusal comes after the page gave up', async () => {
-    const root = await open();
+  it('starts afresh as soon as the change is announced, even while a deletion waits', async () => {
+    const page = await open();
     vi.useFakeTimers();
     vi.stubGlobal('confirm', () => true);
     let refuse = (_error: Error): void => {};
     vi.spyOn(client, 'deleteAccount').mockReturnValue(new Promise((_, reject) => (refuse = reject)));
-    root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.click();
-    await vi.advanceTimersByTimeAsync(15_000);
+    page.remove.click();
+    await settle();
     vi.spyOn(client, 'currentUser').mockResolvedValue(other);
     tell('autre');
     await settle();
-    root.querySelector<HTMLButtonElement>('.amis button')!.click();
-    const shown = root.querySelector<HTMLElement>('[data-vue="nouveau"]')!;
-    expect(shown.hidden).toBe(false);
+    expect(page.restart).toHaveBeenCalledTimes(1);
+
+    // Past the limit, a refusal says nothing more.
+    await vi.advanceTimersByTimeAsync(15_000);
     refuse(new SocialError('other_account'));
     await settle();
-    expect(shown.hidden).toBe(false);
-    expect(root.querySelector('.etat')!.textContent).toBe('');
-  });
-
-  it('does not tell the next student of a deletion that got no answer', async () => {
-    const root = await open();
-    vi.useFakeTimers();
-    vi.stubGlobal('confirm', () => true);
-    vi.spyOn(client, 'deleteAccount').mockReturnValue(new Promise(() => {}));
-    root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.click();
-    await settle();
-    vi.spyOn(client, 'currentUser').mockResolvedValue(other);
-    tell('autre');
-    await settle();
-    await vi.advanceTimersByTimeAsync(15_000);
-    await settle();
-    expect(root.querySelector('.suivi-donnees')!.textContent).toBe('');
-    expect(root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.disabled).toBe(false);
+    expect(page.alert).not.toHaveBeenCalled();
   });
 });

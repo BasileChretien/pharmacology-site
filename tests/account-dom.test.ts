@@ -890,6 +890,20 @@ describe('leaving', () => {
     expect(page.find<HTMLButtonElement>('.supprimer-compte').disabled).toBe(false);
   });
 
+  it('still says that nothing came back when another tab only signed out', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    vi.spyOn(page.api, 'deleteAccount').mockReturnValue(new Promise(() => {}));
+    await page.click('.supprimer-compte');
+    await page.api.signOut();
+    await settle();
+    await vi.advanceTimersByTimeAsync(15_000);
+    await settle();
+    expect(page.shown()).toEqual(['connexion']);
+    expect(page.status()).toContain("Le serveur n'a pas répondu");
+  });
+
   it('names the account of the click, even when another tab changes it during the question', async () => {
     const page = await mount({ 'l/a': card(3) });
     await page.signIn();
