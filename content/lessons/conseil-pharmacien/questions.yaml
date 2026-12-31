@@ -1,0 +1,74 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients, carers and medicines in the vignettes are fictitious.
+questions:
+  - id: q-conseil-pmf
+    type: qru
+    tracks: [all]
+    stem: "Pour quels médicaments l'obligation de conseil du pharmacien est-elle renforcée ?"
+    options:
+      - { text: "Les stupéfiants" }
+      - { text: "Les médicaments à prescription restreinte" }
+      - { text: "Les médicaments à prescription médicale facultative", correct: true }
+      - { text: "Les génériques" }
+    explanation: "Le pharmacien conseille et informe le patient lors de toute dispensation. Il a une obligation renforcée de conseil pour les médicaments à prescription médicale facultative, c'est-à-dire non soumis à prescription médicale obligatoire."
+    sources: [onp-bpd]
+
+  - id: q-libre-acces
+    type: qru
+    tracks: [pharmacie]
+    stem: "Où les médicaments en libre accès sont-ils présentés dans une officine qui a fait ce choix ?"
+    options:
+      - { text: "Dans un espace dédié, à l'écart du comptoir pour préserver la confidentialité" }
+      - { text: "Dans les mêmes rayons que les produits d'hygiène, à condition d'être signalés" }
+      - { text: "Derrière le comptoir, hors de portée du public" }
+      - { text: "Dans un espace dédié, clairement identifié, à proximité immédiate des postes de dispensation", correct: true }
+    explanation: "L'emplacement est imposé pour que le pharmacien garde un contrôle effectif : un espace réservé aux médicaments de médication officinale, signalé comme tel, tout près des postes de dispensation. Le libre accès n'est pas obligatoire : c'est un choix du titulaire."
+    sources: [md-acces-pratique]
+
+  - id: q-trois-conduites
+    type: qru
+    tracks: [all]
+    stem: "Un homme fictif demande un médicament contre les brûlures d'estomac. Il dit aussi qu'il maigrit depuis deux mois sans raison. Quelle conduite le pharmacien choisit-il ?"
+    options:
+      - { text: "Un conseil avec médicament : il délivre, pour un mois au plus" }
+      - { text: "L'orientation vers un médecin", correct: true }
+      - { text: "Un conseil sans médicament : il explique quoi manger" }
+      - { text: "Il délivre, puis le signale au centre de pharmacovigilance" }
+    explanation: "Sans ordonnance, trois conduites sont prévues : conseil sans médicament, conseil avec médicament, ou orientation vers un autre professionnel de santé. Ici, l'amaigrissement fait craindre un problème plus sérieux : on oriente (conseil du site)."
+    sources: [onp-bpd]
+
+  - id: q-paracetamol-comptoir
+    type: qru
+    tracks: [all]
+    stem: "Un client fictif cherche du paracétamol dans les rayons en libre accès d'une pharmacie. Pourquoi ne le trouve-t-il pas ?"
+    options:
+      - { text: "Le paracétamol exige toujours une ordonnance" }
+      - { text: "Il est derrière le comptoir depuis le 15 janvier 2020, mais se demande sans ordonnance", correct: true }
+      - { text: "Le pharmacien a choisi de ne pas le mettre en rayon : c'est un choix du titulaire" }
+      - { text: "Il faut d'abord montrer sa carte Vitale" }
+    explanation: "Depuis le 15 janvier 2020, le paracétamol, les AINS comme l'ibuprofène et l'alpha-amylase ne sont plus en libre accès. On peut toujours les demander au comptoir, sans ordonnance s'ils n'en exigent pas."
+    sources: [ansm-libre-acces-2020]
+
+  - id: q-quantite-sans-ordonnance
+    type: qru
+    tracks: [pharmacie]
+    stem: "Sans ordonnance, quelle quantité le pharmacien peut-il délivrer au plus ?"
+    options:
+      - { text: "Une seule boîte" }
+      - { text: "Trois mois de traitement" }
+      - { text: "Un mois à posologie usuelle, ou ce qu'il faut pour un épisode aigu", correct: true }
+      - { text: "Sept jours" }
+    explanation: "La quantité ne dépasse pas un mois de traitement à posologie usuelle, ou la quantité nécessaire au traitement d'un épisode aigu."
+    sources: [onp-bpd]
+
+  - id: q-antibiotique-test
+    type: qru
+    tracks: [all]
+    stem: "Une fille fictive de 8 ans a une angine. Le test fait à la pharmacie est positif. Le pharmacien, formé, peut-il remettre un antibiotique sans ordonnance ?"
+    options:
+      - { text: "Oui : le test est positif" }
+      - { text: "Oui, si un parent signe" }
+      - { text: "Non : pour l'angine, il faut avoir au moins 10 ans", correct: true }
+      - { text: "Non : un pharmacien ne remet jamais d'antibiotique sans ordonnance" }
+    explanation: "Pour une angine, un pharmacien formé peut remettre un antibiotique après un test positif à partir de 10 ans. Avant cet âge, il oriente vers un médecin."
+    sources: [sp-trod-antibiotique]

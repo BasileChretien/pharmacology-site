@@ -1,0 +1,531 @@
+---
+title: "L'analyse pharmaceutique : vérifier, proposer, refuser"
+summary: "Contre-indications, interactions, doublons : ce que le pharmacien cherche avant de délivrer, et ce qu'il fait quand quelque chose ne va pas."
+level: cycle-1
+tracks: [all]
+curriculum:
+  - core-prescription
+  - med-r2c:326
+  - pha-g-cycle
+  - pha-a-disp1
+  - ide-b3
+  - mai-socle-pharmaco
+  - odo-g-pharmaco
+review:
+  status: drafted
+sources:
+  - id: onp-bpd
+    title: "Bonnes pratiques de dispensation des médicaments (arrêté du 28 novembre 2016 modifié, document mis à jour le 26 juillet 2021)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/mediatheque/fichiers/documents-pages/bonnes-pratiques-de-dispensation-des-medicaments"
+    accessed: 2026-12-09
+  - id: onp-listes
+    title: "Délivrance en officine des médicaments relevant des listes I et II : principes généraux (fiche professionnelle)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/je-suis/pharmacien/pharmacien/mon-exercice-professionnel/les-fiches-professionnelles/delivrance-en-officine-des-medicaments-relevant-des-listes-i-et-ii-principes-generaux"
+    accessed: 2026-12-09
+  - id: onp-generique
+    title: "Droit de substitution générique en officine (fiche professionnelle)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/je-suis/pharmacien/pharmacien/mon-exercice-professionnel/les-fiches-professionnelles/droit-de-substitution-generique-en-officine"
+    accessed: 2026-12-09
+  - id: ansm-generiques
+    title: "Médicaments génériques"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé, ansm.sante.fr"
+    url: "https://ansm.sante.fr/qui-sommes-nous/notre-perimetre/les-medicaments/p/medicaments-generiques"
+    accessed: 2026-12-09
+  - id: onp-hybride
+    title: "Droit de substitution par un médicament hybride en officine (fiche professionnelle)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/je-suis/pharmacien/pharmacien/mon-exercice-professionnel/les-fiches-professionnelles/droit-de-substitution-par-un-medicament-hybride-en-officine"
+    accessed: 2026-12-09
+  - id: md-bio-criteres
+    title: "Médicaments biologiques et biosimilaires : critères (mise à jour du 15 octobre 2025)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Medicaments-biologiques-et-biosimilaires/Criteres"
+    accessed: 2026-12-09
+  - id: md-bio-delivrance
+    title: "Médicaments biologiques et biosimilaires : conditions de délivrance (mise à jour du 28 avril 2026)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Medicaments-biologiques-et-biosimilaires/Conditions-de-delivrance"
+    accessed: 2026-12-09
+  - id: deonto-ide
+    title: "Décret n° 2016-1605 du 25 novembre 2016 portant code de déontologie des infirmiers"
+    publisher: "Journal officiel du 27 novembre 2016, copie de la Fédération hospitalière de France"
+    url: "https://fhf.fr/sites/default/files/documents/D%C3%A9cret%20N%C2%B0%202016-1605%20du%2025%2011%202016.pdf"
+    accessed: 2026-12-09
+  - id: ansm-interactions
+    title: "Thésaurus des interactions médicamenteuses : fin de la mise à jour et niveaux d'une interaction (page mise à jour le 5 août 2026)"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé (ANSM), ansm.sante.fr"
+    url: "https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1"
+    accessed: 2026-12-28
+  - id: ansm-ains-2013
+    title: "Rappel des règles de bon usage des anti-inflammatoires non stéroïdiens, juillet 2013"
+    publisher: "ANSM"
+    url: "https://ansm.sante.fr/uploads/2021/01/07/rappel-bonusageains130821.pdf"
+    accessed: 2026-12-28
+  - id: rcp-ketoprofene
+    title: "Profenid 100 mg, comprimé (kétoprofène) : résumé des caractéristiques du produit, version du 18 décembre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/66771790/extrait"
+    accessed: 2026-12-28
+  - id: ansm-remplacement-2025
+    title: "Recommandation établie en application du V de l'article L. 5125-23 du code de la santé publique : remplacement de la rispéridone injectable (15 octobre 2025)"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé (ANSM), ansm.sante.fr"
+    url: "https://ansm.sante.fr/uploads/2025/10/15/20251015-risperidone-recommandation-remplacement.pdf"
+    accessed: 2026-12-28
+  - id: rcp-carbocisteine
+    title: "Carbocistéine Clarix 2 % enfants : résumé des caractéristiques du produit, version du 3 juillet 2019"
+    publisher: "Base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68775531/extrait"
+    accessed: 2026-12-28
+  - id: rcp-acetylcysteine
+    title: "Acétylcystéine EG 200 mg : résumé des caractéristiques du produit, version du 28 septembre 2020"
+    publisher: "Base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68043798/extrait"
+    accessed: 2026-12-28
+  - id: rcp-thiocolchicoside
+    title: "Thiocolchicoside EG 4 mg, comprimé sécable : résumé des caractéristiques du produit, version du 15 octobre 2024"
+    publisher: "Base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/69999429/extrait"
+    accessed: 2026-12-28
+  - id: cnom-art34
+    title: "Code de déontologie médicale, article 34 : prescription (commentaires, page mise à jour le 2 novembre 2026)"
+    publisher: "Conseil national de l'Ordre des médecins, conseil-national.medecin.fr"
+    url: "https://www.conseil-national.medecin.fr/code-deontologie/devoirs-patients-art-32-55/article-34-prescription"
+    accessed: 2026-12-09
+updated: 2027-01-01
+---
+
+M. Roy, fictif, a mal au dos. Son médecin lui prescrit du kétoprofène. Chez lui, il prend déjà de l'ibuprofène, acheté sans ordonnance. Son médecin ne le sait pas. Qui va s'en rendre compte ?
+
+La pharmacienne, si elle cherche. Cette recherche s'appelle l'**analyse pharmaceutique**. Cette leçon explique ce qu'elle vérifie, puis ce que le pharmacien fait quand quelque chose ne va pas.
+
+La **dispensation** est l'acte du pharmacien : analyser l'ordonnance quand il y en a une, préparer les
+doses si besoin, conseiller, et remettre le médicament (la **délivrance**) [[1]](#source-onp-bpd). Voir [la dispensation](../dispensation/).
+
+Deux mots reviennent souvent. La **posologie** dit quelle quantité de médicament prendre, et à quel rythme.
+Le **principe actif** est le composant du médicament responsable de l'effet thérapeutique [[4]](#source-ansm-generiques).
+
+Les règles sont celles de la France et changent souvent : la date de chaque source figure dans la liste
+en bas de page. Les patients et les soignants des exemples sont fictifs, et leurs médicaments aussi, sauf
+quand l'exemple les nomme.
+
+## Ce que l'analyse vérifie
+
+L'**analyse pharmaceutique** fait partie de l'acte de dispensation, qu'il y ait une
+ordonnance ou une simple demande de médicament sans ordonnance. Elle vérifie [[1]](#source-onp-bpd) :
+
+| Ce qui est vérifié | Exemple de question |
+| --- | --- |
+| Posologies, doses, durées | La dose est-elle cohérente avec le médicament et le patient ? |
+| Mode et rythme d'administration | La voie et les horaires sont-ils ceux du médicament ? |
+| Contre-indications | L'état du patient interdit-il ce médicament ? |
+| Interactions | Deux médicaments se gênent-ils ou s'additionnent-ils ? |
+| Redondances | Le même principe actif, ou deux médicaments de la même famille, sont-ils pris ensemble ? |
+
+Trois mots à connaître :
+
+- une **contre-indication** est une situation dans laquelle un médicament ne doit pas être
+  utilisé ;
+- une **interaction** est, ici, la modification de l'effet d'un médicament par un autre
+  médicament ;
+- une **redondance** est la présence, deux fois, du même principe actif, souvent sous deux noms
+  de marque. Deux principes actifs différents de la même famille posent le même problème :
+  l'ANSM (Agence nationale de sécurité du médicament et des produits de santé) demande par
+  exemple de ne pas associer deux anti-inflammatoires non stéroïdiens (AINS), des
+  médicaments de la douleur, de la fièvre et de l'inflammation, comme l'ibuprofène et le kétoprofène
+  [[10]](#source-ansm-ains-2013).
+
+Le pharmacien recherche les interactions entre les médicaments délivrés au cours du même
+acte de dispensation, mais aussi avec ceux qui ont été dispensés auparavant, avec ou sans
+ordonnance, et dont il a connaissance. Quand il en trouve une, il l'analyse : son mécanisme, ses conséquences
+possibles (un effet augmenté, des effets indésirables plus marqués), et la possibilité de
+remplacer l'un des médicaments avec l'accord du prescripteur [[1]](#source-onp-bpd).
+
+Interaction et redondance ne sont pas la même chose. Un AINS pris par une personne sous
+**anticoagulant**, un médicament qui empêche le sang de coaguler, est une interaction sans redondance :
+les deux médicaments sont différents. C'est l'exemple de risque que donne l'Ordre des médecins à propos
+de l'automédication [[16]](#source-cnom-art34).
+
+<Explorer
+  title="Avec quoi le pharmacien recherche les interactions"
+  task="Passez d'un état à l'autre."
+  items={[
+    {
+      "label": "La recherche des interactions",
+      "scene": "history",
+      "states": [
+        "Le même acte",
+        "Ce qui a été dispensé avant"
+      ],
+      "text": "Les boîtes de droite sont délivrées aujourd'hui (le point sur l'axe du temps). Les traits relient les médicaments comparés.",
+      "off": "Les médicaments délivrés au cours du même acte de dispensation sont comparés entre eux.",
+      "on": "Le pharmacien compare aussi avec les médicaments dispensés auparavant, avec ou sans ordonnance, dont il a connaissance."
+    }
+  ]}
+/>
+
+Pour analyser, il lui faut des informations sur le patient : âge, poids, traitements en
+cours, allergies, grossesse ou allaitement, par exemple. Il peut les recueillir auprès du
+patient ou du prescripteur, dans l'historique de son logiciel, dans le dossier médical
+partagé (DMP), où il peut trouver des résultats d'analyses, ou dans le **Dossier
+Pharmaceutique**, qui, s'il existe, réunit les médicaments délivrés dans les différentes pharmacies, sauf
+opposition du patient (voir
+[tracer la dispensation](../tracer-dispensation/)). Le niveau d'information à recueillir dépend de la situation
+et du médicament [[1]](#source-onp-bpd).
+
+## Les quatre niveaux d'interaction
+
+Toutes les interactions n'ont pas la même gravité. L'ANSM distingue **quatre niveaux**
+[[9]](#source-ansm-interactions) :
+
+| Niveau | Ce qu'il veut dire |
+| --- | --- |
+| Contre-indication | Elle est absolue : les deux médicaments ne doivent pas être associés |
+| Association déconseillée | À éviter le plus souvent, sauf après un examen approfondi du bénéfice et du risque ; le patient est alors surveillé de près |
+| Précaution d'emploi | Le cas le plus fréquent. L'association est possible si des recommandations simples sont suivies, surtout au début : adapter la dose, renforcer la surveillance |
+| À prendre en compte | Le risque existe, souvent parce que des effets indésirables s'additionnent. Aucune conduite pratique n'est proposée : le médecin juge si l'association est opportune |
+
+Ces niveaux se lisent dans le **RCP** (résumé des caractéristiques du produit) de chaque
+médicament. L'ANSM les réunissait aussi dans un **Thésaurus**, mais elle ne le met plus à
+jour : la dernière version date du 15 septembre 2023, et elle reste en ligne, sans mise à jour,
+jusqu'au 15 juin 2027. Le RCP et la notice font donc référence [[9]](#source-ansm-interactions).
+
+<Explorer
+  title="Quatre niveaux, quatre conduites"
+  task="Choisissez un niveau, du plus fort au plus faible."
+  items={[
+    { label: "Contre-indication", text: "On n'associe pas les deux médicaments." },
+    { label: "Association déconseillée", text: "On évite le plus souvent. Si le prescripteur la garde après un examen approfondi, le patient est surveillé de près." },
+    { label: "Précaution d'emploi", text: "On peut associer, en suivant des recommandations simples : adapter la dose, renforcer la surveillance, surtout au début." },
+    { label: "À prendre en compte", text: "Le risque existe, mais aucune conduite pratique n'est proposée : le médecin juge si l'association est opportune." },
+  ]}
+/>
+
+## Un exemple, de l'ordonnance à la décision
+
+M. Roy, patient fictif, apporte une ordonnance
+de kétoprofène.
+
+| Étape | Ce que fait la pharmacienne |
+| --- | --- |
+| Rechercher | L'historique montre une boîte d'ibuprofène achetée sans ordonnance la semaine dernière. M. Roy en prend encore |
+| Reconnaître | Le kétoprofène et l'ibuprofène sont deux AINS : c'est une redondance, et aussi une interaction |
+| Juger la gravité | Le RCP du kétoprofène classe les autres AINS en « association déconseillée » : le risque d'ulcère et d'hémorragie digestive augmente [[11]](#source-rcp-ketoprofene). L'ANSM est plus nette : ne pas associer deux AINS [[10]](#source-ansm-ains-2013) |
+| Chercher une contre-indication | Elle demande à M. Roy s'il a, ou a eu, un ulcère, une hémorragie ou une perforation digestive. Pour le kétoprofène, un ulcère en évolution ou **tout** antécédent de ce type est une contre-indication, même un seul épisode ancien [[11]](#source-rcp-ketoprofene). C'est plus strict que la règle commune à tous les AINS, qui parle d'ulcères ou d'hémorragies répétés, au moins deux [[10]](#source-ansm-ains-2013) |
+| Décider | Sans cette contre-indication ni une autre : elle délivre le kétoprofène, explique à M. Roy de ne pas prendre l'ibuprofène avec (les deux ne sont donc plus associés), et peut mettre son analyse par écrit pour le médecin. Avec une contre-indication : elle refuse de dispenser et prévient aussitôt le médecin [[1]](#source-onp-bpd) |
+
+<Explorer
+  title="Et si M. Roy répondait autrement ?"
+  task="Que décide la pharmacienne ?"
+  items={[
+    { label: "« Je n'ai jamais eu de problème d'estomac »", text: "Sans autre contre-indication, elle délivre le kétoprofène, et explique de ne pas prendre l'ibuprofène avec." },
+    { label: "« J'ai eu un ulcère, une fois, il y a dix ans »", text: "Pour le kétoprofène, tout antécédent de ce type est une contre-indication, même un seul épisode ancien. Elle refuse de dispenser et prévient aussitôt le médecin." },
+    { label: "« J'ai fini l'ibuprofène la semaine dernière »", text: "Les deux AINS ne sont plus pris ensemble. Sans contre-indication, elle délivre le kétoprofène, et rappelle de ne pas reprendre l'ibuprofène avec." },
+  ]}
+/>
+
+## Quand quelque chose ne va pas
+
+Trois réponses sont prévues [[1]](#source-onp-bpd).
+
+**Proposer.** Le pharmacien peut proposer au prescripteur un traitement mieux adapté. Le
+prescripteur établit alors une nouvelle ordonnance, ou donne son accord pour qu'un autre
+médicament soit délivré. Exemple fictif : un médicament prescrit existe en une prise par jour
+ou en trois, et la patiente oublie souvent celle de midi. La pharmacienne appelle le médecin
+et lui propose un autre médicament, en une prise ; il donne son accord. Autre exemple : une
+ordonnance porte deux médicaments qui contiennent le même principe actif. La pharmacienne
+appelle le médecin, qui rectifie l'ordonnance pour n'en garder qu'un.
+
+**Écrire.** Quand il repère un problème qui met en jeu l'efficacité ou la sécurité du
+traitement, il lui est conseillé de rédiger une **intervention pharmaceutique** : la mise
+par écrit de son analyse, qui peut être transmise au prescripteur. Exemple fictif : la
+pharmacienne note l'interaction qu'elle a repérée entre un médicament de l'ordonnance et un
+médicament acheté sans ordonnance la semaine précédente, ses conséquences possibles et ce
+qu'elle propose ; elle transmet cette note au médecin.
+
+**Refuser.** Quand l'intérêt de la santé du patient lui paraît l'exiger, le pharmacien
+refuse de dispenser. Si le médicament était prescrit, il en informe immédiatement le
+prescripteur et l'écrit sur l'ordonnance. Exemple fictif : le médicament prescrit est
+contre-indiqué chez la patiente. La pharmacienne ne le délivre pas, appelle aussitôt le
+médecin et écrit son refus sur l'ordonnance.
+
+<Explorer
+  title="Trois réponses quand quelque chose ne va pas"
+  task="Choisissez une réponse, puis passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Proposer",
+      "scene": "propose",
+      "states": [
+        "La proposition",
+        "La réponse"
+      ],
+      "text": "Le personnage à la croix est le pharmacien, celui au losange le prescripteur.",
+      "off": "Le pharmacien propose au prescripteur un traitement mieux adapté.",
+      "on": "Le prescripteur établit une nouvelle ordonnance, ou donne son accord pour qu'un autre médicament soit délivré."
+    },
+    {
+      "label": "Écrire",
+      "scene": "note",
+      "states": [
+        "L'analyse est écrite",
+        "Elle peut être transmise"
+      ],
+      "text": "Le personnage à la croix est le pharmacien, celui au losange le prescripteur.",
+      "off": "Devant un problème qui met en jeu l'efficacité ou la sécurité du traitement, il est conseillé au pharmacien de mettre son analyse par écrit : c'est l'intervention pharmaceutique.",
+      "on": "Cet écrit peut être transmis au prescripteur."
+    },
+    {
+      "label": "Refuser",
+      "scene": "refuse",
+      "states": [
+        "Avant",
+        "Le refus"
+      ],
+      "text": "Le personnage à la croix est le pharmacien, celui au losange le prescripteur.",
+      "off": "Un médicament est prescrit ; l'intérêt de la santé du patient paraît exiger de ne pas le dispenser.",
+      "on": "Le pharmacien ne le délivre pas. Il informe immédiatement le prescripteur et écrit son refus sur l'ordonnance (le point sur la feuille)."
+    }
+  ]}
+/>
+
+L'Ordre des pharmaciens cite des circonstances de refus : une demande anormale ou
+irrégulière au regard de la réglementation, des renouvellements (de nouvelles
+délivrances avec la même ordonnance) trop rapprochés, une
+dispensation contraire à l'intérêt du patient en raison d'une contre-indication ou d'une
+association dangereuse [[2]](#source-onp-listes).
+
+Après un refus, le patient ne repart pas sans solution : le pharmacien le dirige, si besoin,
+vers un médecin ou un autre praticien qualifié [[1]](#source-onp-bpd). Conseil de ce site, qui
+n'est pas une règle : il lui explique la raison du refus, et voit avec le prescripteur comment
+ne pas interrompre un traitement indispensable.
+
+<Verif
+  question="Une pharmacienne fictive repère, sur une ordonnance, une association de deux médicaments qu'elle juge dangereuse pour le patient. Elle décide de ne pas dispenser. Que doit-elle faire aussi ?"
+  options={["Informer immédiatement le prescripteur et mentionner son refus sur l'ordonnance", "Rien de plus : le refus suffit", "Remplacer d'elle-même l'un des médicaments par un autre"]}
+  correct={0}
+  explication="Le pharmacien refuse de dispenser quand il juge que la santé du patient l'exige. Pour un médicament prescrit, deux gestes accompagnent le refus : prévenir aussitôt le prescripteur, et l'écrire sur l'ordonnance. Remplacer de lui-même un médicament par un autre lui est interdit sans l'accord exprès et préalable du prescripteur, sauf urgence et dans l'intérêt du patient."
+/>
+
+## La limite : délivrer un autre médicament
+
+En dehors des substitutions que les textes
+organisent, le pharmacien ne délivre un autre médicament que celui qui est prescrit qu'avec
+l'accord exprès et préalable du prescripteur. Sans cet accord, il ne le peut que s'il y a
+urgence **et** que c'est dans l'intérêt du patient ; il en informe alors le prescripteur dans
+les meilleurs délais [[1]](#source-onp-bpd). La règle est la même que l'ordonnance porte un nom
+de marque ou la dénomination commune, c'est-à-dire le nom du principe actif. Donc, si le prescripteur est injoignable et que rien ne
+presse, le pharmacien ne change pas le médicament.
+
+Les remplacements que les textes organisent s'appellent des **substitutions**. Ils se font à
+l'intérieur d'un même groupe de médicaments, inscrit sur une liste officielle, et si le
+prescripteur ne les a pas exclus [[3]](#source-onp-generique) [[5]](#source-onp-hybride) [[7]](#source-md-bio-delivrance) :
+
+- par un **générique** : même composition en principes actifs, en nature et en quantité, et même
+  forme pharmaceutique (comprimé, gélule, sirop, par exemple) qu'un médicament déjà autorisé,
+  dit médicament de référence. Il a démontré la même efficacité par une même
+  **biodisponibilité** : la même part de la dose arrive dans le sang, à la même vitesse. On
+  parle de **bioéquivalence** [[4]](#source-ansm-generiques) ;
+- par un **hybride** : même principe actif que le médicament de référence, mais avec une
+  différence, qui peut porter sur le dosage, la forme, la voie d'administration ou
+  l'indication, ou bien une bioéquivalence qui n'a pas pu être démontrée
+  [[5]](#source-onp-hybride) ;
+- par un **biosimilaire** : il ressemble à un médicament biologique de référence. Un médicament
+  biologique a un principe actif produit à partir d'une source biologique, ou extrait de cette
+  source. Le biosimilaire a la même composition en principe actif et la même forme
+  pharmaceutique, sans être identique [[6]](#source-md-bio-criteres)
+  [[7]](#source-md-bio-delivrance).
+
+La leçon sur [la substitution](../substitution-generiques-biosimilaires/) donne les conditions
+de chacune.
+
+En cas de **rupture de stock**, il existe une autre voie. L'ANSM peut publier une
+recommandation qui indique par quoi remplacer le médicament manquant. Le pharmacien peut alors
+délivrer ce remplacement, à titre exceptionnel et temporaire, sans nouvelle ordonnance. Il
+écrit le nom et la posologie sur l'ordonnance, et informe le prescripteur et le patient.
+Exemple : en octobre 2025, la palipéridone injectable, un antipsychotique, en remplacement de la rispéridone
+injectable à libération prolongée [[12]](#source-ansm-remplacement-2025). Sans recommandation de ce
+type, la règle de l'accord préalable s'applique.
+
+<Explorer
+  title="Un autre médicament que celui prescrit ?"
+  task="Le pharmacien peut-il le délivrer ?"
+  items={[
+    { label: "Le prescripteur a donné son accord avant", text: "Oui." },
+    { label: "Le prescripteur est injoignable, et rien ne presse", text: "Non : il ne change pas le médicament." },
+    { label: "Le prescripteur est injoignable, il y a urgence, et c'est dans l'intérêt du patient", text: "Oui, et il informe le prescripteur dans les meilleurs délais." },
+    { label: "Un générique du médicament prescrit", text: "Oui, si les conditions de la substitution sont réunies et si le prescripteur ne l'a pas exclu." },
+    { label: "Rupture de stock, avec une recommandation de remplacement de l'ANSM", text: "Oui, à titre exceptionnel et temporaire. Il écrit le nom et la posologie sur l'ordonnance, et informe le prescripteur et le patient." },
+  ]}
+/>
+
+## Selon votre filière
+
+<Bloc filieres="pharmacie" titre="Pharmacie · décider, puis écrire">
+
+- **Une interaction repérée** : son mécanisme, ses conséquences possibles, et le remplacement possible avec
+  l'accord du prescripteur [[1]](#source-onp-bpd).
+- **Ce qui s'écrit** : l'intervention pharmaceutique, conseillée quand l'efficacité ou la sécurité du
+  traitement est en jeu ; le refus, sur l'ordonnance [[1]](#source-onp-bpd).
+- **Où lire le niveau d'une interaction ?** Dans le RCP de chaque médicament. Le Thésaurus de l'ANSM n'est
+  plus mis à jour [[9]](#source-ansm-interactions).
+
+<Explorer
+  title="Au comptoir"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Deux marques, un même principe actif, médecin joignable", text: "On l'appelle : il rectifie l'ordonnance. L'analyse peut être mise par écrit." },
+    { label: "Un médicament contre-indiqué chez la patiente", text: "On refuse, on prévient aussitôt le médecin et on l'écrit sur l'ordonnance. On voit avec lui comment ne pas interrompre un traitement indispensable (conseil du site)." },
+    { label: "Un renouvellement demandé bien trop tôt", text: "L'Ordre cite les renouvellements trop rapprochés parmi les circonstances de refus." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="medecine" titre="Médecine · quand le pharmacien vous appelle">
+
+- Le pharmacien peut vous proposer un traitement mieux adapté : vous établissez alors une
+  nouvelle ordonnance, ou vous donnez votre accord pour un autre médicament [[1]](#source-onp-bpd).
+- S'il vous signale une association déconseillée, vous examinez le bénéfice et le risque. Le plus souvent,
+  on l'évite ; si vous la gardez, le patient est surveillé de près [[9]](#source-ansm-interactions).
+- S'il refuse de dispenser, il vous en informe immédiatement et l'écrit sur l'ordonnance.
+  Les motifs cités par l'Ordre : demande irrégulière, renouvellements trop rapprochés,
+  contre-indication ou association dangereuse [[1]](#source-onp-bpd) [[2]](#source-onp-listes).
+
+<Explorer
+  title="Quand le pharmacien vous appelle"
+  task="Choisissez un cas, puis passez d'un état à l'autre."
+  items={[
+    {
+      "label": "Il propose",
+      "scene": "propose",
+      "states": [
+        "Sa proposition",
+        "Votre réponse"
+      ],
+      "text": "Le personnage à la croix est le pharmacien ; celui au losange, c'est vous.",
+      "off": "Le pharmacien vous propose un traitement mieux adapté.",
+      "on": "Vous établissez une nouvelle ordonnance, ou vous donnez votre accord pour un autre médicament."
+    },
+    {
+      "label": "Il refuse",
+      "scene": "refuse",
+      "states": [
+        "Avant",
+        "Le refus"
+      ],
+      "text": "Le personnage à la croix est le pharmacien ; celui au losange, c'est vous.",
+      "off": "Le pharmacien juge que l'intérêt de la santé du patient exige de ne pas dispenser.",
+      "on": "Il vous en informe immédiatement et l'écrit sur l'ordonnance (le point sur la feuille)."
+    }
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Sciences infirmières · le doute, et les boîtes sans ordonnance">
+
+- En cas de doute sur une prescription, vous la vérifiez auprès de son auteur ou, si c'est
+  impossible, auprès d'un autre membre de la profession concernée [[8]](#source-deonto-ide).
+- Les médicaments achetés sans ordonnance comptent aussi : le pharmacien recherche les
+  interactions avec ce qui a été dispensé auparavant, avec ou sans prescription, s'il en a
+  connaissance [[1]](#source-onp-bpd). De votre côté, vous communiquez au médecin toute information
+  qui peut aider à adapter le traitement [[8]](#source-deonto-ide).
+
+<Explorer
+  title="Chez un patient, à domicile"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Du kétoprofène est prescrit, et une boîte d'ibuprofène est ouverte sur la table", text: "Deux AINS ne s'associent pas. On demande s'il prend les deux, et on prévient le médecin ou la pharmacie avant la prochaine prise (conseil du site)." },
+    { label: "Une dose écrite sur la prescription vous étonne", text: "On vérifie auprès de l'auteur ou, si c'est impossible, auprès d'un autre membre de sa profession." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · grossesse et allaitement, à dire au comptoir">
+
+- La grossesse et l'allaitement font partie des informations dont le pharmacien a besoin pour analyser
+  [[1]](#source-onp-bpd). Il peut les demander à la patiente ou au prescripteur : conseillez à vos patientes de
+    les signaler à chaque achat, même sans ordonnance (conseil du site).
+- **L'exemple à connaître : les AINS.** Ils sont contre-indiqués dès le début du sixième mois de grossesse,
+  et certains d'entre eux, les coxibs, pendant toute la grossesse [[10]](#source-ansm-ains-2013). Avant ce terme, ils ne sont pas permis pour
+  autant : voir [avec ou sans ordonnance](../avec-ou-sans-ordonnance/).
+
+<Explorer
+  title="Enceinte de sept mois, elle demande de l'ibuprofène"
+  task="Que change la phrase « je suis enceinte » ?"
+  items={[
+    { label: "Elle ne le dit pas", text: "Le pharmacien n'a pas l'information, sauf s'il la demande." },
+    { label: "Elle le dit", text: "L'ibuprofène est contre-indiqué à ce terme : le pharmacien ne le délivre pas. Il lui demande si elle en a déjà pris ; si oui, même une fois, elle appelle son médecin et la maternité tout de suite (conseil du site)." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · l'anti-inflammatoire de trop">
+
+- Vous prescrivez un AINS après un soin. Le patient en prend peut-être déjà un autre, acheté sans
+  ordonnance : l'ANSM demande de ne pas associer deux AINS [[10]](#source-ansm-ains-2013). Posez la question avant
+  de prescrire (conseil du site).
+- Le pharmacien cherche la même chose. S'il refuse de dispenser, il vous prévient immédiatement et l'écrit
+  sur l'ordonnance [[1]](#source-onp-bpd).
+
+<Explorer
+  title="Avant de prescrire du kétoprofène"
+  task="Le patient vous dit…"
+  items={[
+    { label: "« Je prends de l'ibuprofène pour mon genou »", text: "Deux AINS : on n'associe pas. On garde un seul des deux, ou un autre antalgique, et on le lui explique (conseil du site)." },
+    { label: "« J'ai eu une hémorragie de l'estomac »", text: "Pour le kétoprofène, un seul antécédent de ce type suffit : contre-indication." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Rééducation · chercher les contre-indications avant de prescrire">
+
+- Le masseur-kinésithérapeute peut prescrire quelques médicaments d'une liste : voir
+  [la dispensation](../dispensation/). **Être sur la liste ne dispense pas de chercher les
+  contre-indications.** Les mucolytiques, qui fluidifient les sécrétions des bronches, pris par
+  la bouche (carbocistéine, acétylcystéine) sont contre-indiqués avant 2 ans
+  [[13]](#source-rcp-carbocisteine) [[14]](#source-rcp-acetylcysteine). Le thiocolchicoside, un médicament des contractures musculaires
+  (myorelaxant) de la liste I, donc soumis à ordonnance, est contre-indiqué pendant la grossesse et l'allaitement, et chez toute personne,
+  femme ou homme, qui peut concevoir un enfant et n'utilise pas de contraception efficace. Cette
+  contraception se poursuit après l'arrêt : un mois pour les femmes, trois mois pour les hommes
+  [[15]](#source-rcp-thiocolchicoside).
+- **Un patient qui prend un AINS** : demandez s'il en prend un second, et s'il prend un anticoagulant.
+  - Un second AINS contre la douleur : il n'en garde qu'un, et appelle son médecin ou son pharmacien le jour même (conseil du
+    site).
+  - Un anticoagulant : il ne prend plus d'AINS contre la douleur, n'arrête pas son anticoagulant, et appelle
+    le jour même. Selles noires, sang vomi ou autre saignement important : le 15 ou les urgences tout de suite
+    (conseil du site).
+  - Une aspirine à faible dose prescrite pour le cœur ne s'arrête pas sans l'avis du médecin : s'il prend
+    aussi un AINS, il appelle le jour même (conseil du site).
+
+<Explorer
+  title="Avant de prescrire"
+  task="Peut-on le prescrire ?"
+  items={[
+    { label: "Carbocistéine par la bouche, enfant de 18 mois", text: "Non : contre-indiquée avant 2 ans." },
+    { label: "Thiocolchicoside, femme qui allaite", text: "Non : contre-indiqué pendant l'allaitement." },
+    { label: "Thiocolchicoside, homme qui n'utilise pas de contraception efficace et peut concevoir un enfant", text: "Non. S'il utilise une contraception efficace, il la poursuit trois mois après l'arrêt." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- L'analyse pharmaceutique vérifie posologies, doses, durées, mode d'administration,
+  contre-indications, interactions et redondances.
+- Le pharmacien compare avec tout ce qu'il sait avoir été dispensé, avec ou sans ordonnance.
+- Quatre niveaux d'interaction : contre-indication, association déconseillée, précaution
+  d'emploi, à prendre en compte.
+- Trois réponses quand quelque chose ne va pas : proposer, écrire une intervention pharmaceutique, refuser.
+- Le pharmacien refuse de dispenser quand l'intérêt de la santé du patient lui paraît l'exiger ; il
+  prévient le prescripteur et l'écrit sur l'ordonnance.
+- Hors substitution prévue par les textes et recommandation de l'ANSM en cas de rupture, pas d'autre médicament sans l'accord exprès et
+  préalable du prescripteur, sauf urgence et dans l'intérêt du patient ; le prescripteur est
+  alors informé dans les meilleurs délais.

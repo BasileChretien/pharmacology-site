@@ -1,0 +1,74 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients, carers and medicines in the vignettes are fictitious.
+questions:
+  - id: q-registre-comptable
+    type: qru
+    tracks: [pharmacie]
+    stem: "Qu'inscrit le pharmacien dans le registre comptable des stupéfiants ?"
+    options:
+      - { text: "Chaque sortie de stupéfiant, avec une balance une fois par an" }
+      - { text: "Chaque entrée et chaque sortie de stupéfiant et d'assimilé stupéfiant, avec une balance chaque semaine" }
+      - { text: "Chaque entrée et chaque sortie de stupéfiant, avec une balance chaque mois", correct: true }
+      - { text: "Les seules entrées de stupéfiants : les sorties sont inscrites à l'ordonnancier" }
+    explanation: "Toute entrée et toute sortie de stupéfiant est inscrite au registre comptable, à sa date, avec le nom du médicament et la quantité en unités de prise. Une balance est faite chaque mois et un inventaire chaque année. Les assimilés stupéfiants n'ont pas de registre comptable. Le registre est conservé dix ans, comme l'ordonnancier ; la copie de l'ordonnance de stupéfiant l'est trois ans."
+    sources: [md-stup-comptable, md-stup-registre, md-stup-delivrance]
+
+  - id: q-dp
+    type: qru
+    tracks: [all]
+    stem: "Comment un Dossier Pharmaceutique est-il ouvert ?"
+    options:
+      - { text: "Automatiquement, sauf opposition de la personne dans un délai de six semaines", correct: true }
+      - { text: "Par le médecin traitant, avec l'accord de la personne" }
+      - { text: "Par le pharmacien, après l'accord écrit de la personne" }
+      - { text: "Automatiquement, sans que la personne puisse s'y opposer" }
+    explanation: "En application d'un décret du 3 avril 2023, l'ouverture d'un Dossier Pharmaceutique est automatique, sauf opposition de la personne dans un délai de six semaines. La personne garde le droit de refuser l'accès à son dossier ou l'inscription d'une dispensation."
+    sources: [onp-dp]
+
+  - id: q-pharmacovigilance
+    type: qru
+    tracks: [pharmacie]
+    stem: "Une patiente fictive signale au comptoir un effet indésirable qu'elle attribue à son nouveau traitement. Quelle obligation le pharmacien a-t-il ?"
+    options:
+      - { text: "Prévenir le médecin prescripteur, qui est seul tenu de déclarer" }
+      - { text: "Signaler sans délai l'effet indésirable suspecté au centre régional de pharmacovigilance", correct: true }
+      - { text: "Déclarer seulement si l'effet est grave" }
+      - { text: "Attendre d'être certain que le médicament est en cause, puis déclarer" }
+    explanation: "Dès qu'un effet indésirable est suspecté d'être dû à un médicament, le pharmacien a l'obligation de le signaler sans délai au centre régional de pharmacovigilance, qu'il l'apprenne du patient ou qu'il le repère lui-même lors du suivi. Un doute suffit, et l'effet n'a pas besoin d'être grave. Médecins, chirurgiens-dentistes, sages-femmes et infirmiers ont la même obligation. Le patient peut aussi déclarer lui-même, sur le portail signalement.social-sante.gouv.fr."
+    sources: [onp-bpd, ansm-declarer]
+
+  - id: q-dp-medecin-ville
+    type: qru
+    tracks: [all]
+    stem: "Une médecin de famille fictive veut savoir ce que son patient a reçu dans trois pharmacies. Comment peut-elle voir son Dossier Pharmaceutique ?"
+    options:
+      - { text: "Elle l'ouvre avec sa carte professionnelle" }
+      - { text: "Le patient en demande une copie dans une pharmacie équipée et la lui montre", correct: true }
+      - { text: "Elle le demande au centre régional de pharmacovigilance" }
+      - { text: "Elle ne peut le voir en aucun cas" }
+    explanation: "Le médecin de ville n'a pas accès au Dossier Pharmaceutique. Le patient, lui, peut en obtenir une copie dans toute pharmacie équipée, avec sa carte Vitale et une pièce d'identité."
+    sources: [onp-dp, onp-dp-officine]
+
+  - id: q-assimile-registre
+    type: qru
+    tracks: [pharmacie]
+    stem: "Une pharmacie fictive délivre du tramadol, un assimilé stupéfiant. Où la délivrance est-elle inscrite ?"
+    options:
+      - { text: "Au registre comptable seulement" }
+      - { text: "À l'ordonnancier et au registre comptable" }
+      - { text: "À l'ordonnancier seulement", correct: true }
+      - { text: "Nulle part" }
+    explanation: "Les assimilés stupéfiants sont inscrits à l'ordonnancier, mais n'ont pas de registre comptable : ce second registre est réservé aux stupéfiants."
+    sources: [md-stup-comptable]
+
+  - id: q-conservation
+    type: qru
+    tracks: [pharmacie]
+    stem: "Combien de temps une pharmacie garde-t-elle son ordonnancier, et la copie d'une ordonnance de morphine ?"
+    options:
+      - { text: "Trois ans pour les deux" }
+      - { text: "Dix ans pour l'ordonnancier, trois ans pour la copie", correct: true }
+      - { text: "Trois ans pour l'ordonnancier, dix ans pour la copie" }
+      - { text: "Dix ans pour les deux" }
+    explanation: "L'ordonnancier se garde dix ans, comme le registre comptable des stupéfiants. La copie de l'ordonnance de stupéfiant se garde trois ans."
+    sources: [md-stup-registre, md-stup-delivrance]
