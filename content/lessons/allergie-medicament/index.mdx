@@ -1,0 +1,772 @@
+---
+title: "L'allergie à un médicament"
+summary: "Pourquoi un médicament bien supporté peut un jour provoquer un choc, comment reconnaître les deux urgences, quoi faire tout de suite et ensuite, et que répondre à « je suis allergique à la pénicilline »."
+level: cycle-1
+tracks: [all]
+curriculum:
+  - core-iatrogenie
+  - med-r2c:338
+  - pha-g-patho
+  - mai-socle-pharmaco
+  - odo-g-pharmaco
+  - odo-a-risque
+  - kine-ue3
+  - ide-b1
+  - ide-b3
+review:
+  status: drafted
+sources:
+  - id: cnpm-effets-indesirables
+    title: "Effets indésirables"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/pharmacologie/risque-des-medicaments/47-effets-indesirables"
+    accessed: 2026-12-09
+  - id: ansm-declarer-pro
+    title: "Comment déclarer si vous êtes professionnel de santé ?"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé, ansm.sante.fr"
+    url: "https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable/comment-declarer-si-vous-etes-professionnel-de-sante"
+    accessed: 2026-12-09
+  - id: cnpm-allergie
+    title: "Allergie, médicaments du choc : les points essentiels"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/medicaments/par-specialites/item/allergie-medicaments-du-choc-les-points-essentiels"
+    accessed: 2026-12-09
+  - id: has-anaphylaxie
+    title: "Conduite à tenir après le traitement d'urgence d'une suspicion d'anaphylaxie (2013)"
+    publisher: "Haute Autorité de santé, has-sante.fr"
+    url: "https://www.has-sante.fr/jcms/c_1695744/fr/conduite-a-tenir-apres-le-traitement-d-urgence-d-une-suspicion-d-anaphylaxie"
+    accessed: 2026-12-09
+  - id: cnpm-betalactamines
+    title: "Bêta-lactamines (pénicillines, céphalosporines)"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/medicaments/par-specialites/item/beta-lactamines-penicillines-cephalosporines"
+    accessed: 2026-12-09
+  - id: sfmu-anaphylaxie-2016
+    title: "Prise en charge de l'anaphylaxie en médecine d'urgence, recommandations, 2016"
+    publisher: "Société française de médecine d'urgence"
+    url: "https://afpa.org/content/uploads/2017/07/anaphylaxie_sfmu_2016.pdf"
+    accessed: 2026-12-29
+  - id: rcp-epipen
+    title: "EpiPen 0,30 mg/0,3 mL, stylo auto-injecteur (adrénaline) : résumé des caractéristiques du produit, version du 28 septembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68293517/extrait"
+    accessed: 2026-12-29
+  - id: rcp-ramipril
+    title: "Ramipril Biogaran 5 mg, comprimé (ramipril) : résumé des caractéristiques du produit, version du 6 juin 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61599041/extrait"
+    accessed: 2026-12-29
+  - id: rcp-ceftriaxone
+    title: "Ceftriaxone Arrow 1 g/10 mL, solution injectable (IV) (ceftriaxone) : résumé des caractéristiques du produit, version du 10 septembre 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62113300/extrait"
+    accessed: 2026-12-29
+  - id: spilf-allergie-2026
+    title: "Allergies aux bêta-lactamines : diaporama du groupe recommandations d'après l'ESCMID 2026, 8 avril 2026"
+    publisher: "Société de pathologie infectieuse de langue française"
+    url: "https://www.infectiologie.com/UserFiles/File/spilf/recos/allergie-atb-escmid-spilf-2026-groupe-reco.pptx"
+    accessed: 2026-12-29
+  - id: pnds-ne-adulte-synthese-2023
+    title: "Nécrolyse épidermique de l'adulte, synthèse du PNDS pour le médecin généraliste, 2023"
+    publisher: "Centre de référence TOXIBUL, publié par la Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2023-11/synthese_mg_necrolyse_epidermique_de_l_adulte.pdf"
+    accessed: 2026-12-29
+  - id: pnds-dress-synthese-2024
+    title: "DRESS de l'adulte et de l'enfant, synthèse du PNDS pour le médecin généraliste, 2024"
+    publisher: "Centre de référence TOXIBUL, publié par la Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2024-11/synthese_mg_dress_de_l_adulte_et_de_l_enfant.pdf"
+    accessed: 2026-12-29
+  - id: pnds-aoh-2021
+    title: "Angiœdème héréditaire : protocole national de diagnostic et de soins (centre de référence CREAK), 30 mars 2021"
+    publisher: "Centre de référence des angiœdèmes à kinines (CREAK), texte sur sfdermato.org"
+    url: "https://www.sfdermato.org/upload/recommandations/pnds-ibg.pdf"
+    accessed: 2026-12-29
+  - id: psc-2026
+    title: "Premiers secours citoyen (PSC), recommandations et références techniques nationales, juillet 2026"
+    publisher: "Ministère de l'Intérieur, Direction générale de la sécurité civile, securite-civile.interieur.gouv.fr"
+    url: "https://www.securite-civile.interieur.gouv.fr/sites/securitecivile/files/medias/documents/2026-07/References-techniques-nationales-PSC_juillet-2026.pdf"
+    accessed: 2026-12-29
+  - id: spilf-allergie-2024
+    title: "Allergie aux bêta-lactamines : diaporama des Journées nationales d'infectiologie 2024"
+    publisher: "Société de pathologie infectieuse de langue française"
+    url: "https://infectiologie.com/UserFiles/File/jni/2024/com/jni2024-sg2-02-chopin.pdf"
+    accessed: 2026-12-23
+  - id: rcp-amoxicilline
+    title: "Amoxicilline Arrow Lab 500 mg, gélule (amoxicilline) : résumé des caractéristiques du produit, version du 10 octobre 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/66916798/extrait"
+    accessed: 2026-12-23
+  - id: pnds-peag-2026
+    title: "Pustulose exanthématique aiguë généralisée de l'adulte et de l'enfant, protocole national de diagnostic et de soins, juin 2026"
+    publisher: "Centre de référence TOXIBUL, publié par la Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2026-06/dir1/def_corps_pnds_peag_toutes_relectures_definitif.pdf"
+    accessed: 2026-12-29
+  - id: angio-2025
+    title: "Bradykinin-mediated angioedema induced by drugs, 2025"
+    publisher: "Journal of Clinical Medicine"
+    url: "https://doi.org/10.3390/jcm14165712"
+    accessed: 2026-12-23
+  - id: rcp-allopurinol
+    title: "Zyloric 300 mg, comprimé (allopurinol) : résumé des caractéristiques du produit, version du 12 décembre 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60470499/extrait"
+    accessed: 2026-12-23
+  - id: rcp-cotrimoxazole
+    title: "Bactrim Forte, comprimé sécable (sulfaméthoxazole, triméthoprime) : résumé des caractéristiques du produit, version du 21 juillet 2025"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/64121235/extrait"
+    accessed: 2026-12-23
+  - id: rcp-sulfasalazine
+    title: "Salazopyrine 500 mg, comprimé enrobé gastro-résistant (sulfasalazine) : résumé des caractéristiques du produit, version du 4 août 2023"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67124724/extrait"
+    accessed: 2026-12-29
+  - id: rcp-piroxicam
+    title: "Piroxicam Biogaran 20 mg, gélule (piroxicam) : résumé des caractéristiques du produit, version du 16 septembre 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/69052120/extrait"
+    accessed: 2026-12-29
+  - id: rcp-meloxicam
+    title: "Mobic 15 mg, comprimé sécable (méloxicam) : résumé des caractéristiques du produit, version du 2 mars 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65217119/extrait"
+    accessed: 2026-12-29
+  - id: rcp-abacavir
+    title: "Abacavir Arrow 300 mg, comprimé pelliculé sécable (abacavir) : résumé des caractéristiques du produit, version du 8 février 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61876780/extrait"
+    accessed: 2026-12-29
+  - id: rcp-cefpodoxime-adulte
+    title: "Cefpodoxime Arrow Lab 100 mg, comprimé pelliculé (cefpodoxime) : résumé des caractéristiques du produit, version du 17 décembre 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/63459312/extrait"
+    accessed: 2026-12-29
+  - id: csp-annexe-41-4
+    title: "Code de la santé publique, annexe 41-4 : médicaments et dispositifs médicaux que les sages-femmes peuvent prescrire (version en vigueur au 4 décembre 2026)"
+    publisher: "Légifrance ; texte conservé dans sources/text/mai-annexe-41-4.txt"
+    accessed: 2026-12-04
+updated: 2026-12-31
+---
+
+**M. Roussel**, 40 ans (personnage fictif), reprend un antibiotique. Il l'a déjà pris il y a trois ans, sans aucun problème. Vingt minutes après le comprimé, des plaques le démangent partout. Puis il siffle. « Ce n'est pas une allergie, dit-il : je l'avais bien supporté. »
+
+Il se trompe, et il est en danger. Cette leçon explique pourquoi, et ce que l'on fait dans la minute, puis dans les semaines qui suivent.
+
+Avant de commencer : [les effets indésirables des médicaments](../effets-indesirables/). Les gestes, les doses et le stylo sont dans [l'anaphylaxie](../anaphylaxie/).
+
+**Deux urgences à ne pas manquer** :
+
+- **dans les minutes ou les heures** qui suivent une prise : l'**anaphylaxie** ;
+- **des jours ou des semaines** après le début du traitement : une éruption avec **peau qui fait mal, cloques,
+  bouche ou yeux à vif, visage gonflé ou fièvre**. On ne prend plus le médicament suspect et on va **aux
+  urgences**. Le détail est plus bas, dans « L'autre urgence : la peau ».
+
+Un visage peut gonfler dans les deux cas. On regarde le délai **depuis la dernière prise**, et ce qui l'accompagne :
+
+- d'un coup, dans les minutes ou les heures qui suivent la prise, même au dixième jour de traitement : on pense à l'**anaphylaxie** ;
+- peu à peu, avec une **éruption** et souvent de la fièvre : on pense à la **peau** ;
+- sans plaque ni éruption, sous un médicament de l'hypertension, un **IEC** : c'est un autre piège, expliqué plus bas.
+
+## Les mots
+
+L'**hypersensibilité** est une réponse immunitaire disproportionnée à une substance
+normalement sans danger. On en décrit quatre types. Deux sont utiles ici
+[[3]](#source-cnpm-allergie) :
+
+- le type 1, **immédiat**, fait intervenir des **IgE**. Les IgE, ou immunoglobulines E, sont
+  des anticorps, dirigés ici contre une substance précise, l'allergène ;
+- le type 4, **retardé**, fait intervenir des cellules, les lymphocytes T. L'eczéma de
+  contact en est un exemple.
+
+Quand on parle d'allergie à un médicament, on pense en général à l'**anaphylaxie**, qui
+relève du type immédiat [[1]](#source-cnpm-effets-indesirables).
+
+<Explorer
+  variant="scale"
+  title="Deux des quatre types d'hypersensibilité"
+  items={[
+    { tick: "Type 1", label: "Immédiat", text: "Il fait intervenir des IgE, des anticorps dirigés contre l'allergène. L'anaphylaxie relève de ce type." },
+    { tick: "Type 4", label: "Retardé", text: "Il fait intervenir des cellules, les lymphocytes T. L'eczéma de contact en est un exemple." },
+  ]}
+/>
+
+## Deux temps : la sensibilisation, puis l'accident
+
+1. **La sensibilisation.** Lors d'un premier contact avec le médicament, l'organisme fabrique
+   des IgE dirigées contre lui [[1]](#source-cnpm-effets-indesirables). Ces IgE se fixent à
+   la surface de certaines cellules de l'immunité, les mastocytes (dans les tissus) et les
+   polynucléaires basophiles (dans le sang)
+   [[3]](#source-cnpm-allergie). Ce premier traitement peut être bien supporté
+   [[1]](#source-cnpm-effets-indesirables).
+2. **L'accident.** Lors d'un nouveau contact, le médicament est reconnu par les IgE déjà en
+   place. Les mastocytes libèrent alors des substances, dont l'histamine, qui dilatent les
+   vaisseaux, provoquent un œdème et resserrent les bronches : ce sont elles qui donnent les
+   signes [[3]](#source-cnpm-allergie).
+
+<Explorer
+  title="L'anaphylaxie en deux temps"
+  task="Passez de la sensibilisation à l'accident."
+  items={[
+    {
+      label: "Un mastocyte et ses IgE",
+      scene: "allergy",
+      states: ["Sensibilisation", "Accident"],
+      text: "Le grand rond est un mastocyte. Les fourches à sa surface sont des IgE dirigées contre le médicament. Les points sont les substances qu'il contient, dont l'histamine.",
+      off: "Après un premier contact : l'organisme a fabriqué des IgE, qui se sont fixées à la surface de la cellule. Ce premier traitement peut être bien supporté.",
+      on: "Nouveau contact : le médicament est reconnu par les IgE déjà en place. Le mastocyte libère ses substances, qui dilatent les vaisseaux, provoquent un œdème et resserrent les bronches.",
+    },
+  ]}
+/>
+
+## Deux délais à ne pas confondre
+
+**Le temps qu'il faut pour se sensibiliser.** L'accident survient en général dans l'une de ces deux
+situations [[1]](#source-cnpm-effets-indesirables) :
+
+- pendant un premier traitement, après une certaine durée, en général une dizaine de jours ;
+- à la reprise d'un médicament déjà pris et bien supporté, après un délai très variable,
+  parfois de plusieurs années.
+
+**Une dizaine de jours n'est pas une garantie.** Une anaphylaxie est possible **dès la première prise
+connue** [[6]](#source-sfmu-anaphylaxie-2016) : la personne peut être déjà sensibilisée à une substance qui
+ressemble au médicament, sans le savoir. Et certains produits agissent directement sur les
+mastocytes, sans IgE.
+
+**Le temps entre la prise et les signes.** Une fois la personne sensibilisée, l'accident suit
+la prise de très près [[1]](#source-cnpm-effets-indesirables) :
+
+- voie intraveineuse : à la fin de l'injection ou dans les minutes qui suivent ;
+- voie orale ou intramusculaire : dans les minutes ou les heures qui suivent, en général en
+  moins d'une heure.
+
+Une dizaine de jours et plusieurs années répondent donc à la question « depuis quand la
+personne connaît-elle ce médicament ? ». Quelques minutes répondent à la question « combien
+de temps après la prise d'aujourd'hui ? ».
+
+<Explorer
+  variant="scale"
+  title="Premier délai : le temps de se sensibiliser"
+  task="Depuis quand la personne connaît-elle ce médicament ?"
+  items={[
+    { tick: "Une dizaine de jours", label: "Pendant un premier traitement", text: "L'accident survient après une certaine durée de traitement, en général une dizaine de jours. Ce n'est pas une garantie : une anaphylaxie est possible dès la première prise connue." },
+    { tick: "Jusqu'à des années", label: "À la reprise d'un médicament bien supporté", text: "Le délai depuis le premier traitement est très variable, parfois de plusieurs années." },
+  ]}
+/>
+
+<Explorer
+  variant="scale"
+  title="Second délai : de la prise du jour aux signes"
+  task="La personne est déjà sensibilisée. Combien de temps après la prise ?"
+  items={[
+    { tick: "Minutes", label: "Après une injection intraveineuse", text: "À la fin de l'injection ou dans les minutes qui suivent." },
+    { tick: "Minutes à heures", label: "Après une prise orale ou une injection intramusculaire", text: "Dans les minutes ou les heures qui suivent, en général en moins d'une heure." },
+  ]}
+/>
+
+<Verif
+  question="Un patient fictif a pris un médicament il y a trois ans, sans aucun problème. Il le reprend aujourd'hui. Un accident allergique est-il possible ?"
+  options={["Non : un médicament bien supporté une fois le sera toujours", "Oui, mais seulement après une dizaine de jours de traitement", "Oui : l'accident peut survenir à la reprise d'un médicament bien supporté auparavant"]}
+  correct={2}
+  explication="L'organisme a pu fabriquer des IgE lors du premier traitement, pourtant bien supporté : c'est la sensibilisation. L'accident survient alors à la reprise, après un délai très variable, parfois de plusieurs années, et dans les minutes ou les heures qui suivent la prise."
+/>
+
+## Les signes
+
+L'anaphylaxie peut se manifester par [[1]](#source-cnpm-effets-indesirables) :
+
+- une **urticaire** (des plaques en relief qui démangent), dont la forme plus grave est l'**œdème de
+  Quincke** (un gonflement profond des paupières, des lèvres, de la langue ou de la gorge) ;
+- un **bronchospasme**, c'est-à-dire un resserrement brutal des bronches ;
+- un **choc anaphylactique**, toujours grave, parfois mortel malgré un traitement immédiat par
+  l'adrénaline.
+
+À quoi cela ressemble [[6]](#source-sfmu-anaphylaxie-2016) [[4]](#source-has-anaphylaxie) :
+
+| Où | Ce que l'on voit |
+| --- | --- |
+| **Peau** | Urticaire : plaques en relief qui démangent. Œdème de Quincke (angio-œdème) : gonflement profond des paupières, des lèvres, de la langue ou de la gorge |
+| **Respiration** | Voix rauque, toux, sifflement, manque d'air |
+| **Circulation** | C'est le choc : tension basse, pouls rapide, malaise, perte de connaissance |
+| **Ventre** | Douleurs ou vomissements **qui durent**, diarrhée |
+
+**La règle pour la reconnaître.** En quelques minutes à quelques heures, l'une de ces trois situations [[6]](#source-sfmu-anaphylaxie-2016) :
+
+1. **peau** touchée **et** respiration ou circulation touchée ;
+2. après un médicament **probablement** en cause, au moins **deux** lignes du tableau (pour le ventre : des signes qui durent) ;
+3. **tension basse** seule, après un médicament auquel ce patient est **déjà connu** allergique.
+
+- **La peau peut être normale** : c'est le cas d'environ 15 % des anaphylaxies [[6]](#source-sfmu-anaphylaxie-2016).
+- **Des plaques seules.** Le Collège les compte parmi les manifestations de l'anaphylaxie ; pour les
+  urgentistes, elles n'y suffisent pas, mais elles peuvent en être le début [[6]](#source-sfmu-anaphylaxie-2016). On arrête le médicament, on ne
+  laisse pas la personne seule et on demande un avis médical tout de suite ; le **15** si les signes
+  s'étendent (conseil du site).
+- **Plaques et vomissements ou mal de ventre qui durent**, sans autre signe : c'est la situation 2. On
+  appelle le **15 tout de suite**. Tant que la respiration et la circulation vont bien, c'est le médecin
+  qui juge s'il faut déjà l'adrénaline [[6]](#source-sfmu-anaphylaxie-2016).
+
+Certaines réactions ont la même allure sans passer par les IgE, par exemple par une libération
+directe d'histamine. Ce sont des effets **anaphylactoïdes** ; les appeler « allergie » est un abus de
+langage [[1]](#source-cnpm-effets-indesirables). Le mot sert au bilan, pas à l'urgence : le traitement
+est **exactement le même** [[6]](#source-sfmu-anaphylaxie-2016).
+
+<Explorer
+  title="Les signes de l'anaphylaxie"
+  task="Choisissez un signe."
+  items={[
+    {
+      label: "Urticaire",
+      scene: "wheals",
+      states: ["Avant", "Urticaire"],
+      text: "La bande représente la peau.",
+      off: "La peau avant l'accident.",
+      on: "Une urticaire : des plaques en relief qui démangent. Sa forme plus grave est l'œdème de Quincke : paupières, lèvres, langue ou gorge gonflent.",
+    },
+    {
+      label: "Bronchospasme",
+      scene: "bronchus-mid-narrow",
+      states: ["Avant", "Bronchospasme"],
+      text: "Le dessin représente une bronche en coupe.",
+      off: "La bronche avant l'accident.",
+      on: "Un resserrement brutal des bronches : toux, sifflement, manque d'air.",
+    },
+    {
+      label: "Choc anaphylactique",
+      text: "Tension basse, pouls rapide, malaise, perte de connaissance. Il est toujours grave, parfois mortel malgré un traitement immédiat par l'adrénaline.",
+    },
+  ]}
+/>
+
+## Un piège : le gonflement sous IEC
+
+**La langue ou les lèvres qui gonflent sans plaque ni démangeaison** : un piège, chez une personne
+sous **inhibiteur de l'enzyme de conversion** (IEC, contre l'hypertension : ramipril, périndopril…). Ce
+n'est pas l'histamine qui agit, mais une autre substance qui dilate les vaisseaux, la **bradykinine**.
+L'adrénaline y agit mal [[6]](#source-sfmu-anaphylaxie-2016). C'est une urgence, car la gorge peut se boucher.
+
+**Ce que chacun fait** :
+
+- appeler **le 15** (conseil du site), en donnant le nom du médicament ;
+- respiration, voix, déglutition ou tension touchées, ou malaise, **sans pouvoir écarter une allergie** :
+  **adrénaline** dans le muscle de la cuisse. **Le doute profite à l'adrénaline** [[13]](#source-pnds-aoh-2021) ;
+- arrêter l'IEC, et **plus jamais d'IEC** ensuite [[8]](#source-rcp-ramipril).
+
+**Ce que fait l'équipe médicale**, d'après le protocole français sur l'angiœdème héréditaire, une maladie
+où la bradykinine agit aussi [[13]](#source-pnds-aoh-2021) :
+
+- la gorge se bouche et la cause reste inconnue : adrénaline aussi ;
+- l'IEC est **sûrement** en cause et la gorge se bouche : elle libère les voies aériennes et peut donner
+  l'**icatibant**, qui agit contre la bradykinine. C'est un usage hors AMM, l'autorisation du médicament
+  [[18]](#source-angio-2025) ;
+- ni signe d'anaphylaxie, ni gorge qui se bouche : elle donne d'abord un antihistaminique. S'il ne suffit
+  pas, elle pense à la bradykinine et donne un autre traitement.
+
+Voir
+[les effets indésirables dans la bouche](../effets-indesirables-bouche/).
+
+<Explorer
+  title="Un gonflement sous IEC"
+  task="Tous prennent un IEC. Que faites-vous ?"
+  items={[
+    { label: "Lèvres gonflées, sans plaque, voix et respiration normales", text: "Le 15 (conseil du site). L'IEC est arrêté, pour toujours. On surveille la voix, la déglutition et la respiration." },
+    { label: "Langue gonflée, voix qui change, cause inconnue", text: "Le doute profite à l'adrénaline : dans le muscle de la cuisse, et le 15." },
+    { label: "Plaques qui démangent et sifflement", text: "C'est une anaphylaxie, IEC ou pas : adrénaline dans le muscle de la cuisse, et le 15." },
+  ]}
+/>
+
+## Que faire tout de suite
+
+L'**adrénaline** est le traitement de première intention du choc anaphylactique, une urgence vitale
+[[3]](#source-cnpm-allergie). On n'attend pas le choc : une gêne à respirer suffit
+[[6]](#source-sfmu-anaphylaxie-2016).
+
+1. **Arrêter le médicament** : on coupe la perfusion. On garde la voie veineuse (conseil du site).
+2. **Adrénaline dans le muscle, sur le côté de la cuisse, le plus tôt possible** : 0,01 mg/kg, 0,5 mg
+   au plus. On peut recommencer après 5 à 10 minutes. N'importe qui peut injecter le **stylo du
+   patient**. **Pas de stylo, hors d'un lieu de soins : le 15 d'abord.** À la seringue, c'est le médecin, ou l'infirmier sur prescription ou selon le protocole
+   d'urgence du service.
+3. **Appeler**, pendant que l'on injecte ou juste après : à l'hôpital, le médecin et l'équipe
+   d'urgence (conseil du site) ; ailleurs, le **15** ou le **112**.
+4. **Allonger la personne, jambes levées**, même si elle siffle, dès qu'il y a malaise ou tension basse.
+   Demi-assise si elle manque d'air **sans** malaise ; sur le côté gauche si elle est enceinte ; en position
+   latérale de sécurité (couchée sur le côté, bouche vers le sol) si elle est inconsciente mais respire
+   normalement. On ne la met pas debout. Si elle ne répond pas et ne respire pas, ou pas normalement :
+   **massage cardiaque** tout de suite et défibrillateur [[14]](#source-psc-2026).
+
+Source : [[6]](#source-sfmu-anaphylaxie-2016). Les gestes, les doses et le stylo sont détaillés dans la leçon
+[L'anaphylaxie](../anaphylaxie/). L'antihistaminique et le corticoïde ne sont pas le traitement
+d'urgence [[6]](#source-sfmu-anaphylaxie-2016).
+
+<Explorer
+  title="Les premiers gestes devant une anaphylaxie"
+  task="Dites chaque geste avant de l'ouvrir."
+  items={[
+    { label: "1. Arrêter", text: "On coupe la perfusion, on ne donne plus le médicament. On garde la voie veineuse." },
+    {
+      label: "2. Adrénaline",
+      scene: "pen-thigh",
+      states: ["J'approche", "J'appuie"],
+      text: "Une cuisse couverte d'un pantalon, et un stylo d'adrénaline.",
+      off: "Le stylo vise le côté de la cuisse.",
+      on: "Il est appuyé à travers le tissu : l'adrénaline va dans le muscle.",
+    },
+    { label: "3. Appeler", text: "Pendant l'injection, ou juste après. À l'hôpital, le médecin et l'équipe d'urgence. Ailleurs, le 15 ou le 112." },
+    {
+      label: "4. Allonger",
+      scene: "leg-raise",
+      states: ["Debout", "Allongé, jambes levées"],
+      text: "Les points jaunes représentent le sang.",
+      off: "Debout, le sang reste dans les jambes : on ne met pas la personne debout.",
+      on: "Allongée, jambes levées : le sang revient vers le cœur. Demi-assis s'il manque d'air sans malaise.",
+    },
+  ]}
+/>
+
+La Haute Autorité de santé (HAS) a publié en 2013 des messages clés sur ce qu'il faut faire
+**une fois ce traitement d'urgence commencé**, quelle que soit la cause de l'anaphylaxie
+[[4]](#source-has-anaphylaxie) :
+
+- noter les symptômes, l'heure de leur début, et les circonstances qui les ont précédés, pour
+  aider à trouver ce qui a déclenché la réaction ;
+- doser la **tryptase**, une substance que les mastocytes libèrent : dans le sang, le plus tôt
+  possible, puis une deuxième fois, au mieux une à deux heures après le début de l'épisode et sans
+  dépasser quatre heures. Ce dosage ne retarde jamais l'adrénaline. Un taux de base, le taux habituel du patient, sert à comparer. Il se mesure plus
+  tard, 24 heures après la fin des signes ou au bilan [[6]](#source-sfmu-anaphylaxie-2016) ;
+- garder le patient sous surveillance médicale au moins six heures, comptées **après la fin des signes**
+  [[6]](#source-sfmu-anaphylaxie-2016) ; un enfant doit être
+  hospitalisé, si possible dans un service de pédiatrie. Les urgentistes surveillent 12 à 24 heures
+  après une atteinte grave de la respiration ou une atteinte de la circulation
+  [[6]](#source-sfmu-anaphylaxie-2016) ;
+- adresser tous les patients à une consultation d'allergologie ;
+- prescrire de l'adrénaline en **stylo auto-injecteur** (« seringue auto-injectable »), et apprendre au
+  patient à s'en servir. Il lui en faut **deux**, toujours sur lui [[4]](#source-has-anaphylaxie)
+  [[7]](#source-rcp-epipen) ;
+- informer le patient : la réaction peut reprendre après une accalmie (**réaction biphasique**) ; en
+  cas de nouvelle réaction, il utilise le stylo et appelle le SAMU (15) ou le 112 ;
+- envoyer une information écrite au médecin traitant et à l'allergologue.
+
+**À qui ces messages s'adressent-ils ?** Ils ne traitent pas des réactions légères à modérées, ni des
+patients déjà connus pour faire des anaphylaxies et qui risquent d'être de nouveau exposés au même
+allergène, ni de ceux qui ont une autre maladie comme l'asthme [[4]](#source-has-anaphylaxie). **Cela ne
+veut pas dire que ces patients n'ont besoin ni de surveillance ni de stylos** : leur prise en charge
+est décrite ailleurs. L'asthme augmente même le risque d'une anaphylaxie grave
+[[6]](#source-sfmu-anaphylaxie-2016).
+
+**Une exception pour les stylos**, selon les urgentistes : ils ne sont pas indispensables quand
+l'allergène est clairement identifié, simple à éviter et impossible à reprendre par hasard, comme un
+produit de contraste [[6]](#source-sfmu-anaphylaxie-2016).
+
+<Explorer
+  title="Une fois le traitement d'urgence commencé : les messages de la HAS (2013)"
+  task="Choisissez un message. Le texte ci-dessus précise à quels patients ces messages ne s'adressent pas."
+  items={[
+    { label: "Noter", text: "Les symptômes, l'heure de leur début et les circonstances qui les ont précédés, pour aider à trouver ce qui a déclenché la réaction." },
+    { label: "Tryptase : le plus tôt possible", text: "La tryptase est dosée dans le sang le plus tôt possible." },
+    { label: "Tryptase : une deuxième fois", text: "Au mieux une à deux heures après le début de l'épisode, sans dépasser quatre heures." },
+    { label: "Surveillance : au moins 6 heures", text: "Le patient reste sous surveillance médicale au moins six heures, comptées après la fin des signes selon les urgentistes. Un enfant doit être hospitalisé, si possible dans un service de pédiatrie." },
+    { label: "Prescrire, informer, adresser", text: "Deux stylos auto-injecteurs d'adrénaline, avec l'apprentissage du geste ; l'information du patient sur une reprise possible de la réaction ; une consultation d'allergologie pour tous ; une information écrite au médecin traitant et à l'allergologue." },
+  ]}
+/>
+
+## Que faire ensuite
+
+**Dès le jour de l'accident : on évite tous les médicaments suspects.** On n'attend pas le bilan.
+Leur liste est écrite et remise au patient [[4]](#source-has-anaphylaxie)
+[[6]](#source-sfmu-anaphylaxie-2016). Une fois le patient soigné, on déclare l'accident en [pharmacovigilance](../pharmacovigilance/).
+
+Puis, d'après le Collège de pharmacologie [[1]](#source-cnpm-effets-indesirables) :
+
+- un bilan allergologique est important. Il se fait à distance de l'accident, quelques semaines
+  après, à la date fixée par l'allergologue (le Collège parle d'environ six semaines) ;
+- ce bilan précise s'il s'agit d'une anaphylaxie vraie. Si plusieurs médicaments avaient été
+  pris juste avant l'accident, il permet parfois de trouver celui qui est en cause ;
+- s'il s'agit d'une anaphylaxie, le médicament en cause ne doit plus être prescrit : un nouvel
+  accident peut être gravissime, voire mortel. Une seule exception, très rare : un médicament
+  indispensable peut être réintroduit, à l'hôpital et sous surveillance.
+
+Le bilan peut aussi **innocenter** un médicament et permettre de le reprendre : un diagnostic
+d'allergie posé à tort prive le patient d'un traitement utile [[6]](#source-sfmu-anaphylaxie-2016).
+
+<Explorer
+  title="Le médicament suspect, avant et après le bilan"
+  task="Regardez à quel moment on interdit le médicament suspect."
+  items={[
+    {
+      label: "Le médicament en cause",
+      scene: "barred",
+      states: ["Avant l'accident", "Dès l'accident"],
+      text: "La gélule représente un médicament suspect. Le bilan se fait à distance de l'accident, quelques semaines après.",
+      off: "Avant l'accident : le médicament est prescrit normalement.",
+      on: "Dès l'accident, sans attendre le bilan : tous les médicaments suspects sont évités. Si le bilan confirme l'anaphylaxie, le médicament en cause reste interdit ; exception très rare : indispensable, il est réintroduit à l'hôpital, sous surveillance. Si le bilan l'innocente, l'allergologue le dit.",
+    },
+  ]}
+/>
+
+## L'autre urgence : la peau, des jours ou des semaines après
+
+Ce sont des réactions **retardées** [[10]](#source-spilf-allergie-2026). Trois noms à connaître :
+
+- le syndrome de **Stevens-Johnson** et le syndrome de **Lyell** : des cloques, puis la peau et les
+  **muqueuses** (la surface humide de la bouche, des yeux, des organes génitaux) se décollent, le plus souvent **4 à 28 jours** après
+  le début du traitement [[11]](#source-pnds-ne-adulte-synthese-2023). Le Lyell est la forme la plus étendue ;
+- le **DRESS** (sigle anglais : éruption avec trop de certains globules blancs et des organes touchés) : une éruption, de la fièvre et l'atteinte
+  d'un organe, comme le foie, **2 à 8 semaines** après le début le plus souvent [[12]](#source-pnds-dress-synthese-2024).
+
+**Les signes d'alarme**, avec une éruption sous un médicament récent [[11]](#source-pnds-ne-adulte-synthese-2023) [[12]](#source-pnds-dress-synthese-2024) [[17]](#source-pnds-peag-2026) : peau qui **fait mal** ;
+**cloques** ou peau qui se décolle ; bouche, yeux ou organes génitaux **à vif** ; taches **violettes** ; **visage gonflé** ;
+**fièvre** ; **ganglions** ; petites **pustules** étendues.
+
+- **Un seul suffit** : ne plus prendre le médicament suspect et aller **aux urgences** tout de suite
+  [[11]](#source-pnds-ne-adulte-synthese-2023) [[12]](#source-pnds-dress-synthese-2024).
+- **Le 15** si la personne fait un malaise, respire mal, est confuse ou a la tension basse ; et aussi si la peau se décolle ou si elle ne peut pas être conduite (conseil du site).
+- **Aucun signe d'alarme** : médecin **le jour même** (conseil du site), et le médicament décide du reste :
+  - **allopurinol**, **cotrimoxazole** (sulfamide), **sulfasalazine**, **piroxicam**, **méloxicam** : le patient l'**arrête
+    tout de suite, de lui-même** [[19]](#source-rcp-allopurinol) [[20]](#source-rcp-cotrimoxazole) [[21]](#source-rcp-sulfasalazine) [[22]](#source-rcp-piroxicam) [[23]](#source-rcp-meloxicam) ;
+  - **abacavir** (contre le VIH) : il contacte un médecin **immédiatement**, même pour une fièvre sans éruption [[24]](#source-rcp-abacavir) ;
+  - **antiépileptique** : il n'arrête pas seul, il appelle **avant la prise suivante** (conseil du site).
+- **Un enfant fébrile avec quelques taches** a le plus souvent un virus : médecin le jour même, sans redonner le
+  médicament suspect avant son avis (conseil du site). **À trois conditions** : les taches ne font pas mal ; la bouche, les yeux et les
+  organes génitaux ne sont pas à vif ; le visage n'est pas gonflé. Sinon : **urgences**. Des taches qui ne
+  s'effacent pas quand on appuie, avec de la fièvre : le **15** (conseil du site).
+- **Ensuite** : après un Stevens-Johnson, un Lyell ou un DRESS, le médicament responsable et ceux de la même
+  classe chimique sont contre-indiqués à vie [[11]](#source-pnds-ne-adulte-synthese-2023) [[12]](#source-pnds-dress-synthese-2024).
+
+Les autres exceptions et la conduite pour chaque médicament : [les toxidermies](../toxidermies/).
+
+<Explorer
+  title="Une éruption sous un médicament récent"
+  task="Que fait-on ?"
+  items={[
+    { label: "Peau qui fait mal, cloques, bouche à vif", text: "Plus de médicament suspect, et aux urgences tout de suite." },
+    { label: "La même chose, avec un malaise, une confusion ou la peau qui se décolle", text: "Le 15 (conseil du site)." },
+    { label: "Boutons qui grattent, sans fièvre ni douleur, au huitième jour de cotrimoxazole", text: "Aucun signe d'alarme, mais c'est un sulfamide : on ne prend pas la dose suivante, et on voit un médecin le jour même (conseil du site)." },
+    { label: "Enfant à 38,5 °C, quelques taches et la bouche à vif", text: "La bouche à vif est un signe d'alarme : urgences, même chez l'enfant." },
+    { label: "Fièvre, éruption et visage gonflé, cinq semaines après le début", text: "On pense à un DRESS : plus de médicament suspect, et aux urgences tout de suite. Le délai est de 2 à 8 semaines le plus souvent." },
+    { label: "Après la guérison d'un Lyell ou d'un DRESS", text: "Le médicament responsable, et ceux de la même classe chimique, sont contre-indiqués à vie." },
+  ]}
+/>
+
+## « Je suis allergique à la pénicilline » : l'allergie croisée
+
+Une personne allergique à un médicament peut réagir à un médicament voisin. L'exemple décrit
+par le Collège est celui des bêta-lactamines, une famille d'antibiotiques qui comprend les
+pénicillines et les céphalosporines. Les réactions allergiques y sont un effet de classe :
+chaque membre de la famille peut en donner. Une personne allergique à l'un n'est pas pour autant
+allergique à tous : le Collège chiffre à 3 % les réactions croisées entre pénicillines et
+céphalosporines. Il est donc particulièrement important de connaître les antécédents d'allergie à
+une bêta-lactamine [[5]](#source-cnpm-betalactamines).
+
+**D'abord, est-ce une vraie allergie ?** Environ **95 %** des personnes étiquetées allergiques ont des tests
+négatifs [[15]](#source-spilf-allergie-2024). **Quatre questions** (conseil du site) :
+
+1. **Quel médicament ?** Il faut son nom pour choisir un antibiotique qui ne lui ressemble pas.
+2. **Quel signe, exactement ?** Un mal de ventre seul n'évoque pas une allergie.
+3. **Combien de temps après la prise ?** Minutes ou heures : réaction immédiate. Jours : retardée.
+4. **Il y a combien d'années ?** Et **en a-t-il repris depuis**, sans problème ?
+
+**Il en a repris sans problème** : le risque est très faible, toutes les bêta-lactamines sont possibles [[10]](#source-spilf-allergie-2026). Le
+tableau qui suit concerne les autres.
+
+**Alors, peut-on donner la céphalosporine ?** [[10]](#source-spilf-allergie-2026)
+
+| L'ancienne réaction à une pénicilline | Une céphalosporine ? |
+| --- | --- |
+| **Grave** : choc, gêne à respirer, gorge gonflée, cloques, peau qui se décolle, bouche à vif, éruption avec visage gonflé, fièvre, pustules étendues ou organe touché | **Aucune bêta-lactamine** avant l'avis de l'allergologue, même des années après |
+| **Urticaire** seule, même ancienne ; ou autre réaction sans gravité **datant de 5 ans ou moins** | Une céphalosporine bien choisie est possible, **et** on demande l'avis de l'allergologue |
+| Réaction **sans gravité, sans urticaire, datant de plus de 5 ans** | Une céphalosporine bien choisie est possible. Un test de réintroduction de la pénicilline peut être proposé, avec surveillance ; **jamais chez une femme enceinte** |
+
+- **« Bien choisie »** : sa molécule ne ressemble pas à la pénicilline en cause. On compare un morceau de la
+  molécule, la **chaîne latérale** : elle doit être différente. Les tableaux sont dans
+  [les bêta-lactamines](../beta-lactamines/).
+- **« Possible » ne veut pas dire sans précaution** : prudence, et pour certaines, comme le **cefpodoxime**, la première
+  prise se fait sous surveillance médicale [[25]](#source-rcp-cefpodoxime-adulte).
+- **Et une autre pénicilline ?** Non, **aucune**, tant que l'allergie n'est pas écartée : le résumé des
+  caractéristiques du produit (RCP) de l'amoxicilline la contre-indique [[16]](#source-rcp-amoxicilline).
+- **Lèvres ou paupières gonflées, sans autre signe** : on les traite comme une réaction grave jusqu'à l'avis
+  de l'allergologue (conseil du site).
+
+Le RCP d'une céphalosporine, la ceftriaxone, va dans le même sens : contre-indiquée après une
+réaction **sévère** à une pénicilline, prudence si elle n'était pas sévère [[9]](#source-rcp-ceftriaxone). Le
+détail est dans la leçon sur [les bêta-lactamines](../beta-lactamines/).
+
+<Explorer
+  title="L'allergie croisée entre bêta-lactamines"
+  task="Présentez une céphalosporine à une personne allergique à une pénicilline."
+  items={[
+    {
+      label: "D'une pénicilline à une céphalosporine",
+      scene: "cross-reaction",
+      states: ["Une pénicilline", "Une céphalosporine"],
+      text: "La fourche représente l'allergie de la personne. Les deux gélules sont deux bêta-lactamines : une pénicilline, et une céphalosporine, marquée d'un point.",
+      off: "La personne est allergique à une pénicilline.",
+      on: "Elle peut aussi réagir à une céphalosporine : le Collège chiffre ces réactions croisées à 3 %. Après une réaction grave, aucune bêta-lactamine avant l'avis de l'allergologue. Après une réaction sans gravité, une céphalosporine bien choisie est possible ; on demande aussi l'avis de l'allergologue en cas d'urticaire ou de réaction datant de 5 ans ou moins.",
+    },
+  ]}
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine" titre="Médecine · interroger avant de prescrire">
+
+- Avant de prescrire une bêta-lactamine, les antécédents d'allergie à cette famille sont à
+  connaître, en raison des réactions croisées entre pénicillines et céphalosporines
+  [[5]](#source-cnpm-betalactamines). Réaction ancienne **grave** : aucune bêta-lactamine avant l'avis
+  de l'allergologue [[10]](#source-spilf-allergie-2026).
+- **« Je suis allergique »** : on pose les **quatre questions** et on écrit les réponses dans le dossier,
+  avec le nom du médicament (conseil du site).
+- **Un gonflement sans plaque sous IEC** : l'IEC est arrêté, et le patient ne reprend **plus jamais d'IEC** [[8]](#source-rcp-ramipril).
+- **Déclarer** l'accident au centre régional de pharmacovigilance est une obligation ; un soupçon suffit [[2]](#source-ansm-declarer-pro).
+
+<Explorer
+  title="« Je suis allergique à la pénicilline »"
+  task="Que décidez-vous ?"
+  items={[
+    { label: "Choc après une injection, il y a vingt ans", text: "Réaction grave : aucune bêta-lactamine avant l'avis de l'allergologue, même après vingt ans." },
+    { label: "Boutons sans gravité, sans urticaire, il y a quinze ans", text: "Pas de pénicilline tant que l'allergie n'est pas écartée. Une céphalosporine bien choisie est possible : sa chaîne latérale est différente de celle de la pénicilline en cause." },
+    { label: "Urticaire, sans autre signe, il y a deux ans", text: "Pas de pénicilline. Une céphalosporine bien choisie est possible, et on demande l'avis de l'allergologue." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="pharmacie" titre="Pharmacie · repérer au comptoir">
+
+- **Céphalosporine et ancienne allergie à une pénicilline** : on pose les **quatre questions**. Le nom de la
+  pénicilline compte : une céphalosporine qui lui ressemble ne convient pas.
+  Réaction grave : on ne délivre pas, on appelle le prescripteur (conseil du site), car aucune
+  bêta-lactamine n'est donnée avant l'avis de l'allergologue [[10]](#source-spilf-allergie-2026).
+- **Une urticaire juste après une prise, au comptoir** : le patient ne reprend pas le médicament. On le garde à
+  l'officine, on demande un avis médical tout de suite, et le **15** si les signes s'étendent (conseil du site).
+- **Des plaques, et il siffle, sa voix change, il avale mal ou il fait un malaise** : c'est une anaphylaxie. Son stylo sans
+  attendre, puis le 15. Pas de stylo : le 15 tout de suite. Voir [les gestes à l'officine](../anaphylaxie/).
+- **Stylos d'adrénaline** : il en faut **deux**, toujours sur soi [[4]](#source-has-anaphylaxie) [[7]](#source-rcp-epipen).
+
+<Explorer
+  title="Avant de délivrer une céphalosporine"
+  task="Présentez une céphalosporine à une personne allergique à une pénicilline."
+  items={[
+    {
+      label: "Un antécédent d'allergie à une pénicilline",
+      scene: "cross-reaction",
+      states: ["Une pénicilline", "Une céphalosporine"],
+      text: "La fourche représente l'allergie de la personne. Les deux gélules sont deux bêta-lactamines : une pénicilline, et une céphalosporine, marquée d'un point.",
+      off: "Le patient a un antécédent d'allergie à une pénicilline.",
+      on: "On pose les quatre questions : quel médicament, quel signe, combien de temps après, il y a combien d'années et repris depuis. Réaction grave : on ne délivre pas, on appelle le prescripteur (conseil du site). Réaction sans gravité : une céphalosporine bien choisie est possible ; on demande aussi l'avis de l'allergologue en cas d'urticaire ou de réaction datant de 5 ans ou moins.",
+    },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Sciences infirmières · surveiller après l'administration">
+
+- Les signes à reconnaître : urticaire, œdème de Quincke, bronchospasme, choc
+  [[1]](#source-cnpm-effets-indesirables). En pratique : plaques, lèvres ou langue gonflées, toux,
+  sifflement, malaise, tension basse.
+- **Ces signes pendant une injection ou une perfusion** : **arrêter** le produit, garder la voie
+  veineuse, **injecter l'adrénaline** dans le muscle de la cuisse dès que la respiration, la voix,
+  la déglutition ou la tension est touchée, ou en cas de malaise, sur prescription ou selon le protocole d'urgence du service, pendant qu'un collègue
+  **appelle** le médecin et l'équipe d'urgence. Puis **allonger** le patient (demi-assis s'il manque
+  d'air sans malaise) [[6]](#source-sfmu-anaphylaxie-2016). Le geste est
+  détaillé dans [L'anaphylaxie](../anaphylaxie/). On note l'heure **ensuite**.
+- **Avant la première dose**, on demande au patient ses allergies aux médicaments, et on lit le dossier (conseil du site).
+- L'infirmier **doit** déclarer l'effet suspecté, une fois le patient soigné [[2]](#source-ansm-declarer-pro).
+
+<Explorer
+  variant="scale"
+  title="L'accident anaphylactique : quand il survient, combien de temps on surveille"
+  items={[
+    { tick: "Minutes", label: "Après une injection intraveineuse", text: "L'accident survient à la fin de l'injection ou dans les minutes qui suivent." },
+    { tick: "Minutes à heures", label: "Après une prise orale ou une injection intramusculaire", text: "L'accident survient dans les minutes ou les heures qui suivent." },
+    { tick: "Au moins 6 heures", label: "Après le traitement d'urgence", text: "La HAS demande de surveiller le patient au moins six heures (après la fin des signes, précisent les urgentistes), et de noter les symptômes, l'heure de leur début et les circonstances qui les ont précédés." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · la mère, et l'enfant">
+
+- **Une femme enceinte est traitée comme les autres, sans attendre** : adrénaline dans le muscle de la cuisse. Le médecin la prescrit, ou le protocole d'urgence
+  du service le prévoit. **En attendant le médecin**, la sage-femme peut l'utiliser : la loi le lui permet [[26]](#source-csp-annexe-41-4). Le texte
+  de loi écrit « par voie sous-cutanée », mais c'est une liste de médicaments : la voie recommandée est le **muscle** [[6]](#source-sfmu-anaphylaxie-2016). On l'allonge sur le **côté gauche** [[6]](#source-sfmu-anaphylaxie-2016). Les gestes et le suivi de l'enfant : [l'anaphylaxie](../anaphylaxie/).
+- **Antibiotique pendant le travail**, contre le streptocoque B, une bactérie que la mère peut transmettre au bébé :
+  on pose les quatre questions **en consultation**, pas en salle de naissance (conseil du site). Réaction **sans
+  gravité** : une céphalosporine, la **céfazoline**, est possible [[10]](#source-spilf-allergie-2026). Réaction **grave** : aucune bêta-lactamine avant l'avis de l'allergologue [[10]](#source-spilf-allergie-2026). Le choix se fait avec le médecin : voir [les bêta-lactamines](../beta-lactamines/) (le test de réintroduction attend la fin de la grossesse), puis, en cas d'allergie grave,
+  [les aminosides et les glycopeptides](../aminosides-glycopeptides/).
+
+<Explorer
+  title="En salle de naissance"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Plaques et malaise après l'antibiotique", text: "On arrête la perfusion. Adrénaline dans le muscle de la cuisse pendant qu'on appelle le médecin, puis côté gauche." },
+    { label: "« Allergique à la pénicilline », dite à la consultation du 8e mois", text: "On pose les quatre questions, on écrit les réponses et on prévient le médecin : le choix se fait avant le travail (conseil du site)." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · avant la pénicilline">
+
+- Avant de prescrire une pénicilline, les antécédents d'allergie à une bêta-lactamine sont à
+  connaître [[5]](#source-cnpm-betalactamines). Réaction ancienne **grave** : aucune bêta-lactamine
+  avant l'avis de l'allergologue [[10]](#source-spilf-allergie-2026).
+- **Toute autre allergie à une pénicilline**, même ancienne, tant qu'elle n'est pas écartée : pas d'amoxicilline ni d'autre pénicilline [[16]](#source-rcp-amoxicilline). Le
+  choix d'un autre antibiotique est dans [les bêta-lactamines](../beta-lactamines/).
+- **Une allergie grave au fauteuil** : on arrête, on vide la bouche, adrénaline dans le muscle de la cuisse pendant que l'assistante appelle le 15.
+  On baisse le fauteuil, jambes levées ; demi-assis s'il manque d'air sans malaise [[6]](#source-sfmu-anaphylaxie-2016). Le détail est dans [l'anaphylaxie](../anaphylaxie/).
+
+<Explorer
+  title="Avant de prescrire l'amoxicilline"
+  task="Que répondez-vous ?"
+  items={[
+    { label: "« Enfant, ma gorge a gonflé avec la pénicilline »", text: "Réaction grave : aucune bêta-lactamine avant l'avis de l'allergologue." },
+    { label: "« Des plaques qui grattaient, il y a dix ans »", text: "Une urticaire : pas d'amoxicilline, même dix ans après. On demande l'avis de l'allergologue." },
+    { label: "« J'ai eu mal au ventre avec »", text: "Un mal de ventre isolé n'évoque pas une allergie. On demande s'il y a eu des plaques, un gonflement, une gêne à respirer ou un malaise (conseil du site)." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie et pédicurie-podologie · voir la peau, réagir vite">
+
+- **L'eczéma de contact** est une allergie **retardée** (type 4) [[3]](#source-cnpm-allergie) : une plaque rouge qui gratte sous une crème ou un pansement. On arrête le produit et on demande un avis médical (conseil du site).
+- **Juste après une prise de médicament, un patient a des plaques et il siffle, sa voix change ou il fait un
+  malaise** : c'est une anaphylaxie. N'importe qui peut injecter le **stylo du patient** [[6]](#source-sfmu-anaphylaxie-2016), dans le côté de la cuisse, et on appelle le 15. On
+  l'allonge, jambes levées ; demi-assis s'il manque d'air sans malaise. Un malaise **seul**, pâle, avec un pouls lent, est
+  plutôt vagal : on allonge et on surveille (conseil du site).
+- **Peau qui fait mal, cloques ou bouche à vif** sous un médicament récent : on ne masse pas (conseil du site), et le patient va aux urgences [[11]](#source-pnds-ne-adulte-synthese-2023).
+
+<Explorer
+  title="En séance"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Plaques et voix rauque, un quart d'heure après un anti-inflammatoire", text: "Le stylo du patient s'il en a un, dans le côté de la cuisse, et le 15. Pas de stylo : le 15 tout de suite." },
+    { label: "Rougeur qui gratte, juste à l'endroit d'une pommade", text: "On pense à un eczéma de contact : on arrête le produit et on demande un avis médical (conseil du site)." },
+    { label: "Cloques et fièvre depuis hier, sous un nouveau médicament", text: "Pas de séance. Plus de médicament suspect, et les urgences tout de suite." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- Anaphylaxie : une sensibilisation silencieuse, puis un accident dans les minutes ou les
+  heures qui suivent une prise. Elle est possible dès la première prise connue.
+- Deux délais : le temps de se sensibiliser (une dizaine de jours, ou des années) et le temps entre la
+  prise et les signes (quelques minutes à quelques heures).
+- Devant une anaphylaxie, avec ou sans IgE : arrêter le médicament, **adrénaline dans le muscle
+  de la cuisse** pendant qu'on appelle (le 15 ou le 112 en ville), allonger.
+- Pas de stylo, hors d'un lieu de soins : le 15 d'abord.
+- La peau peut être normale. Des plaques seules peuvent être le début : avis médical tout de suite, et on ne
+  laisse pas la personne seule (conseil du site).
+- Après : tous les suspects évités dès maintenant, deux stylos d'adrénaline, bilan allergologique à
+  distance. Le médicament en cause n'est plus prescrit, sauf exception à l'hôpital.
+- Langue ou lèvres qui gonflent **sans plaque** sous IEC : le 15 (conseil du site), et plus jamais d'IEC. Dans le doute,
+  si la respiration, la voix, la déglutition ou la tension est touchée, ou en cas de malaise : adrénaline.
+- **Éruption avec un seul signe d'alarme (peau douloureuse, cloques, fièvre, bouche à vif, visage gonflé…) : arrêt du suspect et urgences**. Le
+  **15** en cas de malaise, de gêne à respirer, de confusion ou de tension basse ; et aussi si la peau
+  se décolle ou si la personne ne peut pas être conduite (conseil du site).
+- Ancienne allergie à une pénicilline : **quatre questions**. Reprise depuis sans problème : risque très faible. Grave : aucune bêta-lactamine avant l'avis de
+  l'allergologue. Sinon : pas de pénicilline tant que l'allergie n'est pas écartée, mais une céphalosporine
+  bien choisie est possible.
+
+**Et M. Roussel ?** Il y a trois ans, son corps a pu fabriquer des IgE en silence. Aujourd'hui, la peau **et** la respiration sont touchées : c'est une anaphylaxie. C'est sa première réaction : il n'a pas de stylo. Sa femme appelle donc le 15 tout de suite. Elle l'installe demi-assis, car il manque d'air sans malaise. L'équipe injecte l'adrénaline dans la cuisse dès son arrivée. Il est surveillé à l'hôpital au moins six heures après la fin des signes, plus longtemps si l'atteinte était grave. Il en sort avec deux stylos, une liste écrite des médicaments à éviter et un rendez-vous d'allergologie. L'antibiotique est évité dès aujourd'hui, sans attendre le bilan.
