@@ -2,17 +2,16 @@
 // The questions of a duel are shown by duel-play-dom.ts.
 import { DUEL_SIZE, compare, draw, inviteMessage, pendingLabel, eligible, outcomeMessage, resolve, scoreLine, type DuelLesson } from './duel';
 import { el, playDuel, recap, scoreboard, type Players } from './duel-play-dom';
+import { keepFocusFor } from './focus-dom';
 import type { Question } from './schemas';
+import { wireSendCode } from './send-code-dom';
 import {
-  EMAIL_INCOMPLETE,
   SocialError,
   formatCode,
-  isEmail,
   isLoginCode,
   linkProblem,
   LOGIN_CODE_MISSING,
-  loginCodeAtHand,
-  loginMessageSent,
+  OTHER_ACCOUNT,
   markAnswered,
   normaliseCode,
   pseudonym,
@@ -26,9 +25,11 @@ import {
   type SocialErrorKind,
 } from './social';
 import { connect } from './social-supabase';
+import { overWithin } from './within';
 
 const FORMER_FRIEND = 'Un ancien ami';
 const ERRORS: Record<SocialErrorKind, string> = {
+  other_account: OTHER_ACCOUNT,
   code_unknown: 'Ce code ne correspond à aucun compte. Vérifiez-le avec votre ami.',
   code_own: "C'est votre propre code : donnez-le à un ami, et saisissez ici le sien.",
   duel_not_open: 'Ce duel a déjà été joué.',
@@ -41,6 +42,13 @@ const ERRORS: Record<SocialErrorKind, string> = {
 };
 /** How often the list of duels is read again while the student looks at it. */
 const RELOAD_EVERY_MS = 60_000;
+/** How long a box waits for the server before it gives its buttons back. */
+const ANSWER_LIMIT_MS = 15_000;
+/** The boxes that say beside their buttons what happens. */
+const PSEUDONYM_BOX = '[data-vue="pseudonyme"]';
+const DATA_BOX = '.donnees';
+const DELETING = 'Suppression en cours…';
+const DELETED = 'Compte supprimé.';
 const SENT_NOT_SHOWN = "Duel bien envoyé, mais son résultat n'a pas pu être affiché. Il apparaîtra dans vos duels.";
 const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
 
@@ -66,10 +74,14 @@ class DefisPage {
   private proposed: PseudonymParts = randomPseudonym(Math.random);
   private opponent: string | null = null;
   private view = 'chargement';
+  /** Readings of the server are numbered; those up to `outdated` may no longer fill the page. */
+  private started = 0;
+  private outdated = 0;
 
   constructor(
     private readonly root: HTMLElement,
     private readonly client: SocialApi,
+    private readonly restart: () => void,
   ) {
     this.lessons = readLessons(root);
   }
@@ -151,28 +163,64 @@ class DefisPage {
 
   /** Decides which view the student should see, from what the server knows. */
   async refresh(): Promise<void> {
-    await this.attempt(async () => {
-      this.me = await this.client.currentUser();
-      if (!this.me) return this.show('connexion');
-      this.profile = await this.client.myProfile(this.me.id);
-      if (!this.profile) return this.showPseudonym();
-      const [code, friends, duels] = await Promise.all([
-        this.client.myCode(),
-        this.client.friends(this.me.id),
-        this.client.duels(),
-      ]);
-      this.friends = new Map(friends.map((friend) => [friend.id, friend]));
-      this.duels = duels;
-      this.find('.moi').textContent = pseudonym(this.profile);
-      this.find('.mon-code').textContent = code ? formatCode(code) : '';
-      this.renderFriends();
-      this.renderDuels();
-      this.show('accueil');
-    });
+    await this.attempt(() => this.load());
+  }
+
+  /**
+   * The same, for a caller that says itself what went wrong. Signing in starts
+   * two readings: one that ends after a newer one, or began before a save, is dropped, failure included.
+   */
+  private async load(): Promise<void> {
+    const reading = ++this.started;
+    try {
+      await this.read(reading);
+    } catch (error: unknown) {
+      if (reading > this.outdated) throw error;
+    }
+  }
+
+  private async read(reading: number): Promise<void> {
+    const late = (): boolean => reading <= this.outdated;
+    const me = await this.client.currentUser();
+    // Another tab changed the student. Starting afresh leaves nothing of the one before: neither
+    // what is on screen, nor a request under way.
+    if (this.me && me && this.me.id !== me.id) return this.restart();
+    if (late()) return;
+    // A deletion that failed is no business of the next student.
+    if (me?.id !== this.me?.id) this.find('.suivi-donnees').textContent = '';
+    this.me = me;
+    if (!this.me) {
+      this.outdated = reading;
+      return this.show('connexion');
+    }
+    const profile = await this.client.myProfile(this.me.id);
+    if (late()) return;
+    this.profile = profile;
+    if (!this.profile) {
+      this.outdated = reading;
+      return this.showPseudonym();
+    }
+    const [code, friends, duels] = await Promise.all([
+      this.client.myCode(),
+      this.client.friends(this.me.id),
+      this.client.duels(),
+    ]);
+    if (late()) return;
+    this.outdated = reading;
+    this.friends = new Map(friends.map((friend) => [friend.id, friend]));
+    this.duels = duels;
+    this.find('.moi').textContent = pseudonym(this.profile);
+    this.find('.mon-code').textContent = code ? formatCode(code) : '';
+    this.renderFriends();
+    this.renderDuels();
+    this.show('accueil');
   }
 
   private showPseudonym(): void {
+    // Once there is a pseudonym, the account is deleted from the main view.
+    this.find('.sans-pseudo').hidden = this.profile !== null;
     this.find('.pseudo').textContent = pseudonym(this.proposed);
+    this.find('.suivi-pseudo').textContent = '';
     this.show('pseudonyme');
   }
 
@@ -392,23 +440,16 @@ class DefisPage {
       sentTo.textContent = sentence;
       codeInput.value = '';
       codeError.textContent = '';
+      this.say('');
       send.hidden = true;
       confirm.hidden = false;
       sentTo.focus();
     };
-    send.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!isEmail(email())) return this.say(EMAIL_INCOMPLETE);
-      void this.attempt(async () => {
-        await this.client.sendLoginCode(email(), `${location.origin}${location.pathname}`);
-        askForCode(loginMessageSent(email()));
-      });
-    });
-    // A phone may reload the page while the student reads the message: the code stays usable.
-    this.find('.deja-code').addEventListener('click', () => {
-      if (!isEmail(email())) return this.say(EMAIL_INCOMPLETE);
-      this.say('');
-      askForCode(loginCodeAtHand(email()));
+    wireSendCode({
+      form: send,
+      send: (address, returnTo) => this.client.sendLoginCode(address, returnTo),
+      askForCode,
+      explain: (error) => ERRORS[error instanceof SocialError ? error.kind : 'network'],
     });
     confirm.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -431,18 +472,62 @@ class DefisPage {
     });
   }
 
+  /**
+   * Runs a call to the server from the buttons of `box`. What happens is said in its note, beside
+   * them: on a phone, the status line above the box is easy to miss. The buttons wait.
+   * Past the limit, `signal` cancels the request, and the work checks it before it goes on.
+   */
+  private async fromBox(
+    box: string,
+    pressed: HTMLElement,
+    progress: string,
+    work: (signal: AbortSignal) => Promise<void>,
+  ): Promise<void> {
+    const limit = new AbortController();
+    const user = this.me?.id;
+    this.outdated = this.started;
+    const note = this.find(`${box} [role="status"]`);
+    const buttons = this.root.querySelectorAll<HTMLButtonElement>(`${box} button`);
+    const giveFocusBack = keepFocusFor(pressed);
+    for (const button of buttons) button.disabled = true;
+    this.say('');
+    note.textContent = progress;
+    let failure = '';
+    try {
+      const running = work(limit.signal);
+      if (!(await overWithin(running, ANSWER_LIMIT_MS))) {
+        limit.abort();
+        this.outdated = this.started;
+        throw new SocialError('network');
+      }
+      await running;
+    } catch (error: unknown) {
+      failure = ERRORS[error instanceof SocialError ? error.kind : 'network'];
+    }
+    // Another student may have signed in meanwhile: what failed was not theirs.
+    if (this.me?.id !== user) failure = '';
+    note.textContent = failure;
+    for (const button of buttons) button.disabled = false;
+    if (failure) giveFocusBack();
+  }
+
   private wirePseudonym(): void {
     this.find('.relancer').addEventListener('click', () => {
       this.proposed = randomPseudonym(Math.random);
       this.find('.pseudo').textContent = pseudonym(this.proposed);
     });
-    this.find('.garder').addEventListener('click', () => {
+    const keep = this.find('.garder');
+    keep.addEventListener('click', () => {
       if (!this.me) return;
       const me = this.me.id;
-      void this.attempt(async () => {
-        if (this.profile) await this.client.changePseudonym(me, this.proposed);
-        else await this.client.createProfile(me, this.proposed);
-        await this.refresh();
+      const chosen = this.proposed;
+      void this.fromBox(PSEUDONYM_BOX, keep, 'Enregistrement…', async (signal) => {
+        // An earlier save may have gone through without its answer: creating again would be refused.
+        const profile = this.profile ?? (await this.client.myProfile(me));
+        if (signal.aborted) return;
+        if (profile) await this.client.changePseudonym(me, chosen, signal);
+        else await this.client.createProfile(me, chosen, signal);
+        if (!signal.aborted) await this.load();
       });
     });
     this.find('.changer-pseudo').addEventListener('click', () => this.showPseudonym());
@@ -471,6 +556,7 @@ class DefisPage {
 
   private wireAccount(): void {
     this.find('.exporter').addEventListener('click', () => {
+      this.find('.suivi-donnees').textContent = '';
       void this.attempt(async () => {
         const data = await this.client.exportData();
         if (data) download('mes-donnees-defis.json', JSON.stringify(data, null, 2));
@@ -487,17 +573,37 @@ class DefisPage {
         leave.disabled = false;
       });
     });
-    this.find('.supprimer').addEventListener('click', () => {
+    // Even late: without its account, the page has only the sign-in form to show.
+    const remove = async (user: string, signal: AbortSignal): Promise<void> => {
+      try {
+        await this.client.deleteAccount(user);
+      } catch (error: unknown) {
+        if (!(error instanceof SocialError) || error.kind !== 'other_account') throw error;
+        // The box gave up, and said so: the page may be in use by another student since.
+        if (signal.aborted) return;
+        // The page then starts afresh or shows the sign-in form: a sentence on it would not last.
+        window.alert(OTHER_ACCOUNT);
+        return this.load();
+      }
+      this.find('.suivi-donnees').textContent = '';
+      // Unless another student signed in meanwhile: the page is theirs.
+      if (this.me && this.me.id !== user) return;
+      await this.load();
+      this.say(DELETED);
+    };
+    // The account of the click: another tab may change it while the question waits.
+    const askThenRemove = (box: string, button: HTMLElement): void => {
+      const user = this.me?.id;
+      if (!user) return;
       const sure = window.confirm(
-        'Supprimer votre compte, vos amis et vos duels ? Cette action est immédiate et ne peut pas être annulée. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse.',
+        'Supprimer votre compte, vos amis, vos duels et la progression enregistrée sur le serveur ? Cette action est immédiate et ne peut pas être annulée. La progression de cet appareil est conservée. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse.',
       );
-      if (!sure) return;
-      void this.attempt(async () => {
-        await this.client.deleteAccount();
-        await this.refresh();
-        this.say('Compte supprimé.');
-      });
-    });
+      if (sure) void this.fromBox(box, button, DELETING, (signal) => remove(user, signal));
+    };
+    const button = this.find('.donnees .supprimer');
+    button.addEventListener('click', () => askThenRemove(DATA_BOX, button));
+    const early = this.find('.sans-pseudo .supprimer');
+    early.addEventListener('click', () => askThenRemove(PSEUDONYM_BOX, early));
   }
 
   wire(): void {
@@ -538,7 +644,8 @@ async function chooseClient(root: HTMLElement): Promise<SocialApi | null> {
   return connect(root.dataset.url, root.dataset.key);
 }
 
-export async function mountDefis(root: HTMLElement): Promise<void> {
+/** `restart` reloads the page, for when another tab changed the student. */
+export async function mountDefis(root: HTMLElement, restart = (): void => location.reload()): Promise<void> {
   const problem = linkProblem(location.hash);
   const client = await chooseClient(root);
   if (!client) {
@@ -547,7 +654,7 @@ export async function mountDefis(root: HTMLElement): Promise<void> {
     }
     return;
   }
-  const page = new DefisPage(root, client);
+  const page = new DefisPage(root, client, restart);
   page.wire();
   await page.refresh();
   if (problem) page.explainLink(problem);

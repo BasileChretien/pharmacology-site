@@ -3,24 +3,31 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const calls: string[] = [];
 const rpc = vi.fn();
+const logout = vi.fn();
+const session = vi.fn();
 
 vi.mock('@supabase/supabase-js', () => ({
   createClient: () => ({
     rpc,
     auth: {
-      signOut: async () => {
-        calls.push('signOut');
-        return { error: null };
-      },
+      signOut: () => logout(),
+      getSession: () => session(),
     },
   }),
 }));
 
 const { AuthClient } = await import('../src/lib/supabase-auth');
 
+const signedIn = (id: string) => ({ data: { session: { access_token: `jeton-${id}`, user: { id, email: `${id}@exemple.fr` } } } });
+
 beforeEach(() => {
   calls.length = 0;
   rpc.mockReset();
+  session.mockReset().mockImplementation(async () => signedIn('eleve'));
+  logout.mockReset().mockImplementation(async () => {
+    calls.push('signOut');
+    return { error: null };
+  });
 });
 
 afterEach(() => {
@@ -71,5 +78,68 @@ describe('signing out', () => {
     await new AuthClient('https://example.test', 'key').signOut();
     expect(calls).toEqual(['signOut']);
     expect(rpc).toHaveBeenCalledTimes(2);
+  });
+});
+
+/** The answer of the server to the deletion, and the session the request left with. */
+function answers(result: () => Promise<unknown>): { proof: () => string | undefined } {
+  let proof: string | undefined;
+  rpc.mockImplementation(() => ({
+    setHeader: (_name: string, value: string) => {
+      proof = value;
+      return result();
+    },
+  }));
+  return { proof: () => proof };
+}
+
+describe('deleting the account', () => {
+  it('ends once the server has deleted it, even if the sign-out never does', async () => {
+    vi.useFakeTimers();
+    answers(async () => ({ data: null, error: null }));
+    logout.mockReturnValue(new Promise(() => {}));
+    let done = false;
+    void new AuthClient('https://example.test', 'key').deleteAccount('eleve').then(() => (done = true));
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(rpc).toHaveBeenCalledWith('delete_account');
+    expect(done).toBe(true);
+  });
+
+  it('leaves alone the session of a student who signed in before a late answer', async () => {
+    const sent = answers(async () => {
+      session.mockResolvedValue(signedIn('autre'));
+      return { data: null, error: null };
+    });
+    await new AuthClient('https://example.test', 'key').deleteAccount('eleve');
+    expect(logout).not.toHaveBeenCalled();
+    expect(sent.proof()).toBe('Bearer jeton-eleve');
+  });
+
+  it('sends nothing when another student is signed in, or nobody', async () => {
+    for (const now of [signedIn('autre'), { data: { session: null } }]) {
+      session.mockResolvedValue(now);
+      await expect(new AuthClient('https://example.test', 'key').deleteAccount('eleve')).rejects.toMatchObject({
+        kind: 'other_account',
+      });
+    }
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it('blames the network, not the student, when an old session cannot be renewed', async () => {
+    const remove = () => new AuthClient('https://example.test', 'key').deleteAccount('eleve');
+    session.mockResolvedValue({ data: { session: null }, error: { name: 'AuthRetryableFetchError', status: 0 } });
+    await expect(remove()).rejects.toMatchObject({ kind: 'network' });
+    // Any other error ends the session: refused, too many requests, signed out by another tab.
+    for (const status of [400, 429, 409]) {
+      session.mockResolvedValue({ data: { session: null }, error: { name: 'AuthApiError', status } });
+      await expect(remove()).rejects.toMatchObject({ kind: 'other_account' });
+    }
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it('keeps the session when the server refuses', async () => {
+    answers(async () => ({ data: null, error: { message: 'unavailable' } }));
+    await expect(new AuthClient('https://example.test', 'key').deleteAccount('eleve')).rejects.toMatchObject({ kind: 'network' });
+    expect(logout).not.toHaveBeenCalled();
   });
 });

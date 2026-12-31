@@ -34,6 +34,8 @@ const NOTE_LIMIT_MS = 3000;
 const NOTE_RETRY_MS = 500;
 /** How long signing out then waits for the library, which may be waiting for the server. */
 const SIGN_OUT_LIMIT_MS = 2000;
+/** The library's error when the server cannot be reached: it keeps the session. After any other, the session is over. */
+const SERVER_UNREACHED = 'AuthRetryableFetchError';
 /** The database does not have the function yet: trying again changes nothing. */
 const FUNCTION_MISSING = 'PGRST202';
 
@@ -107,6 +109,10 @@ export class AuthClient {
     // The session goes, and with it the trace of this visit: the server notes the date first,
     // or the account could pass for unused.
     await overWithin(this.noteWithRetry(), NOTE_LIMIT_MS);
+    await this.endSession();
+  }
+
+  private async endSession(): Promise<void> {
     // The library removes the session, then tells the server. An error at that point leaves
     // nothing on the device. It can also wait for the server first, to renew an old session.
     const over = await overWithin(this.supabase.auth.signOut({ scope: 'local' }), SIGN_OUT_LIMIT_MS);
@@ -118,9 +124,27 @@ export class AuthClient {
     }
   }
 
-  /** Removes the account and everything attached to it on the server. Cannot be undone. */
-  async deleteAccount(): Promise<void> {
-    check(await this.supabase.rpc('delete_account'));
-    await this.supabase.auth.signOut({ scope: 'local' });
+  /**
+   * Removes `account` and everything attached to it on the server. Cannot be undone. The server
+   * deletes whoever the request comes from: it leaves with the session checked here, not with
+   * the one that another tab may have opened by then.
+   */
+  async deleteAccount(account: string): Promise<void> {
+    const { data, error } = await this.supabase.auth.getSession();
+    // An old session is renewed first. Without an answer it is still there: only the server is missing.
+    if (error?.name === SERVER_UNREACHED) throw toError(error);
+    if (data.session?.user.id !== account) throw new SocialError('other_account');
+    const proof = `Bearer ${data.session.access_token}`;
+    check(await this.supabase.rpc('delete_account').setHeader('Authorization', proof));
+    // A very late answer may find another student signed in: that session is not ours to end.
+    let current: string | undefined = account;
+    const reading = this.currentUser().then((user) => {
+      current = user?.id;
+    });
+    await overWithin(reading, SIGN_OUT_LIMIT_MS);
+    if (current !== undefined && current !== account) return;
+    // The account is gone, and the page must say so: neither a frozen network nor a session
+    // the browser would not remove changes that. What is left of that session has no account behind it.
+    await this.endSession().catch(() => undefined);
   }
 }

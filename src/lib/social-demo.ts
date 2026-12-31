@@ -50,11 +50,11 @@ export class DemoClient implements SocialApi {
     return this.profile;
   }
 
-  async createProfile(me: string, parts: PseudonymParts): Promise<void> {
+  async createProfile(me: string, parts: PseudonymParts, _signal?: AbortSignal): Promise<void> {
     this.profile = { id: me, ...parts };
   }
 
-  async changePseudonym(me: string, parts: PseudonymParts): Promise<void> {
+  async changePseudonym(me: string, parts: PseudonymParts, _signal?: AbortSignal): Promise<void> {
     this.profile = { id: me, ...parts };
   }
 
@@ -129,7 +129,8 @@ export class DemoClient implements SocialApi {
     };
   }
 
-  async deleteAccount(): Promise<void> {
+  async deleteAccount(account: string): Promise<void> {
+    if ((await this.currentUser())?.id !== account) throw new SocialError('other_account');
     this.email = null;
     this.profile = null;
     this.friendList = [];
