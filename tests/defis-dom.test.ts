@@ -177,9 +177,76 @@ describe('choosing the pseudonym', () => {
     expect(find<HTMLButtonElement>('.garder').disabled).toBe(false);
   });
 
+  it('changes the pseudonym when an earlier save went through without its answer', async () => {
+    const find = await open();
+    const create = vi.spyOn(client, 'createProfile').mockImplementationOnce(async (me, parts) => {
+      await client.changePseudonym(me, parts);
+      throw new SocialError('network');
+    });
+    find('.garder').click();
+    await settle();
+    expect(find('.suivi-pseudo').textContent).toContain("n'a pas répondu");
+    find('.relancer').click();
+    const wanted = find('.pseudo').textContent;
+    find('.garder').click();
+    await settle();
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(find('.moi').textContent).toBe(wanted);
+  });
+
+  it('writes nothing once it has given up', async () => {
+    const find = await open();
+    vi.useFakeTimers();
+    let answer = (): void => {};
+    vi.spyOn(client, 'myProfile').mockReturnValueOnce(new Promise((resolve) => (answer = () => resolve(null))));
+    const create = vi.spyOn(client, 'createProfile');
+    const change = vi.spyOn(client, 'changePseudonym');
+    find('.garder').click();
+    await vi.advanceTimersByTimeAsync(20_000);
+    answer();
+    await settle();
+    expect(create).not.toHaveBeenCalled();
+    expect(change).not.toHaveBeenCalled();
+  });
+
+  it('leaves the student where they are when an abandoned save ends', async () => {
+    const find = await open();
+    vi.useFakeTimers();
+    let finish = (): void => {};
+    vi.spyOn(client, 'createProfile').mockReturnValueOnce(new Promise((resolve) => (finish = resolve)));
+    find('.garder').click();
+    await vi.advanceTimersByTimeAsync(20_000);
+    find('.garder').click();
+    await settle();
+    expect(find('[data-vue="accueil"]').hidden).toBe(false);
+    find('.changer-pseudo').click();
+    finish();
+    await settle();
+    expect(find('[data-vue="pseudonyme"]').hidden).toBe(false);
+    expect(find('.sans-pseudo').hidden).toBe(true);
+  });
+
+  it('forgets an old failure when the screen opens again', async () => {
+    const find = await open();
+    vi.spyOn(client, 'createProfile').mockRejectedValueOnce(new SocialError('network'));
+    find('.garder').click();
+    await settle();
+    expect(find('.suivi-pseudo').textContent).not.toBe('');
+    await client.createProfile('demo-me', { noun: 1, adjective: 1 });
+    await client.signOut();
+    await settle();
+    await client.confirmLoginCode('eleve@exemple.fr', '123456');
+    find<HTMLInputElement>('form.code [name="code"]').value = '123456';
+    find('form.code').dispatchEvent(new Event('submit', { cancelable: true }));
+    await settle();
+    find('.changer-pseudo').click();
+    expect(find('.suivi-pseudo').textContent).toBe('');
+  });
+
   it('lets the student delete the account before choosing', async () => {
     const find = await open();
-    vi.stubGlobal('confirm', () => true);
+    const ask = vi.fn((_question: string) => true);
+    vi.stubGlobal('confirm', ask);
     const remove = vi.spyOn(client, 'deleteAccount').mockRejectedValueOnce(new SocialError('network'));
     const button = find('[data-vue="pseudonyme"] .supprimer');
     button.click();
@@ -187,6 +254,7 @@ describe('choosing the pseudonym', () => {
     expect(find('.suivi-pseudo').textContent).toContain("n'a pas répondu");
     button.click();
     await settle();
+    expect(ask.mock.calls[0]?.[0]).toContain('progression enregistrée sur le serveur');
     expect(remove).toHaveBeenCalledTimes(2);
     expect(find('[data-vue="connexion"]').hidden).toBe(false);
     expect(find('.etat').textContent).toBe('Compte supprimé.');

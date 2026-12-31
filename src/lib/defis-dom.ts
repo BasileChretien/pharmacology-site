@@ -158,17 +158,25 @@ class DefisPage {
     await this.attempt(() => this.load());
   }
 
-  /** The same, for a caller that says itself what went wrong. */
-  private async load(): Promise<void> {
-    this.me = await this.client.currentUser();
+  /**
+   * The same, for a caller that says itself what went wrong. When that caller has given up
+   * (`late`), the answers are dropped: the student may be somewhere else by then.
+   */
+  private async load(late: () => boolean = () => false): Promise<void> {
+    const me = await this.client.currentUser();
+    if (late()) return;
+    this.me = me;
     if (!this.me) return this.show('connexion');
-    this.profile = await this.client.myProfile(this.me.id);
+    const profile = await this.client.myProfile(this.me.id);
+    if (late()) return;
+    this.profile = profile;
     if (!this.profile) return this.showPseudonym();
     const [code, friends, duels] = await Promise.all([
       this.client.myCode(),
       this.client.friends(this.me.id),
       this.client.duels(),
     ]);
+    if (late()) return;
     this.friends = new Map(friends.map((friend) => [friend.id, friend]));
     this.duels = duels;
     this.find('.moi').textContent = pseudonym(this.profile);
@@ -182,6 +190,7 @@ class DefisPage {
     // Once there is a pseudonym, the account is deleted from the main view.
     this.find('.sans-pseudo').hidden = this.profile !== null;
     this.find('.pseudo').textContent = pseudonym(this.proposed);
+    this.find('.suivi-pseudo').textContent = '';
     this.show('pseudonyme');
   }
 
@@ -443,8 +452,14 @@ class DefisPage {
   /**
    * Runs a call to the server from the pseudonym screen. What happens is said beside the
    * buttons: on a phone, the status line above the box is easy to miss. The buttons wait.
+   * Work that outlasts the limit goes on, so it asks `late` before it writes or shows anything.
    */
-  private async fromPseudonym(pressed: HTMLElement, progress: string, work: () => Promise<void>): Promise<void> {
+  private async fromPseudonym(
+    pressed: HTMLElement,
+    progress: string,
+    work: (late: () => boolean) => Promise<void>,
+  ): Promise<void> {
+    let givenUp = false;
     const note = this.find('.suivi-pseudo');
     const buttons = this.root.querySelectorAll<HTMLButtonElement>('[data-vue="pseudonyme"] button');
     for (const button of buttons) button.disabled = true;
@@ -452,8 +467,9 @@ class DefisPage {
     note.textContent = progress;
     let failure = '';
     try {
-      const running = work();
-      if (!(await overWithin(running, PSEUDONYM_LIMIT_MS))) throw new SocialError('network');
+      const running = work(() => givenUp);
+      givenUp = !(await overWithin(running, PSEUDONYM_LIMIT_MS));
+      if (givenUp) throw new SocialError('network');
       await running;
     } catch (error: unknown) {
       failure = ERRORS[error instanceof SocialError ? error.kind : 'network'];
@@ -473,10 +489,14 @@ class DefisPage {
     keep.addEventListener('click', () => {
       if (!this.me) return;
       const me = this.me.id;
-      void this.fromPseudonym(keep, 'Enregistrement…', async () => {
-        if (this.profile) await this.client.changePseudonym(me, this.proposed);
-        else await this.client.createProfile(me, this.proposed);
-        await this.load();
+      const chosen = this.proposed;
+      void this.fromPseudonym(keep, 'Enregistrement…', async (late) => {
+        // An earlier save may have gone through without its answer: creating again would be refused.
+        const profile = this.profile ?? (await this.client.myProfile(me));
+        if (late()) return;
+        if (profile) await this.client.changePseudonym(me, chosen);
+        else await this.client.createProfile(me, chosen);
+        if (!late()) await this.load(late);
       });
     });
     this.find('.changer-pseudo').addEventListener('click', () => this.showPseudonym());
@@ -521,17 +541,18 @@ class DefisPage {
         leave.disabled = false;
       });
     });
-    const remove = async (): Promise<void> => {
+    const remove = async (late: () => boolean = () => false): Promise<void> => {
       await this.client.deleteAccount();
-      await this.load();
-      this.say(DELETED);
+      if (late()) return;
+      await this.load(late);
+      if (!late()) this.say(DELETED);
     };
     const confirmed = (): boolean =>
       window.confirm(
-        'Supprimer votre compte, vos amis et vos duels ? Cette action est immédiate et ne peut pas être annulée. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse.',
+        'Supprimer votre compte, vos amis, vos duels et la progression enregistrée sur le serveur ? Cette action est immédiate et ne peut pas être annulée. La progression de cet appareil est conservée. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse.',
       );
     this.find('.donnees .supprimer').addEventListener('click', () => {
-      if (confirmed()) void this.attempt(remove);
+      if (confirmed()) void this.attempt(() => remove());
     });
     const early = this.find('.sans-pseudo .supprimer');
     early.addEventListener('click', () => {
