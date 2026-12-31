@@ -2,7 +2,7 @@
 // Signing out on the duels page, with the markup of the page and a server kept in memory.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SocialError } from '../src/lib/social';
 import { DemoClient } from '../src/lib/social-demo';
 
@@ -103,4 +103,93 @@ it('takes a code after a reload or a refused resend, and forgets the last refusa
   await settle();
   expect(find('.erreur-code').textContent).toBe('');
   vi.restoreAllMocks();
+});
+
+describe('choosing the pseudonym', () => {
+  /** A new account, signed in, on the pseudonym screen. */
+  async function open(): Promise<<T extends HTMLElement>(selector: string) => T> {
+    await client.deleteAccount();
+    await client.confirmLoginCode('eleve@exemple.fr', '123456');
+    document.body.innerHTML = markup();
+    const root = document.querySelector<HTMLElement>('#defis')!;
+    await mountDefis(root);
+    const find = <T extends HTMLElement>(selector: string): T => root.querySelector<T>(selector)!;
+    expect(find('[data-vue="pseudonyme"]').hidden).toBe(false);
+    return find;
+  }
+  const buttons = ['.garder', '.relancer', '[data-vue="pseudonyme"] .supprimer'];
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it('says that it is being saved, and takes one tap only', async () => {
+    const find = await open();
+    let finish = (): void => {};
+    const save = vi
+      .spyOn(client, 'createProfile')
+      .mockImplementation(() => new Promise((resolve) => (finish = resolve)));
+    find('.garder').click();
+    find('.garder').click();
+    await settle();
+    expect(find('.suivi-pseudo').textContent).toBe('Enregistrement…');
+    for (const button of buttons) expect(find<HTMLButtonElement>(button).disabled).toBe(true);
+    expect(save).toHaveBeenCalledTimes(1);
+    save.mockRestore();
+    await client.createProfile('demo-me', { noun: 1, adjective: 1 });
+    finish();
+    await settle();
+    expect(find('[data-vue="accueil"]').hidden).toBe(false);
+    expect(find('.suivi-pseudo').textContent).toBe('');
+    for (const button of buttons) expect(find<HTMLButtonElement>(button).disabled).toBe(false);
+  });
+
+  it('says beside the buttons that saving failed, and one more tap is enough', async () => {
+    const find = await open();
+    vi.spyOn(client, 'createProfile').mockRejectedValueOnce(new SocialError('network'));
+    find('.garder').click();
+    await settle();
+    expect(find('.suivi-pseudo').textContent).toContain("n'a pas répondu");
+    find('.garder').click();
+    await settle();
+    expect(find('[data-vue="accueil"]').hidden).toBe(false);
+  });
+
+  it('says it there too when the page cannot be read after saving', async () => {
+    const find = await open();
+    vi.spyOn(client, 'friends').mockRejectedValueOnce(new SocialError('network'));
+    find('.garder').click();
+    await settle();
+    expect(find('.suivi-pseudo').textContent).toContain("n'a pas répondu");
+    find('.garder').click();
+    await settle();
+    expect(find('[data-vue="accueil"]').hidden).toBe(false);
+  });
+
+  it('gives the buttons back when the server never answers', async () => {
+    const find = await open();
+    vi.useFakeTimers();
+    vi.spyOn(client, 'createProfile').mockReturnValueOnce(new Promise(() => {}));
+    find('.garder').click();
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(find('.suivi-pseudo').textContent).toContain("n'a pas répondu");
+    expect(find<HTMLButtonElement>('.garder').disabled).toBe(false);
+  });
+
+  it('lets the student delete the account before choosing', async () => {
+    const find = await open();
+    vi.stubGlobal('confirm', () => true);
+    const remove = vi.spyOn(client, 'deleteAccount').mockRejectedValueOnce(new SocialError('network'));
+    const button = find('[data-vue="pseudonyme"] .supprimer');
+    button.click();
+    await settle();
+    expect(find('.suivi-pseudo').textContent).toContain("n'a pas répondu");
+    button.click();
+    await settle();
+    expect(remove).toHaveBeenCalledTimes(2);
+    expect(find('[data-vue="connexion"]').hidden).toBe(false);
+    expect(find('.etat').textContent).toBe('Compte supprimé.');
+    vi.unstubAllGlobals();
+  });
 });

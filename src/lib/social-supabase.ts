@@ -13,6 +13,9 @@ import {
 } from './social';
 import { AuthClient, check } from './supabase-auth';
 
+/** What Postgres answers when the row is already there. */
+const ALREADY_THERE = '23505';
+
 const present = <T>(value: T | null): value is T => value !== null;
 
 export class SocialClient extends AuthClient implements SocialApi {
@@ -21,7 +24,10 @@ export class SocialClient extends AuthClient implements SocialApi {
   }
 
   async createProfile(me: string, parts: PseudonymParts): Promise<void> {
-    check(await this.supabase.from('profiles').insert({ id: me, ...parts }));
+    const result = await this.supabase.from('profiles').insert({ id: me, ...parts });
+    // An earlier try went through and its answer was lost: the name on screen is the one to keep.
+    if (result.error?.code === ALREADY_THERE) return this.changePseudonym(me, parts);
+    check(result);
   }
 
   async changePseudonym(me: string, parts: PseudonymParts): Promise<void> {
