@@ -1,0 +1,142 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-stup-supports
+    type: qrm
+    tracks: [all]
+    stem: "Depuis le 22 décembre 2023, sur quels supports peut-on prescrire un stupéfiant ?"
+    options:
+      - { text: "Une ordonnance numérique portant un QR code", correct: true }
+      - { text: "À défaut, une ordonnance sécurisée papier", correct: true }
+      - { text: "Une ordonnance ordinaire, si la posologie est en toutes lettres" }
+      - { text: "Une ordonnance ordinaire, si le nom du pharmacien y figure" }
+    explanation: "Deux supports sont possibles : une ordonnance numérique, imprimée avec un QR code, ou, quand cela n'est pas possible, une ordonnance sécurisée papier, sur laquelle le prescripteur écrit le motif."
+    sources: [md-stup-prescription]
+
+  - id: q-securisee
+    type: qru
+    tracks: [all]
+    stem: "Une médecin fictive doit prescrire un stupéfiant, mais elle ne peut pas établir d'ordonnance numérique ce jour-là. Que fait-elle ?"
+    options:
+      - { text: "Elle rédige une ordonnance ordinaire et y ajoute la mention « stupéfiant »" }
+      - { text: "Elle rédige une ordonnance sécurisée papier et y indique, parmi les motifs admis, pourquoi elle n'est pas numérique", correct: true }
+      - { text: "Elle rédige une ordonnance sécurisée papier ; aucun motif n'est demandé si la posologie est en toutes lettres" }
+      - { text: "Elle reporte la prescription : seule l'ordonnance numérique est admise depuis 2023" }
+    explanation: "Quand l'ordonnance numérique n'est pas possible, le prescripteur rédige une ordonnance sécurisée papier (papier filigrané blanc, mentions imprimées à l'avance en bleu, numéro de lot, carré pour le nombre de médicaments prescrits) et y indique le motif, choisi dans une liste fermée : par exemple, des téléservices indisponibles."
+    sources: [md-stup-prescription, md-ordonnance-numerique-2024]
+
+  - id: q-toutes-lettres
+    type: qru
+    tracks: [all]
+    stem: "Sur une ordonnance fictive de stupéfiant, on lit : « 1 gélule 2 fois par jour, dosage 10 mg, pendant 28 jours ». Quel est le défaut de rédaction ?"
+    options:
+      - { text: "La durée de 28 jours dépasse le maximum autorisé" }
+      - { text: "Le nom du pharmacien manque, alors qu'il est exigé pour tout stupéfiant" }
+      - { text: "Le nombre d'unités par prise, le nombre de prises et le dosage devraient être écrits en toutes lettres", correct: true }
+      - { text: "La durée devrait être écrite en semaines" }
+    explanation: "Pour un stupéfiant, le prescripteur écrit en toutes lettres le nombre d'unités par prise, le nombre de prises et le dosage. Ici, ils sont en chiffres. La durée de 28 jours est le maximum autorisé, et le nom du pharmacien n'est exigé que pour quelques médicaments."
+    sources: [md-stup-prescription]
+
+  - id: q-stup-28
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif demande une ordonnance de stupéfiant « pour deux mois », car il part en voyage. Que dit la règle ?"
+    options:
+      - { text: "C'est possible, avec la mention « délivrance en une seule fois »" }
+      - { text: "C'est possible, avec une mention expresse de chevauchement" }
+      - { text: "C'est possible sur ordonnance sécurisée papier seulement" }
+      - { text: "C'est interdit : la durée de traitement prescrite ne dépasse pas 28 jours", correct: true }
+    explanation: "Il est interdit de prescrire un stupéfiant pour une durée supérieure à 28 jours ; cette durée est réduite à 14 ou à 7 jours pour certains médicaments. La mention « délivrance en une seule fois » écarte le fractionnement, pas la limite de durée. Pour le voyage, le patient emporte l'original de l'ordonnance, se renseigne sur les règles du pays et demande l'autorisation de transport nécessaire ; au-delà de la durée maximale, il organise la suite de son traitement sur place."
+    sources: [md-stup-prescription, md-stup-transport]
+
+  - id: q-methadone-sirop
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un médecin fictif d'un centre d'addictologie prescrit de la méthadone en sirop. D'après le tableau de Meddispar du 14 novembre 2025, quelles limites s'appliquent ?"
+    options:
+      - { text: "28 jours au plus, sans fractionnement" }
+      - { text: "28 jours au plus, par fractions de 14 jours" }
+      - { text: "14 jours au plus, par fractions de 7 jours, avec le nom du pharmacien sur l'ordonnance", correct: true }
+      - { text: "7 jours au plus, sans fractionnement" }
+    explanation: "Pour la méthadone en sirop, la durée maximale est réduite à 14 jours, la délivrance se fait par fractions de 7 jours, et le nom du pharmacien figure sur l'ordonnance. En gélules, la durée maximale est de 28 jours, toujours par fractions de 7 jours."
+    sources: [md-tableau-stup, md-stup-prescription]
+
+  - id: q-calcul-fractions
+    type: calcul
+    tracks: [all]
+    stem: "Une ordonnance fictive de stupéfiant prévoit une délivrance par fractions de 7 jours. Le patient revient chercher la deuxième fraction en retard : le délai de 3 jours est dépassé, et 5 jours de cette fraction sont déjà écoulés. Pour combien de jours le pharmacien peut-il délivrer cette fraction ?"
+    answer: "2"
+    explanation: "Passé le délai de 3 jours après la fin de la fraction précédente, le pharmacien ne délivre que pour la durée de la fraction qui reste à courir : 7 − 5 = 2 jours."
+    sources: [md-stup-delivrance]
+
+  - id: q-delai-presentation
+    type: qru
+    tracks: [all]
+    stem: "M. D., patient fictif, reçoit le même jour deux ordonnances : l'une pour un stupéfiant, prescrit pour 28 jours sans fractionnement, l'autre pour du tramadol par voie orale, assimilé stupéfiant. Il se présente à la pharmacie dix jours plus tard. Que se passe-t-il ?"
+    options:
+      - { text: "Les deux ordonnances sont exécutées en totalité" }
+      - { text: "Le stupéfiant n'est délivré que pour la durée qui reste à courir ; le tramadol est délivré normalement", correct: true }
+      - { text: "Aucune des deux ne peut plus être exécutée" }
+      - { text: "Le tramadol n'est délivré que pour la durée qui reste à courir ; le stupéfiant est délivré normalement" }
+    explanation: "Une ordonnance de stupéfiant n'est exécutée en totalité que si elle est présentée dans les 3 jours qui suivent sa date ; au-delà, le pharmacien délivre pour la durée restante. Pour un assimilé stupéfiant, le délai de présentation reste de 3 mois."
+    sources: [md-stup-delivrance, md-tableau-assimiles]
+
+  - id: q-chevauchement
+    type: qru
+    tracks: [all]
+    stem: "Mme L., patiente fictive, a reçu de son médecin une ordonnance de stupéfiant pour 28 jours. Au vingtième jour, elle lui demande une nouvelle ordonnance du même médicament. Que dit la règle ?"
+    options:
+      - { text: "Le médecin ne peut pas la rédiger pour la période déjà couverte, sauf mention expresse du chevauchement", correct: true }
+      - { text: "Le médecin peut la rédiger sans rien préciser, puisque c'est le même prescripteur" }
+      - { text: "Le médecin ne peut la rédiger qu'avec la mention « délivrance en une seule fois »" }
+      - { text: "Seul un médecin hospitalier peut la rédiger" }
+    explanation: "Une nouvelle ordonnance de stupéfiant ne peut être ni établie ni exécutée par les mêmes praticiens pendant la période déjà couverte par la précédente, sauf si le prescripteur en décide autrement par une mention expresse indiquant le chevauchement. Attention à la date : le délai de 3 jours pour présenter la nouvelle ordonnance part du jour où elle est établie, pas de la fin de la précédente."
+    sources: [md-stup-prescription, md-stup-delivrance]
+
+  - id: q-nom-pharmacien
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un médecin fictif prescrit de la méthadone. Quelle mention, propre à quelques médicaments, conditionne la prise en charge par l'assurance maladie ?"
+    options:
+      - { text: "La durée de chaque fraction" }
+      - { text: "Le nom du pharmacien chargé de la délivrance", correct: true }
+      - { text: "Le motif du recours à l'ordonnance papier" }
+      - { text: "La date des derniers examens de surveillance" }
+    explanation: "Pour la buprénorphine orale à haut dosage, la méthadone et le méthylphénidate, le patient indique à son médecin, à chaque prescription, le nom du pharmacien qui délivrera ; le médecin l'inscrit sur l'ordonnance. La liste de 2008 nomme aussi le flunitrazépam, dont la spécialité n'est plus commercialisée."
+    sources: [md-stup-prescription]
+
+  - id: q-reeducation
+    type: qru
+    tracks: [reeducation]
+    stem: "Un masseur-kinésithérapeute fictif reçoit un patient qui lui montre une ordonnance sécurisée, où la posologie est écrite en toutes lettres. Que peut-il en déduire ?"
+    options:
+      - { text: "Que le patient reçoit probablement un stupéfiant ou un assimilé, sans savoir lequel", correct: true }
+      - { text: "Que l'ordonnance est celle d'un médicament d'exception" }
+      - { text: "Que le médicament est forcément de la morphine" }
+      - { text: "Que le médicament est réservé à l'usage hospitalier" }
+    explanation: "Le papier sécurisé et la posologie en toutes lettres font penser à un stupéfiant ou à un assimilé, sans dire lequel des deux : il faut chercher le nom du médicament. Un QR code, lui, se trouve sur toute ordonnance numérique."
+    sources: [md-stup-prescription, onp-ordonnance-numerique]
+
+  - id: q-codeine-duree
+    type: qru
+    tracks: [odontologie, medecine, maieutique, pharmacie]
+    stem: "Une chirurgienne-dentiste fictive prescrit de la codéine associée au paracétamol après une extraction. Pour combien de temps au plus ?"
+    options:
+      - { text: "3 jours", correct: true }
+      - { text: "14 jours" }
+      - { text: "28 jours" }
+      - { text: "12 semaines" }
+    explanation: "12 semaines est le plafond d'une ordonnance de codéine, pas la durée du traitement d'une douleur aiguë. Le résumé des caractéristiques du produit limite l'association de paracétamol et de codéine à 3 jours. Les 14 jours sont le maximum que l'ANSM demande pour le tramadol dans une douleur aiguë."
+    sources: [rcp-codeine, ansm-tramadol-2024, md-tableau-assimiles]
+
+  - id: q-fraction-suivante
+    type: qru
+    tracks: [infirmier, pharmacie]
+    stem: "Un patient fictif reçoit son stupéfiant par fractions de 7 jours. Sa première fraction se termine le 8 mars. Jusqu'à quand peut-il présenter l'ordonnance pour recevoir la deuxième en entier ?"
+    options:
+      - { text: "Jusqu'au 8 mars, sinon l'ordonnance est perdue" }
+      - { text: "Dans les 3 jours qui suivent le 8 mars", correct: true }
+      - { text: "Dans les 3 mois qui suivent la date de l'ordonnance" }
+      - { text: "Quand il veut, dans les 28 jours" }
+    explanation: "Chaque fraction n'est délivrée en totalité que si l'ordonnance est présentée dans les 3 jours qui suivent la fin de la fraction précédente. Plus tard, le pharmacien ne délivre que pour la durée qui reste."
+    sources: [md-stup-delivrance]
