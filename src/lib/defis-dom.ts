@@ -102,6 +102,7 @@ class DefisPage {
   private show(view: string): void {
     this.view = view;
     this.say('');
+    if (view !== 'connexion') this.find('.erreur-code').textContent = '';
     for (const section of this.root.querySelectorAll<HTMLElement>('[data-vue]')) {
       section.hidden = section.dataset.vue !== view;
     }
@@ -426,6 +427,22 @@ class DefisPage {
     this.show('resultat');
   }
 
+  /**
+   * After a code was accepted. The sign-in announces itself too, and a late answer may find the
+   * student in a duel: an account already on the page is left as it is.
+   */
+  private async showSignedIn(): Promise<void> {
+    if (this.view !== 'connexion') return;
+    try {
+      await this.load();
+    } catch (error: unknown) {
+      if (this.view !== 'connexion') return;
+      // The form says it beside the field: the reading of the announcement said to try again.
+      this.say('');
+      throw error;
+    }
+  }
+
   private wireSignIn(): void {
     const send = this.find<HTMLFormElement>('form.envoi');
     const confirm = this.find<HTMLFormElement>('form.code');
@@ -455,7 +472,7 @@ class DefisPage {
         this.say('');
         return this.client.confirmLoginCode(email(), code);
       },
-      signedIn: () => this.load(),
+      signedIn: () => this.showSignedIn(),
       explain,
     });
     this.find('.autre-adresse').addEventListener('click', () => {

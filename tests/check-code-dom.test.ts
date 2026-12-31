@@ -94,6 +94,21 @@ it('gives up on a silent server, and still shows the account if the code is acce
   expect(page.busy()).toEqual([false, false]);
 });
 
+it('keeps saying that the reader is signed in when the code tried again is refused', async () => {
+  vi.useFakeTimers();
+  const { requests, check } = slowServer();
+  const page = mount(check, vi.fn(() => Promise.reject(new Error('lost'))));
+  await page.submit();
+  await vi.advanceTimersByTimeAsync(CHECK_LIMIT_MS);
+  await settle();
+  await page.submit();
+  requests[0]!.accept();
+  await settle();
+  requests[1]!.refuse();
+  await settle();
+  expect(page.problem()).toContain('Vous êtes connecté');
+});
+
 it('ignores a refusal that comes late', async () => {
   vi.useFakeTimers();
   const { requests, check } = slowServer();

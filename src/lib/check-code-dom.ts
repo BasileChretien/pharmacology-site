@@ -15,7 +15,10 @@ export interface CheckCodeForm {
   /** Holds the field of the code, `.suivi-code`, `.erreur-code` and the buttons. */
   form: HTMLFormElement;
   check: (code: string) => Promise<void>;
-  /** Shows the account. Also called when the server accepts the code after the form gave up. */
+  /**
+   * Shows the account, and empties `.erreur-code` whenever it does. Also called when the server
+   * accepts the code after the form gave up: the account may be on the page already.
+   */
   signedIn: () => Promise<void>;
   /** Why the server refused, in the words of the page. */
   explain: (error: unknown) => string;
@@ -32,8 +35,8 @@ export function wireCheckCode({ form, check, signedIn, explain }: CheckCodeForm)
   if (!input || !note || !problem) return;
   const buttons = form.querySelectorAll<HTMLButtonElement>('button');
   let checking = false;
-  /** An earlier code, accepted late, put the account on the page while this one was checked. */
-  let shownLate = false;
+  /** An earlier request was accepted while this one was checked: a refusal of this one says nothing. */
+  let acceptedLate = false;
 
   const setChecking = (on: boolean): void => {
     checking = on;
@@ -59,8 +62,8 @@ export function wireCheckCode({ form, check, signedIn, explain }: CheckCodeForm)
   }
 
   async function showLate(): Promise<void> {
+    acceptedLate = true;
     const failure = await tryShowing();
-    shownLate = failure === null;
     problem!.textContent = failure ?? '';
   }
 
@@ -85,11 +88,11 @@ export function wireCheckCode({ form, check, signedIn, explain }: CheckCodeForm)
     const code = input!.value;
     if (!isLoginCode(code)) return refuse(LOGIN_CODE_MISSING);
     problem!.textContent = '';
-    shownLate = false;
+    acceptedLate = false;
     setChecking(true);
     const failure = await trySigningIn(code);
     setChecking(false);
-    if (failure !== null && !shownLate) refuse(failure);
+    if (failure !== null && !acceptedLate) refuse(failure);
   }
 
   form.addEventListener('submit', (event) => {

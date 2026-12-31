@@ -288,6 +288,7 @@ export function mountAccount(
     const address = find('.adresse');
     if (address) address.textContent = user.email;
     const wasActive = before === me && !typedHere;
+    if (codeError) codeError.textContent = '';
     show('connecte');
     markReady();
     // Not waited for: a silent server would hold up every later reading of the session.
