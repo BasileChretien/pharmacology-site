@@ -1,0 +1,86 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-surexposition
+    type: qru
+    tracks: [all]
+    stem: "Mme C., 88 ans, prend depuis des années un médicament à la dose prescrite, qui est normale. Elle présente des signes toxiques. Sa dose avait été adaptée à ses reins, et personne ne s'est trompé, mais son organisme élimine moins bien le médicament depuis peu. Quel mot du Collège décrit cette situation ?"
+    options:
+      - { text: "Une erreur médicamenteuse avérée" }
+      - { text: "Un mésusage" }
+      - { text: "Une surexposition", correct: true }
+      - { text: "Un abus" }
+    explanation: "En dehors des actes volontaires, un surdosage a deux origines : une erreur humaine ou liée au matériel, ou une situation qui fait monter la concentration du médicament alors que la dose est normale. Dans ce second cas, le Collège parle de surexposition. La personne âgée y est exposée, car elle élimine moins bien les médicaments. Si l'on avait su que ses reins fonctionnaient moins bien sans réduire la dose, ce serait une erreur."
+    sources: [cnpm-surdosage]
+
+  - id: q-antidote
+    type: qru
+    tracks: [all]
+    stem: "Devant un surdosage, que dit le Collège de l'emploi d'un antidote ?"
+    options:
+      - { text: "Il se donne dès qu'un surdosage est soupçonné, quel que soit le médicament" }
+      - { text: "Il n'est pas systématique : utilisé sans précaution, il peut aggraver l'état du patient", correct: true }
+      - { text: "Il se donne seulement quand les signes de toxicité sont apparus" }
+      - { text: "Il se donne à la place de l'arrêt du médicament, s'il en existe un" }
+    explanation: "La prise en charge repose sur l'arrêt du médicament en cause, avec une surveillance, et sur la lutte contre les effets toxiques. Des antidotes existent, comme la N-acétylcystéine dans le surdosage en paracétamol. Leur emploi n'est pas systématique : sans précaution, un antidote peut aggraver l'état du patient. Mais quand un antidote est indiqué, on n'attend pas les signes : la N-acétylcystéine se donne le plus tôt possible, si possible avant la dixième heure."
+    sources: [cnpm-surdosage, rcp-doliprane]
+
+  - id: q-surdosage-sans-signe
+    type: qru
+    tracks: [all]
+    stem: "Mme L. s'aperçoit chez elle qu'elle a pris, par erreur, beaucoup trop de paracétamol il y a trois heures. Elle se sent bien. Que doit-elle faire ?"
+    options:
+      - { text: "Attendre le lendemain, et consulter si des signes apparaissent" }
+      - { text: "Se faire vomir, puis boire du lait" }
+      - { text: "Arrêter le médicament : si le surdosage était grave, elle aurait déjà des signes" }
+      - { text: "Arrêter le médicament et aller tout de suite à l'hôpital, même sans signe", correct: true }
+    explanation: "Un surdosage en paracétamol peut ne presque rien donner au début : le foie s'altère 12 à 48 heures après la prise. Le RCP demande un transfert immédiat à l'hôpital, même sans signe. L'antidote, la N-acétylcystéine, se donne le plus tôt possible, si possible avant la dixième heure. On ne fait pas vomir, et le lait n'est pas un antidote. Un centre antipoison ou le 15 aide à organiser la suite."
+    sources: [rcp-doliprane, centres-antipoison]
+
+  - id: q-surdosage-officiel
+    type: qru
+    tracks: [all]
+    stem: "Selon les bonnes pratiques de pharmacovigilance, à quoi compare-t-on la quantité administrée pour parler de surdosage ?"
+    options:
+      - { text: "À la dose que la personne prend d'habitude" }
+      - { text: "À la dose maximale recommandée par le RCP", correct: true }
+      - { text: "À la dose qui provoque des signes toxiques" }
+      - { text: "À la dose écrite sur l'ordonnance" }
+    explanation: "Il y a surdosage quand la quantité administrée, par prise ou cumulée, dépasse la dose maximale recommandée par le RCP. Les signes ne sont pas dans la définition : un surdosage peut ne rien donner au début."
+    sources: [ansm-bppv, rcp-doliprane]
+
+  - id: q-geste-volontaire
+    type: qru
+    tracks: [all]
+    stem: "M. D., fictif, appelle un ami : il vient d'avaler exprès une boîte de comprimés. Il se sent bien. Que fait l'ami, selon le conseil du site ?"
+    options:
+      - { text: "Il attend les premiers signes, puis il appelle le 15" }
+      - { text: "Il lui dit de se faire vomir" }
+      - { text: "Il appelle le 15 tout de suite, même si M. D. va bien", correct: true }
+      - { text: "Il lui conseille d'en parler à son médecin le lendemain" }
+    explanation: "Un geste volontaire est une urgence, même sans signe. Après une tentative de suicide, la HAS oriente l'enfant et l'adolescent vers un service d'urgence ; étendre cette règle à l'adulte, et passer par le 15, sont des conseils du site. L'ami reste en ligne avec M. D. jusqu'à ce que quelqu'un soit près de lui. On ne fait pas vomir."
+    sources: [has-suicidaire-2021, centres-antipoison]
+
+  - id: q-flumazenil
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive a pris des benzodiazépines et un antidépresseur tricyclique. Elle a des signes d'intoxication grave par le tricyclique. Que penser du flumazénil ?"
+    options:
+      - { text: "Il est contre-indiqué", correct: true }
+      - { text: "Il est indiqué, car elle a pris des benzodiazépines" }
+      - { text: "Il est indiqué, à demi-dose" }
+      - { text: "Il se donne après l'arrivée des convulsions" }
+    explanation: "Le flumazénil est contre-indiqué s'il y a des signes d'intoxication grave par un antidépresseur tricyclique ou tétracyclique : il peut déclencher des convulsions. Les experts français l'excluent même sans signe, dès qu'un tricyclique a été pris. Un antidote ne se donne pas systématiquement."
+    sources: [rcp-flumazenil, cnpm-surdosage, srlf-2020]
+
+  - id: q-qui-appeler-inconscient
+    type: qru
+    tracks: [all]
+    stem: "Au domicile, une personne qui a pris trop de médicaments est inconsciente. Elle respire normalement. Que fait-on ?"
+    options:
+      - { text: "On appelle un centre antipoison, puis on attend son avis" }
+      - { text: "On la met sur le côté et on appelle le 15 ou le 112", correct: true }
+      - { text: "On la fait boire pour diluer le médicament" }
+      - { text: "On commence un massage cardiaque" }
+    explanation: "Inconsciente, elle relève du 15 ou du 112. Elle respire normalement : on la met sur le côté. Le massage cardiaque est pour une personne qui ne répond pas et ne respire pas, ou pas normalement. On ne donne rien à boire."
+    sources: [centres-antipoison, psc-2026]

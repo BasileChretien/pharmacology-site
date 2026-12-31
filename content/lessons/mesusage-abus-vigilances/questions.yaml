@@ -1,0 +1,142 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-mesusage
+    type: qru
+    tracks: [all]
+    stem: "Un médicament est utilisé volontairement en dehors de son autorisation, dans un but médical, mais de façon inappropriée au regard des recommandations. Comment appelle-t-on cet usage ?"
+    options:
+      - { text: "Une erreur médicamenteuse" }
+      - { text: "Un mésusage", correct: true }
+      - { text: "Un usage hors AMM" }
+      - { text: "Un abus" }
+    explanation: "Le mésusage est un usage non conforme à l'autorisation et aux recommandations, intentionnel, dans un but médical, et inapproprié. L'usage hors AMM est lui aussi intentionnel, mais approprié au regard des données acquises de la science. L'erreur médicamenteuse n'est pas intentionnelle."
+    sources: [ansm-bppv]
+
+  - id: q-classer-mesusage
+    type: qru
+    tracks: [all]
+    stem: "Un médecin prescrit un médicament pour soigner un patient, dans une situation que son AMM ne prévoit pas et que les recommandations déconseillent. Il le sait, mais le patient réclame ce traitement. Comment qualifier cet usage ?"
+    options:
+      - { text: "Une erreur médicamenteuse" }
+      - { text: "Un usage hors AMM" }
+      - { text: "Un mésusage", correct: true }
+      - { text: "Un usage détourné" }
+    explanation: "L'usage est voulu : ce n'est pas une erreur. Il a un but médical, mais il n'est conforme ni à l'autorisation ni aux recommandations, et il est inapproprié : c'est un mésusage. Il serait un usage hors AMM s'il était approprié au regard des données acquises de la science. Un usage détourné a un but récréatif, frauduleux ou lucratif."
+    sources: [ansm-bppv]
+
+  - id: q-classer-hors-amm
+    type: qru
+    tracks: [all]
+    stem: "Une pédiatre prescrit à un enfant un médicament dont l'AMM ne mentionne que l'adulte. Elle le fait en connaissance de cause, en suivant les données scientifiques disponibles pour cette situation. Comment qualifier cet usage ?"
+    options:
+      - { text: "Un usage hors AMM", correct: true }
+      - { text: "Un mésusage" }
+      - { text: "Une erreur médicamenteuse avérée" }
+      - { text: "Un usage détourné" }
+    explanation: "L'usage n'est pas conforme à l'autorisation, il est intentionnel, et il est approprié au regard des données acquises de la science : c'est un usage hors AMM. S'il était inapproprié, ce serait un mésusage. Un usage détourné a un but récréatif, frauduleux ou lucratif."
+    sources: [ansm-bppv]
+
+  - id: q-classer-detourne
+    type: qru
+    tracks: [all]
+    stem: "Un homme falsifie des ordonnances pour obtenir un médicament psychoactif qu'il revend. Quel mot des bonnes pratiques de pharmacovigilance décrit cette utilisation ?"
+    options:
+      - { text: "Un mésusage" }
+      - { text: "Un usage hors AMM" }
+      - { text: "Un usage détourné", correct: true }
+      - { text: "Une exposition professionnelle" }
+    explanation: "L'usage détourné est la consommation d'un médicament à des fins récréatives, ou sa prescription, son commerce ou toute autre utilisation à des fins frauduleuses ou lucratives. Le mésusage, lui, a un but médical."
+    sources: [ansm-bppv]
+
+  - id: q-erreur-intention
+    type: qru
+    tracks: [all]
+    stem: "Qu'est-ce qui distingue une erreur médicamenteuse d'un mésusage ?"
+    options:
+      - { text: "L'erreur n'est pas intentionnelle", correct: true }
+      - { text: "L'erreur entraîne un effet indésirable, le mésusage non" }
+      - { text: "L'erreur concerne l'administration, le mésusage la prescription" }
+      - { text: "L'erreur est le fait d'un professionnel, le mésusage celui d'un patient" }
+    explanation: "L'erreur médicamenteuse est l'omission ou la réalisation non intentionnelle d'un acte ; le mésusage est intentionnel. Une erreur peut ne pas entraîner d'effet indésirable, et survenir à toute étape, de la prescription à l'administration."
+    sources: [ansm-bppv, cnpm-surdosage]
+
+  - id: q-addictovigilance
+    type: qru
+    tracks: [all]
+    stem: "Un médecin constate chez un patient un abus grave d'un médicament psychoactif. À quel centre ce cas se déclare-t-il ?"
+    options:
+      - { text: "Au centre régional de pharmacovigilance (CRPV)" }
+      - { text: "Au centre antipoison" }
+      - { text: "Au centre d'évaluation et d'information sur la pharmacodépendance-addictovigilance (CEIP-A)", correct: true }
+      - { text: "À un service d'addictologie" }
+    explanation: "Les cas d'abus grave et de pharmacodépendance grave liés à une substance psychoactive se déclarent au CEIP-A. Les médecins, chirurgiens-dentistes, sages-femmes et pharmaciens en ont l'obligation. Le CRPV reçoit les effets indésirables des médicaments. Le réseau des CEIP-A est distinct des services d'addictologie, qui soignent."
+    sources: [ansm-declarer-pro, ansm-vigilances, cnpm-addictovigilance]
+
+  - id: q-pharmacodependance
+    type: qroc
+    tracks: [all]
+    stem: "Quel mot, formé sur « pharmaco », désigne l'état dans lequel l'usage d'une substance psychoactive devient hautement prioritaire, avec un désir obsessionnel de se la procurer et de la prendre ?"
+    answer: "pharmacodépendance"
+    explanation: "La pharmacodépendance est un ensemble de phénomènes comportementaux, cognitifs et physiologiques dans lesquels l'usage d'une substance psychoactive devient hautement prioritaire. L'addictovigilance surveille le risque d'abus, d'usage détourné et de pharmacodépendance."
+    sources: [ansm-bppv, ansm-vigilances]
+
+  - id: q-vigilance-produit
+    type: qru
+    tracks: [all]
+    stem: "Dans un hôpital, une pompe à perfusion s'arrête sans alarme. Le médicament perfusé n'est pas en cause. De quelle vigilance cet incident relève-t-il ?"
+    options:
+      - { text: "La pharmacovigilance" }
+      - { text: "La matériovigilance", correct: true }
+      - { text: "L'hémovigilance" }
+      - { text: "La réactovigilance" }
+    explanation: "La matériovigilance porte sur les dispositifs médicaux, dont fait partie une pompe à perfusion. On s'assure d'abord que le patient reçoit bien son traitement. Dans un établissement de santé, on s'adresse ensuite au correspondant local de matériovigilance ; déclarer un incident grave, ou un risque d'incident grave, est une obligation. La réactovigilance concerne les dispositifs de diagnostic in vitro, et l'hémovigilance les produits sanguins labiles."
+    sources: [ansm-vigilances, ansm-declarer-pro, ansm-mrv-guide-2025]
+
+  - id: q-ide-transfusion
+    type: qru
+    tracks: [infirmier]
+    stem: "Dix minutes après le début d'une transfusion, le receveur a des frissons et mal au dos. Que fait l'infirmier ?"
+    options:
+      - { text: "Il arrête la transfusion, garde la voie veineuse et appelle le médecin ; puis il prévient le correspondant d'hémovigilance", correct: true }
+      - { text: "Il ralentit la transfusion et appelle le médecin ; il prévient le correspondant d'hémovigilance si les signes persistent" }
+      - { text: "Il prévient d'abord le correspondant d'hémovigilance, qui décide s'il faut arrêter la transfusion" }
+      - { text: "Il arrête la transfusion, retire la voie veineuse et prévient le correspondant de matériovigilance" }
+    explanation: "Face à un effet indésirable, l'interruption immédiate de la transfusion est obligatoire, ainsi que le maintien de la voie veineuse en attendant l'avis du médecin. La déclaration vient ensuite. Tout effet indésirable survenu chez un receveur de produits sanguins labiles se signale sans délai, et au plus tard dans les huit heures, au correspondant d'hémovigilance de l'établissement. Le correspondant de matériovigilance reçoit les incidents liés aux dispositifs médicaux."
+    sources: [instruction-transfusion-2026, sfts-hemovigilance-2019, ansm-declarer-pro]
+
+  - id: q-odo-abus
+    type: qru
+    tracks: [odontologie]
+    stem: "Un chirurgien-dentiste comprend qu'un patient consulte plusieurs cabinets pour obtenir un antalgique psychoactif, qu'il prend en grande quantité, avec un retentissement grave sur sa santé. Quelle est sa position ?"
+    options:
+      - { text: "Il peut le signaler au CEIP-A, mais seuls les médecins y sont obligés" }
+      - { text: "Il a l'obligation de signaler ce cas d'abus grave au CEIP-A", correct: true }
+      - { text: "Il a l'obligation de le signaler, mais au CRPV, comme un effet indésirable" }
+      - { text: "Il n'a rien à signaler tant qu'il n'a pas lui-même prescrit l'antalgique" }
+    explanation: "Les médecins, chirurgiens-dentistes, sages-femmes et pharmaciens ont l'obligation de signaler les cas d'abus grave et de pharmacodépendance grave liés à une substance psychoactive. Le signalement va au CEIP-A."
+    sources: [ansm-declarer-pro]
+
+  - id: q-reed-dispositif
+    type: qru
+    tracks: [reeducation]
+    stem: "Dans un centre de rééducation qui est un établissement de santé, un kinésithérapeute constate qu'un appareil utilisé pour les soins a gravement blessé un patient. Le patient est pris en charge. Que doit faire ensuite le kinésithérapeute ?"
+    options:
+      - { text: "Il peut le signaler au CRPV, s'il le juge utile" }
+      - { text: "Il doit le déclarer au correspondant local de matériovigilance", correct: true }
+      - { text: "Il peut le signaler au correspondant local de matériovigilance, mais rien ne l'y oblige" }
+      - { text: "Il n'a rien à faire : c'est au fabricant de déclarer" }
+    explanation: "On s'occupe d'abord du patient. Ensuite, déclarer un incident grave lié à un dispositif médical, ou un risque d'incident grave, est une obligation pour tout professionnel de santé ; un incident non grave peut aussi être signalé. Dans un établissement de santé, on passe par le correspondant local de matériovigilance ; ailleurs, par le portail signalement.social-sante.gouv.fr."
+    sources: [ansm-mrv-guide-2025, ansm-declarer-pro]
+
+  - id: q-nutrivigilance
+    type: qru
+    tracks: [all]
+    stem: "Un complément alimentaire semble avoir provoqué un effet indésirable. De quelle vigilance cela relève-t-il ?"
+    options:
+      - { text: "La pharmacovigilance, au CRPV" }
+      - { text: "La biovigilance, à l'Agence de la biomédecine" }
+      - { text: "La nutrivigilance, à l'Anses", correct: true }
+      - { text: "La réactovigilance, à l'ANSM" }
+    explanation: "La nutrivigilance porte sur les compléments alimentaires et certains aliments. Elle revient à l'Anses. Les professionnels et les particuliers peuvent déclarer."
+    sources: [onp-nutrivigilance]
