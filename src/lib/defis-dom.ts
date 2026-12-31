@@ -3,16 +3,13 @@
 import { DUEL_SIZE, compare, draw, inviteMessage, pendingLabel, eligible, outcomeMessage, resolve, scoreLine, type DuelLesson } from './duel';
 import { el, playDuel, recap, scoreboard, type Players } from './duel-play-dom';
 import type { Question } from './schemas';
+import { wireSendCode } from './send-code-dom';
 import {
-  EMAIL_INCOMPLETE,
   SocialError,
   formatCode,
-  isEmail,
   isLoginCode,
   linkProblem,
   LOGIN_CODE_MISSING,
-  loginCodeAtHand,
-  loginMessageSent,
   markAnswered,
   normaliseCode,
   pseudonym,
@@ -44,6 +41,8 @@ const ERRORS: Record<SocialErrorKind, string> = {
 const RELOAD_EVERY_MS = 60_000;
 /** How long the pseudonym screen waits for the server before it gives its buttons back. */
 const PSEUDONYM_LIMIT_MS = 15_000;
+/** The same, for deleting the account from « Mes données ». */
+const DELETING_LIMIT_MS = 15_000;
 const DELETED = 'Compte supprimé.';
 const SENT_NOT_SHOWN = "Duel bien envoyé, mais son résultat n'a pas pu être affiché. Il apparaîtra dans vos duels.";
 const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
@@ -430,23 +429,16 @@ class DefisPage {
       sentTo.textContent = sentence;
       codeInput.value = '';
       codeError.textContent = '';
+      this.say('');
       send.hidden = true;
       confirm.hidden = false;
       sentTo.focus();
     };
-    send.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!isEmail(email())) return this.say(EMAIL_INCOMPLETE);
-      void this.attempt(async () => {
-        await this.client.sendLoginCode(email(), `${location.origin}${location.pathname}`);
-        askForCode(loginMessageSent(email()));
-      });
-    });
-    // A phone may reload the page while the student reads the message: the code stays usable.
-    this.find('.deja-code').addEventListener('click', () => {
-      if (!isEmail(email())) return this.say(EMAIL_INCOMPLETE);
-      this.say('');
-      askForCode(loginCodeAtHand(email()));
+    wireSendCode({
+      form: send,
+      send: (address, returnTo) => this.client.sendLoginCode(address, returnTo),
+      askForCode,
+      explain: (error) => ERRORS[error instanceof SocialError ? error.kind : 'network'],
     });
     confirm.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -575,8 +567,18 @@ class DefisPage {
       window.confirm(
         'Supprimer votre compte, vos amis, vos duels et la progression enregistrée sur le serveur ? Cette action est immédiate et ne peut pas être annulée. La progression de cet appareil est conservée. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse.',
       );
-    this.find('.donnees .supprimer').addEventListener('click', () => {
-      if (confirmed()) void this.attempt(remove);
+    const late = this.find<HTMLButtonElement>('.donnees .supprimer');
+    late.addEventListener('click', () => {
+      if (!confirmed()) return;
+      late.disabled = true;
+      void this.attempt(async () => {
+        this.say('Suppression en cours…');
+        const removal = remove();
+        if (!(await overWithin(removal, DELETING_LIMIT_MS))) throw new SocialError('network');
+        await removal;
+      }).finally(() => {
+        late.disabled = false;
+      });
     });
     const early = this.find('.sans-pseudo .supprimer');
     early.addEventListener('click', () => {

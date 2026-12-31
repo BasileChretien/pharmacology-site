@@ -125,7 +125,7 @@ export function isLoginCode(typed: string): boolean {
   return /^\d{6,10}$/.test(typed.replace(/\s/g, ''));
 }
 
-export const LOGIN_CODE_MISSING = 'Saisissez le code complet reçu par e-mail : au moins six chiffres, sans lettre.';
+export const LOGIN_CODE_MISSING = 'Saisissez le code reçu par e-mail : uniquement des chiffres, entre six et dix.';
 
 /** `expired` covers a link used before: the service gives both the same code. */
 export type LinkProblem = 'expired' | 'failed';

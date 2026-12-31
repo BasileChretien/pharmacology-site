@@ -1,13 +1,10 @@
 // The optional account on the review page: sign in by e-mail, keep the progress of this
 // device and of the server in step, stop, sign out, delete the account.
 import type { KeyValueStore } from './progress-store';
+import { wireSendCode } from './send-code-dom';
 import {
-  EMAIL_INCOMPLETE,
-  isEmail,
   isLoginCode,
   LOGIN_CODE_MISSING,
-  loginCodeAtHand,
-  loginMessageSent,
   SocialError,
   type SocialErrorKind,
 } from './social';
@@ -70,11 +67,14 @@ export function forgetLastAccount(store: KeyValueStore): void {
 /** Answers come in bursts: one write a little after the last of them. */
 export const SEND_DELAY_MS = 4000;
 
-/** How long signing out waits for the last sync: the cards stay on the device anyway. */
+/** How long signing out, or deleting the account, waits for the last sync: the cards stay on the device anyway. */
 const LAST_SYNC_LIMIT_MS = 4000;
 
 /** How long erasing waits for the server's answer. */
 const ERASING_LIMIT_MS = 10_000;
+
+/** How long the page waits for the account to be deleted before it says that nothing came back. */
+const DELETING_LIMIT_MS = 15_000;
 
 const ERRORS: Partial<Record<SocialErrorKind, string>> = {
   bad_login_code: 'Ce code de connexion est faux ou a expiré. Demandez-en un nouveau.',
@@ -86,6 +86,7 @@ const NO_ANSWER = "Le serveur n'a pas répondu. Vérifiez votre connexion, puis 
 const SYNC_LATER =
   "Le serveur n'a pas répondu. Votre progression reste sur cet appareil et sera envoyée à la prochaine synchronisation.";
 const SIGNING_OUT = 'Déconnexion en cours…';
+const DELETING = 'Suppression en cours…';
 const hour = new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short' });
 
 export function mountAccount(
@@ -316,22 +317,14 @@ export function mountAccount(
     sentTo?.focus();
   }
 
-  // A phone may reload the page while the student reads the message: the code stays usable.
-  find('.deja-code')?.addEventListener('click', () => {
-    const email = emailInput?.value ?? '';
-    if (!isEmail(email)) return say(EMAIL_INCOMPLETE);
-    askForCode(loginCodeAtHand(email));
-  });
-
-  send?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const email = emailInput?.value ?? '';
-    if (!isEmail(email)) return say(EMAIL_INCOMPLETE);
-    void attempt(async () => {
-      await api.sendLoginCode(email, `${location.origin}${location.pathname}`);
-      askForCode(loginMessageSent(email));
+  if (send) {
+    wireSendCode({
+      form: send,
+      send: (email, returnTo) => api.sendLoginCode(email, returnTo),
+      askForCode,
+      explain: (error) => explain(error, NO_ANSWER),
     });
-  });
+  }
 
   confirm?.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -400,18 +393,41 @@ export function mountAccount(
     });
   });
 
-  find('.supprimer-compte')?.addEventListener('click', () => {
+  /** Even late, past the limit of the button: the page then has no account left to show. */
+  async function removeAccount(user: string | null): Promise<void> {
+    await api.deleteAccount();
+    // Again: the reader may have asked for a sync meanwhile.
+    abandonSync();
+    if (linked() === user) setLinked(null);
+    await refresh();
+    say('Compte supprimé. Votre progression reste sur cet appareil.');
+  }
+
+  const remove = find<HTMLButtonElement>('.supprimer-compte');
+  remove?.addEventListener('click', () => {
     const sure = hooks.ask(
       'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse. La progression de cet appareil est conservée.',
     );
     if (!sure) return;
+    remove.disabled = true;
+    say(DELETING);
     void attempt(async () => {
       stopTimer();
-      await running;
-      await api.deleteAccount();
-      setLinked(null);
-      await refresh();
-      say('Compte supprimé. Votre progression reste sur cet appareil.');
+      // A sync left behind brings nothing back: the server refuses a write without its account.
+      if (running) await overWithin(running, LAST_SYNC_LIMIT_MS);
+      abandonSync();
+      say(DELETING);
+      try {
+        const removal = removeAccount(me);
+        if (!(await overWithin(removal, DELETING_LIMIT_MS))) throw new SocialError('network');
+        await removal;
+      } catch (error) {
+        // The account may still be there: what was waiting is still to be sent.
+        schedule();
+        throw error;
+      }
+    }).finally(() => {
+      remove.disabled = false;
     });
   });
 

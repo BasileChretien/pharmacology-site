@@ -62,7 +62,7 @@ it('asks for the code of the message, and sends none that cannot be one', async 
   expect(find('form.code').hidden).toBe(false);
   expect(find('.envoye').textContent).toContain('Saisissez ici le code');
   await submit('form.code');
-  expect(find('.erreur-code').textContent).toContain('Saisissez le code complet');
+  expect(find('.erreur-code').textContent).toContain('uniquement des chiffres, entre six et dix');
   expect(confirm).not.toHaveBeenCalled();
   const code = find<HTMLInputElement>('form.code [name="code"]');
   code.value = '000000';
@@ -85,18 +85,18 @@ it('takes a code after a reload or a refused resend, and forgets the last refusa
   find<HTMLInputElement>('[name="email"]').value = 'eleve@exemple.fr';
   find('form.envoi').dispatchEvent(new Event('submit', { cancelable: true }));
   await settle();
-  expect(find('.etat').textContent).toContain('Trop de demandes');
+  expect(find('.suivi-envoi').textContent).toContain('Trop de demandes');
   expect(find('form.code').hidden).toBe(true);
   find('.deja-code').click();
   expect(find('form.code').hidden).toBe(false);
-  expect(find('.etat').textContent).toBe('');
+  expect(find('.suivi-envoi').textContent).toBe('');
   expect(send).toHaveBeenCalledTimes(1);
 
   const code = find<HTMLInputElement>('form.code [name="code"]');
   code.value = '12345';
   find('form.code').dispatchEvent(new Event('submit', { cancelable: true }));
   await settle();
-  expect(find('.erreur-code').textContent).toContain('code complet');
+  expect(find('.erreur-code').textContent).toContain('uniquement des chiffres, entre six et dix');
   code.value = '123456';
   vi.spyOn(client, 'confirmLoginCode').mockReturnValue(new Promise(() => {}));
   find('form.code').dispatchEvent(new Event('submit', { cancelable: true }));
@@ -346,4 +346,37 @@ describe('choosing the pseudonym', () => {
     expect(find('.etat').textContent).toBe('Compte supprimé.');
     vi.unstubAllGlobals();
   });
+});
+
+it('deletes the account from « Mes données » in one click, and gives the button back when nothing answers', async () => {
+  document.body.innerHTML = markup();
+  const root = document.querySelector<HTMLElement>('#defis')!;
+  await client.confirmLoginCode('eleve@exemple.fr', '123456');
+  await mountDefis(root);
+  const button = root.querySelector<HTMLButtonElement>('.donnees .supprimer')!;
+  const status = root.querySelector<HTMLElement>('.etat')!;
+  vi.useFakeTimers();
+  vi.stubGlobal('confirm', () => true);
+  try {
+    let answer = (): void => {};
+    vi.spyOn(client, 'deleteAccount').mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    button.click();
+    await settle();
+    expect(status.textContent).toBe('Suppression en cours…');
+    expect(button.disabled).toBe(true);
+    await vi.advanceTimersByTimeAsync(15_000);
+    await settle();
+    expect(status.textContent).toContain("Le serveur n'a pas répondu");
+    expect(button.disabled).toBe(false);
+
+    await client.signOut();
+    answer();
+    await settle();
+    expect(status.textContent).toBe('Compte supprimé.');
+    expect(root.querySelector<HTMLElement>('[data-vue="connexion"]')!.hidden).toBe(false);
+  } finally {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  }
 });

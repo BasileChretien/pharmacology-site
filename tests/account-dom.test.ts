@@ -13,7 +13,7 @@ const SECTION = `<section class="compte">
   <p class="etat-compte"></p>
   <div data-vue="chargement"></div>
   <div data-vue="connexion" hidden>
-    <form class="envoi"><input type="email" name="email" /><button type="submit">Recevoir un code</button>
+    <form class="envoi"><input type="email" name="email" /><p class="suivi-envoi"></p><button type="submit">Recevoir un code</button>
       <button type="button" class="deja-code">J'ai déjà un code</button></form>
     <form class="code" hidden><p class="envoye" tabindex="-1"></p><input type="text" name="code" /><p class="erreur-code"></p>
       <button type="submit">Se connecter</button><button type="button" class="autre-adresse">Changer</button></form>
@@ -100,7 +100,8 @@ describe('signing in', () => {
     page.find<HTMLInputElement>('[name="email"]').value = 'eleve';
     page.submit('form.envoi');
     await settle();
-    expect(page.status()).toContain('adresse e-mail complète');
+    expect(page.find('.suivi-envoi').textContent).toContain('adresse e-mail complète');
+    expect(document.activeElement).toBe(page.find('[name="email"]'));
     expect(spy).not.toHaveBeenCalled();
   });
 
@@ -136,11 +137,12 @@ describe('signing in', () => {
     const page = await mount();
     const send = vi.spyOn(page.api, 'sendLoginCode');
     await page.click('.deja-code');
-    expect(page.status()).toContain('adresse e-mail complète');
+    expect(page.find('.suivi-envoi').textContent).toContain('adresse e-mail complète');
+    expect(document.activeElement).toBe(page.find('[name="email"]'));
     expect(page.find('form.code').hidden).toBe(true);
     page.find<HTMLInputElement>('[name="email"]').value = 'eleve@exemple.fr';
     await page.click('.deja-code');
-    expect(page.status()).toBe('');
+    expect(page.find('.suivi-envoi').textContent).toBe('');
     expect(page.find('form.code').hidden).toBe(false);
     page.find<HTMLInputElement>('[name="code"]').value = '123456';
     page.submit('form.code');
@@ -161,9 +163,9 @@ describe('signing in', () => {
   it('asks for the code without calling the server when the field holds none', async () => {
     const page = await mount();
     const confirm = vi.spyOn(page.api, 'confirmLoginCode');
-    for (const typed of ['', '12', 'ABC123']) {
+    for (const typed of ['', '12', 'ABC123', '123-456', '123456123456']) {
       await page.signIn(typed);
-      expect(page.find('.erreur-code').textContent).toContain('Saisissez le code complet');
+      expect(page.find('.erreur-code').textContent).toContain('uniquement des chiffres, entre six et dix');
       expect(document.activeElement).toBe(page.find('[name="code"]'));
     }
     expect(confirm).not.toHaveBeenCalled();
@@ -740,5 +742,58 @@ describe('leaving', () => {
     expect(page.shown()).toEqual(['connexion']);
     expect(localStorage.getItem(LINKED_KEY)).toBeNull();
     expect(Object.keys(page.progress())).toEqual(['l/a']);
+  });
+
+  it('deletes the account when the last sync never gets an answer, and takes one click only', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    vi.spyOn(page.api, 'pull').mockReturnValue(new Promise(() => {}));
+    await page.click('.synchroniser');
+    await page.click('.supprimer-compte');
+    expect(page.status()).toBe('Suppression en cours…');
+    expect(page.find<HTMLButtonElement>('.supprimer-compte').disabled).toBe(true);
+    await vi.advanceTimersByTimeAsync(4000);
+    await settle();
+    expect(page.shown()).toEqual(['connexion']);
+    expect(page.status()).toContain('Compte supprimé');
+    expect(page.find<HTMLButtonElement>('.supprimer-compte').disabled).toBe(false);
+    expect(Object.keys(page.progress())).toEqual(['l/a']);
+  });
+
+  it('gives the button back when the deletion gets no answer, and says so if it went through after all', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    let answer = (): void => {};
+    const remove = vi.spyOn(page.api, 'deleteAccount').mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    await page.click('.supprimer-compte');
+    await vi.advanceTimersByTimeAsync(15_000);
+    await settle();
+    expect(page.status()).toContain("Le serveur n'a pas répondu");
+    expect(page.shown()).toEqual(['connecte']);
+    expect(page.find<HTMLButtonElement>('.supprimer-compte').disabled).toBe(false);
+
+    remove.mockRestore();
+    await page.api.deleteAccount();
+    answer();
+    await settle();
+    expect(page.shown()).toEqual(['connexion']);
+    expect(page.status()).toContain('Compte supprimé');
+    expect(localStorage.getItem(LINKED_KEY)).toBeNull();
+  });
+
+  it('still sends what was waiting when the deletion fails', async () => {
+    const page = await mount({});
+    await page.signIn();
+    vi.useFakeTimers();
+    page.write({ 'l/a': card(6) });
+    page.account.changed();
+    vi.spyOn(page.api, 'deleteAccount').mockRejectedValue(new SocialError('network'));
+    await page.click('.supprimer-compte');
+    expect(page.status()).toContain("Le serveur n'a pas répondu");
+    await vi.advanceTimersByTimeAsync(4000);
+    await settle();
+    expect(await kept(page.api)).toEqual(['l/a']);
   });
 });
