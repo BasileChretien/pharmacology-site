@@ -1,0 +1,518 @@
+---
+title: "L'imputabilité : le médicament est-il en cause ?"
+summary: "Trois familles de questions, un cas suivi jusqu'au bout, et ce que le résultat dit ou ne dit pas."
+level: cycle-1
+tracks: [all]
+curriculum:
+  - core-iatrogenie
+  - med-g-bases
+  - med-r2c:325
+  - med-r2c:sdd-348
+  - pha-a-disp2
+  - ide-b3
+  - odo-g-pharmaco
+  - odo-a-risque
+review:
+  status: drafted
+sources:
+  - id: ansm-bppv
+    title: "Bonnes pratiques de pharmacovigilance (mai 2022)"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé, ansm.sante.fr"
+    url: "https://ansm.sante.fr/uploads/2022/06/02/20220602-bppv-mai-2022-3.pdf"
+    accessed: 2026-12-29
+  - id: ansm-vigilances
+    title: "Organiser les vigilances"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé, ansm.sante.fr"
+    url: "https://ansm.sante.fr/qui-sommes-nous/nos-missions/assurer-la-securite-des-produits-de-sante/p/organiser-les-vigilances"
+    accessed: 2026-12-09
+  - id: ansm-declarer
+    title: "Déclarer un effet indésirable"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé, ansm.sante.fr"
+    url: "https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable"
+    accessed: 2026-12-09
+  - id: cnpm-imputabilite
+    title: "Méthode(s) d'imputabilité d'un effet indésirable à un médicament (support de formation, 2016)"
+    publisher: "Collège national de pharmacologie médicale, pharmacomedicale.org"
+    url: "https://pharmacomedicale.org/images/desc2016/Methodes_dimputabilite_-_DES_Pharmaco_Med_-_24112016.pdf"
+    accessed: 2026-12-09
+  - id: pnds-dress-2024
+    title: "DRESS de l'adulte et de l'enfant, protocole national de diagnostic et de soins, 2024"
+    publisher: "Centre de référence TOXIBUL, publié par la Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2024-11/def_corps_pnds_dress.pdf"
+    accessed: 2026-12-29
+  - id: these-imputabilite-2023
+    title: "Évaluation de la performance de la méthode française d'imputabilité de 2011 pour son utilisation en vigilance des essais cliniques, thèse de pharmacie (L. Contamin), 2023"
+    publisher: "Université de Limoges"
+    url: "https://cdn.unilim.fr/files/theses-exercice/P20233336.pdf"
+    accessed: 2026-12-29
+  - id: rcp-abacavir
+    title: "Abacavir Arrow 300 mg, comprimé pelliculé sécable (abacavir) : résumé des caractéristiques du produit, version du 8 février 2024"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61876780/extrait"
+    accessed: 2026-12-29
+  - id: pnds-ne-adulte-synthese-2023
+    title: "Nécrolyse épidermique de l'adulte, synthèse du PNDS pour le médecin généraliste, 2023"
+    publisher: "Centre de référence TOXIBUL, publié par la Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2023-11/synthese_mg_necrolyse_epidermique_de_l_adulte.pdf"
+    accessed: 2026-12-29
+  - id: rfcrpv-lettre-2022
+    title: "Lettre d'information des centres régionaux de pharmacovigilance, octobre, novembre et décembre 2022"
+    publisher: "Réseau français des centres régionaux de pharmacovigilance, rfcrpv.fr"
+    url: "https://www.rfcrpv.fr/wp-content/uploads/2023/07/lettre-dinformation-des-CRPV-octobre-novembre-decembre-2022.pdf"
+    accessed: 2026-12-29
+  - id: spilf-allergie-2026
+    title: "Allergies aux bêta-lactamines : diaporama du groupe recommandations d'après l'ESCMID 2026, 8 avril 2026"
+    publisher: "Société de pathologie infectieuse de langue française"
+    url: "https://www.infectiologie.com/UserFiles/File/spilf/recos/allergie-atb-escmid-spilf-2026-groupe-reco.pptx"
+    accessed: 2026-12-29
+  - id: has-anaphylaxie
+    title: "Conduite à tenir après le traitement d'urgence d'une suspicion d'anaphylaxie (2013)"
+    publisher: "Haute Autorité de santé, has-sante.fr"
+    url: "https://www.has-sante.fr/jcms/c_1695744/fr/conduite-a-tenir-apres-le-traitement-d-urgence-d-une-suspicion-d-anaphylaxie"
+    accessed: 2026-12-09
+  - id: has-sepsis-2025
+    title: "Prise en charge du sepsis du nouveau-né, de l'enfant et de l'adulte en amont des urgences, fiche, janvier 2025"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2025-02/fiche_sepsis_amont.pdf"
+    accessed: 2026-12-29
+  - id: rcp-atorvastatine
+    title: "Atorvastatine Biogaran 20 mg, comprimé (atorvastatine) : résumé des caractéristiques du produit, version du 11 mai 2026"
+    publisher: "ANSM, base de données publique des médicaments"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/68212077/extrait"
+    accessed: 2026-12-29
+updated: 2027-01-01
+---
+
+Un patient fictif a des boutons depuis deux jours. Il prend un nouveau médicament depuis une semaine. Il a aussi mangé des fraises, et sa fille a la varicelle. Le médicament est-il le coupable ?
+
+On ne peut pas répondre « oui » ou « non » au hasard. Il faut une méthode, avec toujours les mêmes questions. Cette méthode s'appelle l'**imputabilité**. Cette leçon explique ces questions, puis suit un cas jusqu'au bout.
+
+**Une règle passe avant toutes les autres : on soigne d'abord.** On n'attend pas le résultat de cette méthode pour arrêter un médicament suspect devant un effet grave (conseil du site).
+
+Quatre mots pour commencer :
+
+- un **effet indésirable** est une réaction nocive et non voulue, que l'on suspecte d'être
+  due à un médicament [[1]](#source-ansm-bppv) ;
+- il est **grave** s'il entraîne le décès, met la vie en danger, entraîne une invalidité ou
+  une incapacité importante ou durable, provoque ou prolonge une hospitalisation, ou se
+  manifeste par une anomalie ou une malformation congénitale ; un professionnel de santé peut
+  aussi le juger grave dans un autre cas [[1]](#source-ansm-bppv) ;
+- le **résumé des caractéristiques du produit** (RCP) est le document de référence du
+  médicament, destiné aux professionnels de santé ; la notice, destinée à l'utilisateur, en
+  découle [[1]](#source-ansm-bppv) ;
+- un **centre régional de pharmacovigilance** (CRPV) reçoit les déclarations de sa région, les analyse et
+  évalue le rôle du médicament [[2]](#source-ansm-vigilances). Voir [la pharmacovigilance](../pharmacovigilance/).
+
+Les patients et les soignants des exemples sont fictifs.
+
+## Ce que l'imputabilité dit, et ne dit pas
+
+L'**imputabilité** est l'estimation de la probabilité d'un lien entre la prise d'un médicament
+et la survenue d'un effet indésirable [[1]](#source-ansm-bppv).
+
+C'est une analyse individuelle, faite pour un cas donné. Elle ne dit pas si le médicament est
+dangereux dans l'absolu, ni quelle est l'importance du risque dans une population
+[[1]](#source-ansm-bppv).
+
+<Explorer
+  title="Une question sur un cas, ou sur une population ?"
+  task="Choisissez une question."
+  items={[
+    { label: "« Chez ce patient, le médicament est-il en cause ? »", text: "C'est la question de l'imputabilité : un cas, un médicament, un effet. La réponse est une probabilité, pas un oui ou un non." },
+    { label: "« Combien de patients auront cet effet ? »", text: "L'imputabilité ne le dit pas. Il faut une étude sur une population." },
+    { label: "« Ce médicament est-il dangereux ? »", text: "L'imputabilité ne le dit pas non plus." },
+  ]}
+/>
+
+## Les trois familles de critères
+
+Les CRPV utilisent la méthode française d'imputabilité [[1]](#source-ansm-bppv). Elle réunit
+trois familles de critères [[4]](#source-cnpm-imputabilite) :
+
+| Critères | Questions posées |
+| --- | --- |
+| Chronologiques | Dans quel délai l'effet est-il apparu ? Comment a-t-il évolué ? Est-il réapparu, si le médicament a été repris ? |
+| Sémiologiques (les signes) | Les signes sont-ils évocateurs ? Y a-t-il un facteur favorisant ? Une autre cause, non médicamenteuse ? Un examen spécifique, ou la réponse à un antidote spécifique, en faveur du médicament ? |
+| Bibliographiques | L'effet est-il déjà décrit dans le RCP, les ouvrages de référence, les publications, les bases de données ? |
+
+<Explorer
+  title="Trois familles de critères, trois sortes de questions"
+  task="Choisissez une famille."
+  items={[
+    {
+      label: "Chronologiques",
+      scene: "dechallenge",
+      states: ["Pendant le traitement", "Après l'arrêt"],
+      text: "La flèche est le temps. Les gélules sont les prises, le trait vertical en tirets l'arrêt du médicament, l'étoile l'effet.",
+      off: "L'effet apparaît pendant le traitement : dans quel délai ?",
+      on: "Le médicament est arrêté : comment l'effet a-t-il évolué ? Dans ce dessin, il a disparu. Si le médicament a été repris, l'effet est-il réapparu ? On le constate ; on ne redonne jamais un médicament pour voir.",
+    },
+    {
+      label: "Sémiologiques",
+      scene: "other-cause",
+      states: ["Deux causes possibles", "Autre cause écartée"],
+      text: "La gélule est le médicament, le carré une autre cause, non médicamenteuse, l'étoile l'effet.",
+      off: "Les signes sont-ils évocateurs ? Y a-t-il un facteur favorisant ? Une autre cause, non médicamenteuse ?",
+      on: "Dans ce dessin, l'autre cause a été recherchée et n'a pas été retenue. Un examen spécifique, ou la réponse à un antidote spécifique, compte aussi.",
+    },
+    {
+      label: "Bibliographiques",
+      scene: "in-document",
+      states: ["Déjà décrit", "Jamais décrit"],
+      text: "La page représente ce qui est déjà connu : le RCP, les ouvrages de référence, les publications, les bases de données.",
+      off: "L'effet est déjà décrit.",
+      on: "L'effet n'est décrit nulle part.",
+    },
+  ]}
+/>
+
+Les critères chronologiques et sémiologiques portent sur le cas lui-même : ils donnent
+l'imputabilité intrinsèque. Les critères bibliographiques portent sur ce qui est déjà connu :
+ils donnent l'imputabilité extrinsèque [[4]](#source-cnpm-imputabilite).
+
+**Et le patient aux boutons ?** Avec cette méthode, on lui pose les bonnes questions (conseil du site).
+
+<Explorer
+  title="Le patient aux boutons"
+  task="Quelle question se poser devant chaque indice ?"
+  items={[
+    { label: "Il prend un nouveau médicament depuis une semaine", text: "Chronologie : les boutons sont apparus après cinq jours. Ce délai va-t-il avec ce médicament ?" },
+    { label: "Sa fille a la varicelle", text: "Sémiologie : une autre cause est possible. L'a-t-il déjà eue ? Les boutons y ressemblent-ils ?" },
+    { label: "Il a mangé des fraises", text: "Sémiologie encore : une autre cause à chercher." },
+    { label: "La notice cite des éruptions", text: "Bibliographie : c'est déjà décrit. Cela ne prouve pas que ce soit la cause chez lui." },
+  ]}
+/>
+
+D'abord, bien sûr, un médecin l'examine : une fièvre, une gêne pour respirer ou une atteinte de la bouche ou des
+yeux changent tout (conseil du site).
+
+## On ne redonne jamais un médicament pour voir
+
+C'est un conseil du site, pour tous les soignants. La réapparition de l'effet à la
+reprise est un critère que l'on **constate**, par exemple quand le patient a repris le médicament
+sans savoir. Ce n'est pas un examen que l'on fait. Après une réaction grave, la reprise peut tuer :
+pour l'abacavir, un antirétroviral, le RCP écrit qu'il « ne doit jamais être réintroduit » après une
+suspicion de réaction d'hypersensibilité [[7]](#source-rcp-abacavir). Après un Stevens-Johnson ou un
+Lyell, le médicament responsable est contre-indiqué à vie [[8]](#source-pnds-ne-adulte-synthese-2023).
+
+**Une exception : le spécialiste.** Après un bilan, un médecin peut décider de réintroduire un médicament sous
+surveillance. Deux exemples : un test de réintroduction de la pénicilline, après une réaction ancienne et sans
+gravité [[10]](#source-spilf-allergie-2026) ; très rarement, un médicament indispensable, à l'hôpital
+[[11]](#source-has-anaphylaxie). Ce n'est jamais un essai fait « pour voir », au cabinet ou à la maison. Voir
+[l'allergie à un médicament](../allergie-medicament/).
+
+<Explorer
+  title="Le médicament a été repris, ou pas ?"
+  task="Choisissez une situation."
+  items={[
+    { label: "Le patient l'a repris sans savoir, et l'effet est revenu", text: "D'abord, on arrête le médicament et on soigne. Ensuite, on le note : c'est un argument fort contre le médicament suspect." },
+    { label: "Le patient l'a repris sans savoir, et rien ne s'est passé", text: "On le note aussi : le soupçon diminue. La chronologie est cotée au plus bas niveau encore possible, C1." },
+    { label: "Le patient ne l'a pas repris", text: "C'est la bonne conduite. L'absence de reprise ne prouve rien, ni pour ni contre." },
+    { label: "Quelqu'un propose de le redonner, pour vérifier", text: "Non. Après une réaction grave, la reprise peut tuer. Seul un spécialiste peut décider d'un test, sous surveillance." },
+  ]}
+/>
+
+## Un exemple mené jusqu'au bout
+
+La patiente est fictive et le médicament n'est pas nommé.
+
+Mme L., 30 ans, commence un nouveau médicament. Quelques heures après la troisième prise,
+elle a des contractures douloureuses du cou. Ces contractures s'expliquent par la façon dont le
+médicament agit. Aux urgences, le médecin **arrête** le médicament suspect et donne un
+**antidote** : un second médicament, qui s'oppose à l'effet du premier. Les contractures
+disparaissent et ne reviennent pas. Le médicament suspect ne lui est pas redonné. Une fois
+la patiente soulagée, le médecin déclare.
+
+On rencontre deux versions de la méthode. Les CRPV utilisent aujourd'hui celle de **2011**
+[[6]](#source-these-imputabilite-2023) [[9]](#source-rfcrpv-lettre-2022), qui note en chiffres. Celle de **1985** ajoutait des mots
+aux chiffres : elle est expliquée dans la partie de médecine.
+
+| Famille | Ce que l'on sait du cas | Version de 2011 |
+| --- | --- | --- |
+| Chronologie | Délai de quelques heures, compatible avec le rôle du médicament ; régression après l'arrêt ; pas de reprise | **C2**, sur 3 |
+| Sémiologie | Signes évocateurs, facteurs favorisants (jeune âge, début du traitement) ; aucune autre cause trouvée ; réponse à l'antidote | **S3**, sur 3 |
+| Bibliographie | Effet décrit dans le RCP | **B4**, sur 4 |
+| **Imputabilité intrinsèque** | Chronologie et sémiologie réunies | **I5**, sur 6 |
+
+Le cas s'inspire de l'exemple que le Collège donne dans son support de formation
+[[4]](#source-cnpm-imputabilite). La cotation est celle du site, faite avec les tableaux de la méthode, reproduits dans un protocole publié par la HAS [[5]](#source-pnds-dress-2024).
+
+**D'où vient le « 5 » ?** Le score n'est pas une addition. On lit un tableau à double entrée : une
+ligne pour la chronologie, une colonne pour la sémiologie. À la ligne C2 et à la colonne S3, on lit I5. Plus le chiffre
+est haut, plus le médicament est suspect.
+
+**Le tableau qui donne I** [[5]](#source-pnds-dress-2024) :
+
+| | S1 | S2 | S3 |
+| --- | --- | --- | --- |
+| **C1** | I1 | I2 | I4 |
+| **C2** | I2 | I3 | I5 |
+| **C3** | I4 | I5 | I6 |
+
+C0 ou S0 donne toujours I0.
+
+**Et le « B4 » ?** Il se lit à part [[5]](#source-pnds-dress-2024) : **B4**, l'effet est décrit dans le RCP, avec la
+même nature, la même gravité et la même évolution ;
+**B3**, il est largement publié ; **B2**, il est publié une ou deux fois, ou avec un médicament de la même
+classe ; **B1**, il n'est pas publié.
+
+**Pourquoi la réponse à l'antidote compte-t-elle ?** Si un produit qui s'oppose précisément à
+l'effet du médicament fait céder les signes, c'est un argument de plus pour dire que le médicament
+en était la cause. La méthode la range parmi les critères sémiologiques, avec les examens
+spécifiques [[5]](#source-pnds-dress-2024).
+
+<Explorer
+  variant="scale"
+  title="Le cas fictif de Mme L., famille par famille"
+  task="Suivez la cotation, faite avec la version de 2011 de la méthode."
+  items={[
+    { tick: "Chronologie", label: "C2, sur 3", text: "Un délai de quelques heures, compatible avec le rôle du médicament ; une régression après l'arrêt ; pas de reprise." },
+    { tick: "Sémiologie", label: "S3, sur 3", text: "Des signes évocateurs, qui s'expliquent par la façon dont le médicament agit ; des facteurs favorisants ; aucune autre cause trouvée ; une réponse à l'antidote." },
+    { tick: "Bibliographie", label: "B4, sur 4", text: "L'effet est décrit dans le RCP : l'imputabilité extrinsèque est au niveau le plus élevé." },
+    { tick: "Conclusion", label: "I5, sur 6", text: "C2 et S3 se lisent dans un tableau à double entrée, qui donne I5." },
+  ]}
+/>
+
+Ce que cette conclusion dit, et ne dit pas :
+
+- elle dit que, chez Mme L., le rôle du médicament est bien soutenu (I5 sur 6), sans être certain ;
+- elle ne dit rien de la fréquence de cet effet chez les autres patients
+  [[1]](#source-ansm-bppv).
+
+Ce qui aurait changé la cotation [[5]](#source-pnds-dress-2024) :
+
+- **une autre cause trouvée** : la sémiologie baisse ;
+- **des signes réversibles qui persistent**, longtemps après l'arrêt : la chronologie baisse ;
+- **une lésion irréversible**, ou un recul trop court : l'évolution n'est **pas concluante**. Elle ne
+  prouve rien, ni pour ni contre le médicament. Mais on perd un argument : avec un délai seulement compatible,
+  la chronologie passe de C2 à C1.
+
+
+
+<Explorer
+  title="Et si l'histoire de Mme L. avait été différente ?"
+  task="Que devient la cotation ?"
+  items={[
+    { label: "On retrouve une autre cause aux contractures", text: "La sémiologie baisse, de S3 à S2. Avec C2, on lit I3." },
+    { label: "L'antidote ne fait rien, et les contractures durent des semaines après l'arrêt", text: "Un effet réversible qui persiste, avec un recul suffisant : la chronologie baisse, de C2 à C1. L'échec de l'antidote fait baisser la sémiologie, de S3 à S2. On lit I2." },
+    { label: "Le délai est impossible : les contractures ont commencé avant le médicament", text: "Le délai est incompatible : C0, donc I0." },
+  ]}
+/>
+
+## Ce que cela change pour celui qui déclare
+
+Le déclarant n'a pas à coter l'imputabilité : c'est le travail du CRPV
+[[2]](#source-ansm-vigilances). Un doute suffit pour déclarer
+[[3]](#source-ansm-declarer) : voir [déclarer un effet indésirable](../declarer-effet-indesirable/).
+
+En revanche, la cotation dépend de ce que le déclarant écrit : les dates de début et d'arrêt
+du médicament, la date de l'effet, son évolution après l'arrêt, les autres traitements et
+les diagnostics éliminés sont les informations dont le CRPV a besoin
+[[1]](#source-ansm-bppv).
+
+**Et pour le soin ?** Le même raisonnement (délai, évolution, autres causes) aide le médecin à
+décider s'il faut arrêter le médicament, le poursuivre ou en diminuer la dose
+[[4]](#source-cnpm-imputabilite). Mais on n'attend pas le **score du CRPV** : devant un effet
+grave, on soigne et on arrête d'abord (conseil du site). Le score sert ensuite à évaluer le lien.
+
+<Explorer
+  title="Imputabilité : le rôle de chacun"
+  task="Choisissez un rôle."
+  items={[
+    {
+      label: "Celui qui déclare",
+      text: "Il n'a pas à coter l'imputabilité, et un doute lui suffit pour déclarer. Mais la cotation dépend de ce qu'il écrit : les dates de début et d'arrêt du médicament, la date de l'effet, son évolution après l'arrêt, les autres traitements et les diagnostics éliminés.",
+    },
+    {
+      label: "Le CRPV",
+      text: "Il cote l'imputabilité à partir de ces informations, après coup. Devant un effet grave, le médecin n'attend pas ce score pour arrêter le médicament suspect (conseil du site).",
+    },
+  ]}
+/>
+
+<Verif
+  question="Dans la déclaration d'un cas fictif, on lit : « l'éruption a disparu cinq jours après l'arrêt du médicament ». À quelle famille de critères cette information appartient-elle ?"
+  options={["Aux critères chronologiques : c'est l'évolution de l'effet", "Aux critères sémiologiques : c'est un signe", "Aux critères bibliographiques : c'est déjà décrit"]}
+  correct={0}
+  explication="Les critères chronologiques sont le délai d'apparition, l'évolution de l'effet, notamment à l'arrêt, et sa réapparition si le médicament a été repris. Les critères sémiologiques portent sur les signes et les autres causes ; les critères bibliographiques, sur ce qui est déjà publié."
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine" titre="Médecine · lire un score">
+
+- La méthode française d'imputabilité, version de **2011**, donne un score chronologique (C0 à C3) et
+  un score sémiologique (S0 à S3). Ensemble, ils donnent l'imputabilité intrinsèque, à **sept
+  niveaux** (I0 à I6). Un score bibliographique (B1 à B4) s'y ajoute, à part
+  [[5]](#source-pnds-dress-2024). Le tableau de la chronologie et un résumé de la
+  sémiologie suivent cette liste ; le tableau qui donne I est dans l'exemple de Mme L.
+- La version de **1985** avait cinq niveaux, avec des mots : I0 paraissant exclue, I1 douteuse, I2
+  plausible, I3 vraisemblable, I4 très vraisemblable [[4]](#source-cnpm-imputabilite). Pour Mme L., elle donne : chronologie
+  2, plausible ; sémiologie 3, vraisemblable ; bibliographie 3, notoire ; imputabilité intrinsèque
+  vraisemblable, comme dans l'exemple du Collège [[4]](#source-cnpm-imputabilite). Un « I3 »
+  n'a donc pas le même sens dans les deux versions : on précise laquelle on emploie.
+- Les méthodes d'imputabilité sont **sensibles** : sauf incompatibilité de la chronologie ou des
+  signes, elles écartent peu d'hypothèses, ce qui permet de découvrir de nouveaux effets
+  indésirables. En contrepartie, elles sont **peu spécifiques** : elles retiennent aussi des cas où
+  le médicament n'y est pour rien. Et deux évaluateurs peuvent
+  conclure différemment [[4]](#source-cnpm-imputabilite).
+
+**Le score chronologique**, quand le médicament n'a pas été repris [[5]](#source-pnds-dress-2024). Un
+délai « suggestif » évoque le médicament ; un délai « compatible » n'est ni suggestif ni
+incompatible.
+
+| Évolution de l'effet | Délai suggestif | Délai seulement compatible |
+| --- | --- | --- |
+| **Suggestive** : l'effet régresse à l'arrêt, avec ou sans traitement des symptômes | C3 | C2 |
+| **Non concluante** : lésion irréversible, évolution inconnue, recul insuffisant, médicament non arrêté | C2 | C1 |
+| **Non suggestive** : un effet réversible persiste malgré l'arrêt et un recul suffisant ; ou l'effet disparaît complètement alors que le médicament est poursuivi | C1 | C1 |
+
+Un délai incompatible donne C0, et donc I0. Si le médicament a été repris, l'effet qui réapparaît donne
+C3, sauf si l'évolution était non suggestive (C1) ; l'effet qui ne réapparaît pas donne C1.
+
+**Le score sémiologique** se lit aussi dans un tableau, qui croise trois questions
+[[5]](#source-pnds-dress-2024) : les signes évoquent-ils le médicament, et y a-t-il un facteur
+favorisant bien validé ? Une autre cause est-elle absente, non recherchée ou présente ? Un examen
+spécifique, ou la réponse à un antidote, parle-t-il pour ou contre le médicament ? Les deux bouts de
+l'échelle :
+
+- **S3** : par exemple, des signes évocateurs et un facteur favorisant, aucune autre cause après un
+  bilan approprié, et aucun examen contre le médicament ;
+- **S0** : ni signe évocateur ni facteur favorisant, une autre cause présente, et un examen contre le
+  médicament.
+
+<Explorer
+  variant="scale"
+  title="Sept niveaux d'imputabilité intrinsèque (version de 2011)"
+  task="Parcourez l'échelle."
+  items={[
+    { tick: "I0", label: "C0 ou S0", text: "Le niveau le plus bas : le délai est incompatible, ou bien les signes, l'examen spécifique et une autre cause parlent tous contre le médicament." },
+    { tick: "I1", label: "C1 et S1", text: "La chronologie et la sémiologie sont faibles toutes les deux." },
+    { tick: "I2", label: "C1 et S2, ou C2 et S1", text: "Un des deux scores est moyen, l'autre est faible." },
+    { tick: "I3", label: "C2 et S2", text: "Le milieu de l'échelle : les deux scores sont moyens. Dans la version de 1985, « I3 » voulait dire vraisemblable, sur une échelle plus courte." },
+    { tick: "I4", label: "C1 et S3, ou C3 et S1", text: "Un des deux scores est fort, l'autre est faible." },
+    { tick: "I5", label: "C2 et S3, ou C3 et S2", text: "Un score fort et un score moyen. C'est le niveau de l'exemple de Mme L." },
+    { tick: "I6", label: "C3 et S3", text: "Le niveau le plus élevé : les deux scores sont forts." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="pharmacie" titre="Pharmacie · ce que votre historique apporte">
+
+- **D'abord, chercher un signe de gravité** : fièvre, gêne pour respirer, visage qui gonfle, bouche ou yeux
+  atteints. S'il y en a un : le 15 ou les urgences (conseil du site).
+- Tous les produits pris avant l'effet comptent, y compris sans ordonnance, les compléments alimentaires et
+  les plantes : le premier médicament que l'on soupçonne n'est pas forcément le responsable
+  [[1]](#source-ansm-bppv).
+- Les dates de délivrance aident à retrouver le début et l'arrêt d'un traitement (conseil du site).
+
+<Explorer
+  title="Une cliente a une éruption"
+  task="Aucun signe de gravité. Que vaut chaque information ?"
+  items={[
+    { label: "Elle prend aussi une plante, achetée ailleurs", text: "Un autre suspect possible : on le note." },
+    { label: "Le médicament a été délivré dix jours avant l'éruption", text: "Un indice sur le délai. On demande la date de la première prise : elle peut être plus tardive." },
+    { label: "L'effet est écrit dans le RCP", text: "Un critère bibliographique. Il ne suffit pas seul : il ne dit rien de cette cliente." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Sciences infirmières · vos heures font la chronologie">
+
+- Les dates et les heures des prises, de l'apparition des signes et de leur disparition viennent souvent de
+  vos notes (conseil du site). Ce sont des informations dont le CRPV a besoin [[1]](#source-ansm-bppv).
+- Notez aussi ce qui peut orienter vers une autre cause : une infection, un contact avec un malade, un aliment
+  nouveau (conseil du site). **Une fièvre avec une éruption** ne se note pas seulement : elle se dit tout de suite au
+  médecin, car elle peut faire partie d'une réaction grave (conseil du site). Une autre cause fait partie des critères [[4]](#source-cnpm-imputabilite).
+
+<Explorer
+  title="Que noter ?"
+  task="Choisissez une note du dossier."
+  items={[
+    { label: "« Patient couvert de plaques ce matin »", text: "L'heure manque, et la dernière prise aussi. Le délai ne peut pas être calculé." },
+    { label: "« 1re dose à 8 h. 9 h : plaques sur le tronc ; respire bien, pouls 80, tension 12/7. 9 h 02 : médecin prévenu »", text: "Le délai se lit tout de suite : une heure après la première dose. Et la note montre que l'on a cherché une anaphylaxie." },
+    { label: "« Plaques disparues le lendemain soir, médicament arrêté »", text: "L'évolution après l'arrêt : un critère chronologique." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · la mère, l'enfant, et la période">
+
+- Pour un effet chez l'enfant, la période d'exposition doit être précisée quand il a été exposé avant la
+  naissance : avant la conception ou pendant la grossesse [[1]](#source-ansm-bppv). C'est elle qui permet de juger si la
+  chronologie est compatible (conseil du site).
+- **Un nouveau-né qui a de la fièvre** (plus de 38 °C avant 1 mois) va aux **urgences, sans délai**
+  [[12]](#source-has-sepsis-2025). On cherche la cause ensuite.
+- Quand une malformation est irréversible, l'évolution « à l'arrêt » n'apprend rien. Elle est
+  **non concluante** [[5]](#source-pnds-dress-2024).
+
+<Explorer
+  title="Un nouveau-né a un signe inhabituel"
+  task="Un médecin l'examine d'abord. Ensuite, que chercher ?"
+  items={[
+    { label: "Sa mère a pris un médicament avant l'accouchement", text: "Les dates des dernières prises, et l'heure de naissance." },
+    { label: "Il est allaité, et sa mère a commencé un traitement hier", text: "La date de la première prise, et l'heure du premier signe." },
+    { label: "Il a de la fièvre", text: "Urgences, sans délai. La question du médicament attend." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · une lésion de la bouche">
+
+- Les trois familles de questions servent au fauteuil : depuis quand ? une autre cause, comme une prothèse qui
+  blesse ? cet effet est-il décrit dans le RCP ? [[4]](#source-cnpm-imputabilite) L'exemple de la prothèse est du
+  site.
+- Des érosions de la bouche **avec** de la fièvre, **ou avec** une atteinte de la peau ou des yeux, après un médicament
+  récent : on n'analyse pas, on arrête le
+  suspect et on adresse aux urgences [[8]](#source-pnds-ne-adulte-synthese-2023).
+
+<Explorer
+  title="Une ulcération, un médicament récent"
+  task="À quelle famille appartient l'indice ?"
+  items={[
+    { label: "Elle est apparue trois semaines après le début", text: "Chronologique : c'est le délai." },
+    { label: "Elle est juste sous le bord d'une prothèse", text: "Sémiologique : une autre cause est possible." },
+    { label: "Le RCP cite les ulcérations de la bouche", text: "Bibliographique : l'effet est déjà décrit." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Kinésithérapie et pédicurie-podologie · une douleur, deux causes possibles">
+
+- Un muscle douloureux peut venir d'un effort ou d'un médicament. La question utile est la date : la douleur
+  a-t-elle commencé après le médicament, après un effort, ou après les deux ? (conseil du site) Le patient n'arrête pas seul son
+  traitement : il en parle à son médecin (conseil du site).
+- **Le signe qui n'attend pas** : sous statine, des urines rouge-brun, **ou** une douleur
+  musculaire avec fièvre, malaise ou grande faiblesse, font craindre une destruction du muscle. Des urines
+  rouge-brun suffisent, même sans fièvre ni douleur (conseil du site) : médecin tout de suite, ou urgences
+  [[13]](#source-rcp-atorvastatine).
+- Vous n'avez pas à conclure : le CRPV évalue le lien [[2]](#source-ansm-vigilances).
+
+<Explorer
+  title="Sous statine, un patient a mal aux deux cuisses"
+  task="Quelle question poser ?"
+  items={[
+    { label: "« Depuis quand ? »", text: "Le délai : un critère chronologique." },
+    { label: "« Avez-vous repris le sport ? »", text: "Une autre cause possible : un critère sémiologique." },
+    { label: "« Essayez d'arrêter le médicament, pour voir »", text: "Non : c'est au médecin de décider d'un arrêt. On l'oriente vers lui (conseil du site)." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- L'imputabilité estime, pour un cas donné, la probabilité du lien entre le médicament et
+  l'effet, à partir de critères chronologiques, sémiologiques et bibliographiques.
+- Elle ne dit ni la fréquence de l'effet, ni si le médicament est dangereux en général.
+- Chronologie et signes donnent l'imputabilité **intrinsèque** ; ce qui est déjà publié donne
+  l'imputabilité **extrinsèque**.
+- On ne redonne jamais un médicament pour voir. Seul un spécialiste peut décider d'un test, sous surveillance.
+- C'est le CRPV qui cote. Celui qui déclare apporte les dates, l'évolution et les autres causes possibles.
+- Devant un effet grave, le médecin arrête le suspect sans attendre le score. Le patient, lui, n'arrête pas
+  seul un traitement indispensable : il appelle.
