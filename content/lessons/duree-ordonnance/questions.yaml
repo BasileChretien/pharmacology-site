@@ -1,0 +1,118 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-delai-3-mois
+    type: qru
+    tracks: [all]
+    stem: "M. T., patient fictif, retrouve le 20 juin une ordonnance datée du 10 janvier, jamais présentée, pour un médicament de la liste I. Que peut faire le pharmacien ?"
+    options:
+      - { text: "Délivrer un mois de traitement : l'ordonnance a moins de douze mois" }
+      - { text: "Ne rien délivrer : l'ordonnance a plus de 3 mois", correct: true }
+      - { text: "Délivrer ce qui reste à courir, soit la moitié du traitement" }
+      - { text: "Délivrer, puis prévenir le médecin dans les trois jours" }
+    explanation: "Pour une première délivrance d'un médicament des listes I et II, l'ordonnance doit avoir moins de 3 mois. Du 10 janvier au 20 juin, il s'est écoulé plus de cinq mois. Les 12 mois sont la durée maximale du traitement prescrit, non le délai pour se présenter."
+    sources: [onp-listes, sp-ordonnance]
+
+  - id: q-renouvellement-liste-1
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive prescrit un médicament de la liste I : « 1 comprimé par jour, 1 boîte de 30 », sans durée ni renouvellement. Le patient revient le mois suivant avec la même ordonnance. Que dit la règle ?"
+    options:
+      - { text: "Le renouvellement est possible : rien ne l'interdit sur l'ordonnance" }
+      - { text: "Le renouvellement est possible chaque mois, dans la limite de 12 mois" }
+      - { text: "Le renouvellement n'est pas possible : le prescripteur ne l'a pas écrit", correct: true }
+      - { text: "Le renouvellement est possible une fois, puis il faut une ordonnance" }
+    explanation: "Pour la liste I, le renouvellement doit avoir été écrit par le prescripteur, avec le nombre de renouvellements ou la durée de traitement. Ici l'ordonnance ne porte ni l'un ni l'autre : la boîte n'est pas renouvelée. C'est l'inverse pour la liste II, renouvelable sauf interdiction expresse."
+    sources: [onp-listes]
+
+  - id: q-renouvellement-compte
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive du 5 janvier porte un médicament de la liste I : « 1 comprimé par jour pendant 1 mois, à renouveler 1 fois ». La patiente reçoit une boîte de 30 comprimés le 12 janvier, une deuxième vers le 11 février. Elle revient vers le 13 mars pour une troisième boîte. Que dit la règle ?"
+    options:
+      - { text: "La boîte peut être délivrée : l'ordonnance a moins de 3 mois" }
+      - { text: "La boîte peut être délivrée : le traitement n'a pas atteint 12 mois" }
+      - { text: "La boîte ne peut pas être délivrée : un seul renouvellement était écrit", correct: true }
+      - { text: "La boîte ne peut pas être délivrée : il fallait attendre le 5 avril" }
+    explanation: "Pour la liste I, le pharmacien ne renouvelle que ce que le prescripteur a écrit : ici une délivrance, puis un renouvellement, soit deux boîtes. Le délai de 3 mois ne concerne que la première délivrance, et les 12 mois sont un plafond pour la durée prescrite, non un droit à renouveler."
+    sources: [onp-listes]
+
+  - id: q-duree-12-mois
+    type: qru
+    tracks: [all]
+    stem: "Un médecin fictif suit une patiente pour une maladie chronique. Il veut lui prescrire son médicament de la liste II pour 18 mois, afin de lui éviter une consultation. Que dit la règle ?"
+    options:
+      - { text: "C'est possible pour la liste II, dont le renouvellement est libre" }
+      - { text: "C'est possible s'il écrit le nombre exact de renouvellements" }
+      - { text: "Ce n'est pas possible : le traitement prescrit ne dépasse pas 3 mois" }
+      - { text: "Ce n'est pas possible : le traitement prescrit ne dépasse pas 12 mois", correct: true }
+    explanation: "La durée du traitement prescrit ne peut pas dépasser 12 mois, pour la liste I comme pour la liste II. Certains médicaments ont une durée plus courte, jamais plus longue. Les 3 mois sont le délai pour se présenter une première fois à la pharmacie, non la durée maximale du traitement."
+    sources: [onp-listes]
+
+  - id: q-quantite
+    type: qru
+    tracks: [all]
+    stem: "Une patiente fictive présente une ordonnance de contraceptif oral. Pour quelle durée le pharmacien peut-il le délivrer en une fois ?"
+    options:
+      - { text: "Une semaine" }
+      - { text: "Quatre semaines au plus, comme tout médicament" }
+      - { text: "Douze semaines", correct: true }
+      - { text: "Douze mois" }
+    explanation: "En règle générale, une délivrance couvre au plus quatre semaines, ou un mois de 30 jours selon la boîte. Deux exceptions : les conditionnements trimestriels, délivrés pour trois mois, et les contraceptifs, délivrés en une fois pour douze semaines quel que soit leur conditionnement."
+    sources: [onp-listes]
+
+  - id: q-durees
+    type: qru
+    tracks: [all]
+    stem: "Un médecin fictif veut prescrire un hypnotique de la liste I, indiqué dans l'insomnie. Pour quelle durée maximale ?"
+    options:
+      - { text: "7 jours" }
+      - { text: "4 semaines", correct: true }
+      - { text: "12 semaines" }
+      - { text: "12 mois" }
+    explanation: "Les hypnotiques de la liste I dont l'indication est l'insomnie ne peuvent pas être prescrits pour plus de 4 semaines. La limite est de 12 semaines pour les anxiolytiques de la liste I nommés par arrêté, sauf le clorazépate à 20 mg (28 jours), et de 12 mois dans le cas général."
+    sources: [md-hypno-prescription, md-tableau-assimiles, onp-listes]
+
+  - id: q-calcul-passages
+    type: calcul
+    tracks: [all]
+    stem: "Une ordonnance fictive du 2 février porte un médicament de la liste I : « 1 comprimé par jour pendant 6 mois ». Le médicament existe seulement en boîtes de 30 comprimés, et chaque boîte compte pour un mois de traitement. Combien de passages à la pharmacie faudra-t-il au patient pour recevoir tout son traitement ?"
+    answer: "6"
+    explanation: "Le pharmacien ne délivre pas, en une fois, plus d'un mois de traitement : une boîte de 30 comprimés à chaque passage. Six mois de traitement demandent donc six passages : une première délivrance, à faire avant que l'ordonnance ait 3 mois, puis cinq renouvellements, possibles ici parce que la durée écrite, 6 mois, dépasse ce que couvre la première boîte."
+    sources: [onp-listes]
+
+  - id: q-durees-liste
+    type: qru
+    tracks: [all]
+    stem: "Parmi ces médicaments, auxquels s'applique une durée maximale de prescription de 12 semaines ?"
+    options:
+      - { text: "À tous les médicaments utilisés contre l'anxiété, quelle que soit leur liste" }
+      - { text: "À tous les médicaments de la liste I, quelle que soit leur indication" }
+      - { text: "Aux hypnotiques de la liste II quand ils sont indiqués dans l'insomnie" }
+      - { text: "Aux anxiolytiques de la liste I dont les substances sont nommées par arrêté", correct: true }
+    explanation: "La limite de 12 semaines vise les médicaments contenant des substances à propriétés anxiolytiques inscrites sur la liste I, à des doses non exonérées ; un arrêté du 7 octobre 1991 en fixe la liste. Une exception : le clorazépate à 20 mg, limité à 28 jours. Le tramadol et la codéine, assimilés aux stupéfiants, sont eux aussi limités à 12 semaines. Dans le cas général, un médicament de la liste I peut être prescrit pour 12 mois au plus."
+    sources: [md-hypno-prescription, md-tableau-assimiles, onp-listes]
+
+  - id: q-delivrance-exceptionnelle
+    type: qru
+    tracks: [all]
+    stem: "Mme L., patiente fictive, prend pour une maladie chronique un médicament de la liste I, qui n'est ni un psychotrope ni un assimilé stupéfiant. Son ordonnance, « 1 comprimé par jour pendant 6 mois », est expirée depuis dix jours, et elle n'a pas encore de rendez-vous. Que peut faire le pharmacien ?"
+    options:
+      - { text: "Rien : une ordonnance expirée ne permet jamais de délivrance" }
+      - { text: "Délivrer en une fois les trois mois de traitement autorisés" }
+      - { text: "Délivrer un mois de traitement, à la même posologie", correct: true }
+      - { text: "Délivrer six mois de plus, comme pour la pilule" }
+    explanation: "À titre exceptionnel, quand l'ordonnance renouvelable prévoyait au moins trois mois de traitement, le pharmacien peut délivrer un traitement chronique après l'expiration : trois mois de plus au maximum, un mois à la fois, la première fois dans le mois qui suit l'expiration. Il l'écrit sur l'ordonnance et en informe le médecin. Les stupéfiants, leurs assimilés, les hypnotiques et les anxiolytiques en sont exclus."
+    sources: [onp-listes, sp-ordonnance, onp-bpd]
+
+  - id: q-stupefiant-tardif
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive de stupéfiant, datée du 1er juin, prescrit 14 jours de traitement. La délivrance n'est pas fractionnée, et aucune opération n'est programmée. Le patient la présente le 6 juin. Que fait le pharmacien ?"
+    options:
+      - { text: "Il refuse : l'ordonnance est perdue après trois jours" }
+      - { text: "Il délivre seulement la durée qui reste à courir", correct: true }
+      - { text: "Il délivre les 14 jours : l'ordonnance a moins de 3 mois" }
+      - { text: "Il délivre 28 jours, la durée maximale" }
+    explanation: "Une ordonnance de stupéfiant est exécutée en totalité si elle est présentée dans les trois jours qui suivent sa date. Plus tard, elle reste valable, mais le pharmacien ne délivre que la durée qui reste à courir. Le délai de 3 mois est celui des listes I et II, et des assimilés."
+    sources: [md-stup-delivrance, onp-listes]

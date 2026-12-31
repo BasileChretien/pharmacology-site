@@ -1,0 +1,504 @@
+---
+title: "Combien de temps vaut une ordonnance ?"
+summary: "Le délai pour se présenter à la pharmacie, la durée maximale d'un traitement, la quantité remise à chaque passage, le renouvellement et l'ordonnance expirée."
+level: cycle-1
+tracks: [all]
+curriculum:
+  - core-prescription
+  - med-r2c:326
+  - pha-g-cycle
+  - ide-b3
+  - mai-socle-pharmaco
+  - odo-g-pharmaco
+review:
+  status: drafted
+sources:
+  - id: md-sv
+    title: "Substances vénéneuses : informations générales (mise à jour du 13 septembre 2012)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Substances-veneneuses/Informations-generales"
+    accessed: 2026-12-09
+  - id: onp-listes
+    title: "Délivrance en officine des médicaments relevant des listes I et II : principes généraux (fiche professionnelle)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/je-suis/pharmacien/pharmacien/mon-exercice-professionnel/les-fiches-professionnelles/delivrance-en-officine-des-medicaments-relevant-des-listes-i-et-ii-principes-generaux"
+    accessed: 2026-12-09
+  - id: sp-ordonnance
+    title: "Ordonnance (fiche Service-Public.fr F33967, publiée le 1er janvier 2026)"
+    publisher: "Service-Public.fr, repris par sante.fr"
+    url: "https://sante.fr/lordonnance"
+    accessed: 2026-12-09
+  - id: md-stup-prescription
+    title: "Médicaments stupéfiants et assimilés : conditions de prescription (mise à jour du 1er décembre 2025)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Substances-veneneuses/Medicaments-stupefiants-et-assimiles/Conditions-de-prescription"
+    accessed: 2026-12-09
+  - id: md-hypno-prescription
+    title: "Médicaments hypnotiques ou anxiolytiques : conditions de prescription (mise à jour du 2 mai 2023)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Substances-veneneuses/Medicaments-hypnotiques-ou-anxiolytiques/Conditions-de-prescription"
+    accessed: 2026-12-09
+  - id: onp-bpd
+    title: "Bonnes pratiques de dispensation des médicaments (arrêté du 28 novembre 2016 modifié, document mis à jour le 26 juillet 2021)"
+    publisher: "Conseil national de l'Ordre des pharmaciens, ordre.pharmacien.fr"
+    url: "https://www.ordre.pharmacien.fr/mediatheque/fichiers/documents-pages/bonnes-pratiques-de-dispensation-des-medicaments"
+    accessed: 2026-12-09
+  - id: md-stup-delivrance
+    title: "Médicaments stupéfiants et assimilés : conditions de délivrance (mise à jour du 1er décembre 2025)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/Substances-veneneuses/Medicaments-stupefiants-et-assimiles/Conditions-de-delivrance"
+    accessed: 2026-12-09
+  - id: md-tableau-assimiles
+    title: "Tableau de synthèse des médicaments « assimilés stupéfiants » (version du 14 novembre 2025)"
+    publisher: "Meddispar, Conseil national de l'Ordre des pharmaciens, meddispar.fr"
+    url: "https://www.meddispar.fr/content/download/24845/683248/file/TABLEAU%20ASSIMILES%20STUPEFIANTS%2014_11_2025%20-%20Google%20Sheets.pdf"
+    accessed: 2026-12-09
+  - id: ansm-tramadol-2024
+    title: "Tramadol et codéine devront être prescrits sur une ordonnance sécurisée (publié le 26 septembre 2024, mis à jour le 28 novembre 2024)"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé (ANSM), ansm.sante.fr"
+    url: "https://ansm.sante.fr/actualites/tramadol-et-codeine-devront-etre-prescrits-sur-une-ordonnance-securisee-des-le-1er-decembre"
+    accessed: 2026-12-28
+  - id: rcp-isotretinoine
+    title: "Isotrétinoïne Acnétrait 5 mg, capsule molle : résumé des caractéristiques du produit, version du 30 juillet 2026"
+    publisher: "Agence nationale de sécurité du médicament et des produits de santé (ANSM)"
+    url: "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0449737.htm"
+    accessed: 2026-12-28
+  - id: ide-arrete-2026
+    title: "Arrêté du 26 juin 2026 fixant la liste des produits de santé et examens complémentaires que les infirmiers diplômés d'État sont autorisés à prescrire ou à renouveler (NOR SFHH2617311A)"
+    publisher: "Journal officiel du 27 juin 2026, copie de la Fédération hospitalière de France"
+    url: "https://www.fhf.fr/sites/default/files/2026-06/Arr%C3%AAt%C3%A9%20du%2026%20juin%202026%20-%20liste%20des%20produits%20de%20sant%C3%A9%20et%20examens%20compl%C3%A9mentaires.pdf"
+    accessed: 2026-12-09
+  - id: has-bzd-anxiete-2024
+    title: "Quelle place pour les benzodiazépines dans l'anxiété ? Fiche de bon usage (validée le 11 juillet 2024)"
+    publisher: "Haute Autorité de santé"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2024-07/bum_bzd_anxiete_11_07_24_vf.pdf"
+    accessed: 2026-12-28
+updated: 2026-12-31
+---
+
+Le 3 mars, la médecin de **M. Durand** (personnage fictif) lui prescrit un comprimé par jour, « pendant 1 mois, à renouveler 2 fois ». Il range l'ordonnance dans un tiroir. Jusqu'à quand peut-il aller à la pharmacie ? Combien de boîtes recevra-t-il ? Et que se passe-t-il quand la dernière est vide ?
+
+Cette leçon répond, date par date. Elle suppose connues deux choses :
+
+- **les listes I et II** : elles réunissent des médicaments qui exigent une ordonnance ; la liste I est celle des risques les plus élevés [[1]](#source-md-sv). Voir [les médicaments avec ou sans ordonnance](../avec-ou-sans-ordonnance/) ;
+- **ce que l'ordonnance contient** : voir [rédiger une ordonnance](../prescription-ordonnance/).
+
+Un médicament **assimilé aux stupéfiants** n'est pas classé comme stupéfiant, mais une partie des règles des stupéfiants s'applique à lui : le tramadol, la codéine ou la prégabaline, par exemple [[8]](#source-md-tableau-assimiles).
+
+Les règles sont celles de la France, et elles changent souvent : la date de chaque source figure dans la liste en bas de page.
+
+## Trois durées à ne pas confondre
+
+Trois durées ne doivent pas être confondues, parce qu'elles ne répondent pas à la même
+question.
+
+| Question | Règle pour les listes I et II |
+| --- | --- |
+| Jusqu'à quand le patient peut-il se présenter une première fois ? | L'ordonnance doit dater de moins de 3 mois |
+| Combien de temps le traitement prescrit peut-il durer ? | 12 mois au plus, sauf durée réduite pour certains médicaments |
+| Quelle quantité reçoit-il à chaque passage ? | Un mois de traitement, en règle générale |
+
+**Le délai pour se présenter à la pharmacie.** La première délivrance d'un médicament des
+listes I et II n'est possible que sur une ordonnance datant de moins de 3 mois
+[[2]](#source-onp-listes). Passé ce délai, le pharmacien ne peut plus remettre les médicaments
+[[3]](#source-sp-ordonnance). Les médicaments assimilés aux stupéfiants, comme le tramadol, suivent
+ce même délai de 3 mois [[7]](#source-md-stup-delivrance).
+
+Pour les **stupéfiants**, la règle est d'une autre nature. L'ordonnance présentée dans les
+**trois jours** qui suivent sa date est exécutée en totalité. Présentée plus tard, elle n'est
+pas perdue : le pharmacien ne délivre que la durée qui reste à courir
+[[7]](#source-md-stup-delivrance). Exemple : pour 14 jours prescrits le 1er juin et une ordonnance
+présentée le 6 juin, les premiers jours sont perdus, les suivants sont délivrés. La règle est
+adaptée quand la délivrance est fractionnée ou quand une opération est programmée : voir
+[la délivrance](../delivrance-regles/).
+
+**La durée du traitement prescrit.** Elle ne peut pas dépasser 12 mois
+[[2]](#source-onp-listes). Pour certains médicaments, elle est plus courte ; la partie
+suivante donne les principaux.
+
+**La quantité remise à chaque passage.** Le pharmacien ne délivre pas, en une fois, plus de
+quatre semaines ou un mois de 30 jours de traitement, selon le conditionnement. L'Ordre des
+pharmaciens donne deux exceptions : un médicament présenté en conditionnement trimestriel peut être délivré pour
+trois mois, et un contraceptif pour douze semaines, quel que soit son conditionnement
+[[2]](#source-onp-listes).
+
+<Explorer
+  title="Trois durées pour un médicament des listes I et II"
+  task="Choisissez une question, puis faites apparaître la règle."
+  items={[
+    {
+      label: "Se présenter à la pharmacie",
+      scene: "rx-ruler-first",
+      states: ["L'ordonnance", "La règle"],
+      text: "Chaque case est un mois, à partir de la date de l'ordonnance (la feuille, à gauche).",
+      off: "L'ordonnance vient d'être rédigée.",
+      on: "La première délivrance n'est possible que sur une ordonnance datant de moins de 3 mois. Passé ce délai, le pharmacien ne peut plus remettre les médicaments.",
+    },
+    {
+      label: "La durée du traitement",
+      scene: "rx-ruler-year",
+      states: ["L'ordonnance", "La règle"],
+      text: "Chaque case est un mois, à partir de la date de l'ordonnance (la feuille, à gauche).",
+      off: "L'ordonnance vient d'être rédigée.",
+      on: "Le traitement prescrit ne peut pas dépasser 12 mois. Pour certains médicaments, la durée est plus courte.",
+    },
+    {
+      label: "La quantité par passage",
+      scene: "rx-ruler-month",
+      states: ["L'ordonnance", "La règle"],
+      text: "Chaque case est un mois, à partir de la date de l'ordonnance (la feuille, à gauche).",
+      off: "L'ordonnance vient d'être rédigée.",
+      on: "À chaque passage, le pharmacien ne délivre pas plus de quatre semaines ou un mois de 30 jours de traitement. Deux exceptions : un conditionnement trimestriel, trois mois ; un contraceptif, douze semaines.",
+    },
+  ]}
+/>
+
+## La durée maximale, médicament par médicament
+
+| Médicament | Durée maximale de prescription |
+| --- | --- |
+| Liste I ou II, cas général | 12 mois [[2]](#source-onp-listes) |
+| Prégabaline (assimilé) | 6 mois [[8]](#source-md-tableau-assimiles) |
+| Tramadol, codéine, dihydrocodéine, clonazépam par la bouche (assimilés) | 12 semaines [[8]](#source-md-tableau-assimiles) |
+| Anxiolytique de la liste I, nommé par arrêté | 12 semaines [[5]](#source-md-hypno-prescription), sauf le clorazépate à 20 mg : 28 jours [[8]](#source-md-tableau-assimiles) |
+| Hypnotique de la liste I, nommé par arrêté et indiqué dans l'insomnie | 4 semaines [[5]](#source-md-hypno-prescription) ; zolpidem : 28 jours [[8]](#source-md-tableau-assimiles) |
+| Tianeptine, et buprénorphine par la bouche sauf le dosage à 0,2 mg (assimilés) | 28 jours [[8]](#source-md-tableau-assimiles) |
+| Stupéfiant | 28 jours, réduits à 14 ou 7 jours pour certains [[4]](#source-md-stup-prescription) |
+
+Ces durées sont celles d'une ordonnance. Pour la codéine, par exemple, poursuivre au-delà de
+12 semaines demande une nouvelle ordonnance [[9]](#source-ansm-tramadol-2024).
+
+Un **anxiolytique** est un médicament contre l'anxiété, un **hypnotique** un médicament
+contre l'insomnie [[3]](#source-sp-ordonnance). Les durées de 12 et de 4 semaines ne visent
+pas tous ces médicaments. Elles s'appliquent aux substances à propriétés anxiolytiques ou
+hypnotiques inscrites sur la liste I, à des doses non exonérées, dont un arrêté du
+7 octobre 1991 fixe la liste. Pour les hypnotiques, il faut en outre que l'indication de
+l'AMM soit l'insomnie. Ces durées sont limitées pour des motifs de santé publique
+[[5]](#source-md-hypno-prescription). Les stupéfiants dont la durée est réduite à 14 ou
+7 jours sont désignés un par un ; ils sont étudiés avec les stupéfiants
+[[4]](#source-md-stup-prescription).
+
+Quelques médicaments ont des règles encore plus strictes. L'**isotrétinoïne** par la bouche,
+contre l'acné sévère, provoque des malformations de l'enfant à naître. Chez une femme qui
+pourrait être enceinte, l'ordonnance est limitée à un mois et la délivrance a lieu au plus tard
+7 jours après la prescription [[10]](#source-rcp-isotretinoine) : voir [les prescriptions
+particulières](../prescriptions-particulieres/).
+
+<Explorer
+  variant="scale"
+  title="Durée maximale de prescription, de la plus longue à la plus courte"
+  items={[
+    {
+      tick: "12 mois",
+      label: "Liste I ou II, cas général",
+      text: "Le traitement prescrit ne peut pas dépasser 12 mois.",
+    },
+    {
+      tick: "6 mois",
+      label: "Prégabaline",
+      text: "Médicament assimilé aux stupéfiants.",
+    },
+    {
+      tick: "12 semaines",
+      label: "Tramadol, codéine",
+      text: "Médicaments assimilés aux stupéfiants, seuls ou associés à un autre antalgique. La même durée vaut pour la dihydrocodéine et pour le clonazépam par la bouche.",
+    },
+    {
+      tick: "12 semaines",
+      label: "Anxiolytique de la liste I",
+      text: "Pour les substances à propriétés anxiolytiques inscrites sur la liste I, à des doses non exonérées, dont un arrêté du 7 octobre 1991 fixe la liste. Exception : le clorazépate à 20 mg, 28 jours.",
+    },
+    {
+      tick: "4 semaines",
+      label: "Hypnotique de la liste I",
+      text: "Pour les substances à propriétés hypnotiques de cette même liste, quand l'indication de l'AMM est l'insomnie. Le zolpidem, assimilé aux stupéfiants, est limité à 28 jours.",
+    },
+    {
+      tick: "28 jours",
+      label: "Stupéfiant",
+      text: "28 jours au plus, réduits à 14 ou 7 jours pour certains stupéfiants, désignés un par un.",
+    },
+  ]}
+/>
+
+## Renouveler
+
+Le **renouvellement** est une nouvelle délivrance faite avec la même ordonnance. La règle
+dépend de la liste [[2]](#source-onp-listes) :
+
+- **liste I** : la délivrance ne peut être renouvelée que si le prescripteur l'a écrit, en
+  précisant le nombre de renouvellements ou la durée du traitement ;
+- **liste II** : la délivrance peut être renouvelée, sauf si le prescripteur l'a
+  expressément interdit. Le traitement prescrit ne peut, de toute façon, pas dépasser
+  12 mois.
+
+Pour la liste I, le prescripteur a donc deux façons d'écrire la même chose. Prenons trois mois
+de traitement, avec des boîtes d'un mois :
+
+| Ce qu'il écrit | Ce que le pharmacien délivre |
+| --- | --- |
+| « Pendant 1 mois, à renouveler 2 fois » | Une première boîte, puis deux renouvellements : trois mois en tout |
+| « Pendant 3 mois » | La même chose : la durée écrite couvre trois boîtes |
+| « Pendant 1 mois » | Une seule boîte : elle couvre toute la durée écrite, il n'y a rien à renouveler |
+
+Une durée écrite ne permet donc de renouveler que si elle dépasse ce que la première délivrance
+a couvert.
+
+Dans les deux cas, le renouvellement n'a lieu qu'après un délai qui résulte de la posologie
+et des quantités déjà délivrées : avec une boîte de 30 comprimés et un comprimé par jour, le
+patient ne revient pas chercher la suite au bout de dix jours. Des renouvellements trop
+rapprochés sont un motif de refus pour le pharmacien [[2]](#source-onp-listes).
+
+<Explorer
+  title="Renouveler : la règle s'inverse entre la liste I et la liste II"
+  task="Choisissez une liste, puis ajoutez la mention du prescripteur."
+  items={[
+    {
+      label: "Liste I",
+      scene: "rx-renew-if-written",
+      states: ["Rien d'écrit", "Renouvellement écrit"],
+      text: "À gauche l'ordonnance ; à droite, une boîte par délivrance. Le nombre de boîtes est un exemple.",
+      off: "Rien n'est écrit : pas de renouvellement après la première délivrance.",
+      on: "Le prescripteur a écrit le nombre de renouvellements (« à renouveler 2 fois »), ou une durée plus longue que la première boîte (« pendant 3 mois ») : la délivrance est renouvelée.",
+    },
+    {
+      label: "Liste II",
+      scene: "rx-renew-unless-forbidden",
+      states: ["Rien d'écrit", "Interdiction écrite"],
+      text: "À gauche l'ordonnance ; à droite, une boîte par délivrance. Le nombre de boîtes est un exemple.",
+      off: "Rien n'est écrit : la délivrance peut être renouvelée, sans que le traitement prescrit dépasse 12 mois.",
+      on: "Le prescripteur l'a expressément interdit : pas de renouvellement.",
+    },
+  ]}
+/>
+
+## L'ordonnance de M. Durand, date par date
+
+Reprenons l'ordonnance fictive du 3 mars, écrite en entier dans [rédiger une ordonnance](../prescription-ordonnance/) :
+médicament X, un comprimé par jour, « pendant
+1 mois, à renouveler 2 fois ». Supposons que le médicament X soit inscrit sur la liste I et
+vendu en boîtes de 30 comprimés.
+
+| Date | Ce qui se passe |
+| --- | --- |
+| 3 mars | La médecin rédige l'ordonnance |
+| 10 mars | Première délivrance : l'ordonnance a moins de 3 mois. M. Durand reçoit une boîte, soit un mois |
+| Vers le 9 avril | La boîte s'achève. Premier renouvellement : il est écrit sur l'ordonnance |
+| Vers le 9 mai | Second et dernier renouvellement |
+| Début juin | Les trois mois ont été délivrés. Pour continuer, il faut une nouvelle ordonnance, sauf l'exception décrite ci-dessous |
+
+**Une exception existe pour un traitement chronique**, quand l'ordonnance est expirée,
+c'est-à-dire quand elle ne permet plus de délivrance. À titre exceptionnel, le pharmacien peut
+alors délivrer le traitement pour **trois mois de plus au maximum, un mois à la fois**. Les
+conditions sont strictes [[2]](#source-onp-listes) [[3]](#source-sp-ordonnance) :
+
+- l'ordonnance était renouvelable et prévoyait au moins trois mois de traitement ;
+- la première de ces délivrances a lieu **dans le mois qui suit l'expiration** ;
+- la posologie ne change pas [[6]](#source-onp-bpd) ;
+- le pharmacien l'écrit sur l'ordonnance et en informe le médecin dès que possible ;
+- le médicament n'est ni un stupéfiant, ni un assimilé, ni un psychotrope à durée de
+  prescription réduite, comme les hypnotiques et les anxiolytiques.
+
+**« Exclu » ne veut pas dire « à arrêter ».** Une benzodiazépine, par exemple (une famille de
+médicaments de l'anxiété), s'arrête progressivement, sauf après un traitement très bref, à cause du risque de **syndrome de sevrage**, les signes du manque [[12]](#source-has-bzd-anxiete-2024). Ce que fait alors le
+pharmacien est dans [la délivrance](../delivrance-regles/).
+
+Et M. Durand ? Son ordonnance était renouvelable et prévoyait trois mois ; le médicament X
+n'est pas exclu. Si sa maladie est chronique et qu'il n'a pas pu revoir sa médecin, il peut
+donc en bénéficier, à condition de revenir avant début juillet.
+
+La **pilule** contraceptive a sa propre règle : quand l'ordonnance date de moins d'un an et
+qu'elle est expirée, le pharmacien peut la prolonger de six mois au
+maximum, une seule fois. L'infirmier peut aussi la renouveler ; les six mois sont comptés pour les deux ensemble
+[[2]](#source-onp-listes) [[3]](#source-sp-ordonnance). Certaines pilules, dont un arrêté fixe la liste, en sont exclues [[6]](#source-onp-bpd) [[11]](#source-ide-arrete-2026) : voir [la délivrance](../delivrance-regles/).
+
+Deux variantes :
+
+- M. Durand oublie l'ordonnance et ne se présente que le 20 juin. L'ordonnance a plus de
+  3 mois : le pharmacien ne peut plus faire la première délivrance. Il faut une nouvelle ordonnance ;
+- l'ordonnance porte seulement « pendant 1 mois », sans renouvellement. La première boîte
+  couvre toute la durée écrite. Le médicament X étant sur la liste I, rien n'est renouvelé.
+
+<Explorer
+  variant="scale"
+  title="L'ordonnance fictive de M. Durand, date par date"
+  items={[
+    {
+      tick: "3 mars",
+      label: "Rédaction",
+      text: "La médecin rédige l'ordonnance : médicament X, un comprimé par jour, pendant 1 mois, à renouveler 2 fois.",
+    },
+    {
+      tick: "10 mars",
+      label: "Première délivrance",
+      text: "L'ordonnance a moins de 3 mois. M. Durand reçoit une boîte, soit un mois.",
+    },
+    {
+      tick: "Vers le 9 avril",
+      label: "Premier renouvellement",
+      text: "La boîte s'achève. Le renouvellement est écrit sur l'ordonnance.",
+    },
+    {
+      tick: "Vers le 9 mai",
+      label: "Second renouvellement",
+      text: "C'est le dernier.",
+    },
+    {
+      tick: "Début juin",
+      label: "Fin de l'ordonnance",
+      text: "Les trois mois ont été délivrés. Pour continuer, il faut une nouvelle ordonnance. Exception : si le traitement est chronique, le pharmacien peut délivrer jusqu'à trois mois de plus, un mois à la fois, si la première de ces délivrances a lieu dans le mois qui suit l'expiration.",
+    },
+  ]}
+/>
+
+<Verif
+  question="Une ordonnance fictive porte un médicament de la liste II : « 1 comprimé par jour, 1 boîte de 30 ». Le prescripteur n'a écrit ni durée, ni renouvellement, ni interdiction de renouveler. Un mois plus tard, la boîte est finie et le patient revient avec la même ordonnance. Que dit la règle ?"
+  options={["Rien ne peut être délivré : tout renouvellement doit être écrit", "La délivrance peut être renouvelée : rien ne l'interdit sur l'ordonnance", "Le pharmacien peut renouveler une seule fois, puis il doit refuser"]}
+  correct={1}
+  explication="Pour la liste II, le renouvellement est possible tant que le prescripteur ne s'y est pas opposé par écrit. C'est l'inverse pour la liste I, où le renouvellement doit être écrit. Le traitement prescrit ne peut pas dépasser 12 mois."
+/>
+
+## Selon votre filière
+
+<Bloc filieres="medecine" titre="Médecine · la durée que vous écrivez">
+
+- **Liste I : ce que vous n'écrivez pas n'est pas renouvelé.** Écrivez le nombre de renouvellements, ou une durée plus longue que la première boîte [[2]](#source-onp-listes).
+- **Liste II : ce que vous n'interdisez pas peut être renouvelé.** Pour l'empêcher, écrivez-le expressément [[2]](#source-onp-listes).
+- **Au plus 12 mois**, et moins pour certains : 12 semaines pour le tramadol, 28 jours pour le zolpidem [[8]](#source-md-tableau-assimiles).
+- **Pour un traitement au long cours, la fin de l'ordonnance n'est pas la fin du traitement.** Prévoyez la consultation avant la fin de l'ordonnance : certains traitements ne s'arrêtent pas brusquement (conseil du site).
+
+<Explorer
+  title="Avant de signer"
+  task="La durée est-elle permise ?"
+  items={[
+    { label: "Tramadol, « pendant 6 mois »", text: "Non : 12 semaines au plus. Pour continuer, il faut une nouvelle ordonnance." },
+    { label: "Médicament de la liste I, traitement d'un an, « pendant 1 mois »", text: "Le patient ne recevra qu'un mois. Écrivez « pendant 12 mois », ou « à renouveler » avec le nombre." },
+    { label: "Zolpidem, « pendant 3 mois »", text: "Non : 28 jours au plus." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="pharmacie" titre="Pharmacie · quatre questions de date">
+
+- **Première délivrance ?** Listes I et II, et assimilés : l'ordonnance date de moins de 3 mois [[2]](#source-onp-listes) [[7]](#source-md-stup-delivrance). Stupéfiant : trois jours pour la totalité dans le cas général, puis la durée qui reste à courir [[7]](#source-md-stup-delivrance). Isotrétinoïne chez une femme qui pourrait être enceinte : 7 jours [[10]](#source-rcp-isotretinoine).
+- **Renouvellement ?** Il est écrit (liste I), ou il n'est pas interdit (liste II) [[2]](#source-onp-listes).
+- **Trop tôt ?** Des renouvellements trop rapprochés sont un motif de refus [[2]](#source-onp-listes).
+- **Expirée ?** Pour un traitement chronique, la délivrance exceptionnelle est possible, avec ses conditions, vues plus haut. Vous l'écrivez sur l'ordonnance et vous informez le médecin [[2]](#source-onp-listes).
+
+Les cas particuliers sont dans [la délivrance](../delivrance-regles/).
+
+<Explorer
+  title="Au comptoir"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Liste I, ordonnance de quatre mois, jamais présentée", text: "Pas de première délivrance : elle a plus de 3 mois. Il faut une nouvelle ordonnance." },
+    { label: "Liste I, « pendant 6 mois », deuxième passage au bout de dix jours avec une boîte d'un mois", text: "Trop tôt : le délai dépend de la posologie et de ce qui a déjà été délivré." },
+    { label: "Zolpidem, ordonnance expirée depuis une semaine", text: "La délivrance exceptionnelle ne s'applique pas : c'est un assimilé, et un hypnotique. On contacte le médecin sans attendre (conseil du site)." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="infirmier" titre="Sciences infirmières · l'ordonnance au domicile">
+
+- **Regardez la date et la durée** avant de préparer un pilulier. L'ordonnance est finie ? Appelez le médecin ou le pharmacien le jour même, sans arrêter le traitement de vous-même (conseil du site).
+- **Prévenez avant la fin** : une à deux semaines avant la dernière boîte, le patient prend rendez-vous (conseil du site).
+- **La pilule** : vous pouvez renouveler celle qui a été prescrite depuis moins d'un an, pour six mois au plus, une seule fois, sauf les pilules d'une liste fixée par arrêté [[11]](#source-ide-arrete-2026). Ces six mois sont communs avec le pharmacien, qui n'intervient, lui, que sur une ordonnance expirée [[2]](#source-onp-listes) [[3]](#source-sp-ordonnance).
+
+<Explorer
+  title="Au domicile"
+  task="Que faites-vous ?"
+  items={[
+    { label: "Traitement chronique, ordonnance expirée depuis cinq jours", text: "On n'arrête pas de soi-même : on appelle le médecin et le pharmacien le jour même (conseil du site). Une délivrance exceptionnelle est possible, sous conditions, sauf médicament exclu." },
+    { label: "Pilule déjà renouvelée six mois par le pharmacien", text: "Pas de second renouvellement : pharmacien et infirmier comptent ensemble. Il faut une ordonnance." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="maieutique" titre="Maïeutique · contraceptif et antalgique">
+
+- Sur une ordonnance en cours, un contraceptif peut être délivré pour douze semaines en une fois, quel que soit son
+  conditionnement [[2]](#source-onp-listes).
+- **Tramadol, et paracétamol avec codéine** : 12 semaines au plus [[8]](#source-md-tableau-assimiles). C'est un plafond : pour une douleur aiguë, l'ANSM demande un traitement de 3 à 14 jours [[9]](#source-ansm-tramadol-2024). Pendant l'allaitement, voir [rédiger une ordonnance](../prescription-ordonnance/).
+- **Une pilule dont l'ordonnance est expirée** : vous pouvez en rédiger une nouvelle. Sans consultation, le pharmacien ou l'infirmier peut la prolonger une seule fois, six mois au plus à eux deux, si l'ordonnance date de moins d'un an [[2]](#source-onp-listes) [[3]](#source-sp-ordonnance). Ce n'est pas le cas de celles qui figurent sur une liste fixée par arrêté [[6]](#source-onp-bpd).
+
+<Explorer
+  title="En consultation"
+  task="Que répondez-vous ?"
+  items={[
+    { label: "« Combien de plaquettes me donne-t-on à la fois ? »", text: "Sur une ordonnance en cours : de quoi couvrir douze semaines, quel que soit le conditionnement." },
+    { label: "« Mon ordonnance de pilule est finie depuis hier, elle a onze mois »", text: "Vous pouvez rédiger une nouvelle ordonnance. Sans consultation, le pharmacien ou l'infirmier peut la prolonger de six mois au plus en tout, une seule fois, sauf les pilules d'une liste fixée par arrêté." },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="odontologie" titre="Odontologie · les mêmes durées">
+
+- Pour un médicament des listes I et II, votre ordonnance suit les mêmes règles de durée : première délivrance dans les
+  3 mois, un mois de traitement remis à la fois en règle générale [[2]](#source-onp-listes).
+- **Tramadol, codéine** : 12 semaines est un plafond [[8]](#source-md-tableau-assimiles). Pour une douleur aiguë, l'ANSM demande un traitement de 3 à 14 jours [[9]](#source-ansm-tramadol-2024).
+
+<Explorer
+  title="L'ordonnance du chirurgien-dentiste suit les mêmes durées"
+  task="Choisissez une durée, puis faites apparaître la règle."
+  items={[
+    {
+      label: "Première délivrance",
+      scene: "rx-ruler-first",
+      states: ["L'ordonnance", "La règle"],
+      text: "Chaque case est un mois, à partir de la date de l'ordonnance (la feuille, à gauche).",
+      off: "L'ordonnance vient d'être rédigée.",
+      on: "Pour un médicament des listes I et II, la première délivrance a lieu dans les 3 mois.",
+    },
+    {
+      label: "Un mois à la fois",
+      scene: "rx-ruler-month",
+      states: ["L'ordonnance", "La règle"],
+      text: "Chaque case est un mois, à partir de la date de l'ordonnance (la feuille, à gauche).",
+      off: "L'ordonnance vient d'être rédigée.",
+      on: "Un mois de traitement est remis à la fois, en règle générale.",
+    },
+  ]}
+/>
+
+</Bloc>
+
+<Bloc filieres="reeducation" titre="Rééducation · quand le patient n'a plus son traitement">
+
+- **Un patient vous dit : « Mon ordonnance est finie, j'ai arrêté. »** Envoyez-le le jour même vers son pharmacien ou son médecin (conseil du site). Pour un traitement chronique, le pharmacien peut délivrer un mois, sous conditions [[2]](#source-onp-listes) [[3]](#source-sp-ordonnance).
+- **Le tramadol, la codéine, la prégabaline, les stupéfiants, et les hypnotiques et anxiolytiques à durée de prescription réduite** n'entrent pas dans cette exception [[2]](#source-onp-listes). Le patient n'arrête pas seul : il appelle son médecin le jour même (conseil du site). Une benzodiazépine, par exemple, s'arrête progressivement, sauf après un traitement très bref [[12]](#source-has-bzd-anxiete-2024).
+
+<Explorer
+  title="En séance"
+  task="Que dites-vous ?"
+  items={[
+    { label: "« Je n'ai plus mon comprimé pour la tension depuis hier »", text: "Il passe à la pharmacie aujourd'hui, avec son ordonnance (conseil du site) : une délivrance exceptionnelle est possible, sous conditions." },
+    { label: "« J'ai fini mes comprimés contre l'anxiété, j'arrête tout »", text: "Un arrêt brutal expose à un syndrome de sevrage : il appelle son médecin le jour même (conseil du site)." },
+  ]}
+/>
+
+</Bloc>
+
+## À retenir
+
+- Trois durées pour les listes I et II : première délivrance dans les 3 mois ; traitement de
+  12 mois au plus, sauf durée réduite ; un mois remis à la fois, en règle générale.
+- Principales durées réduites : prégabaline, 6 mois ; tramadol, codéine et anxiolytiques de la liste I
+  nommés par arrêté, 12 semaines (clorazépate à 20 mg : 28 jours) ; hypnotiques de la liste I
+  nommés par arrêté et indiqués dans l'insomnie, 4 semaines (zolpidem : 28 jours) ; stupéfiants, 28 jours au
+  plus, 14 ou 7 pour certains. Les autres sont dans le tableau.
+- Liste I : renouvellement seulement s'il est écrit, par un nombre de renouvellements ou une
+  durée plus longue que la première délivrance. Liste II : renouvellement possible sauf
+  interdiction.
+- Stupéfiant, dans le cas général : présentée plus de trois jours après sa date, l'ordonnance de stupéfiant n'est exécutée que
+  pour la durée qui reste à courir.
+- Traitement chronique, ordonnance renouvelable d'au moins trois mois, expirée : à titre exceptionnel, le
+  pharmacien peut délivrer trois mois de plus au maximum, un mois à la fois, à la même posologie, s'il commence
+  dans le mois qui suit l'expiration. Il l'écrit sur l'ordonnance et informe le médecin. Stupéfiants, assimilés,
+  hypnotiques et anxiolytiques à durée de prescription réduite en sont exclus ; « exclu » ne veut pas dire « à
+  arrêter ».
+- La pilule a sa règle : six mois de plus au maximum, une seule fois, pharmacien et infirmier ensemble, si
+  l'ordonnance date de moins d'un an, sauf les pilules d'une liste fixée par arrêté.
