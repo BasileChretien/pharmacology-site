@@ -1,13 +1,12 @@
 // The optional account on the review page: sign in by e-mail, keep the progress of this
 // device and of the server in step, stop, sign out, delete the account.
+import { keepFocusFor } from './focus-dom';
 import type { KeyValueStore } from './progress-store';
+import { wireSendCode } from './send-code-dom';
 import {
-  EMAIL_INCOMPLETE,
-  isEmail,
   isLoginCode,
   LOGIN_CODE_MISSING,
-  loginCodeAtHand,
-  loginMessageSent,
+  OTHER_ACCOUNT,
   SocialError,
   type SocialErrorKind,
 } from './social';
@@ -76,7 +75,14 @@ const LAST_SYNC_LIMIT_MS = 4000;
 /** How long erasing waits for the server's answer. */
 const ERASING_LIMIT_MS = 10_000;
 
+/**
+ * How long the page waits for the account to be deleted before it says that nothing came back.
+ * Before that, it waits as long for a sync under way: it may be bringing cards the server will erase.
+ */
+const DELETING_LIMIT_MS = 15_000;
+
 const ERRORS: Partial<Record<SocialErrorKind, string>> = {
+  other_account: OTHER_ACCOUNT,
   bad_login_code: 'Ce code de connexion est faux ou a expiré. Demandez-en un nouveau.',
   too_many_requests: 'Trop de demandes en peu de temps. Réessayez dans quelques minutes.',
   progress_too_large:
@@ -86,6 +92,7 @@ const NO_ANSWER = "Le serveur n'a pas répondu. Vérifiez votre connexion, puis 
 const SYNC_LATER =
   "Le serveur n'a pas répondu. Votre progression reste sur cet appareil et sera envoyée à la prochaine synchronisation.";
 const SIGNING_OUT = 'Déconnexion en cours…';
+const DELETING = 'Suppression en cours…';
 const hour = new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short' });
 
 export function mountAccount(
@@ -110,6 +117,8 @@ export function mountAccount(
   let erasure: { user: string; done: Promise<boolean> } | null = null;
   /** True between a sign-in typed on this page and the view that follows it. */
   let signedInHere = false;
+  /** The account could not be deleted: the syncs that follow leave that on the page until the reader does something else. */
+  let failureShown = false;
   let queue: Promise<void> = Promise.resolve();
   let markReady = (): void => {};
   const ready = new Promise<void>((resolve) => {
@@ -189,10 +198,10 @@ export function mountAccount(
       const result = mergeProgress(current, merged);
       if (!sameProgress(result, current)) hooks.write(result);
       if (!sameProgress(result, merged)) schedule();
-      say(`Progression synchronisée à ${hour.format(now())}.`);
+      if (!failureShown) say(`Progression synchronisée à ${hour.format(now())}.`);
     } catch (error) {
       // Signed out meanwhile: the page no longer speaks of that account.
-      if (visit === begun && me === user) say(explain(error, SYNC_LATER));
+      if (visit === begun && me === user && !failureShown) say(explain(error, SYNC_LATER));
     }
   }
 
@@ -316,22 +325,14 @@ export function mountAccount(
     sentTo?.focus();
   }
 
-  // A phone may reload the page while the student reads the message: the code stays usable.
-  find('.deja-code')?.addEventListener('click', () => {
-    const email = emailInput?.value ?? '';
-    if (!isEmail(email)) return say(EMAIL_INCOMPLETE);
-    askForCode(loginCodeAtHand(email));
-  });
-
-  send?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const email = emailInput?.value ?? '';
-    if (!isEmail(email)) return say(EMAIL_INCOMPLETE);
-    void attempt(async () => {
-      await api.sendLoginCode(email, `${location.origin}${location.pathname}`);
-      askForCode(loginMessageSent(email));
+  if (send) {
+    wireSendCode({
+      form: send,
+      send: (email, returnTo) => api.sendLoginCode(email, returnTo),
+      askForCode,
+      explain: (error) => explain(error, NO_ANSWER),
     });
-  });
+  }
 
   confirm?.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -400,18 +401,72 @@ export function mountAccount(
     });
   });
 
-  find('.supprimer-compte')?.addEventListener('click', () => {
+  /** Even late, past the limit of the button: the page then has no account left to show. */
+  async function removeAccount(user: string): Promise<void> {
+    await api.deleteAccount(user);
+    if (linked() === user) setLinked(null);
+    // Unless another reader signed in meanwhile: the page is theirs.
+    if (me !== null && me !== user) return;
+    // Again: the reader may have asked for a sync meanwhile.
+    abandonSync();
+    await refresh();
+    say('Compte supprimé. Votre progression reste sur cet appareil.');
+  }
+
+  root.addEventListener(
+    'click',
+    () => {
+      failureShown = false;
+    },
+    { capture: true },
+  );
+
+  const remove = find<HTMLButtonElement>('.supprimer-compte');
+  remove?.addEventListener('click', () => {
+    // The account of this click: another tab may change it while the question or a sync waits.
+    const user = me;
+    if (user === null) return;
     const sure = hooks.ask(
       'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse. La progression de cet appareil est conservée.',
     );
     if (!sure) return;
+    const giveFocusBack = keepFocusFor(remove);
+    remove.disabled = true;
+    if (leave) leave.disabled = true;
+    say(DELETING);
+    const waiting = timer !== undefined || running !== null;
     void attempt(async () => {
       stopTimer();
-      await running;
-      await api.deleteAccount();
-      setLinked(null);
-      await refresh();
-      say('Compte supprimé. Votre progression reste sur cet appareil.');
+      // A sync left behind brings nothing back: the server refuses a write without its account.
+      if (running) await overWithin(running, DELETING_LIMIT_MS);
+      abandonSync();
+      if (me !== user) {
+        // The sync left behind may have held up the one of the new reader.
+        failureShown = true;
+        schedule();
+        throw new SocialError('other_account');
+      }
+      say(DELETING);
+      try {
+        const removal = removeAccount(user);
+        if (!(await overWithin(removal, DELETING_LIMIT_MS))) throw new SocialError('network');
+        await removal;
+      } catch (error) {
+        const refused = error instanceof SocialError && error.kind === 'other_account';
+        if (me !== null && me !== user && !refused) {
+          // Another reader has the page: a deletion without an answer was not theirs.
+          if (status?.textContent === DELETING) say('');
+          return schedule();
+        }
+        // The account may still be there: what was waiting is still to be sent.
+        failureShown = true;
+        if (waiting) schedule();
+        throw error;
+      }
+    }).finally(() => {
+      remove.disabled = false;
+      if (leave) leave.disabled = false;
+      if (failureShown) giveFocusBack();
     });
   });
 
@@ -432,7 +487,10 @@ export function mountAccount(
 
   return {
     ready,
-    changed: schedule,
+    changed: () => {
+      failureShown = false;
+      schedule();
+    },
     syncNow,
     erase,
   };

@@ -125,7 +125,7 @@ export function isLoginCode(typed: string): boolean {
   return /^\d{6,10}$/.test(typed.replace(/\s/g, ''));
 }
 
-export const LOGIN_CODE_MISSING = 'Saisissez le code complet reçu par e-mail : au moins six chiffres, sans lettre.';
+export const LOGIN_CODE_MISSING = 'Saisissez le code reçu par e-mail : uniquement des chiffres, entre six et dix.';
 
 /** `expired` covers a link used before: the service gives both the same code. */
 export type LinkProblem = 'expired' | 'failed';
@@ -162,6 +162,10 @@ export function loginMessageSent(email: string): string {
 export function loginCodeAtHand(email: string): string {
   return `Saisissez ici le dernier code envoyé à ${email.trim()}.`;
 }
+
+/** What a page says when the account to delete is no longer the one signed in. */
+export const OTHER_ACCOUNT =
+  "Rien n'a été supprimé : ce compte n'est plus connecté sur cet appareil. Reconnectez-vous pour le supprimer.";
 
 export const EMAIL_INCOMPLETE = 'Saisissez une adresse e-mail complète, par exemple prenom@exemple.fr.';
 
@@ -236,6 +240,7 @@ export type SocialErrorKind =
   | 'too_many_requests'
   | 'too_many_attempts'
   | 'progress_too_large'
+  | 'other_account'
   | 'network';
 
 export class SocialError extends Error {
@@ -281,7 +286,8 @@ export interface SocialApi {
   sendDuel(me: string, duel: NewDuel): Promise<void>;
   answerDuel(duel: string, results: boolean[]): Promise<void>;
   exportData(): Promise<AccountData | null>;
-  deleteAccount(): Promise<void>;
+  /** Deletes `account` and no other: refused when someone else is signed in by then. */
+  deleteAccount(account: string): Promise<void>;
 }
 
 /**

@@ -129,7 +129,8 @@ export class DemoClient implements SocialApi {
     };
   }
 
-  async deleteAccount(): Promise<void> {
+  async deleteAccount(account: string): Promise<void> {
+    if ((await this.currentUser())?.id !== account) throw new SocialError('other_account');
     this.email = null;
     this.profile = null;
     this.friendList = [];

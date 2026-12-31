@@ -62,7 +62,7 @@ it('asks for the code of the message, and sends none that cannot be one', async 
   expect(find('form.code').hidden).toBe(false);
   expect(find('.envoye').textContent).toContain('Saisissez ici le code');
   await submit('form.code');
-  expect(find('.erreur-code').textContent).toContain('Saisissez le code complet');
+  expect(find('.erreur-code').textContent).toContain('uniquement des chiffres, entre six et dix');
   expect(confirm).not.toHaveBeenCalled();
   const code = find<HTMLInputElement>('form.code [name="code"]');
   code.value = '000000';
@@ -85,18 +85,18 @@ it('takes a code after a reload or a refused resend, and forgets the last refusa
   find<HTMLInputElement>('[name="email"]').value = 'eleve@exemple.fr';
   find('form.envoi').dispatchEvent(new Event('submit', { cancelable: true }));
   await settle();
-  expect(find('.etat').textContent).toContain('Trop de demandes');
+  expect(find('.suivi-envoi').textContent).toContain('Trop de demandes');
   expect(find('form.code').hidden).toBe(true);
   find('.deja-code').click();
   expect(find('form.code').hidden).toBe(false);
-  expect(find('.etat').textContent).toBe('');
+  expect(find('.suivi-envoi').textContent).toBe('');
   expect(send).toHaveBeenCalledTimes(1);
 
   const code = find<HTMLInputElement>('form.code [name="code"]');
   code.value = '12345';
   find('form.code').dispatchEvent(new Event('submit', { cancelable: true }));
   await settle();
-  expect(find('.erreur-code').textContent).toContain('code complet');
+  expect(find('.erreur-code').textContent).toContain('uniquement des chiffres, entre six et dix');
   code.value = '123456';
   vi.spyOn(client, 'confirmLoginCode').mockReturnValue(new Promise(() => {}));
   find('form.code').dispatchEvent(new Event('submit', { cancelable: true }));
@@ -108,7 +108,8 @@ it('takes a code after a reload or a refused resend, and forgets the last refusa
 describe('choosing the pseudonym', () => {
   /** A new account, signed in, on the pseudonym screen. */
   async function open(): Promise<<T extends HTMLElement>(selector: string) => T> {
-    await client.deleteAccount();
+    await client.confirmLoginCode('eleve@exemple.fr', '123456');
+    await client.deleteAccount('demo-me');
     await client.confirmLoginCode('eleve@exemple.fr', '123456');
     document.body.innerHTML = markup();
     const root = document.querySelector<HTMLElement>('#defis')!;
@@ -263,7 +264,7 @@ describe('choosing the pseudonym', () => {
     let finish = (): void => {};
     vi.spyOn(client, 'deleteAccount').mockImplementationOnce(async () => {
       await new Promise<void>((resolve) => (finish = resolve));
-      await real();
+      await real('demo-me');
       await client.signOut();
     });
     find('[data-vue="pseudonyme"] .supprimer').click();
@@ -345,5 +346,160 @@ describe('choosing the pseudonym', () => {
     expect(find('[data-vue="connexion"]').hidden).toBe(false);
     expect(find('.etat').textContent).toBe('Compte supprimé.');
     vi.unstubAllGlobals();
+  });
+});
+
+it('deletes the account from « Mes données » in one click, and gives the button back when nothing answers', async () => {
+  document.body.innerHTML = markup();
+  const root = document.querySelector<HTMLElement>('#defis')!;
+  await client.confirmLoginCode('eleve@exemple.fr', '123456');
+  await mountDefis(root);
+  const button = root.querySelector<HTMLButtonElement>('.donnees .supprimer')!;
+  const status = root.querySelector<HTMLElement>('.etat')!;
+  const note = root.querySelector<HTMLElement>('.suivi-donnees')!;
+  vi.useFakeTimers();
+  vi.stubGlobal('confirm', () => true);
+  try {
+    let answer = (): void => {};
+    vi.spyOn(client, 'deleteAccount').mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    button.click();
+    await settle();
+    expect(note.textContent).toBe('Suppression en cours…');
+    expect(button.disabled).toBe(true);
+    await vi.advanceTimersByTimeAsync(15_000);
+    await settle();
+    expect(note.textContent).toContain("Le serveur n'a pas répondu");
+    expect(button.disabled).toBe(false);
+    expect(document.activeElement).toBe(button);
+
+    await client.signOut();
+    answer();
+    await settle();
+    expect(status.textContent).toBe('Compte supprimé.');
+    expect(note.textContent).toBe('');
+    expect(root.querySelector<HTMLElement>('[data-vue="connexion"]')!.hidden).toBe(false);
+  } finally {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  }
+});
+
+it('forgets a failed deletion once the student has signed out', async () => {
+  document.body.innerHTML = markup();
+  const root = document.querySelector<HTMLElement>('#defis')!;
+  await client.confirmLoginCode('eleve@exemple.fr', '123456');
+  await mountDefis(root);
+  const note = root.querySelector<HTMLElement>('.suivi-donnees')!;
+  vi.stubGlobal('confirm', () => true);
+  vi.spyOn(client, 'deleteAccount').mockRejectedValueOnce(new SocialError('network'));
+  try {
+    root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.click();
+    await settle();
+    expect(note.textContent).toContain("Le serveur n'a pas répondu");
+    root.querySelector<HTMLButtonElement>('.donnees .deconnexion')!.click();
+    await settle();
+    expect(root.querySelector<HTMLElement>('[data-vue="connexion"]')!.hidden).toBe(false);
+    expect(note.textContent).toBe('');
+  } finally {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  }
+});
+
+it('keeps the failure of a deletion for the return of the student, and names the account of the click', async () => {
+  document.body.innerHTML = markup();
+  const root = document.querySelector<HTMLElement>('#defis')!;
+  await client.confirmLoginCode('eleve@exemple.fr', '123456');
+  if (!(await client.myProfile())) await client.createProfile('demo-me', { noun: 0, adjective: 0 });
+  await client.addFriend('A1B2C3D4E5');
+  await mountDefis(root);
+  vi.useFakeTimers();
+  vi.stubGlobal('confirm', () => true);
+  const remove = vi.spyOn(client, 'deleteAccount').mockReturnValue(new Promise(() => {}));
+  try {
+    root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.click();
+    await settle();
+    expect(remove).toHaveBeenCalledWith('demo-me');
+    root.querySelector<HTMLButtonElement>('.amis button')!.click();
+    await vi.advanceTimersByTimeAsync(15_000);
+    root.querySelector<HTMLButtonElement>('[data-vue="nouveau"] .retour')!.click();
+    await settle();
+    expect(root.querySelector('.suivi-donnees')!.textContent).toContain("Le serveur n'a pas répondu");
+  } finally {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  }
+});
+
+describe('another tab changes the student during a deletion', () => {
+  const other = { id: 'autre', email: 'autre@exemple.fr' };
+  let tell = (_user: string | null): void => {};
+
+  async function open() {
+    document.body.innerHTML = markup();
+    const root = document.querySelector<HTMLElement>('#defis')!;
+    await client.confirmLoginCode('eleve@exemple.fr', '123456');
+    if (!(await client.myProfile())) await client.createProfile('demo-me', { noun: 0, adjective: 0 });
+    vi.spyOn(client, 'onSignInChange').mockImplementation((listener) => (tell = listener));
+    const restart = vi.fn();
+    const alert = vi.fn();
+    vi.stubGlobal('alert', alert);
+    await mountDefis(root, restart);
+    expect(restart).not.toHaveBeenCalled();
+    return { root, restart, alert, remove: root.querySelector<HTMLButtonElement>('.donnees .supprimer')! };
+  }
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('says that nothing was deleted, then starts the page afresh', async () => {
+    const page = await open();
+    vi.stubGlobal('confirm', () => {
+      vi.spyOn(client, 'currentUser').mockResolvedValue(other);
+      return true;
+    });
+    page.remove.click();
+    await settle();
+    expect(page.alert).toHaveBeenCalledTimes(1);
+    expect(page.alert.mock.calls[0]![0]).toContain("Rien n'a été supprimé");
+    expect(page.restart).toHaveBeenCalled();
+  });
+
+  it('says it too when the other tab only signed out, and shows the sign-in form', async () => {
+    const page = await open();
+    vi.stubGlobal('confirm', () => {
+      vi.spyOn(client, 'currentUser').mockResolvedValue(null);
+      return true;
+    });
+    page.remove.click();
+    await settle();
+    expect(page.alert).toHaveBeenCalledTimes(1);
+    expect(page.restart).not.toHaveBeenCalled();
+    expect(page.root.querySelector<HTMLElement>('[data-vue="connexion"]')!.hidden).toBe(false);
+  });
+
+  it('starts afresh as soon as the change is announced, even while a deletion waits', async () => {
+    const page = await open();
+    vi.useFakeTimers();
+    vi.stubGlobal('confirm', () => true);
+    let refuse = (_error: Error): void => {};
+    vi.spyOn(client, 'deleteAccount').mockReturnValue(new Promise((_, reject) => (refuse = reject)));
+    page.remove.click();
+    await settle();
+    vi.spyOn(client, 'currentUser').mockResolvedValue(other);
+    tell('autre');
+    await settle();
+    expect(page.restart).toHaveBeenCalledTimes(1);
+
+    // Past the limit, a refusal says nothing more.
+    await vi.advanceTimersByTimeAsync(15_000);
+    refuse(new SocialError('other_account'));
+    await settle();
+    expect(page.alert).not.toHaveBeenCalled();
   });
 });

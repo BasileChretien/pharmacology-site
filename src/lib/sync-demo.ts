@@ -49,7 +49,8 @@ export class DemoSyncClient implements SyncApi {
     this.saved = { cards: {}, version: (this.saved?.version ?? 0) + 1 };
   }
 
-  async deleteAccount(): Promise<void> {
+  async deleteAccount(account: string): Promise<void> {
+    if ((await this.currentUser())?.id !== account) throw new SocialError('other_account');
     this.saved = null;
     await this.signOut();
   }
