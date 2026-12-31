@@ -270,8 +270,9 @@ export interface SocialApi {
   confirmLoginCode(email: string, code: string): Promise<void>;
   signOut(): Promise<void>;
   myProfile(me: string): Promise<Profile | null>;
-  createProfile(me: string, parts: PseudonymParts): Promise<void>;
-  changePseudonym(me: string, parts: PseudonymParts): Promise<void>;
+  /** `signal` cancels the request: a write not yet received is then never made. */
+  createProfile(me: string, parts: PseudonymParts, signal?: AbortSignal): Promise<void>;
+  changePseudonym(me: string, parts: PseudonymParts, signal?: AbortSignal): Promise<void>;
   myCode(): Promise<string | null>;
   friends(me: string): Promise<Profile[]>;
   addFriend(code: string): Promise<void>;

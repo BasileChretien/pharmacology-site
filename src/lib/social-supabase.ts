@@ -20,12 +20,14 @@ export class SocialClient extends AuthClient implements SocialApi {
     return readProfile(check(await this.supabase.from('profiles').select('*').eq('id', me).maybeSingle()));
   }
 
-  async createProfile(me: string, parts: PseudonymParts): Promise<void> {
-    check(await this.supabase.from('profiles').insert({ id: me, ...parts }));
+  async createProfile(me: string, parts: PseudonymParts, signal?: AbortSignal): Promise<void> {
+    const write = this.supabase.from('profiles').insert({ id: me, ...parts });
+    check(await (signal ? write.abortSignal(signal) : write));
   }
 
-  async changePseudonym(me: string, parts: PseudonymParts): Promise<void> {
-    check(await this.supabase.from('profiles').update({ ...parts }).eq('id', me));
+  async changePseudonym(me: string, parts: PseudonymParts, signal?: AbortSignal): Promise<void> {
+    const write = this.supabase.from('profiles').update({ ...parts }).eq('id', me);
+    check(await (signal ? write.abortSignal(signal) : write));
   }
 
   async myCode(): Promise<string | null> {

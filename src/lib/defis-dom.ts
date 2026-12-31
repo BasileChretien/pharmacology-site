@@ -26,6 +26,7 @@ import {
   type SocialErrorKind,
 } from './social';
 import { connect } from './social-supabase';
+import { overWithin } from './within';
 
 const FORMER_FRIEND = 'Un ancien ami';
 const ERRORS: Record<SocialErrorKind, string> = {
@@ -41,6 +42,9 @@ const ERRORS: Record<SocialErrorKind, string> = {
 };
 /** How often the list of duels is read again while the student looks at it. */
 const RELOAD_EVERY_MS = 60_000;
+/** How long the pseudonym screen waits for the server before it gives its buttons back. */
+const PSEUDONYM_LIMIT_MS = 15_000;
+const DELETED = 'Compte supprimé.';
 const SENT_NOT_SHOWN = "Duel bien envoyé, mais son résultat n'a pas pu être affiché. Il apparaîtra dans vos duels.";
 const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
 
@@ -66,6 +70,9 @@ class DefisPage {
   private proposed: PseudonymParts = randomPseudonym(Math.random);
   private opponent: string | null = null;
   private view = 'chargement';
+  /** Readings of the server are numbered; those up to `outdated` may no longer fill the page. */
+  private started = 0;
+  private outdated = 0;
 
   constructor(
     private readonly root: HTMLElement,
@@ -151,28 +158,59 @@ class DefisPage {
 
   /** Decides which view the student should see, from what the server knows. */
   async refresh(): Promise<void> {
-    await this.attempt(async () => {
-      this.me = await this.client.currentUser();
-      if (!this.me) return this.show('connexion');
-      this.profile = await this.client.myProfile(this.me.id);
-      if (!this.profile) return this.showPseudonym();
-      const [code, friends, duels] = await Promise.all([
-        this.client.myCode(),
-        this.client.friends(this.me.id),
-        this.client.duels(),
-      ]);
-      this.friends = new Map(friends.map((friend) => [friend.id, friend]));
-      this.duels = duels;
-      this.find('.moi').textContent = pseudonym(this.profile);
-      this.find('.mon-code').textContent = code ? formatCode(code) : '';
-      this.renderFriends();
-      this.renderDuels();
-      this.show('accueil');
-    });
+    await this.attempt(() => this.load());
+  }
+
+  /**
+   * The same, for a caller that says itself what went wrong. Signing in starts
+   * two readings: one that ends after a newer one, or began before a save, is dropped, failure included.
+   */
+  private async load(): Promise<void> {
+    const reading = ++this.started;
+    try {
+      await this.read(reading);
+    } catch (error: unknown) {
+      if (reading > this.outdated) throw error;
+    }
+  }
+
+  private async read(reading: number): Promise<void> {
+    const late = (): boolean => reading <= this.outdated;
+    const me = await this.client.currentUser();
+    if (late()) return;
+    this.me = me;
+    if (!this.me) {
+      this.outdated = reading;
+      return this.show('connexion');
+    }
+    const profile = await this.client.myProfile(this.me.id);
+    if (late()) return;
+    this.profile = profile;
+    if (!this.profile) {
+      this.outdated = reading;
+      return this.showPseudonym();
+    }
+    const [code, friends, duels] = await Promise.all([
+      this.client.myCode(),
+      this.client.friends(this.me.id),
+      this.client.duels(),
+    ]);
+    if (late()) return;
+    this.outdated = reading;
+    this.friends = new Map(friends.map((friend) => [friend.id, friend]));
+    this.duels = duels;
+    this.find('.moi').textContent = pseudonym(this.profile);
+    this.find('.mon-code').textContent = code ? formatCode(code) : '';
+    this.renderFriends();
+    this.renderDuels();
+    this.show('accueil');
   }
 
   private showPseudonym(): void {
+    // Once there is a pseudonym, the account is deleted from the main view.
+    this.find('.sans-pseudo').hidden = this.profile !== null;
     this.find('.pseudo').textContent = pseudonym(this.proposed);
+    this.find('.suivi-pseudo').textContent = '';
     this.show('pseudonyme');
   }
 
@@ -431,18 +469,58 @@ class DefisPage {
     });
   }
 
+  /**
+   * Runs a call to the server from the pseudonym screen. What happens is said beside the
+   * buttons: on a phone, the status line above the box is easy to miss. The buttons wait.
+   * Past the limit, `signal` cancels the request, and the work checks it before it goes on.
+   */
+  private async fromPseudonym(
+    pressed: HTMLElement,
+    progress: string,
+    work: (signal: AbortSignal) => Promise<void>,
+  ): Promise<void> {
+    const limit = new AbortController();
+    this.outdated = this.started;
+    const note = this.find('.suivi-pseudo');
+    const buttons = this.root.querySelectorAll<HTMLButtonElement>('[data-vue="pseudonyme"] button');
+    for (const button of buttons) button.disabled = true;
+    this.say('');
+    note.textContent = progress;
+    let failure = '';
+    try {
+      const running = work(limit.signal);
+      if (!(await overWithin(running, PSEUDONYM_LIMIT_MS))) {
+        limit.abort();
+        this.outdated = this.started;
+        throw new SocialError('network');
+      }
+      await running;
+    } catch (error: unknown) {
+      failure = ERRORS[error instanceof SocialError ? error.kind : 'network'];
+    }
+    note.textContent = failure;
+    for (const button of buttons) button.disabled = false;
+    // A disabled button loses the focus: give it back to the one to press again.
+    if (failure) pressed.focus();
+  }
+
   private wirePseudonym(): void {
     this.find('.relancer').addEventListener('click', () => {
       this.proposed = randomPseudonym(Math.random);
       this.find('.pseudo').textContent = pseudonym(this.proposed);
     });
-    this.find('.garder').addEventListener('click', () => {
+    const keep = this.find('.garder');
+    keep.addEventListener('click', () => {
       if (!this.me) return;
       const me = this.me.id;
-      void this.attempt(async () => {
-        if (this.profile) await this.client.changePseudonym(me, this.proposed);
-        else await this.client.createProfile(me, this.proposed);
-        await this.refresh();
+      const chosen = this.proposed;
+      void this.fromPseudonym(keep, 'Enregistrement…', async (signal) => {
+        // An earlier save may have gone through without its answer: creating again would be refused.
+        const profile = this.profile ?? (await this.client.myProfile(me));
+        if (signal.aborted) return;
+        if (profile) await this.client.changePseudonym(me, chosen, signal);
+        else await this.client.createProfile(me, chosen, signal);
+        if (!signal.aborted) await this.load();
       });
     });
     this.find('.changer-pseudo').addEventListener('click', () => this.showPseudonym());
@@ -487,16 +565,22 @@ class DefisPage {
         leave.disabled = false;
       });
     });
-    this.find('.supprimer').addEventListener('click', () => {
-      const sure = window.confirm(
-        'Supprimer votre compte, vos amis et vos duels ? Cette action est immédiate et ne peut pas être annulée. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse.',
+    // Even late: without its account, the page has only the sign-in form to show.
+    const remove = async (): Promise<void> => {
+      await this.client.deleteAccount();
+      await this.load();
+      this.say(DELETED);
+    };
+    const confirmed = (): boolean =>
+      window.confirm(
+        'Supprimer votre compte, vos amis, vos duels et la progression enregistrée sur le serveur ? Cette action est immédiate et ne peut pas être annulée. La progression de cet appareil est conservée. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse.',
       );
-      if (!sure) return;
-      void this.attempt(async () => {
-        await this.client.deleteAccount();
-        await this.refresh();
-        this.say('Compte supprimé.');
-      });
+    this.find('.donnees .supprimer').addEventListener('click', () => {
+      if (confirmed()) void this.attempt(remove);
+    });
+    const early = this.find('.sans-pseudo .supprimer');
+    early.addEventListener('click', () => {
+      if (confirmed()) void this.fromPseudonym(early, 'Suppression…', remove);
     });
   }
 

@@ -3,15 +3,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const calls: string[] = [];
 const rpc = vi.fn();
+const logout = vi.fn();
 
 vi.mock('@supabase/supabase-js', () => ({
   createClient: () => ({
     rpc,
     auth: {
-      signOut: async () => {
-        calls.push('signOut');
-        return { error: null };
-      },
+      signOut: () => logout(),
     },
   }),
 }));
@@ -21,6 +19,10 @@ const { AuthClient } = await import('../src/lib/supabase-auth');
 beforeEach(() => {
   calls.length = 0;
   rpc.mockReset();
+  logout.mockReset().mockImplementation(async () => {
+    calls.push('signOut');
+    return { error: null };
+  });
 });
 
 afterEach(() => {
@@ -71,5 +73,24 @@ describe('signing out', () => {
     await new AuthClient('https://example.test', 'key').signOut();
     expect(calls).toEqual(['signOut']);
     expect(rpc).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('deleting the account', () => {
+  it('ends once the server has deleted it, even if the sign-out never does', async () => {
+    vi.useFakeTimers();
+    rpc.mockResolvedValue({ data: null, error: null });
+    logout.mockReturnValue(new Promise(() => {}));
+    let done = false;
+    void new AuthClient('https://example.test', 'key').deleteAccount().then(() => (done = true));
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(rpc).toHaveBeenCalledWith('delete_account');
+    expect(done).toBe(true);
+  });
+
+  it('keeps the session when the server refuses', async () => {
+    rpc.mockResolvedValue({ data: null, error: { message: 'unavailable' } });
+    await expect(new AuthClient('https://example.test', 'key').deleteAccount()).rejects.toMatchObject({ kind: 'network' });
+    expect(logout).not.toHaveBeenCalled();
   });
 });
