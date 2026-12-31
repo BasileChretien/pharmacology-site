@@ -874,6 +874,22 @@ describe('leaving', () => {
     expect(page.status()).toContain("Rien n'a été supprimé");
   });
 
+  it('does not tell the next reader of a deletion that got no answer', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    vi.spyOn(page.api, 'deleteAccount').mockReturnValue(new Promise(() => {}));
+    await page.click('.supprimer-compte');
+    vi.spyOn(page.api, 'currentUser').mockResolvedValue({ id: 'autre', email: 'autre@exemple.fr' });
+    await page.api.signOut();
+    await settle();
+    await vi.advanceTimersByTimeAsync(15_000);
+    await settle();
+    expect(page.find('.adresse').textContent).toBe('autre@exemple.fr');
+    expect(page.status()).toBe('');
+    expect(page.find<HTMLButtonElement>('.supprimer-compte').disabled).toBe(false);
+  });
+
   it('names the account of the click, even when another tab changes it during the question', async () => {
     const page = await mount({ 'l/a': card(3) });
     await page.signIn();

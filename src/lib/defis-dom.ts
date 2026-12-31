@@ -184,6 +184,8 @@ class DefisPage {
     if (late()) return;
     // A deletion that failed is no business of the next student.
     if (me?.id !== this.me?.id) this.find('.suivi-donnees').textContent = '';
+    // What is on screen belongs to the student before: it goes, even if the rest cannot be read.
+    if (this.me && me && this.me.id !== me.id) this.show('chargement');
     this.me = me;
     if (!this.me) {
       this.outdated = reading;
@@ -570,13 +572,15 @@ class DefisPage {
       });
     });
     // Even late: without its account, the page has only the sign-in form to show.
-    const remove = async (user: string): Promise<void> => {
+    const remove = async (user: string, signal: AbortSignal): Promise<void> => {
       try {
         await this.client.deleteAccount(user);
       } catch (error: unknown) {
         if (!(error instanceof SocialError) || error.kind !== 'other_account') throw error;
+        // The box gave up, and said so: the page may be in use by another student since.
+        if (signal.aborted) return;
         // The page changes student, or shows the sign-in form: it says so above both.
-        await this.load();
+        if (this.me?.id === user) await this.attempt(() => this.load());
         return this.say(OTHER_ACCOUNT);
       }
       this.find('.suivi-donnees').textContent = '';
@@ -592,7 +596,7 @@ class DefisPage {
       const sure = window.confirm(
         'Supprimer votre compte, vos amis, vos duels et la progression enregistrée sur le serveur ? Cette action est immédiate et ne peut pas être annulée. La progression de cet appareil est conservée. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse.',
       );
-      if (sure) void this.fromBox(box, button, DELETING, () => remove(user));
+      if (sure) void this.fromBox(box, button, DELETING, (signal) => remove(user, signal));
     };
     const button = this.find('.donnees .supprimer');
     button.addEventListener('click', () => askThenRemove(DATA_BOX, button));

@@ -452,6 +452,12 @@ export function mountAccount(
         if (!(await overWithin(removal, DELETING_LIMIT_MS))) throw new SocialError('network');
         await removal;
       } catch (error) {
+        const refused = error instanceof SocialError && error.kind === 'other_account';
+        if (me !== user && !refused) {
+          // Another reader has the page: a deletion without an answer was not theirs.
+          if (status?.textContent === DELETING) say('');
+          return schedule();
+        }
         // The account may still be there: what was waiting is still to be sent.
         failureShown = true;
         if (waiting) schedule();

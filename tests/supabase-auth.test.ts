@@ -127,10 +127,13 @@ describe('deleting the account', () => {
 
   it('blames the network, not the student, when an old session cannot be renewed', async () => {
     const remove = () => new AuthClient('https://example.test', 'key').deleteAccount('eleve');
-    session.mockResolvedValue({ data: { session: null }, error: { message: 'Failed to fetch', status: 0 } });
+    session.mockResolvedValue({ data: { session: null }, error: { name: 'AuthRetryableFetchError', status: 0 } });
     await expect(remove()).rejects.toMatchObject({ kind: 'network' });
-    session.mockResolvedValue({ data: { session: null }, error: { message: 'Invalid Refresh Token', status: 400 } });
-    await expect(remove()).rejects.toMatchObject({ kind: 'other_account' });
+    // Any other error ends the session: refused, too many requests, signed out by another tab.
+    for (const status of [400, 429, 409]) {
+      session.mockResolvedValue({ data: { session: null }, error: { name: 'AuthApiError', status } });
+      await expect(remove()).rejects.toMatchObject({ kind: 'other_account' });
+    }
     expect(rpc).not.toHaveBeenCalled();
   });
 

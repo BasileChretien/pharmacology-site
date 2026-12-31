@@ -442,6 +442,7 @@ describe('another tab changes the student during a deletion', () => {
     const root = document.querySelector<HTMLElement>('#defis')!;
     await client.confirmLoginCode('eleve@exemple.fr', '123456');
     if (!(await client.myProfile())) await client.createProfile('demo-me', { noun: 0, adjective: 0 });
+    await client.addFriend('A1B2C3D4E5');
     vi.spyOn(client, 'onSignInChange').mockImplementation((listener) => (tell = listener));
     await mountDefis(root);
     return root;
@@ -465,6 +466,39 @@ describe('another tab changes the student during a deletion', () => {
     await settle();
     expect(root.querySelector('.etat')!.textContent).toContain("Rien n'a été supprimé");
     expect(root.querySelector('.suivi-donnees')!.textContent).toBe('');
+  });
+
+  it('says it even when the page of the new student cannot be read, and shows nothing of the one before', async () => {
+    const root = await open();
+    vi.stubGlobal('confirm', () => {
+      vi.spyOn(client, 'currentUser').mockResolvedValue(other);
+      vi.spyOn(client, 'myProfile').mockRejectedValue(new SocialError('network'));
+      return true;
+    });
+    root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.click();
+    await settle();
+    expect(root.querySelector('.etat')!.textContent).toContain("Rien n'a été supprimé");
+    expect(root.querySelector<HTMLElement>('[data-vue="accueil"]')!.hidden).toBe(true);
+  });
+
+  it('leaves the next student alone when the refusal comes after the page gave up', async () => {
+    const root = await open();
+    vi.useFakeTimers();
+    vi.stubGlobal('confirm', () => true);
+    let refuse = (_error: Error): void => {};
+    vi.spyOn(client, 'deleteAccount').mockReturnValue(new Promise((_, reject) => (refuse = reject)));
+    root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.click();
+    await vi.advanceTimersByTimeAsync(15_000);
+    vi.spyOn(client, 'currentUser').mockResolvedValue(other);
+    tell('autre');
+    await settle();
+    root.querySelector<HTMLButtonElement>('.amis button')!.click();
+    const shown = root.querySelector<HTMLElement>('[data-vue="nouveau"]')!;
+    expect(shown.hidden).toBe(false);
+    refuse(new SocialError('other_account'));
+    await settle();
+    expect(shown.hidden).toBe(false);
+    expect(root.querySelector('.etat')!.textContent).toBe('');
   });
 
   it('does not tell the next student of a deletion that got no answer', async () => {
