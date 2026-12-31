@@ -34,6 +34,8 @@ const NOTE_LIMIT_MS = 3000;
 const NOTE_RETRY_MS = 500;
 /** How long signing out then waits for the library, which may be waiting for the server. */
 const SIGN_OUT_LIMIT_MS = 2000;
+/** The statuses with which the server refuses to renew a session: it is then over. */
+const SESSION_REFUSED = [400, 401, 403, 404];
 /** The database does not have the function yet: trying again changes nothing. */
 const FUNCTION_MISSING = 'PGRST202';
 
@@ -128,7 +130,9 @@ export class AuthClient {
    * the one that another tab may have opened by then.
    */
   async deleteAccount(account: string): Promise<void> {
-    const { data } = await this.supabase.auth.getSession();
+    const { data, error } = await this.supabase.auth.getSession();
+    // An old session is renewed first. Without an answer it is still there: only the server is missing.
+    if (error && !SESSION_REFUSED.includes(error.status ?? 0)) throw toError(error);
     if (data.session?.user.id !== account) throw new SocialError('other_account');
     const proof = `Bearer ${data.session.access_token}`;
     check(await this.supabase.rpc('delete_account').setHeader('Authorization', proof));

@@ -480,6 +480,7 @@ class DefisPage {
     work: (signal: AbortSignal) => Promise<void>,
   ): Promise<void> {
     const limit = new AbortController();
+    const user = this.me?.id;
     this.outdated = this.started;
     const note = this.find(`${box} [role="status"]`);
     const buttons = this.root.querySelectorAll<HTMLButtonElement>(`${box} button`);
@@ -499,6 +500,8 @@ class DefisPage {
     } catch (error: unknown) {
       failure = ERRORS[error instanceof SocialError ? error.kind : 'network'];
     }
+    // Another student may have signed in meanwhile: what failed was not theirs.
+    if (this.me?.id !== user) failure = '';
     note.textContent = failure;
     for (const button of buttons) button.disabled = false;
     if (failure) giveFocusBack();
@@ -568,7 +571,14 @@ class DefisPage {
     });
     // Even late: without its account, the page has only the sign-in form to show.
     const remove = async (user: string): Promise<void> => {
-      await this.client.deleteAccount(user);
+      try {
+        await this.client.deleteAccount(user);
+      } catch (error: unknown) {
+        if (!(error instanceof SocialError) || error.kind !== 'other_account') throw error;
+        // The page changes student, or shows the sign-in form: it says so above both.
+        await this.load();
+        return this.say(OTHER_ACCOUNT);
+      }
       this.find('.suivi-donnees').textContent = '';
       // Unless another student signed in meanwhile: the page is theirs.
       if (this.me && this.me.id !== user) return;

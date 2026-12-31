@@ -432,3 +432,54 @@ it('keeps the failure of a deletion for the return of the student, and names the
     vi.restoreAllMocks();
   }
 });
+
+describe('another tab changes the student during a deletion', () => {
+  const other = { id: 'autre', email: 'autre@exemple.fr' };
+  let tell = (_user: string | null): void => {};
+
+  async function open(): Promise<HTMLElement> {
+    document.body.innerHTML = markup();
+    const root = document.querySelector<HTMLElement>('#defis')!;
+    await client.confirmLoginCode('eleve@exemple.fr', '123456');
+    if (!(await client.myProfile())) await client.createProfile('demo-me', { noun: 0, adjective: 0 });
+    vi.spyOn(client, 'onSignInChange').mockImplementation((listener) => (tell = listener));
+    await mountDefis(root);
+    return root;
+  }
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('says that nothing was deleted, and keeps saying it once the page has changed student', async () => {
+    const root = await open();
+    vi.stubGlobal('confirm', () => {
+      vi.spyOn(client, 'currentUser').mockResolvedValue(other);
+      return true;
+    });
+    root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.click();
+    await settle();
+    tell('autre');
+    await settle();
+    expect(root.querySelector('.etat')!.textContent).toContain("Rien n'a été supprimé");
+    expect(root.querySelector('.suivi-donnees')!.textContent).toBe('');
+  });
+
+  it('does not tell the next student of a deletion that got no answer', async () => {
+    const root = await open();
+    vi.useFakeTimers();
+    vi.stubGlobal('confirm', () => true);
+    vi.spyOn(client, 'deleteAccount').mockReturnValue(new Promise(() => {}));
+    root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.click();
+    await settle();
+    vi.spyOn(client, 'currentUser').mockResolvedValue(other);
+    tell('autre');
+    await settle();
+    await vi.advanceTimersByTimeAsync(15_000);
+    await settle();
+    expect(root.querySelector('.suivi-donnees')!.textContent).toBe('');
+    expect(root.querySelector<HTMLButtonElement>('.donnees .supprimer')!.disabled).toBe(false);
+  });
+});

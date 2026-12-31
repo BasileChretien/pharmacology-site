@@ -440,7 +440,12 @@ export function mountAccount(
       // A sync left behind brings nothing back: the server refuses a write without its account.
       if (running) await overWithin(running, DELETING_LIMIT_MS);
       abandonSync();
-      if (me !== user) throw new SocialError('other_account');
+      if (me !== user) {
+        // The sync left behind may have held up the one of the new reader.
+        failureShown = true;
+        schedule();
+        throw new SocialError('other_account');
+      }
       say(DELETING);
       try {
         const removal = removeAccount(user);

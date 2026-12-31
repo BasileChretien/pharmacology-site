@@ -860,15 +860,18 @@ describe('leaving', () => {
     await page.api.confirmLoginCode('autre@exemple.fr', '123456');
     await page.api.signOut();
     await settle();
+    await page.click('.activer');
     await vi.advanceTimersByTimeAsync(15_000);
     await settle();
     expect(remove).not.toHaveBeenCalled();
     expect(page.status()).toContain("Rien n'a été supprimé");
     expect(page.find<HTMLButtonElement>('.deconnexion').disabled).toBe(false);
     // The sync left behind does not hold up the one of the new reader.
-    const pull = vi.spyOn(page.api, 'pull').mockClear();
-    await page.click('.activer');
+    const pull = vi.spyOn(page.api, 'pull').mockClear().mockResolvedValue(null);
+    await vi.advanceTimersByTimeAsync(4000);
+    await settle();
     expect(pull).toHaveBeenCalled();
+    expect(page.status()).toContain("Rien n'a été supprimé");
   });
 
   it('names the account of the click, even when another tab changes it during the question', async () => {

@@ -125,6 +125,15 @@ describe('deleting the account', () => {
     expect(rpc).not.toHaveBeenCalled();
   });
 
+  it('blames the network, not the student, when an old session cannot be renewed', async () => {
+    const remove = () => new AuthClient('https://example.test', 'key').deleteAccount('eleve');
+    session.mockResolvedValue({ data: { session: null }, error: { message: 'Failed to fetch', status: 0 } });
+    await expect(remove()).rejects.toMatchObject({ kind: 'network' });
+    session.mockResolvedValue({ data: { session: null }, error: { message: 'Invalid Refresh Token', status: 400 } });
+    await expect(remove()).rejects.toMatchObject({ kind: 'other_account' });
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
   it('keeps the session when the server refuses', async () => {
     answers(async () => ({ data: null, error: { message: 'unavailable' } }));
     await expect(new AuthClient('https://example.test', 'key').deleteAccount('eleve')).rejects.toMatchObject({ kind: 'network' });
