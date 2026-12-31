@@ -1,0 +1,78 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: dpd-q
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient doit commencer du 5-fluorouracile. Uracilémie : 180 ng/mL, rein normal. Quelle conduite ?"
+    options:
+      - { text: "Dose habituelle, avec une surveillance rapprochée" }
+      - { text: "Dose de départ réduite de moitié" }
+      - { text: "Capécitabine en comprimés à la place" }
+      - { text: "Ni 5-fluorouracile ni capécitabine", correct: true }
+    explanation: "À partir de 150 ng/mL, on suspecte un déficit complet. La capécitabine devient du 5-fluorouracile : même danger. Une dose réduite ne convient qu'à un déficit partiel, entre 16 et 150 ng/mL."
+    sources: [inca-has-dpd-2018, rcp-fluorouracile]
+
+  - id: ordonnance-dpd-q
+    type: qru
+    tracks: [pharmacie]
+    stem: "Une ordonnance de capécitabine arrive, sans aucune mention de l'uracilémie. Que faites-vous ?"
+    options:
+      - { text: "Vous délivrez la moitié de la boîte en attendant" }
+      - { text: "Vous appelez le prescripteur avant toute délivrance", correct: true }
+      - { text: "Vous délivrez, car le patient dit que le test a été fait" }
+      - { text: "Vous délivrez et notez l'oubli au dossier" }
+    explanation: "La mention « résultats uracilémie pris en compte » conditionne la délivrance. Le pharmacien la vérifie."
+    sources: [ansm-dpd-2021]
+
+  - id: capecitabine-q
+    type: qrm
+    tracks: [all]
+    stem: "Un patient prend de la capécitabine à la maison. Pour quels signes doit-il arrêter les comprimés et demander de l'aide le jour même ou aussitôt ?"
+    options:
+      - { text: "Des mains rouges, gonflées et douloureuses", correct: true }
+      - { text: "Six selles liquides de plus que d'habitude par jour", correct: true }
+      - { text: "Une douleur dans la poitrine", correct: true }
+      - { text: "Une fatigue légère en fin de journée" }
+    explanation: "Les deux premiers signes imposent l'arrêt et un appel le jour même. La douleur dans la poitrine : 15 ou 112, comme un malaise ou du sang dans les selles."
+    sources: [rcp-capecitabine, rcp-fluorouracile]
+
+  - id: folinique-q
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Complétez : après une forte dose de méthotrexate, on protège les cellules saines en donnant de l'acide ________."
+    answer: "folinique"
+    explanation: "C'est la forme déjà activée de l'acide folique. Elle contourne l'enzyme bloquée."
+    sources: [rcp-methotrexate-inj, rcp-folinate]
+
+  - id: cas-methotrexate
+    type: qrm
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Un patient reçoit du méthotrexate à forte dose demain. Son dentiste lui a prescrit de l'amoxicilline, et il prend de l'oméprazole. Qu'en penser ?"
+    options:
+      - { text: "L'amoxicilline peut freiner la sortie du méthotrexate par le rein", correct: true }
+      - { text: "L'oméprazole peut faire monter le méthotrexate dans le sang", correct: true }
+      - { text: "Il faut appeler l'équipe avant la perfusion", correct: true }
+      - { text: "Il suffit d'espacer les prises de deux heures" }
+    explanation: "Les deux ralentissent la sortie du méthotrexate par le rein. Espacer les prises ne change rien : le problème n'est pas dans l'estomac. L'amoxicilline est déconseillée avec le méthotrexate, même à petite dose ; l'oméprazole est à éviter avec une forte dose."
+    sources: [rcp-methotrexate-inj, rcp-methotrexate-biodim]
+
+  - id: mtx-semaine-q
+    type: qru
+    tracks: [all]
+    stem: "Une femme de 60 ans prend du méthotrexate pour une polyarthrite. Elle s'aperçoit qu'elle l'a pris chaque jour depuis quatre jours. Elle se sent bien. Que faire ?"
+    options:
+      - { text: "Sauter les quatre prochaines semaines, puis reprendre" }
+      - { text: "Continuer, et faire une prise de sang dans une semaine" }
+      - { text: "Arrêter et appeler aussitôt le centre antipoison ou le 15", correct: true }
+      - { text: "Arrêter et consulter si des aphtes ou de la fièvre apparaissent" }
+    explanation: "L'erreur peut tuer, même si aucun signe n'est encore là. L'antidote, l'acide folinique, est plus efficace s'il est donné tôt, à l'hôpital."
+    sources: [ansm-mtx-2025, rcp-methotrexate-inj]
+
+  - id: capecitabine-rein-q
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Cas fictif. Capécitabine prévue à 1 250 mg/m² par prise, surface 1,6 m². Clairance : 40 mL/min. À cette dose de départ, le RCP demande 75 % de la dose. Combien de mg par prise ?"
+    answer: "1500"
+    explanation: "Dose prévue : 1 250 × 1,6 = 2 000 mg. À 75 % : 2 000 × 0,75 = 1 500 mg par prise."
+    sources: [rcp-capecitabine]
