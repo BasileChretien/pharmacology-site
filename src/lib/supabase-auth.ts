@@ -1,7 +1,7 @@
 // Sign-in by e-mail for the pages that have an account (duels, progress sync), on Supabase.
 // Browser only. No password exists: a message carries a one-time code (its template is set in Supabase).
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { SocialError } from './social';
+import { deletionRefusal, SocialError } from './social';
 import { overWithin } from './within';
 
 export interface Failure {
@@ -129,12 +129,15 @@ export class AuthClient {
    * deletes whoever the request comes from: it leaves with the session checked here, not with
    * the one that another tab may have opened by then.
    */
-  async deleteAccount(account: string): Promise<void> {
+  async deleteAccount(account: string, signal?: AbortSignal): Promise<void> {
     const { data, error } = await this.supabase.auth.getSession();
     // An old session is renewed first. Without an answer it is still there: only the server is missing.
     if (error?.name === SERVER_UNREACHED) throw toError(error);
-    if (data.session?.user.id !== account) throw new SocialError('other_account');
-    const proof = `Bearer ${data.session.access_token}`;
+    // Renewing the session can outlast the page, which then said that nothing came back.
+    if (signal?.aborted) throw new SocialError('network');
+    const refusal = deletionRefusal(account, data.session?.user.id);
+    if (refusal) throw refusal;
+    const proof = `Bearer ${data.session?.access_token}`;
     check(await this.supabase.rpc('delete_account').setHeader('Authorization', proof));
     // A very late answer may find another student signed in: that session is not ours to end.
     let current: string | undefined = account;

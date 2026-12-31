@@ -11,7 +11,8 @@ import {
   isLoginCode,
   linkProblem,
   LOGIN_CODE_MISSING,
-  OTHER_ACCOUNT,
+  DELETION_REFUSED,
+  refusedDeletion,
   markAnswered,
   normaliseCode,
   pseudonym,
@@ -29,7 +30,7 @@ import { overWithin } from './within';
 
 const FORMER_FRIEND = 'Un ancien ami';
 const ERRORS: Record<SocialErrorKind, string> = {
-  other_account: OTHER_ACCOUNT,
+  ...DELETION_REFUSED,
   code_unknown: 'Ce code ne correspond à aucun compte. Vérifiez-le avec votre ami.',
   code_own: "C'est votre propre code : donnez-le à un ami, et saisissez ici le sien.",
   duel_not_open: 'Ce duel a déjà été joué.',
@@ -77,6 +78,8 @@ class DefisPage {
   /** Readings of the server are numbered; those up to `outdated` may no longer fill the page. */
   private started = 0;
   private outdated = 0;
+  /** This page is signing the student out, or deleting their account. */
+  private leaving = false;
 
   constructor(
     private readonly root: HTMLElement,
@@ -565,25 +568,31 @@ class DefisPage {
     const leave = this.find<HTMLButtonElement>('.deconnexion');
     leave.addEventListener('click', () => {
       leave.disabled = true;
+      this.leaving = true;
       void this.attempt(async () => {
         this.say('Déconnexion en cours…');
         await this.client.signOut();
         await this.refresh();
       }).finally(() => {
         leave.disabled = false;
+        this.leaving = false;
       });
     });
     // Even late: without its account, the page has only the sign-in form to show.
     const remove = async (user: string, signal: AbortSignal): Promise<void> => {
+      this.leaving = true;
       try {
-        await this.client.deleteAccount(user);
+        await this.client.deleteAccount(user, signal);
       } catch (error: unknown) {
-        if (!(error instanceof SocialError) || error.kind !== 'other_account') throw error;
+        const refusal = refusedDeletion(error);
+        if (!refusal) throw error;
         // The box gave up, and said so: the page may be in use by another student since.
         if (signal.aborted) return;
         // The page then starts afresh or shows the sign-in form: a sentence on it would not last.
-        window.alert(OTHER_ACCOUNT);
+        window.alert(refusal);
         return this.load();
+      } finally {
+        this.leaving = false;
       }
       this.find('.suivi-donnees').textContent = '';
       // Unless another student signed in meanwhile: the page is theirs.
@@ -628,6 +637,8 @@ class DefisPage {
     setInterval(() => void this.reloadDuels(), RELOAD_EVERY_MS);
     // Coming back to the tab announces the same student again: that must not interrupt a duel.
     this.client.onSignInChange((userId) => {
+      // Signed out by another tab: starting afresh leaves nothing of the student, as in `read`.
+      if (userId === null && this.me && !this.leaving) return this.restart();
       if (userId !== (this.me?.id ?? null)) void this.refresh();
     });
   }

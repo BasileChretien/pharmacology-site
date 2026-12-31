@@ -904,6 +904,29 @@ describe('leaving', () => {
     expect(page.status()).toContain("Le serveur n'a pas répondu");
   });
 
+  it('does not claim that the account is still there when the session is over', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    page.ask.mockImplementation(() => {
+      vi.spyOn(page.api, 'currentUser').mockResolvedValue(null);
+      return true;
+    });
+    await page.click('.supprimer-compte');
+    expect(page.status()).toContain("votre compte n'existe peut-être plus");
+  });
+
+  it('tells the server request that the page has given up', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    const remove = vi.spyOn(page.api, 'deleteAccount').mockReturnValue(new Promise(() => {}));
+    await page.click('.supprimer-compte');
+    const signal = remove.mock.calls[0]![1]!;
+    expect(signal.aborted).toBe(false);
+    await vi.advanceTimersByTimeAsync(15_000);
+    expect(signal.aborted).toBe(true);
+  });
+
   it('names the account of the click, even when another tab changes it during the question', async () => {
     const page = await mount({ 'l/a': card(3) });
     await page.signIn();
@@ -913,7 +936,7 @@ describe('leaving', () => {
       return true;
     });
     await page.click('.supprimer-compte');
-    expect(remove).toHaveBeenCalledWith('demo-me');
+    expect(remove).toHaveBeenCalledWith('demo-me', expect.any(AbortSignal));
     expect(page.status()).toContain("Rien n'a été supprimé");
   });
 

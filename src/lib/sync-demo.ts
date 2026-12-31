@@ -1,7 +1,7 @@
 // A pretend server kept in memory, for trying the account on the review page in
 // development (/revision/?demo). The real rules are tested in tests/progress-sql.test.ts.
 // Nothing here is used by a production build.
-import { SocialError } from './social';
+import { deletionRefusal, SocialError } from './social';
 import type { Progress } from './srs';
 import type { RemoteProgress, SyncApi } from './sync';
 
@@ -49,8 +49,9 @@ export class DemoSyncClient implements SyncApi {
     this.saved = { cards: {}, version: (this.saved?.version ?? 0) + 1 };
   }
 
-  async deleteAccount(account: string): Promise<void> {
-    if ((await this.currentUser())?.id !== account) throw new SocialError('other_account');
+  async deleteAccount(account: string, _signal?: AbortSignal): Promise<void> {
+    const refusal = deletionRefusal(account, (await this.currentUser())?.id);
+    if (refusal) throw refusal;
     this.saved = null;
     await this.signOut();
   }

@@ -2,6 +2,7 @@
 // It follows the rules of the real database loosely; the real ones are tested in
 // tests/social-sql.test.ts. Nothing here is used by a production build.
 import {
+  deletionRefusal,
   SocialError,
   type AccountData,
   type Duel,
@@ -129,8 +130,9 @@ export class DemoClient implements SocialApi {
     };
   }
 
-  async deleteAccount(account: string): Promise<void> {
-    if ((await this.currentUser())?.id !== account) throw new SocialError('other_account');
+  async deleteAccount(account: string, _signal?: AbortSignal): Promise<void> {
+    const refusal = deletionRefusal(account, (await this.currentUser())?.id);
+    if (refusal) throw refusal;
     this.email = null;
     this.profile = null;
     this.friendList = [];
