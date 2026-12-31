@@ -50,11 +50,11 @@ export class DemoClient implements SocialApi {
     return this.profile;
   }
 
-  async createProfile(me: string, parts: PseudonymParts): Promise<void> {
+  async createProfile(me: string, parts: PseudonymParts, _signal?: AbortSignal): Promise<void> {
     this.profile = { id: me, ...parts };
   }
 
-  async changePseudonym(me: string, parts: PseudonymParts): Promise<void> {
+  async changePseudonym(me: string, parts: PseudonymParts, _signal?: AbortSignal): Promise<void> {
     this.profile = { id: me, ...parts };
   }
 

@@ -243,6 +243,85 @@ describe('choosing the pseudonym', () => {
     expect(find('.suivi-pseudo').textContent).toBe('');
   });
 
+  it('cancels the request it has given up on', async () => {
+    const find = await open();
+    vi.useFakeTimers();
+    const create = vi.spyOn(client, 'createProfile').mockReturnValueOnce(new Promise(() => {}));
+    find('.garder').click();
+    await settle();
+    const signal = create.mock.calls[0]?.[2];
+    expect(signal?.aborted).toBe(false);
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(signal?.aborted).toBe(true);
+  });
+
+  it('says that the account is deleted even when the answer comes late', async () => {
+    const find = await open();
+    vi.useFakeTimers();
+    vi.stubGlobal('confirm', () => true);
+    const real = client.deleteAccount.bind(client);
+    let finish = (): void => {};
+    vi.spyOn(client, 'deleteAccount').mockImplementationOnce(async () => {
+      await new Promise<void>((resolve) => (finish = resolve));
+      await real();
+      await client.signOut();
+    });
+    find('[data-vue="pseudonyme"] .supprimer').click();
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(find('.suivi-pseudo').textContent).toContain("n'a pas répondu");
+    finish();
+    await settle();
+    expect(find('[data-vue="connexion"]').hidden).toBe(false);
+    expect(find('.etat').textContent).toBe('Compte supprimé.');
+    vi.unstubAllGlobals();
+  });
+
+  it.each(['during', 'after'])('drops a reading started before the save that ends %s it', async (when) => {
+    const find = await open();
+    // Signing in reads the page twice: hold the second reading.
+    await client.signOut();
+    await settle();
+    const signIn = client.confirmLoginCode.bind(client);
+    const listener = (client as unknown as { listener: (id: string | null) => void }).listener;
+    vi.spyOn(client, 'confirmLoginCode').mockImplementationOnce(async (email, code) => {
+      await signIn(email, code);
+      listener('demo-me');
+    });
+    let answer = (): void => {};
+    const read = client.myProfile.bind(client);
+    let reads = 0;
+    vi.spyOn(client, 'myProfile').mockImplementation(() => {
+      reads += 1;
+      return reads === 2 ? new Promise((resolve) => (answer = () => resolve(null))) : read();
+    });
+    find<HTMLInputElement>('[name="email"]').value = 'eleve@exemple.fr';
+    find('.deja-code').click();
+    find<HTMLInputElement>('form.code [name="code"]').value = '123456';
+    find('form.code').dispatchEvent(new Event('submit', { cancelable: true }));
+    await settle();
+    expect(reads).toBe(2);
+    expect(find('[data-vue="pseudonyme"]').hidden).toBe(false);
+
+    const create = client.createProfile.bind(client);
+    let save = (): void => {};
+    vi.spyOn(client, 'createProfile').mockImplementationOnce(async (me, parts) => {
+      await new Promise<void>((resolve) => (save = resolve));
+      await create(me, parts);
+    });
+    find('.garder').click();
+    await settle();
+    if (when === 'during') {
+      answer();
+      await settle();
+      expect(find('.suivi-pseudo').textContent).toBe('Enregistrement…');
+    }
+    save();
+    await settle();
+    answer();
+    await settle();
+    expect(find('[data-vue="accueil"]').hidden).toBe(false);
+  });
+
   it('lets the student delete the account before choosing', async () => {
     const find = await open();
     const ask = vi.fn((_question: string) => true);
