@@ -1,5 +1,6 @@
 // Runs the duels page in the browser: sign-in, pseudonym, friends, and the list of duels.
 // The questions of a duel are shown by duel-play-dom.ts.
+import { wireCheckCode } from './check-code-dom';
 import { DUEL_SIZE, compare, draw, inviteMessage, pendingLabel, eligible, outcomeMessage, resolve, scoreLine, type DuelLesson } from './duel';
 import { el, playDuel, recap, scoreboard, type Players } from './duel-play-dom';
 import { keepFocusFor } from './focus-dom';
@@ -8,9 +9,7 @@ import { wireSendCode } from './send-code-dom';
 import {
   SocialError,
   formatCode,
-  isLoginCode,
   linkProblem,
-  LOGIN_CODE_MISSING,
   DELETION_REFUSED,
   refusedDeletion,
   markAnswered,
@@ -433,11 +432,6 @@ class DefisPage {
     const email = (): string => this.find<HTMLInputElement>('[name="email"]').value;
     const codeInput = this.find<HTMLInputElement>('form.code [name="code"]');
     const codeError = this.find('.erreur-code');
-    // Beside the field: on a phone, the status line above the form is out of sight.
-    const refuseCode = (reason: string): void => {
-      codeError.textContent = reason;
-      codeInput.focus();
-    };
     const askForCode = (sentence: string): void => {
       const sentTo = this.find('.envoye');
       sentTo.textContent = sentence;
@@ -448,25 +442,21 @@ class DefisPage {
       confirm.hidden = false;
       sentTo.focus();
     };
+    const explain = (error: unknown): string => ERRORS[error instanceof SocialError ? error.kind : 'network'];
     wireSendCode({
       form: send,
       send: (address, returnTo) => this.client.sendLoginCode(address, returnTo),
       askForCode,
-      explain: (error) => ERRORS[error instanceof SocialError ? error.kind : 'network'],
+      explain,
     });
-    confirm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const code = codeInput.value;
-      if (!isLoginCode(code)) return refuseCode(LOGIN_CODE_MISSING);
-      codeError.textContent = '';
-      void this.attempt(async () => {
-        try {
-          await this.client.confirmLoginCode(email(), code);
-        } catch (error: unknown) {
-          return refuseCode(ERRORS[error instanceof SocialError ? error.kind : 'network']);
-        }
-        await this.refresh();
-      });
+    wireCheckCode({
+      form: confirm,
+      check: (code) => {
+        this.say('');
+        return this.client.confirmLoginCode(email(), code);
+      },
+      signedIn: () => this.load(),
+      explain,
     });
     this.find('.autre-adresse').addEventListener('click', () => {
       confirm.hidden = true;

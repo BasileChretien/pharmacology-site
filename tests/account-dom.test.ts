@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // The optional account on the review page, with a server kept in memory.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { CHECK_LIMIT_MS } from '../src/lib/check-code-dom';
 import { forgetLastAccount, LAST_KEY, LINKED_KEY, mountAccount } from '../src/lib/account-dom';
 import { SocialError } from '../src/lib/social';
 import { newProgress, review, type Progress } from '../src/lib/srs';
@@ -15,7 +16,7 @@ const SECTION = `<section class="compte">
   <div data-vue="connexion" hidden>
     <form class="envoi"><input type="email" name="email" /><p class="suivi-envoi"></p><button type="submit">Recevoir un code</button>
       <button type="button" class="deja-code">J'ai déjà un code</button></form>
-    <form class="code" hidden><p class="envoye" tabindex="-1"></p><input type="text" name="code" /><p class="erreur-code"></p>
+    <form class="code" hidden><p class="envoye" tabindex="-1"></p><input type="text" name="code" /><p class="suivi-code"></p><p class="erreur-code"></p>
       <button type="submit">Se connecter</button><button type="button" class="autre-adresse">Changer</button></form>
   </div>
   <div data-vue="connecte" hidden><strong class="adresse"></strong>
@@ -158,6 +159,33 @@ describe('signing in', () => {
     page.submit('form.code');
     await settle();
     expect(page.find('.erreur-code').textContent).toBe('');
+  });
+
+  it('ties the device when the code is accepted after the form gave up, but not to a student of another tab', async () => {
+    vi.useFakeTimers();
+    const page = await mount({ 'l/a': card(3) });
+    const signIn = page.api.confirmLoginCode.bind(page.api);
+    let accept = (): void => {};
+    vi.spyOn(page.api, 'confirmLoginCode').mockImplementationOnce(async (email, code) => {
+      await new Promise<void>((resolve) => (accept = resolve));
+      await signIn(email, code);
+    });
+    await page.signIn();
+    await vi.advanceTimersByTimeAsync(CHECK_LIMIT_MS);
+    await settle();
+    expect(page.find('.erreur-code').textContent).toContain("n'a pas répondu à temps");
+
+    // Another tab signs in: this page did not ask for it.
+    await signIn('autre@exemple.fr', '123456');
+    await settle();
+    expect(page.shown()).toEqual(['connecte']);
+    expect(page.syncing()).toBe(false);
+
+    accept();
+    await settle();
+    expect(page.syncing()).toBe(true);
+    expect(page.find('.erreur-code').textContent).toBe('');
+    expect(page.find('form.code').hidden).toBe(true);
   });
 
   it('asks for the code without calling the server when the field holds none', async () => {

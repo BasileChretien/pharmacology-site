@@ -105,6 +105,25 @@ it('takes a code after a reload or a refused resend, and forgets the last refusa
   vi.restoreAllMocks();
 });
 
+it('says beside the field that the student is signed in when the account cannot be shown', async () => {
+  await client.signOut();
+  document.body.innerHTML = markup();
+  const root = document.querySelector<HTMLElement>('#defis')!;
+  await mountDefis(root);
+  const find = <T extends HTMLElement>(selector: string): T => root.querySelector<T>(selector)!;
+  find<HTMLInputElement>('[name="email"]').value = 'eleve@exemple.fr';
+  find('.deja-code').click();
+  find<HTMLInputElement>('form.code [name="code"]').value = '123456';
+  vi.spyOn(client, 'myProfile').mockRejectedValue(new SocialError('network'));
+  find('form.code').dispatchEvent(new Event('submit', { cancelable: true }));
+  expect(find('.suivi-code').textContent).toBe('Connexion en cours…');
+  await settle();
+  expect(find('.erreur-code').textContent).toContain('Vous êtes connecté');
+  expect(find('.suivi-code').textContent).toBe('');
+  vi.restoreAllMocks();
+  await client.signOut();
+});
+
 describe('choosing the pseudonym', () => {
   /** A new account, signed in, on the pseudonym screen. */
   async function open(): Promise<<T extends HTMLElement>(selector: string) => T> {

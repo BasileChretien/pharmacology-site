@@ -1,11 +1,10 @@
 // The optional account on the review page: sign in by e-mail, keep the progress of this
 // device and of the server in step, stop, sign out, delete the account.
+import { wireCheckCode } from './check-code-dom';
 import { keepFocusFor } from './focus-dom';
 import type { KeyValueStore } from './progress-store';
 import { wireSendCode } from './send-code-dom';
 import {
-  isLoginCode,
-  LOGIN_CODE_MISSING,
   DELETION_REFUSED,
   deletionRefusal,
   refusedDeletion,
@@ -117,7 +116,7 @@ export function mountAccount(
   let timer: ReturnType<typeof setTimeout> | undefined;
   /** The erasure of the server's copy under way: nothing is sent meanwhile. */
   let erasure: { user: string; done: Promise<boolean> } | null = null;
-  /** True between a sign-in typed on this page and the view that follows it. */
+  /** True from a code of this page the server accepted to the view that follows it. */
   let signedInHere = false;
   /** The account could not be deleted: the syncs that follow leave that on the page until the reader does something else. */
   let failureShown = false;
@@ -310,12 +309,6 @@ export function mountAccount(
     }
   }
 
-  /** Beside the field: on a phone, the status line above the form is out of sight. */
-  function refuseCode(reason: string): void {
-    if (codeError) codeError.textContent = reason;
-    codeInput?.focus();
-  }
-
   function askForCode(sentence: string): void {
     const sentTo = find('.envoye');
     if (sentTo) sentTo.textContent = sentence;
@@ -336,24 +329,26 @@ export function mountAccount(
     });
   }
 
-  confirm?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const code = codeInput?.value ?? '';
-    if (!isLoginCode(code)) return refuseCode(LOGIN_CODE_MISSING);
-    if (codeError) codeError.textContent = '';
-    void attempt(async () => {
-      signedInHere = true;
-      try {
-        await api.confirmLoginCode(emailInput?.value ?? '', code);
-      } catch (error) {
-        signedInHere = false;
-        return refuseCode(explain(error, NO_ANSWER));
-      }
-      confirm.hidden = true;
-      if (send) send.hidden = false;
+  /** Shows the account of a code typed here. Never before the server accepts it: another tab may sign in meanwhile. */
+  async function showSignedIn(): Promise<void> {
+    signedInHere = true;
+    try {
       await refresh();
+    } finally {
+      signedInHere = false;
+    }
+    if (confirm) confirm.hidden = true;
+    if (send) send.hidden = false;
+  }
+
+  if (confirm) {
+    wireCheckCode({
+      form: confirm,
+      check: (code) => api.confirmLoginCode(emailInput?.value ?? '', code),
+      signedIn: showSignedIn,
+      explain: (error) => explain(error, NO_ANSWER),
     });
-  });
+  }
 
   find('.autre-adresse')?.addEventListener('click', () => {
     if (confirm) confirm.hidden = true;
