@@ -276,7 +276,7 @@ describe('choosing the pseudonym', () => {
     vi.unstubAllGlobals();
   });
 
-  it.each(['during', 'after'])('drops a reading started before the save that ends %s it', async (when) => {
+  it.each(['during', 'after', 'failed after'])('drops a reading started before the save that ends %s it', async (when) => {
     const find = await open();
     // Signing in reads the page twice: hold the second reading.
     await client.signOut();
@@ -288,11 +288,16 @@ describe('choosing the pseudonym', () => {
       listener('demo-me');
     });
     let answer = (): void => {};
+    let fail = (): void => {};
     const read = client.myProfile.bind(client);
     let reads = 0;
     vi.spyOn(client, 'myProfile').mockImplementation(() => {
       reads += 1;
-      return reads === 2 ? new Promise((resolve) => (answer = () => resolve(null))) : read();
+      if (reads !== 2) return read();
+      return new Promise((resolve, reject) => {
+        answer = () => resolve(null);
+        fail = () => reject(new SocialError('network'));
+      });
     });
     find<HTMLInputElement>('[name="email"]').value = 'eleve@exemple.fr';
     find('.deja-code').click();
@@ -317,9 +322,11 @@ describe('choosing the pseudonym', () => {
     }
     save();
     await settle();
-    answer();
+    if (when === 'failed after') fail();
+    else answer();
     await settle();
     expect(find('[data-vue="accueil"]').hidden).toBe(false);
+    expect(find('.etat').textContent).toBe('');
   });
 
   it('lets the student delete the account before choosing', async () => {

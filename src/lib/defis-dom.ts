@@ -163,10 +163,18 @@ class DefisPage {
 
   /**
    * The same, for a caller that says itself what went wrong. Signing in starts
-   * two readings: one that ends after a newer one, or began before a save, is dropped.
+   * two readings: one that ends after a newer one, or began before a save, is dropped, failure included.
    */
   private async load(): Promise<void> {
     const reading = ++this.started;
+    try {
+      await this.read(reading);
+    } catch (error: unknown) {
+      if (reading > this.outdated) throw error;
+    }
+  }
+
+  private async read(reading: number): Promise<void> {
     const late = (): boolean => reading <= this.outdated;
     const me = await this.client.currentUser();
     if (late()) return;
