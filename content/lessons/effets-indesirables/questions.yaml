@@ -161,76 +161,6 @@ questions:
     explanation: "Une interaction est la modification de l'action d'un médicament par un autre ; elle peut provoquer ou augmenter des effets indésirables. L'association d'un anticoagulant oral et d'un anti-inflammatoire non stéroïdien expose à un risque accru d'hémorragie digestive : elle est à éviter. Avec une antivitamine K, le RCP la déconseille. Contre la douleur, on pense d'abord au paracétamol."
     sources: [ansm-bppv, cnpm-interactions, rcp-coumadine]
 
-  - id: q-sensibilisation
-    type: qroc
-    tracks: [all]
-    stem: "Comment appelle-t-on la période, sans accident, pendant laquelle l'organisme fabrique des IgE dirigées contre un médicament ?"
-    answer: "sensibilisation"
-    explanation: "Pendant la période de sensibilisation, l'organisme fabrique des IgE dirigées contre le médicament. L'accident allergique survient ensuite, pendant le même traitement ou à la reprise du médicament."
-    sources: [cnpm-effets-indesirables]
-
-  - id: q-anaphylaxie-delai
-    type: qru
-    tracks: [all]
-    stem: "Un médicament est injecté par voie intraveineuse à un patient déjà sensibilisé. Si un accident anaphylactique survient, dans quel délai après l'injection apparaît-il ?"
-    options:
-      - { text: "Une dizaine de jours après l'injection" }
-      - { text: "Quelques semaines après l'injection" }
-      - { text: "Entre 24 et 48 heures après l'injection" }
-      - { text: "À la fin de l'injection ou dans les minutes qui suivent", correct: true }
-    explanation: "Le délai est très court : à la fin de l'injection ou dans les minutes qui suivent pour la voie intraveineuse. Une dizaine de jours est la durée de traitement après laquelle l'accident survient en général lors d'un premier traitement ; quelques semaines, c'est le délai du bilan allergologique."
-    sources: [cnpm-effets-indesirables]
-
-  - id: q-deux-delais
-    type: qru
-    tracks: [all]
-    stem: "Mme J. prend un antibiotique pour la première fois de sa vie. Au dixième jour, vingt minutes après son comprimé du matin, elle fait une urticaire généralisée. Que représentent les « dix jours » ?"
-    options:
-      - { text: "Le délai habituel entre une prise et l'accident" }
-      - { text: "La durée de traitement après laquelle l'accident survient en général, le temps de se sensibiliser", correct: true }
-      - { text: "Le délai à respecter avant le bilan allergologique" }
-      - { text: "La preuve que le médicament n'est pas en cause" }
-    explanation: "Lors d'un premier traitement, l'accident allergique survient après une certaine durée, en général une dizaine de jours. Les vingt minutes, elles, sont le délai entre la prise et les signes, qui est très court. Le bilan allergologique se fait quelques semaines après l'accident. Ces dix jours ne sont pas une garantie : une anaphylaxie est possible dès la première prise connue."
-    sources: [cnpm-effets-indesirables, sfmu-anaphylaxie-2016]
-
-  - id: q-anaphylaxie-apres
-    type: qrm
-    tracks: [all]
-    stem: "M. K. a fait un choc anaphylactique après la prise de deux médicaments. Quelles propositions sont exactes pour la suite ?"
-    options:
-      - { text: "Dès maintenant, les deux médicaments suspects sont évités, et leur liste est écrite", correct: true }
-      - { text: "Un bilan allergologique est fait à distance, quelques semaines après", correct: true }
-      - { text: "Les deux médicaments peuvent être repris en attendant le résultat du bilan" }
-      - { text: "Le médicament en cause pourra être repris à dose plus faible" }
-      - { text: "Le médicament en cause n'est plus prescrit ; s'il est exceptionnellement indispensable, il est réintroduit à l'hôpital sous surveillance", correct: true }
-    explanation: "On n'attend pas le bilan pour protéger le patient : tous les suspects sont évités dès le jour de l'accident, avec une liste écrite. Le bilan se fait quelques semaines après. Si l'anaphylaxie est confirmée, le médicament en cause n'est plus prescrit, même à faible dose, car un nouvel accident peut être mortel. La seule exception, très rare, se fait à l'hôpital, sous surveillance."
-    sources: [cnpm-effets-indesirables, has-anaphylaxie, sfmu-anaphylaxie-2016]
-
-  - id: q-anaphylaxie-conduite
-    type: qrm
-    tracks: [all]
-    stem: "Un patient vient de recevoir le traitement d'urgence d'une anaphylaxie, et ses signes ont disparu. D'après la HAS, que faut-il faire ensuite ?"
-    options:
-      - { text: "Le garder sous surveillance médicale au moins six heures", correct: true }
-      - { text: "Le laisser repartir dès la disparition des signes" }
-      - { text: "Noter les symptômes, l'heure de leur début et les circonstances", correct: true }
-      - { text: "Lui prescrire deux stylos auto-injecteurs d'adrénaline et lui apprendre à s'en servir", correct: true }
-      - { text: "L'adresser à une consultation d'allergologie", correct: true }
-    explanation: "La HAS demande une surveillance médicale d'au moins six heures, comptées après la fin des signes selon les urgentistes, car la réaction peut reprendre après une accalmie (réaction biphasique). Elle demande aussi de noter les symptômes, leur heure de début et les circonstances, d'adresser tous les patients en allergologie, et de prescrire de l'adrénaline auto-injectable en enseignant son utilisation : deux stylos, toujours sur soi."
-    sources: [has-anaphylaxie, rcp-epipen, sfmu-anaphylaxie-2016]
-
-  - id: q-allergie-croisee
-    type: qru
-    tracks: [all]
-    stem: "M. L. a fait un choc anaphylactique avec une pénicilline il y a cinq ans. On envisage de lui prescrire une céphalosporine. Que faire ?"
-    options:
-      - { text: "La prescrire : ce sont deux familles sans rapport" }
-      - { text: "Ne donner aucune bêta-lactamine avant l'avis de l'allergologue", correct: true }
-      - { text: "La prescrire : après cinq ans, l'allergie a disparu" }
-      - { text: "La prescrire en comprimés : le risque ne concerne que la voie intraveineuse" }
-    explanation: "Les pénicillines et les céphalosporines appartiennent à la même famille, les bêta-lactamines. Le Collège chiffre à 3 % les réactions croisées entre les deux. C'est peu, mais l'ancienne réaction était grave : aucune bêta-lactamine avant l'avis de l'allergologue. Si elle avait été sans gravité, une céphalosporine bien choisie serait restée possible, avec l'avis de l'allergologue puisqu'elle date de 5 ans."
-    sources: [cnpm-betalactamines, spilf-allergie-2026, rcp-ceftriaxone]
-
   - id: q-essais
     type: qrm
     tracks: [all]
@@ -264,18 +194,6 @@ questions:
     explanation: "400 patients × 1 / 2 000 = 0,2 cas. On attend donc bien moins d'un cas : l'essai a toutes les chances de ne rien voir, sans que l'effet soit absent. Il faudrait suivre 2 000 patients pour en attendre un. C'est pourquoi la surveillance continue après l'AMM."
     sources: [cnpm-essais, ansm-vigilances]
 
-  - id: q-toxidermie-conduite
-    type: qru
-    tracks: [all]
-    stem: "Mme P. prend un nouveau médicament depuis deux semaines. Elle a de la fièvre, une éruption qui fait mal, des cloques et la bouche à vif. Elle respire bien et n'a pas de malaise. Que faire ?"
-    options:
-      - { text: "Continuer le médicament et traiter la fièvre" }
-      - { text: "Ne plus prendre le médicament suspect et aller aux urgences tout de suite", correct: true }
-      - { text: "Diminuer la dose et consulter dans la semaine" }
-      - { text: "Arrêter le médicament et attendre le bilan allergologique, quelques semaines plus tard" }
-    explanation: "Peau douloureuse, cloques, bouche à vif et fièvre sous un médicament récent font craindre un syndrome de Stevens-Johnson ou de Lyell. On arrête le suspect et on va aux urgences. C'est le 15 si elle fait un malaise, respire mal, est confuse ou a la tension basse ; et aussi si la peau se décolle ou si elle ne peut pas être conduite (conseil du site). On déclare ensuite."
-    sources: [pnds-ne-adulte-synthese-2023]
-
   - id: q-med-statine
     type: qru
     tracks: [medecine, pharmacie]
@@ -287,18 +205,6 @@ questions:
       - { text: "Une tendinopathie" }
     explanation: "L'association d'une statine et d'un fibrate augmente le risque de toxicité musculaire. La règle dépend du couple : gemfibrozil et simvastatine sont contre-indiqués ensemble ; fénofibrate et statine demandent prudence et surveillance étroite. Le Collège recommande de demander aux patients sous statine de signaler toute douleur musculaire inexpliquée, crampe ou faiblesse musculaire."
     sources: [cnpm-interactions, cnpm-statines, rcp-simvastatine, rcp-fenofibrate]
-
-  - id: q-ide-anaphylaxie
-    type: qru
-    tracks: [infirmier]
-    stem: "Une infirmière termine l'injection intraveineuse d'un antibiotique que le patient a déjà reçu l'an dernier. Deux minutes après, il a des plaques qui démangent, il siffle et se sent mal. Sa collègue dit qu'une anaphylaxie n'apparaît que le lendemain. Que faire ?"
-    options:
-      - { text: "Noter l'heure et les signes, puis repasser dans une heure" }
-      - { text: "Garder la voie veineuse, faire injecter l'adrénaline dans le muscle de la cuisse pendant qu'on appelle l'équipe d'urgence, allonger le patient : par cette voie, l'accident survient en quelques minutes", correct: true }
-      - { text: "Donner un antihistaminique et attendre : l'adrénaline est réservée à l'arrêt du cœur" }
-      - { text: "Chercher une autre cause : l'accident ne survient qu'après une dizaine de jours de traitement" }
-    explanation: "Par voie intraveineuse, l'accident survient à la fin de l'injection ou dans les minutes qui suivent. Peau et respiration touchées : c'est une anaphylaxie. L'adrénaline est injectée dans le muscle de la cuisse, sur prescription ou selon le protocole du service, pendant qu'on appelle. Puis on allonge (demi-assis s'il manque d'air sans malaise). On note et on déclare ensuite. La dizaine de jours concerne un premier traitement ; ce patient a déjà reçu le médicament."
-    sources: [cnpm-effets-indesirables, sfmu-anaphylaxie-2016]
 
   - id: q-mai-periode
     type: qru
