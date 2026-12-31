@@ -163,6 +163,30 @@ describe('signing in with a slow or failing server', () => {
     expect(find('.etat').textContent).toBe('');
   });
 
+  it('says that the code is wrong when the old one is sent again after signing out', async () => {
+    const { find, submit } = await open();
+    await submit();
+    expect(find('[data-vue="connexion"]').hidden).toBe(true);
+    find('.donnees .deconnexion').click();
+    await settle();
+    vi.spyOn(client, 'confirmLoginCode').mockRejectedValue(new SocialError('bad_login_code'));
+    await submit();
+    expect(find('.erreur-code').textContent).toContain('faux ou a expiré');
+  });
+
+  it('says what fails when another tab signs in while a code has no answer', async () => {
+    const { find, submit } = await open();
+    vi.useFakeTimers();
+    vi.spyOn(client, 'confirmLoginCode').mockReturnValue(new Promise(() => {}));
+    await submit();
+    await vi.advanceTimersByTimeAsync(CHECK_LIMIT_MS);
+    await settle();
+    vi.spyOn(client, 'myProfile').mockRejectedValue(new SocialError('network'));
+    await announced('eleve@exemple.fr', '123456');
+    await settle();
+    expect(find('.etat').textContent).toContain("n'a pas répondu");
+  });
+
   it.each(['ends', 'fails'])('leaves the view the student opened when the second reading %s', async (how) => {
     await signIn('eleve@exemple.fr', '123456');
     if (!(await client.myProfile())) await client.createProfile('demo-me', randomPseudonym(() => 0));

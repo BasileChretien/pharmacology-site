@@ -434,9 +434,10 @@ class DefisPage {
    * After a code was accepted. The sign-in announces itself too: once either reading has put the
    * account on the page, the other changes nothing, as the student may be in a duel by then.
    */
-  private async showSignedIn(): Promise<void> {
+  private async showSignedIn(): Promise<boolean> {
     const shown = (): boolean => this.view !== 'connexion';
     if (!shown()) await this.load(shown);
+    return this.me !== null;
   }
 
   private async confirmCode(email: string, code: string): Promise<void> {
@@ -452,8 +453,11 @@ class DefisPage {
   /** Someone signed in: here, or in another tab. */
   private readNewStudent(): void {
     if (this.codesSent === 0) return void this.refresh();
-    // A code typed here: its form reads the account too, and says beside the field what fails.
-    void this.load().catch(() => undefined);
+    // Most likely by a code typed here: its form reads the account too, and says beside the field
+    // what fails. A code still without an answer by then is not what signed them in.
+    this.load().catch((error: unknown) => {
+      if (this.codesSent > 0) this.say(ERRORS[error instanceof SocialError ? error.kind : 'network']);
+    });
   }
 
   private wireSignIn(): void {

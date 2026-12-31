@@ -11,15 +11,18 @@ const NO_ANSWER_IN_TIME =
   "Le serveur n'a pas répondu à temps. Réessayez avec le même code ; s'il est refusé, demandez-en un nouveau.";
 const SIGNED_IN_NOT_SHOWN = "Vous êtes connecté, mais votre compte n'a pas pu être affiché. Rechargez la page.";
 
+type Outcome = 'shown' | 'signed-out' | 'failed';
+
 export interface CheckCodeForm {
   /** Holds the field of the code, `.suivi-code`, `.erreur-code` and the buttons. */
   form: HTMLFormElement;
   check: (code: string) => Promise<void>;
   /**
    * Shows the account, and empties `.erreur-code` whenever it does. Also called when the server
-   * accepts the code after the form gave up: the account may be on the page already.
+   * accepts the code after the form gave up: the account may be on the page already. False when
+   * nobody is signed in.
    */
-  signedIn: () => Promise<void>;
+  signedIn: () => Promise<boolean>;
   /** Why the server refused, in the words of the page. */
   explain: (error: unknown) => string;
 }
@@ -37,9 +40,9 @@ export function wireCheckCode({ form, check, signedIn, explain }: CheckCodeForm)
   let checking = false;
   /** An earlier request was accepted while this one was checked. */
   let acceptedLate = false;
-  /** The last code the server accepted: sent again, it is refused though the reader is signed in. */
+  /** The last code the server accepted. Sent again it is refused, though the reader may be signed in. */
   let usedUp: string | null = null;
-  let showing: Promise<string | null> | null = null;
+  let showing: Promise<Outcome> | null = null;
 
   const setChecking = (on: boolean): void => {
     checking = on;
@@ -52,20 +55,18 @@ export function wireCheckCode({ form, check, signedIn, explain }: CheckCodeForm)
     input.focus();
   };
 
-  /** Why the account is not on the page, or null once it is. */
-  async function tryShowing(): Promise<string | null> {
+  async function tryShowing(): Promise<Outcome> {
     try {
       const request = signedIn();
-      if (!(await overWithin(request, CHECK_LIMIT_MS))) return SIGNED_IN_NOT_SHOWN;
-      await request;
-      return null;
+      if (!(await overWithin(request, CHECK_LIMIT_MS))) return 'failed';
+      return (await request) ? 'shown' : 'signed-out';
     } catch {
-      return SIGNED_IN_NOT_SHOWN;
+      return 'failed';
     }
   }
 
   /** The same, joining an attempt under way. */
-  function showAccount(): Promise<string | null> {
+  function showAccount(): Promise<Outcome> {
     showing ??= tryShowing().finally(() => {
       showing = null;
     });
@@ -75,9 +76,9 @@ export function wireCheckCode({ form, check, signedIn, explain }: CheckCodeForm)
   async function showLate(code: string): Promise<void> {
     acceptedLate = true;
     usedUp = code;
-    const failure = await showAccount();
+    const outcome = await showAccount();
     // A code being checked meanwhile speaks for itself when it ends.
-    if (!checking) problem!.textContent = failure ?? '';
+    if (!checking) problem!.textContent = outcome === 'failed' ? SIGNED_IN_NOT_SHOWN : '';
   }
 
   /** Why the code was not accepted in time, or null once it is. */
@@ -100,8 +101,11 @@ export function wireCheckCode({ form, check, signedIn, explain }: CheckCodeForm)
   async function trySigningIn(code: string): Promise<string | null> {
     const refusal = await tryChecking(code);
     if (refusal === null) usedUp = code;
-    // Whatever became of this request, the reader is signed in.
-    return refusal === null || acceptedLate || code === usedUp ? showAccount() : refusal;
+    // Accepted before, the code may be refused to a reader who is signed in: the page knows.
+    if (refusal !== null && !acceptedLate && code !== usedUp) return refusal;
+    const outcome = await showAccount();
+    if (outcome === 'failed') return SIGNED_IN_NOT_SHOWN;
+    return outcome === 'shown' ? null : refusal;
   }
 
   async function submit(): Promise<void> {

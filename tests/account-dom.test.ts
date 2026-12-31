@@ -188,6 +188,16 @@ describe('signing in', () => {
     expect(page.find('form.code').hidden).toBe(true);
   });
 
+  it('says that the code is wrong when the old one is sent again after signing out', async () => {
+    const page = await mount();
+    await page.signIn();
+    await page.click('.deconnexion');
+    vi.spyOn(page.api, 'confirmLoginCode').mockRejectedValue(new SocialError('bad_login_code'));
+    await page.signIn();
+    expect(page.find('.erreur-code').textContent).toContain('faux ou a expiré');
+    expect(page.find('form.code').hidden).toBe(false);
+  });
+
   it('asks for the code without calling the server when the field holds none', async () => {
     const page = await mount();
     const confirm = vi.spyOn(page.api, 'confirmLoginCode');

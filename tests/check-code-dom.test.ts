@@ -7,7 +7,7 @@ const settle = async (): Promise<void> => {
   for (let i = 0; i < 30; i += 1) await Promise.resolve();
 };
 
-function mount(check: (code: string) => Promise<void>, signedIn = vi.fn(async (): Promise<void> => {})) {
+function mount(check: (code: string) => Promise<void>, signedIn = vi.fn(async (): Promise<boolean> => true)) {
   document.body.innerHTML = `<form><input type="text" name="code" /><p class="suivi-code"></p><p class="erreur-code"></p>
     <button type="submit">Se connecter</button><button type="button" class="autre-adresse">Changer</button></form>`;
   const form = document.querySelector('form')!;
@@ -112,8 +112,8 @@ it('keeps saying that the reader is signed in when the code tried again is refus
 it('does not call a code wrong once it was accepted, while the account is still loading', async () => {
   vi.useFakeTimers();
   const { requests, check } = slowServer();
-  let show = (): void => {};
-  const page = mount(check, vi.fn(() => new Promise<void>((resolve) => (show = resolve))));
+  let show = (_shown: boolean): void => {};
+  const page = mount(check, vi.fn(() => new Promise<boolean>((resolve) => (show = resolve))));
   await page.submit();
   await vi.advanceTimersByTimeAsync(CHECK_LIMIT_MS);
   await settle();
@@ -125,7 +125,7 @@ it('does not call a code wrong once it was accepted, while the account is still 
   expect(page.problem()).toBe('');
   expect(page.note()).toBe('Connexion en cours…');
   expect(page.signedIn).toHaveBeenCalledTimes(1);
-  show();
+  show(true);
   await settle();
   expect(page.problem()).toBe('');
   expect(page.busy()).toEqual([false, false]);
@@ -145,7 +145,7 @@ it('ignores a refusal that comes late', async () => {
 
 it.each([
   ['fails', () => Promise.reject(new Error('lost'))],
-  ['never ends', () => new Promise<void>(() => {})],
+  ['never ends', () => new Promise<boolean>(() => {})],
 ])('says that the reader is signed in when showing the account %s', async (_when, show) => {
   vi.useFakeTimers();
   const page = mount(() => Promise.resolve(), vi.fn(show));

@@ -331,15 +331,17 @@ export function mountAccount(
   }
 
   /** Shows the account of a code typed here. Never before the server accepts it: another tab may sign in meanwhile. */
-  async function showSignedIn(): Promise<void> {
+  async function showSignedIn(): Promise<boolean> {
     signedInHere = true;
     try {
       await refresh();
     } finally {
       signedInHere = false;
     }
+    if (me === null) return false;
     if (confirm) confirm.hidden = true;
     if (send) send.hidden = false;
+    return true;
   }
 
   if (confirm) {
