@@ -1,0 +1,187 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-obligation
+    type: qrm
+    tracks: [all]
+    stem: "Quels professionnels de santé doivent déclarer un effet indésirable suspecté d'un médicament ?"
+    options:
+      - { text: "Le médecin", correct: true }
+      - { text: "Le kinésithérapeute" }
+      - { text: "Le pharmacien", correct: true }
+      - { text: "La sage-femme", correct: true }
+      - { text: "Le chirurgien-dentiste", correct: true }
+      - { text: "L'infirmier", correct: true }
+      - { text: "L'orthophoniste" }
+    explanation: "Le médecin, le chirurgien-dentiste, la sage-femme, le pharmacien et l'infirmier doivent déclarer. L'infirmier a été ajouté par un décret du 8 août 2023 ; les bonnes pratiques de 2022 ne citaient que les quatre autres. Les autres professionnels de santé, comme le kinésithérapeute ou l'orthophoniste, peuvent déclarer et y sont encouragés."
+    sources: [ansm-declarer-pro, ansm-bppv, rfcrpv-infirmier-2023]
+
+  - id: q-autre-professionnel
+    type: qru
+    tracks: [all]
+    stem: "Un kinésithérapeute suit M. B., qui se plaint de vertiges depuis le début d'un nouveau médicament. Il arrête la séance, l'assoit et l'aide à joindre son médecin. Peut-il aussi déclarer cet effet indésirable ?"
+    options:
+      - { text: "Non : seul le médecin qui a prescrit le médicament peut déclarer" }
+      - { text: "Oui : il peut le signaler, sans y être obligé", correct: true }
+      - { text: "Oui, et il risque une amende s'il ne le fait pas" }
+      - { text: "Non : il doit attendre que le lien avec le médicament soit prouvé" }
+    explanation: "D'abord le patient : éviter la chute et prévenir le prescripteur, qui décide de la suite du traitement (conseil du site). Ensuite, tout professionnel de santé qui a connaissance d'un effet indésirable peut le signaler, et il y est encouragé. L'amende est prévue pour le médecin, le chirurgien-dentiste, le pharmacien et la sage-femme. Il n'est pas nécessaire que le lien soit prouvé : la déclaration porte sur un effet suspecté."
+    sources: [ansm-declarer-pro, ansm-bppv]
+
+  - id: q-quoi
+    type: qru
+    tracks: [all]
+    stem: "Un médecin constate chez une patiente un effet indésirable sans gravité, déjà mentionné dans le RCP du médicament. Il adapte le traitement. Que prévoient ensuite les bonnes pratiques de pharmacovigilance ?"
+    options:
+      - { text: "Rien : seuls les effets graves se déclarent" }
+      - { text: "Rien : un effet mentionné dans le RCP est déjà connu" }
+      - { text: "Une déclaration seulement si la patiente le demande" }
+      - { text: "Une déclaration : elle porte sur tout effet indésirable suspecté, grave ou non, mentionné ou non dans le RCP", correct: true }
+    explanation: "Fait l'objet d'une déclaration tout effet indésirable suspecté d'être lié à un médicament, qu'il soit grave ou non, mentionné ou non dans le RCP et la notice."
+    sources: [ansm-bppv]
+
+  - id: q-doute
+    type: qru
+    tracks: [all]
+    stem: "Un patient a des hallucinations depuis deux jours. Il a commencé un nouveau médicament il y a trois jours, mais il a aussi de la fièvre. L'infirmière prévient tout de suite le médecin, qui vient l'examiner. Elle hésite ensuite à déclarer, car elle n'est pas sûre que le médicament soit en cause. Que doit-elle faire ?"
+    options:
+      - { text: "Attendre que la fièvre soit expliquée" }
+      - { text: "Déclarer : un doute suffit, et c'est le CRPV qui évalue l'imputabilité", correct: true }
+      - { text: "Déclarer seulement si le médecin confirme le lien" }
+      - { text: "Déclarer seulement si l'effet figure dans le RCP" }
+    explanation: "D'abord le patient : une confusion ou des hallucinations avec de la fièvre demandent un avis médical immédiat, quelle que soit la cause (conseil du site). Ensuite, l'infirmière doit déclarer : la déclaration porte sur un effet suspecté, dès que l'on se pose la question du rôle d'un produit de santé. Le CRPV détermine l'imputabilité. Mentionner la fièvre l'aidera : les autres causes possibles font partie des critères."
+    sources: [ansm-declarer, ansm-declarer-pro, ansm-vigilances, cnpm-imputabilite]
+
+  - id: q-a-qui
+    type: qru
+    tracks: [all]
+    stem: "Après avoir soigné sa patiente, une sage-femme déclare un effet indésirable d'un médicament sur le portail signalement.social-sante.gouv.fr. À qui la déclaration est-elle transmise ?"
+    options:
+      - { text: "Au laboratoire qui commercialise le médicament" }
+      - { text: "Directement à l'Organisation mondiale de la santé" }
+      - { text: "Au centre régional de pharmacovigilance dont elle dépend", correct: true }
+      - { text: "À l'Ordre des sages-femmes" }
+    explanation: "Les déclarations faites sur le portail sont transmises automatiquement au CRPV du territoire dont dépend le professionnel de santé."
+    sources: [ansm-bppv]
+
+  - id: q-quatre-elements
+    type: qrm
+    tracks: [all]
+    stem: "Quels éléments une déclaration d'effet indésirable doit-elle comporter au minimum pour être valide ?"
+    options:
+      - { text: "Un déclarant identifiable", correct: true }
+      - { text: "Le numéro de lot du médicament" }
+      - { text: "Un patient identifiable", correct: true }
+      - { text: "Un ou plusieurs médicaments suspectés", correct: true }
+      - { text: "La nature de l'effet indésirable", correct: true }
+      - { text: "Le résultat d'un bilan allergologique" }
+    explanation: "Quatre éléments sont indispensables : un déclarant identifiable, un patient identifiable, un ou plusieurs médicaments suspectés, et la nature de l'effet. Le numéro de lot est utile, surtout pour un médicament biologique, mais il n'est demandé que s'il est disponible."
+    sources: [ansm-bppv]
+
+  - id: q-declaration-utile
+    type: qru
+    tracks: [all]
+    stem: "Mme C. a été soignée. La déclaration indique : « Mme C., 62 ans, éruption sous médicament X ». Elle est valide. Quelle information manquante gênera le plus le CRPV pour évaluer la chronologie ?"
+    options:
+      - { text: "Le poids et la taille de la patiente" }
+      - { text: "Les dates de début du médicament et de l'éruption, et ce qui s'est passé à l'arrêt", correct: true }
+      - { text: "Le nom complet de la patiente" }
+      - { text: "Le numéro de lot du médicament" }
+    explanation: "Les critères chronologiques sont le délai d'apparition de l'effet, son évolution, et sa réapparition si le médicament a été repris. Il importe donc d'indiquer la date de survenue de l'effet, son évolution et la chronologie des prises. Le nom complet n'est pas demandé : les trois premières lettres du nom et la première du prénom suffisent. Le poids et la taille importent surtout chez l'enfant, et le numéro de lot surtout pour un médicament biologique."
+    sources: [ansm-bppv, cnpm-imputabilite]
+
+  - id: q-ide-declarer
+    type: qru
+    tracks: [infirmier]
+    stem: "Dans un service, un patient a une éruption une heure après une perfusion d'antibiotique. L'infirmier vérifie que plus rien ne passe, évalue la respiration, le pouls et la tension, et appelle le médecin, qui examine le patient. Et pour la déclaration ?"
+    options:
+      - { text: "Seul le médecin déclare : c'est lui qui a prescrit l'antibiotique" }
+      - { text: "L'infirmier doit déclarer cet effet indésirable suspecté", correct: true }
+      - { text: "L'infirmier peut déclarer, mais rien ne l'y oblige" }
+      - { text: "L'infirmier déclare seulement si l'éruption devient grave" }
+    explanation: "Les soins d'abord : une éruption peu après une perfusion peut être le début d'une anaphylaxie. On arrête la perfusion si elle passe encore, on appelle, et on traite sans attendre si la respiration ou la circulation est touchée. Ensuite, l'infirmier doit déclarer, comme le médecin, le chirurgien-dentiste, la sage-femme et le pharmacien : c'est la règle depuis un décret du 8 août 2023. Il déclare tout effet suspecté, grave ou non."
+    sources: [ansm-declarer-pro, rfcrpv-infirmier-2023, sfmu-anaphylaxie-2016]
+
+  - id: q-mai-grossesse
+    type: qru
+    tracks: [maieutique]
+    stem: "Une sage-femme apprend qu'une patiente a pris un médicament pendant sa grossesse. Elle s'est renseignée sur le risque et a organisé le suivi. Aucun effet indésirable n'est constaté. Que prévoient les bonnes pratiques de pharmacovigilance ?"
+    options:
+      - { text: "Rien : sans effet indésirable, la pharmacovigilance n'est pas concernée" }
+      - { text: "Les professionnels sont encouragés à déclarer cette exposition au CRPV", correct: true }
+      - { text: "La déclaration n'est possible qu'après la naissance" }
+      - { text: "Seule la patiente peut déclarer cette exposition" }
+    explanation: "Les professionnels de santé sont encouragés à déclarer au CRPV toute exposition à un médicament pendant la grossesse ou l'allaitement, même sans effet indésirable. Les CRPV suivent ces déclarations pour connaître l'issue de la grossesse. Ils répondent aussi aux questions sur le risque d'un médicament pendant la grossesse."
+    sources: [ansm-bppv]
+
+  - id: q-pha-defaut-qualite
+    type: qru
+    tracks: [pharmacie]
+    stem: "Un patient rapporte à son pharmacien une boîte dont les comprimés ont un aspect anormal. Il n'en a pris aucun. Le pharmacien isole la boîte et remplace le médicament, pour que le traitement ne s'arrête pas. Que fait-il ensuite sur le portail de signalement ?"
+    options:
+      - { text: "Il déclare un effet indésirable grave" }
+      - { text: "Il ne déclare rien, puisque le patient n'a pas pris le médicament" }
+      - { text: "Il déclare une erreur médicamenteuse interceptée" }
+      - { text: "Il coche la case « défaut qualité d'un médicament » ; le signalement est transmis à l'ANSM", correct: true }
+    explanation: "Le patient d'abord : il ne prend pas le produit douteux et son traitement continue avec une autre boîte (conseil du site). Ensuite, un défaut de qualité sans effet indésirable se signale sur le portail, à la rubrique « Défaut de qualité d'un médicament » : le signalement est transmis à l'ANSM. S'il y avait eu un effet indésirable, il faudrait aussi le déclarer au CRPV."
+    sources: [ansm-declarer-pro, ansm-declarer-patient, ansm-dq-pro]
+
+  - id: q-odo-declarer
+    type: qru
+    tracks: [odontologie]
+    stem: "Un chirurgien-dentiste libéral constate, chez un patient qu'il soigne, des ulcérations de la bouche apparues depuis le début d'un médicament prescrit par un autre médecin. Il n'y a ni fièvre, ni atteinte de la peau ou des yeux. Il soulage le patient et joint le prescripteur. Est-il concerné par la déclaration ?"
+    options:
+      - { text: "Non : il n'a pas prescrit ce médicament" }
+      - { text: "Non : l'obligation ne vaut qu'à l'hôpital" }
+      - { text: "Oui : il a l'obligation de déclarer tout effet indésirable dont il a connaissance, quel que soit son mode d'exercice", correct: true }
+      - { text: "Oui, mais seulement si le médecin prescripteur refuse de le faire" }
+    explanation: "D'abord le patient : avec de la fièvre, une atteinte des yeux ou de la peau, on penserait à une réaction grave, et il faudrait arrêter le suspect et l'adresser aux urgences. Ensuite, tout chirurgien-dentiste, quel que soit son mode ou son secteur d'exercice, déclare immédiatement au CRPV tout effet indésirable dont il a connaissance. L'obligation ne dépend ni du lieu d'exercice, ni de l'auteur de la prescription."
+    sources: [ansm-bppv, pnds-ne-adulte-synthese-2023]
+
+  - id: q-soigner-dabord
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif frissonne et a de la fièvre pendant une transfusion. Que fait-on en premier ?"
+    options:
+      - { text: "On remplit la déclaration d'hémovigilance" }
+      - { text: "On arrête la transfusion et on garde la voie veineuse", correct: true }
+      - { text: "On ralentit la transfusion et on surveille" }
+      - { text: "On appelle le centre régional de pharmacovigilance" }
+    explanation: "Le patient d'abord : on arrête la transfusion, on garde la voie veineuse et on appelle le médecin. La déclaration vient ensuite, au correspondant d'hémovigilance, sans délai et dans les 8 heures au plus."
+    sources: [instruction-transfusion-2026, ansm-declarer-pro]
+
+  - id: q-abus-circuit
+    type: qru
+    tracks: [all]
+    stem: "Un médecin fictif soigne un patient pour une dépendance grave à un somnifère, un médicament psychoactif. Où déclare-t-il cette dépendance ?"
+    options:
+      - { text: "Au centre d'addictovigilance (CEIP-A)", correct: true }
+      - { text: "En matériovigilance" }
+      - { text: "À l'Anses" }
+      - { text: "Nulle part : ce n'est pas un effet indésirable" }
+    explanation: "Un abus grave ou une dépendance grave à une substance psychoactive se déclare au centre d'addictovigilance (CEIP-A). C'est une obligation pour le médecin, le chirurgien-dentiste, la sage-femme et le pharmacien."
+    sources: [ansm-declarer-pro]
+
+  - id: q-deux-circuits
+    type: qru
+    tracks: [all]
+    stem: "À l'hôpital, une dose dix fois trop forte est injectée par erreur à un patient fictif. Son cœur s'arrête ; il est réanimé. L'équipe a pris soin de lui. Où cet accident se déclare-t-il ?"
+    options:
+      - { text: "Au CRPV seulement" }
+      - { text: "À l'agence régionale de santé seulement" }
+      - { text: "Au CRPV pour l'effet indésirable, et en interne pour que la direction déclare l'événement grave à l'agence régionale de santé", correct: true }
+      - { text: "Nulle part : une erreur est une affaire interne" }
+    explanation: "L'effet indésirable dû à une erreur se déclare au CRPV. L'accident a aussi mis la vie en danger : c'est un événement indésirable grave associé aux soins (EIGS). Le professionnel alerte en interne, et la direction déclare à l'agence régionale de santé."
+    sources: [ansm-declarer-pro, has-eias-2026, ars-paca-eigs]
+
+  - id: q-delai-dates
+    type: qru
+    tracks: [all]
+    stem: "Une déclaration fictive indique : médicament commencé le 2 juin, éruption le 9 juin, arrêt le 10 juin, éruption disparue le 14 juin. Quel est le délai d'apparition de l'effet ?"
+    options:
+      - { text: "1 jour" }
+      - { text: "4 jours" }
+      - { text: "7 jours", correct: true }
+      - { text: "12 jours" }
+    explanation: "Le délai va du début du médicament (2 juin) à l'apparition de l'effet (9 juin) : 7 jours. Les 4 jours entre l'arrêt et la disparition décrivent l'évolution. Ces deux informations servent à juger la chronologie."
+    sources: [ansm-bppv, cnpm-imputabilite]

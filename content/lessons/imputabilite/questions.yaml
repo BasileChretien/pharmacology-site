@@ -1,0 +1,100 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-imputabilite-definition
+    type: qru
+    tracks: [all]
+    stem: "Qu'estime l'imputabilité ?"
+    options:
+      - { text: "La fréquence d'un effet indésirable dans la population" }
+      - { text: "La dangerosité d'un médicament dans l'absolu" }
+      - { text: "La probabilité d'un lien entre la prise d'un médicament et un effet indésirable, pour un cas donné", correct: true }
+      - { text: "La gravité d'un effet indésirable" }
+    explanation: "L'imputabilité est l'estimation de la probabilité de relation entre la prise d'un médicament et la survenue d'un effet indésirable. C'est une analyse individuelle : elle ne mesure ni la dangerosité du médicament dans l'absolu, ni l'importance du risque dans une population."
+    sources: [ansm-bppv]
+
+  - id: q-imputabilite-chrono
+    type: qrm
+    tracks: [all]
+    stem: "Dans la méthode française d'imputabilité, quels critères sont chronologiques ?"
+    options:
+      - { text: "Le délai d'apparition de l'effet", correct: true }
+      - { text: "L'existence d'une autre cause, non médicamenteuse" }
+      - { text: "L'évolution de l'effet", correct: true }
+      - { text: "La réapparition de l'effet si le médicament a été repris", correct: true }
+      - { text: "Le fait que l'effet soit déjà décrit dans le RCP" }
+    explanation: "Les critères chronologiques sont le délai d'apparition, l'évolution de l'effet et sa réapparition en cas de réadministration. Cette réapparition se constate : on ne redonne jamais un médicament pour voir. La recherche d'une autre cause est un critère sémiologique ; ce qui est déjà décrit relève des critères bibliographiques."
+    sources: [cnpm-imputabilite]
+
+  - id: q-imputabilite-cas
+    type: qrm
+    tracks: [all]
+    stem: "M. D. a des tremblements deux jours après le début d'un médicament. Le médicament est arrêté et les tremblements disparaissent en trois jours. Ils n'étaient pas graves. Aucune autre cause n'est trouvée, et cet effet est décrit dans le RCP. Quels éléments de ce cas vont dans le sens d'un rôle du médicament ?"
+    options:
+      - { text: "La disparition des tremblements à l'arrêt : critère chronologique", correct: true }
+      - { text: "L'absence d'autre cause : critère sémiologique", correct: true }
+      - { text: "L'effet déjà décrit dans le RCP : critère bibliographique", correct: true }
+      - { text: "Le fait que M. D. n'ait pas repris le médicament" }
+      - { text: "Le fait que l'effet ne soit pas grave" }
+    explanation: "L'évolution à l'arrêt est un critère chronologique, l'absence d'autre cause un critère sémiologique, et la description dans le RCP un critère bibliographique. Ne pas avoir repris le médicament n'apporte pas d'argument, et c'est la bonne conduite : on ne redonne jamais un médicament pour voir (conseil du site). La gravité ne fait pas partie des critères d'imputabilité."
+    sources: [cnpm-imputabilite]
+
+  - id: q-imputabilite-conclusion
+    type: qru
+    tracks: [all]
+    stem: "Un patient a eu un effet indésirable grave ; son médecin a arrêté le médicament tout de suite, puis a déclaré. Le CRPV conclut à une imputabilité intrinsèque I5, sur une échelle de I0 à I6. Que peut-on en déduire ?"
+    options:
+      - { text: "Que le médicament doit être retiré du marché" }
+      - { text: "Que cet effet est fréquent chez les patients traités" }
+      - { text: "Que, chez ce patient, le rôle du médicament est bien soutenu, sans être certain", correct: true }
+      - { text: "Que l'effet était déjà connu et publié" }
+    explanation: "L'imputabilité est une analyse individuelle : elle ne mesure pas le risque dans une population et ne dit pas si le médicament est dangereux dans l'absolu. Le score évalue le lien après coup : le médecin a eu raison d'arrêter sans l'attendre (conseil du site). Ce qui est déjà publié relève de l'imputabilité extrinsèque, et non de l'intrinsèque."
+    sources: [ansm-bppv, cnpm-imputabilite]
+
+  - id: q-redonner
+    type: qru
+    tracks: [all]
+    stem: "Mme T. a eu une réaction grave après un médicament, arrêté aussitôt. Un étudiant propose de le redonner une fois, à petite dose, pour vérifier que c'était bien lui. Que lui répondre ?"
+    options:
+      - { text: "Bonne idée : la réapparition de l'effet est un critère d'imputabilité" }
+      - { text: "Oui, si le CRPV le demande pour compléter le score" }
+      - { text: "Non : on ne redonne jamais un médicament pour voir, la réaction peut revenir et mettre la vie en danger", correct: true }
+      - { text: "Non, car la réapparition de l'effet n'a aucun intérêt pour l'imputabilité" }
+    explanation: "La réapparition de l'effet à la reprise est bien un critère chronologique, mais on la constate quand elle a eu lieu ; on ne la provoque pas (conseil du site). Pour certains médicaments, le RCP l'écrit : l'abacavir ne doit jamais être réintroduit après une suspicion de réaction d'hypersensibilité. Un test de réintroduction existe pour quelques médicaments, mais c'est un spécialiste qui le décide, sous surveillance."
+    sources: [rcp-abacavir, cnpm-imputabilite, spilf-allergie-2026]
+
+  - id: q-med-intrinseque
+    type: qru
+    tracks: [medecine]
+    stem: "Dans la méthode française d'imputabilité, quels scores se combinent pour donner l'imputabilité intrinsèque ?"
+    options:
+      - { text: "Le score bibliographique et le score de gravité" }
+      - { text: "Le score chronologique et le score bibliographique" }
+      - { text: "Le score chronologique et le score sémiologique", correct: true }
+      - { text: "Le score sémiologique et le score bibliographique" }
+    explanation: "L'imputabilité intrinsèque combine le score chronologique et le score sémiologique, qui portent sur le cas lui-même. Le score bibliographique donne l'imputabilité extrinsèque : ce qui est déjà connu de l'effet."
+    sources: [cnpm-imputabilite]
+
+  - id: q-med-cotation
+    type: qru
+    tracks: [medecine]
+    stem: "Un cas est coté C2 et S3, soit I5, avec la version de 2011 de la méthode : délai compatible, effet noté comme disparu à l'arrêt, aucune autre cause trouvée. Le CRPV apprend ensuite que c'était une erreur : cet effet, pourtant réversible, persiste malgré l'arrêt et un recul suffisant. Que devient l'imputabilité intrinsèque ?"
+    options:
+      - { text: "Elle ne change pas : la sémiologie est toujours cotée S3" }
+      - { text: "Elle baisse : la chronologie passe à C1, donc I4", correct: true }
+      - { text: "Elle devient I0 : le médicament est hors de cause" }
+      - { text: "Elle monte à I6 : un effet qui persiste est plus grave" }
+    explanation: "Un effet réversible qui persiste malgré l'arrêt, avec un recul suffisant, est une évolution « non suggestive » : la chronologie passe à C1. C1 et S3 donnent I4. Seul un délai incompatible (C0) ou une sémiologie S0 donne I0. La gravité de l'effet n'entre pas dans le calcul."
+    sources: [pnds-dress-2024]
+
+  - id: q-antidote-critere
+    type: qru
+    tracks: [all]
+    stem: "Aux urgences, un antidote spécifique du médicament suspect fait céder les signes d'une patiente fictive. Dans la méthode française d'imputabilité, à quelle famille ce critère appartient-il ?"
+    options:
+      - { text: "Chronologique" }
+      - { text: "Sémiologique", correct: true }
+      - { text: "Bibliographique" }
+      - { text: "Aucune : un antidote ne compte pas" }
+    explanation: "La réponse à un antidote spécifique est rangée parmi les critères sémiologiques, avec les examens spécifiques. Elle parle en faveur du médicament."
+    sources: [cnpm-imputabilite, pnds-dress-2024]
