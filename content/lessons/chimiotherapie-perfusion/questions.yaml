@@ -1,0 +1,106 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: extravasation-q
+    type: qru
+    tracks: [medecine, infirmier]
+    stem: "Perfusion de doxorubicine. Le débit ralentit et la patiente dit que « ça brûle ». Quel est le premier geste ?"
+    options:
+      - { text: "Rincer la veine avec du sérum salé sous pression" }
+      - { text: "Retirer aussitôt l'aiguille et comprimer" }
+      - { text: "Arrêter la perfusion en laissant l'aiguille", correct: true }
+      - { text: "Ralentir le débit et surveiller dix minutes" }
+    explanation: "L'aiguille laissée en place sert à aspirer le produit. Rincer sous pression le pousserait plus loin : on n'injecte rien sans prescription."
+    sources: [clb-extravasation-2021]
+
+  - id: froid-chaud-q
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Extravasation : quelles associations sont justes ?"
+    options:
+      - { text: "Doxorubicine : froid", correct: true }
+      - { text: "Vincristine : chaud", correct: true }
+      - { text: "Oxaliplatine : froid" }
+      - { text: "Paclitaxel : froid", correct: true }
+    explanation: "Avec l'oxaliplatine, on ne met ni chaud ni froid. Une nécrose est pourtant possible : avis médical immédiat."
+    sources: [clb-extravasation-2021, rcp-oxaliplatine]
+
+  - id: savene-q
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Cas fictif. Extravasation de doxorubicine. Dexrazoxane : 1 000 mg/m² les jours 1 et 2, puis 500 mg/m² le jour 3. Surface corporelle : 1,8 m². Quelle dose totale sur les trois jours, en mg ?"
+    answer: "4500"
+    explanation: "Total par m² : 1 000 + 1 000 + 500 = 2 500 mg/m². Fois 1,8 : 4 500 mg."
+    sources: [ema-savene]
+
+  - id: manipulation-q
+    type: qrm
+    tracks: [all]
+    stem: "Un homme aide sa femme, sous capécitabine, à prendre ses comprimés. Quels conseils sont justes ?"
+    options:
+      - { text: "Mettre des gants pour toucher les comprimés", correct: true }
+      - { text: "Les donner entiers", correct: true }
+      - { text: "Rapporter les comprimés restants à la pharmacie", correct: true }
+      - { text: "Les écraser dans une compote si elle avale mal" }
+    explanation: "Un comprimé écrasé expose l'aidant : yeux irrités, plaques sur la peau, diarrhée. Si elle n'avale plus, on appelle l'équipe."
+    sources: [rcp-capecitabine, iuct-domicile-2018]
+
+  - id: ordre-extra-q
+    type: qru
+    tracks: [medecine, infirmier]
+    stem: "La perfusion de doxorubicine a fui sous la peau. Dans quel ordre agit-on ?"
+    options:
+      - { text: "Retirer l'aiguille, poser du froid, puis arrêter la perfusion" }
+      - { text: "Rincer la veine au sérum salé, puis appeler" }
+      - { text: "Arrêter, laisser l'aiguille, appeler, aspirer, puis retirer", correct: true }
+      - { text: "Ralentir le débit, puis réévaluer dans un quart d'heure" }
+    explanation: "L'aiguille reste d'abord en place : elle sert à aspirer le produit. Rincer pousserait le reste sous la peau."
+    sources: [clb-extravasation-2021]
+
+  - id: glace-savene-q
+    type: qru
+    tracks: [medecine, infirmier]
+    stem: "La doxorubicine a fui sous la peau il y a deux heures. Une vessie de glace est en place. Le dexrazoxane va être perfusé. Que fait-on de la glace ?"
+    options:
+      - { text: "On la laisse pendant toute la perfusion" }
+      - { text: "On la retire au moins 15 minutes avant", correct: true }
+      - { text: "On la remplace par un pansement chaud" }
+      - { text: "On la retire et on applique du DMSO" }
+    explanation: "Le froid ferme les vaisseaux, et l'antidote arrive par le sang. Pas de chaud avec la doxorubicine, et pas de DMSO avec le dexrazoxane."
+    sources: [ema-savene, clb-extravasation-2021]
+
+  - id: gorge-paclitaxel-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Cas fictif. Perfusion de paclitaxel : la gorge se serre, le patient siffle en respirant. La perfusion est arrêtée, le médecin est appelé. Quel est le geste suivant ?"
+    options:
+      - { text: "Un antihistaminique en comprimé, puis on surveille" }
+      - { text: "Retirer la voie veineuse" }
+      - { text: "L'adrénaline dans le muscle de la cuisse, sans attendre", correct: true }
+      - { text: "Une boisson tiède, et on reprend plus lentement" }
+    explanation: "Gorge serrée et sifflement : on traite comme une anaphylaxie. La voie veineuse est gardée. Une gorge serrée causée par le froid ne se discute que sous oxaliplatine, sans aucun autre signe."
+    sources: [sfmu-anaphylaxie-2016, rcp-paclitaxel, rcp-oxaliplatine]
+
+  - id: rincage-frissons-q
+    type: qrm
+    tracks: [all]
+    stem: "Cas fictif. Dixième jour après une cure. On rince la chambre implantable : le patient frissonne aussitôt. Quelles propositions sont justes ?"
+    options:
+      - { text: "On arrête et on n'injecte plus rien", correct: true }
+      - { text: "On appelle tout de suite", correct: true }
+      - { text: "On retire soi-même l'aiguille et le cathéter" }
+      - { text: "Avec une confusion à la maison, c'est le 15", correct: true }
+    explanation: "Une infection du cathéter et une neutropénie fébrile sont possibles : hémocultures sur le cathéter et sur une veine, puis antibiotique dans l'heure."
+    sources: [afsos-abord-veineux-2018, freres-2015]
+
+  - id: projection-q
+    type: qru
+    tracks: [all]
+    stem: "Un produit de chimiothérapie gicle dans l'œil d'une soignante. Que fait-elle d'abord ?"
+    options:
+      - { text: "Elle met un collyre antiseptique" }
+      - { text: "Elle rince à l'eau courante au moins 15 minutes, lentilles retirées", correct: true }
+      - { text: "Elle termine le soin, puis elle déclare l'accident" }
+      - { text: "Elle ferme l'œil et pose un pansement" }
+    explanation: "On rince aussitôt, paupières écartées. L'avis médical et la déclaration d'accident du travail viennent ensuite."
+    sources: [inrs-a819]
