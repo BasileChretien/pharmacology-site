@@ -1,0 +1,95 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-substances-veneneuses
+    type: qrm
+    tracks: [all]
+    stem: "Quels ensembles font partie des substances vénéneuses ?"
+    options:
+      - { text: "Les substances stupéfiantes", correct: true }
+      - { text: "Les substances psychotropes", correct: true }
+      - { text: "Les substances inscrites sur la liste I", correct: true }
+      - { text: "Les substances inscrites sur la liste II", correct: true }
+      - { text: "Les médicaments à prescription médicale facultative" }
+    explanation: "Les substances vénéneuses comprennent les substances stupéfiantes, les substances psychotropes et celles des listes I et II. Les médicaments à prescription médicale facultative sont, par défaut, ceux qui ne remplissent pas les critères d'inscription sur ces listes."
+    sources: [md-sv, ansm-sv, cnpm-automedication]
+
+  - id: q-liste-1
+    type: qru
+    tracks: [all]
+    stem: "Qu'est-ce qui distingue la liste I de la liste II ?"
+    options:
+      - { text: "La liste I réunit les médicaments sur ordonnance, la liste II ceux qui s'obtiennent aussi sans ordonnance" }
+      - { text: "La liste I réunit les substances qui présentent les risques les plus élevés pour la santé", correct: true }
+      - { text: "La liste I réunit les médicaments réservés à l'hôpital, la liste II ceux qui sont disponibles en ville" }
+      - { text: "La liste I réunit les stupéfiants, la liste II les psychotropes comme les somnifères" }
+    explanation: "Les médicaments qui contiennent des substances vénéneuses sont classés comme stupéfiants, sur la liste I pour les substances qui présentent les risques les plus élevés pour la santé, ou sur la liste II pour les autres. Les deux listes demandent une ordonnance, sauf médicament exonéré. Les stupéfiants ont leur propre classement, et les psychotropes n'en ont pas un à eux. La liste ne dit rien du lieu de prescription."
+    sources: [md-sv]
+
+  - id: q-psychotropes
+    type: qru
+    tracks: [all]
+    stem: "Un médicament fictif contient une substance psychotrope. Comment est-il classé ?"
+    options:
+      - { text: "Comme stupéfiant, sur la liste I ou sur la liste II, selon la substance", correct: true }
+      - { text: "Sur une liste III, créée pour les psychotropes et distincte des deux autres" }
+      - { text: "Il n'est pas classé : les psychotropes ne sont pas des substances vénéneuses" }
+      - { text: "Toujours comme stupéfiant, quel que soit le psychotrope qu'il contient" }
+    explanation: "Les psychotropes font partie des substances vénéneuses, mais les médicaments ne connaissent que trois classements : stupéfiant, liste I, liste II. Les hypnotiques et les anxiolytiques dont la durée de prescription est réduite, par exemple, sont sur la liste I."
+    sources: [md-sv, md-hypno-prescription]
+
+  - id: q-regime-strict
+    type: qru
+    tracks: [all]
+    stem: "Un médicament fictif contient une substance de la liste I et une substance de la liste II. Quel régime s'applique ?"
+    options:
+      - { text: "Celui de la liste II, car la dose est partagée" }
+      - { text: "Celui de la liste I", correct: true }
+      - { text: "Celui des stupéfiants, par précaution" }
+      - { text: "Aucun : les deux classements s'annulent" }
+    explanation: "Quand un médicament contient plusieurs substances classées différemment, il suit le régime le plus strict, dans l'ordre décroissant : stupéfiant, liste I, liste II. Ici, aucun stupéfiant n'est présent : c'est le régime de la liste I."
+    sources: [md-sv]
+
+  - id: q-exoneration
+    type: qroc
+    tracks: [all]
+    stem: "Un médicament contient une substance vénéneuse, mais à une dose et à une concentration assez faibles pour ne pas être soumis à cette réglementation. De quel mot désigne-t-on ce bénéfice ?"
+    answer: "exonération"
+    explanation: "Un médicament bénéficie de l'exonération quand les doses et les concentrations sont suffisamment faibles, ou quand il est utilisé pendant une durée de traitement très brève. La liste des médicaments exonérés précise les formes, les doses ou concentrations maximales."
+    sources: [md-sv]
+
+  - id: q-pmf
+    type: qru
+    tracks: [all]
+    stem: "Comment sont définis les médicaments à prescription médicale facultative ?"
+    options:
+      - { text: "Par une liste propre, où chaque médicament est inscrit après examen de son dossier" }
+      - { text: "Par leur prix : ce sont les médicaments vendus en dessous d'un seuil fixé par arrêté" }
+      - { text: "Par défaut : ce sont ceux qui ne remplissent pas les critères des listes I et II", correct: true }
+      - { text: "Par leur forme : ce sont les médicaments qui se prennent par la bouche ou sur la peau" }
+    explanation: "Les médicaments à prescription médicale facultative n'ont pas de définition propre. Ils comprennent, par défaut, tous les médicaments qui ne remplissent pas les critères d'inscription sur la liste I ou la liste II, médicaments exonérés compris. Le patient peut les acquérir sans ordonnance. Seuls ceux qui sont placés en libre accès figurent sur une liste, fixée par le directeur général de l'ANSM."
+    sources: [cnpm-automedication, md-acces-direct]
+
+  - id: q-pmf-prescrit
+    type: qru
+    tracks: [all]
+    stem: "Une médecin fictive veut inscrire sur son ordonnance un médicament à prescription médicale facultative. Que retenir ?"
+    options:
+      - { text: "Elle ne le peut pas : ces médicaments s'achètent seulement sans ordonnance" }
+      - { text: "Elle le peut : « facultative » veut dire que l'ordonnance n'est pas exigée", correct: true }
+      - { text: "Elle le peut, et le médicament est alors remboursé dans tous les cas" }
+      - { text: "Elle le peut, mais le patient ne pourra plus l'acheter sans ordonnance" }
+    explanation: "Un médicament à prescription médicale facultative peut être acquis sans ordonnance, mais rien n'empêche de le prescrire. Certains de ces médicaments sont alors remboursés, et restent en vente directe. D'autres ne sont pas remboursables, même prescrits : c'est le cas de ceux du libre accès."
+    sources: [cnpm-automedication, md-acces-direct]
+
+  - id: q-ains-grossesse
+    type: qru
+    tracks: [all]
+    stem: "Mme P., fictive, enceinte de six mois et demi, a mal au dos. Elle a chez elle de l'ibuprofène acheté sans ordonnance. Que lui dire ?"
+    options:
+      - { text: "Elle peut en prendre : il est vendu sans ordonnance" }
+      - { text: "Elle peut en prendre une fois, à la dose de la notice" }
+      - { text: "Elle n'en prend pas : il est contre-indiqué à ce stade de la grossesse", correct: true }
+      - { text: "Elle le remplace par de l'aspirine, à la même dose" }
+    explanation: "L'ibuprofène et l'aspirine sont des anti-inflammatoires non stéroïdiens. Ils sont contre-indiqués à partir du début du sixième mois de grossesse, même quand ils s'achètent sans ordonnance. Si elle en a déjà pris, même une fois, elle en parle immédiatement à son médecin. Une exception : l'aspirine à faible dose (100 mg par jour au plus), prescrite à certaines femmes enceintes, ne s'arrête que sur avis du prescripteur."
+    sources: [ansm-libre-acces-2020, rcp-ibuprofene, rcp-aspirine]

@@ -1,87 +1,6 @@
 # type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
 # Patients and carers in the vignettes are fictitious.
 questions:
-  - id: q-substances-veneneuses
-    type: qrm
-    tracks: [all]
-    stem: "Quels ensembles font partie des substances vénéneuses ?"
-    options:
-      - { text: "Les substances stupéfiantes", correct: true }
-      - { text: "Les substances psychotropes", correct: true }
-      - { text: "Les substances inscrites sur la liste I", correct: true }
-      - { text: "Les substances inscrites sur la liste II", correct: true }
-      - { text: "Les médicaments à prescription médicale facultative" }
-    explanation: "Les substances vénéneuses comprennent les substances stupéfiantes, les substances psychotropes et celles des listes I et II. Les médicaments à prescription médicale facultative sont, par défaut, ceux qui ne remplissent pas les critères d'inscription sur ces listes."
-    sources: [md-sv, ansm-sv, cnpm-automedication]
-
-  - id: q-liste-1
-    type: qru
-    tracks: [all]
-    stem: "Qu'est-ce qui distingue la liste I de la liste II ?"
-    options:
-      - { text: "La liste I réunit les médicaments sur ordonnance, la liste II ceux qui s'obtiennent aussi sans ordonnance" }
-      - { text: "La liste I réunit les substances qui présentent les risques les plus élevés pour la santé", correct: true }
-      - { text: "La liste I réunit les médicaments réservés à l'hôpital, la liste II ceux qui sont disponibles en ville" }
-      - { text: "La liste I réunit les médicaments renouvelables sauf interdiction, la liste II ceux dont le renouvellement doit être écrit" }
-    explanation: "Les médicaments qui contiennent des substances vénéneuses sont classés comme stupéfiants, sur la liste I pour les substances qui présentent les risques les plus élevés pour la santé, ou sur la liste II pour les autres. Les deux listes demandent une ordonnance, sauf médicament exonéré. Ce classement ne dit rien du lieu de prescription, et c'est l'inverse pour le renouvellement : il doit être écrit pour la liste I, il est possible sauf interdiction pour la liste II."
-    sources: [md-sv, onp-listes]
-
-  - id: q-psychotropes
-    type: qru
-    tracks: [all]
-    stem: "Un médicament fictif contient une substance psychotrope. Comment est-il classé ?"
-    options:
-      - { text: "Comme stupéfiant, sur la liste I ou sur la liste II, selon la substance", correct: true }
-      - { text: "Sur une liste III, créée pour les psychotropes et distincte des deux autres" }
-      - { text: "Il n'est pas classé : les psychotropes ne sont pas des substances vénéneuses" }
-      - { text: "Toujours comme stupéfiant, quel que soit le psychotrope qu'il contient" }
-    explanation: "Les psychotropes font partie des substances vénéneuses, mais les médicaments ne connaissent que trois classements : stupéfiant, liste I, liste II. Les hypnotiques et les anxiolytiques dont la durée de prescription est réduite, par exemple, sont sur la liste I."
-    sources: [md-sv, md-hypno-prescription]
-
-  - id: q-regime-strict
-    type: qru
-    tracks: [all]
-    stem: "Un médicament fictif contient une substance de la liste I et une substance de la liste II. Quel régime s'applique ?"
-    options:
-      - { text: "Celui de la liste II, car la dose est partagée" }
-      - { text: "Celui de la liste I", correct: true }
-      - { text: "Celui des stupéfiants, par précaution" }
-      - { text: "Aucun : les deux classements s'annulent" }
-    explanation: "Quand un médicament contient plusieurs substances classées différemment, il suit le régime le plus strict, dans l'ordre décroissant : stupéfiant, liste I, liste II. Ici, aucun stupéfiant n'est présent : c'est le régime de la liste I."
-    sources: [md-sv]
-
-  - id: q-exoneration
-    type: qroc
-    tracks: [all]
-    stem: "Un médicament contient une substance vénéneuse, mais à une dose et à une concentration assez faibles pour ne pas être soumis à cette réglementation. De quel mot désigne-t-on ce bénéfice ?"
-    answer: "exonération"
-    explanation: "Un médicament bénéficie de l'exonération quand les doses et les concentrations sont suffisamment faibles, ou quand il est utilisé pendant une durée de traitement très brève. La liste des médicaments exonérés précise les formes, les doses ou concentrations maximales."
-    sources: [md-sv]
-
-  - id: q-pmf
-    type: qru
-    tracks: [all]
-    stem: "Comment sont définis les médicaments à prescription médicale facultative ?"
-    options:
-      - { text: "Par une liste propre, où chaque médicament est inscrit après examen de son dossier" }
-      - { text: "Par leur prix : ce sont les médicaments vendus en dessous d'un seuil fixé par arrêté" }
-      - { text: "Par défaut : ce sont ceux qui ne remplissent pas les critères des listes I et II", correct: true }
-      - { text: "Par leur forme : ce sont les médicaments qui se prennent par la bouche ou sur la peau" }
-    explanation: "Les médicaments à prescription médicale facultative n'ont pas de définition propre. Ils comprennent, par défaut, tous les médicaments qui ne remplissent pas les critères d'inscription sur la liste I ou la liste II, médicaments exonérés compris. Le patient peut les acquérir sans ordonnance. Seuls ceux qui sont placés en libre accès figurent sur une liste, fixée par le directeur général de l'ANSM."
-    sources: [cnpm-automedication, md-acces-direct]
-
-  - id: q-pmf-prescrit
-    type: qru
-    tracks: [all]
-    stem: "Une médecin fictive veut inscrire sur son ordonnance un médicament à prescription médicale facultative. Que retenir ?"
-    options:
-      - { text: "Elle ne le peut pas : ces médicaments s'achètent seulement sans ordonnance" }
-      - { text: "Elle le peut : « facultative » veut dire que l'ordonnance n'est pas exigée", correct: true }
-      - { text: "Elle le peut, et le médicament est alors remboursé dans tous les cas" }
-      - { text: "Elle le peut, mais le patient ne pourra plus l'acheter sans ordonnance" }
-    explanation: "Un médicament à prescription médicale facultative peut être acquis sans ordonnance, mais rien n'empêche de le prescrire. Certains de ces médicaments sont alors remboursés, et restent en vente directe. D'autres ne sont pas remboursables, même prescrits : c'est le cas de ceux du libre accès."
-    sources: [cnpm-automedication, md-acces-direct]
-
   - id: q-mentions-patient
     type: qru
     tracks: [all]
@@ -114,9 +33,9 @@ questions:
     stem: "Pourquoi le prescripteur signe-t-il immédiatement sous la dernière ligne de sa prescription ?"
     options:
       - { text: "Pour empêcher les ajouts et les fraudes", correct: true }
-      - { text: "Pour laisser de la place au pharmacien" }
+      - { text: "Pour attester qu'il a examiné le patient" }
       - { text: "Pour exclure la substitution par un générique" }
-      - { text: "Pour autoriser le renouvellement des lignes" }
+      - { text: "Pour limiter la durée du traitement prescrit" }
     explanation: "Le prescripteur signe immédiatement sous la dernière ligne, ou rend inutilisable l'espace laissé libre entre cette ligne et sa signature, afin d'éviter les ajouts et les fraudes."
     sources: [cnom-art34]
 
@@ -151,7 +70,7 @@ questions:
     options:
       - { text: "En nom de marque seulement, sans dénomination commune" }
       - { text: "En dénomination commune et en nom de marque, obligatoirement" }
-      - { text: "Par le nom de sa classe, le pharmacien choisissant" }
+      - { text: "Par le nom de sa classe, le pharmacien choisissant le médicament" }
       - { text: "En dénomination commune, le nom de marque étant facultatif", correct: true }
     explanation: "Un médicament biologique, de référence ou biosimilaire, se prescrit en dénomination commune. Jusqu'au 31 août 2026, le nom de marque devait s'y ajouter ; depuis le 1er septembre 2026, ce n'est plus obligatoire. Des documents plus anciens demandent encore les deux noms."
     sources: [lfss-2026, senat-plfss-2027, md-bio-prescription]
@@ -192,98 +111,6 @@ questions:
     explanation: "La mention est justifiée ici par la situation MTE : médicament à marge thérapeutique étroite, patient stabilisé. Elle s'écrit « non substituable » suivi du code entre parenthèses, pour le médicament concerné et non pour toute l'ordonnance. Sans mention, le pharmacien peut substituer à l'intérieur du groupe générique ; il peut aussi décider de ne pas le faire pour un médicament à marge étroite, mais rien ne le garantit."
     sources: [onp-generique, ansm-generiques]
 
-  - id: q-delai-3-mois
-    type: qru
-    tracks: [all]
-    stem: "M. T., patient fictif, retrouve le 20 juin une ordonnance datée du 10 janvier, jamais présentée, pour un médicament de la liste I. Que peut faire le pharmacien ?"
-    options:
-      - { text: "Délivrer un mois de traitement : l'ordonnance a moins de douze mois" }
-      - { text: "Ne rien délivrer : l'ordonnance a plus de 3 mois", correct: true }
-      - { text: "Délivrer ce qui reste à courir, soit la moitié du traitement" }
-      - { text: "Délivrer, puis prévenir le médecin dans les trois jours" }
-    explanation: "Pour une première délivrance d'un médicament des listes I et II, l'ordonnance doit avoir moins de 3 mois. Du 10 janvier au 20 juin, il s'est écoulé plus de cinq mois. Les 12 mois sont la durée maximale du traitement prescrit, non le délai pour se présenter."
-    sources: [onp-listes, sp-ordonnance]
-
-  - id: q-renouvellement-liste-1
-    type: qru
-    tracks: [all]
-    stem: "Une ordonnance fictive prescrit un médicament de la liste I : « 1 comprimé par jour, 1 boîte de 30 », sans durée ni renouvellement. Le patient revient le mois suivant avec la même ordonnance. Que dit la règle ?"
-    options:
-      - { text: "Le renouvellement est possible : rien ne l'interdit sur l'ordonnance" }
-      - { text: "Le renouvellement est possible chaque mois, dans la limite de 12 mois" }
-      - { text: "Le renouvellement n'est pas possible : le prescripteur ne l'a pas écrit", correct: true }
-      - { text: "Le renouvellement est possible une fois, puis il faut une ordonnance" }
-    explanation: "Pour la liste I, le renouvellement doit avoir été écrit par le prescripteur, avec le nombre de renouvellements ou la durée de traitement. Ici l'ordonnance ne porte ni l'un ni l'autre : la boîte n'est pas renouvelée. C'est l'inverse pour la liste II, renouvelable sauf interdiction expresse."
-    sources: [onp-listes]
-
-  - id: q-renouvellement-compte
-    type: qru
-    tracks: [all]
-    stem: "Une ordonnance fictive du 5 janvier porte un médicament de la liste I : « 1 comprimé par jour pendant 1 mois, à renouveler 1 fois ». La patiente reçoit une boîte de 30 comprimés le 12 janvier, une deuxième vers le 11 février. Elle revient vers le 13 mars pour une troisième boîte. Que dit la règle ?"
-    options:
-      - { text: "La boîte peut être délivrée : l'ordonnance a moins de 3 mois" }
-      - { text: "La boîte peut être délivrée : le traitement n'a pas atteint 12 mois" }
-      - { text: "La boîte ne peut pas être délivrée : un seul renouvellement était écrit", correct: true }
-      - { text: "La boîte ne peut pas être délivrée : il fallait attendre le 5 avril" }
-    explanation: "Pour la liste I, le pharmacien ne renouvelle que ce que le prescripteur a écrit : ici une délivrance, puis un renouvellement, soit deux boîtes. Le délai de 3 mois ne concerne que la première délivrance, et les 12 mois sont un plafond pour la durée prescrite, non un droit à renouveler."
-    sources: [onp-listes]
-
-  - id: q-duree-12-mois
-    type: qru
-    tracks: [all]
-    stem: "Un médecin fictif suit une patiente pour une maladie chronique. Il veut lui prescrire son médicament de la liste II pour 18 mois, afin de lui éviter une consultation. Que dit la règle ?"
-    options:
-      - { text: "C'est possible pour la liste II, dont le renouvellement est libre" }
-      - { text: "C'est possible s'il écrit le nombre exact de renouvellements" }
-      - { text: "Ce n'est pas possible : le traitement prescrit ne dépasse pas 3 mois" }
-      - { text: "Ce n'est pas possible : le traitement prescrit ne dépasse pas 12 mois", correct: true }
-    explanation: "La durée du traitement prescrit ne peut pas dépasser 12 mois, pour la liste I comme pour la liste II. Certains médicaments ont une durée plus courte, jamais plus longue. Les 3 mois sont le délai pour se présenter une première fois à la pharmacie, non la durée maximale du traitement."
-    sources: [onp-listes]
-
-  - id: q-quantite
-    type: qru
-    tracks: [all]
-    stem: "Une patiente fictive présente une ordonnance de contraceptif oral. Pour quelle durée le pharmacien peut-il le délivrer en une fois ?"
-    options:
-      - { text: "Une semaine" }
-      - { text: "Quatre semaines au plus, comme tout médicament" }
-      - { text: "Douze semaines", correct: true }
-      - { text: "Douze mois" }
-    explanation: "En règle générale, une délivrance couvre au plus quatre semaines, ou un mois de 30 jours selon la boîte. Deux exceptions : les conditionnements trimestriels, délivrés pour trois mois, et les contraceptifs, délivrés en une fois pour douze semaines quel que soit leur conditionnement."
-    sources: [onp-listes]
-
-  - id: q-durees
-    type: qru
-    tracks: [all]
-    stem: "Un médecin fictif veut prescrire un hypnotique de la liste I, indiqué dans l'insomnie. Pour quelle durée maximale ?"
-    options:
-      - { text: "7 jours" }
-      - { text: "4 semaines", correct: true }
-      - { text: "12 semaines" }
-      - { text: "12 mois" }
-    explanation: "Les hypnotiques de la liste I dont l'indication est l'insomnie ne peuvent pas être prescrits pour plus de 4 semaines. La limite est de 12 semaines pour les anxiolytiques de la liste I nommés par arrêté, sauf le clorazépate à 20 mg (28 jours), et de 12 mois dans le cas général."
-    sources: [md-hypno-prescription, md-tableau-assimiles, onp-listes]
-
-  - id: q-calcul-passages
-    type: calcul
-    tracks: [all]
-    stem: "Une ordonnance fictive du 2 février porte un médicament de la liste I : « 1 comprimé par jour pendant 6 mois ». Le médicament existe seulement en boîtes de 30 comprimés, et chaque boîte compte pour un mois de traitement. Combien de passages à la pharmacie faudra-t-il au patient pour recevoir tout son traitement ?"
-    answer: "6"
-    explanation: "Le pharmacien ne délivre pas, en une fois, plus d'un mois de traitement : une boîte de 30 comprimés à chaque passage. Six mois de traitement demandent donc six passages : une première délivrance, à faire avant que l'ordonnance ait 3 mois, puis cinq renouvellements, possibles ici parce que la durée écrite, 6 mois, dépasse ce que couvre la première boîte."
-    sources: [onp-listes]
-
-  - id: q-durees-liste
-    type: qru
-    tracks: [all]
-    stem: "Parmi ces médicaments, auxquels s'applique une durée maximale de prescription de 12 semaines ?"
-    options:
-      - { text: "À tous les médicaments utilisés contre l'anxiété, quelle que soit leur liste" }
-      - { text: "À tous les médicaments de la liste I, quelle que soit leur indication" }
-      - { text: "Aux hypnotiques de la liste II quand ils sont indiqués dans l'insomnie" }
-      - { text: "Aux anxiolytiques de la liste I dont les substances sont nommées par arrêté", correct: true }
-    explanation: "La limite de 12 semaines vise les médicaments contenant des substances à propriétés anxiolytiques inscrites sur la liste I, à des doses non exonérées ; un arrêté du 7 octobre 1991 en fixe la liste. Une exception : le clorazépate à 20 mg, limité à 28 jours. Le tramadol et la codéine, assimilés aux stupéfiants, sont eux aussi limités à 12 semaines. Dans le cas général, un médicament de la liste I peut être prescrit pour 12 mois au plus."
-    sources: [md-hypno-prescription, md-tableau-assimiles, onp-listes]
-
   - id: q-automedication
     type: qru
     tracks: [medecine]
@@ -307,15 +134,3 @@ questions:
       - { text: "Elle utilise une ordonnance bizone et écrit le tramadol en bas" }
     explanation: "Le tramadol, seul ou associé, est assimilé aux stupéfiants. Depuis le 1er mars 2025, il se prescrit sur une ordonnance numérique ou, à défaut, sécurisée, avec le motif pour lequel elle n'est pas numérique. Une durée courte n'en dispense pas. L'ordonnance bizone sert à séparer les soins liés à une affection de longue durée des autres."
     sources: [md-tableau-assimiles, ansm-tramadol-2024, md-stup-prescription, sp-ald]
-
-  - id: q-delivrance-exceptionnelle
-    type: qru
-    tracks: [all]
-    stem: "Mme L., patiente fictive, prend pour une maladie chronique un médicament de la liste I, qui n'est ni un psychotrope ni un assimilé stupéfiant. Son ordonnance, « 1 comprimé par jour pendant 6 mois », est expirée depuis dix jours, et elle n'a pas encore de rendez-vous. Que peut faire le pharmacien ?"
-    options:
-      - { text: "Rien : une ordonnance expirée ne permet jamais de délivrance" }
-      - { text: "Délivrer en une fois les trois mois de traitement autorisés" }
-      - { text: "Délivrer un mois de traitement, à la même posologie", correct: true }
-      - { text: "Délivrer six mois de plus, comme pour la pilule" }
-    explanation: "À titre exceptionnel, quand l'ordonnance renouvelable prévoyait au moins trois mois de traitement, le pharmacien peut délivrer un traitement chronique après l'expiration : trois mois de plus au maximum, un mois à la fois, la première fois dans le mois qui suit l'expiration. Il l'écrit sur l'ordonnance et en informe le médecin. Les stupéfiants, leurs assimilés, les hypnotiques et les anxiolytiques en sont exclus."
-    sources: [onp-listes, sp-ordonnance, onp-bpd]
