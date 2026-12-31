@@ -753,7 +753,7 @@ describe('leaving', () => {
     await page.click('.supprimer-compte');
     expect(page.status()).toBe('Suppression en cours…');
     expect(page.find<HTMLButtonElement>('.supprimer-compte').disabled).toBe(true);
-    await vi.advanceTimersByTimeAsync(4000);
+    await vi.advanceTimersByTimeAsync(15_000);
     await settle();
     expect(page.shown()).toEqual(['connexion']);
     expect(page.status()).toContain('Compte supprimé');
@@ -792,8 +792,56 @@ describe('leaving', () => {
     vi.spyOn(page.api, 'deleteAccount').mockRejectedValue(new SocialError('network'));
     await page.click('.supprimer-compte');
     expect(page.status()).toContain("Le serveur n'a pas répondu");
+    expect(document.activeElement).toBe(page.find('.supprimer-compte'));
     await vi.advanceTimersByTimeAsync(4000);
     await settle();
     expect(await kept(page.api)).toEqual(['l/a']);
+    expect(page.status()).toContain("Le serveur n'a pas répondu");
+    await page.click('.synchroniser');
+    expect(page.status()).toContain('Progression synchronisée');
+  });
+
+  it('syncs nothing after a failed deletion when nothing was waiting', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    vi.spyOn(page.api, 'deleteAccount').mockRejectedValue(new SocialError('network'));
+    const pull = vi.spyOn(page.api, 'pull');
+    await page.click('.supprimer-compte');
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(pull).not.toHaveBeenCalled();
+  });
+
+  it('takes the cards a slow sync brings before it deletes the account', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    let answer = (_saved: { cards: Progress; version: number }): void => {};
+    vi.spyOn(page.api, 'pull').mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    await page.click('.synchroniser');
+    await page.click('.supprimer-compte');
+    await vi.advanceTimersByTimeAsync(5000);
+    answer({ cards: { 'l/a': card(3), 'l/b': card(4) }, version: 1 });
+    await vi.advanceTimersByTimeAsync(0);
+    await settle();
+    expect(page.status()).toContain('Compte supprimé');
+    expect(Object.keys(page.progress()).sort()).toEqual(['l/a', 'l/b']);
+  });
+
+  it('says nothing of a deletion that ends once another reader has signed in', async () => {
+    const page = await mount({ 'l/a': card(3) });
+    await page.signIn();
+    vi.useFakeTimers();
+    let answer = (): void => {};
+    vi.spyOn(page.api, 'deleteAccount').mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    await page.click('.supprimer-compte');
+    await vi.advanceTimersByTimeAsync(15_000);
+    await page.click('.deconnexion');
+    vi.spyOn(page.api, 'currentUser').mockResolvedValue({ id: 'autre', email: 'autre@exemple.fr' });
+    await page.signIn('123456', 'autre@exemple.fr');
+    answer();
+    await settle();
+    expect(page.shown()).toEqual(['connecte']);
+    expect(page.status()).not.toContain('Compte supprimé');
   });
 });

@@ -355,6 +355,7 @@ it('deletes the account from « Mes données » in one click, and gives the butt
   await mountDefis(root);
   const button = root.querySelector<HTMLButtonElement>('.donnees .supprimer')!;
   const status = root.querySelector<HTMLElement>('.etat')!;
+  const note = root.querySelector<HTMLElement>('.suivi-donnees')!;
   vi.useFakeTimers();
   vi.stubGlobal('confirm', () => true);
   try {
@@ -362,17 +363,19 @@ it('deletes the account from « Mes données » in one click, and gives the butt
     vi.spyOn(client, 'deleteAccount').mockReturnValue(new Promise((resolve) => (answer = resolve)));
     button.click();
     await settle();
-    expect(status.textContent).toBe('Suppression en cours…');
+    expect(note.textContent).toBe('Suppression en cours…');
     expect(button.disabled).toBe(true);
     await vi.advanceTimersByTimeAsync(15_000);
     await settle();
-    expect(status.textContent).toContain("Le serveur n'a pas répondu");
+    expect(note.textContent).toContain("Le serveur n'a pas répondu");
     expect(button.disabled).toBe(false);
+    expect(document.activeElement).toBe(button);
 
     await client.signOut();
     answer();
     await settle();
     expect(status.textContent).toBe('Compte supprimé.');
+    expect(note.textContent).toBe('');
     expect(root.querySelector<HTMLElement>('[data-vue="connexion"]')!.hidden).toBe(false);
   } finally {
     vi.useRealTimers();

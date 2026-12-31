@@ -39,10 +39,12 @@ const ERRORS: Record<SocialErrorKind, string> = {
 };
 /** How often the list of duels is read again while the student looks at it. */
 const RELOAD_EVERY_MS = 60_000;
-/** How long the pseudonym screen waits for the server before it gives its buttons back. */
-const PSEUDONYM_LIMIT_MS = 15_000;
-/** The same, for deleting the account from « Mes données ». */
-const DELETING_LIMIT_MS = 15_000;
+/** How long a box waits for the server before it gives its buttons back. */
+const ANSWER_LIMIT_MS = 15_000;
+/** The boxes that say beside their buttons what happens. */
+const PSEUDONYM_BOX = '[data-vue="pseudonyme"]';
+const DATA_BOX = '.donnees';
+const DELETING = 'Suppression en cours…';
 const DELETED = 'Compte supprimé.';
 const SENT_NOT_SHOWN = "Duel bien envoyé, mais son résultat n'a pas pu être affiché. Il apparaîtra dans vos duels.";
 const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
@@ -462,26 +464,27 @@ class DefisPage {
   }
 
   /**
-   * Runs a call to the server from the pseudonym screen. What happens is said beside the
-   * buttons: on a phone, the status line above the box is easy to miss. The buttons wait.
+   * Runs a call to the server from the buttons of `box`. What happens is said in its note, beside
+   * them: on a phone, the status line above the box is easy to miss. The buttons wait.
    * Past the limit, `signal` cancels the request, and the work checks it before it goes on.
    */
-  private async fromPseudonym(
+  private async fromBox(
+    box: string,
     pressed: HTMLElement,
     progress: string,
     work: (signal: AbortSignal) => Promise<void>,
   ): Promise<void> {
     const limit = new AbortController();
     this.outdated = this.started;
-    const note = this.find('.suivi-pseudo');
-    const buttons = this.root.querySelectorAll<HTMLButtonElement>('[data-vue="pseudonyme"] button');
+    const note = this.find(`${box} [role="status"]`);
+    const buttons = this.root.querySelectorAll<HTMLButtonElement>(`${box} button`);
     for (const button of buttons) button.disabled = true;
     this.say('');
     note.textContent = progress;
     let failure = '';
     try {
       const running = work(limit.signal);
-      if (!(await overWithin(running, PSEUDONYM_LIMIT_MS))) {
+      if (!(await overWithin(running, ANSWER_LIMIT_MS))) {
         limit.abort();
         this.outdated = this.started;
         throw new SocialError('network');
@@ -506,7 +509,7 @@ class DefisPage {
       if (!this.me) return;
       const me = this.me.id;
       const chosen = this.proposed;
-      void this.fromPseudonym(keep, 'Enregistrement…', async (signal) => {
+      void this.fromBox(PSEUDONYM_BOX, keep, 'Enregistrement…', async (signal) => {
         // An earlier save may have gone through without its answer: creating again would be refused.
         const profile = this.profile ?? (await this.client.myProfile(me));
         if (signal.aborted) return;
@@ -559,7 +562,11 @@ class DefisPage {
     });
     // Even late: without its account, the page has only the sign-in form to show.
     const remove = async (): Promise<void> => {
+      const user = this.me?.id;
       await this.client.deleteAccount();
+      this.find('.suivi-donnees').textContent = '';
+      // Unless another student signed in meanwhile: the page is theirs.
+      if (this.me && this.me.id !== user) return;
       await this.load();
       this.say(DELETED);
     };
@@ -567,22 +574,13 @@ class DefisPage {
       window.confirm(
         'Supprimer votre compte, vos amis, vos duels et la progression enregistrée sur le serveur ? Cette action est immédiate et ne peut pas être annulée. La progression de cet appareil est conservée. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse.',
       );
-    const late = this.find<HTMLButtonElement>('.donnees .supprimer');
-    late.addEventListener('click', () => {
-      if (!confirmed()) return;
-      late.disabled = true;
-      void this.attempt(async () => {
-        this.say('Suppression en cours…');
-        const removal = remove();
-        if (!(await overWithin(removal, DELETING_LIMIT_MS))) throw new SocialError('network');
-        await removal;
-      }).finally(() => {
-        late.disabled = false;
-      });
+    const button = this.find('.donnees .supprimer');
+    button.addEventListener('click', () => {
+      if (confirmed()) void this.fromBox(DATA_BOX, button, DELETING, remove);
     });
     const early = this.find('.sans-pseudo .supprimer');
     early.addEventListener('click', () => {
-      if (confirmed()) void this.fromPseudonym(early, 'Suppression…', remove);
+      if (confirmed()) void this.fromBox(PSEUDONYM_BOX, early, DELETING, remove);
     });
   }
 

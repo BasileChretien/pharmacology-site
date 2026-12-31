@@ -67,13 +67,16 @@ export function forgetLastAccount(store: KeyValueStore): void {
 /** Answers come in bursts: one write a little after the last of them. */
 export const SEND_DELAY_MS = 4000;
 
-/** How long signing out, or deleting the account, waits for the last sync: the cards stay on the device anyway. */
+/** How long signing out waits for the last sync: the cards stay on the device anyway. */
 const LAST_SYNC_LIMIT_MS = 4000;
 
 /** How long erasing waits for the server's answer. */
 const ERASING_LIMIT_MS = 10_000;
 
-/** How long the page waits for the account to be deleted before it says that nothing came back. */
+/**
+ * How long the page waits for the account to be deleted before it says that nothing came back.
+ * Before that, it waits as long for a sync under way: it may be bringing cards the server will erase.
+ */
 const DELETING_LIMIT_MS = 15_000;
 
 const ERRORS: Partial<Record<SocialErrorKind, string>> = {
@@ -111,6 +114,8 @@ export function mountAccount(
   let erasure: { user: string; done: Promise<boolean> } | null = null;
   /** True between a sign-in typed on this page and the view that follows it. */
   let signedInHere = false;
+  /** The account could not be deleted: the syncs that follow leave that on the page until the next click. */
+  let failureShown = false;
   let queue: Promise<void> = Promise.resolve();
   let markReady = (): void => {};
   const ready = new Promise<void>((resolve) => {
@@ -190,10 +195,10 @@ export function mountAccount(
       const result = mergeProgress(current, merged);
       if (!sameProgress(result, current)) hooks.write(result);
       if (!sameProgress(result, merged)) schedule();
-      say(`Progression synchronisée à ${hour.format(now())}.`);
+      if (!failureShown) say(`Progression synchronisée à ${hour.format(now())}.`);
     } catch (error) {
       // Signed out meanwhile: the page no longer speaks of that account.
-      if (visit === begun && me === user) say(explain(error, SYNC_LATER));
+      if (visit === begun && me === user && !failureShown) say(explain(error, SYNC_LATER));
     }
   }
 
@@ -396,12 +401,22 @@ export function mountAccount(
   /** Even late, past the limit of the button: the page then has no account left to show. */
   async function removeAccount(user: string | null): Promise<void> {
     await api.deleteAccount();
+    // Unless another reader signed in meanwhile: the page is theirs.
+    if (me !== null && me !== user) return;
     // Again: the reader may have asked for a sync meanwhile.
     abandonSync();
     if (linked() === user) setLinked(null);
     await refresh();
     say('Compte supprimé. Votre progression reste sur cet appareil.');
   }
+
+  root.addEventListener(
+    'click',
+    () => {
+      failureShown = false;
+    },
+    { capture: true },
+  );
 
   const remove = find<HTMLButtonElement>('.supprimer-compte');
   remove?.addEventListener('click', () => {
@@ -411,10 +426,11 @@ export function mountAccount(
     if (!sure) return;
     remove.disabled = true;
     say(DELETING);
+    const waiting = timer !== undefined || running !== null;
     void attempt(async () => {
       stopTimer();
       // A sync left behind brings nothing back: the server refuses a write without its account.
-      if (running) await overWithin(running, LAST_SYNC_LIMIT_MS);
+      if (running) await overWithin(running, DELETING_LIMIT_MS);
       abandonSync();
       say(DELETING);
       try {
@@ -423,11 +439,14 @@ export function mountAccount(
         await removal;
       } catch (error) {
         // The account may still be there: what was waiting is still to be sent.
-        schedule();
+        failureShown = true;
+        if (waiting) schedule();
         throw error;
       }
     }).finally(() => {
       remove.disabled = false;
+      // A disabled button loses the focus: give it back to the one to press again.
+      if (failureShown) remove.focus();
     });
   });
 
