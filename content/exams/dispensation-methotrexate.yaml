@@ -4,7 +4,7 @@ format: dispensation
 tracks: [pharmacie]
 curriculum: [pha-a-disp1, pha-a-disp2, pha-a-connaissances]
 minutes: 20
-lessons: [dispensation, quinolones-sulfamides, effets-indesirables-bouche, prescription-ordonnance]
+lessons: [dispensation, analyse-pharmaceutique, quinolones-sulfamides, effets-indesirables-bouche, prescription-ordonnance]
 review: { status: drafted }
 updated: 2026-12-24
 intro:
@@ -53,7 +53,7 @@ steps:
           - { text: "Choisir vous-même un autre antibiotique, et prévenir le médecin lundi" }
           - { text: "Écrire le refus sur l'ordonnance", correct: true }
         explanation: "On refuse quand la santé du patient l'exige, on informe aussitôt le prescripteur et on l'écrit. Changer de médicament demande son accord, sauf urgence dans l'intérêt du patient."
-        sources: ["dispensation#onp-bpd", "dispensation#onp-listes"]
+        sources: ["analyse-pharmaceutique#onp-bpd", "analyse-pharmaceutique#onp-listes"]
       - id: dm-appel
         type: redaction
         points: 5
@@ -65,8 +65,8 @@ steps:
           - { text: "Demander un autre antibiotique", points: 1 }
         model: "« Bonjour docteur, je suis la pharmacienne de Mme V., que vous venez de voir pour une infection urinaire. Elle prend 15 mg de méthotrexate par semaine. Le cotrimoxazole est contre-indiqué avec ce médicament : il peut rendre le méthotrexate toxique pour le sang. Pouvez-vous prescrire un autre antibiotique ? »"
         explanation: "Un problème, une raison, une demande : le médecin peut décider en une minute."
-        sources: ["quinolones-sulfamides#rcp-cotrimoxazole", "dispensation#onp-bpd"]
-      - { id: dm-ip, type: qroc, points: 1, stem: "Vous mettez par écrit l'analyse et l'appel. Comment s'appelle cet écrit ?", answer: "intervention pharmaceutique", accept: ["une intervention pharmaceutique", "l'intervention pharmaceutique"], partial: ["intervention"], explanation: "Elle garde la trace du problème et de sa solution. Elle peut être transmise au prescripteur.", sources: ["dispensation#onp-bpd"] }
+        sources: ["quinolones-sulfamides#rcp-cotrimoxazole", "analyse-pharmaceutique#onp-bpd"]
+      - { id: dm-ip, type: qroc, points: 1, stem: "Vous mettez par écrit l'analyse et l'appel. Comment s'appelle cet écrit ?", answer: "intervention pharmaceutique", accept: ["une intervention pharmaceutique", "l'intervention pharmaceutique"], partial: ["intervention"], explanation: "Elle garde la trace du problème et de sa solution. Elle peut être transmise au prescripteur.", sources: ["analyse-pharmaceutique#onp-bpd"] }
   - text: "Le médecin prescrit un autre antibiotique. En partant, Mme V. dit : « Au fait, j'ai deux petites plaies dans la bouche depuis hier. »"
     items:
       - id: dm-plaies
