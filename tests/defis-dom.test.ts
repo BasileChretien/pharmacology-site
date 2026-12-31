@@ -3,7 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SocialError } from '../src/lib/social';
+import { CHECK_LIMIT_MS } from '../src/lib/check-code-dom';
+import { randomPseudonym, SocialError } from '../src/lib/social';
 import { DemoClient } from '../src/lib/social-demo';
 
 const client = new DemoClient();
@@ -103,6 +104,150 @@ it('takes a code after a reload or a refused resend, and forgets the last refusa
   await settle();
   expect(find('.erreur-code').textContent).toBe('');
   vi.restoreAllMocks();
+});
+
+describe('signing in with a slow or failing server', () => {
+  const signIn = client.confirmLoginCode.bind(client);
+  /** As the real service does, the sign-in announces itself before the request ends. */
+  const announced = async (email: string, code: string): Promise<void> => {
+    await signIn(email, code);
+    (client as unknown as { listener: (id: string | null) => void }).listener('demo-me');
+  };
+
+  /** The sign-in form, with a code typed in. */
+  async function open() {
+    await client.signOut();
+    document.body.innerHTML = markup();
+    const root = document.querySelector<HTMLElement>('#defis')!;
+    await mountDefis(root);
+    const find = <T extends HTMLElement>(selector: string): T => root.querySelector<T>(selector)!;
+    find<HTMLInputElement>('[name="email"]').value = 'eleve@exemple.fr';
+    find('.deja-code').click();
+    find<HTMLInputElement>('form.code [name="code"]').value = '123456';
+    const submit = async (): Promise<void> => {
+      find('form.code').dispatchEvent(new Event('submit', { cancelable: true }));
+      await settle();
+    };
+    return { find, submit };
+  }
+
+  afterEach(async () => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    await client.signOut();
+  });
+
+  it('says beside the field only that the student is signed in when the account cannot be shown', async () => {
+    const { find, submit } = await open();
+    vi.spyOn(client, 'confirmLoginCode').mockImplementation(announced);
+    vi.spyOn(client, 'myProfile').mockRejectedValue(new SocialError('network'));
+    const done = submit();
+    expect(find('.suivi-code').textContent).toBe('Connexion en cours…');
+    await done;
+    expect(find('.erreur-code').textContent).toContain('Vous êtes connecté');
+    expect(find('.suivi-code').textContent).toBe('');
+    expect(find('.etat').textContent).toBe('');
+  });
+
+  it('says so too when the reading of the announcement fails last', async () => {
+    const { find, submit } = await open();
+    vi.spyOn(client, 'confirmLoginCode').mockImplementation(announced);
+    let fail = (): void => {};
+    vi.spyOn(client, 'myProfile')
+      .mockReturnValueOnce(new Promise((_, reject) => (fail = () => reject(new SocialError('network')))))
+      .mockRejectedValue(new SocialError('network'));
+    await submit();
+    expect(find('.erreur-code').textContent).toContain('Vous êtes connecté');
+    fail();
+    await settle();
+    expect(find('.etat').textContent).toBe('');
+  });
+
+  it('says that the code is wrong when the old one is sent again after signing out', async () => {
+    const { find, submit } = await open();
+    await submit();
+    expect(find('[data-vue="connexion"]').hidden).toBe(true);
+    find('.donnees .deconnexion').click();
+    await settle();
+    vi.spyOn(client, 'confirmLoginCode').mockRejectedValue(new SocialError('bad_login_code'));
+    await submit();
+    expect(find('.erreur-code').textContent).toContain('faux ou a expiré');
+  });
+
+  it('says what fails when another tab signs in while a code has no answer', async () => {
+    const { find, submit } = await open();
+    vi.useFakeTimers();
+    vi.spyOn(client, 'confirmLoginCode').mockReturnValue(new Promise(() => {}));
+    await submit();
+    await vi.advanceTimersByTimeAsync(CHECK_LIMIT_MS);
+    await settle();
+    vi.spyOn(client, 'myProfile').mockRejectedValue(new SocialError('network'));
+    await announced('eleve@exemple.fr', '123456');
+    await settle();
+    expect(find('.etat').textContent).toContain("n'a pas répondu");
+  });
+
+  it.each(['ends', 'fails'])('leaves the view the student opened when the second reading %s', async (how) => {
+    await signIn('eleve@exemple.fr', '123456');
+    if (!(await client.myProfile())) await client.createProfile('demo-me', randomPseudonym(() => 0));
+    const { find, submit } = await open();
+    vi.spyOn(client, 'confirmLoginCode').mockImplementation(announced);
+    const duels = client.duels.bind(client);
+    let end = (): void => {};
+    let bothStarted = (): void => {};
+    const second = new Promise<void>((resolve) => (bothStarted = resolve));
+    let reads = 0;
+    vi.spyOn(client, 'duels').mockImplementation(async () => {
+      reads += 1;
+      if (reads === 1) await second;
+      else {
+        bothStarted();
+        await new Promise<void>((resolve, reject) => {
+          end = how === 'ends' ? resolve : () => reject(new SocialError('network'));
+        });
+      }
+      return duels();
+    });
+    await submit();
+    expect(reads).toBe(2);
+    expect(find('[data-vue="accueil"]').hidden).toBe(false);
+    find('.changer-pseudo').click();
+    end();
+    await settle();
+    expect(find('[data-vue="pseudonyme"]').hidden).toBe(false);
+    expect(find('.erreur-code').textContent).toBe('');
+  });
+
+  it('forgets that message once the account appears after all', async () => {
+    const { find, submit } = await open();
+    vi.useFakeTimers();
+    let answer = (): void => {};
+    vi.spyOn(client, 'myProfile').mockReturnValueOnce(new Promise((resolve) => (answer = () => resolve(null))));
+    await submit();
+    await vi.advanceTimersByTimeAsync(CHECK_LIMIT_MS);
+    await settle();
+    expect(find('.erreur-code').textContent).toContain('Vous êtes connecté');
+    answer();
+    await settle();
+    expect(find('[data-vue="connexion"]').hidden).toBe(true);
+    expect(find('.erreur-code').textContent).toBe('');
+  });
+
+  it('leaves the student where they are when an earlier code is accepted late', async () => {
+    const { find, submit } = await open();
+    vi.useFakeTimers();
+    let accept = (): void => {};
+    vi.spyOn(client, 'confirmLoginCode').mockReturnValueOnce(new Promise((resolve) => (accept = resolve)));
+    await submit();
+    await vi.advanceTimersByTimeAsync(CHECK_LIMIT_MS);
+    await settle();
+    await submit();
+    expect(find('[data-vue="connexion"]').hidden).toBe(true);
+    const read = vi.spyOn(client, 'currentUser');
+    accept();
+    await settle();
+    expect(read).not.toHaveBeenCalled();
+  });
 });
 
 describe('choosing the pseudonym', () => {
@@ -279,13 +424,14 @@ describe('choosing the pseudonym', () => {
 
   it.each(['during', 'after', 'failed after'])('drops a reading started before the save that ends %s it', async (when) => {
     const find = await open();
-    // Signing in reads the page twice: hold the second reading.
+    // A sign-in announced twice reads the page twice: hold the second reading.
     find('.donnees .deconnexion').click();
     await settle();
     const signIn = client.confirmLoginCode.bind(client);
     const listener = (client as unknown as { listener: (id: string | null) => void }).listener;
     vi.spyOn(client, 'confirmLoginCode').mockImplementationOnce(async (email, code) => {
       await signIn(email, code);
+      listener('demo-me');
       listener('demo-me');
     });
     let answer = (): void => {};
