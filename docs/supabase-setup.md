@@ -177,7 +177,9 @@ effect of signing the standard contractual clauses. The one exclusion, the free 
 another product. Supabase can revise the addendum: using the service afterwards accepts the revision.
 Checked again on 2027-01-01 (version 2.1, of 2026-12-07): the page needs no change for it. The addendum
 says that projects are backed up daily by default, and Supabase's documentation gives no retention period for
-the Free plan: the page therefore says that a copy can stay in the backups after an account is deleted.
+the Free plan: the page therefore says that a copy of anything deleted or replaced (an account, a duel,
+progress) can stay in the backups, whoever or whatever deleted it: a duel also goes when the other player
+leaves, and progress can be erased while the account stays.
 The page also says that the publisher cannot modify these backups. Basis, read on 2027-01-01 in
 https://supabase.com/docs/guides/platform/backups: access to daily backups is listed from the Pro plan up
 (7, 14 or 30 days), Free plan projects are told to export their data themselves, and what is described for a
