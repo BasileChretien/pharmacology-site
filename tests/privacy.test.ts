@@ -85,7 +85,10 @@ describe('what is not settled', () => {
     const page = read('src', 'pages', 'confidentialite', 'index.astro').replace(/\s+/g, ' ');
     expect(page).toContain('immédiat et définitif. Une copie peut rester dans les sauvegardes de Supabase');
     const durations = page.split('<h2>Combien de temps</h2>')[1]!.split('<h2>')[0];
-    expect(durations).toMatch(/Les sauvegardes de Supabase<\/strong> peuvent garder une copie .* supprimé/);
+    expect(durations).toMatch(/Les sauvegardes de Supabase<\/strong> peuvent garder une copie de ce qui a été supprimé ou remplacé/);
+    for (const part of ['compte', 'duel', 'progression', "quelle que soit l'origine de la suppression"]) {
+      expect(durations.split('Les sauvegardes de Supabase')[1]!.split('</li>')[0]).toContain(part);
+    }
     expect(durations).toContain('ne publie pas de durée');
     expect(page).not.toContain('quelque temps');
   });
