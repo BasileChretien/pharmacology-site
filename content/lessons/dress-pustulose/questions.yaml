@@ -1,0 +1,62 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: dress-cas
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Quels éléments orientent vers un DRESS plutôt que vers un exanthème bénin ?"
+    options:
+      - { text: "Un visage gonflé", correct: true }
+      - { text: "Des éosinophiles très hauts", correct: true }
+      - { text: "Des transaminases à 6 fois la normale", correct: true }
+      - { text: "Des démangeaisons" }
+    explanation: "L'exanthème bénin, des taches simples sans signe d'alarme, gratte souvent ; le DRESS aussi. Le visage gonflé, les éosinophiles et le foie orientent vers une atteinte générale. Des éosinophiles normaux n'écartent pas un DRESS : c'est le cas environ 1 fois sur 5."
+    sources: [pnds-dress-2024]
+
+  - id: peag-conduite
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Deux jours après de la pristinamycine : peau rouge des plis, centaines de points blancs, 38,6 °C, muqueuses normales. Quelle conduite ?"
+    options:
+      - { text: "Arrêter la pristinamycine et adresser aux urgences", correct: true }
+      - { text: "Ajouter un second antibiotique contre le pus" }
+      - { text: "Poursuivre en doublant l'hydratation" }
+      - { text: "Percer les pustules" }
+    explanation: "PEAG probable. Le pus est stérile : un antibiotique de plus ne sert à rien. Elle guérit en moins de deux semaines après l'arrêt."
+    sources: [pustulose-2023, pnds-peag-2026]
+
+  - id: dress-coeur-tard
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive, DRESS guéri il y a trois mois. Depuis ce matin, douleur dans la poitrine et essoufflement. Que fait-on ?"
+    options:
+      - { text: "Un rendez-vous dans la semaine" }
+      - { text: "Un antalgique, puis on attend" }
+      - { text: "Le 15 tout de suite : une myocardite peut venir des mois après", correct: true }
+      - { text: "On remet la crème corticoïde" }
+    explanation: "La myocardite du DRESS peut apparaître des semaines ou des mois plus tard, et elle peut tuer. Le protocole demande une consultation en urgence ; le 15 est le conseil du site."
+    sources: [pnds-dress-2024]
+
+  - id: dress-delai-cas
+    type: qru
+    tracks: [all]
+    stem: "Allopurinol depuis six semaines, bien supporté. Fièvre, éruption, visage gonflé. Pourquoi l'allopurinol reste-t-il suspect ?"
+    options:
+      - { text: "Il ne l'est plus : six semaines, c'est trop long" }
+      - { text: "Parce que le DRESS vient en 2 à 8 semaines", correct: true }
+      - { text: "Parce que la PEAG vient en six semaines" }
+      - { text: "Parce qu'une urticaire vient toujours tard" }
+    explanation: "Six semaines, c'est le délai du DRESS. Une bonne tolérance au début n'innocente pas le médicament."
+    sources: [pnds-dress-2024]
+
+  - id: dress-corticoides-arret
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif, DRESS il y a deux mois, corticoïde par la bouche en baisse. Sa peau est normale : il veut tout arrêter ce soir. Que lui dit-on ?"
+    options:
+      - { text: "D'accord, la peau est guérie" }
+      - { text: "Il ne l'arrête pas seul : rechute du DRESS, et manque de cortisol ; il appelle son médecin", correct: true }
+      - { text: "Il double la dose trois jours, puis arrête" }
+      - { text: "Il passe à une crème sans avis" }
+    explanation: "Une baisse trop rapide fait rechuter le DRESS. Et après des semaines de corticoïde, la glande surrénale ne répond plus assez vite."
+    sources: [pnds-dress-2024]
