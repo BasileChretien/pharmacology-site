@@ -81,6 +81,13 @@ describe('what is not settled', () => {
     expect(read('src', 'pages', 'confidentialite', 'index.astro')).toContain('PRIVACY.mailProvider.keeps');
   });
 
+  it('does not hide that a deleted account can stay in the backups', () => {
+    const page = read('src', 'pages', 'confidentialite', 'index.astro').replace(/\s+/g, ' ');
+    expect(page).toContain(
+      'immédiat et définitif. Une copie peut rester quelque temps dans les sauvegardes de Supabase',
+    );
+  });
+
   it('announces the delay the database applies', () => {
     expect(read('supabase', 'migrations', '20261225000000_unused_accounts.sql')).toContain("interval '2 years'");
     expect(retentionText(SETTLED)).toContain('deux ans');
