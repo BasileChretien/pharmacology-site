@@ -1,0 +1,75 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-exception
+    type: qru
+    tracks: [all]
+    stem: "Qu'est-ce qui caractérise un médicament d'exception ?"
+    options:
+      - { text: "Sa prescription est réservée aux médecins hospitaliers" }
+      - { text: "Il est prescrit hors de son AMM, dans un cadre fixé par l'ANSM" }
+      - { text: "Il n'est remboursé que dans certaines indications, et sur une ordonnance particulière", correct: true }
+      - { text: "Il n'est remboursé que si des examens réguliers ont été faits" }
+    explanation: "Le médicament d'exception est un médicament particulièrement coûteux et d'indications précises. Il n'est remboursé que dans une indication remboursable, et s'il est prescrit sur une « ordonnance de médicaments ou de produits et prestations d'exception », à quatre volets. C'est une règle de remboursement, qui peut s'ajouter à une prescription restreinte."
+    sources: [md-exception, md-exception-delivrance, md-restreinte-delivrance]
+
+  - id: q-exception-et-pih
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Un médicament fictif est à la fois un médicament d'exception et un médicament à prescription initiale hospitalière. La présentation de l'ordonnance initiale est exigée pour ce médicament. Un médecin généraliste le renouvelle, dans le délai de validité de l'ordonnance initiale. Que faut-il pour que le pharmacien le délivre et que le patient soit remboursé ?"
+    options:
+      - { text: "Une ordonnance de médicaments d'exception", correct: true }
+      - { text: "Une indication remboursable", correct: true }
+      - { text: "L'ordonnance initiale hospitalière, présentée en même temps", correct: true }
+      - { text: "Une ordonnance sécurisée, avec la posologie en toutes lettres" }
+      - { text: "La mention « Prescription hors autorisation de mise sur le marché »" }
+    explanation: "Les deux régimes s'ajoutent. La prescription restreinte règle qui prescrit : après la première ordonnance hospitalière, le renouvellement est en général ouvert à tout prescripteur, et le pharmacien vérifie que l'ordonnance initiale est présentée en même temps. Le médicament d'exception règle le remboursement : il faut une indication remboursable et l'ordonnance à quatre volets, y compris pour le renouvellement. L'ordonnance sécurisée concerne les stupéfiants et assimilés."
+    sources: [md-restreinte-delivrance, md-pih-prescription, md-exception-delivrance, md-exception, md-tremfya]
+
+  - id: q-modafinil-ordinaire
+    type: qru
+    tracks: [all]
+    stem: "Patiente fictive, narcolepsie. Son généraliste renouvelle le modafinil sur une ordonnance ordinaire, huit mois après la neurologue. Que se passe-t-il à la pharmacie ?"
+    options:
+      - { text: "Le médicament est remboursé" }
+      - { text: "Il n'est pas remboursé : il manque l'ordonnance à quatre volets", correct: true }
+      - { text: "La délivrance est interdite : seul un neurologue renouvelle" }
+      - { text: "Il faut une ordonnance sécurisée" }
+    explanation: "Le généraliste a le droit de renouveler pendant l'année. Mais un médicament d'exception n'est remboursé que sur son formulaire, même au renouvellement."
+    sources: [rcp-modafinil, md-exception-delivrance, md-liste-exception]
+
+  - id: q-modafinil-pilule
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 25 ans sous pilule. Un neurologue commence le modafinil. Que faut-il lui dire ?"
+    options:
+      - { text: "La pilule suffit" }
+      - { text: "La pilule suffit si elle ne l'oublie jamais" }
+      - { text: "La pilule peut ne plus suffire : une méthode sans hormones en plus, jusqu'à deux mois après l'arrêt", correct: true }
+      - { text: "Une méthode en plus, mais seulement jusqu'au dernier comprimé de modafinil" }
+    explanation: "Le modafinil peut diminuer l'efficacité des contraceptifs hormonaux, et il est suspecté de provoquer des malformations."
+    sources: [rcp-modafinil]
+
+  - id: q-volet-quatre
+    type: qru
+    tracks: [all]
+    stem: "Ordonnance d'exception : que devient le quatrième volet ?"
+    options:
+      - { text: "Le pharmacien le garde", correct: true }
+      - { text: "Le patient le garde" }
+      - { text: "Il part avec la feuille de soins" }
+      - { text: "Le prescripteur le garde" }
+    explanation: "Volet 1 : patient. Volets 2 et 3 : feuille de soins. Volet 4 : pharmacien."
+    sources: [md-exception-delivrance]
+
+  - id: q-justificatif-ozempic
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif, diabète de type 2. Il présente une ordonnance ordinaire d'Ozempic, sans autre papier. Que lui dit le pharmacien ?"
+    options:
+      - { text: "Il faut l'ordonnance à quatre volets" }
+      - { text: "Il faut une ordonnance sécurisée" }
+      - { text: "Il n'est pas remboursé sans le justificatif de son prescripteur", correct: true }
+      - { text: "Rien : tout est en règle" }
+    explanation: "Ozempic n'est pas un médicament d'exception. Mais son remboursement demande un justificatif, montré à chaque délivrance."
+    sources: [ordre-aglp1-2025]

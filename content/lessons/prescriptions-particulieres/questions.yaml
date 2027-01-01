@@ -62,128 +62,6 @@ questions:
     explanation: "Ce classement se justifie par la nécessité d'effectuer, dans les établissements disposant de moyens adaptés, le diagnostic des maladies pour lesquelles le médicament est habituellement utilisé. Les examens périodiques relèvent de la surveillance particulière, le remboursement sous conditions du médicament d'exception, le risque d'abus des assimilés stupéfiants."
     sources: [md-pih-criteres, md-surv-criteres, md-exception, md-stup-criteres]
 
-  - id: q-surveillance
-    type: qru
-    tracks: [all]
-    stem: "Un médicament fictif peut provoquer des effets indésirables graves, que des prises de sang régulières permettent de repérer. Dans quelle catégorie de prescription restreinte son AMM peut-elle le classer pour imposer ces examens ?"
-    options:
-      - { text: "Médicament d'exception" }
-      - { text: "Médicament nécessitant une surveillance particulière pendant le traitement", correct: true }
-      - { text: "Médicament à prescription initiale hospitalière" }
-      - { text: "Médicament à prescription réservée à certains médecins spécialistes" }
-    explanation: "La catégorie « surveillance particulière pendant le traitement » se justifie par la gravité des effets indésirables possibles. La prescription est subordonnée à des examens périodiques, dont l'AMM indique la nature et le rythme. Les deux autres catégories de prescription restreinte disent qui prescrit ; elles peuvent s'y ajouter, mais n'imposent pas d'examens par elles-mêmes. Le médicament d'exception n'est pas une catégorie de prescription restreinte."
-    sources: [md-surv-criteres, md-surv-prescription, md-restreinte, md-exception]
-
-  - id: q-exception
-    type: qru
-    tracks: [all]
-    stem: "Qu'est-ce qui caractérise un médicament d'exception ?"
-    options:
-      - { text: "Sa prescription est réservée aux médecins hospitaliers" }
-      - { text: "Il est prescrit hors de son AMM, dans un cadre fixé par l'ANSM" }
-      - { text: "Il n'est remboursé que dans certaines indications, et sur une ordonnance particulière", correct: true }
-      - { text: "Il n'est remboursé que si des examens réguliers ont été faits" }
-    explanation: "Le médicament d'exception est un médicament particulièrement coûteux et d'indications précises. Il n'est remboursé que dans une indication remboursable, et s'il est prescrit sur une « ordonnance de médicaments ou de produits et prestations d'exception », à quatre volets. C'est une règle de remboursement, qui peut s'ajouter à une prescription restreinte."
-    sources: [md-exception, md-exception-delivrance, md-restreinte-delivrance]
-
-  - id: q-exception-et-pih
-    type: qrm
-    tracks: [medecine, pharmacie]
-    stem: "Un médicament fictif est à la fois un médicament d'exception et un médicament à prescription initiale hospitalière. La présentation de l'ordonnance initiale est exigée pour ce médicament. Un médecin généraliste le renouvelle, dans le délai de validité de l'ordonnance initiale. Que faut-il pour que le pharmacien le délivre et que le patient soit remboursé ?"
-    options:
-      - { text: "Une ordonnance de médicaments d'exception", correct: true }
-      - { text: "Une indication remboursable", correct: true }
-      - { text: "L'ordonnance initiale hospitalière, présentée en même temps", correct: true }
-      - { text: "Une ordonnance sécurisée, avec la posologie en toutes lettres" }
-      - { text: "La mention « Prescription hors autorisation de mise sur le marché »" }
-    explanation: "Les deux régimes s'ajoutent. La prescription restreinte règle qui prescrit : après la première ordonnance hospitalière, le renouvellement est en général ouvert à tout prescripteur, et le pharmacien vérifie que l'ordonnance initiale est présentée en même temps. Le médicament d'exception règle le remboursement : il faut une indication remboursable et l'ordonnance à quatre volets, y compris pour le renouvellement. L'ordonnance sécurisée concerne les stupéfiants et assimilés."
-    sources: [md-restreinte-delivrance, md-pih-prescription, md-exception-delivrance, md-exception, md-tremfya]
-
-  - id: q-classer-regime
-    type: qru
-    tracks: [all]
-    stem: "Une ordonnance fictive porte, écrit par le prescripteur : « Prescription hors autorisation de mise sur le marché ». Que peut-on en déduire ?"
-    options:
-      - { text: "Le médicament n'a d'AMM dans aucune maladie" }
-      - { text: "L'ANSM a établi un protocole pour cet usage" }
-      - { text: "Il s'agit d'un mésusage" }
-      - { text: "Délivré à l'officine, le médicament ne sera pas remboursé", correct: true }
-    explanation: "C'est une prescription non conforme à l'AMM, faite en dehors d'un cadre de prescription compassionnelle : le médicament, délivré à l'officine, n'est pas remboursable. Il peut avoir une AMM dans une autre maladie. Si l'usage est approprié, ce n'est pas un mésusage. Le prescripteur qui prescrit hors AMM, hors CPC, porte cette mention sur l'ordonnance. Dans un cadre de prescription compassionnelle, la mention est « Prescription au titre d'un accès compassionnel en dehors du cadre d'une autorisation de mise sur le marché »."
-    sources: [onp-horsamm]
-
-  - id: q-hors-amm-conditions
-    type: qru
-    tracks: [all]
-    stem: "Il existe un médicament autorisé et approprié pour traiter la maladie d'un patient fictif. Son médecin peut-il lui prescrire à la place un autre médicament hors AMM, en dehors de tout cadre de prescription compassionnelle ?"
-    options:
-      - { text: "Non : la prescription hors AMM suppose l'absence d'alternative médicamenteuse appropriée disposant d'une AMM", correct: true }
-      - { text: "Oui, si le patient, bien informé, donne son accord et si l'ordonnance porte la mention" }
-      - { text: "Oui, s'il motive sa prescription dans le dossier médical" }
-      - { text: "Oui, si des études montrent que cet autre médicament est efficace dans cette maladie" }
-    explanation: "Hors cadre de prescription compassionnelle, un médicament ne peut être prescrit hors AMM qu'en l'absence d'alternative médicamenteuse appropriée disposant d'une AMM, et si le prescripteur le juge indispensable pour améliorer ou stabiliser l'état du patient. L'information du patient, la mention et la motivation sont des obligations qui s'ajoutent : elles ne remplacent pas ces conditions. Des études favorables ne suppriment pas non plus la première condition."
-    sources: [onp-horsamm]
-
-  - id: q-hors-amm-mesusage
-    type: qru
-    tracks: [all]
-    stem: "Selon les définitions de l'ANSM, qu'est-ce qui distingue un usage hors AMM d'un mésusage ?"
-    options:
-      - { text: "L'usage hors AMM est involontaire, le mésusage est voulu" }
-      - { text: "L'usage hors AMM est approprié au regard des données acquises de la science, le mésusage est inapproprié", correct: true }
-      - { text: "L'usage hors AMM est le fait du médecin, le mésusage celui du patient" }
-      - { text: "L'usage hors AMM est remboursé, le mésusage ne l'est pas" }
-    explanation: "Les deux sont des usages voulus et non conformes à l'autorisation. L'usage hors AMM est approprié au regard des données acquises de la science ; le mésusage, fait dans un but médical, est inapproprié."
-    sources: [ansm-bppv]
-
-  - id: q-hors-amm-dossier
-    type: qru
-    tracks: [medecine]
-    stem: "Où le prescripteur doit-il motiver une prescription hors AMM faite en dehors d'un cadre de prescription compassionnelle ?"
-    options:
-      - { text: "Dans un courrier à l'ANSM" }
-      - { text: "Dans le dossier médical du patient", correct: true }
-      - { text: "Sur le quatrième volet de l'ordonnance" }
-      - { text: "Nulle part : la mention sur l'ordonnance suffit" }
-    explanation: "Le prescripteur informe le patient, porte la mention sur l'ordonnance et motive sa prescription dans le dossier médical du patient. Dans un cadre de prescription compassionnelle, il motive aussi, et inscrit la procédure suivie."
-    sources: [onp-horsamm, ansm-put-modele]
-
-  - id: q-cpc
-    type: qru
-    tracks: [all]
-    stem: "Une ordonnance fictive porte la mention « Prescription au titre d'un accès compassionnel en dehors du cadre d'une autorisation de mise sur le marché ». Que peut-on en déduire ?"
-    options:
-      - { text: "L'usage suit un protocole de l'ANSM, et le médicament est pris en charge comme dans son AMM", correct: true }
-      - { text: "Le médicament n'est pas remboursable, puisque l'usage n'est pas prévu par l'AMM" }
-      - { text: "L'ANSM a donné une autorisation pour ce seul patient, désigné par son nom" }
-      - { text: "La HAS a autorisé un accès précoce, avant l'AMM" }
-    explanation: "C'est la mention d'une prescription dans un cadre de prescription compassionnelle (CPC). L'ANSM établit ce cadre, pour trois ans au plus, renouvelables, avec un protocole. Le médicament est alors pris en charge au même prix et au même taux que s'il était prescrit dans son AMM. L'autorisation pour un patient désigné par son nom est l'accès compassionnel (AAC), un autre dispositif. Le CPC a remplacé la recommandation temporaire d'utilisation (RTU) le 1er juillet 2021."
-    sources: [onp-horsamm, md-cpc-contexte, md-cpc-prescription, md-cpc-delivrance, ansm-aac, has-acces-precoce]
-
-  - id: q-hors-amm-pharmacien
-    type: qru
-    tracks: [pharmacie]
-    stem: "Une pharmacienne fictive reçoit une ordonnance portant la mention « Prescription hors autorisation de mise sur le marché ». Quelle conduite la fiche de l'Ordre des pharmaciens décrit-elle ?"
-    options:
-      - { text: "Refuser dans tous les cas, puisque le médicament n'est pas remboursable" }
-      - { text: "Délivrer sans analyse particulière, la responsabilité étant celle du prescripteur" }
-      - { text: "Analyser la demande au cas par cas, avec une vigilance renforcée ; un contact avec le prescripteur est fortement conseillé", correct: true }
-      - { text: "Remplacer le médicament par un autre, autorisé dans l'indication" }
-    explanation: "Le risque est plus grand hors AMM : le pharmacien redouble de vigilance dans son analyse, examine chaque demande pour elle-même, et la fiche lui conseille vivement d'appeler le prescripteur. S'il estime que la santé du patient l'exige, il refuse de délivrer, prévient aussitôt le prescripteur et inscrit ce refus sur l'ordonnance."
-    sources: [onp-horsamm]
-
-  - id: q-isotretinoine
-    type: qrm
-    tracks: [all]
-    stem: "Une patiente fictive de 22 ans prend de l'isotrétinoïne par la bouche, commencée par un dermatologue. Elle demande à son médecin généraliste de renouveler. Quelles affirmations sont exactes ?"
-    options:
-      - { text: "Le généraliste a le droit de renouveler", correct: true }
-      - { text: "Le test de grossesse sanguin doit être négatif et dater des 3 jours qui précèdent l'ordonnance", correct: true }
-      - { text: "L'ordonnance peut couvrir trois mois si le bilan du foie et des graisses du sang est normal" }
-      - { text: "Le pharmacien délivre au plus tard 7 jours après la prescription, après vérification du carnet-patiente", correct: true }
-      - { text: "La contraception peut s'arrêter le jour de la dernière prise" }
-    explanation: "Seule la première prescription est réservée aux dermatologues : tout médecin renouvelle. Chez une femme qui pourrait être enceinte, chaque ordonnance couvre un mois au plus, même si le bilan du foie et des graisses du sang est normal, et suppose un test de grossesse sanguin négatif dans les 3 jours qui précèdent. La contraception continue pendant au moins un mois après l'arrêt, car le risque de malformation persiste."
-    sources: [rcp-isotretinoine]
-
   - id: q-limite-sage-femme
     type: qru
     tracks: [maieutique, odontologie, pharmacie]
@@ -196,15 +74,50 @@ questions:
     explanation: "La sage-femme qui exerce en établissement de santé fait partie des prescripteurs possibles, mais dans la limite de son propre droit de prescription, fixé par une liste. Le chirurgien-dentiste a la même limite : ce qui est nécessaire à l'exercice de l'art dentaire."
     sources: [md-ph-prescription, onp-sagefemme, onp-dentiste]
 
-  - id: q-hors-amm-obligations
-    type: qrm
+  - id: q-renouveler-capecitabine
+    type: qru
     tracks: [all]
-    stem: "Une médecin fictive prescrit un médicament hors AMM, sans cadre de prescription compassionnelle. Aucun médicament autorisé ne convient, et elle juge celui-ci indispensable. Elle explique au patient que l'usage n'est pas prévu par l'AMM, qu'il n'y a pas d'alternative, et quels sont les risques, les contraintes et les bénéfices attendus. L'ordonnance porte seulement le médicament et sa posologie. Que lui reste-t-il à faire ?"
+    stem: "Patiente fictive sous capécitabine, commencée à l'hôpital. Son généraliste peut-il la renouveler ?"
     options:
-      - { text: "Informer le patient que le médicament ne sera pas remboursé à l'officine", correct: true }
-      - { text: "Écrire sur l'ordonnance « Prescription hors autorisation de mise sur le marché »", correct: true }
-      - { text: "Motiver sa prescription dans le dossier médical", correct: true }
-      - { text: "Demander l'accord de l'ANSM" }
-      - { text: "Utiliser une ordonnance de médicaments d'exception" }
-    explanation: "Quatre obligations : informer le patient de la non-conformité, des risques, des contraintes, des bénéfices et de l'absence d'alternative ; l'informer des conditions de prise en charge ; porter la mention sur l'ordonnance ; motiver dans le dossier médical. Elle n'a rempli que la première. Hors CPC, elle prescrit sous sa responsabilité ; l'ordonnance de médicaments d'exception est une autre règle, de remboursement."
-    sources: [onp-horsamm]
+      - { text: "Oui, pendant un an" }
+      - { text: "Non : chaque ordonnance vient de l'hôpital, d'un médecin de la cancérologie ou de l'hématologie", correct: true }
+      - { text: "Oui, avec l'ordonnance initiale" }
+      - { text: "Oui, sur une ordonnance d'exception" }
+    explanation: "C'est une prescription hospitalière, pas une prescription initiale hospitalière : le renouvellement aussi vient de l'hôpital."
+    sources: [md-liste-ph, rcp-capecitabine, md-ph-prescription]
+
+  - id: q-methylphenidate
+    type: qru
+    tracks: [all]
+    stem: "Enfant fictif de 9 ans. Une pédiatre, spécialiste habilitée, a prescrit le méthylphénidate il y a quatre mois. Le généraliste veut renouveler. Que peut-il faire ?"
+    options:
+      - { text: "Rien : seul le pédiatre prescrit" }
+      - { text: "Renouveler pour trois mois" }
+      - { text: "Renouveler pour 28 jours au plus, sur une ordonnance numérique ou sécurisée", correct: true }
+      - { text: "Renouveler sur l'ordonnance à quatre volets" }
+    explanation: "La première ordonnance est réservée à certains spécialistes, dont les pédiatres. Elle a moins d'un an : tout médecin renouvelle. Mais c'est aussi un stupéfiant : 28 jours au plus. Les deux règles s'ajoutent."
+    sources: [rcp-methylphenidate, md-tableau-stup, md-stup-prescription]
+
+  - id: q-clozapine-generaliste
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif sous clozapine depuis deux ans, stable. Sa psychiatre est absente un mois. Son généraliste peut-il renouveler l'ordonnance ?"
+    options:
+      - { text: "Oui : la première ordonnance venait d'une spécialiste" }
+      - { text: "Non : psychiatre, neurologue ou gériatre, même pour un renouvellement", correct: true }
+      - { text: "Oui, si la numération est normale" }
+      - { text: "Oui, mais pour une semaine" }
+    explanation: "Ici, toutes les ordonnances sont réservées à ces spécialistes, pas seulement la première. Il faut donc joindre un autre spécialiste avant la fin des comprimés (conseil du site)."
+    sources: [rcp-clozapine, md-prs-prescription]
+
+  - id: q-pih-semestrielle
+    type: qru
+    tracks: [all]
+    stem: "Un médicament fictif est à prescription initiale hospitalière semestrielle. Première ordonnance : le 10 janvier. Le 2 août, une généraliste veut renouveler. Que répondez-vous ?"
+    options:
+      - { text: "Oui, pour six mois" }
+      - { text: "Oui, avec la première ordonnance" }
+      - { text: "Oui, en changeant la dose" }
+      - { text: "Non : il faut une nouvelle ordonnance de l'hôpital", correct: true }
+    explanation: "Semestrielle : six mois, donc jusqu'au 10 juillet. Après, la première ordonnance n'est plus valable et ne se renouvelle plus."
+    sources: [md-pih-prescription]
