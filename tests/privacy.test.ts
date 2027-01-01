@@ -81,11 +81,13 @@ describe('what is not settled', () => {
     expect(read('src', 'pages', 'confidentialite', 'index.astro')).toContain('PRIVACY.mailProvider.keeps');
   });
 
-  it('does not hide that a deleted account can stay in the backups', () => {
+  it('does not hide that deleted data can stay in the backups, for a time nobody publishes', () => {
     const page = read('src', 'pages', 'confidentialite', 'index.astro').replace(/\s+/g, ' ');
-    expect(page).toContain(
-      'immédiat et définitif. Une copie peut rester quelque temps dans les sauvegardes de Supabase',
-    );
+    expect(page).toContain('immédiat et définitif. Une copie peut rester dans les sauvegardes de Supabase');
+    const durations = page.split('<h2>Combien de temps</h2>')[1]!.split('<h2>')[0];
+    expect(durations).toMatch(/Les sauvegardes de Supabase<\/strong> peuvent garder une copie .* supprimé/);
+    expect(durations).toContain('ne publie pas de durée');
+    expect(page).not.toContain('quelque temps');
   });
 
   it('announces the delay the database applies', () => {
@@ -140,6 +142,9 @@ describe('what deleting the account does not erase', () => {
       expect(text.replace(/\s+/g, ' ')).toMatch(
         /(?:journal des connexions de Supabase(?:, lui,)?|celui des connexions) peut garder votre adresse e-mail/,
       );
+    }
+    for (const text of texts) {
+      expect(text.replace(/\s+/g, ' ')).toMatch(/copie (?:de vos données )?peut rester dans les sauvegardes de Supabase/);
     }
     for (const text of texts.slice(1)) expect(text.replace(/\s+/g, ' ')).toMatch(/Scaleway.{0,80} garde aussi votre adresse/);
     // The notice speaks of several logs: the duels page must not present one as the only exception.
