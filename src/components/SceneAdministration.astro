@@ -179,7 +179,8 @@ function rights(chosen: number): Picture {
   };
 }
 
-const LINKS = 'M68 40H166M52 82L92 116M186 68L150 114';
+// Both concordances are with the prescription: patient and prescription, prescription and medicine.
+const LINKS = 'M68 40H166M186 68L150 114';
 const STOMACH = 'M72 -2V22C72 52 52 84 20 92L-2 96V128L20 126C60 124 80 146 126 146C190 146 232 110 232 62C232 26 200 6 162 6C130 6 104 14 94 26V-2Z';
 const ACID: Point[] = [[112, 30], [172, 28], [208, 74], [186, 112], [112, 124], [66, 106]];
 const acid = (list: Point[]): Shape[] => list.map(([x, y]) => shape('ion', circle(x, y, 5)));
@@ -269,7 +270,8 @@ const PICTURES: Record<string, () => Picture> = {
   }),
   interrupted: () => ({
     base: [],
-    off: [...syringe(60, 96, 90, 0.4), ...star(196, 40)],
+    // Someone speaks to the nurse: a speech bubble, since the star of this lesson is an error.
+    off: [...syringe(60, 96, 90, 0.4), ...bubble(164, 18, true)],
     on: [...syringe(60, 96, 90, 0), shape('arrow', 'M134 44a22 22 0 1 1 -22 -22m-9 -8l9 8l-9 8')],
   }),
   match: () => ({
@@ -281,7 +283,7 @@ const PICTURES: Record<string, () => Picture> = {
       shape('ad-paper-line', 'M131 124h16M131 132h10'),
     ],
     off: [shape('filter', LINKS)],
-    on: [shape('arrow', LINKS), ...ok(117, 22), ...ok(54, 108), ...ok(186, 100)],
+    on: [shape('arrow', LINKS), ...ok(117, 22), ...ok(186, 100)],
   }),
   'two-ids': () => ({
     base: person(84, 52, 'patient'),
@@ -293,9 +295,6 @@ const PICTURES: Record<string, () => Picture> = {
       shape('bad-cross', 'M175 42l18 18m0 -18l-18 18'),
     ],
     on: [
-      shape('band', ellipse(84, 118, 17, 9)),
-      shape('ad-paper', box(73, 105, 22, 9, 2)),
-      shape('ad-paper-line', 'M78 109.5h12'),
       ...[36, 80].flatMap((y) => [shape('ad-paper', box(140, y, 44, 26, 3)), shape('ad-paper-line', `M148 ${y + 9}h28M148 ${y + 17}h18`), ...ok(206, y + 13)]),
     ],
   }),

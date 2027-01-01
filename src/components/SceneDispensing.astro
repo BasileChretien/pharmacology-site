@@ -29,7 +29,9 @@ export const DISPENSING_SCENES = [
   'shared-record',
   'report',
   'box-check',
+  'sheet-check',
   'in-list',
+  'in-list-open',
   'in-time',
   'monthly',
   'span',
@@ -402,10 +404,28 @@ const PICTURES: Record<DispensingSceneName, () => Picture> = {
     off: [ring(149, 72, 48)],
     on: [tick(218, 50), tick(218, 76), tick(218, 102), link('M78 72H106')],
   }),
+  // The same sheet and box, checked from the prescription's side: one verdict for the whole.
+  'sheet-check': () => ({
+    base: [
+      ...sheet(18, 30, 56, 86, 4),
+      ...largeCarton(110, 42, 80, 60),
+      shape('p-label', rect(118, 72, 56, 22, 2)),
+      shape('p-rule', 'M152 79h16M152 86h10'),
+      ...pill(122, 76),
+    ],
+    off: [ring(46, 73, 43)],
+    on: [tick(218, 76), link('M78 72H106')],
+  }),
   'in-list': () => ({
     base: [shape('dp-frame', rect(10, 14, 136, 122, 8)), ...carton(22, 28), ...carton(86, 28), ...carton(22, 94)],
     off: [...carton(86, 94, 'chosen'), tick(104, 76)],
     on: [...carton(182, 64, 'chosen'), saltire(200, 46)],
+  }),
+  // The same frame where being outside is not yet a refusal: what follows depends on the medicine, and the text says it.
+  'in-list-open': () => ({
+    base: [shape('dp-frame', rect(10, 14, 136, 122, 8)), ...carton(22, 28), ...carton(86, 28), ...carton(22, 94)],
+    off: [...carton(86, 94, 'chosen'), tick(104, 76)],
+    on: carton(182, 64, 'chosen'),
   }),
   'in-time': () => ({
     base: [

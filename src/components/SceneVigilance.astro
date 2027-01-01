@@ -50,7 +50,6 @@ import {
   carton,
   ellipse,
   person as sharedPerson,
-  personGhost,
   pill,
   r,
   redCell,
@@ -96,8 +95,11 @@ const SPIKES = [
   [-21, -12],
   [-7, -9],
 ];
+const spikes = (cx: number, cy: number, s: number): string => `M${SPIKES.map(([x, y]) => `${r(cx + x! * s)} ${r(cy + y! * s)}`).join('L')}z`;
+/** The outline of a case that is missing from a record. */
+const ghostStar = (cx: number, cy: number, s = 1): Shape => shape('vg-ghost', spikes(cx, cy, s));
 const star = (cx: number, cy: number, s = 1): Shape[] => [
-  shape('toxic', `M${SPIKES.map(([x, y]) => `${r(cx + x! * s)} ${r(cy + y! * s)}`).join('L')}z`),
+  shape('toxic', spikes(cx, cy, s)),
   shape('vg-toxic-core', disc(cx, cy, r(4.5 * s))),
 ];
 
@@ -106,9 +108,6 @@ const star = (cx: number, cy: number, s = 1): Shape[] => [
 const SCALE = 0.455;
 const headY = (cy: number, s: number): number => r(cy - 7.2 * s);
 const person = (cx: number, cy: number, s = 1): Shape[] => sharedPerson(cx, headY(cy, s), { k: Math.round(SCALE * s * 100) / 100 });
-/** The outline of a person who is missing from a record. */
-// The shared outline, with dashes fine enough for a person this small.
-const ghost = (cx: number, cy: number, s = 1): Shape => shape('vg-ghost', personGhost(cx, headY(cy, s), Math.round(SCALE * s * 100) / 100).d);
 const smallBody = (cx: number, cy: number, s: number): string => {
   const k = SCALE * s;
   const y = cy - 7.2 * s;
@@ -151,7 +150,7 @@ function group(cases: number[], shown: number[], missing: number[] = []): Shape[
       people.map((k) => GRID[k]!),
       0.85,
     ),
-    ...missing.map((k) => ghost(GRID[k]![0], GRID[k]![1], 0.85)),
+    ...missing.map((k) => ghostStar(GRID[k]![0], GRID[k]![1], 0.5)),
     ...cases.flatMap((k) => star(GRID[k]![0], GRID[k]![1], 0.5)),
   ];
 }
