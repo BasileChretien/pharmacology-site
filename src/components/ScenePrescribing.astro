@@ -320,7 +320,7 @@ function field(frame: Shape): Picture {
 // A field that holds more than medicines: five columns of two, each column one kind of product.
 // The profession's frame takes the last three columns; the prescriber's field stays, in dashes.
 type Product = 'capsule' | 'cane' | 'tube' | 'dressing';
-const COLUMNS = [18, 62, 106, 150, 194];
+const COLUMNS = [17, 61, 105, 149, 193];
 function product(kind: Product, x: number, y: number): Shape[] {
   if (kind === 'capsule') return pill(x, y);
   const cy = y + 7;
@@ -335,7 +335,7 @@ function mixedField(kinds: Product[]): Picture {
   return {
     base: [],
     off: [rect('target', 12, 26, 216, 98, 8), ...items],
-    on: [rect('p-ghost', 12, 26, 216, 98, 8), rect('target', 98, 32, 124, 86, 8), ...items],
+    on: [rect('p-ghost', 12, 26, 216, 98, 8), rect('target', 97, 32, 127, 86, 8), ...items],
   };
 }
 /** A pen whose tip is at (x, y): the mention has just been written. */
@@ -411,7 +411,7 @@ const PICTURES: Record<string, Picture> = {
   'rx-field-wide-mid': field(rect('target', 12, 26, 108, 98, 8)),
   'rx-field-wide-narrow': field(rect('target', 16, 32, 46, 38, 8)),
   'rx-field-devices': mixedField(['capsule', 'capsule', 'capsule', 'cane', 'cane']),
-  'rx-field-topicals': mixedField(['capsule', 'capsule', 'tube', 'dressing', 'dressing']),
+  'rx-field-topicals': mixedField(['capsule', 'tube', 'tube', 'dressing', 'dressing']),
   'rx-act-prescribe': {
     base: bust(58, 42, 'doctor', 1.5),
     off: [sheetGhost(128, 30, 62, 86)],
