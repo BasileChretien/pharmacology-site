@@ -4,14 +4,14 @@ questions:
   - id: q-myoclonies
     type: qru
     tracks: [all]
-    stem: "Femme fictive de 18 ans. Sursauts des bras au réveil, une crise tonico-clonique après une nuit blanche. Quel premier traitement est adapté ?"
+    stem: "Femme fictive de 18 ans. Sursauts des bras au réveil, une crise tonico-clonique après une nuit blanche. Parmi ces quatre médicaments, lequel la HAS retient-elle en premier chez elle ?"
     options:
       - { text: "Carbamazépine" }
       - { text: "Valproate" }
       - { text: "Lamotrigine", correct: true }
       - { text: "Oxcarbazépine" }
-    explanation: "Tableau d'épilepsie myoclonique juvénile. Lamotrigine ou lévétiracétam. La lamotrigine peut parfois aggraver des myoclonies : on surveille. Carbamazépine et oxcarbazépine aggravent les myoclonies ; le valproate n'est pas un premier choix chez une femme qui peut être enceinte."
-    sources: [has-epilepsies-2020]
+    explanation: "Tableau d'épilepsie myoclonique juvénile. Lamotrigine ou lévétiracétam. La lamotrigine peut parfois aggraver des myoclonies : on surveille, et le neurologue peut préférer le lévétiracétam. Carbamazépine et oxcarbazépine aggravent les myoclonies ; le valproate n'est pas un premier choix chez une femme qui peut être enceinte."
+    sources: [has-epilepsies-2020, rcp-lamotrigine]
 
   - id: q-absences
     type: qrm
@@ -25,90 +25,6 @@ questions:
     explanation: "La HAS cite aussi l'oxcarbazépine, la prégabaline et la vigabatrine. L'éthosuximide est le premier choix."
     sources: [has-epilepsies-2020]
 
-  - id: q-eruption
-    type: qru
-    tracks: [all]
-    stem: "Homme fictif sous lamotrigine depuis quatre semaines. Plaques rouges, 39 °C, plaies dans la bouche. Que dites-vous ?"
-    options:
-      - { text: "Allez aux urgences maintenant, avec la boîte", correct: true }
-      - { text: "Prenez un antihistaminique et rappelez demain" }
-      - { text: "Continuez : l'éruption du début est presque toujours bénigne" }
-      - { text: "Baissez la dose de moitié et attendez le rendez-vous" }
-    explanation: "Syndrome de Stevens-Johnson possible. Il ne prend pas la dose suivante : l'arrêt précoce améliore le pronostic. Aux urgences, on remplace le médicament pour éviter une crise."
-    sources: [rcp-lamotrigine, rcp-carbamazepine]
-
-  - id: q-lamo-vpa
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "On ajoute la lamotrigine chez une adulte fictive déjà sous valproate. Pourquoi commencer à 12,5 mg par jour (25 mg un jour sur deux) ?"
-    options:
-      - { text: "Le valproate détruit la lamotrigine" }
-      - { text: "Le valproate freine l'élimination de la lamotrigine", correct: true }
-      - { text: "La lamotrigine empêche d'absorber le valproate" }
-      - { text: "Les deux se fixent sur le même récepteur GABA" }
-    explanation: "Il inhibe sa glucuronisation : le taux monte, et le risque d'éruption grave aussi."
-    sources: [rcp-lamotrigine]
-
-  - id: q-inducteurs
-    type: qrm
-    tracks: [all]
-    stem: "Quels antiépileptiques peuvent faire échouer une contraception hormonale en accélérant sa destruction ?"
-    options:
-      - { text: "Carbamazépine", correct: true }
-      - { text: "Lévétiracétam" }
-      - { text: "Oxcarbazépine", correct: true }
-      - { text: "Phénytoïne", correct: true }
-    explanation: "Ce sont des inducteurs enzymatiques, comme le phénobarbital. L'oxcarbazépine est un inducteur plus faible, mais elle rend aussi la pilule inefficace. Le topiramate peut en diminuer l'efficacité. Avec la carbamazépine : un DIU, ou deux méthodes dont une barrière ; le préservatif seul ne suffit pas. Le lévétiracétam a peu d'échanges avec les autres."
-    sources: [rcp-carbamazepine, rcp-phenytoine, rcp-oxcarbazepine, rcp-topiramate]
-
-  - id: q-penem
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Homme fictif sous valproate, hospitalisé pour une infection. Quel antibiotique fait chuter son taux de valproate ?"
-    options:
-      - { text: "Amoxicilline" }
-      - { text: "Gentamicine" }
-      - { text: "Vancomycine" }
-      - { text: "Méropénem", correct: true }
-    explanation: "C'est un carbapénème : baisse de 60 à 100 % en deux jours environ."
-    sources: [rcp-valproate-lp]
-
-  - id: q-reprise
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Patiente fictive sous lamotrigine 200 mg par jour. Elle n'en a pas pris depuis un mois. Comment reprend-on ?"
-    options:
-      - { text: "Directement à 200 mg" }
-      - { text: "À 100 mg, puis 200 mg le lendemain" }
-      - { text: "À petite dose, avec la montée du début", correct: true }
-      - { text: "On ne peut plus jamais la reprendre" }
-    explanation: "Au-delà de cinq demi-vies, le schéma recommence. Reprendre haut expose à l'éruption grave."
-    sources: [rcp-lamotrigine]
-
-  - id: q-humeur
-    type: qru
-    tracks: [all]
-    stem: "Deux semaines après le début d'un antiépileptique, un homme fictif devient irritable et agressif. Lequel est le plus évocateur ?"
-    options:
-      - { text: "Éthosuximide" }
-      - { text: "Lévétiracétam", correct: true }
-      - { text: "Oxcarbazépine" }
-      - { text: "Phénytoïne" }
-    explanation: "Son RCP décrit irritabilité et agressivité. On en parle au neurologue, sans arrêter seul."
-    sources: [ema-keppra]
-
-  - id: q-gabapentine-rein
-    type: qrm
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Patient fictif, clairance à 35 mL/min. Pour quels antiépileptiques la dose maximale dépend-elle de cette clairance ?"
-    options:
-      - { text: "Gabapentine", correct: true }
-      - { text: "Lévétiracétam", correct: true }
-      - { text: "Prégabaline", correct: true }
-      - { text: "Éthosuximide" }
-    explanation: "Les trois premiers partent par le rein : leurs RCP donnent un tableau de doses selon la clairance. L'éthosuximide est surtout transformé par le foie."
-    sources: [rcp-gabapentine-g, ema-keppra, ema-lyrica, rcp-ethosuximide]
-
   - id: q-echec
     type: qru
     tracks: [medecine, pharmacie, infirmier]
@@ -121,70 +37,50 @@ questions:
     explanation: "Deux échecs suffisent à la définition. Le centre discute aussi la chirurgie. Une bithérapie est possible en attendant."
     sources: [has-epilepsies-2020]
 
-  - id: q-depart-mgkg
-    type: calcul
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Adulte fictif de 50 kg. Le valproate est prescrit à 10 mg/kg par jour pour commencer, en deux prises égales. Quelle dose par prise, en mg ?"
-    answer: "250"
-    explanation: "10 × 50 = 500 mg par jour, soit 250 mg par prise : un demi-comprimé sécable de 500 mg."
-    sources: [rcp-valproate-lp]
-
-  - id: q-hugo-relais
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "Femme fictive sous carbamazépine pour des crises focales. On ajoute la lamotrigine pour la remplacer. Elle ne prend rien d'autre. Que se passe-t-il quand la carbamazépine est retirée ?"
-    options:
-      - { text: "La lamotrigine baisse : il faut augmenter la dose" }
-      - { text: "Rien : les deux médicaments s'ignorent" }
-      - { text: "La lamotrigine monte : on réévalue sa dose", correct: true }
-      - { text: "La lamotrigine disparaît en une journée" }
-    explanation: "La carbamazépine détruisait la lamotrigine. Sans elle, sa demi-vie passe d'environ 14 à 33 heures : elle s'accumule."
-    sources: [rcp-lamotrigine]
-
-  - id: q-phenytoine-taux
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "Homme fictif sous phénytoïne, 11 mg/L, encore quelques crises. On envisage d'augmenter d'un tiers. Que craint-on ?"
-    options:
-      - { text: "Une hausse d'un tiers du taux, sans plus" }
-      - { text: "Un taux qui bondit bien au-delà d'un tiers", correct: true }
-      - { text: "Un taux qui baisse par auto-induction seule" }
-      - { text: "Aucun changement avant six mois" }
-    explanation: "Cinétique non linéaire : près du haut de la zone (5 à 12 mg/L chez l'adulte), le foie est presque débordé. On avance par très petites marches."
-    sources: [rcp-phenytoine, loscher-2021]
-
-  - id: q-extraction-vpa
-    type: qrm
-    tracks: [odontologie, infirmier, medecine, pharmacie]
-    stem: "Extraction prévue chez un homme fictif sous valproate, épilepsie mal contrôlée. Quelles précautions sont justes ?"
-    options:
-      - { text: "Demander les plaquettes et la coagulation avant le geste", correct: true }
-      - { text: "Éviter le tramadol pour la douleur", correct: true }
-      - { text: "Suspendre le valproate deux jours avant" }
-      - { text: "Vérifier qu'il a pris ses comprimés le matin", correct: true }
-    explanation: "Le valproate peut baisser les plaquettes. Le tramadol abaisse le seuil des crises. On n'interrompt pas l'antiépileptique."
-    sources: [rcp-valproate-lp, rcp-tramadol]
-
-  - id: q-phenytoine-albumine
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "Femme fictive de 78 ans sous phénytoïne, dénutrie, albumine basse. Elle titube et ses yeux battent. Phénytoïne totale : 9 mg/L (repère 5 à 12). Que fait-on d'abord ?"
-    options:
-      - { text: "On écarte la phénytoïne : le taux total est dans la zone" }
-      - { text: "On augmente la dose, car l'albumine basse fait baisser son effet" }
-      - { text: "On mesure la phénytoïne libre : le taux total peut tromper", correct: true }
-      - { text: "On redose la phénytoïne totale dans trois mois" }
-    explanation: "Seule la part libre agit. Quand l'albumine est basse, cette part augmente alors que le taux total paraît normal : une surdose reste possible."
-    sources: [rcp-fosphenytoine, rcp-phenytoine]
-
-  - id: q-idees-suicidaires
+  - id: q-debut-main
     type: qru
     tracks: [all]
-    stem: "Homme fictif sous topiramate depuis un mois. Il vous dit qu'il pense à mourir. Il n'a ni projet précis, ni moyen à portée de main. Que faites-vous ?"
+    stem: "Un homme fictif fait une grande crise. Sa femme raconte : « Sa main gauche a tremblé d'abord, puis il est tombé. » Qu'en conclure ?"
     options:
-      - { text: "Je lui dis d'arrêter le topiramate dès ce soir" }
-      - { text: "J'organise un avis médical le jour même et je donne le 3114", correct: true }
-      - { text: "Je le note pour le rendez-vous du mois prochain" }
-      - { text: "Je n'en parle pas, pour ne pas lui donner l'idée" }
-    explanation: "Tous les antiépileptiques exposent à une légère hausse des idées suicidaires. On pose la question, on fait voir un médecin le jour même (conseil du site). Avec un projet précis ou un moyen à portée de main : le 15. L'arrêt brutal expose aux crises."
-    sources: [rcp-topiramate, sante-fr-crise]
+      - { text: "Les deux côtés du cerveau se sont déchargés en même temps dès le début" }
+      - { text: "La crise a sans doute commencé dans une zone du cerveau", correct: true }
+      - { text: "C'est une absence" }
+      - { text: "Ce n'est pas une crise d'épilepsie" }
+    explanation: "Une crise focale peut s'étendre à tout le cerveau. C'est le début qui renseigne."
+    sources: [epilepsie-france-crise]
+
+  - id: q-premiere-crise
+    type: qru
+    tracks: [all]
+    stem: "Première crise non provoquée chez une adulte fictive, pendant le sommeil, avec une anomalie nette à l'EEG. Que peut-on proposer ?"
+    options:
+      - { text: "Un traitement dès maintenant", correct: true }
+      - { text: "Attendre une deuxième crise, comme toujours" }
+      - { text: "Deux médicaments à petite dose" }
+      - { text: "Un traitement seulement si elle conduit" }
+    explanation: "Le risque de récidive est élevé : on peut traiter dès la première crise, avec un seul médicament."
+    sources: [has-epilepsies-2020]
+
+  - id: q-ethosuximide-seul
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adolescent fictif : absences et crises tonico-cloniques. Pourquoi l'éthosuximide seul ne suffit-il pas ?"
+    options:
+      - { text: "Il aggrave les absences" }
+      - { text: "Il est réservé à l'adulte" }
+      - { text: "Il ne protège pas des crises tonico-cloniques", correct: true }
+      - { text: "Il bloque le canal sodique" }
+    explanation: "Il agit sur les absences, pas sur les crises tonico-cloniques : seul, il peut même les rendre plus fréquentes. Chez l'adolescent, on commence par la lamotrigine."
+    sources: [has-epilepsies-2020, rcp-ethosuximide]
+
+  - id: q-levier-gaba
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Quel antiépileptique bloque l'enzyme qui détruit le GABA ?"
+    options:
+      - { text: "La lamotrigine" }
+      - { text: "Le lévétiracétam" }
+      - { text: "L'éthosuximide" }
+      - { text: "La vigabatrine", correct: true }
+    explanation: "Elle bloque la GABA-transaminase : il reste plus de GABA, et le neurone se calme."
+    sources: [loscher-2021]

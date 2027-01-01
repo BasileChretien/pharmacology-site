@@ -1,0 +1,110 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-inducteurs
+    type: qrm
+    tracks: [all]
+    stem: "Quels antiépileptiques peuvent faire échouer une contraception hormonale en accélérant sa destruction ?"
+    options:
+      - { text: "Carbamazépine", correct: true }
+      - { text: "Lévétiracétam" }
+      - { text: "Oxcarbazépine", correct: true }
+      - { text: "Phénytoïne", correct: true }
+    explanation: "Ce sont des inducteurs enzymatiques, comme le phénobarbital. L'oxcarbazépine est un inducteur plus faible, mais elle rend aussi la pilule inefficace. Le topiramate peut en diminuer l'efficacité. Avec la carbamazépine : un DIU, ou deux méthodes dont une barrière ; le préservatif seul ne suffit pas. Le lévétiracétam a peu d'échanges avec les autres."
+    sources: [rcp-carbamazepine, rcp-phenytoine, rcp-oxcarbazepine, rcp-topiramate]
+
+  - id: q-penem
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif sous valproate, hospitalisé pour une infection. Quel antibiotique fait chuter son taux de valproate ?"
+    options:
+      - { text: "Amoxicilline" }
+      - { text: "Gentamicine" }
+      - { text: "Vancomycine" }
+      - { text: "Méropénem", correct: true }
+    explanation: "C'est un carbapénème : baisse de 60 à 100 % en deux jours environ."
+    sources: [rcp-valproate-lp]
+
+  - id: q-hugo-relais
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Femme fictive sous carbamazépine pour des crises focales. On ajoute la lamotrigine pour la remplacer. Elle ne prend rien d'autre. Que se passe-t-il quand la carbamazépine est retirée ?"
+    options:
+      - { text: "La lamotrigine baisse : il faut augmenter la dose" }
+      - { text: "Rien : les deux médicaments s'ignorent" }
+      - { text: "La lamotrigine monte : on réévalue sa dose", correct: true }
+      - { text: "La lamotrigine disparaît en une journée" }
+    explanation: "La carbamazépine détruisait la lamotrigine. Sans elle, la demi-vie de la lamotrigine passe d'environ 14 à 33 heures : la lamotrigine s'accumule."
+    sources: [rcp-lamotrigine]
+
+  - id: q-apixaban
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous apixaban pour une fibrillation auriculaire, un homme fictif reçoit une première ordonnance de carbamazépine. Que craint-on ?"
+    options:
+      - { text: "Un saignement : l'apixaban monte" }
+      - { text: "Une crise : la carbamazépine baisse" }
+      - { text: "Rien de particulier" }
+      - { text: "Un caillot : l'apixaban baisse", correct: true }
+    explanation: "La carbamazépine est un inducteur : l'apixaban est détruit plus vite. Association déconseillée. On appelle le prescripteur avant de délivrer."
+    sources: [ema-eliquis, rcp-carbamazepine]
+
+  - id: q-lamo-oxcarbazepine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On ajoute la lamotrigine chez une adulte fictive sous oxcarbazépine, sans valproate. Quel départ ?"
+    options:
+      - { text: "50 mg par jour" }
+      - { text: "25 mg par jour", correct: true }
+      - { text: "25 mg un jour sur deux" }
+      - { text: "200 mg par jour" }
+    explanation: "On ne double pas avec l'oxcarbazépine. Le départ doublé ne vaut qu'avec la carbamazépine, la phénytoïne, le phénobarbital et la primidone."
+    sources: [rcp-lamotrigine]
+
+  - id: q-pilule-urgence
+    type: qru
+    tracks: [all]
+    stem: "Sous carbamazépine, une femme fictive a eu hier un rapport non protégé. Quelle contraception d'urgence proposer d'abord ?"
+    options:
+      - { text: "Un DIU au cuivre", correct: true }
+      - { text: "L'ulipristal" }
+      - { text: "Le lévonorgestrel 1,5 mg" }
+      - { text: "Le lévonorgestrel 3 mg, même si le DIU est possible" }
+    explanation: "L'inducteur peut faire échouer le comprimé. Le DIU au cuivre n'est pas concerné : il se pose dans les 5 jours. À défaut : lévonorgestrel 3 mg dans les 72 heures."
+    sources: [has-epilepsies-2020, contraception-cngof-2018, rcp-norlevo]
+
+  - id: q-attestation
+    type: qru
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Au comptoir, une femme fictive de 26 ans présente une ordonnance de valproate sans attestation valable. Que faites-vous ?"
+    options:
+      - { text: "Je délivre, elle la rapportera" }
+      - { text: "Je ne délivre pas, et je lui dis de prendre rendez-vous" }
+      - { text: "Je ne délivre pas en l'état, et j'appelle aussitôt le prescripteur ou un médecin de garde", correct: true }
+      - { text: "Je lui dis d'arrêter le valproate" }
+    explanation: "Pas de délivrance en l'état, mais un arrêt brutal est dangereux. Elle ne repart pas sans solution pour ce soir (conseil du site)."
+    sources: [ansm-valproate-2025, ansm-valproate-pharmacien-2025]
+
+  - id: q-pilule-lamotrigine
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive bien équilibrée sous lamotrigine commence une pilule avec œstrogènes, sans en parler. Que risque-t-elle ?"
+    options:
+      - { text: "Des crises : la lamotrigine baisse", correct: true }
+      - { text: "Une surdose : la lamotrigine monte" }
+      - { text: "Un échec certain de la pilule" }
+      - { text: "Rien" }
+    explanation: "Les œstrogènes divisent la lamotrigine par deux. À l'arrêt de la pilule, c'est l'inverse : elle double."
+    sources: [rcp-lamotrigine]
+
+  - id: q-tramadol-controlee
+    type: qru
+    tracks: [all]
+    stem: "Extraction douloureuse chez une femme fictive, épileptique, sans crise depuis trois ans. Peut-on lui prescrire du tramadol ?"
+    options:
+      - { text: "Oui : son épilepsie est contrôlée" }
+      - { text: "Oui, à demi-dose" }
+      - { text: "Seulement en cas de nécessité absolue", correct: true }
+      - { text: "Oui, si elle saute une prise d'antiépileptique" }
+    explanation: "Il favorise les crises. Il est contre-indiqué si l'épilepsie n'est pas contrôlée ; même contrôlée, son RCP le réserve à la nécessité absolue. On cherche d'abord un autre antalgique."
+    sources: [rcp-tramadol]
