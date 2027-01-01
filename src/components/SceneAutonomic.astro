@@ -14,6 +14,7 @@ export const AUTONOMIC_SCENES = [
   'bronchus-mid-wide',
   'bronchus-mid-narrow',
   'vessel-mid-narrow',
+  'vessel-drug-mid-narrow',
   'vessel-mid-wide',
   'pupil-large-small',
   'pupil-mid-large',
@@ -80,11 +81,12 @@ const heart = HEARTS[name];
 // Tubes: a bronchus or a vessel cut along its length, with the half-height of its opening in each state.
 const OPENINGS = { narrow: 9, mid: 20, wide: 32 };
 type Opening = keyof typeof OPENINGS;
-const TUBES: Record<string, { vessel: boolean; states: [Opening, Opening] }> = {
+const TUBES: Record<string, { vessel: boolean; states: [Opening, Opening]; drug?: boolean }> = {
   'bronchus-wide-narrow': { vessel: false, states: ['wide', 'narrow'] },
   'bronchus-mid-wide': { vessel: false, states: ['mid', 'wide'] },
   'bronchus-mid-narrow': { vessel: false, states: ['mid', 'narrow'] },
   'vessel-mid-narrow': { vessel: true, states: ['mid', 'narrow'] },
+  'vessel-drug-mid-narrow': { vessel: true, states: ['mid', 'narrow'], drug: true },
   'vessel-mid-wide': { vessel: true, states: ['mid', 'wide'] },
 };
 const tube = TUBES[name];
@@ -126,6 +128,13 @@ function bronchus(opening: Opening): Shape[] {
     ...wallArrows(opening),
   ];
 }
+// A drug injected beside the vessel: five capsules in each state, around the vessel (still in
+// place) or inside it (carried away by the blood). Fewer are inside once the vessel is narrow.
+const DRUG: Partial<Record<Opening, [number, number][]>> = {
+  mid: [[30, 16], [176, 120], [30, 59], [104, 77], [182, 60]],
+  narrow: [[30, 16], [170, 16], [52, 120], [176, 120], [150, 68]],
+};
+const drugAround = (opening: Opening): Shape[] => (DRUG[opening] ?? []).flatMap(([x, y]) => pill(x, y));
 const ROWS: Record<Opening, number[]> = { narrow: [0], mid: [-9, 9], wide: [-19, 0, 19] };
 function vessel(opening: Opening): Shape[] {
   const h = OPENINGS[opening];
@@ -288,7 +297,8 @@ function pictureOf(): Picture | undefined {
   if (heart) return { base: HEART, off: [trace(heart[0])], on: [trace(heart[1])] };
   if (tube) {
     const draw = tube.vessel ? vessel : bronchus;
-    return { base: tube.vessel ? [shape('stroma', 'M-2 -2H242V152H-2z')] : [], off: draw(tube.states[0]), on: draw(tube.states[1]) };
+    const state = (opening: Opening): Shape[] => [...draw(opening), ...(tube.drug ? drugAround(opening) : [])];
+    return { base: tube.vessel ? [shape('stroma', 'M-2 -2H242V152H-2z')] : [], off: state(tube.states[0]), on: state(tube.states[1]) };
   }
   if (pupil) return { base: EYE, off: eyeState(pupil[0]), on: eyeState(pupil[1]) };
   if (gut) return { base: [], off: gut[0] ? MOVING : STILL, on: gut[1] ? MOVING : STILL };

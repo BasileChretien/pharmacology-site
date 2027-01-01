@@ -11,6 +11,8 @@
 export const PRESCRIBING_SCENES = [
   'rx-field-wide-mid',
   'rx-field-wide-narrow',
+  'rx-field-devices',
+  'rx-field-topicals',
   'rx-act-prescribe',
   'rx-act-renew',
   'rx-act-adapt',
@@ -273,14 +275,16 @@ const page = (): Shape[] => sheet(...PAGE, { lines: 0, sign: false });
 interface Zone {
   frame: [number, number, number, number];
   lines: string[];
+  /** Where the pen stops: the end of what was written. */
+  end: [number, number];
 }
 const ZONES: Record<string, Zone> = {
-  head: { frame: [78, 15, 54, 31], lines: ['M83 23h42', 'M83 31h34', 'M83 39h38'] },
-  date: { frame: [121, 48, 41, 12], lines: ['M126 54h31'] },
-  patient: { frame: [78, 61, 72, 12], lines: ['M83 67h62'] },
-  drug: { frame: [78, 76, 84, 23], lines: ['M83 83h74', 'M83 92h56'] },
-  duration: { frame: [78, 102, 56, 12], lines: ['M83 108h46'] },
-  sign: { frame: [118, 116, 44, 20], lines: [] },
+  head: { frame: [78, 15, 54, 31], lines: ['M83 23h42', 'M83 31h34', 'M83 39h38'], end: [123, 38] },
+  date: { frame: [121, 48, 41, 12], lines: ['M126 54h31'], end: [159, 53] },
+  patient: { frame: [78, 61, 72, 12], lines: ['M83 67h62'], end: [147, 66] },
+  drug: { frame: [78, 76, 84, 23], lines: ['M83 83h74', 'M83 92h56'], end: [141, 91] },
+  duration: { frame: [78, 102, 56, 12], lines: ['M83 108h46'], end: [131, 107] },
+  sign: { frame: [118, 116, 44, 20], lines: [], end: [158, 125] },
 };
 const signature = (c = 'p-sign'): Shape => scribble(125, 127, 6, c);
 function zoned(zone: string): Picture {
@@ -292,7 +296,7 @@ function zoned(zone: string): Picture {
   return {
     base: [...page(), ...others, ...(zone === 'sign' ? [] : [signature()])],
     off: [rect('rx-dash', ...frame, 2)],
-    on: [rect('rx-hi', ...frame, 2), ...(picked?.lines ?? []).map((d) => S('rx-ink', d)), ...(zone === 'sign' ? [signature('rx-ink')] : [])],
+    on: [rect('rx-hi', ...frame, 2), ...(picked?.lines ?? []).map((d) => S('rx-ink', d)), ...(zone === 'sign' ? [signature('rx-ink')] : []), ...(picked ? pen(...picked.end) : [])],
   };
 }
 
@@ -312,6 +316,33 @@ const capsules = (): Shape[] => GRID.flatMap(([x, y]) => pill(x, y));
 function field(frame: Shape): Picture {
   return { base: [], off: [rect('target', 12, 26, 216, 98, 8), ...capsules()], on: [frame, ...capsules()] };
 }
+
+// A field that holds more than medicines: five columns of two, each column one kind of product.
+// The profession's frame takes the last three columns; the prescriber's field stays, in dashes.
+type Product = 'capsule' | 'cane' | 'tube' | 'dressing';
+const COLUMNS = [18, 62, 106, 150, 194];
+function product(kind: Product, x: number, y: number): Shape[] {
+  if (kind === 'capsule') return pill(x, y);
+  const cy = y + 7;
+  if (kind === 'cane') return [S('rx-cane', `M${x + 9} ${cy + 15}V${cy - 8}a6 6 0 0 1 12 0v3`)];
+  if (kind === 'tube') {
+    return [S('rx-tube', `M${x} ${cy - 7}h3v14h-3zM${x + 3} ${cy - 6}h14l4 4v4l-4 4h-14z`), S('rx-cap', box(x + 21, cy - 3, 5, 6, 1))];
+  }
+  return [S('rx-dressing', box(x, cy - 6, 26, 12, 6)), S('rx-pad', box(x + 8, cy - 4, 10, 8, 1))];
+}
+function mixedField(kinds: Product[]): Picture {
+  const items = COLUMNS.flatMap((x, i) => [44, 92].flatMap((y) => product(kinds[i] ?? 'capsule', x, y)));
+  return {
+    base: [],
+    off: [rect('target', 12, 26, 216, 98, 8), ...items],
+    on: [rect('p-ghost', 12, 26, 216, 98, 8), rect('target', 98, 32, 124, 86, 8), ...items],
+  };
+}
+/** A pen whose tip is at (x, y): the mention has just been written. */
+const pen = (x: number, y: number): Shape[] => [
+  S('rx-pen', `M${x} ${y}l2 -7l14 -14l5 5l-14 14z`),
+  S('rx-pen-tip', `M${x} ${y}l2 -7l5 5z`),
+];
 
 const QR = [0, 1, 2, 4, 5, 9, 10, 12, 14, 16, 17, 20, 22, 23, 24];
 const qr = (x: number, y: number): Shape[] => [rect('rx-qr-frame', x - 3, y - 3, 40, 40, 2), ...QR.map((k) => rect('rx-qr', x + (k % 5) * 7, y + Math.floor(k / 5) * 7, 6, 6))];
@@ -379,6 +410,8 @@ const bigCarton = (x: number, band: Band): Shape[] => [...carton(x, 42, { w: 76,
 const PICTURES: Record<string, Picture> = {
   'rx-field-wide-mid': field(rect('target', 12, 26, 108, 98, 8)),
   'rx-field-wide-narrow': field(rect('target', 16, 32, 46, 38, 8)),
+  'rx-field-devices': mixedField(['capsule', 'capsule', 'capsule', 'cane', 'cane']),
+  'rx-field-topicals': mixedField(['capsule', 'capsule', 'tube', 'dressing', 'dressing']),
   'rx-act-prescribe': {
     base: bust(58, 42, 'doctor', 1.5),
     off: [sheetGhost(128, 30, 62, 86)],
@@ -454,7 +487,8 @@ const PICTURES: Record<string, Picture> = {
   'rx-same-active': {
     base: BRANDS.flatMap(([x, band]) => brandCarton(x, band)),
     off: [S('rx-ink', 'M25 62h36M25 72h22'), S('rx-ink', 'M104 70h28'), S('rx-ink', 'M175 58h18M175 68h36M175 78h26')],
-    on: BRANDS.flatMap(([x]) => pill(x + 14, 62)),
+    // One name for the three: the same capsule, and under it the same written line.
+    on: BRANDS.flatMap(([x]) => [...pill(x + 14, 58), S('rx-ink', `M${x + 11} 84h32`)]),
   },
   'rx-support-qr': {
     base: [...sheet(74, 10, 92, 130, { lines: 4, until: 0.52, sign: false }), scribble(84, 128, 5)],
