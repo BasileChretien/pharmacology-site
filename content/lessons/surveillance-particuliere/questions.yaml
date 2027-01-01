@@ -1,0 +1,95 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-surveillance
+    type: qru
+    tracks: [all]
+    stem: "Un médicament fictif peut provoquer des effets indésirables graves, que des prises de sang régulières permettent de repérer. Dans quelle catégorie de prescription restreinte son AMM peut-elle le classer pour imposer ces examens ?"
+    options:
+      - { text: "Médicament d'exception" }
+      - { text: "Médicament nécessitant une surveillance particulière pendant le traitement", correct: true }
+      - { text: "Médicament à prescription initiale hospitalière" }
+      - { text: "Médicament à prescription réservée à certains médecins spécialistes" }
+    explanation: "La catégorie « surveillance particulière pendant le traitement » se justifie par la gravité des effets indésirables possibles. La prescription est subordonnée à des examens périodiques, dont l'AMM indique la nature et le rythme. Les deux autres catégories de prescription restreinte disent qui prescrit ; elles peuvent s'y ajouter, mais n'imposent pas d'examens par elles-mêmes. Le médicament d'exception n'est pas une catégorie de prescription restreinte."
+    sources: [md-surv-criteres, md-surv-prescription, md-restreinte, md-exception]
+
+  - id: q-isotretinoine
+    type: qrm
+    tracks: [all]
+    stem: "Une patiente fictive de 22 ans prend de l'isotrétinoïne par la bouche, commencée par un dermatologue. Elle demande à son médecin généraliste de renouveler. Quelles affirmations sont exactes ?"
+    options:
+      - { text: "Le généraliste a le droit de renouveler", correct: true }
+      - { text: "Le test de grossesse sanguin doit être négatif et dater des 3 jours qui précèdent l'ordonnance", correct: true }
+      - { text: "L'ordonnance peut couvrir trois mois si le bilan du foie et des graisses du sang est normal" }
+      - { text: "Le pharmacien délivre au plus tard 7 jours après la prescription, après vérification du carnet-patiente", correct: true }
+      - { text: "La contraception peut s'arrêter le jour de la dernière prise" }
+    explanation: "Seule la première prescription est réservée aux dermatologues : tout médecin renouvelle. Chez une femme qui pourrait être enceinte, chaque ordonnance couvre un mois au plus, même si le bilan du foie et des graisses du sang est normal, et suppose un test de grossesse sanguin négatif dans les 3 jours qui précèdent. La contraception continue pendant au moins un mois après l'arrêt, car le risque de malformation persiste."
+    sources: [rcp-isotretinoine]
+
+  - id: q-clozapine-duree
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif, troisième semaine de clozapine. Il voudrait une ordonnance d'un mois. Que répond le psychiatre ?"
+    options:
+      - { text: "Une semaine seulement, jusqu'à la prochaine numération", correct: true }
+      - { text: "Un mois, si les neutrophiles sont normaux" }
+      - { text: "Trois mois, avec une numération au milieu" }
+      - { text: "Un mois, si le patient promet d'appeler en cas de fièvre" }
+    explanation: "L'ordonnance ne dépasse pas l'intervalle entre deux numérations. Pendant les 18 premières semaines, c'est une semaine."
+    sources: [rcp-clozapine]
+
+  - id: q-clozapine-angine
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive sous clozapine depuis un an. Mal à la gorge et 38,6 °C. Sa numération d'il y a dix jours était normale. Que fait-elle ?"
+    options:
+      - { text: "Du paracétamol, et elle attend la prochaine prise de sang" }
+      - { text: "Elle double la clozapine" }
+      - { text: "Un antibiotique qui lui reste" }
+      - { text: "Elle contacte son médecin tout de suite, avant le comprimé suivant, pour une numération immédiate", correct: true }
+    explanation: "Les neutrophiles peuvent chuter entre deux contrôles. Un résultat ancien ne rassure pas devant une fièvre."
+    sources: [rcp-clozapine]
+
+  - id: q-capecitabine-mention
+    type: qru
+    tracks: [all]
+    stem: "Ordonnance hospitalière fictive de capécitabine, première cure. Aucune mention de l'uracilémie. Que fait le pharmacien ?"
+    options:
+      - { text: "Il délivre, car l'ordonnance vient de l'hôpital" }
+      - { text: "Il délivre la moitié" }
+      - { text: "Il ne délivre pas et appelle le prescripteur", correct: true }
+      - { text: "Il délivre et demande le test plus tard" }
+    explanation: "Sans le résultat, la prescription et la délivrance ne sont pas permises. Si l'enzyme manque, la première cure peut tuer."
+    sources: [rcp-capecitabine]
+
+  - id: q-isotretinoine-date
+    type: calcul
+    tracks: [all]
+    stem: "Patiente fictive de 26 ans sous isotrétinoïne. Ordonnance signée le 5 mai. Jusqu'à quel jour de mai le pharmacien peut-il délivrer ? Donnez le numéro du jour."
+    answer: "12"
+    explanation: "Au plus tard 7 jours après la prescription : 5 + 7 = 12. Le 13 mai, il faut un nouveau test et une nouvelle ordonnance."
+    sources: [rcp-isotretinoine]
+
+  - id: q-capecitabine-160
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive, cancer du côlon. Uracilémie avant traitement : 160 ng/mL. Que décide l'oncologue ?"
+    options:
+      - { text: "Dose habituelle, avec une surveillance" }
+      - { text: "Dose réduite" }
+      - { text: "Pas de capécitabine", correct: true }
+      - { text: "Dose habituelle, avec un bain de bouche" }
+    explanation: "À 150 ng/mL ou plus, on craint un déficit complet en DPD. La première dose pourrait tuer : la capécitabine est contre-indiquée."
+    sources: [rcp-capecitabine]
+
+  - id: q-isotretinoine-homme
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 19 ans, isotrétinoïne depuis un mois. Que prévoit-on ?"
+    options:
+      - { text: "Rien : la surveillance ne concerne que les femmes" }
+      - { text: "Un test de grossesse" }
+      - { text: "Une numération chaque semaine" }
+      - { text: "Une prise de sang pour le foie et les graisses, et une question sur son humeur", correct: true }
+    explanation: "Le bilan du foie et des graisses du sang se fait avant, après un mois, puis tous les trois mois, chez tous. L'humeur se surveille chez tous aussi."
+    sources: [ansm-isotretinoine]

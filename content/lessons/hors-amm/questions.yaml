@@ -1,0 +1,123 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-classer-regime
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive porte, écrit par le prescripteur : « Prescription hors autorisation de mise sur le marché ». Que peut-on en déduire ?"
+    options:
+      - { text: "Le médicament n'a d'AMM dans aucune maladie" }
+      - { text: "L'ANSM a établi un protocole pour cet usage" }
+      - { text: "Il s'agit d'un mésusage" }
+      - { text: "Délivré à l'officine, le médicament ne sera pas remboursé", correct: true }
+    explanation: "C'est une prescription non conforme à l'AMM, faite en dehors d'un cadre de prescription compassionnelle : le médicament, délivré à l'officine, n'est pas remboursable. Il peut avoir une AMM dans une autre maladie. Si l'usage est approprié, ce n'est pas un mésusage. Le prescripteur qui prescrit hors AMM, hors CPC, porte cette mention sur l'ordonnance. Dans un cadre de prescription compassionnelle, la mention est « Prescription au titre d'un accès compassionnel en dehors du cadre d'une autorisation de mise sur le marché »."
+    sources: [onp-horsamm]
+
+  - id: q-hors-amm-conditions
+    type: qru
+    tracks: [all]
+    stem: "Il existe un médicament autorisé et approprié pour traiter la maladie d'un patient fictif. Son médecin peut-il lui prescrire à la place un autre médicament hors AMM, en dehors de tout cadre de prescription compassionnelle ?"
+    options:
+      - { text: "Non : la prescription hors AMM suppose l'absence d'alternative médicamenteuse appropriée disposant d'une AMM", correct: true }
+      - { text: "Oui, si le patient, bien informé, donne son accord et si l'ordonnance porte la mention" }
+      - { text: "Oui, s'il motive sa prescription dans le dossier médical" }
+      - { text: "Oui, si des études montrent que cet autre médicament est efficace dans cette maladie" }
+    explanation: "Hors cadre de prescription compassionnelle, un médicament ne peut être prescrit hors AMM qu'en l'absence d'alternative médicamenteuse appropriée disposant d'une AMM, et si le prescripteur le juge indispensable pour améliorer ou stabiliser l'état du patient. L'information du patient, la mention et la motivation sont des obligations qui s'ajoutent : elles ne remplacent pas ces conditions. Des études favorables ne suppriment pas non plus la première condition."
+    sources: [onp-horsamm]
+
+  - id: q-hors-amm-mesusage
+    type: qru
+    tracks: [all]
+    stem: "Selon les définitions de l'ANSM, qu'est-ce qui distingue un usage hors AMM d'un mésusage ?"
+    options:
+      - { text: "L'usage hors AMM est involontaire, le mésusage est voulu" }
+      - { text: "L'usage hors AMM est approprié au regard des données acquises de la science, le mésusage est inapproprié", correct: true }
+      - { text: "L'usage hors AMM est le fait du médecin, le mésusage celui du patient" }
+      - { text: "L'usage hors AMM est remboursé, le mésusage ne l'est pas" }
+    explanation: "Les deux sont des usages voulus et non conformes à l'autorisation. L'usage hors AMM est approprié au regard des données acquises de la science ; le mésusage, fait dans un but médical, est inapproprié."
+    sources: [ansm-bppv]
+
+  - id: q-hors-amm-dossier
+    type: qru
+    tracks: [medecine]
+    stem: "Où le prescripteur doit-il motiver une prescription hors AMM faite en dehors d'un cadre de prescription compassionnelle ?"
+    options:
+      - { text: "Dans un courrier à l'ANSM" }
+      - { text: "Dans le dossier médical du patient", correct: true }
+      - { text: "Sur le quatrième volet de l'ordonnance" }
+      - { text: "Nulle part : la mention sur l'ordonnance suffit" }
+    explanation: "Le prescripteur informe le patient, porte la mention sur l'ordonnance et motive sa prescription dans le dossier médical du patient. Dans un cadre de prescription compassionnelle, il motive aussi, et inscrit la procédure suivie."
+    sources: [onp-horsamm, ansm-put-modele]
+
+  - id: q-cpc
+    type: qru
+    tracks: [all]
+    stem: "Une ordonnance fictive porte la mention « Prescription au titre d'un accès compassionnel en dehors du cadre d'une autorisation de mise sur le marché ». Que peut-on en déduire ?"
+    options:
+      - { text: "L'usage suit un protocole de l'ANSM, et le médicament est pris en charge comme dans son AMM", correct: true }
+      - { text: "Le médicament n'est pas remboursable, puisque l'usage n'est pas prévu par l'AMM" }
+      - { text: "L'ANSM a donné une autorisation pour ce seul patient, désigné par son nom" }
+      - { text: "La HAS a autorisé un accès précoce, avant l'AMM" }
+    explanation: "C'est la mention d'une prescription dans un cadre de prescription compassionnelle (CPC). L'ANSM établit ce cadre, pour trois ans au plus, renouvelables, avec un protocole. Le médicament est alors pris en charge au même prix et au même taux que s'il était prescrit dans son AMM. L'autorisation pour un patient désigné par son nom est l'accès compassionnel (AAC), un autre dispositif. Le CPC a remplacé la recommandation temporaire d'utilisation (RTU) le 1er juillet 2021."
+    sources: [onp-horsamm, md-cpc-contexte, md-cpc-prescription, md-cpc-delivrance, ansm-aac, has-acces-precoce]
+
+  - id: q-hors-amm-pharmacien
+    type: qru
+    tracks: [pharmacie]
+    stem: "Une pharmacienne fictive reçoit une ordonnance portant la mention « Prescription hors autorisation de mise sur le marché ». Quelle conduite la fiche de l'Ordre des pharmaciens décrit-elle ?"
+    options:
+      - { text: "Refuser dans tous les cas, puisque le médicament n'est pas remboursable" }
+      - { text: "Délivrer sans analyse particulière, la responsabilité étant celle du prescripteur" }
+      - { text: "Analyser la demande au cas par cas, avec une vigilance renforcée ; un contact avec le prescripteur est fortement conseillé", correct: true }
+      - { text: "Remplacer le médicament par un autre, autorisé dans l'indication" }
+    explanation: "Le risque est plus grand hors AMM : le pharmacien redouble de vigilance dans son analyse, examine chaque demande pour elle-même, et la fiche lui conseille vivement d'appeler le prescripteur. S'il estime que la santé du patient l'exige, il refuse de délivrer, prévient aussitôt le prescripteur et inscrit ce refus sur l'ordonnance."
+    sources: [onp-horsamm]
+
+  - id: q-hors-amm-obligations
+    type: qrm
+    tracks: [all]
+    stem: "Une médecin fictive prescrit un médicament hors AMM, sans cadre de prescription compassionnelle. Aucun médicament autorisé ne convient, et elle juge celui-ci indispensable. Elle explique au patient que l'usage n'est pas prévu par l'AMM, qu'il n'y a pas d'alternative, et quels sont les risques, les contraintes et les bénéfices attendus. L'ordonnance porte seulement le médicament et sa posologie. Que lui reste-t-il à faire ?"
+    options:
+      - { text: "Informer le patient que le médicament ne sera pas remboursé à l'officine", correct: true }
+      - { text: "Écrire sur l'ordonnance « Prescription hors autorisation de mise sur le marché »", correct: true }
+      - { text: "Motiver sa prescription dans le dossier médical", correct: true }
+      - { text: "Demander l'accord de l'ANSM" }
+      - { text: "Utiliser une ordonnance de médicaments d'exception" }
+    explanation: "Quatre obligations : informer le patient de la non-conformité, des risques, des contraintes, des bénéfices et de l'absence d'alternative ; l'informer des conditions de prise en charge ; porter la mention sur l'ordonnance ; motiver dans le dossier médical. Elle n'a rempli que la première. Hors CPC, elle prescrit sous sa responsabilité ; l'ordonnance de médicaments d'exception est une autre règle, de remboursement."
+    sources: [onp-horsamm]
+
+  - id: q-tacrolimus-officine
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif présente à l'officine une ordonnance de dermatologue : tacrolimus 0,1 % pour un vitiligo, avec la mention de l'accès compassionnel. Que fait le pharmacien ?"
+    options:
+      - { text: "Il délivre : il a la pommade en rayon" }
+      - { text: "Il délivre, non remboursé" }
+      - { text: "Il refuse : c'est un mésusage" }
+      - { text: "Il oriente le patient vers une pharmacie à usage intérieur", correct: true }
+    explanation: "Dans le CPC, la délivrance passe par une PUI, même si l'officine délivre la même pommade contre l'eczéma."
+    sources: [md-cpc-delivrance, ansm-cpc-tacrolimus, ansm-put-tacrolimus]
+
+  - id: q-aac-aap-cpc
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif a une maladie rare et grave, sans traitement approprié. Son médecin hospitalier demande, pour lui seul, un médicament sans AMM en France. De quoi s'agit-il ?"
+    options:
+      - { text: "Un CPC, décidé par l'ANSM" }
+      - { text: "Une AAC, décidée par l'ANSM", correct: true }
+      - { text: "Une AAP, décidée par la HAS" }
+      - { text: "Une prescription hors AMM ordinaire" }
+    explanation: "Un seul patient, désigné par son nom : accès compassionnel (AAC). Le CPC concerne un groupe, et l'AAP un médicament présumé innovant, demandé par le laboratoire."
+    sources: [ansm-aac, ansm-cpc, has-acces-precoce]
+
+  - id: q-hors-amm-dose
+    type: qru
+    tracks: [all]
+    stem: "Une dentiste fictive veut prescrire un antibiotique dans son indication, mais à une dose plus forte que celle de l'AMM. Que doit-elle retenir ?"
+    options:
+      - { text: "C'est dans l'AMM, puisque la maladie est la bonne" }
+      - { text: "C'est interdit dans tous les cas" }
+      - { text: "Il suffit que le patient soit d'accord" }
+      - { text: "C'est hors AMM : mêmes conditions et mêmes obligations", correct: true }
+    explanation: "Une autre posologie suffit pour sortir de l'AMM. Il faut qu'aucun médicament autorisé ne convienne, et que celui-ci soit indispensable. Puis informer, écrire la mention et motiver."
+    sources: [cnom-cnop-horsamm-2020, onp-horsamm]
