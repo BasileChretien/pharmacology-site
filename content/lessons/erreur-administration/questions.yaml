@@ -1,0 +1,108 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious. Calculations use a fictitious
+# "médicament X": they are exercises, not dose recommendations.
+questions:
+  - id: q-erreur-patient-dabord
+    type: qru
+    tracks: [all]
+    stem: "Une infirmière fictive s'aperçoit que la perfusion en cours est celle d'un autre patient. Que fait-elle en premier, d'après la leçon ?"
+    options:
+      - { text: "Elle remplit la déclaration interne, pendant que les faits sont frais" }
+      - { text: "Elle arrête la perfusion, évalue le patient et appelle le médecin", correct: true }
+      - { text: "Elle jette la poche et l'étiquette, puis pose la bonne perfusion" }
+      - { text: "Elle attend de voir si un effet indésirable apparaît avant d'appeler" }
+    explanation: "Le patient d'abord : arrêter ce qui passe encore, évaluer son état, appeler tout de suite le médecin. Attendre peut faire perdre du temps : un antidote peut n'être utile que s'il est donné tôt. La poche et l'étiquette se gardent : elles disent ce que le patient a reçu. La déclaration vient ensuite, et elle est nécessaire même sans conséquence. Et l'autre patient ? On vérifie ce qu'il a reçu. L'ordre des gestes est celui que propose le site."
+    sources: [has-annonce-dommage-2011, has-flash-retranscription, has-administration]
+
+  - id: q-dose-recue
+    type: calcul
+    tracks: [all]
+    stem: "Exercice fictif. La prescription demande 20 mg de médicament X. L'ampoule contient 50 mg dans 10 mL. Une infirmière injecte toute l'ampoule par erreur. Combien de fois la dose prescrite le patient a-t-il reçue ?"
+    answer: "2,5"
+    explanation: "Le bon volume était 20 × 10 / 50 = 4 mL. Avec les 10 mL, le patient a reçu 50 mg, et 50 / 20 = 2,5. Ce chiffre se dit tout de suite au médecin : la quantité reçue compte pour décider de la suite."
+    sources: [has-administration, omedit-calcul-memo]
+
+  - id: q-erreur-rattrapee
+    type: qru
+    tracks: [all]
+    stem: "Avant d'entrer dans une chambre, une infirmière fictive s'aperçoit qu'elle a préparé le médicament d'un autre patient. Elle corrige : le patient ne reçoit rien d'erroné. Que demande le guide de la HAS ?"
+    options:
+      - { text: "Rien : l'erreur n'a pas atteint le patient" }
+      - { text: "D'en parler à la relève, sans trace écrite" }
+      - { text: "De déclarer cette erreur interceptée dans l'établissement", correct: true }
+      - { text: "D'attendre qu'elle se reproduise pour la signaler" }
+    explanation: "Une erreur arrêtée avant l'administration est interceptée ; le guide dit aussi « potentielle ». Il demande que les erreurs potentielles comme les erreurs avérées soient déclarées dans l'établissement : leur analyse sert à mettre en place des mesures de prévention."
+    sources: [has-administration]
+
+  - id: q-erreur-analyse
+    type: qru
+    tracks: [all]
+    stem: "Comment le guide de la HAS décrit-il l'analyse d'une erreur médicamenteuse ?"
+    options:
+      - { text: "Par le cadre du service, qui établit la part de faute de chacun" }
+      - { text: "Par le professionnel concerné, seul, qui rédige ses explications" }
+      - { text: "Par la pharmacie, et seulement si le patient a subi un dommage" }
+      - { text: "En équipe, sans chercher de coupable", correct: true }
+    explanation: "L'analyse est faite en groupe, par plusieurs disciplines et plusieurs professions, même si le patient n'a rien subi. Pour le guide, ne pas culpabiliser les personnes est indispensable pour rester objectif : on décrit les faits pour comprendre et agir, sans jugement sur les personnes."
+    sources: [has-administration]
+
+  - id: q-analyse-chaine
+    type: qrm
+    tracks: [infirmier]
+    stem: "Vignette fictive. Une infirmière calcule une dose de médicament X. Appelée au téléphone au milieu du calcul, elle reprend là où elle s'était arrêtée, remplit la seringue et la pose sans étiquette. Une collègue l'injecte au patient sans relire la prescription ; la dose était fausse. Parmi les propositions, quelles barrières décrites par le guide de la HAS ont manqué ?"
+    options:
+      - { text: "Recommencer la préparation après une interruption", correct: true }
+      - { text: "Étiqueter la préparation aussitôt", correct: true }
+      - { text: "Rapporter l'ampoule vide à la pharmacie" }
+      - { text: "Vérifier la concordance entre la préparation et la prescription avant d'administrer", correct: true }
+      - { text: "Faire signer le patient avant l'injection" }
+    explanation: "Parmi les propositions, trois barrières ont manqué. La préparation n'a pas été recommencée après l'interruption. La seringue n'a pas été étiquetée aussitôt, alors qu'un médicament sans étiquette doit être jeté. La concordance entre la préparation et la prescription n'a pas été vérifiée, alors que celle qui administrait n'avait pas préparé. Une autre barrière, absente de la liste, a manqué aussi : le calcul refait par un second professionnel, toujours demandé pour un injectable. L'erreur a atteint le patient : on s'occupe d'abord de lui et on appelle le médecin, puis on la déclare."
+    sources: [has-administration, has-flash-calcul]
+
+  - id: q-crpv
+    type: qru
+    tracks: [all]
+    stem: "Après une erreur de dose, une patiente fictive fait une hypoglycémie, vite corrigée. L'erreur a été déclarée dans l'établissement. Quelle déclaration reste-t-il à faire ?"
+    options:
+      - { text: "Aucune : la déclaration interne suffit" }
+      - { text: "Attendre de voir si cela se reproduit" }
+      - { text: "Déclarer l'effet indésirable au CRPV, immédiatement", correct: true }
+      - { text: "Écrire au fabricant pour qu'il le déclare" }
+    explanation: "L'hypoglycémie est un effet indésirable, même si elle vient d'une erreur. Le médecin, le chirurgien-dentiste, la sage-femme, le pharmacien et l'infirmier doivent le déclarer immédiatement au CRPV, en plus de la déclaration interne."
+    sources: [ansm-bppv, rfcrpv-infirmier-2023]
+
+  - id: q-informer
+    type: qru
+    tracks: [all]
+    stem: "Une dose trop forte a été donnée par erreur à un patient fictif. L'erreur est établie, et la cause n'est pas encore connue. Que lui dit le médecin, d'après la HAS ?"
+    options:
+      - { text: "Rien avant la fin de l'analyse" }
+      - { text: "Les faits connus, des regrets et des excuses pour ce qui s'est passé", correct: true }
+      - { text: "Que la pompe est sûrement en cause" }
+      - { text: "Que c'est la faute de l'infirmier" }
+    explanation: "L'information se donne de préférence dans les 24 heures, et au plus tard dans les 15 jours. On dit les faits connus et vérifiés, sans deviner la cause. On exprime des regrets et, l'erreur étant établie, on présente des excuses. On ne désigne personne."
+    sources: [has-annonce-dommage-2011, has-eias-2026]
+
+  - id: q-classer-erreur
+    type: qru
+    tracks: [all]
+    stem: "Un infirmier fictif s'aperçoit à midi que le comprimé de 8 heures n'a pas été donné. Comment appelle-t-on cette situation ?"
+    options:
+      - { text: "Un risque d'erreur : le patient n'a rien reçu" }
+      - { text: "Une erreur interceptée : rien de faux n'a été donné" }
+      - { text: "Une erreur avérée : une dose oubliée est une omission", correct: true }
+      - { text: "Ce n'est pas une erreur" }
+    explanation: "L'omission d'un acte est une erreur médicamenteuse, et elle a eu lieu. On la note avec son motif, on demande au prescripteur ou au pharmacien que faire de la dose, et on la déclare."
+    sources: [has-administration, ansm-erreurs]
+
+  - id: q-portail
+    type: qru
+    tracks: [all]
+    stem: "Après une erreur de dose dans une clinique fictive, une patiente fait un arrêt cardiaque, et elle est réanimée. Le soignant l'a déclaré dans l'établissement. Qui remplit le portail national, et quand ?"
+    options:
+      - { text: "Le patient, quand il le peut" }
+      - { text: "La direction de l'établissement, sans délai", correct: true }
+      - { text: "Personne : elle a survécu" }
+      - { text: "Le fabricant, dans les trois mois" }
+    explanation: "La vie de la patiente a été en danger, et c'était inattendu : c'est un événement grave associé aux soins. La direction le déclare sans délai sur le portail, qui le transmet à l'agence régionale de santé. L'effet indésirable suspecté se déclare aussi au CRPV."
+    sources: [has-eias-2026, ansm-bppv]

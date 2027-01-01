@@ -1,0 +1,99 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-dispensation
+    type: qrm
+    tracks: [all]
+    stem: "D'après le guide de la HAS, que comprend la dispensation, en plus de la délivrance du médicament ?"
+    options:
+      - { text: "L'analyse pharmaceutique de l'ordonnance", correct: true }
+      - { text: "La décision thérapeutique" }
+      - { text: "La préparation éventuelle des doses à administrer", correct: true }
+      - { text: "Les informations et conseils nécessaires au bon usage", correct: true }
+      - { text: "L'enregistrement de l'administration" }
+    explanation: "La dispensation est l'acte du pharmacien : elle associe à la délivrance l'analyse de l'ordonnance, la préparation éventuelle des doses et les informations de bon usage. La décision thérapeutique revient au prescripteur ; l'enregistrement fait partie de l'administration."
+    sources: [has-administration]
+
+  - id: q-acteurs
+    type: qru
+    tracks: [all]
+    stem: "Dans la répartition des rôles que donne le guide de la HAS, qui analyse et valide la prescription ?"
+    options:
+      - { text: "Le prescripteur lui-même" }
+      - { text: "L'infirmier" }
+      - { text: "Le préparateur en pharmacie" }
+      - { text: "Le pharmacien", correct: true }
+    explanation: "Le pharmacien analyse et valide la prescription, prépare et délivre. Le préparateur travaille sous son contrôle effectif. L'infirmier vérifie la prescription, prépare les doses et administre."
+    sources: [has-administration]
+
+  - id: q-aide-soignant
+    type: qru
+    tracks: [all]
+    stem: "Dans un service fictif, une infirmière demande à un aide-soignant de poser la perfusion d'antibiotique d'un patient, parce qu'elle est débordée. Est-ce possible ?"
+    options:
+      - { text: "C'est possible, si l'infirmière reste responsable et contrôle ensuite le débit" }
+      - { text: "C'est possible pour un antibiotique, mais pas pour un médicament à risque" }
+      - { text: "Non : l'aide-soignant aide à la prise des formes non injectables", correct: true }
+      - { text: "Non, sauf si le médecin du service est présent et donne son accord" }
+    explanation: "Sous la responsabilité de l'infirmier, l'aide-soignant aide à la prise des médicaments non injectables. Une perfusion est une forme injectable : l'arrêté du 26 juin 2026 la confie à l'infirmier, sur prescription, quel que soit le médicament."
+    sources: [ide-actes-2026, has-administration]
+
+  - id: q-aide-ou-acte
+    type: qru
+    tracks: [infirmier]
+    stem: "Dans un service fictif, un aide-soignant propose d'écraser lui-même les comprimés d'une patiente qui avale mal, pour faire gagner du temps à l'infirmière. Que répond l'OMéDIT Centre-Val de Loire ?"
+    options:
+      - { text: "Non : broyer est un acte technique de l'infirmier", correct: true }
+      - { text: "Oui, car écraser un comprimé fait partie de l'aide à la prise" }
+      - { text: "Oui, si les comprimés sont sécables et écrasés ensemble" }
+      - { text: "Non, sauf si la patiente donne son accord par écrit" }
+    explanation: "L'aide à la prise porte sur des médicaments déjà préparés. Le broyage, comme la préparation d'un pilulier ou de gouttes buvables, est un acte technique de l'administration : il revient à l'infirmier, qui ne le délègue pas à un aide-soignant. Il se prescrit, et certains comprimés ne s'écrasent jamais, par exemple ceux à libération prolongée."
+    sources: [omedit-broyage]
+
+  - id: q-etudiant
+    type: qru
+    tracks: [infirmier]
+    stem: "Une étudiante infirmière fictive apprend une technique d'injection et la réalise pour la première fois, avec son infirmier référent. Quelles responsabilités le guide de la HAS dit-il engagées ?"
+    options:
+      - { text: "Celle de l'étudiante seule, puisque la loi l'autorise à exercer en stage" }
+      - { text: "Celle de l'étudiante et celle de l'infirmier référent", correct: true }
+      - { text: "Celle de l'infirmier référent seul, tant qu'elle n'est pas diplômée" }
+      - { text: "Celle du médecin prescripteur seul, puisque l'acte est prescrit" }
+    explanation: "Le guide, qui date de 2013, distingue deux situations sans préciser le type de responsabilité juridique. Quand l'étudiant maîtrise l'acte, sur le plan technique et professionnel, seule la responsabilité de l'étudiant est retenue. Quand il apprend encore la technique, comme ici, la sienne et celle de l'infirmier référent sont engagées. Le référent ne confie que des actes à la mesure de l'autonomie acquise."
+    sources: [has-administration]
+
+  - id: q-role-propre
+    type: qru
+    tracks: [all]
+    stem: "Parmi ces actes, lequel l'infirmier fait-il dans son rôle propre, sans prescription ?"
+    options:
+      - { text: "Poser une perfusion d'antibiotique" }
+      - { text: "Surveiller les effets d'un traitement", correct: true }
+      - { text: "Injecter un anticoagulant" }
+      - { text: "Augmenter la dose d'une morphine prescrite" }
+    explanation: "Surveiller les effets d'un traitement est dans son rôle propre, avec l'aide à la prise des médicaments non injectables, la vérification de la prise et l'éducation du patient. Les injections et les perfusions se font sur prescription, ou selon un protocole. Deux exceptions, selon les conditions de l'arrêté : un antalgique de palier 1 et certains vaccins."
+    sources: [ide-actes-2026, ide-decret-2025]
+
+  - id: q-pilulier
+    type: qru
+    tracks: [all]
+    stem: "Dans un service fictif où un infirmier est chargé des médicaments, qui peut remplir le pilulier d'un patient ?"
+    options:
+      - { text: "L'aide-soignant, si l'infirmier contrôle ensuite" }
+      - { text: "L'aidant familial, pendant la visite" }
+      - { text: "L'infirmier ou un pharmacien", correct: true }
+      - { text: "L'auxiliaire de puériculture" }
+    explanation: "Remplir un pilulier est une préparation, donc un acte technique de l'administration. L'infirmier ne le délègue ni à un aide-soignant ni à un aidant, d'après l'OMéDIT Centre-Val de Loire. Le guide de la HAS cite aussi le pharmacien. Chez soi, sans infirmier chargé des médicaments, la situation est différente."
+    sources: [omedit-broyage, has-administration]
+
+  - id: q-paracetamol
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif a mal à la tête. Aucun antalgique n'est prescrit, il n'a pas de contre-indication au paracétamol et n'en a pas pris aujourd'hui. L'infirmier peut-il lui en donner ?"
+    options:
+      - { text: "Non : aucun médicament ne se donne sans prescription" }
+      - { text: "Oui, dans son rôle propre, selon les conditions de l'arrêté de 2026", correct: true }
+      - { text: "Oui, et il peut aussi donner de la morphine si la douleur est forte" }
+      - { text: "Seulement si l'aide-soignant est d'accord" }
+    explanation: "Un antalgique de palier 1, comme le paracétamol, est l'une des deux exceptions de l'arrêté du 26 juin 2026, avec certains vaccins. L'infirmier vérifie ce qui a déjà été pris, et il enregistre ce qu'il a donné. Un morphinique demande une prescription."
+    sources: [ide-actes-2026]
