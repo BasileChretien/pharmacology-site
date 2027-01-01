@@ -1,0 +1,110 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-eruption
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif sous lamotrigine depuis quatre semaines. Plaques rouges, 39 °C, plaies dans la bouche. Que dites-vous ?"
+    options:
+      - { text: "Allez aux urgences maintenant, sans prendre la dose suivante", correct: true }
+      - { text: "Allez aux urgences après avoir pris la dose, pour éviter une crise" }
+      - { text: "Continuez : l'éruption du début est presque toujours bénigne" }
+      - { text: "Baissez la dose de moitié et appelez le neurologue demain" }
+    explanation: "Syndrome de Stevens-Johnson possible. Il ne prend pas la dose suivante : l'arrêt précoce améliore le pronostic. Aux urgences, on remplace le médicament pour éviter une crise."
+    sources: [rcp-lamotrigine, rcp-carbamazepine]
+
+  - id: q-humeur
+    type: qru
+    tracks: [all]
+    stem: "Deux semaines après le début d'un antiépileptique, un homme fictif devient irritable et agressif. Lequel est le plus évocateur ?"
+    options:
+      - { text: "Éthosuximide" }
+      - { text: "Lévétiracétam", correct: true }
+      - { text: "Oxcarbazépine" }
+      - { text: "Phénytoïne" }
+    explanation: "Son RCP décrit irritabilité et agressivité. On en parle au neurologue, sans arrêter seul."
+    sources: [ema-keppra]
+
+  - id: q-extraction-vpa
+    type: qrm
+    tracks: [odontologie, infirmier, medecine, pharmacie]
+    stem: "Extraction prévue chez un homme fictif sous valproate, épilepsie mal contrôlée. Quelles précautions sont justes ?"
+    options:
+      - { text: "Demander les plaquettes et la coagulation avant le geste", correct: true }
+      - { text: "Ne pas prescrire de tramadol", correct: true }
+      - { text: "Suspendre le valproate deux jours avant" }
+      - { text: "Vérifier qu'il a pris ses comprimés le matin", correct: true }
+    explanation: "Le valproate peut baisser les plaquettes. Le tramadol est contre-indiqué quand l'épilepsie n'est pas contrôlée. On n'interrompt pas l'antiépileptique."
+    sources: [rcp-valproate-lp, rcp-tramadol]
+
+  - id: q-idees-suicidaires
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif sous topiramate depuis un mois. Il vous dit qu'il pense à mourir. Il n'a ni projet précis, ni moyen à portée de main. Que faites-vous ?"
+    options:
+      - { text: "Je lui dis d'arrêter le topiramate dès ce soir" }
+      - { text: "J'organise un avis médical le jour même et je donne le 3114", correct: true }
+      - { text: "Je le note pour le rendez-vous du mois prochain" }
+      - { text: "Je n'en parle pas, pour ne pas lui donner l'idée" }
+    explanation: "Tous les antiépileptiques exposent à une légère hausse des idées suicidaires. On pose la question, on fait voir un médecin le jour même (conseil du site). Avec un projet précis ou un moyen à portée de main : le 15. L'arrêt brutal expose aux crises."
+    sources: [rcp-topiramate, sante-fr-crise]
+
+  - id: q-carbamazepine-fievre
+    type: qru
+    tracks: [all]
+    stem: "Six semaines après le début de la carbamazépine, un patient fictif a 39 °C et une angine. Quel examen demande-t-on sans attendre ?"
+    options:
+      - { text: "Une radiographie des poumons" }
+      - { text: "Une numération formule sanguine", correct: true }
+      - { text: "Un champ visuel" }
+      - { text: "Un électroencéphalogramme" }
+    explanation: "Les globules blancs ont pu s'effondrer. Avis médical tout de suite, et numération."
+    sources: [rcp-carbamazepine]
+
+  - id: q-topiramate-oeil
+    type: qru
+    tracks: [all]
+    stem: "Sous topiramate depuis trois semaines, une femme fictive a un œil rouge et douloureux, et sa vue baisse d'un coup. Que faire ?"
+    options:
+      - { text: "Un collyre antibiotique et un contrôle demain" }
+      - { text: "Un rendez-vous chez l'ophtalmologiste dans la semaine" }
+      - { text: "Arrêter seul le topiramate et attendre" }
+      - { text: "Les urgences", correct: true }
+    explanation: "Myopie aiguë et glaucome aigu sont possibles. Le médecin décide de l'arrêt."
+    sources: [rcp-topiramate]
+
+  - id: q-valproate-foie
+    type: qru
+    tracks: [all]
+    stem: "Enfant fictif de 2 ans sous valproate depuis six semaines : il vomit, il dort, et ses crises reviennent. À quoi pense-t-on d'abord ?"
+    options:
+      - { text: "À une dose trop faible" }
+      - { text: "À une gastro-entérite banale" }
+      - { text: "À une atteinte du foie", correct: true }
+      - { text: "À une poussée dentaire" }
+    explanation: "Le risque est le plus grand avant 3 ans et entre la 2e et la 12e semaine. Urgences le jour même, avec un bilan du foie immédiat."
+    sources: [rcp-valproate-lp]
+
+  - id: q-surdose
+    type: qru
+    tracks: [all]
+    stem: "Un homme fictif a avalé une boîte de carbamazépine il y a une heure. Il parle normalement. Que faites-vous ?"
+    options:
+      - { text: "J'appelle le 15 tout de suite", correct: true }
+      - { text: "J'attends les premiers signes" }
+      - { text: "J'appelle le centre antipoison et j'attends son rappel" }
+      - { text: "Je l'emmène chez son médecin demain matin" }
+    explanation: "Les signes peuvent arriver tard. On appelle le 15, on compte ce qui manque, et on ne le laisse pas seul."
+    sources: [rcp-carbamazepine]
+
+  - id: q-aromatiques
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme fictif a fait un syndrome de Stevens-Johnson sous carbamazépine. Le neurologue cherche un remplaçant. Lequel est possible ?"
+    options:
+      - { text: "L'oxcarbazépine" }
+      - { text: "Le lévétiracétam", correct: true }
+      - { text: "La phénytoïne" }
+      - { text: "Le phénobarbital" }
+    explanation: "Les trois autres sont des aromatiques, comme la carbamazépine : contre-indiqués après une réaction grave. Le lévétiracétam est d'une autre famille. On surveille quand même la peau."
+    sources: [pnds-ne-adulte-synthese-2023, ema-keppra]

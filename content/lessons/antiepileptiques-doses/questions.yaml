@@ -1,0 +1,130 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-lamo-vpa
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On ajoute la lamotrigine chez une adulte fictive déjà sous valproate. Pourquoi commencer à 12,5 mg par jour (25 mg un jour sur deux) ?"
+    options:
+      - { text: "Le valproate détruit la lamotrigine" }
+      - { text: "Le valproate freine l'élimination de la lamotrigine", correct: true }
+      - { text: "La lamotrigine empêche d'absorber le valproate" }
+      - { text: "Les deux se fixent sur le même récepteur GABA" }
+    explanation: "Il freine l'enzyme du foie qui l'élimine : le taux monte, et le risque d'éruption grave aussi."
+    sources: [rcp-lamotrigine]
+
+  - id: q-reprise
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patiente fictive sous lamotrigine 200 mg par jour. Elle n'en a pas pris depuis un mois. Comment reprend-on ?"
+    options:
+      - { text: "Directement à 200 mg" }
+      - { text: "À 100 mg, puis 200 mg le lendemain" }
+      - { text: "À petite dose, avec la montée du début", correct: true }
+      - { text: "On ne peut plus jamais la reprendre" }
+    explanation: "Au-delà de cinq demi-vies, le schéma recommence. Reprendre haut expose à l'éruption grave."
+    sources: [rcp-lamotrigine]
+
+  - id: q-gabapentine-rein
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif, clairance à 35 mL/min. Pour quels antiépileptiques la dose maximale dépend-elle de cette clairance ?"
+    options:
+      - { text: "Gabapentine", correct: true }
+      - { text: "Lévétiracétam", correct: true }
+      - { text: "Prégabaline", correct: true }
+      - { text: "Éthosuximide" }
+    explanation: "Les trois premiers partent par le rein : leurs RCP donnent un tableau de doses selon la clairance. L'éthosuximide est surtout transformé par le foie."
+    sources: [rcp-gabapentine-g, ema-keppra, ema-lyrica, rcp-ethosuximide]
+
+  - id: q-depart-mgkg
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adulte fictif de 50 kg. Le valproate est prescrit à 10 mg/kg par jour pour commencer, en deux prises égales. Quelle dose par prise, en mg ?"
+    answer: "250"
+    explanation: "10 × 50 = 500 mg par jour, soit 250 mg par prise : un demi-comprimé sécable de 500 mg."
+    sources: [rcp-valproate-lp]
+
+  - id: q-phenytoine-taux
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Homme fictif sous phénytoïne, 11 mg/L, encore quelques crises. On envisage d'augmenter d'un tiers. Que craint-on ?"
+    options:
+      - { text: "Une hausse d'un tiers du taux, sans plus" }
+      - { text: "Un taux qui bondit bien au-delà d'un tiers", correct: true }
+      - { text: "Un taux qui baisse, car le foie s'habitue" }
+      - { text: "Aucun changement avant six mois" }
+    explanation: "Cinétique non linéaire : près du haut de la zone (5 à 12 mg/L chez l'adulte), le foie est presque débordé. On avance par très petites marches."
+    sources: [rcp-phenytoine, loscher-2021]
+
+  - id: q-phenytoine-albumine
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Femme fictive de 78 ans sous phénytoïne, dénutrie, albumine basse. Elle titube et ses yeux battent. Phénytoïne totale : 9 mg/L (repère 5 à 12). Quelle mesure éclaire la situation ?"
+    options:
+      - { text: "On écarte la phénytoïne : le taux total est dans la zone" }
+      - { text: "On augmente la dose, car l'albumine basse fait baisser son effet" }
+      - { text: "On mesure la phénytoïne libre : le taux total peut tromper", correct: true }
+      - { text: "On redose la phénytoïne totale dans trois mois" }
+    explanation: "Seule la part libre agit. Quand l'albumine est basse, cette part augmente alors que le taux total paraît normal : une surdose reste possible. On appelle le prescripteur avant la prochaine prise, sans attendre le résultat (conseil du site)."
+    sources: [rcp-fosphenytoine, rcp-phenytoine]
+
+  - id: q-sous-zone
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 60 ans sous valproate, sans crise depuis un an, sans gêne. Taux : 36 mg/L (repère 40 à 100). Que fait-on ?"
+    options:
+      - { text: "On augmente la dose" }
+      - { text: "On ajoute un deuxième médicament" }
+      - { text: "On arrête le valproate" }
+      - { text: "On ne change rien", correct: true }
+    explanation: "On suit le patient, pas le chiffre. Sans crise et sans gêne, un peu sous la zone, il n'a pas besoin de plus."
+    sources: [has-epilepsies-2020, rcp-valproate-lp]
+
+  - id: q-oubli
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive a oublié son comprimé d'hier soir. Il est l'heure du suivant. Que prend-elle ?"
+    options:
+      - { text: "Deux comprimés" }
+      - { text: "La dose habituelle", correct: true }
+      - { text: "Rien jusqu'à demain" }
+      - { text: "Un demi-comprimé" }
+    explanation: "On ne double jamais. Plusieurs doses oubliées : elle appelle le jour même (conseil du site)."
+    sources: [rcp-valproate-lp, rcp-lamotrigine]
+
+  - id: q-levetiracetam-rein
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif, 1,73 m² de surface, clairance à 42 mL/min. Quelle est sa dose maximale de lévétiracétam ?"
+    options:
+      - { text: "1 500 mg deux fois par jour" }
+      - { text: "1 000 mg deux fois par jour" }
+      - { text: "750 mg deux fois par jour", correct: true }
+      - { text: "250 mg une fois par jour" }
+    explanation: "Entre 30 et 49 mL/min : 250 à 750 mg deux fois par jour."
+    sources: [ema-keppra]
+
+  - id: q-descente-carbamazepine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Le neurologue retire la carbamazépine à un adulte fictif, sans urgence. Sur combien de temps, selon le RCP ?"
+    options:
+      - { text: "6 mois", correct: true }
+      - { text: "1 mois" }
+      - { text: "2 semaines" }
+      - { text: "2 ans" }
+    explanation: "La descente est lente, et un seul médicament à la fois. L'arrêt net est réservé aux réactions graves, sur décision médicale."
+    sources: [rcp-carbamazepine]
+
+  - id: q-rattrapage-lamotrigine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une femme fictive prend de la lamotrigine avec de la carbamazépine. Elle n'a pas pris sa lamotrigine depuis cinq jours. Peut-elle la reprendre à pleine dose ?"
+    options:
+      - { text: "Oui : cinq jours, c'est court" }
+      - { text: "Oui, si elle n'a pas fait de crise" }
+      - { text: "Non : plus de cinq demi-vies sont passées, elle appelle avant", correct: true }
+      - { text: "Non : la lamotrigine lui est interdite pour toujours" }
+    explanation: "Avec la carbamazépine, la demi-vie est d'environ 14 heures : cinq demi-vies font 3 jours. Le médecin repart du début de l'escalier, à cause du risque d'éruption grave."
+    sources: [rcp-lamotrigine]
