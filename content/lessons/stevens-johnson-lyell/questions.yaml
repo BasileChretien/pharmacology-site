@@ -1,0 +1,78 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: surface-nom
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Nécrolyse épidermique, peau décollée ou décollable sur 18 % du corps. Quel nom ?"
+    options:
+      - { text: "Syndrome de Stevens-Johnson" }
+      - { text: "Forme intermédiaire", correct: true }
+      - { text: "Syndrome de Lyell" }
+      - { text: "DRESS" }
+    explanation: "Moins de 10 % : Stevens-Johnson. De 10 à 29 % : forme intermédiaire. 30 % et plus : Lyell."
+    sources: [pnds-ne-adulte-2023]
+
+  - id: coupable-date
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Lyell chez un homme de 70 ans. Il prend allopurinol depuis 9 ans, lamotrigine depuis 7 mois, cotrimoxazole depuis 12 jours, et a pris un comprimé d'amoxicilline hier. Il n'avait jamais réagi à un médicament. Quel suspect d'abord ?"
+    options:
+      - { text: "L'allopurinol" }
+      - { text: "La lamotrigine" }
+      - { text: "Le cotrimoxazole", correct: true }
+      - { text: "L'amoxicilline" }
+    explanation: "Délai de 4 à 28 jours et médicament à haut risque : le cotrimoxazole. Allopurinol et lamotrigine sont à haut risque, mais surtout au début. Une amoxicilline prise la veille est peu probable. S'il avait déjà réagi à l'amoxicilline, elle redeviendrait suspecte : le délai peut alors tomber à 1 à 4 jours."
+    sources: [pnds-ne-adulte-2023]
+
+  - id: remplissage
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Lyell : 60 kg, 40 % de peau décollée ou décollable. Avec la formule 1,5 mL × % × kg, quel volume le premier jour, en mL ?"
+    answer: "3600"
+    explanation: "1,5 × 40 × 60 = 3 600 mL. C'est un point de départ : on ajuste selon l'urine et l'état du patient."
+    sources: [pnds-ne-adulte-2023]
+
+  - id: scorten-calcul
+    type: calcul
+    tracks: [medecine]
+    stem: "Lyell. Femme de 62 ans, sans cancer. Surface décollée 35 %, pouls 128 par minute, bicarbonates 23 mmol/L, urée 7 mmol/L, glycémie 6 mmol/L. Quel est son score SCORTEN ?"
+    answer: "3"
+    explanation: "Un point pour l'âge (40 ans ou plus), un pour la surface (10 % ou plus), un pour le pouls (120 ou plus). Les bicarbonates, l'urée et la glycémie ne comptent pas ici. Avec 3 points, le risque de décès estimé est de 35 %."
+    sources: [pnds-ne-adulte-2023]
+
+  - id: qui-ressemble
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Enfant de 3 ans, fièvre, peau rouge et douloureuse qui pèle finement autour de la bouche et du nez. L'intérieur de la bouche et les yeux sont normaux. Aucun médicament. À quoi penser d'abord ?"
+    options:
+      - { text: "Un syndrome de Lyell" }
+      - { text: "Une épidermolyse staphylococcique", correct: true }
+      - { text: "Un DRESS" }
+      - { text: "Une PEAG" }
+    explanation: "Peau qui pèle très en surface, autour des orifices, muqueuses intactes : on pense à une infection à staphylocoque. C'est une urgence aussi : il faut trouver le foyer de l'infection."
+    sources: [pnds-ne-adulte-2023]
+
+  - id: antibiotique-lyell
+    type: qru
+    tracks: [all]
+    stem: "Lyell fictif, 2e jour. 37,9 °C, aucun foyer d'infection, prélèvements négatifs. Un antibiotique d'office ?"
+    options:
+      - { text: "Oui, à large spectre" }
+      - { text: "Oui, mais par la bouche" }
+      - { text: "Non : seulement si une infection est prouvée ou fortement suspectée", correct: true }
+      - { text: "Oui, en crème sur toute la surface" }
+    explanation: "Le protocole français ne recommande pas d'antibiotique préventif. On surveille et on prélève."
+    sources: [pnds-ne-adulte-2023]
+
+  - id: mesure-paume
+    type: qru
+    tracks: [all]
+    stem: "On veut mesurer la surface décollée. Quelle main sert de repère ?"
+    options:
+      - { text: "Celle du médecin" }
+      - { text: "Celle du patient, pour environ 1 %", correct: true }
+      - { text: "Celle du patient, pour environ 5 %" }
+      - { text: "N'importe laquelle" }
+    explanation: "La paume du patient vaut environ 1 % de la surface de son corps."
+    sources: [pnds-ne-adulte-2023]

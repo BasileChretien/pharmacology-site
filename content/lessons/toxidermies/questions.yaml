@@ -1,5 +1,5 @@
-# The patients are fictitious.
 # type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
 questions:
   - id: sjs-cas
     type: qru
@@ -10,7 +10,7 @@ questions:
       - { text: "Baisser la lamotrigine de moitié" }
       - { text: "Ne pas prendre la dose suivante et aller aux urgences tout de suite", correct: true }
       - { text: "Une crème corticoïde sur les taches et les lèvres" }
-    explanation: "Douleur, fièvre, deux muqueuses, délai de 16 jours : Stevens-Johnson probable. Aux urgences, on remplacera l'antiépileptique aussitôt. Ce serait le 15 si elle respirait mal, faisait un malaise, était confuse ou avait la tension basse, si la peau se décollait, ou si personne ne pouvait l'y conduire."
+    explanation: "Douleur, fièvre, deux muqueuses, délai de 16 jours : Stevens-Johnson probable. Aux urgences, on remplacera l'antiépileptique aussitôt. Ce serait le 15 si elle respirait mal, faisait un malaise, était confuse ou avait la tension basse, si la peau glissait ou se décollait, ou si personne ne pouvait l'y conduire."
     sources: [pnds-ne-adulte-synthese-2023, rcp-lamotrigine]
 
   - id: benin-cas
@@ -22,112 +22,8 @@ questions:
       - { text: "Une épidermolyse staphylococcique" }
       - { text: "Un érythème pigmenté fixe" }
       - { text: "Une PEAG" }
-    explanation: "Délai de 4 à 12 jours, démangeaisons, aucun signe d'alarme. On demande un avis et on surveille fièvre, douleur et muqueuses."
+    explanation: "Délai de 4 à 12 jours, démangeaisons, aucun signe d'alarme. L'épidermolyse staphylococcique est une infection où la peau pèle, surtout chez l'enfant. On demande un avis et on surveille fièvre, douleur et muqueuses."
     sources: [retardee-2022]
-
-  - id: dress-cas
-    type: qrm
-    tracks: [medecine, pharmacie]
-    stem: "Quels éléments orientent vers un DRESS plutôt que vers un exanthème bénin ?"
-    options:
-      - { text: "Un visage gonflé", correct: true }
-      - { text: "Des éosinophiles très hauts", correct: true }
-      - { text: "Des transaminases à 6 fois la normale", correct: true }
-      - { text: "Des démangeaisons" }
-    explanation: "Les démangeaisons existent dans les deux. Le visage gonflé, les éosinophiles et le foie orientent vers une atteinte générale. Des éosinophiles normaux n'écartent pas un DRESS : c'est le cas environ 1 fois sur 5."
-    sources: [pnds-dress-2024]
-
-  - id: remplissage
-    type: calcul
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Lyell : 60 kg, 40 % de peau décollée ou décollable. Avec la formule 1,5 mL × % × kg, quel volume le premier jour, en mL ?"
-    answer: "3600"
-    explanation: "1,5 × 40 × 60 = 3 600 mL. C'est un point de départ : on ajuste selon l'urine et l'état du patient."
-    sources: [pnds-ne-adulte-2023]
-
-  - id: surface-nom
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Nécrolyse épidermique, peau décollée ou décollable sur 18 % du corps. Quel nom ?"
-    options:
-      - { text: "Syndrome de Stevens-Johnson" }
-      - { text: "Forme intermédiaire", correct: true }
-      - { text: "Syndrome de Lyell" }
-      - { text: "DRESS" }
-    explanation: "Moins de 10 % : Stevens-Johnson. De 10 à 29 % : forme intermédiaire. 30 % et plus : Lyell."
-    sources: [pnds-ne-adulte-2023]
-
-  - id: coupable-date
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "Lyell chez un homme de 70 ans. Il prend allopurinol depuis 9 ans, lamotrigine depuis 7 mois, cotrimoxazole depuis 12 jours, et a pris un comprimé d'amoxicilline hier. Il n'avait jamais réagi à un médicament. Quel suspect d'abord ?"
-    options:
-      - { text: "L'allopurinol" }
-      - { text: "La lamotrigine" }
-      - { text: "Le cotrimoxazole", correct: true }
-      - { text: "L'amoxicilline" }
-    explanation: "Délai de 4 à 28 jours et médicament à haut risque : le cotrimoxazole. Allopurinol et lamotrigine sont à haut risque, mais surtout au début. Une amoxicilline prise la veille est peu probable. S'il avait déjà réagi à l'amoxicilline, elle redeviendrait suspecte : le délai peut alors tomber à 1 à 4 jours."
-    sources: [pnds-ne-adulte-2023]
-
-  - id: peag-conduite
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Deux jours après de la pristinamycine : peau rouge des plis, centaines de points blancs, 38,6 °C, muqueuses normales. Quelle conduite ?"
-    options:
-      - { text: "Arrêter la pristinamycine et adresser aux urgences", correct: true }
-      - { text: "Ajouter un second antibiotique contre le pus" }
-      - { text: "Poursuivre en doublant l'hydratation" }
-      - { text: "Percer les pustules" }
-    explanation: "PEAG probable. Le pus est stérile : un antibiotique de plus ne sert à rien. Elle guérit en moins de deux semaines après l'arrêt."
-    sources: [pustulose-2023, pnds-peag-2026]
-
-  - id: fixe-herpes
-    type: qru
-    tracks: [medecine, pharmacie, maieutique, odontologie]
-    stem: "Plaque violette de la vulve, trois fois en un an, chaque fois le lendemain d'un comprimé pour les règles. Qu'est-ce qui oriente vers un érythème pigmenté fixe plutôt qu'un herpès ?"
-    options:
-      - { text: "La plaque revient au même endroit" }
-      - { text: "Elle est sur une muqueuse" }
-      - { text: "Elle suit chaque prise du même médicament et laisse une tache brune", correct: true }
-      - { text: "Elle guérit seule" }
-    explanation: "Les deux reviennent au même endroit et guérissent seuls. Le lien avec la prise et la trace brune font la différence."
-    sources: [eruption-fixe-2021]
-
-  - id: soleil-qrm
-    type: qrm
-    tracks: [all]
-    stem: "Départ en août. Quels traitements demandent une protection contre le soleil ?"
-    options:
-      - { text: "Doxycycline contre le paludisme", correct: true }
-      - { text: "Gel de kétoprofène arrêté il y a 5 jours", correct: true }
-      - { text: "Paracétamol" }
-      - { text: "Amiodarone", correct: true }
-    explanation: "Le risque du gel de kétoprofène dure deux semaines après l'arrêt : pour lui, un vêtement couvre la zone, pas une crème solaire. Pour la doxycycline et l'amiodarone : ombre, vêtements, et crème 50 ou plus contre UVB et UVA."
-    sources: [photo-2021, photo-2022, rcp-doxycycline, rcp-ketum]
-
-  - id: hla-interpretation
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "Homme d'origine chinoise Han, HLA-B*15:02 négatif. On commence la carbamazépine. Que lui dit-on ?"
-    options:
-      - { text: "Il ne peut plus avoir de réaction de la peau" }
-      - { text: "Le risque est faible, pas nul : au premier bouton, il appelle", correct: true }
-      - { text: "Il ne risque plus que le DRESS" }
-      - { text: "Il peut attendre une semaine avant d'appeler pour une éruption" }
-    explanation: "Le test écarte l'essentiel du Stevens-Johnson lié à ce gène, pas toutes les réactions. Le Stevens-Johnson reste possible, le DRESS aussi."
-    sources: [scar-primer-2024, rcp-carbamazepine]
-
-  - id: reprise
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Deux ans après un Stevens-Johnson au cotrimoxazole, une patiente a une cystite. Quel médicament est interdit ?"
-    options:
-      - { text: "La fosfomycine" }
-      - { text: "Le pivmécillinam" }
-      - { text: "Un autre sulfamide antibiotique", correct: true }
-      - { text: "La nitrofurantoïne" }
-    explanation: "Ni le coupable, ni ceux de la même classe chimique : sulfamides antibiotiques et sulfasalazine. Le cotrimoxazole contient aussi du triméthoprime. On ne sait pas lequel des deux est coupable : pas de triméthoprime seul sans l'avis d'un centre spécialisé, qui discute toute reprise en réunion. D'autres sulfamides sont contre-indiqués par leur RCP : indapamide, acétazolamide, gliclazide, célécoxib."
-    sources: [pnds-ne-adulte-2023, rcp-cotrimoxazole, rcp-sulfasalazine, rcp-indapamide, rcp-acetazolamide, rcp-gliclazide, rcp-celecoxib]
 
   - id: infirmier-dose
     type: qru
@@ -150,7 +46,7 @@ questions:
       - { text: "Un antifongique" }
       - { text: "Aucun soin : plus d'allopurinol, et les urgences tout de suite", correct: true }
       - { text: "Une biopsie de la lèvre au cabinet" }
-    explanation: "Plusieurs muqueuses, fièvre, médicament à risque récent : la bouche peut précéder la peau. Aucun soin ne doit retarder le départ. Ce serait le 15 si elle respirait mal, faisait un malaise, était confuse ou avait la tension basse, si la peau se décollait, ou si personne ne pouvait l'y conduire."
+    explanation: "Plusieurs muqueuses, fièvre, médicament à risque récent : la bouche peut précéder la peau. Aucun soin ne doit retarder le départ. Ce serait le 15 si elle respirait mal, faisait un malaise, était confuse ou avait la tension basse, si la peau glissait ou se décollait, ou si personne ne pouvait l'y conduire."
     sources: [pnds-ne-adulte-synthese-2023, rcp-allopurinol]
 
   - id: podo-kine
@@ -174,32 +70,8 @@ questions:
       - { text: "Le cotrimoxazole n'est plus pris, et elle va aux urgences tout de suite", correct: true }
       - { text: "Vous changez d'antibiotique et vous la revoyez dans trois jours" }
       - { text: "Vous demandez un prélèvement à la recherche d'un herpès, à domicile" }
-    explanation: "Douleur, fièvre et deux muqueuses sous un sulfamide récent : Stevens-Johnson possible. Plus l'arrêt est précoce, meilleur est le pronostic. Ce serait le 15 si elle respirait mal, faisait un malaise, était confuse ou avait la tension basse, si la peau se décollait, ou si personne ne pouvait l'y conduire."
+    explanation: "Douleur, fièvre et deux muqueuses sous un sulfamide récent : Stevens-Johnson possible. Plus l'arrêt est précoce, meilleur est le pronostic. Ce serait le 15 si elle respirait mal, faisait un malaise, était confuse ou avait la tension basse, si la peau glissait ou se décollait, ou si personne ne pouvait l'y conduire."
     sources: [pnds-ne-adulte-synthese-2023, pnds-ne-adulte-2023, rcp-cotrimoxazole]
-
-  - id: remplacer-carbamazepine
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "DRESS sous carbamazépine. Il faut un autre antiépileptique dès aujourd'hui. Lequel de ces choix expose le moins à une réaction croisée ?"
-    options:
-      - { text: "L'oxcarbazépine" }
-      - { text: "La phénytoïne" }
-      - { text: "Le lévétiracétam", correct: true }
-      - { text: "Le phénobarbital" }
-    explanation: "Les trois autres sont des aromatiques, cousins de la carbamazépine. Après une réaction grave, ils sont contre-indiqués. Le lévétiracétam appartient à une autre famille. Il n'est pas sans risque : on surveille sa peau aussi."
-    sources: [pnds-dress-2024, pnds-dress-synthese-2024, rcp-carbamazepine, ema-keppra]
-
-  - id: qui-ressemble
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "Enfant de 3 ans, fièvre, peau rouge et douloureuse qui pèle finement autour de la bouche et du nez. L'intérieur de la bouche et les yeux sont normaux. Aucun médicament. À quoi penser d'abord ?"
-    options:
-      - { text: "Un syndrome de Lyell" }
-      - { text: "Une épidermolyse staphylococcique", correct: true }
-      - { text: "Un DRESS" }
-      - { text: "Une PEAG" }
-    explanation: "Peau qui pèle très en surface, autour des orifices, muqueuses intactes : on pense à une infection à staphylocoque. C'est une urgence aussi : il faut trouver le foyer de l'infection."
-    sources: [pnds-ne-adulte-2023]
 
   - id: enfant-taches
     type: qru
@@ -213,10 +85,14 @@ questions:
     explanation: "Chez l'enfant fébrile, des taches viennent le plus souvent d'un virus. Mais une peau rouge qui fait mal est une peau qui risque de se décoller : urgences. Taches qui ne s'effacent pas quand on appuie, avec de la fièvre : le 15 (conseil du site)."
     sources: [pnds-ne-enfant-2021, retardee-2022]
 
-  - id: scorten-calcul
-    type: calcul
-    tracks: [medecine]
-    stem: "Lyell. Femme de 62 ans, sans cancer. Surface décollée 35 %, pouls 128 par minute, bicarbonates 23 mmol/L, urée 7 mmol/L, glycémie 6 mmol/L. Quel est son score SCORTEN ?"
-    answer: "3"
-    explanation: "Un point pour l'âge (40 ans ou plus), un pour la surface (10 % ou plus), un pour le pouls (120 ou plus). Les bicarbonates, l'urée et la glycémie ne comptent pas ici. Avec 3 points, le risque de décès estimé est de 35 %."
-    sources: [pnds-ne-adulte-2023]
+  - id: lamotrigine-qui-arrete
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif, lamotrigine depuis trois semaines. Quelques taches sur le ventre, 37 °C, bouche et yeux normaux, peau solide. Que fait-il ?"
+    options:
+      - { text: "Il arrête seul et attend son prochain rendez-vous" }
+      - { text: "Il appelle un médecin aujourd'hui, avant la prise suivante", correct: true }
+      - { text: "Il continue et met une crème" }
+      - { text: "Il prend une dose sur deux" }
+    explanation: "Aucun signe d'alarme, mais un antiépileptique à haut risque. Le médecin l'arrête sans délai, sauf autre cause évidente, et le remplace : arrêter seul expose à une crise."
+    sources: [rcp-lamotrigine]

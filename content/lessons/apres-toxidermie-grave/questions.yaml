@@ -1,0 +1,50 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: reprise
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Deux ans après un Stevens-Johnson au cotrimoxazole, une patiente a une cystite. Quel médicament est interdit ?"
+    options:
+      - { text: "La fosfomycine" }
+      - { text: "Le pivmécillinam" }
+      - { text: "Un autre sulfamide antibiotique", correct: true }
+      - { text: "La nitrofurantoïne" }
+    explanation: "Ni le coupable, ni ceux de la même classe chimique : sulfamides antibiotiques et sulfasalazine. Le cotrimoxazole contient aussi du triméthoprime. On ne sait pas lequel des deux est coupable : pas de triméthoprime seul sans l'avis d'un centre spécialisé, qui discute toute reprise en réunion. D'autres sulfamides sont contre-indiqués par leur RCP : indapamide, acétazolamide, gliclazide, célécoxib."
+    sources: [pnds-ne-adulte-2023, rcp-cotrimoxazole, rcp-sulfasalazine, rcp-indapamide, rcp-acetazolamide, rcp-gliclazide, rcp-celecoxib]
+
+  - id: remplacer-carbamazepine
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "DRESS sous carbamazépine. Il faut un autre antiépileptique dès aujourd'hui. Lequel de ces choix expose le moins à une réaction croisée ?"
+    options:
+      - { text: "L'oxcarbazépine" }
+      - { text: "La phénytoïne" }
+      - { text: "Le lévétiracétam", correct: true }
+      - { text: "Le phénobarbital" }
+    explanation: "Les trois autres sont des aromatiques, cousins de la carbamazépine. Après une réaction grave, ils sont contre-indiqués. Le lévétiracétam appartient à une autre famille. Il n'est pas sans risque : on surveille sa peau aussi."
+    sources: [pnds-dress-2024, pnds-dress-synthese-2024, rcp-carbamazepine, ema-keppra]
+
+  - id: piroxicam-apres-lyell
+    type: qru
+    tracks: [all]
+    stem: "Ancien Lyell fictif sous phénytoïne. Mal de dos. Lequel est contre-indiqué à cause de sa peau ?"
+    options:
+      - { text: "Le paracétamol" }
+      - { text: "Le piroxicam", correct: true }
+      - { text: "Aucun : ce n'est pas la même famille" }
+      - { text: "Le lévétiracétam, qui remplace la phénytoïne" }
+    explanation: "Le RCP du piroxicam le contre-indique après une réaction grave de la peau à n'importe quel médicament."
+    sources: [rcp-piroxicam]
+
+  - id: carte-precise
+    type: qru
+    tracks: [all]
+    stem: "Quelle ligne sur une carte d'allergie aide le plus le soignant suivant ?"
+    options:
+      - { text: "Allergie aux antibiotiques" }
+      - { text: "Terrain allergique" }
+      - { text: "Cotrimoxazole, Stevens-Johnson, mars 2021, avec les interdits et les permis", correct: true }
+      - { text: "Sulfamides, non précisé" }
+    explanation: "Le médicament, la réaction et la date. Et la liste écrite de ce qui est interdit et de ce qui reste permis."
+    sources: [pnds-ne-adulte-2023]

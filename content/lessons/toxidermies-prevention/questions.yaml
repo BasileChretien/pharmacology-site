@@ -1,0 +1,62 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: hla-interpretation
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Homme d'origine chinoise Han, HLA-B*15:02 négatif. On commence la carbamazépine. Que lui dit-on ?"
+    options:
+      - { text: "Il ne peut plus avoir de réaction de la peau" }
+      - { text: "Le risque est faible, pas nul : à la première tache, il appelle le jour même, avant la prise suivante", correct: true }
+      - { text: "Il ne risque plus que le DRESS" }
+      - { text: "Il peut attendre une semaine avant d'appeler pour une éruption" }
+    explanation: "Le test écarte l'essentiel du Stevens-Johnson lié à ce gène, pas toutes les réactions. Le Stevens-Johnson reste possible, le DRESS aussi."
+    sources: [scar-primer-2024, rcp-carbamazepine]
+
+  - id: allopurinol-dose
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 78 ans, goutte, clairance de la créatinine (ce que filtre le rein) à 15 mL/min. Si le médecin choisit l'allopurinol, quelle dose le RCP permet-il au plus ?"
+    options:
+      - { text: "300 mg par jour" }
+      - { text: "200 mg par jour" }
+      - { text: "100 mg par jour" }
+      - { text: "100 mg un jour sur deux", correct: true }
+    explanation: "Sous 20 mL/min, le RCP limite l'allopurinol à 100 mg un jour sur deux. Le rein l'élimine mal, et le risque augmente : sous 30 mL/min, on préfère souvent un autre médicament."
+    sources: [rcp-allopurinol]
+
+  - id: abacavir-negatif
+    type: qru
+    tracks: [all]
+    stem: "Abacavir depuis neuf jours, HLA-B*57:01 absent. Fièvre, nausées, toux, pas de tache. Que fait le médecin ?"
+    options:
+      - { text: "Il continue : le gène est absent" }
+      - { text: "Il arrête l'abacavir tout de suite et ne le redonne jamais si l'allergie ne peut pas être écartée", correct: true }
+      - { text: "Il baisse la dose" }
+      - { text: "Il l'arrête trois jours, puis le redonne pour voir" }
+    explanation: "L'allergie est possible même sans le gène et sans éruption. Une reprise peut déclencher une réaction en quelques heures, plus grave, parfois mortelle."
+    sources: [rcp-abacavir]
+
+  - id: lamotrigine-oubli
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive, lamotrigine seule, oubliée pendant trois semaines. Elle retrouve sa boîte. Que fait-elle ?"
+    options:
+      - { text: "Elle reprend sa dose habituelle" }
+      - { text: "Elle prend le double pendant deux jours" }
+      - { text: "Elle appelle aujourd'hui, avant de reprendre : on recommence en général au début du schéma", correct: true }
+      - { text: "Elle reprend la moitié" }
+    explanation: "Trois semaines dépassent 5 demi-vies. Une reprise à pleine dose augmente le risque d'éruption grave."
+    sources: [rcp-lamotrigine]
+
+  - id: hla-5801
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive d'origine coréenne, goutte. HLA-B*58:01 positif. Que fait-on de l'allopurinol ?"
+    options:
+      - { text: "On le commence à 300 mg" }
+      - { text: "On ne le choisit que s'il n'y a pas d'autre choix raisonnable", correct: true }
+      - { text: "Le gène ne change rien" }
+      - { text: "On le donne avec un antihistaminique" }
+    explanation: "Le risque de réaction grave est bien plus haut. Un autre traitement d'abord."
+    sources: [rcp-allopurinol]

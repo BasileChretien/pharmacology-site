@@ -1,0 +1,50 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: fixe-herpes
+    type: qru
+    tracks: [medecine, pharmacie, maieutique, odontologie]
+    stem: "Plaque violette de la vulve, trois fois en un an, chaque fois le lendemain d'un comprimé pour les règles. Qu'est-ce qui oriente vers un érythème pigmenté fixe plutôt qu'un herpès ?"
+    options:
+      - { text: "La plaque revient au même endroit" }
+      - { text: "Elle est sur une muqueuse" }
+      - { text: "Elle suit chaque prise du même médicament", correct: true }
+      - { text: "Elle guérit seule" }
+    explanation: "Les deux reviennent au même endroit. C'est le lien avec chaque prise du même médicament qui fait la différence."
+    sources: [eruption-fixe-2021]
+
+  - id: soleil-qrm
+    type: qrm
+    tracks: [all]
+    stem: "Départ en août. Quels traitements demandent une protection contre le soleil ?"
+    options:
+      - { text: "Doxycycline contre le paludisme", correct: true }
+      - { text: "Gel de kétoprofène arrêté il y a 5 jours", correct: true }
+      - { text: "Paracétamol" }
+      - { text: "Amiodarone", correct: true }
+    explanation: "Le risque du gel de kétoprofène dure deux semaines après l'arrêt : pour lui, un vêtement couvre la zone, pas une crème solaire. Pour la doxycycline et l'amiodarone : ombre, vêtements, et crème 50 ou plus contre UVB et UVA."
+    sources: [photo-2021, photo-2022, rcp-doxycycline, rcp-ketum]
+
+  - id: ketoprofene-vacances
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 45 ans, gel de kétoprofène arrêté il y a dix jours. Elle part à la mer demain. Que lui dit-on ?"
+    options:
+      - { text: "Une crème solaire 50 suffit" }
+      - { text: "Plus aucun risque : le gel est arrêté" }
+      - { text: "Encore quatre jours avec la zone couverte par un vêtement", correct: true }
+      - { text: "Une semaine sans soleil sur tout le corps" }
+    explanation: "La précaution dure deux semaines après l'arrêt : 14 - 10 = 4 jours. Un vêtement, pas une crème : certaines contiennent de l'octocrylène."
+    sources: [rcp-ketum]
+
+  - id: phototoxique-aspect
+    type: qru
+    tracks: [all]
+    stem: "Sous doxycycline, visage et cou rouge vif après une promenade. La limite est nette au col. Quel mécanisme ?"
+    options:
+      - { text: "Phototoxique", correct: true }
+      - { text: "Photoallergique" }
+      - { text: "Érythème pigmenté fixe" }
+      - { text: "Exanthème maculopapuleux" }
+    explanation: "Un coup de soleil qui s'arrête au bord du vêtement : phototoxique. Le photoallergique ressemble à un eczéma et déborde sur la peau couverte."
+    sources: [photo-2021, photo-2022]
