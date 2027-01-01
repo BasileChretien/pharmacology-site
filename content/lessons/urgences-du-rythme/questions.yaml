@@ -1,0 +1,70 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-adenosine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Tachycardie jonctionnelle à 185, tension correcte, manœuvres vagales sans effet. La patiente est asthmatique. Quel médicament est contre-indiqué ?"
+    options:
+      - { text: "L'adénosine", correct: true }
+      - { text: "Le vérapamil" }
+      - { text: "Aucun des trois" }
+      - { text: "Le sulfate de magnésium" }
+    explanation: "L'adénosine peut fermer les bronches. Le vérapamil injectable est indiqué dans la tachycardie jonctionnelle, et l'asthme n'est pas dans ses contre-indications. Il faut un cœur qui se contracte bien et une tension correcte."
+    sources: [rcp-adenosine, rcp-verapamil-iv]
+
+  - id: q-wpw
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un homme de 24 ans, connu pour un syndrome de Wolff-Parkinson-White, est en fibrillation auriculaire à 230 par minute, QRS larges. Tension 7/4, en sueur. Que faire ?"
+    options:
+      - { text: "Du vérapamil dans la veine, pour freiner le nœud AV" }
+      - { text: "De la digoxine dans la veine, car sa tension est basse" }
+      - { text: "Un choc électrique sans attendre", correct: true }
+      - { text: "De l'adénosine, comme dans une tachycardie jonctionnelle" }
+    explanation: "Il va mal : on choque. Freiner le nœud AV laisse tout le courant passer par la voie accessoire, avec un risque de fibrillation ventriculaire. L'amiodarone dans la veine est, elle aussi, contre-indiquée selon les textes européens."
+    sources: [has-fa-2014, esc-fa-2024-complet, erc-als-2025, rcp-verapamil, rcp-digoxine]
+
+  - id: q-manoeuvre
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 30 ans. Cœur à 185 d'un coup, régulier, QRS fins, tension 12/7. Que fait-on en premier ?"
+    options:
+      - { text: "Un choc électrique" }
+      - { text: "Une manœuvre vagale modifiée", correct: true }
+      - { text: "De l'atropine" }
+      - { text: "De la digoxine" }
+    explanation: "Elle supporte bien ce rythme. La manœuvre d'abord, puis l'adénosine."
+    sources: [valsalva-2024, erc-als-2025]
+
+  - id: q-arret-nonchoquable
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Arrêt cardiaque, tracé plat (asystolie). Quand donne-t-on l'adrénaline ?"
+    options:
+      - { text: "Après le 3e choc" }
+      - { text: "Dès que possible", correct: true }
+      - { text: "Après l'amiodarone" }
+      - { text: "Jamais" }
+    explanation: "Ce rythme ne se choque pas : on n'attend aucun choc. 1 mg dès que possible, puis toutes les 3 à 5 minutes."
+    sources: [cfrc-arret-2026]
+
+  - id: q-atropine-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Pouls lent mal supporté. Atropine 0,5 mg par injection, sans dépasser 3 mg au total. Combien d'injections au plus ?"
+    answer: "6"
+    explanation: "3 ÷ 0,5 = 6 injections, espacées de 3 à 5 minutes. Mais si le patient est instable, on n'attend pas la sixième pour stimuler."
+    sources: [rcp-atropine]
+
+  - id: q-bloc-qrs-larges
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Bloc complet, pouls à 30, QRS larges, tension 7/4. Que prépare-t-on ?"
+    options:
+      - { text: "De l'atropine, à répéter" }
+      - { text: "Une stimulation externe", correct: true }
+      - { text: "Du vérapamil" }
+      - { text: "Une manœuvre vagale" }
+    explanation: "L'atropine ne marche pas ici et peut aggraver le bloc. Le traitement est la stimulation."
+    sources: [erc-als-2025, sfmu-blocs-2014]

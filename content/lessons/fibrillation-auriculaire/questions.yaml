@@ -1,0 +1,106 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-score
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme de 77 ans, hypertendue et diabétique, en fibrillation auriculaire. Aucun AVC, pas d'insuffisance cardiaque, artères saines. Quel est son score CHA₂DS₂-VA ?"
+    answer: "4"
+    explanation: "Âge de 75 ans ou plus : 2. Hypertension : 1. Diabète : 1. Le sexe ne compte plus. Anticoagulant."
+    sources: [esc-fa-2024]
+
+  - id: q-aspirine
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 79 ans en fibrillation auriculaire préfère « juste de l'aspirine » à un anticoagulant. Que lui dire ?"
+    options:
+      - { text: "À 79 ans, l'aspirine est préférable : elle fait moins saigner" }
+      - { text: "Il faut prendre les deux ensemble, à vie" }
+      - { text: "L'aspirine suffit si le rythme est redevenu normal" }
+      - { text: "L'aspirine protège moins bien de l'AVC : l'anticoagulant est le traitement conseillé", correct: true }
+    explanation: "À 79 ans, il a au moins 2 points. L'anticoagulant est conseillé, quel que soit le rythme du jour."
+    sources: [esc-fa-2024]
+
+  - id: q-flecainide
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Chez lequel de ces patients en fibrillation auriculaire le flécaïnide est-il possible ?"
+    options:
+      - { text: "Femme de 48 ans, cœur normal à l'échographie", correct: true }
+      - { text: "Homme de 66 ans, infarctus il y a quatre ans" }
+      - { text: "Homme de 70 ans, cœur qui se contracte mal (FEVG à 32 %)" }
+      - { text: "Femme de 59 ans, syndrome de Brugada" }
+    explanation: "Il faut un cœur sain. Après un infarctus, l'essai CAST a montré plus de morts et d'arrêts cardiaques."
+    sources: [rcp-flecainide]
+
+  - id: q-flutter
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient au cœur sain, en flutter, doit recevoir du flécaïnide. Quel médicament associer au flécaïnide pour protéger le ventricule, et pourquoi ?"
+    options:
+      - { text: "De l'atropine, pour éviter un pouls lent" }
+      - { text: "Un bêtabloquant, pour que le nœud AV ne laisse pas passer toutes les impulsions", correct: true }
+      - { text: "De l'aspirine, pour éviter l'AVC" }
+      - { text: "Du sulfate de magnésium, pour éviter une torsade de pointes" }
+    explanation: "Le flécaïnide ralentit l'oreillette ; chaque impulsion peut alors passer, et le ventricule s'emballe. L'aspirine ne remplace pas l'anticoagulant."
+    sources: [rcp-flecainide, esc-fa-2024]
+
+  - id: q-cardioversion
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Fibrillation auriculaire depuis cinq jours. Tension 12/7, pas de gêne importante. Aucun anticoagulant. On veut rétablir le rythme. Que faire ?"
+    options:
+      - { text: "Un choc électrique dans l'heure" }
+      - { text: "De l'amiodarone ce soir, sans autre précaution" }
+      - { text: "Anticoaguler au moins trois semaines d'abord, ou chercher un caillot par échographie œsophagienne", correct: true }
+      - { text: "De l'aspirine, puis un choc demain" }
+    explanation: "Au-delà de 48 heures sans anticoagulant (24 heures pour le texte européen de 2024), un caillot peut partir vers le cerveau, que le rythme revienne par choc ou par médicament. L'anticoagulant continue au moins 4 semaines après."
+    sources: [has-fa-2014, esc-fa-2024-complet, cardioversion-2021]
+
+  - id: q-kine
+    type: qru
+    tracks: [reeducation]
+    stem: "En prenant le pouls d'un homme de 74 ans, vous le trouvez irrégulier. Il se sent bien et n'a jamais eu d'ECG. Que faire ?"
+    options:
+      - { text: "Le noter et le revérifier à la fin du traitement" }
+      - { text: "Le lui dire et écrire à son médecin le jour même", correct: true }
+      - { text: "Lui conseiller de l'aspirine" }
+      - { text: "Lui dire de surveiller son pouls avec une montre" }
+    explanation: "Une fibrillation auriculaire est possible. Un anticoagulant donné à temps peut éviter un AVC."
+    sources: [esc-fa-2024]
+
+  - id: q-fa-freiner-fevg
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Fibrillation auriculaire à 130 par minute, FEVG à 30 %, pas de signe aigu. Quel médicament par la bouche pour ralentir, en premier ?"
+    options:
+      - { text: "Le vérapamil" }
+      - { text: "Le diltiazem" }
+      - { text: "Un bêtabloquant comme le bisoprolol", correct: true }
+      - { text: "Le flécaïnide" }
+    explanation: "Le cœur se contracte mal : ni vérapamil ni diltiazem, et le flécaïnide est contre-indiqué. Le bêtabloquant convient."
+    sources: [esc-fa-2024-complet, ic-medicaments-2025, rcp-flecainide]
+
+  - id: q-fa-thyroide
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 58 ans. Fibrillation auriculaire découverte ce matin. Elle a maigri, elle tremble, elle a toujours chaud. Quel examen éclaire la cause ?"
+    options:
+      - { text: "Le cholestérol" }
+      - { text: "La TSH", correct: true }
+      - { text: "L'INR, avant tout traitement" }
+      - { text: "La glycémie après le repas" }
+    explanation: "Maigreur, tremblement et chaleur font penser à une hyperthyroïdie, une cause de fibrillation. La TSH fait partie du premier bilan."
+    sources: [has-fa-2014]
+
+  - id: q-fa-avc-signes
+    type: qru
+    tracks: [all]
+    stem: "En préparant un soin, vous voyez la bouche d'un patient en fibrillation auriculaire tomber d'un côté. Sa parole devient pâteuse. Que faites-vous ?"
+    options:
+      - { text: "On le laisse se reposer une heure" }
+      - { text: "On appelle le 15 et on note l'heure", correct: true }
+      - { text: "On lui donne de l'aspirine" }
+      - { text: "On écrit au médecin le jour même" }
+    explanation: "Ce sont des signes d'AVC. Chaque minute compte, et l'heure du début décide du traitement (le 15 : conseil du site)."
+    sources: [esc-fa-2024]
