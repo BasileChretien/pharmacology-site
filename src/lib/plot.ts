@@ -64,6 +64,11 @@ export function linePath(points: readonly Point[]): string {
   return points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
 }
 
+/** The closed shape between a line path and a baseline, across the x span of the path. */
+export function areaUnder(path: string, from: number, to: number, base: number): string {
+  return `${path} L${to.toFixed(1)},${base.toFixed(1)} L${from.toFixed(1)},${base.toFixed(1)} Z`;
+}
+
 /** The path of y = f(x) across the given x values. */
 export function functionPath(xs: readonly number[], f: (x: number) => number, x: Scale, y: Scale): string {
   return linePath(xs.map((value) => ({ x: x(value), y: y(f(value)) })));

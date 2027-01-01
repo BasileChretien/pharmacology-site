@@ -2,7 +2,7 @@
 // one compartment (one movement) or two (distribution, then elimination).
 import type { Strings } from '../i18n';
 import { fill, numberFormatter, type Control, type DiagramState, type View } from './diagram';
-import { functionPath, linearScale, samples, xRange, yRange, type Frame } from './plot';
+import { areaUnder, functionPath, linearScale, samples, xRange, yRange, type Frame } from './plot';
 
 export const FRAME: Frame = { width: 440, height: 270, left: 44, right: 14, top: 14, bottom: 34 };
 export const DURATION = 12;
@@ -64,8 +64,10 @@ export function declineView(state: DiagramState, t: Strings): View {
       ? fill(d.one, values)
       : [fill(d.two, values), time < end ? d.distribution : d.elimination].join(' ');
 
+  const curve = functionPath(TS, (at) => concentration(model, at), xPosition, yPosition);
+
   return {
-    paths: { curve: functionPath(TS, (at) => concentration(model, at), xPosition, yPosition) },
+    paths: { curve, area: areaUnder(curve, xPosition(0), xPosition(DURATION), yPosition(0)) },
     texts: { t: fill(t.units.withUnit, { value: n2(time), unit: t.units.hours }) },
     attrs: {
       band: { x: xPosition(0), width: xPosition(end) - xPosition(0), y: FRAME.top, height: yPosition(0) - FRAME.top },

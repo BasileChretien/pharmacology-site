@@ -44,6 +44,7 @@ const bottom = FRAME.height - FRAME.bottom;
         {T_TICKS.map((h) => <text x={xPosition(h)} y={bottom + 20} text-anchor="middle">{n(h)}</text>)}
         {C_TICKS.map((c) => <text x={FRAME.left - 7} y={yPosition(c) + 5} text-anchor="end">{n(c)}</text>)}
       </g>
+      <path class="under" data-path="area" d={view.paths.area}></path>
       <path class="curve" fill="none" data-path="curve" d={view.paths.curve}></path>
       <line class="probe" data-attrs="cursor" {...view.attrs.cursor} />
       <circle class="mark" r="5.5" data-attrs="dot" {...view.attrs.dot} />
