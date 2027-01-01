@@ -1,0 +1,74 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-digoxine
+    type: qru
+    tracks: [all]
+    stem: "Un homme de 79 ans sous digoxine et furosémide n'a plus faim et a des nausées. Digoxine à 1,3 ng/mL (zone habituelle 0,5 à 1,5), potassium à 2,8 mmol/L, ECG avec des battements en trop. Quelle conclusion est juste ?"
+    options:
+      - { text: "Le taux est dans la zone : la digoxine est hors de cause" }
+      - { text: "Il faut augmenter la digoxine pour régulariser le cœur" }
+      - { text: "Une intoxication est probable malgré ce taux : on arrête et on appelle le médecin tout de suite", correct: true }
+      - { text: "Il suffit d'arrêter le furosémide" }
+    explanation: "Avec un potassium bas, la digoxine se fixe plus sur la pompe. Elle peut être toxique à un taux habituel."
+    sources: [rcp-digoxine]
+
+  - id: q-infirmier
+    type: qru
+    tracks: [infirmier]
+    stem: "On demande un dosage de digoxine. Le patient a pris son comprimé à 8 h. Quel est le premier moment correct pour prélever aujourd'hui ?"
+    options:
+      - { text: "9 h" }
+      - { text: "11 h" }
+      - { text: "13 h" }
+      - { text: "16 h", correct: true }
+    explanation: "Au moins 8 heures après la prise. Plus tôt, le taux est faussement élevé."
+    sources: [rcp-digoxine]
+
+  - id: q-dentiste
+    type: qru
+    tracks: [odontologie]
+    stem: "Un patient sous digoxine a un abcès dentaire. Il n'est allergique à rien. Quel antibiotique éviter ?"
+    options:
+      - { text: "L'amoxicilline" }
+      - { text: "Le métronidazole" }
+      - { text: "La clarithromycine", correct: true }
+      - { text: "Aucun n'est à éviter" }
+    explanation: "La clarithromycine fait monter le taux de digoxine."
+    sources: [rcp-digoxine]
+
+  - id: q-digoxine-calcium
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Intoxication à la digoxine. Potassium à 6,4 mmol/L, bloc. Que fait-on ?"
+    options:
+      - { text: "Du calcium dans la veine" }
+      - { text: "L'antidote : des anticorps contre la digoxine", correct: true }
+      - { text: "Un diurétique, puis on attend" }
+      - { text: "Rien : un potassium haut protège" }
+    explanation: "Le potassium haut est un signe de gravité. Le calcium est contre-indiqué avec la digoxine."
+    sources: [rcp-digoxine, srlf-2020, digoxine-intoxication-2023]
+
+  - id: q-digoxine-dose
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 86 ans, clairance de la créatinine à 25 mL/min. Quelle dose de digoxine le RCP donne-t-il ?"
+    options:
+      - { text: "0,25 mg par jour" }
+      - { text: "0,125 mg par jour" }
+      - { text: "0,125 mg un jour sur deux", correct: true }
+      - { text: "0,5 mg un jour sur deux" }
+    explanation: "Sous 30 mL/min : 0,125 mg un jour sur deux. Le rein l'élimine, et il filtre peu."
+    sources: [rcp-digoxine]
+
+  - id: q-digoxine-oeil
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 82 ans sous digoxine : plus d'appétit, nausées, et « tout est jaune ». Pouls à 52. Que fait-on ce matin ?"
+    options:
+      - { text: "On donne la digoxine, puis on en parle" }
+      - { text: "On ne donne pas la dose, et on appelle le médecin tout de suite", correct: true }
+      - { text: "On donne la moitié" }
+      - { text: "On donne un médicament contre les nausées" }
+    explanation: "Ces trois signes font penser à une intoxication. Pas de dose avant l'avis, l'ECG, le potassium et le dosage. À domicile, si le médecin est injoignable, ou devant un malaise, une confusion ou un pouls très lent : le 15 (conseil du site)."
+    sources: [rcp-digoxine]

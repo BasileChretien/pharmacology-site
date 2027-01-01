@@ -1,0 +1,55 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-qt
+    type: qrm
+    tracks: [all]
+    stem: "Une femme prend du sotalol. Quels médicaments ou situations augmentent son risque de torsade de pointes ?"
+    options:
+      - { text: "Une diarrhée qui dure", correct: true }
+      - { text: "L'escitalopram", correct: true }
+      - { text: "Un potassium à 4,2 mmol/L" }
+      - { text: "La dompéridone", correct: true }
+      - { text: "L'amoxicilline" }
+    explanation: "La diarrhée fait perdre du potassium. L'escitalopram et la dompéridone allongent le QT : ils sont contre-indiqués avec le sotalol."
+    sources: [rcp-sotalol, qt-2022]
+
+  - id: q-magnesium
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quel produit injecte-t-on dans la veine pour traiter des torsades de pointes ? (nom complet, en trois mots)"
+    answer: "sulfate de magnésium"
+    explanation: "On corrige aussi le potassium, et on arrête le médicament en cause."
+    sources: [rcp-sotalol]
+
+  - id: q-sotalol-rein
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "La dose usuelle de sotalol d'un patient serait de 160 mg par jour. Sa clairance est de 40 mL/min. Quelle dose par jour, en mg, correspond à l'adaptation du RCP (le texte officiel du médicament) ?"
+    answer: "80"
+    explanation: "Entre 30 et 60 mL/min, on donne la moitié : 160 ÷ 2 = 80 mg."
+    sources: [rcp-sotalol]
+
+  - id: q-qt-syncope
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive sous escitalopram et diurétique, gastro-entérite depuis quatre jours. Elle prend de la dompéridone et s'évanouit. Que fait-on ?"
+    options:
+      - { text: "Un avis du médecin traitant demain, avec un ECG" }
+      - { text: "Le 15 : une torsade de pointes est possible", correct: true }
+      - { text: "Un autre comprimé de dompéridone" }
+      - { text: "Un rendez-vous dans la semaine" }
+    explanation: "Deux médicaments qui allongent le QT, et un potassium qui baisse. Une syncope dans ces conditions est une urgence (le 15 : conseil du site)."
+    sources: [rcp-sotalol, qt-2022]
+
+  - id: q-torsade-amiodarone
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Torsade de pointes, patient conscient, tension correcte. Quel médicament ne faut-il pas donner ?"
+    options:
+      - { text: "Le sulfate de magnésium" }
+      - { text: "Le potassium, s'il est bas" }
+      - { text: "L'amiodarone", correct: true }
+      - { text: "Aucun : tous conviennent" }
+    explanation: "L'amiodarone allonge aussi le QT. On donne du magnésium, on corrige le potassium, on arrête la cause."
+    sources: [erc-als-2025, rcp-amiodarone]

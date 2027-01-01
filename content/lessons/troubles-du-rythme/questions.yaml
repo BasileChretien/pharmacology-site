@@ -1,216 +1,50 @@
-# The patients are fictitious.
 # type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
 questions:
-  - id: q-digoxine
+  - id: q-deux-freins
     type: qru
     tracks: [all]
-    stem: "Un homme de 79 ans sous digoxine et furosémide n'a plus faim et se dit confus. Digoxine à 1,3 ng/mL (zone habituelle 0,5 à 1,5), potassium à 2,8 mmol/L, ECG avec des battements en trop. Quelle conclusion est juste ?"
+    stem: "Femme fictive de 70 ans sous bisoprolol. On lui ajoute du vérapamil. Trois jours après : vertiges, pouls à 38. Quelle explication est la plus probable ?"
     options:
-      - { text: "Le taux est dans la zone : la digoxine est hors de cause" }
-      - { text: "Il faut augmenter la digoxine pour régulariser le cœur" }
-      - { text: "Une intoxication est probable malgré ce taux : on arrête et on appelle", correct: true }
-      - { text: "Il suffit d'arrêter le furosémide" }
-    explanation: "Avec un potassium bas, la digoxine se fixe plus sur la pompe. Elle peut être toxique à un taux habituel."
-    sources: [rcp-digoxine]
+      - { text: "Le vérapamil a fait trop baisser le potassium" }
+      - { text: "Les deux médicaments freinent la même porte, le nœud AV", correct: true }
+      - { text: "Le bisoprolol a cessé d'agir" }
+      - { text: "Le cœur s'habitue : cela passera" }
+    explanation: "Les effets s'ajoutent. L'association est déconseillée. Un pouls très lent et la tête qui tourne : le 15."
+    sources: [rcp-verapamil]
 
-  - id: q-score
-    type: calcul
+  - id: q-classe-ecg
+    type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Femme de 77 ans, hypertendue et diabétique, en fibrillation auriculaire. Aucun AVC, pas d'insuffisance cardiaque, artères saines. Quel est son score CHA₂DS₂-VA ?"
-    answer: "4"
-    explanation: "Âge de 75 ans ou plus : 2. Hypertension : 1. Diabète : 1. Le sexe ne compte plus. Anticoagulant."
-    sources: [esc-fa-2024]
+    stem: "Un médicament bloque les canaux sodium. Quelle mesure de l'ECG s'allonge surtout ?"
+    options:
+      - { text: "Le PR" }
+      - { text: "Le QRS", correct: true }
+      - { text: "Le QT" }
+      - { text: "Aucune" }
+    explanation: "Le sodium allume la cellule : le courant traverse les ventricules moins vite, et le QRS s'élargit. Exemple : le flécaïnide."
+    sources: [classification-2018, rcp-flecainide]
 
-  - id: q-aspirine
+  - id: q-sous-antiarythmique
     type: qru
     tracks: [all]
-    stem: "Un homme de 79 ans en fibrillation auriculaire préfère « juste de l'aspirine » à un anticoagulant. Que lui dire ?"
+    stem: "Pourquoi fait-on un ECG et un potassium avant un médicament du rythme ?"
     options:
-      - { text: "À 79 ans, l'aspirine est préférable : elle fait moins saigner" }
-      - { text: "Il faut prendre les deux ensemble, à vie" }
-      - { text: "L'aspirine suffit si le rythme est redevenu normal" }
-      - { text: "L'aspirine protège moins bien de l'AVC : l'anticoagulant est le traitement conseillé", correct: true }
-    explanation: "À 79 ans, il a au moins 2 points. L'anticoagulant est conseillé, quel que soit le rythme du jour."
-    sources: [esc-fa-2024]
+      - { text: "Pour choisir l'heure de la prise" }
+      - { text: "Parce qu'il peut lui-même créer un trouble du rythme", correct: true }
+      - { text: "Parce qu'il fait toujours monter le potassium" }
+      - { text: "Pour remplacer le suivi" }
+    explanation: "C'est l'effet pro-arythmique. Un potassium bas ou un tracé déjà anormal augmente le risque."
+    sources: [rcp-flecainide, rcp-sotalol]
 
-  - id: q-amio-bilan
-    type: qrm
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Quels examens font partie du suivi courant de l'amiodarone ?"
-    options:
-      - { text: "TSH", correct: true }
-      - { text: "Transaminases", correct: true }
-      - { text: "ECG", correct: true }
-      - { text: "Glycémie à jeun" }
-      - { text: "INR, même sans antivitamine K" }
-    explanation: "Thyroïde, foie, cœur. L'INR ne se surveille que si le patient prend aussi un antivitamine K. Le potassium se vérifie et se corrige avant de commencer. La radiographie du poumon s'ajoute devant une toux ou un essoufflement."
-    sources: [rcp-amiodarone]
-
-  - id: q-amio-toux
+  - id: q-collyre
     type: qru
     tracks: [all]
-    stem: "Un homme sous amiodarone depuis huit mois tousse sans cracher et s'essouffle. Que faire ?"
+    stem: "Patient fictif sous diltiazem. Il dit : « Je prends aussi des gouttes pour le glaucome. » Son pouls est à 46. Pourquoi cette phrase compte-t-elle ?"
     options:
-      - { text: "Un sirop contre la toux, et on revoit dans un mois" }
-      - { text: "Une radiographie sans attendre, et on prévient le prescripteur", correct: true }
-      - { text: "Un antibiotique d'abord, et une radiographie seulement s'il échoue" }
-      - { text: "Un diurétique : c'est sûrement son cœur qui fatigue" }
-    explanation: "L'amiodarone peut enflammer le poumon, parfois gravement. Une infection ou le cœur sont possibles aussi, mais on n'attend pas l'échec d'un traitement d'essai pour faire la radiographie."
-    sources: [rcp-amiodarone]
-
-  - id: q-flecainide
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "Chez lequel de ces patients en fibrillation auriculaire le flécaïnide est-il possible ?"
-    options:
-      - { text: "Femme de 48 ans, cœur normal à l'échographie", correct: true }
-      - { text: "Homme de 66 ans, infarctus il y a quatre ans" }
-      - { text: "Homme de 70 ans, cœur qui se contracte mal (FEVG à 32 %)" }
-      - { text: "Femme de 59 ans, syndrome de Brugada" }
-    explanation: "Il faut un cœur sain. Après un infarctus, l'essai CAST a montré plus de morts et d'arrêts cardiaques."
-    sources: [rcp-flecainide]
-
-  - id: q-qt
-    type: qrm
-    tracks: [all]
-    stem: "Une femme prend du sotalol. Quels médicaments ou situations augmentent son risque de torsade de pointes ?"
-    options:
-      - { text: "Une diarrhée qui dure", correct: true }
-      - { text: "L'escitalopram", correct: true }
-      - { text: "Le paracétamol" }
-      - { text: "La dompéridone", correct: true }
-      - { text: "L'amoxicilline" }
-    explanation: "La diarrhée fait perdre du potassium. L'escitalopram et la dompéridone allongent le QT : ils sont contre-indiqués avec le sotalol."
-    sources: [rcp-sotalol, qt-2022]
-
-  - id: q-flutter
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "Un patient au cœur sain, en flutter, doit recevoir du flécaïnide. Que faut-il lui ajouter, et pourquoi ?"
-    options:
-      - { text: "De l'atropine, pour éviter un pouls lent" }
-      - { text: "Un bêtabloquant, pour que le nœud AV ne laisse pas passer toutes les impulsions", correct: true }
-      - { text: "De l'aspirine, pour éviter l'AVC" }
-      - { text: "Du sulfate de magnésium, pour éviter une torsade de pointes" }
-    explanation: "Le flécaïnide ralentit l'oreillette ; chaque impulsion peut alors passer, et le ventricule s'emballe. L'aspirine ne remplace pas l'anticoagulant."
-    sources: [rcp-flecainide, esc-fa-2024]
-
-  - id: q-magnesium
-    type: qroc
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Quel produit injecte-t-on dans la veine pour traiter des torsades de pointes ? (nom complet, en trois mots)"
-    answer: "sulfate de magnésium"
-    explanation: "On corrige aussi le potassium, et on arrête le médicament en cause."
-    sources: [rcp-sotalol]
-
-  - id: q-sotalol-rein
-    type: calcul
-    tracks: [medecine, pharmacie]
-    stem: "La dose usuelle de sotalol d'un patient serait de 160 mg par jour. Sa clairance est de 40 mL/min. Quelle dose par jour, en mg, correspond à l'adaptation du RCP (le texte officiel du médicament) ?"
-    answer: "80"
-    explanation: "Entre 30 et 60 mL/min, on donne la moitié : 160 ÷ 2 = 80 mg."
-    sources: [rcp-sotalol]
-
-  - id: q-cardioversion
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Fibrillation auriculaire depuis cinq jours. Tension 12/7, pas de gêne importante. Aucun anticoagulant. On veut rétablir le rythme. Que faire ?"
-    options:
-      - { text: "Un choc électrique dans l'heure" }
-      - { text: "De l'amiodarone ce soir, sans autre précaution" }
-      - { text: "Anticoaguler au moins trois semaines d'abord, ou chercher un caillot par échographie œsophagienne", correct: true }
-      - { text: "De l'aspirine, puis un choc demain" }
-    explanation: "Au-delà de 48 heures sans anticoagulant (24 heures pour le texte européen de 2024), un caillot peut partir vers le cerveau, que le rythme revienne par choc ou par médicament. L'anticoagulant continue au moins 4 semaines après."
-    sources: [has-fa-2014, esc-fa-2024-complet, cardioversion-2021]
-
-  - id: q-adenosine
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Tachycardie jonctionnelle à 185, tension correcte, manœuvres vagales sans effet. La patiente est asthmatique. Quel médicament est contre-indiqué ?"
-    options:
-      - { text: "L'adénosine", correct: true }
-      - { text: "Le vérapamil" }
-      - { text: "Le diltiazem" }
-      - { text: "Le sulfate de magnésium" }
-    explanation: "L'adénosine peut fermer les bronches. Le vérapamil injectable est indiqué dans la tachycardie jonctionnelle, et l'asthme n'est pas dans ses contre-indications. Il faut un cœur qui se contracte bien et une tension correcte."
-    sources: [rcp-adenosine, rcp-verapamil-iv]
-
-  - id: q-infirmier
-    type: qru
-    tracks: [infirmier]
-    stem: "On demande un dosage de digoxine. Le patient a pris son comprimé à 8 h. Quel est le premier moment correct pour prélever aujourd'hui ?"
-    options:
-      - { text: "9 h" }
-      - { text: "11 h" }
-      - { text: "13 h" }
-      - { text: "16 h", correct: true }
-    explanation: "Au moins 8 heures après la prise. Plus tôt, le taux est faussement élevé."
-    sources: [rcp-digoxine]
-
-  - id: q-sage-femme
-    type: qru
-    tracks: [maieutique]
-    stem: "Pourquoi l'amiodarone est-elle contre-indiquée à partir du deuxième trimestre ?"
-    options:
-      - { text: "Elle ferme le canal artériel" }
-      - { text: "Son iode peut dérégler la thyroïde du bébé", correct: true }
-      - { text: "Elle déclenche le travail" }
-      - { text: "Elle ne traverse pas le placenta" }
-    explanation: "La thyroïde du fœtus capte l'iode à partir de 14 semaines d'aménorrhée. Il y a un risque d'hypothyroïdie et de goitre."
-    sources: [rcp-amiodarone]
-
-  - id: q-dentiste
-    type: qru
-    tracks: [odontologie]
-    stem: "Un patient sous digoxine a un abcès dentaire. Il n'est allergique à rien. Quel antibiotique éviter ?"
-    options:
-      - { text: "L'amoxicilline" }
-      - { text: "Le métronidazole" }
-      - { text: "La clarithromycine", correct: true }
-      - { text: "Aucun n'est à éviter" }
-    explanation: "La clarithromycine fait monter le taux de digoxine."
-    sources: [rcp-digoxine]
-
-  - id: q-kine
-    type: qru
-    tracks: [reeducation]
-    stem: "En prenant le pouls d'un homme de 74 ans, vous le trouvez irrégulier. Il se sent bien et n'a jamais eu d'ECG. Que faire ?"
-    options:
-      - { text: "Le noter et le revérifier à la fin du traitement" }
-      - { text: "Le lui dire et écrire à son médecin le jour même", correct: true }
-      - { text: "Lui conseiller de l'aspirine" }
-      - { text: "Lui dire de surveiller son pouls avec une montre" }
-    explanation: "Une fibrillation auriculaire est possible. Un anticoagulant donné à temps peut éviter un AVC."
-    sources: [esc-fa-2024]
-
-  - id: q-wpw
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "Un homme de 24 ans, connu pour un syndrome de Wolff-Parkinson-White, est en fibrillation auriculaire à 230 par minute, QRS larges. Tension 7/4, en sueur. Que faire ?"
-    options:
-      - { text: "Du vérapamil dans la veine, pour freiner le nœud AV" }
-      - { text: "De la digoxine dans la veine, car sa tension est basse" }
-      - { text: "Un choc électrique sans attendre", correct: true }
-      - { text: "Un bêtabloquant, puis trois semaines d'anticoagulant" }
-    explanation: "Il va mal : on choque. Freiner le nœud AV laisse tout le courant passer par la voie accessoire, avec un risque de fibrillation ventriculaire. L'amiodarone dans la veine est, elle aussi, contre-indiquée selon les textes européens."
-    sources: [has-fa-2014, esc-fa-2024-complet, erc-als-2025, rcp-verapamil, rcp-digoxine]
-
-  - id: q-amio-avk
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Une femme sous warfarine, INR stable à 2,5, commence l'amiodarone. Que prévoir ?"
-    options:
-      - { text: "Rien : l'INR est stable depuis longtemps" }
-      - { text: "Des INR plus fréquents, car l'effet de la warfarine va monter", correct: true }
-      - { text: "Une dose de warfarine plus forte, car son effet va baisser" }
-      - { text: "Des INR plus fréquents la première semaine seulement" }
-    explanation: "L'amiodarone freine le CYP2C9, qui détruit la warfarine : le risque de saigner monte. Elle s'accumule lentement et reste des mois, donc on surveille pendant tout le traitement et après l'arrêt."
-    sources: [rcp-amiodarone]
-
-  - id: q-amio-iv-volume
-    type: calcul
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Patiente fictive de 60 kg. Amiodarone prescrite : 5 mg/kg dans la veine. L'ampoule contient 150 mg dans 3 mL. Quel volume d'amiodarone prélever, en mL ?"
-    answer: "6"
-    explanation: "5 × 60 = 300 mg. L'ampoule contient 150 ÷ 3 = 50 mg par mL. 300 ÷ 50 = 6 mL, soit deux ampoules, à diluer dans du glucosé à 5 %."
-    sources: [rcp-amiodarone-iv]
+      - { text: "Les gouttes peuvent contenir un bêtabloquant, qui passe dans le sang", correct: true }
+      - { text: "Les gouttes font monter la tension" }
+      - { text: "Le glaucome ralentit le cœur" }
+      - { text: "Elle ne compte pas : les gouttes restent dans l'œil" }
+    explanation: "Un collyre bêtabloquant passe dans le sang et s'ajoute au diltiazem : deux freins, et une association déconseillée. On appelle le prescripteur aujourd'hui ; s'il a la tête qui tourne, le 15."
+    sources: [rcp-bisoprolol, rcp-diltiazem]

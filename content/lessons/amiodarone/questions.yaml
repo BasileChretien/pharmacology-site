@@ -1,0 +1,83 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-amio-bilan
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quels examens font partie du suivi courant de l'amiodarone ?"
+    options:
+      - { text: "TSH", correct: true }
+      - { text: "Transaminases", correct: true }
+      - { text: "ECG", correct: true }
+      - { text: "Glycémie à jeun" }
+      - { text: "INR, même sans antivitamine K" }
+    explanation: "Thyroïde, foie, cœur. L'INR ne se surveille que si le patient prend aussi un antivitamine K. Le potassium se vérifie et se corrige avant de commencer. La radiographie du poumon s'ajoute devant une toux ou un essoufflement."
+    sources: [rcp-amiodarone]
+
+  - id: q-amio-toux
+    type: qru
+    tracks: [all]
+    stem: "Un homme sous amiodarone depuis huit mois tousse sans cracher et s'essouffle. Que faire ?"
+    options:
+      - { text: "Un sirop contre la toux, et on revoit dans un mois" }
+      - { text: "Une radiographie sans attendre, et on prévient le prescripteur", correct: true }
+      - { text: "Un antibiotique d'abord, et une radiographie seulement s'il échoue" }
+      - { text: "Un diurétique : c'est sûrement son cœur qui fatigue" }
+    explanation: "L'amiodarone peut enflammer le poumon, parfois gravement. Une infection ou le cœur sont possibles aussi, mais on n'attend pas l'échec d'un traitement d'essai pour faire la radiographie."
+    sources: [rcp-amiodarone]
+
+  - id: q-amio-avk
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Une femme sous warfarine, INR stable à 2,5, commence l'amiodarone. Que prévoir ?"
+    options:
+      - { text: "Rien : l'INR est stable depuis longtemps" }
+      - { text: "Des INR plus fréquents, car l'effet de la warfarine va monter", correct: true }
+      - { text: "Une dose de warfarine plus forte, car son effet va baisser" }
+      - { text: "Des INR plus fréquents la première semaine seulement" }
+    explanation: "L'amiodarone freine le CYP2C9, qui détruit la warfarine : le risque de saigner monte. Elle s'accumule lentement et reste des mois, donc on surveille pendant tout le traitement et après l'arrêt."
+    sources: [rcp-amiodarone]
+
+  - id: q-amio-iv-volume
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patiente fictive de 60 kg. Amiodarone prescrite : 5 mg/kg dans la veine. L'ampoule contient 150 mg dans 3 mL. Quel volume d'amiodarone prélever, en mL ?"
+    answer: "6"
+    explanation: "5 × 60 = 300 mg. L'ampoule contient 150 ÷ 3 = 50 mg par mL. 300 ÷ 50 = 6 mL, soit deux ampoules, à diluer dans du glucosé à 5 %."
+    sources: [rcp-amiodarone-iv]
+
+  - id: q-sage-femme
+    type: qru
+    tracks: [maieutique]
+    stem: "Pourquoi l'amiodarone est-elle contre-indiquée à partir du deuxième trimestre ?"
+    options:
+      - { text: "Elle fait saigner le placenta" }
+      - { text: "Son iode peut dérégler la thyroïde du bébé", correct: true }
+      - { text: "Elle déclenche le travail" }
+      - { text: "Elle fait monter la tension de la mère" }
+    explanation: "La thyroïde du fœtus capte l'iode à partir de 14 semaines d'aménorrhée. Il y a un risque d'hypothyroïdie et de goitre."
+    sources: [rcp-amiodarone]
+
+  - id: q-amio-thyroide
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif, amiodarone depuis dix mois. La fibrillation revient, il a maigri de 4 kg. Que fait-on d'abord ?"
+    options:
+      - { text: "On augmente l'amiodarone" }
+      - { text: "On dose la TSH et on appelle le cardiologue", correct: true }
+      - { text: "Il arrête seul, tout de suite" }
+      - { text: "On attend le prochain rendez-vous" }
+    explanation: "Le retour du trouble du rythme peut être le premier signe d'une hyperthyroïdie. L'arrêt est alors nécessaire, mais préparé avec le cardiologue."
+    sources: [rcp-amiodarone]
+
+  - id: q-amio-potassium
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif sous amiodarone. On veut ajouter un médicament. Lequel oblige surtout à surveiller le potassium ?"
+    options:
+      - { text: "Le paracétamol" }
+      - { text: "Le furosémide, un diurétique", correct: true }
+      - { text: "L'amoxicilline" }
+      - { text: "La lévothyroxine" }
+    explanation: "Le furosémide fait perdre du potassium. Sous amiodarone, un potassium bas favorise les torsades de pointes : on le corrige avant, puis on surveille potassium et ECG."
+    sources: [rcp-amiodarone]
