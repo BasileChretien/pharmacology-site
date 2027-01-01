@@ -49,4 +49,11 @@ describe('half-life', () => {
     expect(same).not.toContain(d.shorter);
     expect(same).toContain('6,9 h');
   });
+
+  it('keep the wash under the curve in step with the curve', () => {
+    for (const p of [DEFAULTS, at(1, 50), at(10, 100)]) {
+      const view = halfLifeView(p, strings);
+      expect(view.paths.area.startsWith(view.paths.curve)).toBe(true);
+    }
+  });
 });

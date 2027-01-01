@@ -53,4 +53,11 @@ describe('decline', () => {
     expect(view.description).toContain('7,41 mg/L');
     expect(view.texts.t).toBe('2 h');
   });
+
+  it('keep the wash under the curve in step with the curve', () => {
+    for (const model of ['one', 'two'] as const) {
+      const view = declineView({ model, t: 2 }, strings);
+      expect(view.paths.area.startsWith(view.paths.curve)).toBe(true);
+    }
+  });
 });
