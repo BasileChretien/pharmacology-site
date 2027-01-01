@@ -326,7 +326,7 @@ function product(kind: Product, x: number, y: number): Shape[] {
   const cy = y + 7;
   if (kind === 'cane') return [S('rx-cane', `M${x + 9} ${cy + 15}V${cy - 8}a6 6 0 0 1 12 0v3`)];
   if (kind === 'tube') {
-    return [S('rx-tube', `M${x} ${cy - 7}h3v14h-3zM${x + 3} ${cy - 6}h14l4 4v4l-4 4h-14z`), S('rx-cap', box(x + 21, cy - 3, 5, 6, 1))];
+    return [S('rx-tube', `M${x} ${cy - 7}h3v14h-3zM${x + 3} ${cy - 6}h14l4 4v4l-4 4h-14z`), S('rx-tube-cap', box(x + 21, cy - 3, 5, 6, 1))];
   }
   return [S('rx-dressing', box(x, cy - 6, 26, 12, 6)), S('rx-pad', box(x + 8, cy - 4, 10, 8, 1))];
 }
