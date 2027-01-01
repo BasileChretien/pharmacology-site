@@ -1,0 +1,118 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-cetose
+    type: qru
+    tracks: [all]
+    stem: "Une femme sous dapagliflozine vomit, a mal au ventre et respire vite. Glycémie : 1,9 g/L. Quel dosage est le plus urgent ?"
+    options:
+      - { text: "Les corps cétoniques dans le sang", correct: true }
+      - { text: "Le NT-proBNP" }
+      - { text: "Le sucre dans les urines" }
+      - { text: "L'hémoglobine glyquée" }
+    explanation: "L'acidocétose sous gliflozine peut exister avec un sucre peu élevé. Le sucre dans les urines, lui, est attendu et n'apprend rien. Elle ne prend pas le comprimé suivant ; hors de l'hôpital, elle appelle le 15 (conseil du site)."
+    sources: [ema-forxiga]
+
+  - id: q-creatinine
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Deux semaines après le début du ramipril, la créatinine a monté de 15 % et reste stable. Le patient respire mieux. Que faire ?"
+    options:
+      - { text: "Continuer et recontrôler", correct: true }
+      - { text: "Arrêter le ramipril et recontrôler dans un mois" }
+      - { text: "Diviser la dose par deux sans attendre" }
+      - { text: "Remplacer par un sartan" }
+    explanation: "Une hausse de 10 à 20 % est attendue : on garde la dose. L'arrêt temporaire se décide à plus de 30 %. Un sartan ferait la même chose."
+    sources: [cuen-irc, anaes-irc-2004, ic-revue-2026]
+
+  - id: q-potassium
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous ramipril et spironolactone 25 mg, le potassium est à 5,7 mmol/L. Le patient se sent bien. Quelle conduite ?"
+    options:
+      - { text: "Arrêter le ramipril et la spironolactone, puis recontrôler dans un mois" }
+      - { text: "Attendre le contrôle prévu dans trois mois" }
+      - { text: "Faire un électrocardiogramme et appeler le médecin, qui baisse la spironolactone et cherche une cause", correct: true }
+      - { text: "Garder les mêmes doses et doubler le furosémide" }
+    explanation: "Au-dessus de 5,5, la spironolactone passe à 25 mg un jour sur deux ; on appelle le médecin le jour même (conseil du site). À 6 ou plus, on l'arrête. L'électrocardiogramme se fait tout de suite, sans attendre un chiffre précis. Arrêter tous les bloqueurs d'un coup augmente le risque pour le cœur."
+    sources: [rcp-spironolactone, cuen-potassium-2025, ic-revue-2026]
+
+  - id: q-jour-maladie
+    type: qru
+    tracks: [all]
+    stem: "Diarrhée depuis hier, sans vomissement, chez une patiente fictive sous ramipril, bisoprolol, spironolactone et dapagliflozine. Que fait-elle ?"
+    options:
+      - { text: "Elle arrête tout pendant un mois" }
+      - { text: "Elle prend tout comme d'habitude" }
+      - { text: "Elle arrête seulement le bisoprolol" }
+      - { text: "Elle ne prend pas la dapagliflozine et elle appelle avant les autres comprimés", correct: true }
+    explanation: "Elle perd de l'eau : risque pour le rein, le potassium et la tension. La gliflozine attend, et le médecin décide des autres pauses et de la date de reprise. Appeler avant les autres comprimés est un conseil du site. Le bisoprolol ne s'arrête pas d'un coup."
+    sources: [ema-forxiga, ic-autosoins-2021, ic-revue-2026]
+
+  - id: q-potassium-cause
+    type: qru
+    tracks: [all]
+    stem: "Potassium à 5,6 mmol/L sous ramipril et spironolactone. Quel produit, acheté au supermarché, peut l'expliquer ?"
+    options:
+      - { text: "Un sel de régime sans sodium", correct: true }
+      - { text: "Un jus de citron" }
+      - { text: "Un yaourt nature" }
+      - { text: "Un édulcorant" }
+    explanation: "Le sel de régime remplace souvent le sodium par du potassium. On cherche aussi un AINS, le triméthoprime et une déshydratation."
+    sources: [ic-revue-2026]
+
+  - id: q-operation
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif sans diabète prend de la dapagliflozine pour son cœur. Grosse opération vendredi. Quel jour prend-il le dernier comprimé ?"
+    options:
+      - { text: "Jeudi" }
+      - { text: "Mercredi" }
+      - { text: "Mardi", correct: true }
+      - { text: "Vendredi matin" }
+    explanation: "La dernière prise se fait 3 jours avant, chez le diabétique comme sans diabète. L'anesthésiste confirme. On reprend quand l'état est stable et que les corps cétoniques sont normaux."
+    sources: [sfar-diabete-2025, consensus-gliflozines-2023, ccf-esc-2022, ema-forxiga]
+
+  - id: q-creatinine-35
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Dix jours après le début du ramipril, la créatinine d'un patient fictif a monté de 38 %. Que fait-on ?"
+    options:
+      - { text: "Rien : c'est attendu" }
+      - { text: "On double la dose" }
+      - { text: "On appelle le prescripteur le jour même, avant la prise suivante", correct: true }
+      - { text: "On ajoute un anti-inflammatoire" }
+    explanation: "Au-dessus de 30 %, le prescripteur arrête pour un temps, cherche la cause, puis reprend peu à peu. Le délai d'appel est un conseil du site."
+    sources: [anaes-irc-2004, cuen-irc]
+
+  - id: q-fournier
+    type: qru
+    tracks: [all]
+    stem: "Sous dapagliflozine, un homme fictif a de la fièvre et une douleur qui gonfle entre les jambes. Quelle conduite ?"
+    options:
+      - { text: "Une crème contre la mycose, et attendre" }
+      - { text: "Arrêter la dapagliflozine et appeler le 15", correct: true }
+      - { text: "Plus d'eau et du repos" }
+      - { text: "Un contrôle dans une semaine" }
+    explanation: "C'est rare, mais grave : une gangrène de Fournier est possible. Le RCP demande d'arrêter le médicament ; le 15 est un conseil du site. La mycose, elle, est fréquente et démange."
+    sources: [ema-forxiga]
+
+  - id: q-creatinine-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Avant le ramipril, la créatinine d'une patiente fictive était à 100 µmol/L. Deux semaines après, elle est à 118 µmol/L. De combien a-t-elle monté, en pour cent ?"
+    answer: "18"
+    explanation: "(118 − 100) ÷ 100 = 0,18, soit 18 %. Entre 10 et 20 %, c'est attendu : on garde la dose et on vérifie que la hausse reste stable."
+    sources: [cuen-irc]
+
+  - id: q-hypoglycemie
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif diabétique, sous gliclazide (un sulfamide hypoglycémiant), commence la dapagliflozine pour son cœur. Quel risque augmente ?"
+    options:
+      - { text: "Une prise de poids" }
+      - { text: "Une tension trop haute" }
+      - { text: "Une constipation" }
+      - { text: "Une hypoglycémie", correct: true }
+    explanation: "Seule, la gliflozine fait rarement trop baisser le sucre. Avec un sulfamide ou une insuline, le risque monte : le médecin peut baisser leur dose."
+    sources: [ema-forxiga]

@@ -1,0 +1,148 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-piliers
+    type: qrm
+    tracks: [all]
+    stem: "FEVG à 30 %. Quelles classes font partie des quatre piliers ?"
+    options:
+      - { text: "Un diurétique de l'anse" }
+      - { text: "Un bêtabloquant", correct: true }
+      - { text: "Une gliflozine", correct: true }
+      - { text: "Un antagoniste de l'aldostérone", correct: true }
+      - { text: "L'ARNI ou un IEC", correct: true }
+      - { text: "La digoxine" }
+    explanation: "Les quatre piliers sont là. Le diurétique soulage, sans être un pilier. La digoxine, un autre médicament du cœur, est parfois ajoutée plus tard."
+    sources: [ic-revue-2026]
+
+  - id: q-delai
+    type: calcul
+    tracks: [all]
+    stem: "Dernier ramipril lundi à 20 h. Il est mardi, 14 h. Dans combien d'heures, au plus tôt, le patient peut-il prendre le premier sacubitril-valsartan ?"
+    answer: "18"
+    explanation: "Il faut 36 heures : pas avant mercredi 8 h. Mardi à 14 h, 18 heures sont passées, il en reste 18. Plus tôt, le visage et la gorge peuvent gonfler."
+    sources: [ema-entresto]
+
+  - id: q-association
+    type: qru
+    tracks: [all]
+    stem: "Quelle association est contre-indiquée ?"
+    options:
+      - { text: "Bisoprolol et ramipril" }
+      - { text: "Sacubitril-valsartan et ramipril", correct: true }
+      - { text: "Dapagliflozine et spironolactone" }
+      - { text: "Sacubitril-valsartan et éplérénone" }
+    explanation: "Chacun bloque une des enzymes qui détruisent la bradykinine : elle s'accumule, risque d'angiœdème. Avec l'éplérénone, l'association est classique, mais on surveille le potassium."
+    sources: [ema-entresto]
+
+  - id: q-enzyme
+    type: qroc
+    tracks: [medecine, pharmacie]
+    stem: "Quelle enzyme le sacubitril bloque-t-il ?"
+    answer: "néprilysine"
+    explanation: "Elle détruit les peptides natriurétiques, mais aussi la bradykinine."
+    sources: [ema-entresto]
+
+  - id: q-ordre
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Comment commencer les quatre piliers chez un patient stable ?"
+    options:
+      - { text: "Un seul, jusqu'à la dose maximale, puis le suivant" }
+      - { text: "Tous à la dose maximale dès le premier jour" }
+      - { text: "Plusieurs tôt, à petite dose, puis on monte une dose à la fois, sans aller plus vite que le RCP", correct: true }
+      - { text: "Seulement après l'échec du furosémide" }
+    explanation: "Quatre classes à petite dose protègent peut-être mieux qu'une seule à fond. Attendre prive le patient des autres."
+    sources: [ic-revue-2026]
+
+  - id: q-tension-basse
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "FEVG à 30 %, sous bisoprolol et amlodipine. Tension à 98/60 sans aucun malaise, ni œdème ni essoufflement. Le cardiologue veut compléter les piliers. Par quoi commence-t-on ?"
+    options:
+      - { text: "On ne fait rien : la tension est trop basse pour tout pilier" }
+      - { text: "On arrête le bisoprolol pour laisser de la place aux autres" }
+      - { text: "On commence le sacubitril-valsartan à 49/51 mg" }
+      - { text: "On revoit l'amlodipine, et on commence par la gliflozine et l'antagoniste de l'aldostérone", correct: true }
+    explanation: "Une tension basse bien supportée n'interdit pas de traiter. On retire d'abord ce qui baisse la tension sans soigner le cœur. La gliflozine et l'antagoniste de l'aldostérone la baissent peu. Sous 100 de systolique, on ne commence pas le sacubitril-valsartan."
+    sources: [ic-revue-2026, ema-entresto]
+
+  - id: q-eplerenone-rein
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On veut commencer l'éplérénone. Potassium à 4,4 mmol/L, clairance de la créatinine à 42 mL/min. Quelle première dose ?"
+    options:
+      - { text: "50 mg par jour" }
+      - { text: "25 mg par jour" }
+      - { text: "25 mg un jour sur deux", correct: true }
+      - { text: "Aucune : elle est contre-indiquée à ce niveau" }
+    explanation: "Entre 30 et 60 mL/min, on commence à 25 mg un jour sur deux, puis on suit le potassium. La contre-indication commence sous 30 mL/min."
+    sources: [rcp-eplerenone]
+
+  - id: q-nnt
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "PARADIGM-HF : 21,8 % d'événements (décès cardiovasculaire ou hospitalisation) sous sacubitril-valsartan, 26,5 % sous énalapril. Combien de patients faut-il traiter pour éviter un événement ? Arrondissez à l'entier le plus proche."
+    answer: "21"
+    explanation: "Différence absolue : 26,5 − 21,8 = 4,7 patients sur 100. Puis 100 ÷ 4,7 = 21,3, soit environ 21 patients à traiter pendant la durée de l'essai (27 mois en médiane)."
+    sources: [ema-entresto]
+
+  - id: q-guerison
+    type: qru
+    tracks: [all]
+    stem: "Sous traitement, la FEVG est passée de 32 à 54 %. Quel médicament peut-on souvent réduire en premier ?"
+    options:
+      - { text: "Le bisoprolol" }
+      - { text: "Le furosémide", correct: true }
+      - { text: "La spironolactone" }
+      - { text: "Le sacubitril-valsartan" }
+    explanation: "Le diurétique soulage, il ne protège pas. Les quatre piliers restent."
+    sources: [ic-revue-2026]
+
+  - id: q-kine
+    type: qru
+    tracks: [reeducation]
+    stem: "Sous bisoprolol, quel repère choisir pour régler l'effort ?"
+    options:
+      - { text: "Le pouls seul" }
+      - { text: "Le pouls d'avant le traitement, moins 10" }
+      - { text: "La capacité à parler en bougeant", correct: true }
+      - { text: "La transpiration" }
+    explanation: "Le bêtabloquant freine le pouls : il ne monte plus comme avant. On vise un essoufflement léger à modéré, qui laisse parler."
+    sources: [rcp-bisoprolol, ic-autosoins-2021]
+
+  - id: q-bb-decompense
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient fictif jamais traité arrive à l'hôpital : il décompense. Quand commencer le bisoprolol ?"
+    options:
+      - { text: "Tout de suite, à pleine dose" }
+      - { text: "Tout de suite, à petite dose" }
+      - { text: "Une fois l'eau partie et le patient stable", correct: true }
+      - { text: "Jamais : il a décompensé" }
+    explanation: "On ne commence pas un bêtabloquant pendant une décompensation. Une fois le patient stable, on commence à 1,25 mg par jour et on monte lentement."
+    sources: [rcp-bisoprolol, ic-revue-2026]
+
+  - id: q-contraception
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Une femme fictive de 32 ans sort avec les quatre piliers : sacubitril-valsartan, bisoprolol, spironolactone, dapagliflozine. Que vérifie-t-on dès la prescription ?"
+    options:
+      - { text: "Sa contraception", correct: true }
+      - { text: "Son groupe sanguin" }
+      - { text: "Son taux de fer" }
+      - { text: "Rien de particulier à son âge" }
+    explanation: "Plusieurs de ces médicaments sont dangereux pour l'enfant à naître. La contraception se vérifie dès la prescription, et un projet de grossesse se prépare avec le cardiologue."
+    sources: [ic-revue-2026, ema-entresto]
+
+  - id: q-dentiste-carvedilol
+    type: qru
+    tracks: [odontologie]
+    stem: "Chez un patient fictif stable, on prépare une anesthésie dentaire avec adrénaline. Quel médicament demande de réduire encore la dose d'adrénaline ?"
+    options:
+      - { text: "La spironolactone" }
+      - { text: "Le bisoprolol" }
+      - { text: "La dapagliflozine" }
+      - { text: "Le carvédilol", correct: true }
+    explanation: "Le carvédilol est un bêtabloquant non sélectif. Avec tous les patients cardiaques, on prend déjà la plus petite dose efficace."
+    sources: [rcp-articaine, rcp-carvedilol]

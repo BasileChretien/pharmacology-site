@@ -1,0 +1,110 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-ivabradine
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Chez quel patient l'ivabradine n'a-t-elle aucun intérêt ?"
+    options:
+      - { text: "Rythme sinusal, pouls à 82 sous bisoprolol, FEVG à 32 %" }
+      - { text: "Rythme sinusal, pouls à 88, bêtabloquant contre-indiqué, FEVG à 28 %" }
+      - { text: "Fibrillation auriculaire permanente", correct: true }
+      - { text: "Rythme sinusal, pouls à 78 malgré le bêtabloquant, FEVG à 30 %" }
+    explanation: "Elle agit sur le nœud sinusal. Dans la fibrillation, ce n'est plus lui qui commande."
+    sources: [ema-procoralan, ic-revue-2026]
+
+  - id: q-preservee
+    type: qrm
+    tracks: [medecine, pharmacie]
+    stem: "Une femme de 79 ans a une insuffisance cardiaque à FEVG 62 %, sans angor ni fibrillation. Quelles classes sont recommandées en 2026 pour réduire les hospitalisations ?"
+    options:
+      - { text: "Une gliflozine", correct: true }
+      - { text: "Un bêtabloquant" }
+      - { text: "Un antagoniste de l'aldostérone", correct: true }
+      - { text: "L'ivabradine" }
+    explanation: "Quand la FEVG est préservée, il y a deux classes de fond, pas quatre. Aucune n'a prouvé, dans un essai fait pour ces patients, qu'elle réduisait la mortalité cardiovasculaire. Le diurétique s'ajoute pour soulager."
+    sources: [ic-revue-2026]
+
+  - id: q-grossesse
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Une femme sous sacubitril-valsartan, dapagliflozine et bisoprolol découvre qu'elle est enceinte de six semaines. Quelle conduite ?"
+    options:
+      - { text: "Tout arrêter aujourd'hui, puis consulter dans le mois" }
+      - { text: "Remplacer le sacubitril-valsartan par du ramipril" }
+      - { text: "Tout continuer jusqu'à la première échographie" }
+      - { text: "Arrêter les deux premiers, garder le bisoprolol et joindre le cardiologue tout de suite", correct: true }
+    explanation: "Le sacubitril-valsartan est déconseillé au premier trimestre, puis contre-indiqué. La dapagliflozine s'arrête dès que la grossesse est connue. Le ramipril pose le même problème que le sacubitril-valsartan. Le bisoprolol ne s'arrête pas d'un coup : le cardiologue décide."
+    sources: [ema-entresto, ema-forxiga, rcp-ramipril, rcp-bisoprolol]
+
+  - id: q-digoxine
+    type: qru
+    tracks: [all]
+    stem: "Dans l'essai DIG, qu'a changé la digoxine ?"
+    options:
+      - { text: "Elle a réduit la mortalité" }
+      - { text: "Elle n'a rien changé" }
+      - { text: "Elle a réduit les hospitalisations pour insuffisance cardiaque", correct: true }
+      - { text: "Elle a remplacé le bêtabloquant" }
+    explanation: "Hospitalisations : 28 % de moins. Mortalité : inchangée. C'est un ajout, pas un pilier."
+    sources: [rcp-digoxine]
+
+  - id: q-fer
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Insuffisance cardiaque, FEVG 34 %, hémoglobine normale. Comment savoir si cette patiente fictive manque de fer ?"
+    options:
+      - { text: "L'hémoglobine suffit : elle n'en manque pas" }
+      - { text: "Par la ferritine et la saturation de la transferrine", correct: true }
+      - { text: "Par le NT-proBNP" }
+      - { text: "Par le potassium" }
+    explanation: "Le manque de fer peut exister sans anémie. S'il est confirmé, le fer se donne par la veine : les comprimés n'ont pas fait leurs preuves ici."
+    sources: [ic-revue-2026]
+
+  - id: q-clarithromycine
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif sous ivabradine a une infection. Quel antibiotique est contre-indiqué avec elle ?"
+    options:
+      - { text: "L'amoxicilline" }
+      - { text: "La clarithromycine", correct: true }
+      - { text: "La fosfomycine" }
+      - { text: "La céfixime" }
+    explanation: "La clarithromycine freine fortement le CYP3A4 : l'ivabradine s'accumule et le cœur devient trop lent."
+    sources: [ema-procoralan]
+
+  - id: q-allaitement
+    type: qru
+    tracks: [maieutique, medecine, pharmacie]
+    stem: "Une femme fictive au cœur malade veut allaiter son enfant, né à terme et en bonne santé. Quel IEC est possible, selon son RCP ?"
+    options:
+      - { text: "Le captopril", correct: true }
+      - { text: "Le ramipril" }
+      - { text: "Aucun IEC n'est possible" }
+      - { text: "Le sacubitril-valsartan" }
+    explanation: "Le captopril est possible, sauf si l'enfant est prématuré ou a des reins malades. L'énalapril, le bénazépril et le quinapril le sont aussi après les premières semaines, si la mère en a besoin. Le ramipril est déconseillé."
+    sources: [rcp-captopril, rcp-ramipril, rcp-enalapril, rcp-benazepril, rcp-quinapril, ema-entresto]
+
+  - id: q-ivabradine-pouls
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Sous ivabradine 5 mg deux fois par jour, un patient fictif a un pouls à 46 au repos, retrouvé deux jours de suite. Il est fatigué. Que fait le médecin ?"
+    options:
+      - { text: "Il augmente la dose" }
+      - { text: "Il baisse la dose", correct: true }
+      - { text: "Il ajoute du diltiazem" }
+      - { text: "Il ne change rien" }
+    explanation: "Un pouls qui reste sous 50, ou une fatigue due au pouls lent : on baisse la dose, et on arrête si cela dure. Le diltiazem est contre-indiqué avec l'ivabradine."
+    sources: [ema-procoralan]
+
+  - id: q-finerenone
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "FEVG préservée : quel antagoniste de l'aldostérone a la preuve la plus solide ?"
+    options:
+      - { text: "La finérénone", correct: true }
+      - { text: "La spironolactone" }
+      - { text: "L'éplérénone" }
+      - { text: "Aucun n'est recommandé" }
+    explanation: "La classe est recommandée depuis 2026. La finérénone a les meilleures preuves. Pour la spironolactone, le grand essai (TOPCAT) a manqué son but principal."
+    sources: [ic-revue-2026, ema-kerendia]
