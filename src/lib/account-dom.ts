@@ -427,7 +427,7 @@ export function mountAccount(
     const user = me;
     if (user === null) return;
     const sure = hooks.ask(
-      'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse. La progression de cet appareil est conservée.',
+      'Supprimer votre compte ? Le serveur efface votre adresse, votre progression et, si vous en avez, votre profil des défis, vos amis et vos duels. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Une copie de vos données peut rester dans les sauvegardes de Supabase. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse. La progression de cet appareil est conservée.',
     );
     if (!sure) return;
     const giveFocusBack = keepFocusFor(remove);
