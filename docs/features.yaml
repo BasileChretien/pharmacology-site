@@ -184,7 +184,7 @@ features:
     routes: ["/confidentialite/"]
     files: [src/lib/privacy.ts, src/components/PrivacyNote.astro, supabase/migrations/20261225000000_unused_accounts.sql, docs/supabase-setup.md]
     tests: [tests/privacy.test.ts, tests/unused-accounts-sql.test.ts, tests/supabase-auth.test.ts, tests/sign-out-network.test.ts]
-    limits: "The contact address only forwards: a reply leaves from another address. The deletion of accounts unused for two years is tested in an embedded Postgres and scheduled every night on the real service since 2026-12-27; its first nightly run was not yet seen there, and no account is old enough to be deleted before December 2028. No message warns a student before that deletion. Supabase's own sign-in log is not erased with the account."
+    limits: "The contact address only forwards: a reply leaves from another address. The deletion of accounts unused for two years is tested in an embedded Postgres and scheduled every night on the real service since 2026-12-27; its first nightly run was not yet seen there, and no account is old enough to be deleted before December 2028. No message warns a student before that deletion. Supabase's own sign-in log is not erased with the account, and how long a deleted account stays in Supabase's backups is not known."
 
   - id: about
     says: "A page says who writes the site, where the lessons come from, who reviews them and how far the review has got, what AI does, and gives the legal notices; every footer links to it."

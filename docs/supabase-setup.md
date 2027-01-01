@@ -175,6 +175,9 @@ from 2027-01-01: do not publish the page's change before that date. Supabase's t
 processing addendum, which says that it takes effect with them and that accepting the terms has the
 effect of signing the standard contractual clauses. The one exclusion, the free tier of Turso, is
 another product. Supabase can revise the addendum: using the service afterwards accepts the revision.
+Checked again on 2027-01-01 (version 2.1, of 2026-12-07): the page needs no change for it. The addendum
+says that projects are backed up daily by default, and Supabase's documentation gives no retention period for
+the Free plan: the page therefore says that a copy can stay in the backups after an account is deleted.
 
 Done: `autoDeletion`. The migration was run on the live project on 2026-12-27, and its daily job seen
 there, active. A new project needs both again.
