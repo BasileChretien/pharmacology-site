@@ -1,0 +1,113 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-prescription-forme
+    type: qrm
+    tracks: [all]
+    stem: "D'après le code de déontologie des infirmiers, que doit être, sauf urgence, la prescription que l'infirmier applique ?"
+    options:
+      - { text: "Écrite", correct: true }
+      - { text: "Quantitative et qualitative", correct: true }
+      - { text: "Datée et signée", correct: true }
+      - { text: "Recopiée par l'infirmier sur sa feuille de soins" }
+      - { text: "Contresignée par le patient" }
+    explanation: "Hors urgence, le code attend trois qualités de la prescription que l'infirmier applique : un écrit, qui dit quoi et combien (qualitatif et quantitatif), et qui porte une date et une signature. Recopier n'en fait pas partie : le guide de la HAS demande au contraire de supprimer toute retranscription."
+    sources: [deonto-ide, has-administration]
+
+  - id: q-retranscription
+    type: qru
+    tracks: [all]
+    stem: "Dans un service fictif, les infirmiers recopient chaque matin les prescriptions sur une fiche cartonnée, puis administrent d'après la fiche. Quelle est, pour la HAS, la règle oubliée ?"
+    options:
+      - { text: "La prescription doit être signée chaque jour" }
+      - { text: "La fiche doit être tapée à l'ordinateur" }
+      - { text: "On ne recopie pas une prescription", correct: true }
+      - { text: "Le pharmacien doit relire chaque copie" }
+    explanation: "Le guide demande de supprimer toute retranscription : le support de la prescription est aussi celui où l'administration est enregistrée. La HAS rappelle que la retranscription par un professionnel non habilité à prescrire n'est pas autorisée : chaque copie peut introduire une erreur."
+    sources: [has-administration, has-flash-retranscription]
+
+  - id: q-doute
+    type: qru
+    tracks: [all]
+    stem: "Un infirmier fictif lit une prescription dont la dose lui paraît dix fois supérieure à la dose habituelle. Le prescripteur est joignable. Que fait-il d'abord ?"
+    options:
+      - { text: "Il demande l'avis d'un collègue infirmier, puis administre la dose prescrite" }
+      - { text: "Il administre la dose habituelle à la place, et le note dans le dossier" }
+      - { text: "Il n'administre rien et attend la visite médicale du lendemain" }
+      - { text: "Il vérifie la prescription auprès de son auteur", correct: true }
+    explanation: "Devant un doute, le code de déontologie fait d'abord vérifier la prescription auprès de celui qui l'a écrite ; un autre membre de sa profession n'est sollicité que s'il est impossible de le joindre. Le guide de la HAS va dans le même sens : une dose qui s'écarte de la posologie habituelle conduit à interroger le prescripteur ou le pharmacien."
+    sources: [deonto-ide, has-administration]
+
+  - id: q-doute-impossible
+    type: qru
+    tracks: [infirmier]
+    stem: "Une infirmière fictive doute d'une prescription. Ni le prescripteur ni aucun autre médecin ne peut être joint, et le risque pour le patient est manifeste et imminent. Que prévoit le code de déontologie des infirmiers ?"
+    options:
+      - { text: "Elle adopte l'attitude qui préserve au mieux la santé du patient", correct: true }
+      - { text: "Elle applique la prescription telle qu'elle est écrite, qui s'impose à elle" }
+      - { text: "Elle laisse le patient ou sa famille décider de la conduite à tenir" }
+      - { text: "Elle remplace le médicament par un autre qu'elle juge plus adapté" }
+    explanation: "Quand la vérification est impossible et que le danger pour le patient est manifeste et imminent, le code s'en remet aux compétences propres de l'infirmier : il choisit la conduite qui protège le mieux la santé du patient, sans lui faire courir de risque injustifié. Le code ne dit pas quelle est cette conduite : elle dépend de la situation."
+    sources: [deonto-ide]
+
+  - id: q-verbale
+    type: qrm
+    tracks: [all]
+    stem: "Quels éléments encadrent la prescription verbale dans le guide de la HAS ?"
+    options:
+      - { text: "Elle reste une situation exceptionnelle, celle de l'urgence", correct: true }
+      - { text: "Elle est répétée mot à mot au médecin", correct: true }
+      - { text: "Elle comprend le nom, la dose et la voie d'administration", correct: true }
+      - { text: "Elle est écrite et contresignée par le médecin le plus tôt possible", correct: true }
+      - { text: "Elle dispense de tout enregistrement" }
+    explanation: "Les quatre premières propositions sont dans le guide : l'exception, réservée à l'urgence ; la répétition au médecin, mot pour mot ; les trois mentions (nom du médicament, dose, voie) ; la mise par écrit et la contresignature par le médecin, dès que possible. Rien n'y dispense d'enregistrer l'administration."
+    sources: [has-administration]
+
+  - id: q-verbale-ou-protocole
+    type: qru
+    tracks: [infirmier, medecine]
+    stem: "Une nuit, dans un service fictif, une infirmière reconnaît une situation d'urgence. Le médecin est absent. Sur quoi peut-elle s'appuyer pour administrer un médicament, d'après les textes de la leçon ?"
+    options:
+      - { text: "Une prescription verbale, que lui dicte une collègue infirmière plus ancienne" }
+      - { text: "La prescription écrite la veille pour un autre patient dans la même situation" }
+      - { text: "Son jugement : en urgence, elle choisit le médicament et la dose" }
+      - { text: "Un protocole de soins d'urgence écrit, daté et signé à l'avance", correct: true }
+    explanation: "En l'absence du médecin, l'infirmier qui reconnaît une situation d'urgence met en œuvre les protocoles de soins d'urgence écrits, datés et signés à l'avance par le médecin responsable. La prescription verbale, elle, vient d'un médecin : elle lui est répétée mot à mot, puis il l'écrit et la contresigne."
+    sources: [ide-decret-2025, has-administration, deonto-ide]
+
+  - id: q-protocole
+    type: qru
+    tracks: [infirmier, medecine]
+    stem: "Une nuit, dans un service fictif, une infirmière a appliqué un protocole de soins d'urgence en l'absence du médecin. Que doit-elle faire ensuite, d'après son code de déontologie ?"
+    options:
+      - { text: "Faire contresigner le protocole par le médecin dans les vingt-quatre heures" }
+      - { text: "Remettre au médecin un compte rendu écrit, daté et signé", correct: true }
+      - { text: "Transmettre oralement à l'équipe suivante, sans autre écrit que le protocole" }
+      - { text: "Demander au pharmacien de valider après coup les médicaments utilisés" }
+    explanation: "Le code de déontologie prévoit un compte rendu : après avoir appliqué le protocole, l'infirmière l'écrit, le date, le signe et le remet au médecin ; il est joint au dossier du patient. Le protocole, lui, a été écrit, daté et signé à l'avance par le médecin responsable."
+    sources: [deonto-ide, has-administration]
+
+  - id: q-copie-erreur
+    type: qru
+    tracks: [all]
+    stem: "Une infirmière fictive trouve sur une fiche recopiée « 125 mg par jour ». Sur l'ordonnance d'origine, elle lit « 25 mg, puis 50 mg, puis 75 mg ». Aucune dose n'a encore été donnée. Que fait-elle ?"
+    options:
+      - { text: "Elle suit la fiche, plus récente que l'ordonnance" }
+      - { text: "Elle donne 75 mg, la dose la plus forte de l'ordonnance" }
+      - { text: "Elle suit l'ordonnance d'origine, et signale l'erreur de copie", correct: true }
+      - { text: "Elle donne 125 mg une seule fois, puis demande" }
+    explanation: "La prescription est l'ordonnance, pas la copie. Une patiente a été hospitalisée en urgence après une erreur de ce type, que rapporte la HAS. Si le moindre doute reste sur le palier du jour, on appelle le prescripteur avant de donner. Et l'erreur de copie se signale. Si une dose de 125 mg avait déjà été donnée, le patient passerait d'abord : on le regarde, et on appelle tout de suite le médecin."
+    sources: [has-flash-retranscription, deonto-ide]
+
+  - id: q-ordonnance-manque
+    type: qrm
+    tracks: [medecine, maieutique, odontologie]
+    stem: "Ligne fictive sur une prescription hospitalière datée et signée : « Médicament X, 1 comprimé, matin et soir ». Qu'est-ce qui manque, d'après le guide de la HAS ?"
+    options:
+      - { text: "Le dosage du comprimé", correct: true }
+      - { text: "La durée", correct: true }
+      - { text: "La voie", correct: true }
+      - { text: "Le numéro de chambre du patient" }
+      - { text: "Le prix du médicament" }
+    explanation: "Pour chaque médicament, le guide demande le nom, la forme, le dosage, la posologie, la voie, le mode d'emploi et la durée. « 1 comprimé » ne dit pas combien de milligrammes."
+    sources: [has-administration]
