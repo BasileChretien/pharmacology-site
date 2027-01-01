@@ -44,6 +44,7 @@ const marks = Array.from({ length: MARKS }, (_, i) => i + 1);
         {T_TICKS.map((h) => <text x={xPosition(h)} y={bottom + 20} text-anchor="middle">{n(h)}</text>)}
         {PERCENT_TICKS.map((v) => <text x={FRAME.left - 7} y={yPosition(v) + 5} text-anchor="end">{n(v)}</text>)}
       </g>
+      <path class="wash" data-path="area" d={view.paths.area}></path>
       <path class="reference" fill="none" data-path="reference" d={view.paths.reference}></path>
       <path class="curve" fill="none" data-path="curve" d={view.paths.curve}></path>
       {

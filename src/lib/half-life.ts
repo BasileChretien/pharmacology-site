@@ -3,7 +3,7 @@
 import type { Strings } from '../i18n';
 import { fill, numberFormatter, type Control, type DiagramState, type View } from './diagram';
 import { halfLife } from './pk';
-import { functionPath, linearScale, samples, xRange, yRange, type Frame } from './plot';
+import { areaUnder, functionPath, linearScale, samples, xRange, yRange, type Frame } from './plot';
 
 export const FRAME: Frame = { width: 440, height: 270, left: 44, right: 14, top: 14, bottom: 34 };
 export const DURATION = 72;
@@ -57,7 +57,11 @@ export function halfLifeView(state: DiagramState, t: Strings): View {
   if (MARKS * p.halfLife > DURATION) parts.push(fill(d.beyond, { duration: n(DURATION) }));
 
   const view: View = {
-    paths: { curve: curvePath(p.halfLife), reference: curvePath(start.halfLife) },
+    paths: {
+      curve: curvePath(p.halfLife),
+      reference: curvePath(start.halfLife),
+      area: areaUnder(curvePath(p.halfLife), xPosition(0), xPosition(DURATION), yPosition(0)),
+    },
     texts: {
       cl: unit(p.cl, t.units.clearance),
       vd: unit(p.vd, t.units.litres),

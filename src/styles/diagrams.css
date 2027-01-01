@@ -11,6 +11,7 @@ section.diagram {
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow);
+  --plot: color-mix(in srgb, var(--surface-2) 45%, var(--surface));
   font-size: 1.0625rem;
   line-height: 1.55;
 }
@@ -31,9 +32,14 @@ section.diagram .task {
   margin: 0 0 0.75rem;
 }
 
+/* The plot sits on a soft card, a shade apart from the frame around it. */
 section.diagram figure {
   max-width: 36rem;
   margin: 0.75rem auto;
+  padding: 0.85rem 0.9rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--plot);
 }
 
 section.diagram figure svg {
@@ -63,7 +69,7 @@ section.diagram svg text.panel-name {
   font-weight: 700;
   fill: var(--ink);
   paint-order: stroke;
-  stroke: var(--surface);
+  stroke: var(--plot);
   stroke-width: 4px;
 }
 
@@ -72,17 +78,34 @@ section.diagram svg text.panel-name {
   section.diagram svg text {
     font-size: 18px;
   }
+
+  /* The card keeps a thin edge only, so the plot loses as little width as possible. */
+  section.diagram figure {
+    padding: 0.5rem 0.35rem 0.45rem;
+  }
 }
 
 section.diagram .grid line {
-  stroke: var(--line);
+  stroke: var(--line-strong);
   stroke-width: 1;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+  opacity: 0.7;
 }
 
 section.diagram .curve {
   stroke: var(--accent);
-  stroke-width: 3;
+  stroke-width: 3.5;
   stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 3px 3px color-mix(in srgb, var(--accent) 30%, transparent));
+}
+
+/* A light wash under a decay curve: decoration, it carries no value of its own (the area that
+ * carries one, in the bioavailability chart, is .under). */
+section.diagram .wash {
+  fill: color-mix(in srgb, var(--accent) 13%, transparent);
+  stroke: none;
 }
 
 section.diagram .reference {
@@ -113,6 +136,7 @@ section.diagram .mark {
   fill: var(--surface);
   stroke: var(--accent);
   stroke-width: 3;
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--ink) 25%, transparent));
 }
 
 section.diagram .probe-mark {
@@ -278,7 +302,7 @@ section.diagram .zone-names {
 }
 
 section.diagram .zone {
-  fill: var(--bg);
+  fill: var(--surface);
   stroke: var(--line-strong);
   stroke-width: 1.5;
 }

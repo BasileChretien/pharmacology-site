@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { functionPath, linePath, linearScale, logScale, samples, xRange, yRange } from '../src/lib/plot';
+import { areaUnder, functionPath, linePath, linearScale, logScale, samples, xRange, yRange } from '../src/lib/plot';
 
 const frame = { width: 400, height: 300, left: 40, right: 10, top: 10, bottom: 30 };
 
@@ -44,5 +44,9 @@ describe('paths', () => {
     expect(linePath([{ x: 0, y: 1 }, { x: 2.04, y: 3 }])).toBe('M0.0,1.0 L2.0,3.0');
     const identity = (v: number): number => v;
     expect(functionPath([0, 1], (v) => v * 2, identity, identity)).toBe('M0.0,0.0 L1.0,2.0');
+  });
+
+  it('close the shape under a line down to a baseline', () => {
+    expect(areaUnder('M0.0,1.0 L2.0,3.0', 0, 2, 10)).toBe('M0.0,1.0 L2.0,3.0 L2.0,10.0 L0.0,10.0 Z');
   });
 });
