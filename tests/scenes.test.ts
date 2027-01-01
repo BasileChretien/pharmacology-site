@@ -32,3 +32,17 @@ describe('pictogram names', () => {
     expect(repeated).toEqual([]);
   });
 });
+
+// A class styled twice in one sheet takes the later rule everywhere: the cap of the ointment
+// tube once recoloured the stopper of the blood tube, drawn with the same class.
+describe('shapes that share a sheet', () => {
+  const sheet = readFileSync(join(process.cwd(), 'src', 'styles', 'scene-prescribing.css'), 'utf8');
+
+  it('styles the stopper of the blood tube once', () => {
+    expect(sheet.match(/^\.scene \.rx-cap \{/gm)).toHaveLength(1);
+  });
+
+  it('gives the cap of the ointment tube its own style', () => {
+    expect(sheet.match(/^\.scene \.rx-tube-cap \{/gm)).toHaveLength(1);
+  });
+});
