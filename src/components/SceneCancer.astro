@@ -63,7 +63,7 @@ const rails = (top: number, bottom: number, from = 14, to = 226): Shape[] => [
 const rungs = (xs: number[], top: number, bottom: number): Shape => shape('crs-axis', xs.map((x) => `M${x} ${top}V${bottom}`).join(''));
 /** A person: head and shoulders. */
 const person = (x: number, y: number, c = 'pain-skin', k = 1): Shape[] => [figure(x, y - 0.55 * k, c, 1.1 * k)];
-/** A patient drawn in full: the shared person, with the same place and height. */
+/** A patient drawn in full: the shared person, at the place and height of the plain figure above. */
 const patient = (x: number, y: number, k = 1): Shape[] => sharedPerson(x, y - 0.55 * k, { k: 1.1 * k });
 const flame = (x: number, y: number): Shape => shape('pain-flame', `M${x} ${y - 13}Q${x + 11} ${y - 1} ${x + 7} ${y + 8}Q${x} ${y + 15} ${x - 7} ${y + 8}Q${x - 11} ${y - 1} ${x} ${y - 13}Z`);
 const heart = (x: number, y: number, k = 1): Shape => shape('ans-heart', `M${x} ${y + 26 * k}Q${x - 34 * k} ${y + 4 * k} ${x - 28 * k} ${y - 14 * k}Q${x - 16 * k} ${y - 28 * k} ${x} ${y - 10 * k}Q${x + 16 * k} ${y - 28 * k} ${x + 28 * k} ${y - 14 * k}Q${x + 34 * k} ${y + 4 * k} ${x} ${y + 26 * k}Z`);
