@@ -295,7 +295,7 @@ const PICTURES: Record<string, Picture> = {
   'tissue-binding': {
     base: TISSUE,
     off: [...pill(113, 36), ...pill(20, 6), ...pill(70, 8), ...pill(120, 4), ...pill(170, 8)],
-    on: [...TISSUE_CELLS.slice(0, 5).flatMap(([x, y]) => pill(x - 13, y - 3)), ...pill(120, 4)],
+    on: [...TISSUE_CELLS.slice(0, 4).flatMap(([x, y]) => pill(x - 13, y - 3)), ...pill(120, 4)],
   },
   solubility: {
     base: [CYTOPLASM, ...bilayer(62, [[168, 204]]), ...transporter(186)],
@@ -328,7 +328,8 @@ const PICTURES: Record<string, Picture> = {
         [128, 75],
       ]),
       ...ORGAN,
-      arrow(14, 52, 36, 52),
+      // A smaller head than arrow() draws: it has to fit between the walls of the narrow vessel.
+      shape('arrow', 'M16 75h20m-6 -3.5l6 3.5l-6 3.5'),
       ...pill(80, 68),
       ...pill(180, 68),
     ],
