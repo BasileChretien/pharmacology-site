@@ -626,7 +626,7 @@ class DefisPage {
       const user = this.me?.id;
       if (!user) return;
       const sure = window.confirm(
-        'Supprimer votre compte, vos amis, vos duels et la progression enregistrée sur le serveur ? Cette action est immédiate et ne peut pas être annulée. La progression de cet appareil est conservée. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse.',
+        'Supprimer votre compte, vos amis, vos duels et la progression enregistrée sur le serveur ? Cette action est immédiate et ne peut pas être annulée. La progression de cet appareil est conservée. Le journal des connexions de Supabase, lui, peut garder votre adresse e-mail. Une copie de vos données peut rester dans les sauvegardes de Supabase. Scaleway, qui envoie les codes de connexion, garde aussi votre adresse.',
       );
       if (sure) void this.fromBox(box, button, DELETING, (signal) => remove(user, signal));
     };

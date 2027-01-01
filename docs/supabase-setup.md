@@ -178,6 +178,11 @@ another product. Supabase can revise the addendum: using the service afterwards 
 Checked again on 2027-01-01 (version 2.1, of 2026-12-07): the page needs no change for it. The addendum
 says that projects are backed up daily by default, and Supabase's documentation gives no retention period for
 the Free plan: the page therefore says that a copy can stay in the backups after an account is deleted.
+The page also says that the publisher cannot modify these backups. Basis, read on 2027-01-01 in
+https://supabase.com/docs/guides/platform/backups: access to daily backups is listed from the Pro plan up
+(7, 14 or 30 days), Free plan projects are told to export their data themselves, and what is described for a
+backup is restoring or downloading it, never editing it. On a change of plan, read that page again: a period
+is then published, and `/confidentialite/` must give it instead of naming the free offer.
 
 Done: `autoDeletion`. The migration was run on the live project on 2026-12-27, and its daily job seen
 there, active. A new project needs both again.
