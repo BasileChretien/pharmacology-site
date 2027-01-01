@@ -1,0 +1,86 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: contraception-q
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Une femme de 34 ans a fini il y a huit mois une chimiothérapie avec 5-fluorouracile et oxaliplatine. Elle souhaite une grossesse. Que lui dire ?"
+    options:
+      - { text: "Le délai est passé : 6 mois suffisent" }
+      - { text: "Il faut encore 7 mois au moins, à cause de l'oxaliplatine", correct: true }
+      - { text: "Le délai ne concerne que les hommes" }
+      - { text: "Il faut attendre 15 mois de plus, à partir d'aujourd'hui" }
+    explanation: "On retient le délai le plus long : 15 mois après l'oxaliplatine pour une femme. Elle en parle avec son oncologue."
+    sources: [rcp-oxaliplatine, rcp-fluorouracile]
+
+  - id: lyse-q
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Un patient a un gros lymphome et un déficit en G6PD. On craint une lyse tumorale. Quel médicament est contre-indiqué ?"
+    options:
+      - { text: "L'allopurinol" }
+      - { text: "Le sérum salé en perfusion" }
+      - { text: "La rasburicase", correct: true }
+      - { text: "L'ondansétron" }
+    explanation: "La rasburicase produit de l'eau oxygénée, qui fait éclater les globules rouges en cas de déficit en G6PD."
+    sources: [ema-fasturtec]
+
+  - id: vaccin-q
+    type: qru
+    tracks: [all]
+    stem: "Un homme a reçu sa dernière dose de 5-fluorouracile il y a trois mois. Il demande un vaccin vivant contre la fièvre jaune. Que répondre ?"
+    options:
+      - { text: "C'est possible dès aujourd'hui" }
+      - { text: "Il faut attendre 6 mois après la dernière dose", correct: true }
+      - { text: "Il ne pourra plus jamais recevoir de vaccin vivant" }
+      - { text: "Une demi-dose suffit" }
+    explanation: "Après le 5-fluorouracile, on attend 6 mois avant un vaccin vivant."
+    sources: [rcp-fluorouracile]
+
+  - id: delai-long-q
+    type: qru
+    tracks: [all]
+    stem: "Une femme a reçu de la doxorubicine et du cyclophosphamide. Combien de temps garde-t-elle une contraception après la dernière dose ?"
+    options:
+      - { text: "6 mois" }
+      - { text: "6 mois et 10 jours", correct: true }
+      - { text: "12 mois et 10 jours" }
+      - { text: "3 mois" }
+    explanation: "Doxorubicine : 6 mois et 10 jours. Cyclophosphamide : 6 mois au moins. On garde le délai le plus long, on ne les additionne pas."
+    sources: [rcp-doxorubicine, rcp-cyclophosphamide]
+
+  - id: clairance-q
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Clairance de la créatinine : 45 mL/min. Quel médicament est contre-indiqué par ce chiffre ?"
+    options:
+      - { text: "Le cisplatine", correct: true }
+      - { text: "L'oxaliplatine" }
+      - { text: "La capécitabine" }
+      - { text: "Le carboplatine" }
+    explanation: "Le cisplatine est contre-indiqué sous 60 mL/min. Les trois autres ont un seuil à 30 mL/min, mais la dose peut devoir être adaptée."
+    sources: [rcp-cisplatine, rcp-oxaliplatine, rcp-capecitabine, rcp-carboplatine]
+
+  - id: fievre-cape-q
+    type: qru
+    tracks: [all]
+    stem: "Une femme prend de la capécitabine à la maison. Ce soir : 38,4 °C, aucun autre signe. Que fait-elle ?"
+    options:
+      - { text: "Elle prend ses comprimés, puis appelle demain" }
+      - { text: "Elle ne prend plus les comprimés et appelle le service immédiatement", correct: true }
+      - { text: "Elle prend la moitié de la dose" }
+      - { text: "Elle attend la fin des 14 jours de prise" }
+    explanation: "Une fièvre sous chimiothérapie n'attend pas. On ne prend plus la capécitabine, et on appelle le service immédiatement, jour et nuit."
+    sources: [rcp-capecitabine]
+
+  - id: urines-q
+    type: qru
+    tracks: [all]
+    stem: "Trois jours après la doxorubicine, les urines d'un patient sont toujours rouges. Que faire ?"
+    options:
+      - { text: "Rien : la couleur dure une semaine" }
+      - { text: "Boire davantage et attendre la prochaine cure" }
+      - { text: "Appeler l'équipe aussitôt", correct: true }
+      - { text: "Arrêter de boire" }
+    explanation: "La doxorubicine peut colorer les urines pendant 1 à 2 jours. Au-delà, on cherche un saignement : on appelle l'équipe aussitôt."
+    sources: [rcp-doxorubicine]
