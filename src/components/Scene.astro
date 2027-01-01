@@ -328,7 +328,8 @@ const PICTURES: Record<string, Picture> = {
         [128, 75],
       ]),
       ...ORGAN,
-      arrow(14, 75, 36, 75),
+      // A smaller head than arrow() draws: it has to fit between the walls of the narrow vessel.
+      shape('arrow', 'M16 75h20m-6 -3.5l6 3.5l-6 3.5'),
       ...pill(80, 68),
       ...pill(180, 68),
     ],
