@@ -1,0 +1,110 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-dose-kg
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Type 1, patiente fictive de 70 kg, dose totale de 0,6 unité par kilo et par jour. La moitié est en basale, l'autre moitié en rapide répartie sur trois repas égaux. Combien d'unités de rapide par repas ?"
+    answer: "7"
+    explanation: "0,6 × 70 = 42 unités par jour. 21 de basale, 21 de rapide, soit 7 par repas."
+    sources: [ema-novorapid]
+
+  - id: q-toujeo-seringue
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On aspire 0,1 mL dans un stylo à 300 unités par mL. Combien d'unités d'insuline contient-elle réellement ?"
+    answer: "30"
+    explanation: "0,1 × 300 = 30 unités. La seringue, graduée pour 100, en montrerait 10. C'est pour cela qu'on ne prélève jamais dans un stylo."
+    sources: [ema-toujeo]
+
+  - id: q-reveil-haut
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif sous une seule injection de basale. Glycémies du réveil entre 1,8 et 2,0 g/L, sans hypoglycémie la nuit. Il pique bien et tourne ses sites. Que propose le schéma de la HAS ?"
+    options:
+      - { text: "Monter la basale de 1 ou 2 unités, et refaire le point tous les 3 jours", correct: true }
+      - { text: "Ajouter une rapide au coucher" }
+      - { text: "Doubler la basale" }
+      - { text: "Baisser la basale" }
+    explanation: "La glycémie du réveil juge la basale. On l'adapte par petits pas."
+    sources: [has-dt2-2024]
+
+  - id: q-lipo
+    type: qrm
+    tracks: [all]
+    stem: "Patient fictif avec deux boules de graisse sur le ventre, là où il pique. Quelles phrases sont vraies ?"
+    options:
+      - { text: "L'insuline y est mal absorbée", correct: true }
+      - { text: "Changer de zone peut donner une hypoglycémie", correct: true }
+      - { text: "Il faut augmenter la dose et continuer au même endroit" }
+      - { text: "La rotation des sites aide à éviter ces boules", correct: true }
+    explanation: "La lipodystrophie retarde l'absorption. En passant à une peau saine, la même dose agit plus fort."
+    sources: [ema-lantus, ema-novorapid]
+
+  - id: q-corticoide
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif dont l'insuline a été augmentée pendant une cure de prednisone. La cure se termine demain. Quel est le risque des jours suivants ?"
+    options:
+      - { text: "Une acidocétose" }
+      - { text: "Une hypoglycémie, si la dose d'insuline n'est pas redescendue", correct: true }
+      - { text: "Une allergie à l'insuline" }
+      - { text: "Aucun : l'insuline s'adapte seule" }
+    explanation: "Le corticoïde faisait monter le sucre et les besoins. Sans lui, la dose devient trop forte."
+    sources: [ema-novorapid]
+
+  - id: q-rein-insuline
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 79 ans, même dose d'insuline depuis deux ans. Trois hypoglycémies ce mois-ci, sans changement de repas. Quel examen de sang demandez-vous d'abord ?"
+    options:
+      - { text: "La TSH" }
+      - { text: "Le cholestérol" }
+      - { text: "La créatinine, pour estimer le débit du rein", correct: true }
+      - { text: "La vitamine D" }
+    explanation: "Quand le rein se dégrade, l'insuline est moins détruite et les besoins baissent."
+    sources: [ema-lantus]
+
+  - id: q-post-partum
+    type: qru
+    tracks: [maieutique, medecine, infirmier]
+    stem: "Femme fictive, diabète de type 1, accouchement il y a une heure. Quel est le risque si elle garde sa dose du 9e mois ?"
+    options:
+      - { text: "Une acidocétose" }
+      - { text: "Une hypoglycémie", correct: true }
+      - { text: "Une hyperkaliémie" }
+      - { text: "Aucun, les besoins ne changent qu'après un mois" }
+    explanation: "Les besoins reviennent rapidement au niveau d'avant la grossesse."
+    sources: [ema-novorapid]
+
+  - id: q-stylo-prete
+    type: qru
+    tracks: [all]
+    stem: "Deux frères fictifs ont la même insuline. L'un propose de prêter son stylo à l'autre, avec une aiguille neuve. Que dites-vous ?"
+    options:
+      - { text: "Oui, avec une aiguille neuve" }
+      - { text: "Oui, entre frères" }
+      - { text: "Oui, si le stylo est désinfecté" }
+      - { text: "Non, jamais", correct: true }
+    explanation: "On peut se transmettre une maladie, même avec une aiguille neuve. Un stylo, une personne."
+    sources: [rcp-nph]
+
+  - id: q-changer-lente
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif sous 30 unités de Toujeo par jour. Le prescripteur passe à Lantus, avec 20 % de moins au départ. Combien d'unités de Lantus ?"
+    answer: "24"
+    explanation: "20 % de 30 font 6. 30 - 6 = 24 unités. Puis on contrôle plus souvent la glycémie pendant quelques semaines."
+    sources: [ema-lantus]
+
+  - id: q-bouton
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif retire l'aiguille dès que le chiffre du stylo revient à zéro. Une goutte coule sur la peau. Que lui dites-vous ?"
+    options:
+      - { text: "Refaire toute la dose" }
+      - { text: "Masser la peau" }
+      - { text: "C'est normal, rien à changer" }
+      - { text: "Garder le bouton enfoncé et l'aiguille en place, le temps dit par la notice", correct: true }
+    explanation: "De 5 à 10 secondes selon le stylo. Trop court, une partie de la dose est perdue. On ne refait pas la dose : on contrôle la glycémie."
+    sources: [ema-lantus, ema-toujeo, rcp-nph]

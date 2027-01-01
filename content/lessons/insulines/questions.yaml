@@ -1,66 +1,6 @@
 # The patients are fictitious.
 # type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
 questions:
-  - id: q-basale-jeun
-    type: qru
-    tracks: [all]
-    stem: "Femme fictive de 24 ans, diabète de type 1. Gastro-entérite, elle ne mange plus depuis hier. Que dites-vous pour l'insuline lente ?"
-    options:
-      - { text: "La remplacer par la rapide" }
-      - { text: "La continuer et chercher les corps cétoniques", correct: true }
-      - { text: "L'arrêter jusqu'au prochain repas" }
-      - { text: "La doubler" }
-    explanation: "En type 1, l'insuline ne s'arrête jamais complètement. Les maladies augmentent même souvent les besoins."
-    sources: [ema-lantus]
-
-  - id: q-dose-kg
-    type: calcul
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Type 1, patiente fictive de 70 kg, dose totale de 0,6 unité par kilo et par jour. La moitié est en basale, l'autre moitié en rapide répartie sur trois repas égaux. Combien d'unités de rapide par repas ?"
-    answer: "7"
-    explanation: "0,6 × 70 = 42 unités par jour. 21 de basale, 21 de rapide, soit 7 par repas."
-    sources: [ema-novorapid]
-
-  - id: q-toujeo-seringue
-    type: calcul
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "On aspire 0,1 mL dans un stylo à 300 unités par mL. Combien d'unités sont dans la seringue ?"
-    answer: "30"
-    explanation: "0,1 × 300 = 30 unités. La seringue, graduée pour 100, en montrerait 10. C'est pour cela qu'on ne prélève jamais dans un stylo."
-    sources: [ema-toujeo]
-
-  - id: q-seringue-debit
-    type: calcul
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Acidocétose, patient fictif de 60 kg, insuline rapide à 0,1 unité par kilo et par heure. La seringue contient 1 unité par mL. Quel débit, en mL par heure ?"
-    answer: "6"
-    explanation: "0,1 × 60 = 6 unités par heure, soit 6 mL par heure à 1 unité par mL."
-    sources: [crises-hyperglycemiques-2024]
-
-  - id: q-hypo-conscient
-    type: qru
-    tracks: [all]
-    stem: "Patient fictif sous insuline, conscient, en sueur. Glycémie à 0,52 g/L. Quel est le premier geste ?"
-    options:
-      - { text: "Une injection de glucagon" }
-      - { text: "Un café sucré avec un édulcorant" }
-      - { text: "Son injection d'insuline rapide, puis le repas" }
-      - { text: "Trois morceaux de sucre, puis un contrôle à 15 minutes", correct: true }
-    explanation: "Il peut avaler : 15 g de sucre. Toujours bas après 3 fois : le 15. Un édulcorant n'est pas du sucre. Le glucagon sert quand il ne peut pas avaler."
-    sources: [ffd-hypoglycemie, hypoglycemie-2021]
-
-  - id: q-hypo-signes-masques
-    type: qrm
-    tracks: [medecine, pharmacie, infirmier, reeducation, odontologie]
-    stem: "Chez qui les signes d'alerte de l'hypoglycémie peuvent-ils manquer ?"
-    options:
-      - { text: "Une personne diabétique depuis 30 ans", correct: true }
-      - { text: "Une personne âgée", correct: true }
-      - { text: "Une personne sous bêtabloquant", correct: true }
-      - { text: "Une personne de 25 ans qui prend du paracétamol, diabétique depuis 6 mois" }
-    explanation: "Diabète ancien, âge, atteinte des nerfs et bêtabloquant atténuent ou cachent les signes."
-    sources: [ema-lantus, ema-novorapid]
-
   - id: q-iv
     type: qru
     tracks: [medecine, pharmacie, infirmier]
@@ -72,138 +12,6 @@ questions:
       - { text: "La glargine 300" }
     explanation: "Seules les rapides vont dans une veine. Une lente injectée là expose à une hypoglycémie sévère."
     sources: [ema-actrapid, ema-lantus, rcp-nph]
-
-  - id: q-reveil-haut
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Patient fictif sous une seule injection de basale. Glycémies du réveil entre 1,8 et 2,0 g/L, sans hypoglycémie la nuit. Il pique bien et tourne ses sites. Que propose le schéma de la HAS ?"
-    options:
-      - { text: "Monter la basale de 1 ou 2 unités, et refaire le point tous les 3 jours", correct: true }
-      - { text: "Ajouter une rapide au coucher" }
-      - { text: "Doubler la basale" }
-      - { text: "Baisser la basale" }
-    explanation: "La glycémie du réveil juge la basale. On l'adapte par petits pas."
-    sources: [has-dt2-2024]
-
-  - id: q-lipo
-    type: qrm
-    tracks: [all]
-    stem: "Patient fictif avec deux boules de graisse sur le ventre, là où il pique. Quelles phrases sont vraies ?"
-    options:
-      - { text: "L'insuline y est mal absorbée", correct: true }
-      - { text: "Changer de zone peut donner une hypoglycémie", correct: true }
-      - { text: "Il faut augmenter la dose et continuer au même endroit" }
-      - { text: "La rotation des sites aide à éviter ces boules", correct: true }
-    explanation: "La lipodystrophie retarde l'absorption. En passant à une peau saine, la même dose agit plus fort."
-    sources: [ema-lantus, ema-novorapid]
-
-  - id: q-potassium-ordre
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Acidocétose, potassium à 3,1 mmol/L à l'arrivée. Que fait-on ?"
-    options:
-      - { text: "On commence l'insuline, le potassium se corrigera seul" }
-      - { text: "On remonte le potassium avant l'insuline", correct: true }
-      - { text: "On donne une résine contre le potassium" }
-      - { text: "On commence les deux en même temps" }
-    explanation: "L'insuline le ferait encore chuter. Sous 3,5 mmol/L, on commence par le potassium."
-    sources: [crises-hyperglycemiques-2024]
-
-  - id: q-glucose-ajout
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Acidocétose traitée depuis 6 heures. Glycémie à 2,3 g/L, corps cétoniques encore élevés. Que fait-on de l'insuline ?"
-    options:
-      - { text: "On l'arrête, le sucre est corrigé" }
-      - { text: "On la remplace par une lente seule" }
-      - { text: "On la continue et on ajoute du glucose à la perfusion", correct: true }
-      - { text: "On double le débit" }
-    explanation: "Le but est de faire disparaître les corps cétoniques. Le glucose évite l'hypoglycémie pendant ce temps ; le débit d'insuline est réduit de moitié."
-    sources: [crises-hyperglycemiques-2024]
-
-  - id: q-glucagon-alcool
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Homme fictif sous insuline, retrouvé inconscient après une nuit d'alcool, sans avoir mangé depuis la veille. Glucagon donné il y a 10 minutes, sans effet. Que faut-il ?"
-    options:
-      - { text: "Du glucose dans une veine", correct: true }
-      - { text: "Une cuillère de miel dans la bouche" }
-      - { text: "Attendre encore une heure" }
-      - { text: "Une seconde dose de glucagon, puis attendre" }
-    explanation: "Le foie est vide : le glucagon n'a rien à libérer. On n'attend pas : le 15, s'il n'est pas déjà prévenu, et rien dans la bouche."
-    sources: [ema-baqsimi, rcp-glucagen, ffd-hypoglycemie]
-
-  - id: q-corticoide
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Patient fictif dont l'insuline a été augmentée pendant une cure de prednisone. La cure se termine demain. Quel est le risque des jours suivants ?"
-    options:
-      - { text: "Une acidocétose" }
-      - { text: "Une hypoglycémie, si la dose d'insuline n'est pas redescendue", correct: true }
-      - { text: "Une allergie à l'insuline" }
-      - { text: "Aucun : l'insuline s'adapte seule" }
-    explanation: "Le corticoïde faisait monter le sucre et les besoins. Sans lui, la dose devient trop forte."
-    sources: [ema-novorapid]
-
-  - id: q-pompe
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Femme fictive sous pompe à insuline. Glycémie à 3,1 g/L depuis deux heures, corps cétoniques élevés, tuyau plié. Que fait-elle d'abord ?"
-    options:
-      - { text: "Une dose de correction avec la pompe" }
-      - { text: "Une injection d'insuline rapide au stylo, puis elle change le matériel", correct: true }
-      - { text: "Une heure de marche" }
-      - { text: "Rien : l'insuline lente couvre encore la journée" }
-    explanation: "La pompe ne contient que de la rapide : bouchée, elle ne donne plus rien. On injecte au stylo, selon le plan écrit. Corps cétoniques de 0,6 à 1,5 mmol/L : elle appelle aussi son équipe. Plus de 1,5 : urgences. 3 ou plus : le 15."
-    sources: [ema-novorapid, ispad-jour-maladie-2022]
-
-  - id: q-rein-insuline
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Femme fictive de 79 ans, même dose d'insuline depuis deux ans. Trois hypoglycémies ce mois-ci, sans changement de repas. Quel dosage demandez-vous d'abord ?"
-    options:
-      - { text: "La TSH" }
-      - { text: "Le cholestérol" }
-      - { text: "La créatinine, pour estimer le débit du rein", correct: true }
-      - { text: "La vitamine D" }
-    explanation: "Quand le rein se dégrade, l'insuline est moins détruite et les besoins baissent."
-    sources: [ema-lantus]
-
-  - id: q-inversion
-    type: qru
-    tracks: [all]
-    stem: "Un patient fictif s'aperçoit qu'il vient d'injecter 24 unités de rapide au lieu de sa lente, au coucher. Il va bien. Que lui dites-vous ?"
-    options:
-      - { text: "Se coucher : il n'a pas de signes" }
-      - { text: "Injecter aussi la lente et dormir" }
-      - { text: "Attendre un malaise pour appeler" }
-      - { text: "Manger du sucre, contrôler sa glycémie, ne pas rester seul et appeler le 15 tout de suite", correct: true }
-    explanation: "La rapide agit en 10 à 20 minutes et pendant 3 à 5 heures : l'hypoglycémie va venir. Sa lente manque toujours : le 15 dit quand la faire. Confondre les deux stylos est une erreur connue."
-    sources: [ema-novorapid, ema-lantus]
-
-  - id: q-post-partum
-    type: qru
-    tracks: [maieutique, medecine, infirmier]
-    stem: "Femme fictive, diabète de type 1, accouchement il y a une heure. Quel est le risque si elle garde sa dose du 9e mois ?"
-    options:
-      - { text: "Une acidocétose" }
-      - { text: "Une hypoglycémie", correct: true }
-      - { text: "Une hyperkaliémie" }
-      - { text: "Aucun, les besoins ne changent qu'après un mois" }
-    explanation: "Les besoins reviennent rapidement au niveau d'avant la grossesse."
-    sources: [ema-novorapid]
-
-  - id: q-effort
-    type: qru
-    tracks: [reeducation, medecine, infirmier]
-    stem: "Séance de vélo prévue. Glycémie à 0,80 g/L, rapide injectée il y a une heure. Que faites-vous ?"
-    options:
-      - { text: "On commence, l'effort fera monter le sucre" }
-      - { text: "Une collation, puis un nouveau contrôle avant de commencer", correct: true }
-      - { text: "On injecte une unité de rapide" }
-      - { text: "On commence, avec du sucre dans la poche" }
-    explanation: "La rapide agit encore et l'effort consomme du sucre : il va baisser."
-    sources: [ema-lantus, ema-novorapid]
 
   - id: q-ordre-degludec
     type: qru
@@ -217,50 +25,74 @@ questions:
     explanation: "L'équilibre de la dégludec s'installe en 2 à 3 jours."
     sources: [ema-tresiba]
 
-  - id: q-hyperosmolaire
+  - id: q-deux-insulines
     type: qru
     tracks: [all]
-    stem: "Femme fictive de 84 ans, diabète de type 2, infection urinaire. Depuis cinq jours, elle boit et urine beaucoup. Ce matin, elle est confuse, la bouche sèche. Glycémie à 7 g/L, corps cétoniques à 0,4 mmol/L. Que faites-vous ?"
+    stem: "Homme fictif de 30 ans, diabète de type 1, sous glargine et asparte. Il saute le déjeuner. Que fait-il ?"
     options:
-      - { text: "On la fait boire et on recontrôle demain" }
-      - { text: "On double sa metformine" }
-      - { text: "On appelle le 15 : état hyperosmolaire possible", correct: true }
-      - { text: "On est rassuré : sans corps cétoniques, ce n'est pas grave" }
-    explanation: "Âge, plusieurs jours de soif, confusion, glycémie au-dessus de 6 g/L et peu de corps cétoniques : c'est l'autre urgence du sucre. À l'hôpital, le sérum salé vient d'abord."
-    sources: [crises-hyperglycemiques-2024]
+      - { text: "Pas de glargine ce soir" }
+      - { text: "Pas d'asparte ce midi, et la glargine à l'heure habituelle", correct: true }
+      - { text: "Ni l'une ni l'autre" }
+      - { text: "Les deux, comme d'habitude" }
+    explanation: "La rapide va avec le repas. La basale freine le foie, même sans manger : elle ne s'arrête pas."
+    sources: [ema-novorapid, ema-lantus]
 
-  - id: q-cetones-nausees
+  - id: q-toujeo-oubli
     type: qru
     tracks: [all]
-    stem: "Homme fictif de 30 ans, diabète de type 1, venu pour sa séance de vélo. Il a des nausées. Glycémie à 3,1 g/L. Il n'a pas de lecteur de corps cétoniques. Que faites-vous ?"
+    stem: "Femme fictive, diabète de type 2, sous Toujeo à 20 h. Il est 2 h du matin : elle a oublié sa dose. Que fait-elle ?"
     options:
-      - { text: "Pas d'effort, et le 15", correct: true }
-      - { text: "Dix minutes de vélo, pour faire baisser le sucre" }
-      - { text: "Pas d'effort, et un rendez-vous chez son médecin dans la semaine" }
-      - { text: "Un verre de jus, puis la séance" }
-    explanation: "Chez une personne de type 1, des nausées font penser au manque d'insuline jusqu'à preuve du contraire. Sans mesure possible des corps cétoniques, on n'attend pas : le 15 (conseil du site)."
-    sources: [ispad-jour-maladie-2022, santefr-acidocetose-2026]
+      - { text: "Elle la fait tout de suite" }
+      - { text: "Elle fait le double demain" }
+      - { text: "Elle fait la moitié" }
+      - { text: "Elle ne la fait pas, contrôle sa glycémie, et reprend demain à 20 h", correct: true }
+    explanation: "Toujeo se fait jusqu'à 3 heures après l'heure habituelle. Au-delà, on attend la suivante, sans doubler."
+    sources: [ema-toujeo]
 
-  - id: q-gliclazide-inconscient
+  - id: q-actrapid-pompe
     type: qru
-    tracks: [all]
-    stem: "Homme fictif de 81 ans, traité par gliclazide seul, retrouvé inconscient. Glycémie à 0,35 g/L. Que faites-vous ?"
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "On vous demande de l'Actrapid pour remplir une pompe portable. Que répondez-vous ?"
     options:
-      - { text: "Du glucagon, puis on le laisse dormir" }
-      - { text: "Le 15, sur le côté, rien dans la bouche ; il lui faudra du glucose dans une veine", correct: true }
-      - { text: "Du miel sur la langue, puis un contrôle" }
-      - { text: "Du glucagon, puis un appel au médecin demain" }
-    explanation: "Le gliclazide est un sulfamide : pas de glucagon de sa propre initiative. L'hypoglycémie peut revenir des heures ou des jours après : à l'hôpital, glucose dans une veine pendant au moins 24 heures."
-    sources: [ceedmm-hypoglycemie-2011, rdp-hypoglycemie-2019, rcp-gliclazide, rcp-glimepiride]
+      - { text: "Non : elle peut boucher le tuyau", correct: true }
+      - { text: "Oui, c'est une rapide" }
+      - { text: "Oui, en la diluant" }
+      - { text: "Oui, mélangée à une lente" }
+    explanation: "Une pompe contient une rapide, par exemple l'asparte. Actrapid ne va pas dans les pompes portables."
+    sources: [ema-actrapid]
 
-  - id: q-confus
+  - id: q-pic-nph
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patiente fictive sous NPH le soir. Elle se réveille à 3 h en sueur et tremblante, des signes de sucre bas. Quelle explication est la plus probable ?"
+    options:
+      - { text: "La NPH n'agit plus la nuit" }
+      - { text: "Une allergie à la NPH" }
+      - { text: "Le pic de la NPH, et une hypoglycémie", correct: true }
+      - { text: "Une acidocétose" }
+    explanation: "La NPH monte puis redescend : son maximum vient entre 4 et 12 heures. On contrôle la glycémie."
+    sources: [ema-insulatard]
+
+  - id: q-pompe-seance
     type: qru
     tracks: [all]
-    stem: "Femme fictive sous insuline, agressive, en sueur. Glycémie à 0,45 g/L. Elle avale bien. Vous l'avez aidée à prendre 3 morceaux de sucre. 15 minutes plus tard, elle est toujours confuse. Que faites-vous ?"
+    stem: "Homme fictif sous pompe à insuline. Le tuyau le gêne : il veut la débrancher pour une heure de séance. Que lui dites-vous ?"
     options:
-      - { text: "On la laisse se reposer seule" }
-      - { text: "On attend encore une heure" }
-      - { text: "On lui fait son injection de rapide" }
-      - { text: "On reste avec elle et on appelle le 15", correct: true }
-    explanation: "Elle avalait : le sucre par la bouche était le bon geste. La confusion ne cède pas à 15 minutes : le 15 (conseil du site). Si elle n'avale plus bien, rien dans la bouche."
-    sources: [ffd-hypoglycemie, hypoglycemie-2021]
+      - { text: "D'accord, sa lente prend le relais" }
+      - { text: "D'accord, s'il mange avant" }
+      - { text: "Pas sans la consigne de son équipe : la pompe est sa basale", correct: true }
+      - { text: "D'accord, le diabète ne change pas en une heure" }
+    explanation: "Une pompe ne contient que de la rapide : débranchée, il ne reste vite plus rien. On change l'exercice (conseil du site)."
+    sources: [ema-novorapid]
+
+  - id: q-test-positif
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive, diabète de type 1. Son test de grossesse est positif. Elle veut arrêter l'insuline pour protéger le bébé. Que dites-vous ?"
+    options:
+      - { text: "Elle continue, et elle appelle son diabétologue aujourd'hui", correct: true }
+      - { text: "Elle arrête la rapide seulement" }
+      - { text: "Elle passe aux comprimés" }
+      - { text: "Elle arrête jusqu'à l'échographie" }
+    explanation: "L'insuline est le traitement de choix pendant la grossesse. Sans elle, c'est l'acidocétose. L'appel le jour même est un conseil du site."
+    sources: [has-dt2-2024, ema-novorapid]

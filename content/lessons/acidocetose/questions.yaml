@@ -1,0 +1,94 @@
+# The patients are fictitious.
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+questions:
+  - id: q-basale-jeun
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 24 ans, diabète de type 1. Gastro-entérite, elle ne mange plus depuis hier. Que dites-vous pour l'insuline lente ?"
+    options:
+      - { text: "La remplacer par la rapide" }
+      - { text: "La continuer et chercher les corps cétoniques", correct: true }
+      - { text: "L'arrêter jusqu'au prochain repas" }
+      - { text: "La doubler" }
+    explanation: "En type 1, l'insuline ne s'arrête jamais complètement. Les maladies augmentent même souvent les besoins."
+    sources: [ema-lantus]
+
+  - id: q-cetones-nausees
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 30 ans, diabète de type 1, venu pour sa séance de vélo. Il a des nausées. Glycémie à 3,1 g/L. Il n'a pas de lecteur de corps cétoniques. Que faites-vous ?"
+    options:
+      - { text: "Pas d'effort, et le 15", correct: true }
+      - { text: "Dix minutes de vélo, pour faire baisser le sucre" }
+      - { text: "Pas d'effort, et un rendez-vous chez son médecin dans la semaine" }
+      - { text: "Un verre de jus, puis la séance" }
+    explanation: "Chez une personne de type 1, des nausées font penser au manque d'insuline jusqu'à preuve du contraire. Sans mesure possible des corps cétoniques, on n'attend pas : le 15 (conseil du site)."
+    sources: [ispad-jour-maladie-2022, santefr-acidocetose-2026]
+
+  - id: q-pompe
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive sous pompe à insuline. Glycémie à 3,1 g/L depuis deux heures, corps cétoniques à 0,9 mmol/L, tuyau plié. Que fait-elle d'abord ?"
+    options:
+      - { text: "Une dose de correction avec la pompe" }
+      - { text: "Une injection d'insuline rapide au stylo, puis elle change le matériel", correct: true }
+      - { text: "Une heure de marche" }
+      - { text: "Rien : l'insuline lente couvre encore la journée" }
+    explanation: "La pompe ne contient que de la rapide : bouchée, elle ne donne plus rien. On injecte au stylo, selon le plan écrit. Entre 0,6 et 1,5 mmol/L, elle appelle aussi son équipe tout de suite. Plus de 1,5 : urgences. 3 ou plus : le 15 (conseils du site)."
+    sources: [ema-novorapid, ispad-jour-maladie-2022]
+
+  - id: q-hyperosmolaire
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 84 ans, diabète de type 2, infection urinaire. Depuis cinq jours, elle boit et urine beaucoup. Ce matin, elle est confuse, la bouche sèche. Glycémie à 7 g/L, corps cétoniques à 0,4 mmol/L. Que faites-vous ?"
+    options:
+      - { text: "On la fait boire et on recontrôle demain" }
+      - { text: "Une dose d'insuline rapide, et un contrôle ce soir" }
+      - { text: "On appelle le 15 : état hyperosmolaire possible", correct: true }
+      - { text: "On est rassuré : sans corps cétoniques, ce n'est pas grave" }
+    explanation: "Âge, plusieurs jours de soif, confusion, glycémie au-dessus de 6 g/L et peu de corps cétoniques : c'est l'autre urgence du sucre. À l'hôpital, le sérum salé vient d'abord."
+    sources: [crises-hyperglycemiques-2024]
+
+  - id: q-seringue-debit
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Acidocétose, patient fictif de 60 kg, insuline rapide à 0,1 unité par kilo et par heure. La seringue contient 1 unité par mL. Quel débit, en mL par heure ?"
+    answer: "6"
+    explanation: "0,1 × 60 = 6 unités par heure, soit 6 mL par heure à 1 unité par mL."
+    sources: [crises-hyperglycemiques-2024]
+
+  - id: q-potassium-ordre
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Acidocétose, potassium à 3,1 mmol/L à l'arrivée. Que fait-on ?"
+    options:
+      - { text: "On commence l'insuline, le potassium se corrigera seul" }
+      - { text: "On remonte le potassium avant l'insuline", correct: true }
+      - { text: "On donne une résine contre le potassium" }
+      - { text: "On commence les deux en même temps" }
+    explanation: "L'insuline le ferait encore chuter. Sous 3,5 mmol/L, on commence par le potassium."
+    sources: [crises-hyperglycemiques-2024]
+
+  - id: q-glucose-ajout
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Acidocétose traitée depuis 6 heures. Glycémie à 2,3 g/L, corps cétoniques encore élevés. Que fait-on de l'insuline ?"
+    options:
+      - { text: "On l'arrête, le sucre est corrigé" }
+      - { text: "On la remplace par une lente seule" }
+      - { text: "On la continue et on ajoute du glucose à la perfusion", correct: true }
+      - { text: "On double le débit" }
+    explanation: "Le but est de faire disparaître les corps cétoniques. Le glucose évite l'hypoglycémie pendant ce temps ; le débit d'insuline est réduit de moitié."
+    sources: [crises-hyperglycemiques-2024]
+
+  - id: q-cetose-jeune
+    type: qru
+    tracks: [all]
+    stem: "Adolescente fictive, diabète de type 1, gastro. Glycémie à 1,1 g/L, corps cétoniques à 0,9 mmol/L. Elle ne vomit plus. Que fait-elle ?"
+    options:
+      - { text: "Elle double la rapide" }
+      - { text: "Elle arrête la lente" }
+      - { text: "Elle boit sucré, garde sa lente et appelle son équipe tout de suite", correct: true }
+      - { text: "Elle attend demain" }
+    explanation: "La glycémie est normale : une rapide seule peut donner une hypoglycémie. Il manque du sucre. L'équipe fixe la dose."
+    sources: [ispad-jour-maladie-2022, ema-lantus]
