@@ -134,9 +134,12 @@ const DRUG: Partial<Record<Opening, [number, number][]>> = {
   mid: [[30, 16], [176, 120], [30, 59], [104, 77], [182, 60]],
   narrow: [[30, 16], [170, 16], [52, 120], [176, 120], [150, 68]],
 };
-const drugAround = (opening: Opening): Shape[] => (DRUG[opening] ?? []).flatMap(([x, y]) => pill(x, y));
+// Drops, not capsules: the drug is an injected solution. The arrows of the wall are left out:
+// beside drops they read as the drug entering the vessel.
+const drop = (x: number, y: number): Shape => shape('ans-drug', `M${x} ${y - 9}q7 8 7 12a7 7 0 0 1 -14 0q0 -4 7 -12z`);
+const drugAround = (opening: Opening): Shape[] => (DRUG[opening] ?? []).map(([x, y]) => drop(x + 13, y + 7));
 const ROWS: Record<Opening, number[]> = { narrow: [0], mid: [-9, 9], wide: [-19, 0, 19] };
-function vessel(opening: Opening): Shape[] {
+function vessel(opening: Opening, arrows = true): Shape[] {
   const h = OPENINGS[opening];
   return [
     shape('plasma', band(MID - h, MID + h)),
@@ -145,7 +148,7 @@ function vessel(opening: Opening): Shape[] {
     shape('ans-vessel-muscle', band(MID + h, MID + h + WALL)),
     shape('ans-fibre', fibres(h)),
     shape('vessel-wall', `M-4 ${MID - h}H244M-4 ${MID + h}H244`),
-    ...wallArrows(opening),
+    ...(arrows ? wallArrows(opening) : []),
   ];
 }
 
@@ -297,7 +300,7 @@ function pictureOf(): Picture | undefined {
   if (heart) return { base: HEART, off: [trace(heart[0])], on: [trace(heart[1])] };
   if (tube) {
     const draw = tube.vessel ? vessel : bronchus;
-    const state = (opening: Opening): Shape[] => [...draw(opening), ...(tube.drug ? drugAround(opening) : [])];
+    const state = (opening: Opening): Shape[] => (tube.drug ? [...vessel(opening, false), ...drugAround(opening)] : draw(opening));
     return { base: tube.vessel ? [shape('stroma', 'M-2 -2H242V152H-2z')] : [], off: state(tube.states[0]), on: state(tube.states[1]) };
   }
   if (pupil) return { base: EYE, off: eyeState(pupil[0]), on: eyeState(pupil[1]) };

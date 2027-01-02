@@ -9,6 +9,7 @@ import { arrow, box, carton as sharedCarton, chest, ellipse, person as sharedPer
 
 export const ADMINISTRATION_SCENES = [
   'barrier-last',
+  'barrier-report',
   'right-1',
   'right-2',
   'right-3',
@@ -177,11 +178,12 @@ function rights(chosen: number): Picture {
   const cx = tileX(chosen) + 19;
   return {
     base: [
-      ...RIGHTS.flatMap((_, i) => [shape(i === chosen ? 'tile-on' : 'tile', box(tileX(i), 68, 38, 38, 6)), ...rightIcon(i)]),
+      ...RIGHTS.flatMap((_, i) => [shape(i === chosen ? 'tile-pick' : 'tile', box(tileX(i), 68, 38, 38, 6)), ...rightIcon(i)]),
       shape('arrow', `M${cx} 28v30m-6 -7l6 7l6 -7`),
     ],
     off: [],
-    on: ok(cx, 126),
+    // The chosen tile turns green only once it is checked.
+    on: [shape('tile-on', box(tileX(chosen), 68, 38, 38, 6)), ...rightIcon(chosen), ...ok(cx, 126)],
   };
 }
 
@@ -198,6 +200,12 @@ const PICTURES: Record<string, () => Picture> = {
     // The barrier that did not act is a bar in dashes, whole: the error goes through where it stood.
     off: [shape('bar-ghost', box(113, 12, 14, 126, 3)), arrow(66, 76, 180, 76)],
     on: [...bar(12, 126), arrow(66, 76, 103, 76)],
+  }),
+  // Reached the patient or stopped, the error is reported: the sheet is there in both states.
+  'barrier-report': () => ({
+    base: [...star(40, 56), ...person(204, 30, 'patient'), ...sharedSheet(103, 108, 34, 38, { lines: 3 })],
+    off: [shape('bar-ghost', box(113, 8, 14, 92, 3)), arrow(66, 54, 180, 54)],
+    on: [...bar(8, 92), arrow(66, 54, 103, 54)],
   }),
   'order-role': () => ({
     base: [...person(120, 48, 'nurse'), ...person(206, 48, 'patient'), arrow(142, 76, 184, 76), ...pill(150, 50)],

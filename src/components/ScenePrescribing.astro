@@ -324,14 +324,26 @@ const COLUMNS = [17, 61, 105, 149, 193];
 function product(kind: Product, x: number, y: number): Shape[] {
   if (kind === 'capsule') return pill(x, y);
   const cy = y + 7;
-  if (kind === 'cane') return [S('rx-cane', `M${x + 9} ${cy + 15}V${cy - 8}a6 6 0 0 1 12 0v3`)];
+  // A cane: a curved handle, a straight shaft, a rubber tip.
+  if (kind === 'cane') return [S('rx-cane', `M${x + 6} ${cy - 3}v-2a5.5 5.5 0 0 1 11 0V${cy + 11}`), S('rx-cane-tip', box(x + 13.5, cy + 10, 7, 5, 1.5))];
   if (kind === 'tube') {
-    return [S('rx-tube', `M${x} ${cy - 7}h3v14h-3zM${x + 3} ${cy - 6}h14l4 4v4l-4 4h-14z`), S('rx-tube-cap', box(x + 21, cy - 3, 5, 6, 1))];
+    // A tube of ointment: a flat crimped end, a body that narrows to the neck, a cap.
+    return [
+      S('rx-tube', `M${x + 1} ${cy - 8}L${x + 13} ${cy - 6.5}q4 0.5 5 4v5q-1 3.5 -5 4L${x + 1} ${cy + 8}z`),
+      S('rx-crimp', `M${x + 1} ${cy - 8}v16M${x + 4} ${cy - 6}v12`),
+      S('rx-tube-cap', box(x + 18, cy - 3.5, 7, 7, 1.5)),
+    ];
   }
-  return [S('rx-dressing', box(x, cy - 6, 26, 12, 6)), S('rx-pad', box(x + 8, cy - 4, 10, 8, 1))];
+  // An adhesive dressing, set at a slant: a strip with round ends, its pad, a hole at each end.
+  return [
+    S('rx-strip-edge', `M${x + 5} ${cy + 5.5}L${x + 21} ${cy - 5.5}`),
+    S('rx-strip', `M${x + 5} ${cy + 5.5}L${x + 21} ${cy - 5.5}`),
+    S('rx-pad', `M${x + 7.9} ${cy - 1.4}L${x + 13.7} ${cy - 5.4}L${x + 18.1} ${cy + 1.4}L${x + 12.3} ${cy + 5.4}z`),
+    S('rx-hole', `M${x + 5} ${cy + 5.5}h0M${x + 21} ${cy - 5.5}h0`),
+  ];
 }
-function mixedField(kinds: Product[]): Picture {
-  const items = COLUMNS.flatMap((x, i) => [44, 92].flatMap((y) => product(kinds[i] ?? 'capsule', x, y)));
+function mixedField(kinds: [Product, Product][]): Picture {
+  const items = COLUMNS.flatMap((x, i) => [44, 92].flatMap((y, row) => product(kinds[i]?.[row] ?? 'capsule', x, y)));
   return {
     base: [],
     off: [rect('target', 12, 26, 216, 98, 8), ...items],
@@ -410,8 +422,8 @@ const bigCarton = (x: number, band: Band): Shape[] => [...carton(x, 42, { w: 76,
 const PICTURES: Record<string, Picture> = {
   'rx-field-wide-mid': field(rect('target', 12, 26, 108, 98, 8)),
   'rx-field-wide-narrow': field(rect('target', 16, 32, 46, 38, 8)),
-  'rx-field-devices': mixedField(['capsule', 'capsule', 'capsule', 'cane', 'cane']),
-  'rx-field-topicals': mixedField(['capsule', 'tube', 'tube', 'dressing', 'dressing']),
+  'rx-field-devices': mixedField([['capsule', 'capsule'], ['capsule', 'capsule'], ['capsule', 'cane'], ['cane', 'cane'], ['cane', 'cane']]),
+  'rx-field-topicals': mixedField([['capsule', 'capsule'], ['tube', 'dressing'], ['tube', 'tube'], ['tube', 'dressing'], ['dressing', 'dressing']]),
   'rx-act-prescribe': {
     base: bust(58, 42, 'doctor', 1.5),
     off: [sheetGhost(128, 30, 62, 86)],
