@@ -1,0 +1,50 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-as2-bouche
+    type: qru
+    tracks: [all]
+    stem: "Une patiente fictive a eu un muguet sous corticoïde inhalé. Il est guéri. Comment éviter qu'il revienne ?"
+    options:
+      - { text: "Prendre le spray à jeun" }
+      - { text: "Arrêter le corticoïde" }
+      - { text: "Se brosser les dents avant la prise" }
+      - { text: "Rincer la bouche et recracher après chaque prise", correct: true }
+    explanation: "La dose restée dans la bouche favorise le champignon : on la rince. Le traitement de fond, lui, continue."
+    sources: [rcp-beclometasone, rcp-budesonide-formoterol]
+
+  - id: q-as2-inter
+    type: qru
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Patient sous budésonide-formotérol. Quel antibiotique éviter ?"
+    options:
+      - { text: "Amoxicilline" }
+      - { text: "Clarithromycine", correct: true }
+      - { text: "Phénoxyméthylpénicilline" }
+      - { text: "Céfixime" }
+    explanation: "Elle freine le CYP3A4 : le budésonide s'accumule."
+    sources: [rcp-budesonide-formoterol]
+
+  - id: q-as-arret-forte
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif sous corticoïde inhalé à forte dose depuis dix ans. Il veut tout arrêter ce soir. Que lui dit-on ?"
+    options:
+      - { text: "D'accord, l'inhalé ne passe jamais dans le sang" }
+      - { text: "D'arrêter, puis de prendre du salbutamol" }
+      - { text: "De ne pas arrêter d'un coup, et de voir son médecin", correct: true }
+      - { text: "De doubler la dose" }
+    explanation: "À forte dose et au long cours, la surrénale peut être freinée. Le médecin baisse peu à peu."
+    sources: [rcp-beclometasone, rcp-budesonide-formoterol]
+
+  - id: q-as-paradoxal
+    type: qru
+    tracks: [all]
+    stem: "Juste après la première bouffée d'un nouveau spray de fond, une patiente fictive siffle plus fort. Elle parle normalement. Que fait-elle ?"
+    options:
+      - { text: "Elle reprend une bouffée du même spray" }
+      - { text: "Elle prend son salbutamol, ne reprend pas ce produit, et appelle le médecin le jour même", correct: true }
+      - { text: "Elle attend la prochaine consultation" }
+      - { text: "Elle prend un antihistaminique et se couche" }
+    explanation: "C'est un bronchospasme paradoxal. Si elle parlait mal, ce serait le 15."
+    sources: [rcp-budesonide-formoterol]
