@@ -1,0 +1,74 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-bp-escal
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "BPCO sous tiotropium, geste correct. Essoufflement gênant, aucune exacerbation. Que proposer ?"
+    options:
+      - { text: "Ajouter un bêta-2 de longue durée", correct: true }
+      - { text: "Ajouter un corticoïde inhalé seul" }
+      - { text: "Ajouter un second anticholinergique" }
+      - { text: "Passer à la théophylline" }
+    explanation: "L'essoufflement appelle deux bronchodilatateurs longs : LABA et LAMA. S'ils sont réunis dans un seul appareil, le tiotropium pris à part s'arrête, sinon cela fait deux LAMA."
+    sources: [bpco-splf-2021]
+
+  - id: q-bp-doublon
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Ordonnance : Trimbow (béclométasone, formotérol, glycopyrronium) et tiotropium. Quel problème ?"
+    options:
+      - { text: "Deux corticoïdes" }
+      - { text: "Deux bêta-2" }
+      - { text: "Deux bronchodilatateurs courts" }
+      - { text: "Deux anticholinergiques", correct: true }
+    explanation: "Glycopyrronium et tiotropium ont la même cible : bouche sèche, rétention d'urine."
+    sources: [ema-trimbow, rcp-tiotropium]
+
+  - id: q-bp-coeur
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "BPCO stable et insuffisance cardiaque. Le cardiologue prescrit du bisoprolol. Que faire ?"
+    options:
+      - { text: "Refuser : bêtabloquant interdit" }
+      - { text: "Le remplacer par du propranolol" }
+      - { text: "L'accepter, à petite dose au début, en surveillant le souffle", correct: true }
+      - { text: "L'accepter seulement en collyre" }
+    explanation: "Un cardiosélectif est à éviter dans la BPCO, sauf raison du cœur : elle existe ici, et il y réduit la mortalité. Le propranolol est contre-indiqué."
+    sources: [rcp-bisoprolol, bpco-splf-2021, rcp-propranolol]
+
+  - id: q-bp-sonde
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 77 ans. Un LABA + LAMA vient d'être commencé. Depuis ce matin, pas d'urine, et le bas du ventre est tendu. Que faire ?"
+    options:
+      - { text: "Lui faire boire un litre d'eau" }
+      - { text: "L'adresser tout de suite à un médecin", correct: true }
+      - { text: "Attendre deux jours que le corps s'habitue" }
+      - { text: "Arrêter l'inhalateur et attendre demain" }
+    explanation: "L'anticholinergique peut bloquer la vessie. Elle doit être vidée sans attendre, et le traitement revu."
+    sources: [ema-anoro]
+
+  - id: q-bp-fond
+    type: qru
+    tracks: [all]
+    stem: "BPCO fictive sous Anoro, une fois par jour. Une crise d'essoufflement arrive à midi. Que prend le patient ?"
+    options:
+      - { text: "Une deuxième dose d'Anoro" }
+      - { text: "Son bronchodilatateur rapide", correct: true }
+      - { text: "Un corticoïde par la bouche, seul" }
+      - { text: "Rien avant demain" }
+    explanation: "L'Anoro est un traitement de fond : une inhalation par jour, pas plus. Le secours, c'est le bronchodilatateur rapide. S'il ne soulage plus : médecin le jour même. Si le patient est essoufflé au repos ou ne finit pas ses phrases : le 15."
+    sources: [ema-anoro]
+
+  - id: q-bp-exapref
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "BPCO fictive, peu essoufflée au quotidien. Deux exacerbations modérées cette année, avec un spray de secours pour seul traitement. Que proposer d'abord ?"
+    options:
+      - { text: "Un corticoïde inhalé seul" }
+      - { text: "De la théophylline" }
+      - { text: "Un anticholinergique de longue durée", correct: true }
+      - { text: "Le même spray, plus souvent" }
+    explanation: "Dès que les exacerbations se répètent, un bronchodilatateur court ne suffit plus. Parmi les longs, l'anticholinergique (LAMA) est préféré."
+    sources: [bpco-splf-2021, has-guide-bpco-2019]

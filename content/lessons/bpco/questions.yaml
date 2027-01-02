@@ -1,18 +1,6 @@
-# The patients are fictitious.
 # type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
 questions:
-  - id: q-bp-csi
-    type: qru
-    tracks: [all]
-    stem: "BPCO sans asthme. Traitement de fond : béclométasone inhalée matin et soir, rien d'autre. Que penser ?"
-    options:
-      - { text: "Bon traitement de fond, comme dans l'asthme" }
-      - { text: "À revoir : il faut un bronchodilatateur de longue durée", correct: true }
-      - { text: "Il faut doubler la dose" }
-      - { text: "Il faut la remplacer par de la prednisolone" }
-    explanation: "Dans la BPCO, la base est le bronchodilatateur de longue durée. Le corticoïde inhalé ne se donne jamais seul : il augmente le risque de pneumonie."
-    sources: [bpco-has-2019, bpco-splf-2021]
-
   - id: q-bp-tabac
     type: qru
     tracks: [all]
@@ -22,80 +10,8 @@ questions:
       - { text: "L'oxygène la nuit" }
       - { text: "La trithérapie" }
       - { text: "L'arrêt du tabac", correct: true }
-    explanation: "Les médicaments soulagent et peuvent réduire les exacerbations."
+    explanation: "C'est la seule mesure qui ralentit la chute du VEMS. Les médicaments soulagent et peuvent réduire les exacerbations."
     sources: [bpco-has-2019]
-
-  - id: q-bp-escal
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "BPCO sous tiotropium, geste correct. Essoufflement gênant, aucune exacerbation. Que proposer ?"
-    options:
-      - { text: "Ajouter un bêta-2 de longue durée", correct: true }
-      - { text: "Ajouter un corticoïde inhalé seul" }
-      - { text: "Ajouter un second anticholinergique" }
-      - { text: "Passer à la théophylline" }
-    explanation: "L'essoufflement appelle deux bronchodilatateurs longs."
-    sources: [bpco-splf-2021]
-
-  - id: q-bp-eos
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "BPCO sous tiotropium seul, peu essoufflé. Deux exacerbations modérées cette année, éosinophiles à 420 par µL. Par quelle association remplacer le tiotropium ?"
-    options:
-      - { text: "LAMA et théophylline" }
-      - { text: "Deux LAMA" }
-      - { text: "Corticoïde inhalé et LABA", correct: true }
-      - { text: "Corticoïde inhalé seul" }
-    explanation: "À 300 ou plus, le corticoïde inhalé a le plus de chances de réduire les exacerbations. Les éosinophiles seuls, sans exacerbation, ne suffiraient pas."
-    sources: [bpco-splf-2021]
-
-  - id: q-bp-atb
-    type: qrm
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Exacerbation de BPCO, VEMS à 55 %. Quels éléments, réunis, justifient l'antibiotique ?"
-    options:
-      - { text: "Crachats plus abondants", correct: true }
-      - { text: "Essoufflement seul" }
-      - { text: "Crachats plus purulents", correct: true }
-      - { text: "Depuis au moins 48 heures", correct: true }
-    explanation: "La plupart des exacerbations sont virales. La couleur seule ne suffit pas."
-    sources: [bpco-exacerbation-has-2024]
-
-  - id: q-bp-doublon
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Ordonnance : Trimbow (béclométasone, formotérol, glycopyrronium) et tiotropium. Quel problème ?"
-    options:
-      - { text: "Deux corticoïdes" }
-      - { text: "Deux bêta-2" }
-      - { text: "Aucun" }
-      - { text: "Deux anticholinergiques", correct: true }
-    explanation: "Glycopyrronium et tiotropium ont la même cible : bouche sèche, rétention d'urine."
-    sources: [ema-trimbow, rcp-tiotropium]
-
-  - id: q-bp-somn
-    type: qru
-    tracks: [all]
-    stem: "Exacerbation de BPCO : le patient devient somnolent et confus. Que faire ?"
-    options:
-      - { text: "Appeler le 15, ou l'équipe d'urgence à l'hôpital", correct: true }
-      - { text: "Le laisser dormir et reprendre la SpO₂ au réveil" }
-      - { text: "Augmenter l'oxygène et revenir dans une heure" }
-      - { text: "Donner un somnifère léger" }
-    explanation: "La somnolence peut traduire une montée du gaz carbonique. On reste avec le patient. S'il est sous oxygène, on ne le coupe pas d'un coup : le débit est baissé par paliers, sur prescription ou protocole. Un somnifère freinerait encore la respiration."
-    sources: [has-guide-bpco-2019, oxygene-bts-2017]
-
-  - id: q-bp-coeur
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "BPCO stable et insuffisance cardiaque. Le cardiologue prescrit du bisoprolol. Que faire ?"
-    options:
-      - { text: "Refuser : bêtabloquant interdit" }
-      - { text: "Le remplacer par du propranolol" }
-      - { text: "L'accepter, à petite dose au début, en surveillant le souffle", correct: true }
-      - { text: "L'accepter seulement en collyre" }
-    explanation: "Un cardiosélectif est à éviter dans la BPCO, sauf raison du cœur : elle existe ici, et il y réduit la mortalité. Le propranolol est contre-indiqué."
-    sources: [rcp-bisoprolol, bpco-splf-2021, rcp-propranolol]
 
   - id: q-bp-prev
     type: qrm
@@ -108,18 +24,6 @@ questions:
       - { text: "Aide à l'arrêt du tabac", correct: true }
     explanation: "Bouger améliore le souffle et la qualité de vie. Dès 65 ans, on ajoute le vaccin contre le VRS. Le corticoïde par la bouche au long cours n'a pas de bénéfice montré."
     sources: [bpco-has-2019, calendrier-2026]
-
-  - id: q-bp-kine
-    type: qru
-    tracks: [reeducation, infirmier, maieutique, odontologie]
-    stem: "Patient suivi pour une BPCO : crachats verts deux fois plus abondants depuis deux jours, essoufflement en hausse, il parle bien. Que faire ?"
-    options:
-      - { text: "Le 15 aussitôt" }
-      - { text: "Rien : c'est sa maladie" }
-      - { text: "Lui conseiller un reste d'antibiotique de son armoire" }
-      - { text: "Il appelle son médecin le jour même", correct: true }
-    explanation: "C'est une exacerbation. Crachats plus abondants et plus purulents depuis 48 heures : le médecin discute un antibiotique. Le 15 s'il est essoufflé au repos, ne finit pas ses phrases, s'endort ou a les lèvres bleues. S'il a un plan d'action écrit, il le suit."
-    sources: [bpco-exacerbation-has-2024, has-guide-bpco-2019]
 
   - id: q-bp-qroc
     type: qroc
@@ -137,62 +41,26 @@ questions:
     explanation: "1,8 ÷ 3,0 = 0,6. Sous 0,7 après bronchodilatateur : obstruction persistante."
     sources: [bpco-splf-2021]
 
-  - id: q-bp-risque
+  - id: q-bp-etat
     type: qru
-    tracks: [medecine, pharmacie]
-    stem: "74 ans, BPCO et insuffisance cardiaque. SpO₂ normale, crachats plus abondants et purulents depuis trois jours, pas d'allergie, rein normal. Quel antibiotique ?"
+    tracks: [all]
+    stem: "Fumeuse fictive de 55 ans, en pleine bronchite. Elle veut « passer le test du souffle » aujourd'hui. Que lui dit-on ?"
     options:
-      - { text: "Amoxicilline seule" }
-      - { text: "Pristinamycine" }
-      - { text: "Amoxicilline-acide clavulanique", correct: true }
-      - { text: "Lévofloxacine" }
-    explanation: "Plus de 65 ans et insuffisance cardiaque sont des facteurs de risque de complication. La lévofloxacine est un dernier recours."
-    sources: [bpco-exacerbation-has-2024]
-
-  - id: q-bp-cible
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Exacerbation de BPCO à l'hôpital, SpO₂ à 84 %. Quelle SpO₂ viser sous oxygène ?"
-    options:
-      - { text: "88 à 92 %", correct: true }
-      - { text: "94 à 98 %" }
-      - { text: "100 %" }
-      - { text: "Aucune : pas d'oxygène dans la BPCO" }
-    explanation: "Il manque d'oxygène : il lui en faut. Mais trop d'oxygène peut faire monter le gaz carbonique. On ajuste ensuite selon les gaz du sang."
-    sources: [has-guide-bpco-2019, rcp-oxygene]
-
-  - id: q-bp-old
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "BPCO à l'état stable, non-fumeur. PaO₂ à 57 mmHg, deux fois à trois semaines d'intervalle. Ni œdème, ni polyglobulie, ni hypertension pulmonaire. Oxygène de longue durée ?"
-    options:
-      - { text: "Oui : la PaO₂ est sous 60 mmHg" }
-      - { text: "Non : entre 56 et 59 mmHg, il faut un signe associé", correct: true }
-      - { text: "Oui, mais seulement la nuit" }
-      - { text: "Non : il faut une PaO₂ sous 40 mmHg" }
-    explanation: "À 55 mmHg ou moins, deux fois, l'oxygène est indiqué. De 56 à 59, il l'est seulement avec des œdèmes, une polyglobulie ou une hypertension pulmonaire confirmée. Le pneumologue continue de surveiller."
+      - { text: "Oui : la bronchite montrera mieux la maladie" }
+      - { text: "On le fera plus tard, à l'état stable", correct: true }
+      - { text: "Oui, mais sans bronchodilatateur" }
+      - { text: "Plus tard, après un mois de corticoïde inhalé" }
+    explanation: "Pendant un épisode aigu, la mesure ne reflète pas son souffle habituel. On prend le rendez-vous tout de suite, pour plus tard."
     sources: [has-guide-bpco-2019]
 
-  - id: q-bp-trop
+  - id: q-bp-gravite
     type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Exacerbation de BPCO à l'hôpital. Sous 6 L/min, SpO₂ à 97 %, le patient s'endort. Que faire ?"
+    stem: "BPCO fictive. VEMS à 42 % de la valeur attendue, sans insuffisance respiratoire chronique grave. Comment la classer ?"
     options:
-      - { text: "Couper l'oxygène aussitôt" }
-      - { text: "Se réjouir : la SpO₂ est excellente" }
-      - { text: "Appeler immédiatement, rester avec lui, faire baisser le débit par paliers sur prescription ou protocole", correct: true }
-      - { text: "Augmenter à 9 L/min" }
-    explanation: "97 % dépasse la cible de 88 à 92 % : le gaz carbonique monte peut-être. Coupé d'un coup, l'oxygène pourrait manquer brutalement. Des gaz du sang guident la suite."
-    sources: [has-guide-bpco-2019, oxygene-bts-2017]
-
-  - id: q-bp-arret
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "BPCO sans asthme, sous corticoïde inhalé + LABA. Aucune exacerbation depuis 18 mois, une pneumonie cet hiver, éosinophiles à 90 par µL. Que proposer ?"
-    options:
-      - { text: "Remplacer par LABA + LAMA", correct: true }
-      - { text: "Ajouter un LAMA et garder le corticoïde inhalé" }
-      - { text: "Garder le corticoïde inhalé et arrêter le LABA" }
-      - { text: "Passer au corticoïde par la bouche" }
-    explanation: "Pneumonie, un an sans exacerbation, éosinophiles bas : trois raisons d'arrêter le corticoïde inhalé. On garde deux bronchodilatateurs longs et on surveille de près la première année."
-    sources: [bpco-splf-2021]
+      - { text: "Légère" }
+      - { text: "Modérée" }
+      - { text: "Sévère", correct: true }
+      - { text: "Très sévère" }
+    explanation: "De 30 à moins de 50 %, elle est sévère. Le rapport VEMS/CVF fait le diagnostic ; le VEMS donne la gravité."
+    sources: [has-guide-bpco-2019]

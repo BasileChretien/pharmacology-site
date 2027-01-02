@@ -1,0 +1,62 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-bp-cible
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Exacerbation de BPCO à l'hôpital, SpO₂ à 84 %. Quelle SpO₂ viser sous oxygène ?"
+    options:
+      - { text: "88 à 92 %", correct: true }
+      - { text: "94 à 98 %" }
+      - { text: "100 %" }
+      - { text: "Aucune : pas d'oxygène dans la BPCO" }
+    explanation: "Il manque d'oxygène : il lui en faut. Mais trop d'oxygène peut faire monter le gaz carbonique. On ajuste ensuite selon les gaz du sang."
+    sources: [has-guide-bpco-2019, rcp-oxygene]
+
+  - id: q-bp-old
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "BPCO à l'état stable, non-fumeur. PaO₂ à 57 mmHg, deux fois à trois semaines d'intervalle. Ni œdème, ni polyglobulie, ni hypertension pulmonaire. Oxygène de longue durée ?"
+    options:
+      - { text: "Oui : la PaO₂ est sous 60 mmHg" }
+      - { text: "Non : entre 56 et 59 mmHg, il faut un signe associé", correct: true }
+      - { text: "Oui, mais seulement la nuit" }
+      - { text: "Non : il faut une PaO₂ sous 40 mmHg" }
+    explanation: "À 55 mmHg ou moins, deux fois, l'oxygène est indiqué. De 56 à 59, il l'est seulement avec des œdèmes, une polyglobulie ou une hypertension pulmonaire confirmée. Le pneumologue continue de surveiller."
+    sources: [has-guide-bpco-2019]
+
+  - id: q-bp-trop
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Exacerbation de BPCO à l'hôpital. Sous 6 L/min, SpO₂ à 97 %, le patient s'endort. Que faire ?"
+    options:
+      - { text: "Couper l'oxygène aussitôt" }
+      - { text: "Se réjouir : la SpO₂ est excellente" }
+      - { text: "Appeler immédiatement, rester avec lui, faire baisser le débit par paliers sur prescription ou protocole", correct: true }
+      - { text: "Augmenter à 9 L/min" }
+    explanation: "97 % dépasse la cible de 88 à 92 % : le gaz carbonique monte peut-être. Coupé d'un coup, l'oxygène pourrait manquer brutalement. Des gaz du sang guident la suite."
+    sources: [has-guide-bpco-2019, oxygene-bts-2017]
+
+  - id: q-bp-creme
+    type: qru
+    tracks: [all]
+    stem: "Patient fictif sous oxygène à la maison. Ses lèvres sont sèches. Que lui conseiller ?"
+    options:
+      - { text: "De la vaseline" }
+      - { text: "Une crème grasse pour les mains" }
+      - { text: "Un produit à base d'eau", correct: true }
+      - { text: "Un peu d'huile" }
+    explanation: "Un corps gras près de l'oxygène peut prendre feu."
+    sources: [rcp-oxygene]
+
+  - id: q-bp-calmant
+    type: qru
+    tracks: [all]
+    stem: "Exacerbation fictive de BPCO. Le patient est très agité et essoufflé. Que faire ?"
+    options:
+      - { text: "Donner un calmant" }
+      - { text: "Appeler tout de suite, rester, et mesurer la SpO₂ en attendant", correct: true }
+      - { text: "Monter l'oxygène au maximum" }
+      - { text: "Lui donner de la codéine" }
+    explanation: "À la maison, on appelle le 15 ; à l'hôpital, le médecin. L'agitation peut venir d'un manque d'oxygène ou d'un excès de gaz carbonique. Un calmant freinerait encore la respiration."
+    sources: [rcp-oxazepam, has-guide-bpco-2019]

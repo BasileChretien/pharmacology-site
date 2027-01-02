@@ -4,9 +4,9 @@ format: dossier-progressif
 tracks: [medecine]
 curriculum: ["med-r2c:330"]
 minutes: 15
-lessons: [bpco, bronchodilatateurs-inhalateurs, benzodiazepines-sommeil]
+lessons: [bpco, bpco-bronchodilatateurs, exacerbation-bpco, antibiotiques-bpco, bpco-oxygene, bronchodilatateurs-inhalateurs, benzodiazepines-sommeil]
 review: { status: drafted }
-updated: 2026-12-30
+updated: 2027-01-02
 intro:
   - "Une femme fictive de 68 ans fume un paquet par jour depuis quarante ans. Elle tousse le matin et s'essouffle en montant un étage. Elle n'a jamais eu d'asthme."
   - "Spirométrie après bronchodilatateur : VEMS (volume expiré en une seconde) 1,4 L ; CVF (capacité vitale forcée) 2,5 L."
@@ -42,7 +42,7 @@ steps:
           - { text: "Un second anticholinergique de longue durée" }
           - { text: "De la théophylline" }
         explanation: "L'essoufflement appelle deux bronchodilatateurs longs, de deux classes différentes : deux anticholinergiques feraient double emploi. Le corticoïde inhalé se discute quand les exacerbations se répètent. La théophylline n'est pas recommandée si un traitement inhalé est possible."
-        sources: ["bpco#bpco-splf-2021"]
+        sources: ["bpco-bronchodilatateurs#bpco-splf-2021"]
   - text: "L'année suivante, elle fait deux exacerbations. Ses éosinophiles sont à 420 par microlitre. À la sortie de l'hôpital, elle vous montre son ordonnance."
     items:
       - id: es-ordonnance
@@ -55,7 +55,7 @@ steps:
           - { text: "Substitut nicotinique : 1 patch par jour" }
           - { text: "Paracétamol 1 g : si douleur, 3 g par jour au plus" }
         explanation: "Le glycopyrronium et le tiotropium sont deux anticholinergiques. Ensemble, ils donnent surtout plus d'effets gênants : bouche sèche, rétention d'urine. Le salbutamol reste utile en secours."
-        sources: ["bpco#ema-trimbow", "bpco#rcp-tiotropium", "bpco#ema-anoro"]
+        sources: ["bpco-bronchodilatateurs#ema-trimbow", "bpco-bronchodilatateurs#rcp-tiotropium", "bpco-bronchodilatateurs#ema-anoro"]
   - text: "Le double emploi est corrigé. En hiver, elle devient plus essoufflée. Depuis trois jours, ses crachats sont plus abondants et plus purulents. Elle parle bien. SpO₂ (saturation en oxygène) à 94 %. Aucune allergie."
     items:
       - id: es-diagnostics
@@ -68,7 +68,7 @@ steps:
           - { text: "Asthme de l'enfance passé inaperçu" }
           - { text: "Reflux gastro-œsophagien" }
         explanation: "Ces trois maladies donnent aussi un essoufflement qui s'aggrave en quelques jours, et leur traitement est différent."
-        sources: ["bpco#bpco-exacerbation-has-2024"]
+        sources: ["exacerbation-bpco#bpco-exacerbation-has-2024"]
       - id: es-antibiotique
         type: qru
         stem: "Ces diagnostics sont écartés. Que faites-vous côté antibiotique ?"
@@ -78,7 +78,7 @@ steps:
           - { text: "Amoxicilline-acide clavulanique", correct: true }
           - { text: "Lévofloxacine" }
         explanation: "La plupart des exacerbations sont virales, mais des crachats plus abondants et plus purulents depuis au moins 48 heures justifient l'antibiotique. Plus de 65 ans et deux exacerbations dans l'année sont des facteurs de risque : on ajoute l'acide clavulanique, 5 jours au plus. La lévofloxacine reste le dernier recours."
-        sources: ["bpco#bpco-exacerbation-has-2024"]
+        sources: ["antibiotiques-bpco#bpco-exacerbation-has-2024"]
   - text: "Le lendemain, son état s'aggrave. Aux urgences, elle est épuisée et sa SpO₂ est à 82 %."
     items:
       - id: es-oxygene
@@ -90,7 +90,7 @@ steps:
           - { text: "94 à 98 %" }
           - { text: "98 à 100 %" }
         explanation: "94 à 98 % est la cible habituelle d'un malade aigu. Mais dans la BPCO, trop d'oxygène peut faire monter le gaz carbonique. On ajuste ensuite selon les gaz du sang (oxygène, gaz carbonique et acidité, mesurés dans une artère)."
-        sources: ["bpco#has-guide-bpco-2019", "bpco#oxygene-bts-2017"]
+        sources: ["bpco-oxygene#has-guide-bpco-2019", "bpco-oxygene#oxygene-bts-2017"]
       - id: es-urgence
         type: qrm
         stem: "Quels médicaments ont leur place, en plus de l'oxygène ?"
@@ -101,4 +101,4 @@ steps:
           - { text: "Une benzodiazépine, pour calmer l'essoufflement", mark: inacceptable }
           - { text: "Un second anticholinergique de longue durée" }
         explanation: "Le bronchodilatateur rapide est la base. La cure de corticoïde est courte, et décidée au cas par cas dans une exacerbation sévère : c'en est une ici. Une benzodiazépine freine le souffle."
-        sources: ["bpco#bpco-has-2019", "bpco#has-guide-bpco-2019", "bpco#bpco-exacerbation-has-2024", "benzodiazepines-sommeil#rcp-oxazepam"]
+        sources: ["exacerbation-bpco#bpco-has-2019", "exacerbation-bpco#has-guide-bpco-2019", "exacerbation-bpco#bpco-exacerbation-has-2024", "benzodiazepines-sommeil#rcp-oxazepam"]

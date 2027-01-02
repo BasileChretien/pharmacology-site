@@ -1,0 +1,74 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-bp-atb
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Exacerbation de BPCO, VEMS à 55 %. Quels éléments, réunis, justifient l'antibiotique ?"
+    options:
+      - { text: "Crachats plus abondants", correct: true }
+      - { text: "Essoufflement plus marqué" }
+      - { text: "Crachats plus purulents", correct: true }
+      - { text: "Depuis au moins 48 heures", correct: true }
+    explanation: "Il faut les trois ensemble : plus de crachats, plus purulents, depuis 48 heures au moins. L'essoufflement fait partie de toute exacerbation, virale ou non : il n'aide pas à choisir."
+    sources: [bpco-exacerbation-has-2024]
+
+  - id: q-bp-risque
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "74 ans, BPCO et insuffisance cardiaque. SpO₂ normale, crachats plus abondants et purulents depuis trois jours, pas d'allergie, rein normal. Quel antibiotique ?"
+    options:
+      - { text: "Amoxicilline seule" }
+      - { text: "Pristinamycine" }
+      - { text: "Amoxicilline-acide clavulanique", correct: true }
+      - { text: "Lévofloxacine" }
+    explanation: "Plus de 65 ans et insuffisance cardiaque sont des facteurs de risque de complication. La lévofloxacine est un dernier recours."
+    sources: [bpco-exacerbation-has-2024]
+
+  - id: q-bp-armoire
+    type: qru
+    tracks: [all]
+    stem: "Patient fictif, BPCO. Crachats verts depuis ce matin, pas plus abondants. Il a un reste d'amoxicilline. Que lui dire ?"
+    options:
+      - { text: "De la finir" }
+      - { text: "De ne pas l'ouvrir, et d'appeler si les crachats augmentent", correct: true }
+      - { text: "De prendre une dose par précaution" }
+      - { text: "D'attendre 48 heures, puis de la finir seul" }
+    explanation: "La couleur seule ne suffit pas. Le plus souvent, la cause est un virus."
+    sources: [bpco-exacerbation-has-2024]
+
+  - id: q-bp-tendon
+    type: qru
+    tracks: [medecine, pharmacie, reeducation]
+    stem: "Exacerbation fictive sous prednisone. On propose la lévofloxacine. Quel danger particulier ?"
+    options:
+      - { text: "Une rupture de tendon", correct: true }
+      - { text: "Une montée du potassium" }
+      - { text: "Une crise de goutte" }
+      - { text: "Une rétention d'urine" }
+    explanation: "Fluoroquinolone et corticoïde ensemble fragilisent le tendon. Cette association est à éviter."
+    sources: [rcp-levofloxacine]
+
+  - id: q-bp-deux-jours
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Exacerbation fictive, sans antibiotique au départ. À 72 heures, aucune amélioration. Que fait le médecin ?"
+    options:
+      - { text: "Il attend encore deux semaines" }
+      - { text: "Il réévalue, et peut commencer un antibiotique", correct: true }
+      - { text: "Il donne un somnifère" }
+      - { text: "Il arrête le bronchodilatateur" }
+    explanation: "La réévaluation entre 48 et 72 heures sert à cela. Il vérifie aussi qu'il ne s'agit pas d'une autre maladie."
+    sources: [bpco-exacerbation-has-2024]
+
+  - id: q-bp-allergie
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Patient fictif de 71 ans, BPCO, sous ramipril et spironolactone. Crachats plus abondants et purulents depuis trois jours. Il a eu un simple bouton sous pénicilline, sans gravité. Quel choix pose problème à cause de ses autres médicaments ?"
+    options:
+      - { text: "La ceftriaxone" }
+      - { text: "Le triméthoprime-sulfaméthoxazole", correct: true }
+      - { text: "Les deux" }
+      - { text: "Aucun des deux" }
+    explanation: "Il fait monter le potassium, comme le ramipril et la spironolactone. La ceftriaxone reste possible, car la réaction n'était pas sévère."
+    sources: [rcp-cotrimoxazole, rcp-ceftriaxone, bpco-exacerbation-has-2024]

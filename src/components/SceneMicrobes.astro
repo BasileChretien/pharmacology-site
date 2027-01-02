@@ -8,6 +8,7 @@ export const MICROBES_SCENES = [
   'orange-tears',
   'eye-colour',
   'virus-copy',
+  'virus-no-target',
   'virus-key',
   'virus-release',
   'hiv-copy',
@@ -102,6 +103,11 @@ const PICTURES: Record<MicrobesSceneName, Picture> = {
     base: [shape('hrt-hollow', 'M50 44Q120 -14 190 44Q120 102 50 44Z'), shape('target', disc(120, 44, 24)), shape('lumen', disc(120, 44, 10))],
     off: [shape('red-cell', disc(84, 122, 20)), shape('sign-green', disc(156, 122, 20))],
     on: [shape('inf-rest', disc(84, 122, 20)), shape('inf-rest', disc(156, 122, 20))],
+  },
+  'virus-no-target': {
+    base: [...CELL, ...[[30, 40], [76, 26], [122, 44], [168, 24], [212, 46]].flatMap(([x, y]) => virus(x!, y!)), shape('inf-dna', wave(60, 180, 122)), arrow(92, 98, 92, 62), arrow(146, 98, 146, 58)],
+    off: [],
+    on: [...pill(14, 72), ...pill(188, 72)],
   },
   'virus-copy': {
     base: CELL,
