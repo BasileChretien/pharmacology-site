@@ -94,7 +94,7 @@ risque ou d'un événement indésirable pour le patient [[1]](#source-has-admini
       scene: "barrier-last",
       states: ["Erreur avérée", "Erreur interceptée"],
       text: "À gauche, l'étoile représente l'erreur ; à droite, le patient ; la barre, ce qui peut intercepter l'erreur. En tirets, elle ne l'a pas interceptée.",
-      off: "Erreur avérée : elle a eu lieu. Le patient a reçu, par exemple, un mauvais médicament, une mauvaise dose, ou le bon médicament par une mauvaise voie.",
+      off: "Erreur avérée : elle a eu lieu. Le patient a reçu un mauvais médicament ou une mauvaise dose, ou l'a reçu par une mauvaise voie ou selon un mauvais schéma.",
       on: "Erreur interceptée, ou potentielle : elle a été arrêtée avant l'administration.",
     },
   ]}
@@ -340,15 +340,15 @@ Un patient prend un comprimé devant vous et se sent mal ? Conseil du site : vou
 vous prévenez l'infirmier, le médecin ou le pharmacien ; si un signe est grave, le 15 ou le 112.
 
 <Explorer
-  title="Une erreur se signale, même évitée de justesse"
+  title="Une erreur se déclare, même évitée de justesse"
   items={[
     {
       label: "Quel que soit le professionnel",
-      scene: "barrier-last",
+      scene: "barrier-report",
       states: ["Erreur", "Erreur évitée de justesse"],
-      text: "À gauche, l'étoile représente l'erreur ; à droite, le patient ; la barre, ce qui peut arrêter l'erreur. En tirets, elle ne l'a pas arrêtée.",
-      off: "Une erreur : elle se signale, quel que soit le professionnel qui la constate.",
-      on: "Une erreur évitée de justesse : elle se signale aussi.",
+      text: "À gauche, l'étoile représente l'erreur ; à droite, le patient ; la barre, ce qui peut arrêter l'erreur. En tirets, elle ne l'a pas arrêtée. En bas, la feuille représente la déclaration : elle est là dans les deux cas.",
+      off: "Une erreur : elle se déclare, quel que soit le professionnel qui la constate.",
+      on: "Une erreur évitée de justesse : elle se déclare aussi.",
     },
   ]}
 />
