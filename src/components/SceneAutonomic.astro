@@ -132,15 +132,15 @@ function bronchus(opening: Opening): Shape[] {
 // place) or inside it (carried away by the blood). Fewer are inside once the vessel is narrow.
 // A third number is the size of a drop: smaller where it must fit inside the narrow vessel.
 const DRUG: Partial<Record<Opening, [number, number, number?][]>> = {
-  mid: [[30, 16], [176, 120], [30, 59], [104, 77], [182, 60]],
-  narrow: [[30, 16], [170, 16], [52, 120], [176, 120], [150, 68, 0.7]],
+  mid: [[30, 16], [176, 120], [30, 60], [104, 75], [182, 60]],
+  narrow: [[30, 16], [170, 16], [52, 120], [176, 120], [150, 67.7, 0.6]],
 };
 // Drops, not capsules: the drug is an injected solution. The arrows of the wall are left out:
 // beside drops they read as the drug entering the vessel.
 const drop = (x: number, y: number, k = 1): Shape =>
   shape(
     'ans-drug',
-    `M${x} ${y - 9 * k}q${7 * k} ${8 * k} ${7 * k} ${12 * k}a${7 * k} ${7 * k} 0 0 1 ${-14 * k} 0q0 ${-4 * k} ${7 * k} ${-12 * k}z`,
+    `M${x} ${r(y - 9 * k)}q${r(7 * k)} ${r(8 * k)} ${r(7 * k)} ${r(12 * k)}a${r(7 * k)} ${r(7 * k)} 0 0 1 ${r(-14 * k)} 0q0 ${r(-4 * k)} ${r(7 * k)} ${r(-12 * k)}z`,
   );
 const drugAround = (opening: Opening): Shape[] => (DRUG[opening] ?? []).map(([x, y, k]) => drop(x + 13, y + 7, k));
 const ROWS: Record<Opening, number[]> = { narrow: [0], mid: [-9, 9], wide: [-19, 0, 19] };
