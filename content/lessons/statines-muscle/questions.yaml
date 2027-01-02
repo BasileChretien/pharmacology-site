@@ -1,0 +1,71 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-douleur
+    type: qru
+    tracks: [all]
+    stem: "Une femme sous atorvastatine a mal aux deux cuisses depuis trois semaines. Pas de fièvre, urines claires, force normale. Que faire ?"
+    options:
+      - { text: "Arrêter la statine et passer à l'ézétimibe seul" }
+      - { text: "Remplacer la statine par un fibrate" }
+      - { text: "Doser la CPK et chercher une autre cause ou une interaction", correct: true }
+      - { text: "La rassurer, et en reparler au prochain bilan" }
+    explanation: "La plupart des douleurs ne viennent pas de la statine. On vérifie avant de décider."
+    sources: [rcp-atorvastatine, ctt-muscle-2022]
+
+  - id: q-rhabdo
+    type: qrm
+    tracks: [all]
+    stem: "Quels signes, sous statine, imposent un avis médical tout de suite ?"
+    options:
+      - { text: "Urines brunes", correct: true }
+      - { text: "Faiblesse : il ne se lève plus de sa chaise", correct: true }
+      - { text: "Douleurs musculaires avec fièvre et malaise", correct: true }
+      - { text: "Courbatures au lendemain d'un déménagement" }
+      - { text: "Une douleur d'une seule épaule quand il lève le bras" }
+    explanation: "Ces trois signes font craindre une rhabdomyolyse, qui peut abîmer le rein."
+    sources: [rcp-atorvastatine]
+
+  - id: q-kine
+    type: qru
+    tracks: [reeducation]
+    stem: "Un patient sous statine a les mollets douloureux le lendemain d'une longue marche. Quelle conduite ?"
+    options:
+      - { text: "Lui conseiller une pause de la statine, le temps que la douleur passe" }
+      - { text: "Écrire au médecin pour faire changer la statine" }
+      - { text: "Penser à une courbature, adapter la séance, revoir dans quelques jours", correct: true }
+      - { text: "Demander une CPK le jour même" }
+    explanation: "La douleur suit un effort et touche le muscle qui a travaillé. L'effort fait aussi monter la CPK."
+    sources: [rcp-atorvastatine]
+
+  - id: q-kine-faiblesse
+    type: qru
+    tracks: [reeducation]
+    stem: "Un patient sous statine n'a pas fait d'effort inhabituel. Depuis une semaine, il a du mal à monter l'escalier. Au test, la force des deux cuisses a baissé. Ses urines sont claires, il n'a pas de fièvre. Quelle conduite ?"
+    options:
+      - { text: "Renforcer les cuisses et refaire le test dans deux semaines" }
+      - { text: "Demander un avis médical le jour même", correct: true }
+      - { text: "Écrire au médecin pour la prochaine consultation" }
+      - { text: "Penser à une courbature et adapter la séance" }
+    explanation: "Une faiblesse vraie et nouvelle n'est pas une courbature. Le médecin dosera la CPK et décidera pour la statine. Avec des urines foncées, de la fièvre ou un malaise, ce serait tout de suite."
+    sources: [rcp-atorvastatine, rcp-simvastatine]
+
+  - id: q-lp-quinze
+    type: calcul
+    tracks: [all]
+    stem: "La première année, une plainte musculaire sur quinze vient de la statine. Sur 150 patients fictifs qui se plaignent, combien ont une douleur due à la statine ?"
+    answer: "10"
+    explanation: "150 ÷ 15 = 10. Les 140 autres ont une autre cause."
+    sources: [ctt-muscle-2022]
+
+  - id: q-lp-cpk6
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patient fictif sous atorvastatine, douleurs des cuisses. CPK à 6 fois la normale, sans effort récent. Que fait le médecin ?"
+    options:
+      - { text: "Il double la dose" }
+      - { text: "Il interrompt la statine", correct: true }
+      - { text: "Il ne change rien" }
+      - { text: "Il ajoute un fibrate" }
+    explanation: "Au-dessus de cinq fois la normale avec des signes, on interrompt. Un fibrate augmenterait le risque."
+    sources: [rcp-atorvastatine]

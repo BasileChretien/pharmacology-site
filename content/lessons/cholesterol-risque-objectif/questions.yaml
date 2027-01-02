@@ -1,0 +1,70 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-objectif
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un homme de 58 ans a eu un infarctus il y a deux mois. Quel objectif de LDL les cardiologues européens fixent-ils (texte de 2025) ?"
+    options:
+      - { text: "Moins de 1,16 g/L" }
+      - { text: "Moins de 1,00 g/L" }
+      - { text: "Moins de 0,70 g/L" }
+      - { text: "Moins de 0,55 g/L", correct: true }
+    explanation: "Son risque est très élevé : moins de 0,55 g/L, avec au moins la moitié de moins qu'au départ. La HAS (2026), elle, ne fixe pas de cible : statine à dose efficace, puis ézétimibe si le LDL est entre 0,5 et 1,0 g/L."
+    sources: [lipides-2025, has-rcv-2026]
+
+  - id: q-benefice-absolu
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Exemple fictif : sur dix ans, 20 personnes sur 100 comme ce patient feront un accident. Une baisse du LDL de 1 mmol/L enlève un cinquième des accidents. Combien d'accidents évite-t-on pour 100 personnes ?"
+    answer: "4"
+    explanation: "Un cinquième de 20, c'est 4. Avec un risque de départ de 5 sur 100, on n'en éviterait qu'un : même baisse relative, bénéfice absolu plus petit."
+    sources: [ctt-femmes-2015]
+
+  - id: q-lp-classer
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 66 ans, artérite des jambes connue, jamais d'infarctus. Dans quelle prévention est-elle ?"
+    options:
+      - { text: "Primaire, car elle n'a pas fait d'infarctus" }
+      - { text: "Secondaire, car ses artères sont malades", correct: true }
+      - { text: "Primaire, tant que SCORE2 n'est pas calculé" }
+      - { text: "Ni l'une ni l'autre" }
+    explanation: "Une maladie des artères connue suffit. On ne calcule pas SCORE2."
+    sources: [lipides-2025]
+
+  - id: q-lp-score
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 58 ans, sans maladie des artères. SCORE2 à 12 % à dix ans. Quel niveau de risque ?"
+    options:
+      - { text: "Faible" }
+      - { text: "Modéré" }
+      - { text: "Élevé", correct: true }
+      - { text: "Très élevé" }
+    explanation: "De 10 à moins de 20 %, le risque est élevé."
+    sources: [has-rcv-2026]
+
+  - id: q-lp-jeune
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 34 ans, fumeur, LDL à 1,70 g/L. On veut calculer son SCORE2. Que répondre ?"
+    options:
+      - { text: "Il n'est pas validé avant 40 ans : on raisonne sur la vie entière", correct: true }
+      - { text: "Il faut multiplier le résultat par deux" }
+      - { text: "Il donnera un risque très élevé" }
+      - { text: "Il ne sert qu'aux femmes" }
+    explanation: "Avant 40 ans, le risque à dix ans paraît bas et rassure à tort. On regarde la durée d'exposition et la famille."
+    sources: [lipides-2025]
+
+  - id: q-lp-dire
+    type: qru
+    tracks: [all]
+    stem: "Comment dire au patient le bénéfice d'une statine ?"
+    options:
+      - { text: "« Elle baisse le risque de 20 % »" }
+      - { text: "« Sur 100 personnes comme vous, 24 accidents au lieu de 30 en dix ans »", correct: true }
+      - { text: "« Sans elle, vous ferez un infarctus »" }
+      - { text: "« Elle est obligatoire »" }
+    explanation: "Le nombre absolu montre le gain et ce qui reste. Un pourcentage relatif seul trompe."
+    sources: [ctt-femmes-2015]

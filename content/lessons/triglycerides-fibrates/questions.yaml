@@ -1,0 +1,58 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-resine
+    type: qru
+    tracks: [pharmacie, infirmier, medecine]
+    stem: "Une patiente prend de la colestyramine à midi. À quelle heure peut-elle prendre sa lévothyroxine ?"
+    options:
+      - { text: "À midi, avec la résine" }
+      - { text: "À 11 h 45, juste avant" }
+      - { text: "À 14 h" }
+      - { text: "À 8 h", correct: true }
+    explanation: "La lévothyroxine se prend 4 à 5 heures avant la résine. Pour la plupart des autres médicaments, une à deux heures avant suffisent, ou quatre heures après. À 11 h 45 ou à 14 h, la résine retient encore l'hormone."
+    sources: [rcp-questran, rcp-levothyroxine]
+
+  - id: q-lp-ventre
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif, triglycérides connus à 12 g/L. Douleur brutale en haut du ventre, vomissements. Que faire ?"
+    options:
+      - { text: "Lui donner un fibrate" }
+      - { text: "Appeler le 15", correct: true }
+      - { text: "Attendre demain" }
+      - { text: "Lui faire boire du lait" }
+    explanation: "Une pancréatite est possible : c'est une urgence."
+    sources: [lipides-2025]
+
+  - id: q-lp-soleil
+    type: qru
+    tracks: [all]
+    stem: "Patient fictif sous fénofibrate. Rougeur intense des mains et du visage après peu de soleil. Que faire ?"
+    options:
+      - { text: "Mettre de la crème et continuer" }
+      - { text: "Éviter le soleil et appeler le médecin", correct: true }
+      - { text: "Doubler la dose" }
+      - { text: "Prendre du kétoprofène" }
+    explanation: "Une réaction de la peau au soleil est un motif de contre-indication. Le kétoprofène peut donner la même. Cloques ou peau gonflée : il arrête le comprimé et consulte tout de suite."
+    sources: [rcp-fenofibrate]
+
+  - id: q-lp-avk
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Exemple fictif : un patient prend 6 mg de warfarine par jour. On ajoute le fénofibrate et on baisse l'antivitamine K d'un tiers. Quelle est la nouvelle dose, en mg par jour ?"
+    answer: "4"
+    explanation: "Un tiers de 6, c'est 2. 6 − 2 = 4 mg, puis on adapte à l'INR."
+    sources: [rcp-fenofibrate]
+
+  - id: q-lp-amox
+    type: qru
+    tracks: [all]
+    stem: "Patiente fictive sous colestyramine à 8 h, 12 h et 19 h. Quand prendre un autre comprimé le matin ?"
+    options:
+      - { text: "À 8 h, avec elle" }
+      - { text: "À 8 h 30" }
+      - { text: "À 6 h", correct: true }
+      - { text: "Il n'y a aucun problème" }
+    explanation: "Une à deux heures avant la résine, ou quatre heures après. À 6 h, c'est deux heures avant."
+    sources: [rcp-questran]

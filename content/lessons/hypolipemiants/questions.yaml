@@ -1,38 +1,6 @@
-# The patients are fictitious.
 # type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
 questions:
-  - id: q-mecanisme
-    type: qru
-    tracks: [all]
-    stem: "Quel changement, à la surface de la cellule du foie, explique la baisse du LDL sous statine ?"
-    options:
-      - { text: "Moins de récepteurs du LDL" }
-      - { text: "Plus de récepteurs du LDL", correct: true }
-      - { text: "Moins de transporteurs du cholestérol NPC1L1" }
-      - { text: "Plus de PCSK9 accrochée aux récepteurs" }
-    explanation: "Le foie manque de cholestérol. Il sort des récepteurs pour en prendre dans le sang. NPC1L1 est dans l'intestin : c'est la cible de l'ézétimibe. La PCSK9 fait détruire les récepteurs : elle ferait monter le LDL."
-    sources: [rcp-atorvastatine]
-
-  - id: q-enzyme
-    type: qroc
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Quelle enzyme du foie est bloquée par les statines ? (nom usuel, avec son sigle)"
-    answer: "HMG-CoA réductase"
-    explanation: "Elle fabrique le mévalonate, une étape de la fabrication du cholestérol."
-    sources: [rcp-atorvastatine]
-
-  - id: q-objectif
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Un homme de 58 ans a eu un infarctus il y a deux mois. Quel objectif de LDL les cardiologues européens fixent-ils (texte de 2025) ?"
-    options:
-      - { text: "Moins de 1,16 g/L" }
-      - { text: "Moins de 1,00 g/L" }
-      - { text: "Moins de 0,70 g/L" }
-      - { text: "Moins de 0,55 g/L", correct: true }
-    explanation: "Son risque est très élevé : moins de 0,55 g/L, avec au moins la moitié de moins qu'au départ. La HAS (2026), elle, ne fixe pas de cible : statine à dose efficace, puis ézétimibe si le LDL est entre 0,5 et 1,0 g/L."
-    sources: [lipides-2025, has-rcv-2026]
-
   - id: q-calcul
     type: calcul
     tracks: [medecine, pharmacie, infirmier]
@@ -41,143 +9,58 @@ questions:
     explanation: "2,60 − 0,40 − 2,00 ÷ 5 = 1,80 g/L. La formule n'est plus valable au-dessus de 4 g/L de triglycérides."
     sources: [lipides-2025]
 
-  - id: q-douleur
+  - id: q-lp-unite
     type: qru
     tracks: [all]
-    stem: "Une femme sous atorvastatine a mal aux deux cuisses depuis trois semaines. Pas de fièvre, urines claires, force normale. Que faire ?"
+    stem: "Bilan fictif : « LDL 3,0 mmol/L ». À combien cela correspond-il, environ ?"
     options:
-      - { text: "Arrêter la statine et passer à l'ézétimibe seul" }
-      - { text: "Remplacer la statine par un fibrate" }
-      - { text: "Doser la CPK et chercher une autre cause ou une interaction", correct: true }
-      - { text: "La rassurer, et en reparler au prochain bilan" }
-    explanation: "La plupart des douleurs ne viennent pas de la statine. On vérifie avant de décider."
-    sources: [rcp-atorvastatine, ctt-muscle-2022]
+      - { text: "0,3 g/L" }
+      - { text: "1,2 g/L", correct: true }
+      - { text: "3,0 g/L" }
+      - { text: "7,5 g/L" }
+    explanation: "1 mmol/L de LDL vaut environ 0,4 g/L. 3 × 0,4 = 1,2 g/L."
+    sources: [lipides-2025]
 
-  - id: q-rhabdo
-    type: qrm
-    tracks: [all]
-    stem: "Quels signes, sous statine, imposent un avis médical tout de suite ?"
-    options:
-      - { text: "Urines brunes", correct: true }
-      - { text: "Faiblesse : il ne se lève plus de sa chaise", correct: true }
-      - { text: "Douleurs musculaires avec fièvre et malaise", correct: true }
-      - { text: "Courbatures au lendemain d'un déménagement" }
-      - { text: "Une douleur d'une seule épaule quand il lève le bras" }
-    explanation: "Ces trois signes font craindre une rhabdomyolyse, qui peut abîmer le rein."
-    sources: [rcp-atorvastatine]
-
-  - id: q-interaction
-    type: qru
-    tracks: [medecine, pharmacie, odontologie]
-    stem: "Un patient sous simvastatine, allergique à la pénicilline, a une infection. Quel antibiotique est contre-indiqué avec sa statine ?"
-    options:
-      - { text: "La clarithromycine", correct: true }
-      - { text: "La doxycycline" }
-      - { text: "La fosfomycine" }
-      - { text: "La clindamycine" }
-    explanation: "La clarithromycine bloque le CYP3A4 et fait monter la simvastatine."
-    sources: [rcp-simvastatine]
-
-  - id: q-fusidique
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Un patient sous atorvastatine doit prendre de l'acide fusidique en comprimés. Que faire de la statine ?"
-    options:
-      - { text: "La continuer à la même dose" }
-      - { text: "La prendre à douze heures d'intervalle" }
-      - { text: "L'arrêter, et la reprendre 7 jours après la fin de l'antibiotique", correct: true }
-      - { text: "La remplacer par de la simvastatine" }
-    explanation: "Des rhabdomyolyses, parfois mortelles, ont été rapportées. Le RCP demande un arrêt pendant toute la cure, pas un décalage des prises."
-    sources: [rcp-atorvastatine]
-
-  - id: q-rein
-    type: qru
-    tracks: [medecine, pharmacie]
-    stem: "Une patiente a une clairance à 25 mL/min. Son ordonnance porte de la rosuvastatine 10 mg. Que proposer au prescripteur ?"
-    options:
-      - { text: "Garder la rosuvastatine à 10 mg" }
-      - { text: "Baisser la rosuvastatine à 5 mg" }
-      - { text: "Passer à l'atorvastatine", correct: true }
-      - { text: "Prendre la rosuvastatine un jour sur deux" }
-    explanation: "Sous 30 mL/min, la rosuvastatine est contre-indiquée à toutes les doses. L'atorvastatine ne demande pas d'adapter la dose."
-    sources: [rcp-rosuvastatine, rcp-atorvastatine]
-
-  - id: q-suite
-    type: qru
-    tracks: [medecine, pharmacie, infirmier]
-    stem: "Après un infarctus, une statine à dose maximale et l'ézétimibe sont bien pris, mais le LDL reste à 0,85 g/L. Quel médicament ajouter ?"
-    options:
-      - { text: "Le fénofibrate" }
-      - { text: "La colestyramine" }
-      - { text: "Une deuxième statine" }
-      - { text: "L'évolocumab", correct: true }
-    explanation: "L'anti-PCSK9 est la troisième étape, après la statine et l'ézétimibe. La HAS (2026) le recommande au-dessus de 0,7 g/L, et il est remboursé après un infarctus à partir de 0,70 g/L."
-    sources: [has-rcv-2026, has-repatha-2024]
-
-  - id: q-resine
-    type: qru
-    tracks: [pharmacie, infirmier, medecine]
-    stem: "Une patiente prend de la colestyramine à midi. À quelle heure peut-elle prendre sa lévothyroxine ?"
-    options:
-      - { text: "À midi, avec la résine" }
-      - { text: "À 11 h 45, juste avant" }
-      - { text: "À 14 h" }
-      - { text: "À 8 h", correct: true }
-    explanation: "La lévothyroxine se prend 4 à 5 heures avant la résine. Pour la plupart des autres médicaments, une à deux heures avant suffisent, ou quatre heures après. À 11 h 45 ou à 14 h, la résine retient encore l'hormone."
-    sources: [rcp-questran, rcp-levothyroxine]
-
-  - id: q-diabete
-    type: qru
-    tracks: [all]
-    stem: "Un patient veut arrêter sa statine car « elle donne le diabète ». Quelle réponse est juste ?"
-    options:
-      - { text: "Elle peut faire monter un peu la glycémie, mais le bénéfice l'emporte", correct: true }
-      - { text: "Elle ne change pas la glycémie : c'est l'âge qui explique ces diabètes" }
-      - { text: "Elle fait monter la glycémie : on l'arrête si la glycémie à jeun dépasse 1,10 g/L" }
-      - { text: "Un fibrate la remplace, avec le même bénéfice et sans ce risque" }
-    explanation: "Dans un essai : 2,8 % de diabètes contre 2,3 % sous placebo, surtout chez des personnes proches du seuil."
-    sources: [rcp-rosuvastatine]
-
-  - id: q-sage-femme
-    type: qru
-    tracks: [maieutique]
-    stem: "Une femme de 36 ans sous rosuvastatine veut un enfant. Que lui conseiller ?"
-    options:
-      - { text: "Continuer, et arrêter dès que le test est positif" }
-      - { text: "Voir son médecin pour arrêter avant d'essayer", correct: true }
-      - { text: "Continuer pendant toute la grossesse" }
-      - { text: "Passer à la simvastatine, permise pendant la grossesse" }
-    explanation: "La statine est contre-indiquée pendant la grossesse, et chez une femme qui peut être enceinte sans contraception."
-    sources: [rcp-rosuvastatine]
-
-  - id: q-kine
-    type: qru
-    tracks: [reeducation]
-    stem: "Un patient sous statine a les mollets douloureux le lendemain d'une longue marche. Quelle conduite ?"
-    options:
-      - { text: "Lui conseiller une pause de la statine, le temps que la douleur passe" }
-      - { text: "Écrire au médecin pour faire changer la statine" }
-      - { text: "Penser à une courbature, adapter la séance, revoir dans quelques jours", correct: true }
-      - { text: "Demander une CPK le jour même" }
-    explanation: "La douleur suit un effort et touche le muscle qui a travaillé. L'effort fait aussi monter la CPK."
-    sources: [rcp-atorvastatine]
-
-  - id: q-kine-faiblesse
-    type: qru
-    tracks: [reeducation]
-    stem: "Un patient sous statine n'a pas fait d'effort inhabituel. Depuis une semaine, il a du mal à monter l'escalier. Au test, la force des deux cuisses a baissé. Ses urines sont claires, il n'a pas de fièvre. Quelle conduite ?"
-    options:
-      - { text: "Renforcer les cuisses et refaire le test dans deux semaines" }
-      - { text: "Demander un avis médical le jour même", correct: true }
-      - { text: "Écrire au médecin pour la prochaine consultation" }
-      - { text: "Penser à une courbature et adapter la séance" }
-    explanation: "Une faiblesse vraie et nouvelle n'est pas une courbature. Le médecin dosera la CPK et décidera pour la statine. Avec des urines foncées, de la fièvre ou un malaise, ce serait tout de suite."
-    sources: [rcp-atorvastatine, rcp-simvastatine]
-
-  - id: q-benefice-absolu
+  - id: q-lp-dutch
     type: calcul
+    tracks: [all]
+    stem: "Patient fictif : LDL à 2,60 g/L (5 points), père atteint d'un infarctus à 48 ans (1 point), xanthome du tendon d'Achille (6 points). Quel est son score de Dutch ?"
+    answer: "12"
+    explanation: "5 + 1 + 6 = 12. À partir de 9, l'hypercholestérolémie familiale est certaine."
+    sources: [has-rcv-2026]
+
+  - id: q-lp-tsh
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 52 ans. LDL à 1,80 g/L, fatigue, frilosité, prise de poids. Quelle est la première étape ?"
+    options:
+      - { text: "Une statine forte" }
+      - { text: "Doser la TSH", correct: true }
+      - { text: "Un complément alimentaire" }
+      - { text: "Refaire le bilan dans un an" }
+    explanation: "Une hypothyroïdie peut expliquer le tableau. On la traite avant de décider pour le cholestérol."
+    sources: [rcp-rosuvastatine]
+
+  - id: q-lp-tg
+    type: qru
     tracks: [medecine, pharmacie, infirmier]
-    stem: "Exemple fictif : sur dix ans, 20 personnes sur 100 comme ce patient feront un accident. Une baisse du LDL de 1 mmol/L enlève un cinquième des accidents. Combien d'accidents évite-t-on pour 100 personnes ?"
-    answer: "4"
-    explanation: "Un cinquième de 20, c'est 4. Avec un risque de départ de 5 sur 100, on n'en éviterait qu'un : même baisse relative, bénéfice absolu plus petit."
-    sources: [ctt-femmes-2015]
+    stem: "Bilan fictif : triglycérides à 5,5 g/L. Que penser du LDL calculé ?"
+    options:
+      - { text: "Il est juste" }
+      - { text: "Il est faux : on lit le non-HDL ou l'ApoB", correct: true }
+      - { text: "Il faut le multiplier par deux" }
+      - { text: "Il est juste si le patient était à jeun" }
+    explanation: "La formule de Friedewald ne vaut plus au-dessus de 4 g/L de triglycérides."
+    sources: [lipides-2025]
+
+  - id: q-lp-tendon
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 36 ans. En séance, ses deux tendons d'Achille sont épais et durs, sans douleur. Quelle conduite ?"
+    options:
+      - { text: "Masser plus fort" }
+      - { text: "L'adresser au médecin : un dépôt de cholestérol est possible", correct: true }
+      - { text: "Lui conseiller des semelles et s'arrêter là" }
+      - { text: "Arrêter la marche" }
+    explanation: "Un xanthome fait penser à une forme familiale. Un dosage du LDL répond."
+    sources: [has-rcv-2026]
