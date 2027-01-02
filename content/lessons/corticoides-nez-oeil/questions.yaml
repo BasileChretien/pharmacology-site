@@ -1,0 +1,61 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-oeil-rouge
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif a un œil rouge et douloureux. Il veut finir un collyre à la dexaméthasone de l'an dernier. Pourquoi refuser ?"
+    options:
+      - { text: "Un herpès de la cornée est possible, et le corticoïde peut l'aggraver", correct: true }
+      - { text: "Un corticoïde n'agit pas dans l'œil" }
+      - { text: "Il faut l'associer à un collyre antibiotique" }
+    explanation: "Jamais de collyre au corticoïde sur un œil rouge sans diagnostic. On fait d'abord examiner l'œil."
+    sources: [rcp-dexafree]
+
+  - id: q-loc-spray-deux
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif, rhinite aux pollens. Après deux jours de mométasone, il va un peu mieux, sans plus. Que lui dit-on ?"
+    options:
+      - { text: "D'arrêter : c'est un échec" }
+      - { text: "De continuer chaque jour", correct: true }
+      - { text: "De passer aux comprimés de cortisone" }
+      - { text: "De prendre le spray seulement les jours de gêne" }
+    explanation: "Le bénéfice complet n'est pas toujours atteint en 48 heures."
+    sources: [rcp-mometasone-nasale]
+
+  - id: q-loc-deux-collyres
+    type: qru
+    tracks: [all]
+    stem: "Patiente fictive : deux collyres prescrits à 8 h, dont la dexaméthasone. Que fait-elle ?"
+    options:
+      - { text: "Elle mélange les gouttes" }
+      - { text: "Elle met les deux l'un après l'autre" }
+      - { text: "Elle attend 15 minutes entre les deux", correct: true }
+      - { text: "Elle n'en met qu'un" }
+    explanation: "Le texte officiel de Dexafree demande 15 minutes entre deux collyres."
+    sources: [rcp-dexafree]
+
+  - id: q-loc-polype
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 50 ans. Un seul côté du nez est bouché, et il saigne. Il demande un spray au corticoïde. Que fait-on ?"
+    options:
+      - { text: "On lui donne un spray, et on attend 6 semaines" }
+      - { text: "On le fait examiner d'abord", correct: true }
+      - { text: "On lui conseille de viser l'autre narine" }
+      - { text: "On double la dose" }
+    explanation: "Un nez bouché d'un seul côté, qui saigne, peut cacher autre chose que des polypes simples. On examine d'abord."
+    sources: [rcp-mometasone-nasale]
+
+  - id: q-loc-nez-vih
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif sous traitement du VIH avec du cobicistat. On lui prescrit de la mométasone nasale. Que fait-on ?"
+    options:
+      - { text: "On délivre : un spray nasal reste dans le nez" }
+      - { text: "Il arrête son traitement du VIH pendant la saison" }
+      - { text: "On appelle le prescripteur avant de délivrer", correct: true }
+      - { text: "On divise la dose par deux" }
+    explanation: "Le cobicistat empêche le foie de détruire le corticoïde, qui s'accumule. Dans sa ligne asthme et rhinite allergique, la HAS n'autorise que la béclométasone."
+    sources: [has-vih-2024, rcp-mometasone-nasale]

@@ -1,46 +1,17 @@
 # tier: 1 fundamentals, 2 classes and prototypes, 3 clinical traps and populations.
 cards:
-  - id: loc-phalangette
-    tier: 2
-    tracks: [all]
-    front: "Qu'est-ce qu'une unité phalangette ?"
-    back: "La bande de crème du dernier pli de l'index à son bout, chez l'adulte : environ 0,5 g, pour couvrir deux paumes d'adulte."
-    sources: [ftu-2025]
-
-  - id: loc-niveaux
-    tier: 2
-    tracks: [all]
-    front: "Dermocorticoïdes : un exemple pour chacun des quatre niveaux ?"
-    back: "Très fort : clobétasol (Dermoval). Fort : valérate de bétaméthasone (Betneval). Modéré : butyrate d'hydrocortisone (Locoid). Faible : hydrocortisone à 0,5 % (Cortapaisyl)."
-    sources: [rcp-clobetasol, rcp-betamethasone-creme, rcp-hydrocortisone-creme, rcp-cortapaisyl]
-
-  - id: loc-pourcentage
-    tier: 3
-    tracks: [all]
-    front: "Une crème à 0,1 % est-elle toujours plus forte qu'une crème à 0,05 % ?"
-    back: "Non, si les molécules diffèrent. Le clobétasol à 0,05 % est plus fort que la bétaméthasone à 0,1 %."
-    sources: [rcp-clobetasol, rcp-betamethasone-creme]
-
-  - id: loc-passage
+  - id: loc-crise
     tier: 1
     tracks: [all]
-    front: "Qu'est-ce qui fait passer plus de corticoïde de la peau vers le sang ?"
-    back: "Un niveau fort, une grande surface, une longue durée, une peau fine ou abîmée, un pansement fermé, un pli ou une couche. L'enfant est plus exposé."
-    sources: [rcp-clobetasol, rcp-hydrocortisone-creme]
+    front: "Un corticoïde inhalé seul soulage-t-il la crise d'asthme ?"
+    back: "Non. C'est un traitement de fond, à prendre tous les jours. La crise demande un bronchodilatateur d'action rapide."
+    sources: [rcp-budesonide]
 
-  - id: loc-non
-    tier: 3
-    tracks: [all]
-    front: "Sur quoi ne met-on pas une crème à la cortisone ?"
-    back: "Une infection non traitée, une plaie, une acné, une rosacée."
-    sources: [rcp-betamethasone-creme]
+  - { id: loc-cinq-formes, tier: 1, tracks: [all], front: "Quelles formes locales de corticoïde faut-il citer une par une à un patient ?", back: "Crème, spray nasal, inhalateur, collyre, infiltration.", sources: [ese-corticoides-2024] }
 
-  - id: loc-visage
-    tier: 3
-    tracks: [all]
-    front: "Que risque-t-on avec un corticoïde modéré ou fort appliqué longtemps sur le visage ?"
-    back: "Une peau fine et rouge, des boutons autour de la bouche, et un rebond à chaque arrêt."
-    sources: [rcp-clobetasol, rcp-hydrocortisone-creme]
+  - { id: loc-vue, tier: 1, tracks: [all], front: "Vue floue sous corticoïde, même local : que fait-on ?", back: "Un examen des yeux : on cherche un glaucome ou une cataracte.", sources: [rcp-hydrocortisone-creme, rcp-budesonide, rcp-triamcinolone] }
+
+  - { id: loc-quinze, tier: 1, tracks: [all], front: "Malaise ou tension basse, avec des vomissements, chez quelqu'un qui prend un corticoïde local : que fait-on ?", back: "Le 15. On dit : « insuffisance surrénale aiguë possible, il prend un corticoïde ».", sources: [sfe-fiche-insuffisance-surrenale] }
 
   - id: loc-rincer
     tier: 2
@@ -49,12 +20,7 @@ cards:
     back: "Pour réduire le risque de candidose (muguet) de la bouche et de la gorge."
     sources: [rcp-budesonide]
 
-  - id: loc-crise
-    tier: 1
-    tracks: [all]
-    front: "Un corticoïde inhalé seul soulage-t-il la crise d'asthme ?"
-    back: "Non. C'est un traitement de fond, à prendre tous les jours. La crise demande un bronchodilatateur d'action rapide."
-    sources: [rcp-budesonide]
+  - { id: loc-moitie, tier: 2, tracks: [all], front: "Quelle forme locale perturbe le plus souvent le test de la surrénale ?", back: "L'infiltration : test anormal chez environ la moitié des patients (52 %). Nez, peau et bronches : moins de 10 % en moyenne, mais 21 % avec un inhalateur à forte dose.", sources: [ese-corticoides-2024] }
 
   - id: loc-ritonavir
     tier: 3
@@ -62,31 +28,3 @@ cards:
     front: "Quel risque avec un corticoïde local et le ritonavir ou le cobicistat ? Que devient l'infiltration ?"
     back: "Ils bloquent la destruction du corticoïde : syndrome de Cushing et surrénale freinée, malgré une voie locale. Infiltration non recommandée. Inhalé ou dans le nez : seule la béclométasone est autorisée par la HAS, surveillée. Mométasone nasale : à éviter, sauf si le bénéfice dépasse le risque."
     sources: [ese-corticoides-2024, has-vih-2024, rcp-beclometasone, rcp-mometasone-nasale]
-
-  - id: loc-infiltration-surrenale
-    tier: 3
-    tracks: [medecine, pharmacie, infirmier, reeducation]
-    front: "Une infiltration peut-elle freiner la surrénale ?"
-    back: "Oui, souvent, pendant environ 4 semaines. Malaise ou tension basse avec vomissements ou grande fatigue dans les 2 mois : 15 ou 112, en disant qu'il a reçu un corticoïde."
-    sources: [ese-corticoides-2024, sfe-fiche-insuffisance-surrenale]
-
-  - id: loc-infiltration-infection
-    tier: 3
-    tracks: [all]
-    front: "Articulation chaude et gonflée après une infiltration, sans fièvre : que faire ?"
-    back: "Avis médical le jour même : une infection est possible, et le corticoïde peut cacher la fièvre. Ni AINS, ni nouvelle injection avant l'avis. Fièvre ou frissons : urgences."
-    sources: [rcp-triamcinolone]
-
-  - id: loc-nez
-    tier: 2
-    tracks: [all]
-    front: "Comment utiliser un corticoïde nasal dans la rhinite allergique ?"
-    back: "Chaque jour pendant la saison, si possible dès quelques jours avant les pollens. L'effet n'est pas toujours complet au bout de 48 heures : on continue."
-    sources: [rcp-mometasone-nasale]
-
-  - id: loc-oeil
-    tier: 3
-    tracks: [all]
-    front: "Quand ne met-on jamais un collyre au corticoïde ?"
-    back: "Sur un œil rouge sans diagnostic. Il est contre-indiqué en cas d'herpès de la cornée, d'autre infection non traitée, ou d'ulcère de la cornée."
-    sources: [rcp-dexafree]

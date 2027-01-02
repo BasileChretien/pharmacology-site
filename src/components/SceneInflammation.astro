@@ -17,6 +17,7 @@ export const INFLAMMATION_SCENES = [
   'urate-crystals',
   'urate-enzyme',
   'neutrophil-crystal',
+  'joint-depot',
 ] as const;
 export type InflammationSceneName = (typeof INFLAMMATION_SCENES)[number];
 
@@ -137,6 +138,9 @@ function needle(x: number, y: number, half: number, degrees: number): Shape {
   );
 }
 
+// ---------------------------------------------------------------- A slow-release dose left in a joint
+const JOINT_AND_VESSEL: Shape[] = [...JOINT, ...capillary(130, 149, [[28, 139], [84, 142], [212, 139]])];
+
 // ---------------------------------------------------------------- From purine to uric acid
 const CHAIN: Shape[] = [
   shape('substrate', box(8, 60, 26, 26, 4)),
@@ -241,6 +245,11 @@ const PICTURES: Record<InflammationSceneName, Picture> = {
     base: TISSUE,
     off: [...whiteCell(34, 118), ...whiteCell(120, 92), ...whiteCell(84, 52), ...whiteCell(160, 58), arrow(120, 74, 120, 52), shape('pain-flame', 'M210 70q-20 -2 -20 -18q0 -10 9 -18q0 8 6 9q-3 -14 9 -23q0 11 9 18q7 7 7 15q0 16 -20 17z')],
     on: [...whiteCell(34, 118), ...whiteCell(90, 118), ...whiteCell(202, 118), ...pill(134, 112), shape('pain-stop', 'M96 82H144')],
+  },
+  'joint-depot': {
+    base: JOINT_AND_VESSEL,
+    off: [34, 54, 74, 94, 112].flatMap((y) => pill(120, y)),
+    on: [...pill(120, 54), ...pill(120, 80), arrow(120, 96, 120, 124), ...pill(56, 132), ...pill(152, 132)],
   },
 };
 

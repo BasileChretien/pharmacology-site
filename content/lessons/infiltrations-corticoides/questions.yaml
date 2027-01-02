@@ -1,0 +1,60 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-genou
+    type: qru
+    tracks: [all]
+    stem: "Trois jours après une infiltration, le genou d'une patiente fictive est rouge, chaud et gonflé. Elle n'a pas de fièvre. Que faire ?"
+    options:
+      - { text: "Un AINS, et la revoir si la fièvre apparaît" }
+      - { text: "Du repos et du froid : sans fièvre, ce n'est pas une infection" }
+      - { text: "Un avis médical le jour même", correct: true }
+    explanation: "Une infection de l'articulation est possible, même sans fièvre : le corticoïde peut en cacher les signes. Avec de la fièvre, des frissons ou une douleur intense : urgences. Un malaise ou une tension basse en plus : 15 ou 112."
+    sources: [rcp-triamcinolone]
+
+  - id: q-cobicistat
+    type: qru
+    tracks: [all]
+    stem: "Avant une infiltration du genou, un patient fictif dit prendre un traitement du VIH qui contient du cobicistat. Que faire ?"
+    options:
+      - { text: "Faire l'infiltration : le produit reste dans l'articulation" }
+      - { text: "Lui faire sauter son traitement du VIH ce jour-là" }
+      - { text: "Ne pas la faire, et appeler le prescripteur pour une autre solution", correct: true }
+    explanation: "Le cobicistat bloque la destruction du corticoïde : risque d'excès de corticoïde (syndrome de Cushing) et de surrénale freinée. L'infiltration n'est pas recommandée. On n'arrête jamais seul un traitement du VIH."
+    sources: [has-vih-2024, ese-corticoides-2024]
+
+  - id: q-loc-inf-fievre
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive. Une infiltration de l'épaule est prévue ce matin. Elle a une infection urinaire et 38,3 °C. Que fait-on ?"
+    options:
+      - { text: "On pique : l'infection est loin de l'épaule" }
+      - { text: "On pique, avec un antibiotique" }
+      - { text: "On reporte", correct: true }
+      - { text: "On divise la dose par deux" }
+    explanation: "Une infection, même loin de l'articulation, est une contre-indication."
+    sources: [rcp-triamcinolone]
+
+  - id: q-loc-inf-glycemie
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif, diabétique. Sa glycémie monte le lendemain d'une infiltration du genou. Quelle explication ?"
+    options:
+      - { text: "Le genou est infecté" }
+      - { text: "Une partie du corticoïde est passée dans le sang", correct: true }
+      - { text: "Il a oublié de manger" }
+      - { text: "Le lecteur est en panne, forcément" }
+    explanation: "Une injection locale peut déséquilibrer un diabète. On surveille plus souvent, et le médecin adapte."
+    sources: [rcp-triamcinolone]
+
+  - id: q-loc-inf-aod
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, reeducation]
+    stem: "Homme fictif sous rivaroxaban. On lui propose une infiltration du genou. Que fait-on ?"
+    options:
+      - { text: "Il arrête son anticoagulant une semaine, seul" }
+      - { text: "On pique sans rien dire" }
+      - { text: "Le spécialiste décide, et fixe les prises à sauter", correct: true }
+      - { text: "On remplace par de l'aspirine" }
+    explanation: "Le texte officiel de la triamcinolone la contre-indique avec un anticoagulant. C'est au spécialiste de trancher."
+    sources: [rcp-triamcinolone, gihp-2026]

@@ -1,0 +1,52 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-grammes
+    type: calcul
+    tracks: [all]
+    stem: "Une zone fictive mesure 12 paumes d'adulte. On applique la crème une fois par jour. Combien de jours dure un tube de 30 g ?"
+    answer: "10"
+    explanation: "12 paumes ÷ 2 = 6 phalangettes, soit 6 × 0,5 = 3 g par jour. 30 ÷ 3 = 10 jours."
+    sources: [ftu-2025]
+
+  - id: q-force
+    type: qru
+    tracks: [all]
+    stem: "Un patient fictif a deux tubes : « butyrate d'hydrocortisone 0,1 % » et « hydrocortisone 0,5 % ». Lequel est le plus fort ?"
+    options:
+      - { text: "L'hydrocortisone à 0,5 % : elle est cinq fois plus dosée" }
+      - { text: "Aucun : c'est la même hydrocortisone" }
+      - { text: "Le butyrate d'hydrocortisone à 0,1 %", correct: true }
+    explanation: "La force dépend de la molécule entière, pas du pourcentage. Le butyrate est de niveau modéré, l'hydrocortisone seule est de niveau faible."
+    sources: [rcp-hydrocortisone-creme, rcp-cortapaisyl]
+
+  - id: q-corticophobie
+    type: qru
+    tracks: [pharmacie, medecine, infirmier, maieutique]
+    stem: "L'eczéma d'un enfant fictif ne s'améliore pas. Le tube de 30 g, prescrit pour deux semaines, est presque plein au bout d'un mois. Que faire d'abord ?"
+    options:
+      - { text: "Passer à un niveau plus fort" }
+      - { text: "Demander aux parents ce qu'ils craignent et montrer la quantité", correct: true }
+      - { text: "Arrêter le corticoïde" }
+    explanation: "Le traitement n'a pas échoué : il n'a pas été appliqué. La peur de la cortisone est une cause fréquente."
+    sources: [ftu-2025]
+
+  - id: q-loc-tubes
+    type: calcul
+    tracks: [all]
+    stem: "Adulte fictif. Plaques de 10 paumes d'adulte, une application par jour pendant 12 jours. Combien de grammes de crème faut-il ?"
+    answer: "30"
+    explanation: "10 paumes ÷ 2 = 5 phalangettes, soit 5 × 0,5 = 2,5 g par jour. 2,5 × 12 = 30 g."
+    sources: [ftu-2025]
+
+  - id: q-loc-forme
+    type: qru
+    tracks: [all]
+    stem: "Plaque fictive d'eczéma aigu, qui suinte. Quelle forme choisir ?"
+    options:
+      - { text: "Une pommade grasse" }
+      - { text: "Une crème", correct: true }
+      - { text: "Un pansement étanche sur une pommade" }
+      - { text: "Une pommade, en couche plus épaisse" }
+    explanation: "La crème est destinée aux lésions aiguës et suintantes. La pommade va mieux à une peau sèche et épaisse."
+    sources: [vehicules-peau-2021, rcp-clobetasol, rcp-betamethasone-creme]

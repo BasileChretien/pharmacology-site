@@ -1,0 +1,60 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-passage
+    type: qrm
+    tracks: [all]
+    stem: "Quelles situations augmentent le passage d'un dermocorticoïde dans le sang ?"
+    options:
+      - { text: "Une application sous une couche", correct: true }
+      - { text: "Une peau abîmée", correct: true }
+      - { text: "Une petite plaque du coude, sans pansement, traitée 5 jours" }
+      - { text: "Une grande surface traitée des mois", correct: true }
+    explanation: "Fermer, abîmer, étendre et prolonger augmentent le passage."
+    sources: [rcp-hydrocortisone-creme]
+
+  - id: q-visage
+    type: qru
+    tracks: [all]
+    stem: "Une femme fictive met une crème de niveau fort sur son visage depuis un an. À chaque arrêt, la rougeur revient plus forte. Que lui proposer ?"
+    options:
+      - { text: "Continuer : la crème est la seule chose qui marche" }
+      - { text: "Tout arrêter ce soir, sans suivi" }
+      - { text: "Un sevrage progressif, suivi par un médecin", correct: true }
+    explanation: "C'est un rebond : la crème entretient la rougeur qu'elle semble calmer. Le sevrage est difficile et demande un suivi."
+    sources: [rcp-hydrocortisone-creme]
+
+  - id: q-nourrisson
+    type: qru
+    tracks: [all]
+    stem: "Les joues d'un nourrisson fictif de 6 mois ont de l'eczéma. Sa mère veut y mettre son propre Dermoval (clobétasol). Que lui répondre ?"
+    options:
+      - { text: "Oui, mais une seule fois par jour" }
+      - { text: "Non : le clobétasol est contre-indiqué chez le nourrisson. Un médecin choisit un niveau adapté", correct: true }
+      - { text: "Non : aucun corticoïde n'est permis avant 12 ans" }
+    explanation: "Le niveau très fort est contre-indiqué chez le nourrisson. Un niveau modéré comme Locoid est possible dès 3 mois, sur prescription, 7 jours au plus en général."
+    sources: [rcp-clobetasol, rcp-hydrocortisone-creme]
+
+  - id: q-loc-mamelon
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive qui allaite. Eczéma du mamelon, confirmé par un médecin qui sait qu'elle allaite. Une crème à la bétaméthasone (Betneval) est prescrite pour cet endroit. Que lui dit-on ?"
+    options:
+      - { text: "De la mettre juste avant la tétée" }
+      - { text: "De la mettre après la tétée, et de nettoyer avant la suivante", correct: true }
+      - { text: "De prendre plutôt du Locoid" }
+      - { text: "D'arrêter l'allaitement" }
+    explanation: "Sinon, l'enfant avale la crème. La notice dit de ne pas en mettre sur les seins : ici, le médecin l'a prescrite pour cet endroit, en sachant qu'elle allaite. Locoid ne se met jamais sur le sein pendant l'allaitement."
+    sources: [rcp-betamethasone-creme, sfd-dermatite-atopique-2025, rcp-hydrocortisone-creme]
+
+  - id: q-loc-mycose
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif. Plaque ronde à bord rouge, qui grandit depuis qu'il met une crème à la cortisone. Que fait-on ?"
+    options:
+      - { text: "On passe à un niveau plus fort" }
+      - { text: "On couvre avec un pansement" }
+      - { text: "On n'en remet pas, et un médecin cherche une mycose le jour même", correct: true }
+      - { text: "On attend la fin du tube" }
+    explanation: "Le corticoïde baisse la rougeur, mais l'infection continue. Il faut un diagnostic. Après un usage long, le médecin dit comment arrêter."
+    sources: [rcp-betamethasone-creme, rcp-hydrocortisone-creme]
