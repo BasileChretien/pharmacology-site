@@ -1,0 +1,62 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-bp-somn
+    type: qru
+    tracks: [all]
+    stem: "Exacerbation de BPCO : le patient devient somnolent et confus. Que faire ?"
+    options:
+      - { text: "Appeler le 15, ou l'équipe d'urgence à l'hôpital", correct: true }
+      - { text: "Le laisser dormir et reprendre la SpO₂ au réveil" }
+      - { text: "Augmenter l'oxygène et revenir dans une heure" }
+      - { text: "Donner un somnifère léger" }
+    explanation: "La somnolence peut traduire une montée du gaz carbonique. On reste avec le patient. S'il est sous oxygène, on ne le coupe pas d'un coup : le débit est baissé par paliers, sur prescription ou protocole. Un somnifère freinerait encore la respiration."
+    sources: [has-guide-bpco-2019, oxygene-bts-2017]
+
+  - id: q-bp-kine
+    type: qru
+    tracks: [reeducation, infirmier, maieutique, odontologie]
+    stem: "Patient suivi pour une BPCO : crachats verts deux fois plus abondants depuis deux jours, essoufflement en hausse, il parle bien. Que faire ?"
+    options:
+      - { text: "Le 15 aussitôt" }
+      - { text: "Rien : c'est sa maladie" }
+      - { text: "Lui conseiller un reste d'antibiotique de son armoire" }
+      - { text: "Il appelle son médecin le jour même", correct: true }
+    explanation: "C'est une exacerbation. Crachats plus abondants et plus purulents depuis 48 heures : le médecin discute un antibiotique. Le 15 s'il est essoufflé au repos, ne finit pas ses phrases, a les lèvres bleues ou une douleur dans la poitrine, s'endort ou devient confus. S'il a un plan d'action écrit, il le suit."
+    sources: [bpco-exacerbation-has-2024, has-guide-bpco-2019]
+
+  - id: q-bp-ou
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 70 ans, BPCO. Plus essoufflé depuis hier, il parle bien. SpO₂ à 87 %. Où le soigner ?"
+    options:
+      - { text: "À la maison, avec un contrôle dans une semaine" }
+      - { text: "À l'hôpital", correct: true }
+      - { text: "À la maison, avec un sirop" }
+      - { text: "Au cabinet du kinésithérapeute" }
+    explanation: "Une SpO₂ sous 90 % suffit à l'envoyer à l'hôpital, même s'il parle bien."
+    sources: [has-guide-bpco-2019]
+
+  - id: q-bp-cinq-jours
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Exacerbation fictive sévère. Quelle cure de prednisone ?"
+    options:
+      - { text: "30 mg par jour, 5 jours", correct: true }
+      - { text: "30 mg par jour, 3 mois" }
+      - { text: "5 mg par jour, à vie" }
+      - { text: "60 mg par jour, 30 jours" }
+    explanation: "La cure est courte. Répétée ou longue, elle abîme l'os et le muscle."
+    sources: [has-guide-bpco-2019]
+
+  - id: q-bp-cause
+    type: qru
+    tracks: [all]
+    stem: "Patient fictif hospitalisé pour une exacerbation, sans infection trouvée. Quelle question aide le plus ?"
+    options:
+      - { text: "« Avez-vous voyagé à l'étranger ? »" }
+      - { text: "« Avez-vous arrêté ou commencé un médicament ? »", correct: true }
+      - { text: "« Dormez-vous sur le dos ? »" }
+      - { text: "« Mangez-vous épicé ? »" }
+    explanation: "Arrêter le traitement de fond, ou commencer un médicament qui freine la respiration, peut favoriser une exacerbation."
+    sources: [has-guide-bpco-2019]

@@ -12,6 +12,7 @@ export const LUNGS_GUT_SCENES = [
   'airway-relief-only',
   'rescue-count',
   'air-sacs',
+  'spiro-curve',
   'breath-two-ways',
   'acid-pump',
   'acid-messenger',
@@ -121,6 +122,11 @@ const PICTURES: Record<LungsGutSceneName, Picture> = {
     base: [],
     off: canister(98, 48),
     on: ([[6, 14], [66, 14], [126, 14], [186, 14], [6, 84], [66, 84], [126, 84], [186, 84]] as Point[]).flatMap(([x, y]) => canister(x, y)),
+  },
+  'spiro-curve': {
+    base: [shape('crs-axis', 'M36 22V130H226'), shape('crs-dash', 'M76 26V130')],
+    off: [shape('crs-curve', 'M36 130Q46 64 76 56Q104 42 140 40H222'), shape('target', disc(76, 56, 7))],
+    on: [shape('crs-curve', 'M36 130Q52 98 76 85Q128 50 222 40'), shape('target', disc(76, 85, 7))],
   },
   'air-sacs': {
     base: [shape('crs-axis', 'M120 -4V34')],

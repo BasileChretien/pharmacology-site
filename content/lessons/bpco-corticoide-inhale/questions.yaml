@@ -1,0 +1,70 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-bp-csi
+    type: qru
+    tracks: [all]
+    stem: "BPCO sans asthme. Traitement de fond : béclométasone inhalée matin et soir, rien d'autre. Que penser ?"
+    options:
+      - { text: "Bon traitement, à condition de rincer la bouche" }
+      - { text: "À revoir : il faut un bronchodilatateur de longue durée", correct: true }
+      - { text: "Il faut doubler la dose" }
+      - { text: "Il faut la remplacer par de la prednisolone" }
+    explanation: "Dans la BPCO, la base est le bronchodilatateur de longue durée. Le corticoïde inhalé ne se donne jamais seul : il augmente le risque de pneumonie."
+    sources: [bpco-has-2019, bpco-splf-2021]
+
+  - id: q-bp-eos
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "BPCO sous tiotropium (LAMA) seul, peu essoufflé. Deux exacerbations modérées cette année, éosinophiles à 420 par µL. Par quelle association remplacer le tiotropium ?"
+    options:
+      - { text: "LAMA et théophylline" }
+      - { text: "Deux LAMA" }
+      - { text: "Corticoïde inhalé et LABA", correct: true }
+      - { text: "Corticoïde inhalé seul" }
+    explanation: "À 300 ou plus, le corticoïde inhalé a le plus de chances de réduire les exacerbations. Les éosinophiles seuls, sans exacerbation, ne suffiraient pas."
+    sources: [bpco-splf-2021]
+
+  - id: q-bp-arret
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "BPCO sans asthme, sous corticoïde inhalé + LABA. Aucune exacerbation depuis 18 mois, une pneumonie cet hiver, éosinophiles à 90 par µL. Que proposer ?"
+    options:
+      - { text: "Remplacer par LABA + LAMA", correct: true }
+      - { text: "Ajouter un LAMA et garder le corticoïde inhalé" }
+      - { text: "Garder le corticoïde inhalé et arrêter le LABA" }
+      - { text: "Passer au corticoïde par la bouche" }
+    explanation: "Pneumonie, un an sans exacerbation, éosinophiles bas : trois raisons d'arrêter le corticoïde inhalé. On garde deux bronchodilatateurs longs et on surveille de près la première année."
+    sources: [bpco-splf-2021]
+
+  - id: q-bp-pneu
+    type: calcul
+    tracks: [all]
+    stem: "Dans un groupe fictif sans corticoïde inhalé, 4 patients sur 100 font une pneumonie. Le risque augmente de moitié avec le corticoïde. Combien de patients sur 100 auront une pneumonie ?"
+    answer: "6"
+    explanation: "4 + la moitié de 4 = 4 + 2 = 6."
+    sources: [bpco-splf-2021]
+
+  - id: q-bp-eos-seuls
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "BPCO fictive, éosinophiles à 420 par µL, aucune exacerbation, peu essoufflé sous un LAMA. Ajouter un corticoïde inhalé ?"
+    options:
+      - { text: "Oui, à cause des éosinophiles" }
+      - { text: "Non : sans exacerbation, ce chiffre ne suffit pas", correct: true }
+      - { text: "Oui, mais seul" }
+      - { text: "Oui, par la bouche" }
+    explanation: "Le corticoïde inhalé sert à éviter des exacerbations. S'il n'y en a pas, il ne reste que le risque."
+    sources: [bpco-splf-2021]
+
+  - id: q-bp-fievre
+    type: qru
+    tracks: [all]
+    stem: "Patiente fictive sous trithérapie pour une BPCO. Fièvre à 38,9 °C, frissons, point de côté. À quoi pense-t-on d'abord ?"
+    options:
+      - { text: "Une exacerbation banale" }
+      - { text: "Une pneumonie", correct: true }
+      - { text: "Un manque de corticoïde" }
+      - { text: "Un muguet" }
+    explanation: "Le corticoïde inhalé augmente le risque de pneumonie, et ses signes ressemblent à une exacerbation. Un médecin l'examine le jour même. Le 15 si elle est essoufflée au repos, ne finit pas ses phrases, a les lèvres bleues, s'endort ou devient confuse."
+    sources: [ema-trimbow]
