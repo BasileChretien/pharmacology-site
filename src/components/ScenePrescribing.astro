@@ -331,7 +331,7 @@ function product(kind: Product, x: number, y: number): Shape[] {
     // A tube of ointment: a flat crimped end, a body that narrows to the neck, a cap.
     return [
       S('rx-tube', `M${x + 1} ${cy - 8}L${x + 13} ${cy - 6.5}q4 0.5 5 4v5q-1 3.5 -5 4L${x + 1} ${cy + 8}z`),
-      S('rx-crimp', `M${x + 1} ${cy - 8}v16M${x + 4} ${cy - 6}v12`),
+      S('rx-crimp', `M${x + 4} ${cy - 6}v12`),
       S('rx-tube-cap', box(x + 18, cy - 3.5, 7, 7, 1.5)),
     ];
   }
