@@ -1,0 +1,70 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-abus
+    type: qrm
+    tracks: [all]
+    stem: "Quels comportements, depuis quatre mois, exposent à la céphalée par abus médicamenteux ?"
+    options:
+      - { text: "Un triptan 12 jours par mois", correct: true }
+      - { text: "Du paracétamol 5 jours par mois" }
+      - { text: "Du paracétamol codéiné 11 jours par mois", correct: true }
+      - { text: "Un AINS 18 jours par mois", correct: true }
+    explanation: "Seuils : 10 jours pour triptans, opioïdes et associations ; 15 jours pour un AINS ou du paracétamol seuls."
+    sources: [eigenbrodt-2021]
+
+  - id: q-jours-de-prise
+    type: calcul
+    tracks: [all]
+    stem: "Calendrier d'une patiente fictive, le même depuis cinq mois. Du 1er au 4 : un triptan chaque jour. Le 10 et le 11 : un triptan et un AINS. Du 20 au 24 : un comprimé de paracétamol codéiné trois fois par jour. Combien de jours de traitement de crise ?"
+    answer: "11"
+    explanation: "4 + 2 + 5 = 11 jours. On compte des jours, pas des comprimés. Avec des triptans et une association codéinée, le seuil est de 10 jours par mois, pendant plus de 3 mois : elle le dépasse."
+    sources: [eigenbrodt-2021]
+
+  - id: q-sevrage
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif de 45 ans, migraineux. Il prend du paracétamol codéiné 20 jours par mois depuis un an et a mal presque tous les jours. Que prévoit-on ?"
+    options:
+      - { text: "Une baisse de la codéine par marches", correct: true }
+      - { text: "Un traitement de fond dès le début du sevrage", correct: true }
+      - { text: "Du tramadol à la place" }
+      - { text: "Le traitement de fond seulement quand le sevrage est fini" }
+    explanation: "Céphalée par abus médicamenteux probable. Un opioïde ne s'arrête pas d'un coup. Le sevrage associé au traitement de fond dès le départ est la meilleure stratégie d'après les données récentes. Le tramadol entretiendrait l'abus."
+    sources: [eigenbrodt-2021, sfemc-prevention-2022]
+
+  - id: q-seuil-codeine
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive. Depuis cinq mois, elle prend un comprimé qui associe paracétamol et codéine, 12 jours par mois. Le seuil d'abus est-il atteint ?"
+    options:
+      - { text: "Non : il est de 15 jours pour le paracétamol" }
+      - { text: "Oui : il est de 10 jours pour une association ou un opioïde", correct: true }
+      - { text: "Non : il faut compter les comprimés" }
+      - { text: "Oui, mais seulement après un an" }
+    explanation: "La codéine et l'association abaissent le seuil à 10 jours par mois, pendant plus de 3 mois."
+    sources: [eigenbrodt-2021]
+
+  - id: q-sevrage-pire
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif. Il a arrêté son triptan il y a trois jours, sur conseil du médecin, et commencé un traitement de fond. Il a plus mal qu'avant, sans signe nouveau. Que lui dit-on ?"
+    options:
+      - { text: "C'est un échec : il reprend le triptan" }
+      - { text: "C'est prévu au début ; on continue, avec le traitement de fond", correct: true }
+      - { text: "Il prend du tramadol" }
+      - { text: "Il arrête aussi le traitement de fond" }
+    explanation: "Les premiers jours du sevrage sont pires, puis cela s'améliore."
+    sources: [eigenbrodt-2021, sfemc-prevention-2022]
+
+  - id: q-melange
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive. Depuis quatre mois, chaque mois : de l'ibuprofène 7 jours, et un triptan 5 autres jours. Le seuil d'abus est-il atteint ?"
+    options:
+      - { text: "Non : 7 est sous 15, et 5 est sous 10" }
+      - { text: "Oui : 12 jours en tout, et le seuil est de 10 jours pour un mélange", correct: true }
+      - { text: "Non : ce ne sont jamais les mêmes jours" }
+      - { text: "On ne peut pas le dire sans le nombre de comprimés" }
+    explanation: "Plusieurs médicaments de crise : on additionne les jours, même différents. Seuil : 10 jours par mois, pendant plus de 3 mois."
+    sources: [eigenbrodt-2021, cephalee-urgence-2017]

@@ -1,0 +1,98 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-triptan-ci
+    type: qrm
+    tracks: [all]
+    stem: "Chez quels patients fictifs le sumatriptan est-il contre-indiqué ?"
+    options:
+      - { text: "Un homme qui a eu un infarctus", correct: true }
+      - { text: "Une femme qui a eu un AIT", correct: true }
+      - { text: "Une femme qui prend du paracétamol" }
+      - { text: "Un homme dont l'hypertension n'est pas contrôlée", correct: true }
+    explanation: "Il resserre les artères et fait monter la tension. L'AIT est un AVC qui régresse : même interdit. Une hypertension modérée ou sévère l'interdit aussi."
+    sources: [rcp-sumatriptan]
+
+  - id: q-triptan-second
+    type: qru
+    tracks: [all]
+    stem: "Un homme fictif a pris un comprimé de sumatriptan il y a trois heures. Aucun effet. Que fait-il ?"
+    options:
+      - { text: "Un AINS ou du paracétamol, si rien ne l'interdit", correct: true }
+      - { text: "Un deuxième comprimé de sumatriptan" }
+      - { text: "Un comprimé de zolmitriptan" }
+      - { text: "Deux comprimés de sumatriptan" }
+    explanation: "Sans soulagement par la première dose, pas de deuxième pour la même crise. Deux triptans ne s'associent pas."
+    sources: [rcp-sumatriptan]
+
+  - id: q-triptan-retour
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 36 ans. Le sumatriptan 50 mg pris à 14 h l'a bien soulagée. À 20 h, la douleur revient, modérée. Que peut-elle faire ?"
+    options:
+      - { text: "Rien : un seul triptan par crise" }
+      - { text: "Prendre du zolmitriptan, pour changer" }
+      - { text: "Reprendre un comprimé de sumatriptan 50 mg", correct: true }
+      - { text: "Prendre du paracétamol codéiné" }
+    explanation: "Le premier l'a soulagée et la douleur revient plus de 2 heures après : une deuxième dose du même triptan est permise. Un autre triptan attend 24 heures."
+    sources: [rcp-sumatriptan]
+
+  - id: q-triptan-poitrine
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 47 ans. Trente minutes après un sumatriptan, la poitrine serre de plus en plus. Que fait-elle ?"
+    options:
+      - { text: "Elle prend un second comprimé" }
+      - { text: "Elle se couche : c'est toujours sans gravité" }
+      - { text: "Elle appelle le 15 et ne reprend pas de triptan", correct: true }
+      - { text: "Elle prend du paracétamol et attend demain" }
+    explanation: "Un serrement bref est fréquent. S'il serre fort, dure ou évoque le cœur : le 15 (conseil du site), et pas de nouvelle dose."
+    sources: [rcp-sumatriptan]
+
+  - id: q-triptan-fumeur
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 48 ans, gros fumeur, diabétique, sans maladie du cœur connue. On envisage un triptan. Que fait-on d'abord ?"
+    options:
+      - { text: "Rien : il n'a pas de maladie connue" }
+      - { text: "Un bilan du cœur et des vaisseaux", correct: true }
+      - { text: "Un demi-comprimé, pour essayer" }
+      - { text: "On remplace par de la codéine" }
+    explanation: "Il cumule des facteurs de risque. Une maladie des artères peut être silencieuse, et le triptan resserre les artères."
+    sources: [rcp-sumatriptan, rcp-zolmitriptan]
+
+  - id: q-riza-propranolol
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Patiente fictive sous propranolol. Le médecin prescrit du rizatriptan 10 mg. Que fait le pharmacien ?"
+    options:
+      - { text: "Il délivre sans rien dire" }
+      - { text: "Il appelle : la dose est de 5 mg avec le propranolol", correct: true }
+      - { text: "Il conseille d'arrêter le propranolol" }
+      - { text: "Il conseille de prendre les deux ensemble" }
+    explanation: "Le propranolol fait monter le taux de rizatriptan : 5 mg, à 2 heures au moins du propranolol."
+    sources: [rcp-rizatriptan]
+
+  - id: q-eletriptan-abces
+    type: qru
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Patient fictif qui prend de l'élétriptan pour ses crises. Le dentiste pense à la clarithromycine. Que fait-il ?"
+    options:
+      - { text: "Il la prescrit : aucun lien" }
+      - { text: "Il choisit un autre antibiotique", correct: true }
+      - { text: "Il la prescrit et conseille de doubler l'élétriptan" }
+      - { text: "Il remplace l'élétriptan par de la codéine" }
+    explanation: "La clarithromycine bloque le CYP3A4, qui détruit l'élétriptan : il s'accumule. On n'associe pas."
+    sources: [rcp-eletriptan]
+
+  - id: q-serrement-bref
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 30 ans, en bonne santé. Dix minutes après son premier sumatriptan, la poitrine serre un peu, deux minutes, puis plus rien. Que fait-il ?"
+    options:
+      - { text: "Il reprend un comprimé dans deux heures, sans y penser" }
+      - { text: "Il n'en reprend pas avant d'en avoir parlé à son médecin", correct: true }
+      - { text: "Il passe au comprimé d'un autre triptan ce soir" }
+      - { text: "Il prend de la codéine" }
+    explanation: "Un serrement bref est fréquent. On en parle quand même au médecin avant une nouvelle dose (conseil du site). S'il serre fort, dure ou évoque le cœur : le 15."
+    sources: [rcp-sumatriptan]

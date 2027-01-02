@@ -1,0 +1,82 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-crise-severe
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 28 ans, sans autre maladie. Crises sévères, l'ibuprofène ne suffit plus. Que propose-t-on ?"
+    options:
+      - { text: "Du tramadol" }
+      - { text: "Un triptan", correct: true }
+      - { text: "Du propranolol pendant la crise" }
+      - { text: "Une association paracétamol et codéine" }
+    explanation: "Le triptan est le traitement de la crise sévère. Le propranolol est un traitement de fond. Les opioïdes ne sont pas recommandés dans la crise migraineuse, même en deuxième intention."
+    sources: [sfemc-crise-2022, eigenbrodt-2021, has-aigue-2022]
+
+  - id: q-metoclopramide
+    type: qrm
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Chez quels migraineux fictifs le métoclopramide est-il contre-indiqué ?"
+    options:
+      - { text: "Une femme qui a une maladie de Parkinson", correct: true }
+      - { text: "Un homme qui a une épilepsie", correct: true }
+      - { text: "Une femme qui a un syndrome prémenstruel" }
+      - { text: "Un homme qui a une hypertension bien contrôlée" }
+    explanation: "Il bloque la dopamine et augmente les crises d'épilepsie."
+    sources: [rcp-metoclopramide]
+
+  - id: q-crise-legere
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif de 33 ans, sans autre maladie. La douleur commence, légère. Que prend-il, et quand ?"
+    options:
+      - { text: "Du paracétamol 500 mg, ce soir si cela dure" }
+      - { text: "De l'ibuprofène 400 mg, tout de suite", correct: true }
+      - { text: "Du tramadol, tout de suite" }
+      - { text: "Rien : il attend une heure" }
+    explanation: "Crise légère : un AINS à pleine dose, dans la première heure."
+    sources: [sfemc-crise-2022, rcp-ibuprofene]
+
+  - id: q-aura-moment
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive, migraine avec aura, aucune contre-indication. Quand prend-elle son triptan ?"
+    options:
+      - { text: "Dès le premier zigzag" }
+      - { text: "Au début de la douleur", correct: true }
+      - { text: "Deux heures après la fin de la douleur" }
+      - { text: "Chaque soir, en prévention" }
+    explanation: "Pris pendant l'aura, il est inefficace. Pendant l'aura, on prend l'AINS."
+    sources: [sfemc-crise-2022, rcp-zolmitriptan]
+
+  - id: q-metoclo-calcul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Femme fictive de 50 kg. Le métoclopramide est limité à 30 mg par jour, ou à 0,5 mg/kg par jour si c'est moins. Combien de mg par jour au plus pour elle ?"
+    answer: "25"
+    explanation: "50 × 0,5 = 25 mg. C'est moins que 30 mg : c'est donc sa limite, soit deux prises de 10 mg."
+    sources: [rcp-metoclopramide]
+
+  - id: q-une-heure
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 35 ans, sans contre-indication. Elle a pris un triptan au début d'une crise forte. Une heure après, elle n'est pas assez soulagée. Que fait-elle ?"
+    options:
+      - { text: "Elle reprend le même triptan" }
+      - { text: "Elle ajoute un AINS, comme l'ibuprofène 400 mg", correct: true }
+      - { text: "Elle prend un autre triptan" }
+      - { text: "Elle prend de la codéine" }
+    explanation: "À une heure, on ajoute le second médicament du tableau. Un second triptan ne se prend que si le premier a soulagé et que la douleur revient, au moins 2 heures après."
+    sources: [sfemc-crise-2022]
+
+  - id: q-ains-non
+    type: qrm
+    tracks: [all]
+    stem: "À quels migraineux fictifs l'ibuprofène est-il contre-indiqué ?"
+    options:
+      - { text: "Une femme enceinte de 27 semaines d'aménorrhée", correct: true }
+      - { text: "Un homme qui a un ulcère de l'estomac", correct: true }
+      - { text: "Une femme de 30 ans sans maladie ni médicament" }
+      - { text: "Un homme qui a fait une crise d'asthme après de l'aspirine", correct: true }
+    explanation: "Grossesse à partir de 24 semaines, ulcère, asthme déclenché par l'aspirine ou un AINS : ce sont des contre-indications du RCP. On propose du paracétamol."
+    sources: [rcp-ibuprofene]
