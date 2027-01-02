@@ -317,7 +317,8 @@ function field(frame: Shape): Picture {
   return { base: [], off: [rect('target', 12, 26, 216, 98, 8), ...capsules()], on: [frame, ...capsules()] };
 }
 
-// A field that holds more than medicines: five columns of two, each column one kind of product.
+// A field that holds more than medicines: five columns of two, each column a top and a bottom
+// product, which may be of two kinds.
 // The profession's frame takes the last three columns; the prescriber's field stays, in dashes.
 type Product = 'capsule' | 'cane' | 'tube' | 'dressing';
 const COLUMNS = [17, 61, 105, 149, 193];
