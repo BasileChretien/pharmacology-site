@@ -1,0 +1,70 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-as2-gross
+    type: qru
+    tracks: [all]
+    stem: "Enceinte de 3 mois, asthme bien contrôlé sous corticoïde inhalé et formotérol. Que conseiller ?"
+    options:
+      - { text: "Continuer, à la même dose", correct: true }
+      - { text: "Garder le formotérol seul" }
+      - { text: "Arrêter jusqu'au deuxième trimestre" }
+      - { text: "Remplacer par du tiotropium" }
+    explanation: "Le risque vient de l'asthme mal contrôlé."
+    sources: [asthme-splf-2021]
+
+  - id: q-as-pas-mieux
+    type: qru
+    tracks: [all]
+    stem: "Plan d'action. Femme fictive en zone orange depuis 2 jours. Elle se réveille encore la nuit. Elle a été hospitalisée pour asthme il y a 7 mois. Que fait-elle ?"
+    options:
+      - { text: "Elle attend le 4e jour" }
+      - { text: "Elle passe en zone rouge : corticoïde prescrit d'avance, médecin en urgence", correct: true }
+      - { text: "Elle arrête son traitement de fond" }
+      - { text: "Elle prend un antihistaminique" }
+    explanation: "Une hospitalisation dans l'année est un facteur de risque de décès : le délai tombe à 2 jours. Un réveil qui persiste veut dire « pas mieux »."
+    sources: [asthme-splf-2021]
+
+  - id: q-as-zone
+    type: qru
+    tracks: [all]
+    stem: "Plan d'action. Adulte fictif, sans facteur de risque. Il parle bien, mais il respire 30 fois par minute. Que fait-il ?"
+    options:
+      - { text: "Zone orange : secours, et on revoit au 4e jour" }
+      - { text: "Zone rouge : un médecin dans la journée" }
+      - { text: "Il appelle le 15, puis prend 10 bouffées en attendant", correct: true }
+      - { text: "Il double son traitement de fond" }
+    explanation: "Plus de 25 respirations par minute : un signe de détresse, même s'il parle bien. Un seul signe suffit."
+    sources: [asthme-splf-2021]
+
+  - id: q-as-plan-ordre
+    type: qru
+    tracks: [all]
+    stem: "Plan d'action : un adulte fictif ne finit plus ses phrases. Dans quel ordre agit-il ?"
+    options:
+      - { text: "10 bouffées, puis le 15 si rien ne change dans l'heure" }
+      - { text: "Le 15 d'abord, puis 10 bouffées en attendant", correct: true }
+      - { text: "Le spray de fond en double, puis le médecin demain" }
+      - { text: "Il s'allonge et attend" }
+    explanation: "Toute gêne pour parler est un signe de détresse : on appelle d'abord."
+    sources: [asthme-splf-2021]
+
+  - id: q-as-timolol
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif asthmatique. On lui prescrit un collyre au timolol. Que fait-on ?"
+    options:
+      - { text: "On délivre : un collyre reste dans l'œil" }
+      - { text: "On délivre, avec du salbutamol en plus" }
+      - { text: "On appelle le prescripteur : il est contre-indiqué", correct: true }
+      - { text: "On divise la dose par deux" }
+    explanation: "Le timolol est un bêtabloquant non sélectif. Même dans l'œil, il peut fermer les bronches."
+    sources: [rcp-timolol]
+
+  - id: q-as2-qroc
+    type: qroc
+    tracks: [all]
+    stem: "À l'issue de sa consultation, le patient asthmatique repart avec un plan d'… écrit. Complétez."
+    answer: "action"
+    explanation: "Il dit comment reconnaître la crise, que prendre et quand appeler."
+    sources: [asthme-splf-2021-longue]

@@ -1,0 +1,58 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-as2-palier
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adulte, asthme non contrôlé sous béclométasone à faible dose. Prise et geste vérifiés. Quelle étape ?"
+    options:
+      - { text: "Tripler la béclométasone" }
+      - { text: "Ajouter un bêta-2 de longue durée, dans la même association", correct: true }
+      - { text: "Prednisolone tous les jours" }
+      - { text: "Remplacer par le salmétérol seul" }
+    explanation: "C'est le palier 3. Ajouter un bêta-2 long marche mieux qu'augmenter le corticoïde. Le salmétérol seul est contre-indiqué dans l'asthme."
+    sources: [asthme-splf-2021]
+
+  - id: q-as2-unseul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adulte fictif sous budésonide/formotérol 200/6 µg en poudre, pour le fond et le secours : une inhalation matin et soir. Combien d'inhalations de secours peut-il prendre dans la journée avant d'atteindre le repère de 8 ?"
+    answer: "6"
+    explanation: "Le fond compte dans le total : 8 − 2 = 6. Au-delà de 8 par jour, on appelle le médecin. Pas plus de 6 à la fois."
+    sources: [asthme-splf-2021, rcp-symbicort-200]
+
+  - id: q-as-moitie
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adulte fictif contrôlé depuis 4 mois sous corticoïde inhalé à dose moyenne et bêta-2 long. Il a eu une exacerbation il y a 8 mois. Peut-on baisser le corticoïde ?"
+    options:
+      - { text: "Oui, de moitié, tout de suite" }
+      - { text: "Oui, on l'arrête" }
+      - { text: "Non : une exacerbation dans les 12 derniers mois", correct: true }
+      - { text: "Non : on ne baisse jamais" }
+    explanation: "On baisse après 3 mois de contrôle, sauf s'il y a eu une exacerbation dans les 12 derniers mois."
+    sources: [asthme-splf-2021]
+
+  - id: q-as-dose-nom
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Adulte fictif. Il passe de la béclométasone ordinaire à la béclométasone extra-fine. Que devient la dose ?"
+    options:
+      - { text: "La même, en microgrammes" }
+      - { text: "Le double" }
+      - { text: "Plus basse : la même dose agirait plus fort", correct: true }
+      - { text: "Plus haute : les particules fines se perdent dans la bouche" }
+    explanation: "Les particules extra-fines agissent plus fort : on ne change jamais à dose égale."
+    sources: [asthme-splf-2021, rcp-innovair-100]
+
+  - id: q-as-enfant-secours
+    type: qru
+    tracks: [all]
+    stem: "Enfant fictif de 9 ans, sous corticoïde inhalé et bêta-2 long. Quel secours ?"
+    options:
+      - { text: "Le même appareil, à la demande" }
+      - { text: "Un salbutamol", correct: true }
+      - { text: "Le montélukast" }
+      - { text: "Aucun : le fond suffit" }
+    explanation: "De 6 à 11 ans, le secours est un bronchodilatateur rapide, même si le fond est une association."
+    sources: [asthme-enfant-sp2a-2024]

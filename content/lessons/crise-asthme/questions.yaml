@@ -1,0 +1,78 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-as2-signes
+    type: qrm
+    tracks: [all]
+    stem: "Adulte en crise d'asthme. Quels signes imposent d'appeler le 15 ?"
+    options:
+      - { text: "Il est gêné pour parler", correct: true }
+      - { text: "SpO₂ à 96 %" }
+      - { text: "Fréquence respiratoire à 32 par minute", correct: true }
+      - { text: "SpO₂ à 89 %", correct: true }
+    explanation: "Détresse : toute gêne pour parler, muscles qui tirent, plus de 25 respirations par minute, SpO₂ sous 92 %. Un seul signe suffit. Le 15 d'abord, puis le salbutamol."
+    sources: [asthme-splf-2021]
+
+  - id: q-as2-classe
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adulte en crise d'asthme : il parle normalement, ses muscles du cou ne tirent pas, 23 respirations par minute, SpO₂ 93 %. Comment la classer ?"
+    options:
+      - { text: "Non grave" }
+      - { text: "Grave", correct: true }
+      - { text: "Détresse respiratoire" }
+      - { text: "On ne peut pas la classer sans radiographie" }
+    explanation: "20 à 25 par minute, SpO₂ de 92 à 94 % : grave. Salbutamol en série, corticoïde par la bouche, médecin en urgence. S'il était gêné pour parler, ce serait une détresse : le 15."
+    sources: [asthme-splf-2021]
+
+  - id: q-as2-enfgrave
+    type: qru
+    tracks: [all]
+    stem: "Enfant fictif de 8 ans en crise d'asthme. Il parle par mots hachés, ses lèvres sont bleues. Le spray et la chambre sont là. Que faire en premier ?"
+    options:
+      - { text: "Donner 10 bouffées, attendre 20 minutes, puis décider" }
+      - { text: "Appeler le 15, puis donner 10 bouffées dans la chambre en attendant", correct: true }
+      - { text: "Doubler le corticoïde inhalé" }
+      - { text: "Donner d'abord la prednisolone, puis appeler si rien ne change" }
+    explanation: "Difficulté à parler ou lèvres bleues : asthme aigu grave, le 15 d'abord. On le garde assis. La prednisolone met des heures à agir, et augmenter le corticoïde inhalé ne sert à rien chez l'enfant en crise."
+    sources: [asthme-enfant-sp2a-2024]
+
+  - id: q-as2-piqure
+    type: qru
+    tracks: [all]
+    stem: "Patient asthmatique. Dix minutes après une injection d'antibiotique, il siffle et se sent mal. Sa peau est normale. Que donner d'abord ?"
+    options:
+      - { text: "Salbutamol, 4 à 10 bouffées" }
+      - { text: "Prednisolone par la bouche" }
+      - { text: "Un antihistaminique" }
+      - { text: "Adrénaline dans le muscle de la cuisse", correct: true }
+    explanation: "Après un médicament, un aliment ou une piqûre, on pense d'abord à l'anaphylaxie, même sans plaque et même chez un asthmatique. On arrête le produit et on appelle le 15. Le salbutamol vient après, si les bronches restent serrées."
+    sources: [sfmu-anaphylaxie-2016]
+
+  - id: q-as2-silence
+    type: qru
+    tracks: [infirmier, medecine, pharmacie, reeducation]
+    stem: "Pendant une crise grave, les sifflements disparaissent. Le patient somnole. Que comprendre ?"
+    options:
+      - { text: "La crise est finie" }
+      - { text: "Le salbutamol a trop agi" }
+      - { text: "Il faut le laisser dormir" }
+      - { text: "Il s'épuise : appel immédiat", correct: true }
+    explanation: "Presque plus d'air ne passe : l'arrêt est proche. À domicile, c'est le 15 ; à l'hôpital, la réanimation."
+    sources: [cep-asthme-2023]
+
+  - id: q-as2-enfcalc
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Crise d'asthme grave. Enfant fictif de 7 ans, 24 kg. Quelle dose de prednisolone par la bouche, en mg par jour ?"
+    answer: "40"
+    explanation: "De 6 à 11 ans : 20 mg par jour sous 20 kg, 40 mg par jour dès 20 kg, pendant 3 jours. Avec elle, 10 bouffées de salbutamol toutes les 20 minutes pendant une heure."
+    sources: [asthme-enfant-sp2a-2024]
+
+  - id: q-as2-pred
+    type: calcul
+    tracks: [medecine, pharmacie]
+    stem: "Crise d'asthme. Adulte fictif de 90 kg, prednisolone 1 mg/kg par jour. Dose à prescrire, en mg par jour ?"
+    answer: "60"
+    explanation: "Le calcul donne 90 mg, mais le maximum est de 60 mg par jour. S'il avait un asthme sévère suivi par un spécialiste, le texte de 2026 s'arrêterait à 0,5 mg/kg, soit 45 mg pour lui."
+    sources: [asthme-splf-2021, asthme-severe-splf-2026]

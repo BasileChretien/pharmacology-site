@@ -1,0 +1,58 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-as2-monte
+    type: qru
+    tracks: [all]
+    stem: "Enfant de 7 ans sous montélukast depuis deux semaines : cauchemars, colères nouvelles. Que faire ?"
+    options:
+      - { text: "Donner le comprimé le matin" }
+      - { text: "Attendre la prochaine consultation" }
+      - { text: "Arrêter le montélukast et appeler le prescripteur le jour même", correct: true }
+      - { text: "Doubler la dose" }
+    explanation: "Les effets psychiques sont décrits à tout âge et peuvent durer si on continue : le RCP demande d'arrêter. Le corticoïde inhalé, lui, ne s'arrête pas."
+    sources: [rcp-montelukast]
+
+  - id: q-as2-cible
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Quelle biothérapie bloque le récepteur de l'IL-5 ?"
+    options:
+      - { text: "Omalizumab" }
+      - { text: "Tézépélumab" }
+      - { text: "Benralizumab", correct: true }
+      - { text: "Mépolizumab" }
+    explanation: "Le mépolizumab vise l'IL-5 elle-même, l'omalizumab les IgE, le tézépélumab la TSLP."
+    sources: [asthme-severe-splf-2026]
+
+  - id: q-as-cumul
+    type: calcul
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif. Cette année, il a reçu 4 cures de prednisolone, à 40 mg par jour pendant 5 jours. Quelle dose totale, en mg ?"
+    answer: "800"
+    explanation: "40 × 5 × 4 = 800 mg. C'est plus de 500 mg : avis du pneumologue. À 1 g, ce serait le centre spécialisé."
+    sources: [cep-asthme-2023, asthme-severe-splf-2026]
+
+  - id: q-as-bio-spray
+    type: qru
+    tracks: [all]
+    stem: "Patiente fictive sous mépolizumab depuis un an. Elle va bien et veut arrêter son corticoïde inhalé. Que lui dit-on ?"
+    options:
+      - { text: "D'accord : l'injection suffit" }
+      - { text: "Elle le garde : la biothérapie s'ajoute au spray de fond", correct: true }
+      - { text: "Elle arrête les deux" }
+      - { text: "Elle garde seulement le salbutamol" }
+    explanation: "Sous biothérapie, on garde au minimum un corticoïde inhalé. Le spécialiste peut baisser la dose peu à peu."
+    sources: [asthme-severe-splf-2026]
+
+  - id: q-as-pris
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif adressé pour un « asthme sévère ». Il a retiré trois boîtes de son spray de fond en un an. Que fait-on d'abord ?"
+    options:
+      - { text: "Une biothérapie" }
+      - { text: "Un corticoïde par la bouche tous les jours" }
+      - { text: "On cherche pourquoi il ne le prend pas, et on fait montrer le geste", correct: true }
+      - { text: "Un second bronchodilatateur" }
+    explanation: "Un traitement non pris n'a pas échoué. On corrige cela avant de parler d'asthme sévère."
+    sources: [asthme-splf-2021, asthme-severe-splf-2026]
