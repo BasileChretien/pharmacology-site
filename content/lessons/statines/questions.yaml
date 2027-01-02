@@ -1,0 +1,82 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-mecanisme
+    type: qru
+    tracks: [all]
+    stem: "Quel changement, à la surface de la cellule du foie, explique la baisse du LDL sous statine ?"
+    options:
+      - { text: "Moins de récepteurs du LDL" }
+      - { text: "Plus de récepteurs du LDL", correct: true }
+      - { text: "Des récepteurs qui rejettent le LDL dans le sang" }
+      - { text: "Aucun changement : la statine agit dans l'intestin" }
+    explanation: "Le foie manque de cholestérol. Il sort des récepteurs pour en prendre dans le sang. L'intestin, c'est la cible de l'ézétimibe."
+    sources: [rcp-atorvastatine]
+
+  - id: q-enzyme
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Quelle enzyme du foie est bloquée par les statines ? (nom usuel, avec son sigle)"
+    answer: "HMG-CoA réductase"
+    explanation: "Le foie s'en sert pour fabriquer le cholestérol."
+    sources: [rcp-atorvastatine]
+
+  - id: q-rein
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Une patiente a une clairance à 25 mL/min. Son ordonnance porte de la rosuvastatine 10 mg. Que proposer au prescripteur ?"
+    options:
+      - { text: "Garder la rosuvastatine à 10 mg" }
+      - { text: "Baisser la rosuvastatine à 5 mg" }
+      - { text: "Passer à l'atorvastatine", correct: true }
+      - { text: "Prendre la rosuvastatine un jour sur deux" }
+    explanation: "Sous 30 mL/min, la rosuvastatine est contre-indiquée à toutes les doses. L'atorvastatine ne demande pas d'adapter la dose."
+    sources: [rcp-rosuvastatine, rcp-atorvastatine]
+
+  - id: q-diabete
+    type: qru
+    tracks: [all]
+    stem: "Un patient veut arrêter sa statine car « elle donne le diabète ». Quelle réponse est juste ?"
+    options:
+      - { text: "Elle peut faire monter un peu la glycémie, mais le bénéfice l'emporte", correct: true }
+      - { text: "Elle ne change pas la glycémie : c'est l'âge qui explique ces diabètes" }
+      - { text: "Elle fait monter la glycémie : on l'arrête si la glycémie à jeun dépasse 1,10 g/L" }
+      - { text: "Un fibrate la remplace, avec le même bénéfice et sans ce risque" }
+    explanation: "Dans un essai : 2,8 % de diabètes contre 2,3 % sous placebo, surtout chez des personnes proches du seuil."
+    sources: [rcp-rosuvastatine]
+
+  - id: q-sage-femme
+    type: qru
+    tracks: [maieutique]
+    stem: "Une femme de 36 ans sous rosuvastatine veut un enfant. Que lui conseiller ?"
+    options:
+      - { text: "Continuer, et arrêter dès que le test est positif" }
+      - { text: "Voir son médecin pour arrêter avant d'essayer", correct: true }
+      - { text: "Continuer pendant toute la grossesse" }
+      - { text: "Passer à la simvastatine, permise pendant la grossesse" }
+    explanation: "La statine est contre-indiquée pendant la grossesse, et chez une femme qui peut être enceinte sans contraception."
+    sources: [rcp-rosuvastatine]
+
+  - id: q-lp-forte
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Laquelle de ces ordonnances est un traitement de forte intensité ?"
+    options:
+      - { text: "Atorvastatine 10 mg" }
+      - { text: "Simvastatine 20 mg" }
+      - { text: "Atorvastatine 80 mg", correct: true }
+      - { text: "Pravastatine 40 mg" }
+    explanation: "Forte intensité : atorvastatine de 40 à 80 mg, ou rosuvastatine de 20 à 40 mg."
+    sources: [ctt-muscle-2022]
+
+  - id: q-lp-normal
+    type: qru
+    tracks: [all]
+    stem: "Patiente fictive, infarctus ancien. « Mon LDL est normal, j'arrête la statine. » Que répondre ?"
+    options:
+      - { text: "D'accord, le but est atteint" }
+      - { text: "Il est normal parce que vous la prenez ; sans elle, il remonte", correct: true }
+      - { text: "Prenez-la un jour sur deux" }
+      - { text: "Remplacez-la par de la levure de riz rouge" }
+    explanation: "Le traitement ne guérit pas le cholestérol : il agit tant qu'on le prend."
+    sources: [rcp-atorvastatine]

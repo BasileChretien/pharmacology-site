@@ -1,0 +1,74 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-interaction
+    type: qru
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Un patient sous simvastatine, allergique à la pénicilline, a une infection. Quel antibiotique est contre-indiqué avec sa statine ?"
+    options:
+      - { text: "La clarithromycine", correct: true }
+      - { text: "La doxycycline" }
+      - { text: "La fosfomycine" }
+      - { text: "La clindamycine" }
+    explanation: "La clarithromycine bloque le CYP3A4 et fait monter la simvastatine."
+    sources: [rcp-simvastatine]
+
+  - id: q-fusidique
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Un patient sous atorvastatine doit prendre de l'acide fusidique en comprimés. Que faire de la statine ?"
+    options:
+      - { text: "La continuer à la même dose" }
+      - { text: "La prendre à douze heures d'intervalle" }
+      - { text: "L'arrêter, et la reprendre 7 jours après la fin de l'antibiotique", correct: true }
+      - { text: "La remplacer par de la simvastatine" }
+    explanation: "Des rhabdomyolyses, parfois mortelles, ont été rapportées. Le RCP demande un arrêt pendant toute la cure, pas un décalage des prises."
+    sources: [rcp-atorvastatine]
+
+  - id: q-lp-mireille
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Patiente fictive sous simvastatine 40 mg. Le médecin veut ajouter du diltiazem. Quelle proposition est juste ?"
+    options:
+      - { text: "Garder 40 mg" }
+      - { text: "Passer à 80 mg" }
+      - { text: "20 mg au plus, ou changer de statine", correct: true }
+      - { text: "Prendre les deux à douze heures d'écart" }
+    explanation: "Le diltiazem bloque le CYP3A4. La limite est de 20 mg par jour. Décaler les prises ne suffit pas."
+    sources: [rcp-simvastatine]
+
+  - id: q-lp-greffe
+    type: qru
+    tracks: [medecine, pharmacie]
+    stem: "Patiente fictive greffée, sous ciclosporine et rosuvastatine 10 mg. Que faire ?"
+    options:
+      - { text: "Rien, la rosuvastatine évite le CYP3A4" }
+      - { text: "Signaler : l'association est contre-indiquée", correct: true }
+      - { text: "Passer à la simvastatine" }
+      - { text: "Baisser la rosuvastatine à 5 mg" }
+    explanation: "La rosuvastatine évite l'enzyme, mais pas le transporteur. Son taux est multiplié par 7, et aucune dose n'est permise. La simvastatine est contre-indiquée aussi."
+    sources: [rcp-rosuvastatine]
+
+  - id: q-lp-millepertuis
+    type: qru
+    tracks: [all]
+    stem: "Patient fictif sous atorvastatine. Il prend du millepertuis en vente libre. Quel est le risque ?"
+    options:
+      - { text: "Une statine trop forte" }
+      - { text: "Une statine moins efficace", correct: true }
+      - { text: "Une allergie croisée" }
+      - { text: "Aucun" }
+    explanation: "Le millepertuis stimule l'enzyme : l'atorvastatine baisse, et elle protège moins."
+    sources: [rcp-atorvastatine]
+
+  - id: q-lp-dentiste
+    type: qru
+    tracks: [odontologie, pharmacie, medecine]
+    stem: "Patient fictif sous atorvastatine 40 mg, allergique à la pénicilline. On pense à la clarithromycine. Quelle conduite est juste ?"
+    options:
+      - { text: "Aucun risque : seule la simvastatine est concernée" }
+      - { text: "À éviter si possible : on cherche un autre antibiotique avec le pharmacien", correct: true }
+      - { text: "Contre-indiqué, comme avec la simvastatine" }
+      - { text: "Prendre les deux à douze heures d'écart" }
+    explanation: "La clarithromycine fait monter l'atorvastatine. Elle n'est pas contre-indiquée, mais on l'évite si possible. Avec la simvastatine, elle est contre-indiquée."
+    sources: [rcp-atorvastatine, rcp-simvastatine]

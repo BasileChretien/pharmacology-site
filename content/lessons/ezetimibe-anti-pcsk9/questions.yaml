@@ -1,0 +1,58 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-suite
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Après un infarctus, une statine à dose maximale et l'ézétimibe sont bien pris, mais le LDL reste à 0,85 g/L. Quel médicament ajouter ?"
+    options:
+      - { text: "Le fénofibrate" }
+      - { text: "La colestyramine" }
+      - { text: "Une deuxième statine" }
+      - { text: "L'évolocumab", correct: true }
+    explanation: "L'anti-PCSK9 est la troisième étape, après la statine et l'ézétimibe. La HAS (2026) le recommande au-dessus de 0,7 g/L, et il est remboursé après un infarctus à partir de 0,70 g/L."
+    sources: [has-rcv-2026, has-repatha-2024]
+
+  - id: q-lp-nnt
+    type: calcul
+    tracks: [all]
+    stem: "Dans un essai, à sept ans, 34,7 % des patients avaient eu un accident sous statine seule, et 32,7 % avec l'ézétimibe en plus. Combien d'accidents évite-t-on pour 100 personnes traitées ?"
+    answer: "2"
+    explanation: "34,7 − 32,7 = 2. Il faut donc traiter environ 50 personnes pendant sept ans pour éviter un accident."
+    sources: [rcp-ezetimibe]
+
+  - id: q-lp-etape
+    type: qru
+    tracks: [all]
+    stem: "Homme fictif, infarctus il y a trois mois, atorvastatine 80 mg bien prise, LDL à 0,75 g/L. Quelle est la première étape ?"
+    options:
+      - { text: "Un anti-PCSK9" }
+      - { text: "L'ézétimibe", correct: true }
+      - { text: "Le fénofibrate" }
+      - { text: "Arrêter : le LDL est normal" }
+    explanation: "Entre 0,5 et 1,0 g/L après un infarctus, la HAS recommande l'ézétimibe. L'anti-PCSK9 vient après."
+    sources: [has-rcv-2026]
+
+  - id: q-lp-entre
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Après un infarctus, sous statine à dose maximale et ézétimibe, LDL à 0,60 g/L. Quelle phrase est juste ?"
+    options:
+      - { text: "L'objectif européen est atteint" }
+      - { text: "Un anti-PCSK9 sera remboursé" }
+      - { text: "L'objectif européen n'est pas atteint, mais on est sous le seuil français de l'anti-PCSK9", correct: true }
+      - { text: "Il faut arrêter l'ézétimibe" }
+    explanation: "0,55 g/L est l'objectif européen. 0,70 g/L est le seuil de la HAS et du remboursement."
+    sources: [lipides-2025, has-repatha-2024]
+
+  - id: q-lp-stylo
+    type: qru
+    tracks: [all]
+    stem: "Stylo d'évolocumab oublié six semaines dans un placard à 20 °C. Que faire ?"
+    options:
+      - { text: "L'injecter vite" }
+      - { text: "Le remettre au froid, puis l'injecter" }
+      - { text: "Ne pas l'utiliser, et appeler le pharmacien", correct: true }
+      - { text: "L'injecter en deux fois" }
+    explanation: "Hors du réfrigérateur, il se garde un mois au plus."
+    sources: [ema-repatha]
