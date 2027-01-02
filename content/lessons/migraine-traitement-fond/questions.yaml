@@ -1,0 +1,102 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-fond-asthme
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Homme fictif asthmatique, migraines huit jours par mois. Quel traitement de fond est exclu ?"
+    options:
+      - { text: "Propranolol", correct: true }
+      - { text: "Amitriptyline" }
+      - { text: "Topiramate" }
+      - { text: "Érénumab" }
+    explanation: "Le propranolol bloque aussi les récepteurs bêta-2 des bronches : il peut déclencher un bronchospasme."
+    sources: [rcp-propranolol, eigenbrodt-2021]
+
+  - id: q-fond-delai
+    type: qru
+    tracks: [all]
+    stem: "Une patiente fictive prend du candésartan pour ses migraines depuis trois semaines, sans effet. Que lui dit-on ?"
+    options:
+      - { text: "Arrêtez, c'est un échec" }
+      - { text: "Prenez-le seulement les jours de crise" }
+      - { text: "Continuez : on juge au troisième mois", correct: true }
+      - { text: "Ajoutez un deuxième traitement de fond dès ce soir" }
+    explanation: "Le candésartan se prend chaque jour et agit lentement."
+    sources: [sfemc-prevention-2022]
+
+  - id: q-messager
+    type: qroc
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Complétez : l'érénumab bloque le récepteur d'un messager de la douleur, désigné par quatre lettres : le …"
+    answer: "CGRP"
+    explanation: "C'est le messager de la douleur libéré par les nerfs des méninges. L'érénumab bouche son récepteur ; le frémanezumab, lui, attrape le messager."
+    sources: [ema-aimovig]
+
+  - id: q-topiramate-femme
+    type: qrm
+    tracks: [medecine, pharmacie, maieutique]
+    stem: "Femme fictive de 29 ans sous pilule progestative. On envisage du topiramate pour ses migraines. Quelles affirmations sont exactes ?"
+    options:
+      - { text: "Il est contre-indiqué dans la migraine pendant la grossesse", correct: true }
+      - { text: "Une méthode barrière s'ajoute à la contraception hormonale", correct: true }
+      - { text: "Une attestation d'information est nécessaire", correct: true }
+      - { text: "Il faut boire peu pour éviter les calculs du rein" }
+    explanation: "Sa pilule seule ne suffit pas : le topiramate peut en diminuer l'efficacité. Il faut une contraception hautement efficace : un DIU, par exemple, ou deux méthodes complémentaires dont une barrière, comme la pilule et le préservatif, jusqu'à 4 semaines après l'arrêt. Si elle est enceinte malgré tout, elle arrête tout de suite et contacte son médecin. Et on boit assez, au contraire."
+    sources: [rcp-topiramate, ansm-topiramate-migraine]
+
+  - id: q-topiramate-enceinte
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 28 ans, sous topiramate contre la migraine. Son test de grossesse est positif. Que fait-elle ?"
+    options:
+      - { text: "Elle continue jusqu'au prochain rendez-vous" }
+      - { text: "Elle arrête tout de suite et contacte son médecin en urgence", correct: true }
+      - { text: "Elle prend la moitié de la dose" }
+      - { text: "Elle remplace par du valproate" }
+    explanation: "Dans la migraine, il est contre-indiqué pendant la grossesse. Pour une épilepsie, la règle est différente : elle ne l'arrête pas seule."
+    sources: [rcp-topiramate]
+
+  - id: q-gepant-antibiotique
+    type: qru
+    tracks: [medecine, pharmacie, odontologie]
+    stem: "Patient fictif qui prend du rimégépant. Le dentiste veut prescrire de la clarithromycine. Que fait-il ?"
+    options:
+      - { text: "Il prescrit : aucun lien" }
+      - { text: "Il choisit un autre antibiotique", correct: true }
+      - { text: "Il double le rimégépant" }
+      - { text: "Il ajoute un triptan" }
+    explanation: "La clarithromycine fait monter le taux de rimégépant : on ne les associe pas."
+    sources: [ema-vydura]
+
+  - id: q-fond-arret
+    type: qru
+    tracks: [all]
+    stem: "Après quatre mois de propranolol, une patiente fictive va mieux. Elle arrête tout d'un coup. Quel est le problème ?"
+    options:
+      - { text: "Aucun : elle est guérie" }
+      - { text: "Un arrêt brutal peut dérégler le cœur : on descend par marches", correct: true }
+      - { text: "Elle aurait dû arrêter au bout d'un mois" }
+      - { text: "Elle doit prendre du topiramate le lendemain" }
+    explanation: "On descend en une à deux semaines, avec le médecin. Et un traitement qui marche se garde six à douze mois."
+    sources: [rcp-propranolol, sfemc-prevention-2022]
+
+  - id: q-moitie
+    type: calcul
+    tracks: [all]
+    stem: "Homme fictif, migraine épisodique : 12 jours de migraine par mois avant le traitement de fond. On vise moitié moins. À combien de jours par mois, au plus, l'objectif est-il atteint ?"
+    answer: "6"
+    explanation: "12 ÷ 2 = 6 jours. À 7 jours, il va mieux, mais l'objectif n'est pas tout à fait atteint : on en parle au 3e mois."
+    sources: [sfemc-prevention-2022]
+
+  - id: q-candesartan-enceinte
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 33 ans, sous candésartan contre la migraine. Son test de grossesse est positif. Que fait-elle ?"
+    options:
+      - { text: "Elle le continue : il protège son cœur" }
+      - { text: "Elle l'arrête et appelle le prescripteur sans attendre", correct: true }
+      - { text: "Elle prend la moitié de la dose" }
+      - { text: "Elle attend la première échographie" }
+    explanation: "Il est déconseillé au premier trimestre et contre-indiqué ensuite : il peut abîmer les reins du fœtus."
+    sources: [rcp-candesartan]

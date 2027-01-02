@@ -1,0 +1,106 @@
+# type: qru (one correct option), qrm (one or more), qroc (short text), calcul (number).
+# Patients and carers in the vignettes are fictitious.
+questions:
+  - id: q-pilule-aura
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 25 ans, migraine avec aura visuelle. Quelle contraception lui est contre-indiquée ?"
+    options:
+      - { text: "Un DIU au cuivre" }
+      - { text: "Un implant progestatif" }
+      - { text: "Une pilule œstroprogestative", correct: true }
+      - { text: "Un préservatif" }
+    explanation: "Aura et œstrogène : le risque d'AVC se multiplie. C'est une contre-indication, à tout âge. Le progestatif seul demande une discussion médicale avant."
+    sources: [has-contraception-cv-2013, contraception-cngof-2018, migraine-contraception-2017]
+
+  - id: q-grossesse-crise
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive enceinte de 31 semaines d'aménorrhée, migraineuse connue. Crise habituelle, tension normale, pas de protéines dans les urines. Que prend-elle ?"
+    options:
+      - { text: "Ibuprofène 400 mg, une seule fois" }
+      - { text: "Aspirine 1 000 mg" }
+      - { text: "Paracétamol 1 g", correct: true }
+      - { text: "Paracétamol codéiné" }
+    explanation: "Les AINS, aspirine à cette dose comprise, sont interdits à partir de 24 semaines, même en une prise. La codéine n'est pas recommandée dans la crise migraineuse, même en deuxième intention."
+    sources: [eigenbrodt-2021, rcp-ibuprofene, sfemc-crise-2022, has-aigue-2022]
+
+  - id: q-sabrina
+    type: qru
+    tracks: [medecine, pharmacie, infirmier, maieutique]
+    stem: "Femme fictive de 34 ans, migraine avec aura, un paquet de cigarettes par jour, pilule œstroprogestative, tension normale. Elle demande un triptan. Par quoi commence-t-on ?"
+    options:
+      - { text: "On délivre le triptan : elle est jeune" }
+      - { text: "On le refuse à vie : l'aura l'interdit" }
+      - { text: "On remplace la pilule et on demande un bilan cardiovasculaire", correct: true }
+      - { text: "On garde la pilule et on ajoute du propranolol" }
+    explanation: "Aura et tabac : pas d'œstrogène. Le triptan resserre les artères : une grosse fumeuse a d'abord un bilan du cœur et des vaisseaux. L'aura ordinaire, elle, n'interdit pas le triptan."
+    sources: [has-contraception-cv-2013, migraine-contraception-2017, rcp-sumatriptan]
+
+  - id: q-enfant-calcul
+    type: calcul
+    tracks: [all]
+    stem: "Enfant fictif de 18 kg, crise de migraine. Ibuprofène : 20 mg/kg par jour, en 3 prises. Combien de mg par prise ?"
+    answer: "120"
+    explanation: "18 × 20 = 360 mg par jour. 360 ÷ 3 = 120 mg par prise."
+    sources: [has-enfant-2016]
+
+  - id: q-pilule-aura-nouvelle
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 23 ans, non fumeuse, sous pilule combinée. Des zigzags précèdent ses maux de tête depuis un mois. Que fait-on de la pilule ?"
+    options:
+      - { text: "On la garde : elle est jeune et ne fume pas" }
+      - { text: "On l'arrête pour de bon, et on choisit une méthode sans œstrogène", correct: true }
+      - { text: "On la prend sans pause" }
+      - { text: "On ajoute un triptan et on la garde" }
+    explanation: "Une aura apparue sous pilule combinée la fait arrêter, à tout âge. Le DIU au cuivre vient d'abord."
+    sources: [has-contraception-cv-2013, contraception-cngof-2018]
+
+  - id: q-ado-spray
+    type: qru
+    tracks: [medecine, pharmacie, infirmier]
+    stem: "Adolescente fictive de 14 ans. L'ibuprofène ne suffit plus. Quel triptan est autorisé à son âge ?"
+    options:
+      - { text: "Le sumatriptan en comprimé à 50 mg" }
+      - { text: "Le zolmitriptan en comprimé" }
+      - { text: "Le spray nasal de sumatriptan à 10 mg", correct: true }
+      - { text: "Aucun avant 18 ans" }
+    explanation: "De 12 à 17 ans, le spray à 10 mg, selon les recommandations d'un spécialiste de la migraine."
+    sources: [rcp-sumatriptan-nasal10]
+
+  - id: q-allaite-heure
+    type: qru
+    tracks: [all]
+    stem: "Mère fictive qui allaite. Elle prend un sumatriptan à 7 h. D'après le RCP, à partir de quelle heure peut-elle redonner le sein ?"
+    options:
+      - { text: "9 h" }
+      - { text: "13 h" }
+      - { text: "19 h", correct: true }
+      - { text: "Le lendemain à 7 h" }
+    explanation: "Le RCP demande 12 heures : 7 + 12 = 19 h. Le lait tiré entre-temps est jeté."
+    sources: [rcp-sumatriptan]
+
+  - id: q-sans-aura-tabac
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive de 29 ans, migraine sans aura, dix cigarettes par jour, tension normale. Elle demande une pilule œstroprogestative. Que répond-on ?"
+    options:
+      - { text: "Oui : elle n'a pas d'aura" }
+      - { text: "Oui, si elle a moins de 35 ans" }
+      - { text: "Non : la migraine et le tabac font deux facteurs", correct: true }
+      - { text: "Oui, avec un triptan en plus" }
+    explanation: "Sans aura, la pilule combinée n'est possible que si la migraine est le seul facteur de risque. Le tabac en ajoute un. DIU au cuivre ou progestatif seul."
+    sources: [has-contraception-cv-2013, contraception-cngof-2018]
+
+  - id: q-ains-debut-grossesse
+    type: qru
+    tracks: [all]
+    stem: "Femme fictive enceinte de 10 semaines d'aménorrhée, crise habituelle. Elle a de l'ibuprofène chez elle. Que lui dit-on ?"
+    options:
+      - { text: "Elle peut en prendre librement jusqu'à 24 semaines" }
+      - { text: "Paracétamol en premier ; l'ibuprofène est à éviter, et seulement sur prescription si c'est indispensable", correct: true }
+      - { text: "Il est sans danger au premier trimestre" }
+      - { text: "Elle prend de la codéine à la place" }
+    explanation: "À partir de 24 semaines, il est interdit. Avant, il n'est pas libre : seulement en cas de nécessité absolue, sur prescription."
+    sources: [rcp-ibuprofene, eigenbrodt-2021]
